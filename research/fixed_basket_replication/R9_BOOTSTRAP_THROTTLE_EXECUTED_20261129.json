@@ -1,0 +1,291 @@
+{
+  "scope": "2019\u20132026 operational R9 fixed ledger. Not 2012\u20132026, not native C#, no order-level floating or broker validation.",
+  "executed": 168,
+  "distinct": 152,
+  "control_parity": "8/8 original profile/cost controls",
+  "MC": "2,000 calendar-block resampled end-of-day closed cash returns per each of 10 selected historical cases per 20/60-day horizon; controls and challengers paired by RNG seed 291129; no model or orders rerun per path.",
+  "archiveSHA256": "c82e2d7688461669dc6ff2932ab3b1022e3ce7e33d2a2a8ea52aa417f8ffc01f",
+  "full_local_result_sha256": "6326fdd7ca8a335e22b6f514c266bd84efff7f58cf8721f1dfa8af9d9827314a",
+  "rows": [
+    {
+      "profile": "R9_GROWTH",
+      "cost": 1,
+      "limit": 1000,
+      "factor": 1,
+      "balance": 91727608297.55418,
+      "closedDD": 56.6963147053916,
+      "baskets": 1320,
+      "extraAccepted": 269,
+      "profitFactor": 2.205124632463366,
+      "open": 0,
+      "first60": null,
+      "trough": {
+        "at": "2019-07-23 07:07:20+00:00",
+        "cash": 3820.986691945856,
+        "peak": 8823.698643546151,
+        "peakAt": "2019-06-20 19:59:00+00:00"
+      },
+      "first1k": "2019-04-02 05:19:25+00:00",
+      "MC20": {
+        "pct60": 39.1,
+        "meddd": 57.52750075295492
+      },
+      "MC60": {
+        "pct60": 36.65,
+        "meddd": 57.02600617528559
+      }
+    },
+    {
+      "profile": "R9_GROWTH",
+      "cost": 1,
+      "limit": 1000,
+      "factor": 1.1,
+      "balance": 101479320290.53871,
+      "closedDD": 56.700720363029646,
+      "baskets": 1320,
+      "extraAccepted": 269,
+      "profitFactor": 2.205468159960503,
+      "open": 0,
+      "first60": null,
+      "trough": {
+        "at": "2019-07-23 07:07:20+00:00",
+        "cash": 4484.515750785254,
+        "peak": 10357.021614179988,
+        "peakAt": "2019-06-20 19:59:00+00:00"
+      },
+      "first1k": "2019-03-07 15:30:00+00:00",
+      "MC20": {
+        "pct60": 39.550000000000004,
+        "meddd": 57.69198177339436
+      },
+      "MC60": {
+        "pct60": 36.6,
+        "meddd": 57.059357800035784
+      }
+    },
+    {
+      "profile": "R9_GROWTH",
+      "cost": 1,
+      "limit": 1000,
+      "factor": 1.25,
+      "balance": 108862705529.20514,
+      "closedDD": 56.68378466887749,
+      "baskets": 1320,
+      "extraAccepted": 269,
+      "profitFactor": 2.2056886067526644,
+      "open": 0,
+      "first60": null,
+      "trough": {
+        "at": "2019-07-23 07:07:20+00:00",
+        "cash": 5101.114252304231,
+        "peak": 11776.454183057636,
+        "peakAt": "2019-06-20 19:59:00+00:00"
+      },
+      "first1k": "2019-03-07 15:30:00+00:00",
+      "MC20": {
+        "pct60": 40.050000000000004,
+        "meddd": 57.73706276268186
+      },
+      "MC60": {
+        "pct60": 36.75,
+        "meddd": 57.062964171359795
+      }
+    },
+    {
+      "profile": "R9_AGGRESSIVE",
+      "cost": 1,
+      "limit": 1000,
+      "factor": 1,
+      "balance": 102720206210.24281,
+      "closedDD": 53.44433906274322,
+      "baskets": 1320,
+      "extraAccepted": 269,
+      "profitFactor": 2.2271853181124897,
+      "open": 0,
+      "first60": null,
+      "trough": {
+        "at": "2020-06-22 16:01:36+00:00",
+        "cash": 621977.3252019141,
+        "peak": 1335986.4572434165,
+        "peakAt": "2020-04-30 04:00:00+00:00"
+      },
+      "first1k": "2019-04-02 05:19:25+00:00",
+      "MC20": {
+        "pct60": 56.85,
+        "meddd": 61.46927070748724
+      },
+      "MC60": {
+        "pct60": 47.65,
+        "meddd": 59.40329583433872
+      }
+    },
+    {
+      "profile": "R9_AGGRESSIVE",
+      "cost": 1,
+      "limit": 1000,
+      "factor": 1.25,
+      "balance": 129083735669.49127,
+      "closedDD": 53.44433906274324,
+      "baskets": 1320,
+      "extraAccepted": 269,
+      "profitFactor": 2.2279454166716555,
+      "open": 0,
+      "first60": null,
+      "trough": {
+        "at": "2020-06-22 16:01:36+00:00",
+        "cash": 790101.6999180899,
+        "peak": 1697111.9816834151,
+        "peakAt": "2020-04-30 04:00:00+00:00"
+      },
+      "first1k": "2019-03-07 15:30:00+00:00",
+      "MC20": {
+        "pct60": 56.99999999999999,
+        "meddd": 61.53460768254382
+      },
+      "MC60": {
+        "pct60": 47.599999999999994,
+        "meddd": 59.37542119475306
+      }
+    },
+    {
+      "profile": "R9_GROWTH",
+      "cost": 2,
+      "limit": 1000,
+      "factor": 1,
+      "balance": 48447118957.962326,
+      "closedDD": 58.378826086967884,
+      "baskets": 1316,
+      "extraAccepted": 266,
+      "profitFactor": 2.0505691285812806,
+      "open": 0,
+      "first60": null,
+      "trough": {
+        "at": "2019-07-23 07:07:20+00:00",
+        "cash": 2757.347680898084,
+        "peak": 6624.867637466428,
+        "peakAt": "2019-04-18 09:07:09+00:00"
+      },
+      "first1k": "2019-04-02 05:19:25+00:00",
+      "MC20": {
+        "pct60": 69.0,
+        "meddd": 64.80082215641183
+      },
+      "MC60": {
+        "pct60": 67.10000000000001,
+        "meddd": 64.15362281328044
+      }
+    },
+    {
+      "profile": "R9_GROWTH",
+      "cost": 2,
+      "limit": 1000,
+      "factor": 1.1,
+      "balance": 57391046156.19163,
+      "closedDD": 58.42461681058771,
+      "baskets": 1316,
+      "extraAccepted": 266,
+      "profitFactor": 2.051669271340387,
+      "open": 0,
+      "first60": null,
+      "trough": {
+        "at": "2019-07-23 07:07:20+00:00",
+        "cash": 3341.191134549542,
+        "peak": 8036.465038283564,
+        "peakAt": "2019-04-18 09:07:09+00:00"
+      },
+      "first1k": "2019-04-02 05:19:25+00:00",
+      "MC20": {
+        "pct60": 69.5,
+        "meddd": 64.90506274032728
+      },
+      "MC60": {
+        "pct60": 67.35,
+        "meddd": 64.1537048072924
+      }
+    },
+    {
+      "profile": "R9_GROWTH",
+      "cost": 2,
+      "limit": 1000,
+      "factor": 1.25,
+      "balance": 65087678533.49973,
+      "closedDD": 58.4110915721207,
+      "baskets": 1316,
+      "extraAccepted": 266,
+      "profitFactor": 2.0523530221304154,
+      "open": 0,
+      "first60": null,
+      "trough": {
+        "at": "2019-07-23 07:07:20+00:00",
+        "cash": 3837.6655792394677,
+        "peak": 9227.617949854324,
+        "peakAt": "2019-04-18 09:07:09+00:00"
+      },
+      "first1k": "2019-03-07 15:30:00+00:00",
+      "MC20": {
+        "pct60": 69.75,
+        "meddd": 65.0009563761995
+      },
+      "MC60": {
+        "pct60": 67.10000000000001,
+        "meddd": 64.1251621617649
+      }
+    },
+    {
+      "profile": "R9_AGGRESSIVE",
+      "cost": 2,
+      "limit": 1000,
+      "factor": 1,
+      "balance": 28915077365.88893,
+      "closedDD": 59.837936269888516,
+      "baskets": 1316,
+      "extraAccepted": 266,
+      "profitFactor": 2.0687476144133967,
+      "open": 0,
+      "first60": null,
+      "trough": {
+        "at": "2023-09-14 10:44:39+00:00",
+        "cash": 131117281.40424499,
+        "peak": 326470477.92501724,
+        "peakAt": "2023-05-16 20:00:00+00:00"
+      },
+      "first1k": "2019-04-02 05:19:25+00:00",
+      "MC20": {
+        "pct60": 83.35000000000001,
+        "meddd": 68.84312707068507
+      },
+      "MC60": {
+        "pct60": 75.85,
+        "meddd": 66.35365305460013
+      }
+    },
+    {
+      "profile": "R9_AGGRESSIVE",
+      "cost": 2,
+      "limit": 1000,
+      "factor": 1.25,
+      "balance": 40177845199.7305,
+      "closedDD": 59.9372425210561,
+      "baskets": 1316,
+      "extraAccepted": 266,
+      "profitFactor": 2.0717226112700415,
+      "open": 0,
+      "first60": null,
+      "trough": {
+        "at": "2023-09-14 10:44:39+00:00",
+        "cash": 184422352.54979798,
+        "peak": 460333646.89568937,
+        "peakAt": "2023-05-16 20:00:00+00:00"
+      },
+      "first1k": "2019-03-07 15:30:00+00:00",
+      "MC20": {
+        "pct60": 84.05,
+        "meddd": 69.0023233253822
+      },
+      "MC60": {
+        "pct60": 75.9,
+        "meddd": 66.32816807241254
+      }
+    }
+  ]
+}
