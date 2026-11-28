@@ -1,0 +1,108 @@
+{
+  "status": "R9_ALL_EIGHT_NUMERICAL_PARITY_EXECUTED",
+  "dateWIB": "2026-11-29",
+  "supersedes": "R9_RECOVERY_RECEIPT_20261129.json",
+  "sourceFixCommit": "756de1151aa370d2582e96dfdb8df329f4b45bf2",
+  "rootCause": "Reconstructed R9_AGGRESSIVE Phase1000To100000 was 1.2; archived frozen vector specifies 1.1. Corrected only that parameter. Re-executed all four vectors under cost1 and cost2 locally using verified original archive.",
+  "archiveSHA256": "c82e2d7688461669dc6ff2932ab3b1022e3ce7e33d2a2a8ea52aa417f8ffc01f",
+  "metricOrder": [
+    "profile",
+    "cost",
+    "endingBalanceUSD",
+    "closedDDPct",
+    "settledBaskets",
+    "extraBtcAccepted",
+    "expectedEndingBalanceUSD",
+    "relativeError"
+  ],
+  "scenarios": [
+    [
+      "R9_DEFENSIVE",
+      1,
+      19834124349.457977,
+      49.3774686633836,
+      1320,
+      269,
+      19834124349.457973,
+      2.220446049250313e-16
+    ],
+    [
+      "R9_BALANCED",
+      1,
+      79905620743.48404,
+      57.113865429801336,
+      1320,
+      269,
+      79905620743.48389,
+      1.9984014443252818e-15
+    ],
+    [
+      "R9_GROWTH",
+      1,
+      91727608297.55418,
+      56.6963147053916,
+      1320,
+      269,
+      91727608297.55418,
+      0
+    ],
+    [
+      "R9_AGGRESSIVE",
+      1,
+      102720206210.24281,
+      53.44433906274322,
+      1320,
+      269,
+      102720206210.24275,
+      6.661338147750939e-16
+    ],
+    [
+      "R9_DEFENSIVE",
+      2,
+      10164244141.887169,
+      50.85211273607657,
+      1319,
+      269,
+      10164244141.887169,
+      0
+    ],
+    [
+      "R9_BALANCED",
+      2,
+      35583981985.402756,
+      59.979377712050066,
+      1319,
+      269,
+      35583981985.40277,
+      -4.440892098500626e-16
+    ],
+    [
+      "R9_GROWTH",
+      2,
+      48447118957.962326,
+      58.378826086967884,
+      1316,
+      266,
+      48447118957.962395,
+      -1.4432899320127035e-15
+    ],
+    [
+      "R9_AGGRESSIVE",
+      2,
+      28915077365.88893,
+      59.837936269888516,
+      1316,
+      266,
+      28915077365.888878,
+      1.7763568394002505e-15
+    ]
+  ],
+  "passed": 8,
+  "failed": 0,
+  "scope": "2019-2026 historical fixed-ledger rescaling, not original R28 kernel",
+  "floatingDD": null,
+  "nativeReplayExecuted": false,
+  "monteCarloExecuted": false,
+  "algoBuilt": false,
+  "liveChange": false
+}
