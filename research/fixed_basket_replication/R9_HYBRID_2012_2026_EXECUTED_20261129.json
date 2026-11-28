@@ -1,0 +1,178 @@
+{
+  "status": "EXECUTED_HYBRID_FIXED_LEDGER_ALL_FAIL_DD",
+  "dateWIB": "2026-11-29",
+  "scope": "2012-01-01 to 2026-10-09; continuous USD100 no topup; early archived J_X0_E2 XAU/EUR 2012–2018, original R9 core+BTC tape 2019 onward; cost2 applied only late",
+  "method": "Chronological entry/exit events; R9 phase, symbol, drawdown multipliers at entry; historical PnL normalized by source cash at entry. Early source settlement deltas allocated to associated basket. Original R9 late source cash updated by PnL; 8/8 late-only controls reproduce frozen R9 balances.",
+  "earlyArchiveSHA256": "e449aeef48b360f1edf71c0025aaf8a5105fadc883341d6583da083684da9ac8",
+  "lateArchiveSHA256": "c82e2d7688461669dc6ff2932ab3b1022e3ce7e33d2a2a8ea52aa417f8ffc01f",
+  "localScriptSHA256": "64966076d08100a6e42a859aa9a954b9a768336161061a1578ab6f00569b0b3b",
+  "localFullReceiptSHA256": "4d7d03c5974bd957f2bd08bc5d6a53708a6964778a27a4c2cb63ca76fd509301",
+  "columnOrder": [
+    "profile",
+    "earlyPath",
+    "lateCost",
+    "balanceUSD",
+    "closedDDPct",
+    "MC20dayDDAtLeast60Pct",
+    "MC60dayDDAtLeast60Pct"
+  ],
+  "resultsRounded": [
+    [
+      "DEFENSIVE",
+      0,
+      1,
+      8788155548.16,
+      82.1174,
+      68.8,
+      66.4
+    ],
+    [
+      "DEFENSIVE",
+      1,
+      1,
+      3950735282,
+      88.4984,
+      77.8,
+      77.2
+    ],
+    [
+      "BALANCED",
+      0,
+      1,
+      36669687523.29,
+      88.3699,
+      92,
+      89.5
+    ],
+    [
+      "BALANCED",
+      1,
+      1,
+      13385165735.23,
+      94.1521,
+      94.1,
+      95
+    ],
+    [
+      "GROWTH",
+      0,
+      1,
+      32323955965.3,
+      91.8112,
+      93.7,
+      91.3
+    ],
+    [
+      "GROWTH",
+      1,
+      1,
+      13055891074.24,
+      95.9578,
+      95.7,
+      95.5
+    ],
+    [
+      "AGGRESSIVE",
+      0,
+      1,
+      36663355946.88,
+      87.7198,
+      92.8,
+      88.2
+    ],
+    [
+      "AGGRESSIVE",
+      1,
+      1,
+      8843681741.13,
+      93.9661,
+      96,
+      94.1
+    ],
+    [
+      "DEFENSIVE",
+      0,
+      2,
+      4512043836.42,
+      82.1174,
+      84.5,
+      80.7
+    ],
+    [
+      "DEFENSIVE",
+      1,
+      2,
+      1982884962.46,
+      88.4984,
+      90.9,
+      90.1
+    ],
+    [
+      "BALANCED",
+      0,
+      2,
+      15422937280.87,
+      88.3699,
+      97.9,
+      96.5
+    ],
+    [
+      "BALANCED",
+      1,
+      2,
+      5599407966.18,
+      94.1521,
+      98.6,
+      98.4
+    ],
+    [
+      "GROWTH",
+      0,
+      2,
+      17837982707.53,
+      91.8112,
+      97.9,
+      97.1
+    ],
+    [
+      "GROWTH",
+      1,
+      2,
+      4627699128.28,
+      95.9578,
+      99.2,
+      98.7
+    ],
+    [
+      "AGGRESSIVE",
+      0,
+      2,
+      11005946999.33,
+      87.7198,
+      97.7,
+      96.4
+    ],
+    [
+      "AGGRESSIVE",
+      1,
+      2,
+      2260553990.7,
+      93.9661,
+      99.4,
+      98.3
+    ]
+  ],
+  "monteCarlo": "1000 paths per case/block, circular 20/60-calendar-day block bootstrap of realized daily closed returns, not native order replay or floating equity",
+  "bestBalanceUSD": 36669687523.28551,
+  "minClosedDDPct": 82.11737927062586,
+  "eligible": 0,
+  "floatingDD": null,
+  "nativeReplayExecuted": false,
+  "liveChanges": false,
+  "limitations": [
+    "Early strategy differs from original R9; archived source runs stitched via return rescaling, not recomputed order admission",
+    "No early cost2 data",
+    "No .NET execution in current container",
+    "No real broker execution or market impact"
+  ]
+}
