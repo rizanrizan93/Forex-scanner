@@ -1,0 +1,375 @@
+{
+  "status": "EXECUTED_MULTITF_LOT_AUDIT_AND_R28_PARTIAL_GROWTH_NOT_NATIVE",
+  "dateWIB": "2026-11-29",
+  "scope": "USD100 continuous 2012–2018 OHLC bootstrap; R9 archived fixed core+BTC tapes 2019–2026-10-09; model leverage 200; no topups, no reset, no LIVE changes",
+  "counts": {
+    "multiTF": {
+      "models": 3240,
+      "individualConfigs": 25920,
+      "pairConfigs": 1800,
+      "validationQualified": 22
+    },
+    "M15ExecutionAudit": 12,
+    "lotAware": {
+      "models": 2160,
+      "individualConfigs": 17280,
+      "pairConfigs": 760,
+      "validationQualified": 7
+    },
+    "partialGrowthCases": 24
+  },
+  "multitf117": {
+    "bootstrap": [
+      1072.3032855941842,
+      876.9117220699412
+    ],
+    "validation": [
+      108.90357720904309,
+      103.1301015324758
+    ],
+    "lateR9Growth": [
+      23043330130.615917,
+      9164193458.228388
+    ],
+    "closedDD": [
+      47.506298145396045,
+      49.74517403112804
+    ],
+    "M15Capped": [
+      104.43,
+      83.38
+    ],
+    "M15CappedTrades": [
+      10,
+      3
+    ]
+  },
+  "lotAware": {
+    "candidates": [
+      {
+        "id": 11,
+        "model": [
+          1,
+          3600,
+          15,
+          30,
+          "breakout",
+          "all",
+          2,
+          6,
+          36
+        ],
+        "risk": 0.05,
+        "guard": 0.5,
+        "bootstrap": [
+          165.06236289641845,
+          162.15320144150618
+        ],
+        "validation": [
+          132.76269529686456,
+          155.1317728938356
+        ],
+        "earlyExcursionDD": [
+          32.8183545297286,
+          33.78379439378749
+        ]
+      },
+      {
+        "id": 12,
+        "model": [
+          1,
+          3600,
+          15,
+          80,
+          "breakout",
+          "all",
+          2,
+          6,
+          36
+        ],
+        "risk": 0.05,
+        "guard": 0.5,
+        "bootstrap": [
+          196.4885983544075,
+          161.79775327144011
+        ],
+        "validation": [
+          154.78435499913755,
+          150.61291095887907
+        ],
+        "earlyExcursionDD": [
+          33.17461093645965,
+          33.047940445114754
+        ]
+      },
+      {
+        "id": 15,
+        "model": [
+          0,
+          14400,
+          15,
+          30,
+          "sweep",
+          "compression",
+          1,
+          3,
+          24
+        ],
+        "risk": 0.05,
+        "guard": 0.75,
+        "bootstrap": [
+          185.14979561486768,
+          169.7056653776028
+        ],
+        "validation": [
+          112.29020909682485,
+          103.26567139321368
+        ],
+        "earlyExcursionDD": [
+          27.677857242964844,
+          28.8857934035646
+        ],
+        "R9Growth": [
+          9294767713.59378,
+          3870722401.515256
+        ],
+        "closedDD": [
+          47.488665796081165,
+          49.70860839383284
+        ]
+      }
+    ],
+    "trainRank1Rejected": {
+      "id": 58,
+      "bootstrap": [
+        1193.9878236988727,
+        707.8752396664814
+      ],
+      "validation": [
+        86.14065812905565,
+        88.48082583641853
+      ],
+      "earlyExcursionDD": [
+        48.09809472008385,
+        48.71055135951568
+      ]
+    }
+  },
+  "partialGrowth": {
+    "usedVectorIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      22,
+      23,
+      24,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "omittedIndices": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      25
+    ],
+    "columns": [
+      "bootstrap",
+      "profile",
+      "cost1USD",
+      "cost1ClosedDD",
+      "cost2USD",
+      "cost2ClosedDD",
+      "MCcost1_20d",
+      "MCcost1_60d",
+      "MCcost2_20d",
+      "MCcost2_60d"
+    ],
+    "rows": [
+      [
+        11,
+        "R28_PARTIAL",
+        123664157979.67,
+        59.31,
+        59244282032.88,
+        60.43,
+        73.6,
+        64.6,
+        88.2,
+        83.6
+      ],
+      [
+        11,
+        "R28_PARTIAL_SOFT",
+        3945750413.49,
+        46.65,
+        2156257710.06,
+        47.89,
+        40.6,
+        20,
+        39.9,
+        28.2
+      ],
+      [
+        11,
+        "R21_PARTIAL",
+        297969313027.38,
+        57.73,
+        59914595416.91,
+        59.86,
+        82.1,
+        69.1,
+        91.1,
+        86.6
+      ],
+      [
+        11,
+        "R21_PARTIAL_SOFT",
+        6524887512.32,
+        47.14,
+        219680603.61,
+        52.93,
+        48.7,
+        23.4,
+        63.4,
+        46
+      ],
+      [
+        12,
+        "R28_PARTIAL",
+        156250919453.55,
+        59.32,
+        58829453364.56,
+        60.43,
+        73.2,
+        65,
+        88.5,
+        83
+      ],
+      [
+        12,
+        "R28_PARTIAL_SOFT",
+        4132343126.09,
+        49.6,
+        1302900625.48,
+        48.5,
+        45.6,
+        27.6,
+        50.4,
+        33.6
+      ],
+      [
+        12,
+        "R21_PARTIAL",
+        351357947918.62,
+        57.73,
+        60240702172.07,
+        59.86,
+        82.1,
+        68.7,
+        91.3,
+        86.6
+      ],
+      [
+        12,
+        "R21_PARTIAL_SOFT",
+        6922599356.94,
+        47.14,
+        227659101.78,
+        52.93,
+        47.8,
+        23.4,
+        63.6,
+        44.7
+      ],
+      [
+        15,
+        "R28_PARTIAL",
+        153119758039.96,
+        59.32,
+        65037555051.82,
+        60.44,
+        71.9,
+        62.2,
+        86.8,
+        81.9
+      ],
+      [
+        15,
+        "R28_PARTIAL_SOFT",
+        4076691705.11,
+        49.6,
+        1488373044.2,
+        48.06,
+        42.4,
+        26.3,
+        51.1,
+        31
+      ],
+      [
+        15,
+        "R21_PARTIAL",
+        321328713660.31,
+        57.73,
+        60256978262.58,
+        59.86,
+        81.3,
+        66.9,
+        91.2,
+        85.6
+      ],
+      [
+        15,
+        "R21_PARTIAL_SOFT",
+        7348457705.65,
+        47.14,
+        979128091.31,
+        48.55,
+        47.4,
+        21.8,
+        54,
+        33.4
+      ]
+    ]
+  },
+  "hashes": {
+    "r28_bootstrap_rebuild.py": "30cf1afc31d3e6dcbff150be2f7a0ba95abb1fc1628ecfb6b6e5acfb62dd4d13",
+    "r28_multitf.py": "2c694ea1340f467766ba693c093ba740eade669b728dfc2511ecd3aa88bf4e45",
+    "r28_m15_check.py": "e883aaee65c7cde1004b9ceb4d91ecade4ee94abd567ab7abca78f49a926f35e",
+    "r28_lot_bootstrap.py": "a7c6be80ec657ee4449befc31f37a46a38b3e2338b25d7f72cfdf3466fb5bb43",
+    "r28_growth_partial.py": "868b0300a660cae1b8919f6758f88fcbca83ec0b8d6d95b89a77c79b8563f84c",
+    "R28_MULTITF_RESULTS.json": "cf3fc9afd963581e6f17fef1c12f93129584a27b5ab0c68ad58692be80e89121",
+    "R28_M15_EXECUTION_AUDIT.json": "fd3c266e6df26db5bf718a65bff510e297f3341d0d7d9abb03b1863de7bfa593",
+    "R28_LOT_BOOTSTRAP_RESULTS.json": "dc78a1adf833df20ca7b2a55878b6257e0456b13b3fdb09c83ca0c0fee6f045c",
+    "R28_PARTIAL_GROWTH_RESULTS.json": "e6fcb39aa9ae8d5ccd67c97aeb4ed6281d3415c673bb8a02183c6cc336b79542",
+    "R28_CONTINUATION_20261129.zip": "a102da52cf616ca9ebe7c8d393a908cc12bc81d79a724f303f2f96134c3503a3"
+  },
+  "archiveLocation": "Conversation artifact R28_CONTINUATION_20261129.zip; this commit stores evidence and hashes only",
+  "limitations": [
+    "All new results actually executed in Python OHLC/ledger research, not C# native",
+    "Model cap and volume-step assumptions from R26 are not current broker verification; cap applied only early phase",
+    "M15 excursion DD is conservative proxy, no native floating equity; late core fixed PnL rescaling omits broker capacity, margin, stopout and nonlinear impact",
+    "No original R28 kernel, model23, add-on tapes or maximum growth vector. Exact R28 parity not reached.",
+    "2016–2018 validation reused; no pristine holdout. Late candidate selection in-sample. Monte Carlo closed daily block returns 1000 paths per block.",
+    "No LIVE changes; no .algo built."
+  ]
+}
