@@ -1,0 +1,230 @@
+{
+  "status": "APPROX_R28_BOOTSTRAP_RESEARCH_EXECUTED_ORIGINAL_PARITY_NOT_REACHED",
+  "dateWIB": "2026-11-29",
+  "scope": "2012-2018 XAU/EUR H4 OHLC, 2019-2026-10-09 R9 fixed ledger, continuous wallet USD100, no reset/deposit, leverage model 200",
+  "sources": {
+    "baseline": "RIZAN_REPLAY_SETTLEMENT_2016_2026_20261017.zip",
+    "late": "RIZAN_BTC2325_REPLAY_REPRODUCIBLE_2019_2026.zip",
+    "moduleManifest": "RECOVERED_MODULE_PARAMETERS_20261129.json"
+  },
+  "execution": {
+    "originalParameterScreen": {
+      "models": 8,
+      "configurations": 2180,
+      "hybridScenarios": 120,
+      "closedDDQualifiedPairs": 59
+    },
+    "expansion": {
+      "models": 576,
+      "singleConfigurations": 4608,
+      "pairConfigurations": 360
+    },
+    "causalMonthlySelection": {
+      "models": 200,
+      "configurations": 108,
+      "eligible": 2,
+      "firstAttemptTimedOut": true,
+      "completedAfterPrefilterOptimization": true
+    }
+  },
+  "results": {
+    "eurCounterSweep": {
+      "id": 3,
+      "risk": 0.04,
+      "guard": 0.5,
+      "earlyUSD": [
+        239.56110117391256,
+        190.62569092051717
+      ],
+      "earlyExcursionDDProxy": [
+        34.68182567779613,
+        34.42021578968293
+      ],
+      "validation2016_2018USD": [
+        143,
+        116.05
+      ],
+      "endingUSD": [
+        10999798676.433475,
+        2697067846.281904
+      ],
+      "closedDD": [
+        47.4905706493113,
+        49.68891348117851
+      ],
+      "mcDDAtLeast60Pct": [
+        [
+          30.9,
+          20.6
+        ],
+        [
+          43.5,
+          36
+        ]
+      ]
+    },
+    "expandedPairTrainRank1": {
+      "models": [
+        [
+          1,
+          8,
+          50,
+          "sweep",
+          "expansion",
+          1.5,
+          4,
+          12
+        ],
+        [
+          1,
+          15,
+          50,
+          "sweep",
+          "compression",
+          0.75,
+          4,
+          36
+        ]
+      ],
+      "risk": 0.05,
+      "guard": 0.75,
+      "earlyUSD": [
+        503.5161524657933,
+        350.24092958819284
+      ],
+      "earlyExcursionDDProxy": [
+        38.57369802707456,
+        42.66236748973756
+      ],
+      "validation2016_2018USD": [
+        81.09,
+        67.86
+      ],
+      "endingUSD": [
+        12526323858.063269,
+        4098863562.251131
+      ],
+      "closedDD": [
+        47.505815254623364,
+        49.736029834597396
+      ],
+      "mcDDAtLeast60Pct": [
+        [
+          36.7,
+          28.3
+        ],
+        [
+          50.2,
+          43.7
+        ]
+      ]
+    },
+    "expandedPairTrainRank3": {
+      "models": [
+        [
+          1,
+          8,
+          30,
+          "sweep",
+          "expansion",
+          1.5,
+          4,
+          12
+        ],
+        [
+          1,
+          15,
+          50,
+          "sweep",
+          "compression",
+          0.75,
+          4,
+          36
+        ]
+      ],
+      "risk": 0.05,
+      "guard": 0.75,
+      "earlyUSD": [
+        567.58750790583,
+        308.1024237137342
+      ],
+      "earlyExcursionDDProxy": [
+        37.39403041078955,
+        40.95138895724739
+      ],
+      "validation2016_2018USD": [
+        86.08,
+        74.62
+      ],
+      "endingUSD": [
+        12628762293.70689,
+        4129144214.447441
+      ],
+      "closedDD": [
+        47.503530973273676,
+        49.742661019771525
+      ],
+      "mcDDAtLeast60Pct": [
+        [
+          37.1,
+          28
+        ],
+        [
+          50.7,
+          43.3
+        ]
+      ]
+    },
+    "monthlyCausal": {
+      "windowDays": 180,
+      "selectedModels": 1,
+      "minClosedShadowTrades": 8,
+      "risk": 0.02,
+      "guard": 0.5,
+      "modulesUsed": 33,
+      "earlyUSD": [
+        164.91833964457754,
+        133.825275877074
+      ],
+      "earlyExcursionDDProxy": [
+        37.94742678867108,
+        39.04573462335369
+      ],
+      "endingUSD": [
+        6077049259.768828,
+        2087620042.0240047
+      ],
+      "closedDD": [
+        47.487613539888386,
+        49.70688903718441
+      ],
+      "mcDDAtLeast60Pct": [
+        [
+          29.5,
+          19.4
+        ],
+        [
+          39.8,
+          32.8
+        ]
+      ]
+    }
+  },
+  "hashes": {
+    "r28_bootstrap_rebuild.py": "30cf1afc31d3e6dcbff150be2f7a0ba95abb1fc1628ecfb6b6e5acfb62dd4d13",
+    "r28_bootstrap_expand.py": "11a7ba849ce22421bfff4a82a8361c1492df1ed1ea051ed03d5b1c2d93d396e4",
+    "r28_walkforward.py": "36394568bc010625db4c4e13ccec29ecf5a134d9f27e6d4ba9e695f82d648228",
+    "R28_BOOTSTRAP_REBUILD_RESULTS.json": "cb76fdfc18af325986bd546e9052f1c243729a2c288ec888223d06f53d9e0a58",
+    "R28_BOOTSTRAP_EXPANDED_RESULTS.json": "e6c4691288e0d083fb288d8c6b4e87dd19d9a6bc44dd166b013ab17d2901a958",
+    "R28_WALKFORWARD_RESULTS.json": "970f1f238715e91ad2242f26c04e2d8b92f0cc8967bca507472617fd6a2badcf",
+    "R28_REBUILD_RESEARCH_20261129.zip": "4f9435b4ec041458cb5c6e9bc09a9269e9b1e2d4eeac35bb35c048e6dd7eedd3"
+  },
+  "archiveLocation": "Research archive exported to conversation, not uploaded to GitHub in this commit. This commit contains only the evidence summary and hash manifest.",
+  "limitations": [
+    "Missing original R28 model 23, full signal generator and growth kernel; reconstructed signal definitions are approximate.",
+    "H4 OHLC conservative stop-first, excursion proxy not actual floating equity DD; late R9 uses fixed ledger scaling rather than native C# order execution.",
+    "Early expansion winners lost money in 2016–2018 standalone holdout. Monthly selection is causal at trade time but hyperparameters ranked in-sample.",
+    "Monte Carlo block resampling of closed daily returns, 1000 paths per block size, not native orders.",
+    "Original R28 balanced seed USD3450.13 and 1000 trillion target not reproduced. No LIVE changes."
+  ]
+}
