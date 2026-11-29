@@ -1,0 +1,431 @@
+{
+  "classification": "CAUSAL_ADAPTIVE_SEED_M1_SCREEN_NOT_NATIVE",
+  "method": "virtual cost1/2 outcomes strictly after exits; trailing side-specific LCB, max score per time; training 2012-15, untouched 2016-18 selection; 2019+ historical retest; proxy DD",
+  "prefix_checks": [
+    {
+      "symbol": 0,
+      "signals": 114273,
+      "passed": true
+    },
+    {
+      "symbol": 1,
+      "signals": 106638,
+      "passed": true
+    }
+  ],
+  "configurations": 216,
+  "finalists": [
+    {
+      "look": 180,
+      "li": 1,
+      "nmin": 40,
+      "edge": 0.15,
+      "risk": 0.04,
+      "daily": 2,
+      "train": [
+        {
+          "balance": 104.52944474273608,
+          "dd_proxy_pct": 40.967438689941424,
+          "baskets": 70,
+          "win_pct": 44.285714285714285,
+          "pf": 1.033777692633812,
+          "unaffordable": 148,
+          "days_to125": 17.32638888888889,
+          "minimum_cash": 81.93490871857111
+        },
+        {
+          "balance": 107.62749318783642,
+          "dd_proxy_pct": 39.83769106930903,
+          "baskets": 69,
+          "win_pct": 40.57971014492754,
+          "pf": 1.0602461730006756,
+          "unaffordable": 149,
+          "days_to125": 17.32638888888889,
+          "minimum_cash": 84.41945669635447
+        }
+      ],
+      "rank_score": 104.52944474273608,
+      "holdout": [
+        {
+          "balance": 88.43738294712824,
+          "dd_proxy_pct": 21.027789324251845,
+          "baskets": 41,
+          "win_pct": 36.58536585365854,
+          "pf": 0.8286913533982678,
+          "unaffordable": 2,
+          "days_to125": -1.0,
+          "minimum_cash": 82.02755861013547
+        },
+        {
+          "balance": 83.79681447264129,
+          "dd_proxy_pct": 22.5338828608431,
+          "baskets": 41,
+          "win_pct": 36.58536585365854,
+          "pf": 0.750997585441847,
+          "unaffordable": 2,
+          "days_to125": -1.0,
+          "minimum_cash": 80.51339182709896
+        }
+      ],
+      "phase_a": [
+        {
+          "balance": 91.29544062610546,
+          "dd_proxy_pct": 40.967438689941424,
+          "baskets": 111,
+          "win_pct": 41.44144144144144,
+          "pf": 0.9573930734913754,
+          "unaffordable": 150,
+          "days_to125": 17.32638888888889,
+          "minimum_cash": 81.93490871857111
+        },
+        {
+          "balance": 91.74584846922697,
+          "dd_proxy_pct": 39.83769106930903,
+          "baskets": 110,
+          "win_pct": 39.09090909090909,
+          "pf": 0.9580921355694599,
+          "unaffordable": 151,
+          "days_to125": 17.32638888888889,
+          "minimum_cash": 84.41945669635447
+        }
+      ],
+      "full_seed_only": [
+        {
+          "balance": 64.42155509377942,
+          "dd_proxy_pct": 55.63023839592633,
+          "baskets": 143,
+          "win_pct": 38.46153846153846,
+          "pf": 0.85901163549457,
+          "unaffordable": 421,
+          "days_to125": 17.32638888888889,
+          "minimum_cash": 61.813472001525355
+        },
+        {
+          "balance": 67.5366215508272,
+          "dd_proxy_pct": 53.79182590063252,
+          "baskets": 140,
+          "win_pct": 37.142857142857146,
+          "pf": 0.8652676734710842,
+          "unaffordable": 429,
+          "days_to125": 17.32638888888889,
+          "minimum_cash": 65.08546348816441
+        }
+      ],
+      "base": 1000,
+      "signals": 755,
+      "tape_sha256": {
+        "0": "dadace4272520e17a5087d4db0e4f21ddd05dea8ce8da74bec40f0948e58c6a0",
+        "1": "15fb07667d627f558bc977483a6a68e13123f2de9c13b087b5a01356bde4ef7e"
+      }
+    },
+    {
+      "look": 365,
+      "li": 2,
+      "nmin": 40,
+      "edge": 0.15,
+      "risk": 0.03,
+      "daily": 4,
+      "train": [
+        {
+          "balance": 106.27839275947886,
+          "dd_proxy_pct": 36.60265213296411,
+          "baskets": 69,
+          "win_pct": 31.884057971014492,
+          "pf": 1.0452860205252388,
+          "unaffordable": 9,
+          "days_to125": 17.32638888888889,
+          "minimum_cash": 94.45964510160904
+        },
+        {
+          "balance": 100.69087644173251,
+          "dd_proxy_pct": 35.47930847357018,
+          "baskets": 66,
+          "win_pct": 28.78787878787879,
+          "pf": 1.0054413944500447,
+          "unaffordable": 12,
+          "days_to125": 17.32638888888889,
+          "minimum_cash": 96.2111686150066
+        }
+      ],
+      "rank_score": 100.69087644173251,
+      "holdout": [
+        {
+          "balance": 95.13978000145438,
+          "dd_proxy_pct": 6.426566424806701,
+          "baskets": 4,
+          "win_pct": 25.0,
+          "pf": 0.04826768082340692,
+          "unaffordable": 4,
+          "days_to125": -1.0,
+          "minimum_cash": 95.13978000145438
+        },
+        {
+          "balance": 94.81594272256659,
+          "dd_proxy_pct": 6.684414419499141,
+          "baskets": 4,
+          "win_pct": 25.0,
+          "pf": 0.03048005612629636,
+          "unaffordable": 4,
+          "days_to125": -1.0,
+          "minimum_cash": 94.81594272256659
+        }
+      ],
+      "phase_a": [
+        {
+          "balance": 101.41817276093325,
+          "dd_proxy_pct": 37.24244635083852,
+          "baskets": 73,
+          "win_pct": 31.506849315068493,
+          "pf": 1.0098658681479358,
+          "unaffordable": 13,
+          "days_to125": 17.32638888888889,
+          "minimum_cash": 94.45964510160904
+        },
+        {
+          "balance": 95.5068191642991,
+          "dd_proxy_pct": 36.392703960685594,
+          "baskets": 70,
+          "win_pct": 28.571428571428573,
+          "pf": 0.9660414889864074,
+          "unaffordable": 16,
+          "days_to125": 17.32638888888889,
+          "minimum_cash": 95.5068191642991
+        }
+      ],
+      "full_seed_only": [
+        {
+          "balance": 96.41820632170771,
+          "dd_proxy_pct": 40.335584677277595,
+          "baskets": 80,
+          "win_pct": 32.5,
+          "pf": 0.9764061157365598,
+          "unaffordable": 30,
+          "days_to125": 17.32638888888889,
+          "minimum_cash": 94.45964510160904
+        },
+        {
+          "balance": 92.78024259316715,
+          "dd_proxy_pct": 39.14965728962782,
+          "baskets": 76,
+          "win_pct": 30.263157894736842,
+          "pf": 0.9475956826375194,
+          "unaffordable": 34,
+          "days_to125": 17.32638888888889,
+          "minimum_cash": 91.68283885983365
+        }
+      ],
+      "base": 1001,
+      "signals": 247,
+      "tape_sha256": {
+        "0": "963c03c516a55b5d65092f107881c9f27bc55d0c73a95c209a5312af6366acdb",
+        "1": "4e3956a3ca85550ec48c3300b9774c764dd0ba87d8d509e3c23404318e69d5c0"
+      }
+    },
+    {
+      "look": 180,
+      "li": 1,
+      "nmin": 20,
+      "edge": 0.15,
+      "risk": 0.02,
+      "daily": 2,
+      "train": [
+        {
+          "balance": 100.20570124438498,
+          "dd_proxy_pct": 18.754440000170437,
+          "baskets": 51,
+          "win_pct": 31.372549019607842,
+          "pf": 1.0037510362890358,
+          "unaffordable": 276,
+          "days_to125": -1.0,
+          "minimum_cash": 89.1072641138626
+        },
+        {
+          "balance": 94.42064862709722,
+          "dd_proxy_pct": 17.635389962585624,
+          "baskets": 48,
+          "win_pct": 31.25,
+          "pf": 0.8853083332785764,
+          "unaffordable": 290,
+          "days_to125": -1.0,
+          "minimum_cash": 89.32664396043018
+        }
+      ],
+      "rank_score": 94.42064862709722,
+      "holdout": [
+        {
+          "balance": 102.32694792300997,
+          "dd_proxy_pct": 8.353710443305484,
+          "baskets": 36,
+          "win_pct": 36.111111111111114,
+          "pf": 1.073789438229582,
+          "unaffordable": 47,
+          "days_to125": -1.0,
+          "minimum_cash": 99.74621246666653
+        },
+        {
+          "balance": 98.33815583645922,
+          "dd_proxy_pct": 10.105780308157042,
+          "baskets": 36,
+          "win_pct": 36.111111111111114,
+          "pf": 0.9458977905927944,
+          "unaffordable": 47,
+          "days_to125": -1.0,
+          "minimum_cash": 98.33815583645922
+        }
+      ],
+      "phase_a": [
+        {
+          "balance": 102.53264916739495,
+          "dd_proxy_pct": 18.754440000170437,
+          "baskets": 87,
+          "win_pct": 33.333333333333336,
+          "pf": 1.0293220680813144,
+          "unaffordable": 323,
+          "days_to125": -1.0,
+          "minimum_cash": 89.1072641138626
+        },
+        {
+          "balance": 96.71191662590972,
+          "dd_proxy_pct": 17.635389962585624,
+          "baskets": 82,
+          "win_pct": 34.146341463414636,
+          "pf": 0.9563973472272307,
+          "unaffordable": 339,
+          "days_to125": -1.0,
+          "minimum_cash": 89.32664396043018
+        }
+      ],
+      "full_seed_only": [
+        {
+          "balance": 86.18778048560253,
+          "dd_proxy_pct": 25.634607905936225,
+          "baskets": 119,
+          "win_pct": 31.092436974789916,
+          "pf": 0.8789015495653197,
+          "unaffordable": 695,
+          "days_to125": -1.0,
+          "minimum_cash": 86.03387699334885
+        },
+        {
+          "balance": 85.54835796537775,
+          "dd_proxy_pct": 20.38835168763401,
+          "baskets": 109,
+          "win_pct": 32.11009174311926,
+          "pf": 0.8515477303339198,
+          "unaffordable": 715,
+          "days_to125": -1.0,
+          "minimum_cash": 85.54835796537775
+        }
+      ],
+      "base": 1002,
+      "signals": 1078,
+      "tape_sha256": {
+        "0": "7836e62c13755b089b2a736186a564c78d47bd15d82a55d535d9fb2ddbfd58f1",
+        "1": "d8f62f0ce60950b68ded93d04206207a007450ae8f9e0616f525007f4cc6df5f"
+      }
+    },
+    {
+      "look": 365,
+      "li": 2,
+      "nmin": 20,
+      "edge": 0.15,
+      "risk": 0.02,
+      "daily": 4,
+      "train": [
+        {
+          "balance": 93.2110477894279,
+          "dd_proxy_pct": 25.15439198933954,
+          "baskets": 69,
+          "win_pct": 28.985507246376812,
+          "pf": 0.9113653435776795,
+          "unaffordable": 112,
+          "days_to125": -1.0,
+          "minimum_cash": 85.06977630454298
+        },
+        {
+          "balance": 84.88627215856236,
+          "dd_proxy_pct": 27.403155222381937,
+          "baskets": 66,
+          "win_pct": 27.272727272727273,
+          "pf": 0.7926824254828142,
+          "unaffordable": 126,
+          "days_to125": -1.0,
+          "minimum_cash": 84.88627215856236
+        }
+      ],
+      "rank_score": 84.88627215856236,
+      "holdout": [
+        {
+          "balance": 100.0,
+          "dd_proxy_pct": 0.0,
+          "baskets": 0,
+          "win_pct": 0.0,
+          "pf": null,
+          "unaffordable": 10,
+          "days_to125": -1.0,
+          "minimum_cash": 100.0
+        },
+        {
+          "balance": 100.0,
+          "dd_proxy_pct": 0.0,
+          "baskets": 0,
+          "win_pct": 0.0,
+          "pf": null,
+          "unaffordable": 10,
+          "days_to125": -1.0,
+          "minimum_cash": 100.0
+        }
+      ],
+      "phase_a": [
+        {
+          "balance": 93.2110477894279,
+          "dd_proxy_pct": 25.15439198933954,
+          "baskets": 69,
+          "win_pct": 28.985507246376812,
+          "pf": 0.9113653435776795,
+          "unaffordable": 122,
+          "days_to125": -1.0,
+          "minimum_cash": 85.06977630454298
+        },
+        {
+          "balance": 84.88627215856236,
+          "dd_proxy_pct": 27.403155222381937,
+          "baskets": 66,
+          "win_pct": 27.272727272727273,
+          "pf": 0.7926824254828142,
+          "unaffordable": 136,
+          "days_to125": -1.0,
+          "minimum_cash": 84.88627215856236
+        }
+      ],
+      "full_seed_only": [
+        {
+          "balance": 92.68428746117125,
+          "dd_proxy_pct": 25.173156872962267,
+          "baskets": 73,
+          "win_pct": 30.136986301369863,
+          "pf": 0.9062376772562981,
+          "unaffordable": 142,
+          "days_to125": -1.0,
+          "minimum_cash": 85.06977630454298
+        },
+        {
+          "balance": 83.66480913252909,
+          "dd_proxy_pct": 29.053482971426913,
+          "baskets": 69,
+          "win_pct": 27.536231884057973,
+          "pf": 0.780692312805113,
+          "unaffordable": 157,
+          "days_to125": -1.0,
+          "minimum_cash": 83.30234313252899
+        }
+      ],
+      "base": 1003,
+      "signals": 398,
+      "tape_sha256": {
+        "0": "e0d02d090aa6d2fdd4ed0b0746076548bc4d0189e2793068a832a50a020bf385",
+        "1": "0a8638ff608e70cf74d2f06b377ea752286e6caee2fbbb54076e90ed9e1bf96a"
+      }
+    }
+  ]
+}
