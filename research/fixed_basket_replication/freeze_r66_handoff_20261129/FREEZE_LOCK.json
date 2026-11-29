@@ -1,0 +1,150 @@
+{
+  "freezeId": "RIZAN_R66_R9_R28_CONDITIONAL_FREEZE_20261129",
+  "status": "FROZEN_RESEARCH_ONLY_NATIVE_BLOCKED",
+  "parent": "1e45162a0d272a2400845ed72386b5f4c5d1b6ad",
+  "scope": "2019-2026-10-09 conditional fixed-ledger handoff; not continuous R66 from 2012",
+  "sources": {
+    "archive": {
+      "name": "RIZAN_BTC2325_REPLAY_REPRODUCIBLE_2019_2026.zip",
+      "sha256": "c82e2d7688461669dc6ff2932ab3b1022e3ce7e33d2a2a8ea52aa417f8ffc01f"
+    },
+    "engine": {
+      "path": "r66_handoff_sensitivity.py",
+      "blob": "153e232c50b6e2f67f7032857c9f3719eff3090c",
+      "sha256": "9fc6fc3af866a9830e8a48b28e309b005bc5d474400744b6c46dbd30fe0e0575"
+    },
+    "screen": {
+      "path": "freeze_dd_screen.py",
+      "blob": "e0942391e8b8a0a3c96c0a6cb8bfedb8d7fc08fd",
+      "sha256": "ad1719734d89b38a6be91240dc2d242bbaef73ae69b345adb59fc89f913e6d67"
+    }
+  },
+  "handoff": {
+    "assumedUSD": 1864411.39,
+    "assumedDrawdown": [
+      0,
+      0.2,
+      0.4
+    ],
+    "originalR66Verified": false
+  },
+  "unchangedBaselineProfiles": [
+    "R9_DEFENSIVE",
+    "R9_BALANCED",
+    "R9_GROWTH",
+    "R9_AGGRESSIVE",
+    "R28_PARTIAL",
+    "R21_PARTIAL"
+  ],
+  "guardOrder": [
+    "closedDDThreshold1",
+    "closedDDThreshold2",
+    "sizeFactor1",
+    "sizeFactor2"
+  ],
+  "lockedChallengers": [
+    {
+      "id": "R21_PARTIAL_GUARD70",
+      "base": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "normalUSD": 92131490701401,
+      "cost2USD": 29072818628540,
+      "worstUSD": 22966277459557.273,
+      "worstClosedDDPct": 47.63427205681352,
+      "worstMC60BreachPct": 46.5
+    },
+    {
+      "id": "R28_PARTIAL_GUARD70",
+      "base": "R28_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "normalUSD": 64014445030256,
+      "cost2USD": 20430305428574,
+      "worstUSD": 14622225368178.89,
+      "worstClosedDDPct": 47.597657330565944,
+      "worstMC60BreachPct": 41.9
+    },
+    {
+      "id": "R9_DEFENSIVE_GUARD55",
+      "base": "R9_DEFENSIVE",
+      "scale": 0.55,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "normalUSD": 211718305104,
+      "cost2USD": 179674826955,
+      "worstUSD": 105475322383.63205,
+      "worstClosedDDPct": 40.76958687665765,
+      "worstMC60BreachPct": 2.1
+    },
+    {
+      "id": "R9_DEFENSIVE_GUARD40",
+      "base": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "normalUSD": 15942925902,
+      "cost2USD": 15065577483,
+      "worstUSD": 9776315491.098507,
+      "worstClosedDDPct": 40.559967815270916,
+      "worstMC60BreachPct": 0.1
+    }
+  ],
+  "evaluation": {
+    "configurations": 120,
+    "historicalFixedLedgerRuns": 720,
+    "eligibleWorstClosedDDUnder50": 98,
+    "mcSelected": 6,
+    "mcPaths": 72000,
+    "blocksCalendarDays": [
+      20,
+      60
+    ],
+    "receiptSHA256": "a611668582799bd30097c233b27b33668eb77f7051f0627b75b7f8f274ac59f9",
+    "receiptLocation": "Local conversation artifact R66_DD_FREEZE_SCREEN_20261129.json; rerun scripts to regenerate. Summary committed here.",
+    "normalAndCost2BalancesAtHandoffDD0": true,
+    "limitations": [
+      "Historical in-sample fixed-ledger return rescaling, not native order admission.",
+      "Monte Carlo resamples realized daily returns; inherited peak not included in Monte Carlo.",
+      "R28 and R21 missing add-ons, source kernel and tapes; parameter subsets only."
+    ]
+  },
+  "nativePreflight": {
+    "executedFinancialReplays": 0,
+    "reason": [
+      "R66 original source, rules, configuration and ledger unavailable",
+      "R28 original growth kernel and full signal tapes unavailable",
+      "No .NET SDK/runtime or C# compiler found in current execution container"
+    ],
+    "required": [
+      "Recover exact R66 source and data; reconcile 2012-2018 from USD100.",
+      "Recover all R28/R9 strategy implementation and inputs; port to C# without substituting fixed PnL.",
+      "Compile and run isolated native replay A1/B1/A2/B2 for 2012-2026 with one wallet, leverage 1:200, no deposits/resets, lot/margin/stop-out/fees and floating equity.",
+      "Record per-year balances, fills, margin, drawdown, and Monte Carlo receipts. No LIVE until independently validated."
+    ],
+    "targetFloatingDDPctExclusive": 60,
+    "targetUSD": 1000000000000000
+  },
+  "liveChanges": false,
+  "algoBuilt": false,
+  "nativeReplayExecuted": false,
+  "floatingDD": null
+}
