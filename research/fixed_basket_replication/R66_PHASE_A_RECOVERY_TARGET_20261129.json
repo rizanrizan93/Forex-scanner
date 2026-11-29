@@ -1,0 +1,30 @@
+{
+  "status": "HISTORICAL_REPORT_ONLY_SOURCE_NOT_RECOVERED",
+  "candidate": "R66 Adaptive Regime Engine Phase A",
+  "reportedDate": "2026-11-28",
+  "reportedBenchmark": {
+    "period": "2012-2018",
+    "initialUSD": 100,
+    "endingUSD": 1864411.39,
+    "equityDDProxyPct": 42.76,
+    "trades": 1116,
+    "method": "M1 OHLC"
+  },
+  "provenance": "Prior conversation report; no independently recovered ledger, source, configuration or receipt. Not a new replay.",
+  "search": {
+    "githubBranchR66R67": "no matching branch",
+    "githubCommitR66R67": "no matches",
+    "githubDefaultCode": "no matches",
+    "libraryRecent": "no matching R66 archive located"
+  },
+  "priority": "Recover exact R66 source/config/data/ledger before hybridizing; preserve historical target, do not fabricate entry rules or handoff capital.",
+  "acceptance": [
+    "Re-execute Phase A from USD100 with original sizing and causal signals, no resets or deposits",
+    "Reconcile balance, trades, annual balances and DD against original receipt",
+    "Continuous shared wallet to 2026, no artificial capital at handoff",
+    "Test normal and doubled costs with documented volume, margin, stop-out and execution assumptions",
+    "Native C# replay and Monte Carlo; actual floating DD must be below 60% before research promotion"
+  ],
+  "liveChanges": false,
+  "newFinancialReplay": false
+}
