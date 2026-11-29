@@ -1,0 +1,12 @@
+{
+  "base": 3003,
+  "source_base": 2003,
+  "tf": 60,
+  "family": "compress_break32",
+  "trend_mask": 2,
+  "signals": 531,
+  "prefix_exact": 271,
+  "sha256": "f85d51a3d5a86b0fa731f3d94b28e9f50715c0b9a7863259d2a3afdcc2985a58",
+  "handoff": 250,
+  "selection": "Post-hoc handoff after inspecting Phase A. Not independent holdout."
+}

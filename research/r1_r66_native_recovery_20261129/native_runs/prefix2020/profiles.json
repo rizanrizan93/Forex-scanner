@@ -1,0 +1,30 @@
+[
+  {
+    "Id": "NATIVE_PREFIX2020_R8",
+    "Mode": "off",
+    "Year": 2012,
+    "EndYear": 2020,
+    "Seed": {
+      "Base": 31,
+      "Sl": 2,
+      "Tp": 3,
+      "Hold": 3,
+      "Trend": 2,
+      "Session": 0,
+      "Risk": 3,
+      "Universe": 1,
+      "Day": 1,
+      "Threshold": 3,
+      "Direction": 2,
+      "SeedOnly": false,
+      "HandoffEquity": 125
+    },
+    "GrowthRisk": 8,
+    "EarlyMask": 7,
+    "EarlyThreshold": 1000,
+    "XauRisk": 0.9,
+    "EurRisk": 0.6,
+    "BtcBatchOrders": 16,
+    "BtcBatchRisk": 0.015
+  }
+]
