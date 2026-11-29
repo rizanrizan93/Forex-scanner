@@ -1,0 +1,37 @@
+[
+  {
+    "Id": "WIDE_7001_HANDOFF1250_R12_FULL",
+    "Mode": "off",
+    "Year": 2012,
+    "EndYear": 2026,
+    "Seed": {
+      "Base": 7001,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Trend": 0,
+      "Session": 0,
+      "Risk": 3,
+      "Universe": 2,
+      "Day": 1,
+      "Threshold": 3,
+      "Direction": 0,
+      "SeedOnly": false,
+      "HandoffEquity": 1250
+    },
+    "GrowthRisk": 12,
+    "EarlyMask": 5,
+    "EarlyThreshold": 1000,
+    "XauRisk": 1.25,
+    "EurRisk": 0.65,
+    "BtcBatchOrders": 16,
+    "BtcBatchRisk": 0.015,
+    "BtcBuyTarget": 18,
+    "BtcBuyHours": 72,
+    "EarlyRiskMask": 7,
+    "EarlyRiskLook": 6,
+    "EarlyRiskThreshold": 0.5,
+    "EarlyRiskFactor": 0.6,
+    "EarlyRiskLimit": 1000000000.0
+  }
+]
