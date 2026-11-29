@@ -1,0 +1,43 @@
+name: RIZAN research-only offline native build
+on:
+  pull_request:
+    branches: ['research/r1-r66-retest-20261129']
+    paths: ['.github/workflows/r1-r66-native-runtime-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Verify source and publish self-contained engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=research/fixed_basket_replication/native_baseline
+          test "$(git rev-parse HEAD:$p/original/native_replay)" = e8aa88fc892411818cd7cc7b59c09139671d8173
+          test "$(git rev-parse HEAD:$p/original/source)" = ac90373598cd758d508b87d209def40f7521a022
+          test "$(git hash-object "$p/native_v8_from_verified_original.patch")" = 6bd8efa56393512430f563da4b541a7e0f10cc5a
+          work="$(mktemp -d)"
+          cp -a "$p/original/." "$work/"
+          patch --batch --forward -d "$work" -p1 < "$p/native_v8_from_verified_original.patch"
+          dotnet publish "$work/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o offline-build
+          chmod +x offline-build/NovemberReplay
+          offline-build/NovemberReplay --early-risk-selftest
+          (cd offline-build; sha256sum * > ../SHA256SUMS)
+          mv SHA256SUMS offline-build/
+          printf '%s\n' '{"classification":"SELF_CONTAINED_NATIVE_BUILD_ONLY","historicalReplayExecuted":false,"noPrivateData":true,"liveApproved":false}' > offline-build/STATUS.json
+          tar -czf offline-build-linux-x64.tar.gz offline-build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rizan-offline-native-build-linux-x64
+          path: offline-build-linux-x64.tar.gz
+          if-no-files-found: error
+          retention-days: 7
