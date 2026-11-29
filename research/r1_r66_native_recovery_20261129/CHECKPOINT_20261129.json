@@ -1,0 +1,40 @@
+{
+  "status": "RESEARCH_NOT_PROMOTED",
+  "cutoff": "2026-11-13T03:00:00Z",
+  "source_baseline": "V8 native frozen; R66 original exact phase-A source not recovered",
+  "initial_usd": 100,
+  "full_native_completed": 8,
+  "phase_a_completed": 20,
+  "prefix_native_runs": 1,
+  "prefix_completed_trades_exact": 492,
+  "full_best_normal": {
+    "profile": "NATIVE_FULL_CORE2012_R8",
+    "balance": 676980778.558228,
+    "floating_dd_pct": 59.71600374653707,
+    "filled_baskets": 1277,
+    "mean_baskets_month": 7.134078212290503
+  },
+  "full_best_stress": {
+    "profile": "NATIVE_FULL_CORE2012_R8",
+    "cost_multiplier": 2,
+    "balance": 149713965.07526731,
+    "floating_dd_pct": 62.20449830905414,
+    "filled_baskets": 1211,
+    "mean_baskets_month": 6.76536312849162
+  },
+  "smc_phase_a": {
+    "profile": "NATIVE_SMC_PHASE_A_2003",
+    "cost1_balance": 233.62,
+    "cost1_dd_pct": 28.12,
+    "cost2_balance": 194.7265000000757,
+    "cost2_dd_pct": 28.186939324918903
+  },
+  "target": {
+    "balance": 10000000000,
+    "dd_strictly_below": 60,
+    "monthly_mean": 15,
+    "passed": false
+  },
+  "ledger_archive_sha256": "dffbbd589c6ca6d34922f52da5b2c78e45bd97ede5f58862c3c1180338a3bfc3",
+  "note": "Synthetic intrabar M1 native replay; block-bootstrap MC uses daily realized cash returns, not native floating risk; not LIVE or independent out-of-sample. Cost2 scales modeled costs, spread stress multiplier remains 1. Pending paired SMC250/R12 guard run excluded."
+}

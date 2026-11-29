@@ -1,0 +1,26 @@
+{
+  "xau_2012_2026.csv": {
+    "source_sha256": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+    "prefix_sha256": "78bacc6f6f076a9b51c6a8aea1399fb25e92de29433825c6fd981c8ab831d943",
+    "rows": 3238453,
+    "future_rows_removed": true
+  },
+  "eur_2012_2026.csv": {
+    "source_sha256": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+    "prefix_sha256": "795d1e7560dc82f28502eaac791c07cd081ede191e0b5aa61ac037334d20fd9d",
+    "rows": 3404373,
+    "future_rows_removed": true
+  },
+  "BTCUSD_M1.csv": {
+    "source_sha256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51",
+    "prefix_sha256": "7721c3ba7bf628ace7cb475bd34d33e7fe989a636922a1827cb4c11884678c84",
+    "rows": 1052640,
+    "future_rows_removed": true
+  },
+  "base31_symbol0.bin": {
+    "source_sha256": "d80a20f47b6d40c3bbf12d00490b453075b59f6e093f749382f72261d7448311",
+    "prefix_sha256": "e9727033bd5bedf783b67c97b0f6ebd852f48e81d50f761fc83e4788caa83bfe",
+    "rows": 960,
+    "future_rows_removed": true
+  }
+}

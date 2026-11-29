@@ -1,0 +1,11 @@
+{
+  "classification": "ACTUAL_NATIVE_CSHARP",
+  "balance": 1134326932.9466522,
+  "floating_dd_pct": 57.4205279501088,
+  "baskets": 1198,
+  "monthly_mean": 6.692737430167598,
+  "orders": 138993,
+  "initial": 100,
+  "receipt_sha256": "d32217e1b61e26760ade79c69655bc22a359ca8cb383e078d2b21df0e84fb270",
+  "status": "NOT_PROMOTED_PENDING_COST2_AND_TARGET_MISS"
+}

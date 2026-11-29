@@ -1,0 +1,477 @@
+{
+  "classification": "M1_ENSEMBLE_SCREEN_NOT_NATIVE",
+  "selection": "rank families and ensemble hyperparameters solely on 2012-15 training, historical 2016-18 validation reused in prior experiments; no independent OOS",
+  "configurations": 864,
+  "training_eligible": 107,
+  "training_eligible_frequency": 3,
+  "finalists": [
+    {
+      "vi": 2,
+      "metric": "frequency",
+      "mode": "xau",
+      "count": 8,
+      "risk": 0.03,
+      "daily": 2,
+      "train": [
+        {
+          "balance": 420.34259698465917,
+          "dd_proxy_pct": 45.22547418504873,
+          "baskets": 949,
+          "win_pct": 42.14963119072708,
+          "pf": 1.0969847627217981,
+          "unaffordable": 573,
+          "days_to125": 73.44166666666666,
+          "minimum_cash": 94.28502163676353
+        },
+        {
+          "balance": 208.02807448277244,
+          "dd_proxy_pct": 49.869335022492535,
+          "baskets": 818,
+          "win_pct": 40.95354523227384,
+          "pf": 1.0557833654641484,
+          "unaffordable": 811,
+          "days_to125": 73.44166666666666,
+          "minimum_cash": 96.54043902033565
+        }
+      ],
+      "score": 208.02807448277244,
+      "freq": true,
+      "modules": [
+        [
+          1,
+          2,
+          60,
+          "displace16",
+          0
+        ],
+        [
+          1,
+          2,
+          30,
+          "ny_sweep",
+          4
+        ],
+        [
+          1,
+          2,
+          15,
+          "compress_break32",
+          4
+        ],
+        [
+          1,
+          2,
+          30,
+          "prevday_sweep",
+          4
+        ],
+        [
+          1,
+          2,
+          30,
+          "asia_break",
+          2
+        ],
+        [
+          1,
+          2,
+          30,
+          "displace32",
+          2
+        ],
+        [
+          1,
+          2,
+          60,
+          "ema_revert1.5",
+          2
+        ],
+        [
+          1,
+          2,
+          30,
+          "displace16",
+          2
+        ]
+      ],
+      "validation": [
+        {
+          "balance": 45.9113274715218,
+          "dd_proxy_pct": 60.030460754969205,
+          "baskets": 83,
+          "win_pct": 25.301204819277107,
+          "pf": 0.46927741844409326,
+          "unaffordable": 1015,
+          "days_to125": -1.0,
+          "minimum_cash": 45.9113274715218
+        },
+        {
+          "balance": 44.14954295897859,
+          "dd_proxy_pct": 60.17510190719857,
+          "baskets": 77,
+          "win_pct": 23.376623376623378,
+          "pf": 0.3685714419370634,
+          "unaffordable": 1485,
+          "days_to125": -1.0,
+          "minimum_cash": 43.82036145897834
+        }
+      ],
+      "phase_a": [
+        {
+          "balance": 247.61331412813695,
+          "dd_proxy_pct": 60.18079508650642,
+          "baskets": 1066,
+          "win_pct": 41.369606003752345,
+          "pf": 1.03854937902267,
+          "unaffordable": 582,
+          "days_to125": 73.44166666666666,
+          "minimum_cash": 94.28502163676353
+        },
+        {
+          "balance": 158.61874298871004,
+          "dd_proxy_pct": 60.56953911848784,
+          "baskets": 874,
+          "win_pct": 40.503432494279174,
+          "pf": 1.028228541037948,
+          "unaffordable": 856,
+          "days_to125": 73.44166666666666,
+          "minimum_cash": 96.54043902033565
+        }
+      ],
+      "base": 4000,
+      "tapes": {
+        "0": {
+          "signals": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "1": {
+          "signals": 4260,
+          "sha256": "927bb87bad9889ff981ca2b38a1f6b78e77e717578e3b168fd30ea9a345b385b"
+        }
+      }
+    },
+    {
+      "vi": 2,
+      "metric": "balance",
+      "mode": "xau",
+      "count": 4,
+      "risk": 0.03,
+      "daily": 4,
+      "train": [
+        {
+          "balance": 497.54121960730515,
+          "dd_proxy_pct": 50.13449446211127,
+          "baskets": 455,
+          "win_pct": 44.61538461538461,
+          "pf": 1.2545687961433987,
+          "unaffordable": 315,
+          "days_to125": 73.44166666666666,
+          "minimum_cash": 97.29719178457142
+        },
+        {
+          "balance": 421.9536090872393,
+          "dd_proxy_pct": 43.47626271786966,
+          "baskets": 428,
+          "win_pct": 44.1588785046729,
+          "pf": 1.2508179823847165,
+          "unaffordable": 351,
+          "days_to125": 73.44166666666666,
+          "minimum_cash": 96.54043902033565
+        }
+      ],
+      "score": 421.9536090872393,
+      "freq": false,
+      "modules": [
+        [
+          1,
+          2,
+          15,
+          "compress_break32",
+          6
+        ],
+        [
+          1,
+          2,
+          60,
+          "displace16",
+          0
+        ],
+        [
+          1,
+          2,
+          60,
+          "compress_break32",
+          2
+        ],
+        [
+          1,
+          2,
+          30,
+          "ny_sweep",
+          4
+        ]
+      ],
+      "validation": [
+        {
+          "balance": 64.26156977278201,
+          "dd_proxy_pct": 50.43153824404721,
+          "baskets": 170,
+          "win_pct": 34.705882352941174,
+          "pf": 0.8090847792844873,
+          "unaffordable": 601,
+          "days_to125": -1.0,
+          "minimum_cash": 57.490874216765974
+        },
+        {
+          "balance": 61.77911142870314,
+          "dd_proxy_pct": 49.01890106304203,
+          "baskets": 124,
+          "win_pct": 31.451612903225808,
+          "pf": 0.7235440342947297,
+          "unaffordable": 657,
+          "days_to125": -1.0,
+          "minimum_cash": 56.619621251462064
+        }
+      ],
+      "phase_a": [
+        {
+          "balance": 267.30039496176823,
+          "dd_proxy_pct": 60.20365496804345,
+          "baskets": 824,
+          "win_pct": 43.567961165048544,
+          "pf": 1.0484602359927673,
+          "unaffordable": 319,
+          "days_to125": 73.44166666666666,
+          "minimum_cash": 97.29719178457142
+        },
+        {
+          "balance": 196.39266884691372,
+          "dd_proxy_pct": 60.83804850675718,
+          "baskets": 779,
+          "win_pct": 42.36200256739409,
+          "pf": 1.037668568050412,
+          "unaffordable": 368,
+          "days_to125": 73.44166666666666,
+          "minimum_cash": 96.54043902033565
+        }
+      ],
+      "base": 4001,
+      "tapes": {
+        "0": {
+          "signals": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "1": {
+          "signals": 1804,
+          "sha256": "6b9a2545a28d54b9e9122afd819a904ac0cdc7d1e9f4a218b4d725a1262dcce0"
+        }
+      }
+    },
+    {
+      "vi": 2,
+      "metric": "balance",
+      "mode": "xau",
+      "count": 2,
+      "risk": 0.04,
+      "daily": 2,
+      "train": [
+        {
+          "balance": 337.89564161415444,
+          "dd_proxy_pct": 43.60451659502703,
+          "baskets": 367,
+          "win_pct": 42.50681198910082,
+          "pf": 1.2001643623327458,
+          "unaffordable": 197,
+          "days_to125": 65.43541666666667,
+          "minimum_cash": 99.78260992800455
+        },
+        {
+          "balance": 253.38875555907367,
+          "dd_proxy_pct": 51.053475941309955,
+          "baskets": 340,
+          "win_pct": 42.35294117647059,
+          "pf": 1.157171607926659,
+          "unaffordable": 232,
+          "days_to125": 73.44166666666666,
+          "minimum_cash": 98.57429615404682
+        }
+      ],
+      "score": 253.38875555907367,
+      "freq": false,
+      "modules": [
+        [
+          1,
+          2,
+          15,
+          "compress_break32",
+          6
+        ],
+        [
+          1,
+          2,
+          60,
+          "displace16",
+          0
+        ]
+      ],
+      "validation": [
+        {
+          "balance": 59.480987862736924,
+          "dd_proxy_pct": 56.5222321457606,
+          "baskets": 142,
+          "win_pct": 33.80281690140845,
+          "pf": 0.7778247302690833,
+          "unaffordable": 378,
+          "days_to125": -1.0,
+          "minimum_cash": 49.30620067397212
+        },
+        {
+          "balance": 45.721762660000586,
+          "dd_proxy_pct": 61.214961651389245,
+          "baskets": 89,
+          "win_pct": 31.46067415730337,
+          "pf": 0.5669999309636844,
+          "unaffordable": 239,
+          "days_to125": -1.0,
+          "minimum_cash": 45.721762660000586
+        }
+      ],
+      "phase_a": [
+        {
+          "balance": 165.73527234345113,
+          "dd_proxy_pct": 60.85760577952982,
+          "baskets": 622,
+          "win_pct": 42.443729903536976,
+          "pf": 1.030041422092511,
+          "unaffordable": 207,
+          "days_to125": 65.43541666666667,
+          "minimum_cash": 99.78260992800455
+        },
+        {
+          "balance": 123.39226690792944,
+          "dd_proxy_pct": 60.57333134026158,
+          "baskets": 497,
+          "win_pct": 42.25352112676056,
+          "pf": 1.0162771594736757,
+          "unaffordable": 256,
+          "days_to125": 73.44166666666666,
+          "minimum_cash": 98.57429615404682
+        }
+      ],
+      "base": 4002,
+      "tapes": {
+        "0": {
+          "signals": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "1": {
+          "signals": 1306,
+          "sha256": "b17c050319eaacad8501ac6e35278192836d5add4305975ed7c7c8e0f790c97c"
+        }
+      }
+    },
+    {
+      "vi": 2,
+      "metric": "quality",
+      "mode": "xau",
+      "count": 2,
+      "risk": 0.05,
+      "daily": 2,
+      "train": [
+        {
+          "balance": 364.86010772593085,
+          "dd_proxy_pct": 40.44558208986049,
+          "baskets": 199,
+          "win_pct": 44.72361809045226,
+          "pf": 1.28991525487432,
+          "unaffordable": 24,
+          "days_to125": 65.43541666666667,
+          "minimum_cash": 91.65360341425156
+        },
+        {
+          "balance": 232.66208946578885,
+          "dd_proxy_pct": 48.323298650997856,
+          "baskets": 186,
+          "win_pct": 44.086021505376344,
+          "pf": 1.1998484315663633,
+          "unaffordable": 39,
+          "days_to125": 73.44166666666666,
+          "minimum_cash": 85.58596303172997
+        }
+      ],
+      "score": 232.66208946578885,
+      "freq": false,
+      "modules": [
+        [
+          1,
+          2,
+          15,
+          "compress_break32",
+          6
+        ],
+        [
+          1,
+          2,
+          60,
+          "compress_break32",
+          2
+        ]
+      ],
+      "validation": [
+        {
+          "balance": 45.850421426741086,
+          "dd_proxy_pct": 60.7898823996435,
+          "baskets": 103,
+          "win_pct": 35.922330097087375,
+          "pf": 0.6674799132024658,
+          "unaffordable": 39,
+          "days_to125": -1.0,
+          "minimum_cash": 45.850421426741086
+        },
+        {
+          "balance": 46.82068293228382,
+          "dd_proxy_pct": 60.06033300423129,
+          "baskets": 73,
+          "win_pct": 32.87671232876713,
+          "pf": 0.5682156358071709,
+          "unaffordable": 29,
+          "days_to125": -1.0,
+          "minimum_cash": 46.82068293228382
+        }
+      ],
+      "phase_a": [
+        {
+          "balance": 189.80948209522137,
+          "dd_proxy_pct": 60.703870632213295,
+          "baskets": 409,
+          "win_pct": 42.54278728606357,
+          "pf": 1.038781553821106,
+          "unaffordable": 26,
+          "days_to125": 65.43541666666667,
+          "minimum_cash": 91.65360341425156
+        },
+        {
+          "balance": 120.4415912659517,
+          "dd_proxy_pct": 60.14502245103761,
+          "baskets": 275,
+          "win_pct": 42.18181818181818,
+          "pf": 1.0196272176595507,
+          "unaffordable": 44,
+          "days_to125": 73.44166666666666,
+          "minimum_cash": 85.58596303172997
+        }
+      ],
+      "base": 4003,
+      "tapes": {
+        "0": {
+          "signals": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "1": {
+          "signals": 602,
+          "sha256": "edfd5ff5626f15a53db6e93ffcbc9e8ad4d7e818f3fffdb68421d267d09ab7aa"
+        }
+      }
+    }
+  ]
+}

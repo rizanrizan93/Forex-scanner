@@ -1,0 +1,12 @@
+{
+  "classification": "ACTUAL_NATIVE_PREFIX_LEDGER_TEST",
+  "comparison_exclusive": "2020-12-01T00:00:00Z",
+  "full_receipt_sha256": "e7bb242bbad4c430f3a8bacfface00257758f2ed0fcdf8e45673df604b67574c",
+  "prefix_receipt_sha256": "8575c3b905386216be194d15b51bdf55e17242f74cbee9dea1a1e78b4c3a64c8",
+  "full_completed_baskets": 492,
+  "prefix_completed_baskets": 492,
+  "exact_match": true,
+  "full_summary_cutoff": "2026-11-13T03:00:00Z",
+  "prefix_summary_cutoff": "2020-12-31T21:59:00Z",
+  "note": "Physically truncated price and seed files; regenerated XAU/EUR/BTC caches; comparison excludes final month. No certification of historical macro vintage, independent OOS, or all strategy paths."
+}
