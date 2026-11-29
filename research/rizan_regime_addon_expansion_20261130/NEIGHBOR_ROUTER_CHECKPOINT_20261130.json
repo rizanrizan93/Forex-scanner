@@ -1,0 +1,40 @@
+{
+  "classification": "ACTUAL_NATIVE_CSHARP_PHASE_A_AND_M1_ROUTER_SCREEN",
+  "target_not_met": true,
+  "initial_usd": 100,
+  "phase_a": "2012-01-01 through 2018-12-31",
+  "native_cases": 6,
+  "phase_a_best_normal": {
+    "profile": "NEIGHBOR_7202_PHASE_A",
+    "balance": 2733.881,
+    "dd": 42.81441785,
+    "baskets": 282
+  },
+  "phase_a_best_min_two_costs": {
+    "profile": "NEIGHBOR_7201_PHASE_A",
+    "cost1": {
+      "balance": 1891.97,
+      "dd": 42.15224826,
+      "baskets": 276
+    },
+    "cost2": {
+      "balance": 1825.8365,
+      "dd": 42.074380858,
+      "baskets": 268
+    },
+    "profitable_years_both": 7
+  },
+  "router": {
+    "screened": 648,
+    "validated_finalists": 20,
+    "chosen_duplicate_tapes": true,
+    "native_status": "not yet verified"
+  },
+  "limitations": [
+    "synthetic M1 native intrabar paths",
+    "cost2 does not double historical spread",
+    "reused historical validation, no independent OOS",
+    "full 2012-2026 target not met",
+    "no LIVE changes"
+  ]
+}
