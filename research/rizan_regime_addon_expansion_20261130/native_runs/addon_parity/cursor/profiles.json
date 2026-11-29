@@ -1,0 +1,52 @@
+[
+  {
+    "Id": "ADDON_CURSOR_PREFIX_TEST",
+    "Mode": "off",
+    "Year": 2012,
+    "EndYear": 2020,
+    "Seed": {
+      "Base": 3003,
+      "Sl": 2,
+      "Tp": 3,
+      "Hold": 3,
+      "Trend": 0,
+      "Session": 0,
+      "Risk": 3,
+      "Universe": 2,
+      "Day": 1,
+      "Threshold": 3,
+      "Direction": 0,
+      "SeedOnly": false,
+      "HandoffEquity": 250
+    },
+    "GrowthRisk": 12,
+    "EarlyMask": 5,
+    "EarlyThreshold": 1000,
+    "XauRisk": 1.25,
+    "EurRisk": 0.65,
+    "BtcBatchOrders": 16,
+    "BtcBatchRisk": 0.015,
+    "BtcBuyTarget": 18,
+    "BtcBuyHours": 72,
+    "EarlyRiskMask": 7,
+    "EarlyRiskLook": 6,
+    "EarlyRiskThreshold": 0.5,
+    "EarlyRiskFactor": 0.6,
+    "EarlyRiskLimit": 1000000000.0,
+    "Addon": {
+      "Base": 3003,
+      "Sl": 2,
+      "Tp": 3,
+      "Hold": 3,
+      "Trend": 0,
+      "Session": 0,
+      "Risk": 0,
+      "Universe": 2,
+      "Day": 2,
+      "Threshold": 3,
+      "Direction": 0,
+      "SeedOnly": true,
+      "HandoffEquity": 1000000000000000.0
+    }
+  }
+]
