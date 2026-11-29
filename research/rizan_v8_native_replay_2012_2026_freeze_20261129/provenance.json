@@ -1,0 +1,16 @@
+{
+  "repositoryCommit": "6247015a8ec7e22e001100fb491d6548db1aa8ab",
+  "replayBinarySHA256": "30e50338cb624a823a1fc35b37648d3b9a73f700e9fbd63288770ad021e3dd63",
+  "runtime": ".NET 8.0.21",
+  "xauCSV_SHA256": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+  "eurCSV_SHA256": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+  "btcCSV_SHA256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51",
+  "configPaths": ["profile.json", "continuous.json"],
+  "path": "B",
+  "costMultipliers": [1, 2],
+  "principalUSD": 100,
+  "forexLeverage": 200,
+  "assetCoverage": "EUR and XAU inputs support extended history; BTC begins in 2019. Core EUR and XAU use the cache beginning 2019. Pre-2019 exposure is possible from the reconstructed EUR bootstrap and the engine's own generated XAU additions.",
+  "pricePath": "Synthetic intrabar path from historical M1 candles",
+  "macroMode": "off"
+}

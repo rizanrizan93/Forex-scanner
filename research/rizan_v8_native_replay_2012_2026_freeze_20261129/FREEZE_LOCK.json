@@ -1,0 +1,280 @@
+{
+  "freezeId": "RIZAN_V8_NATIVE_REPLAY_2012_2026_FREEZE_20261129",
+  "parent": "6247015a8ec7e22e001100fb491d6548db1aa8ab",
+  "status": "RESEARCH_REPLAY_COMPLETED_TARGET_NOT_MET",
+  "scope": "NovemberReplay V8 / synthetic M1 path B / USD100 continuous / 1:200",
+  "requirements": {
+    "balanceUSD": 10000000000.0,
+    "floatingDDStrictlyBelowPct": 60,
+    "averageMonthlyFilledBaskets": 15
+  },
+  "checksums": {
+    "README.md": "b14bed109e000658df97d11ec729ceaca007d8610549bf6130ff7331e9e6e0ce",
+    "atribusi_rezim.csv": "22bbf37e818f27999943fa937eac68721ea74d7b7be6a1c016fd97d554cbf7ef",
+    "attribute.py": "37483def69574f90cfc0e6563820d17c51b531df1d22f973f6f5abf06a5de6f4",
+    "basket_per_bulan.csv": "1a247ebecb635621341437f1573e48aa12aa043f9f9b8a2bd49393a021ab80bb",
+    "catatan_peningkatan.md": "abdb98966ff6a4f93d84562614de595a5394a17e2272ccab7a19b48526e2e256",
+    "checksums.txt": "7d3dc09b0ce59eb68d24876ff041959916a1cd08aafc712addb3523671a3f797",
+    "continuous.json": "e3fa3b7ccf5c387f5a92513a1e4d4106d8847f21f939e9fdec11d3ade2f50184",
+    "extend_seed.py": "223f6dac88078e7b5d92e7b8247875fb61d9cea18412a1aa42c980c5cb1425df",
+    "hasil_replay.json": "74a6e177d784d75716dd1588f108c957397e93555dd79c271e638fb65d10903e",
+    "laporan.md": "870b59ecfa14ee3986790c9aad4d8f00d56f7d7dca378d54e7ec7797f990f26b",
+    "profile.json": "4e6a9d1fc399cd64dfe54060087d61b774854f99de09fca1d73fe3d8a57d26c6",
+    "provenance.json": "5d83bbdac21f5cece887697f8d9e5caf67a8bc1951ff17793e7d2d08bc04b376",
+    "receipts/V8_CONTROL_EXTENDED_2012_B_cost1_audit.json": "2ceb490a8cff88cc1a2c891cdf16d41cf1f374d3dcf86ebce4d410e90ce9b3d7",
+    "receipts/V8_CONTROL_EXTENDED_2012_B_cost1_baskets.csv": "45f261fa0edbb24a86356a5fbc3e5cb423af4c68b257c31e4fd4743e3b8ce3e4",
+    "receipts/V8_EUR_SEED_2012_B_cost1_audit.json": "a86cd0734d515ecca353982f6b43287b89244fc2df9f2c3ce6b83f7f4e467161",
+    "receipts/V8_EUR_SEED_2012_B_cost1_baskets.csv": "057f964b9a23c5e879ff800508e232b64e59d440130272ff72c2830f4b07d547",
+    "receipts/V8_EUR_SEED_2012_B_cost2_audit.json": "0355a3c8dd1ceceb1fa8bb03cd349e4a566713fa2fb3372c8b607de70ec6816a",
+    "receipts/V8_EUR_SEED_2012_B_cost2_baskets.csv": "3515fc78d85b627dceca8a2482c83d49ee05884d0bfb8ff9cb07d735a45d942b",
+    "report.py": "686f9baf2598c487b4e879f19fef872be860d5b65a2d72c723c2f76621777d90",
+    "summarize.py": "5b2ffc27b1e9597d2c37e2c77a91b37af504eab9f085b1fcc460048ae9eca5b9"
+  },
+  "runs": [
+    {
+      "profile": "V8_CONTROL_EXTENDED_2012",
+      "path": "B",
+      "cost": 1,
+      "cutoffUTC": "2026-11-13T03:00:00Z",
+      "balance": 1662133293.0811067,
+      "floatingDD": 56.67209330213908,
+      "closedDD": 52.77230081046095,
+      "basketCount": 1047,
+      "childFills": 187560,
+      "phase": {
+        "2012–2018": {
+          "months": 84,
+          "entries": 0,
+          "average": 0.0,
+          "median": 0.0,
+          "zero": 84,
+          "atLeast15": 0,
+          "p10": 0.0,
+          "max": 0
+        },
+        "2019–cutoff": {
+          "months": 95,
+          "entries": 1047,
+          "average": 11.021052631578947,
+          "median": 11.0,
+          "zero": 0,
+          "atLeast15": 10,
+          "p10": 7.0,
+          "max": 18
+        },
+        "all": {
+          "months": 179,
+          "entries": 1047,
+          "average": 5.849162011173185,
+          "median": 6.0,
+          "zero": 84,
+          "atLeast15": 10,
+          "p10": 0.0,
+          "max": 18
+        }
+      },
+      "mc": [
+        {
+          "blockDays": 20,
+          "paths": 1000,
+          "endP05P50P95": [
+            11036589.17518049,
+            1424909981.411552,
+            481464496767.2791
+          ],
+          "ddP05P50P95": [
+            50.554930437043424,
+            62.77703733172838,
+            77.61799328206402
+          ],
+          "ddAtLeast60Pct": 63.2
+        },
+        {
+          "blockDays": 60,
+          "paths": 1000,
+          "endP05P50P95": [
+            5830501.342826437,
+            1873539552.4921608,
+            703977332242.0316
+          ],
+          "ddP05P50P95": [
+            50.21281943430448,
+            61.60456373914073,
+            76.08977011397029
+          ],
+          "ddAtLeast60Pct": 57.599999999999994
+        }
+      ],
+      "targetChecks": {
+        "endingUSD10B": false,
+        "floatingDDBelow60": true,
+        "averageBasketAtLeast15": false
+      }
+    },
+    {
+      "profile": "V8_EUR_SEED_2012",
+      "path": "B",
+      "cost": 1,
+      "cutoffUTC": "2026-11-13T03:00:00Z",
+      "balance": 1083600564.6278179,
+      "floatingDD": 61.15238836034563,
+      "closedDD": 56.64466890133968,
+      "basketCount": 1079,
+      "childFills": 119455,
+      "phase": {
+        "2012–2018": {
+          "months": 84,
+          "entries": 85,
+          "average": 1.0119047619047619,
+          "median": 1.0,
+          "zero": 35,
+          "atLeast15": 0,
+          "p10": 0.0,
+          "max": 13
+        },
+        "2019–cutoff": {
+          "months": 95,
+          "entries": 994,
+          "average": 10.463157894736842,
+          "median": 11.0,
+          "zero": 0,
+          "atLeast15": 10,
+          "p10": 6.0,
+          "max": 18
+        },
+        "all": {
+          "months": 179,
+          "entries": 1079,
+          "average": 6.027932960893855,
+          "median": 5.0,
+          "zero": 35,
+          "atLeast15": 10,
+          "p10": 0.0,
+          "max": 18
+        }
+      },
+      "mc": [
+        {
+          "blockDays": 20,
+          "paths": 1000,
+          "endP05P50P95": [
+            6750023.622478968,
+            992035423.7609868,
+            369597856101.22034
+          ],
+          "ddP05P50P95": [
+            52.133992267218964,
+            64.727666081993,
+            80.18424973917418
+          ],
+          "ddAtLeast60Pct": 72.0
+        },
+        {
+          "blockDays": 60,
+          "paths": 1000,
+          "endP05P50P95": [
+            3314455.255379856,
+            1036302027.8934627,
+            631275084216.0464
+          ],
+          "ddP05P50P95": [
+            51.099773291019176,
+            64.80488049118227,
+            80.35542407545223
+          ],
+          "ddAtLeast60Pct": 68.2
+        }
+      ],
+      "targetChecks": {
+        "endingUSD10B": false,
+        "floatingDDBelow60": false,
+        "averageBasketAtLeast15": false
+      }
+    },
+    {
+      "profile": "V8_EUR_SEED_2012",
+      "path": "B",
+      "cost": 2,
+      "cutoffUTC": "2026-11-13T03:00:00Z",
+      "balance": 489909624.6982632,
+      "floatingDD": 61.61070656241652,
+      "closedDD": 58.05579777824656,
+      "basketCount": 1055,
+      "childFills": 67047,
+      "phase": {
+        "2012–2018": {
+          "months": 84,
+          "entries": 79,
+          "average": 0.9404761904761905,
+          "median": 1.0,
+          "zero": 39,
+          "atLeast15": 0,
+          "p10": 0.0,
+          "max": 14
+        },
+        "2019–cutoff": {
+          "months": 95,
+          "entries": 976,
+          "average": 10.273684210526316,
+          "median": 10.0,
+          "zero": 0,
+          "atLeast15": 9,
+          "p10": 6.0,
+          "max": 18
+        },
+        "all": {
+          "months": 179,
+          "entries": 1055,
+          "average": 5.893854748603352,
+          "median": 5.0,
+          "zero": 39,
+          "atLeast15": 9,
+          "p10": 0.0,
+          "max": 18
+        }
+      },
+      "mc": [
+        {
+          "blockDays": 20,
+          "paths": 1000,
+          "endP05P50P95": [
+            2187854.632182791,
+            466346377.0219213,
+            170420289403.04736
+          ],
+          "ddP05P50P95": [
+            55.52495966819727,
+            69.02802283748545,
+            84.41248618962821
+          ],
+          "ddAtLeast60Pct": 85.0
+        },
+        {
+          "blockDays": 60,
+          "paths": 1000,
+          "endP05P50P95": [
+            1231128.4511117248,
+            468779556.7416711,
+            293271960745.9715
+          ],
+          "ddP05P50P95": [
+            55.01302026391891,
+            68.21119255185152,
+            83.64234463867263
+          ],
+          "ddAtLeast60Pct": 82.3
+        }
+      ],
+      "targetChecks": {
+        "endingUSD10B": false,
+        "floatingDDBelow60": false,
+        "averageBasketAtLeast15": false
+      }
+    }
+  ],
+  "rawReceiptChecksums": {
+    "receipts/V8_CONTROL_EXTENDED_2012_B_cost1.json.gz": "c88bd97d81c069bb6a61cff1c13ff78dfcd313dfde6c842ff40bb3ca485b9184",
+    "receipts/V8_EUR_SEED_2012_B_cost1.json.gz": "5f705a401e3ba37c62eab72e9de3d051aa2ad578ae8de1a6819e809dfd8f3716",
+    "receipts/V8_EUR_SEED_2012_B_cost2.json.gz": "2beea587d332062ddb1a491adc8d4e05232b2c02d0f24631f3ef2d72b641fdf8"
+  }
+}
