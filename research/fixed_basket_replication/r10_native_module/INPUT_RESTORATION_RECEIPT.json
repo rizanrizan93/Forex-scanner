@@ -1,0 +1,53 @@
+{
+  "status": "ALL_THREE_ORIGINAL_M1_INPUTS_BYTE_IDENTICAL",
+  "date": "2026-11-29",
+  "source": "Restored in current container from four original user private archives using existing native baseline restoration procedure; pandas 2.2.3. No price data published.",
+  "archives": [
+    "RIZAN_REPLAY_SETTLEMENT_2016_2026_20261017.zip",
+    "RIZAN_NOVEMBER_REPLAY_AND_ENTRY_AUDIT_20261113.zip",
+    "RIZAN_BTC_RAW_20261113_PART_1.zip",
+    "RIZAN_BTC_RAW_20261113_PART_2.zip"
+  ],
+  "datasets": [
+    {
+      "symbol": "EURUSD",
+      "name": "eur_2012_2026.csv",
+      "rows": 5534545,
+      "bytes": 318406782,
+      "sha256": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+      "matched": true,
+      "first": "2011-11-01T05:00:00Z",
+      "last": "2026-11-13T02:59:00Z"
+    },
+    {
+      "symbol": "XAUUSD",
+      "name": "xau_2012_2026.csv",
+      "rows": 5271503,
+      "bytes": 407682982,
+      "sha256": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+      "matched": true,
+      "first": "2011-11-01T05:00:00Z",
+      "last": "2026-11-13T02:59:00Z"
+    },
+    {
+      "symbol": "BTCUSD",
+      "name": "BTCUSD_M1.csv",
+      "rows": 4137300,
+      "bytes": 245702202,
+      "sha256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51",
+      "matched": true,
+      "first": "2019-01-01T00:00:00Z",
+      "last": "2026-11-13T02:59:00Z"
+    }
+  ],
+  "totalRows": 14943348,
+  "sourceChecksumVerification": "8/8 R10 Python source files matched locked package Git blob IDs after correction",
+  "nativeHistoricalReplaysExecuted": 0,
+  "nativeBuildVerified": false,
+  "liveChanged": false,
+  "limitations": [
+    "Corrected data bytes identical to native baseline manifest; this does not certify historical macro vintage or broker quote tick quality.",
+    "No BTC pre2019; partial 2026 ends November 13.",
+    "Original R10 addon/kernel and R17-R21 full portfolio kernels missing; independent C# module port is not full R10 replication."
+  ]
+}
