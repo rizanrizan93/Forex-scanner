@@ -1,0 +1,187 @@
+{
+  "id": "RIZAN_V8_LEDGER_AUDIT_CHECKPOINT_20261129",
+  "status": "NEW_LEDGER_AUDIT_AND_MONTE_CARLO_EXECUTED_NATIVE_REPLAY_BLOCKED",
+  "baseline": "RIZAN_V8_NATIVE_REPLAY_2012_2026_FREEZE_20261129",
+  "baselineBranch": "research/rizan-v8-native-replay-2012-2026-freeze-20261129",
+  "cutoffUTC": "2026-11-13T03:00:00Z",
+  "method": "Daily realized basket PnL proxy, grouped by exit UTC, circular blocks; 1000 paths per block per profile; not floating DD and not new C# replay.",
+  "limits": [
+    "Full basket PnL attributed to exit day; child fills may realize PnL earlier.",
+    "No .NET runtime, no historical price files in execution container; no new C# replay.",
+    "Original R66 Phase A missing; no artificial handoff.",
+    "No live changes; no native optimization or complete look-ahead proof."
+  ],
+  "results": [
+    {
+      "name": "V8_CONTROL_EXTENDED_2012_B_cost1",
+      "inputBlob": "7618ac23212b34e278fd8871eb3b1af400b7519f",
+      "rows": 1047,
+      "filledBaskets": 1047,
+      "expectedBaskets": 1047,
+      "earlyBaskets": 0,
+      "earlyClosedBalance": 100,
+      "lateBaskets": 1047,
+      "monthlyAverage": 5.849162011173185,
+      "monthlyShortfall": 1638,
+      "monthsAtLeast15": 10,
+      "zeroMonths": 84,
+      "symbols": {
+        "EURUSD": 266,
+        "XAUUSD": 626,
+        "BTCUSD": 155
+      },
+      "badTime": 0,
+      "outOfRange": 0,
+      "cashResidual": -0.00021314620971679688,
+      "endingBalance": 1662133293.080893,
+      "dailyClosedProxyDDPct": 52.491517852294365,
+      "archivedFloatingDDPct": 56.67209330213908,
+      "mc": [
+        {
+          "blockDays": 20,
+          "paths": 1000,
+          "endingP05P50P95": [
+            9786040.833977876,
+            1654969733.3148184,
+            442346685604.555
+          ],
+          "dailyClosedProxyDDP05P50P95": [
+            45.50751179481399,
+            58.10913250924713,
+            75.9855384157447
+          ],
+          "dailyClosedProxyDDAtLeast60Pct": 42.3
+        },
+        {
+          "blockDays": 60,
+          "paths": 1000,
+          "endingP05P50P95": [
+            6299940.107780858,
+            1554711155.9508872,
+            1060671409696.3357
+          ],
+          "dailyClosedProxyDDP05P50P95": [
+            44.958926138867966,
+            56.44139251956383,
+            73.54512222105718
+          ],
+          "dailyClosedProxyDDAtLeast60Pct": 35.7
+        }
+      ]
+    },
+    {
+      "name": "V8_EUR_SEED_2012_B_cost1",
+      "inputBlob": "4ae6c8e2408ac3833823f77fbf4bd45cdcddc78b",
+      "rows": 1080,
+      "filledBaskets": 1079,
+      "expectedBaskets": 1079,
+      "earlyBaskets": 85,
+      "earlyClosedBalance": 77.32726315785037,
+      "lateBaskets": 994,
+      "monthlyAverage": 6.027932960893855,
+      "monthlyShortfall": 1606,
+      "monthsAtLeast15": 10,
+      "zeroMonths": 35,
+      "symbols": {
+        "EURUSD": 332,
+        "BTCUSD": 151,
+        "XAUUSD": 596
+      },
+      "badTime": 0,
+      "outOfRange": 0,
+      "cashResidual": -0.00007224082946777344,
+      "endingBalance": 1083600564.627745,
+      "dailyClosedProxyDDPct": 56.55911435726158,
+      "archivedFloatingDDPct": 61.15238836034563,
+      "mc": [
+        {
+          "blockDays": 20,
+          "paths": 1000,
+          "endingP05P50P95": [
+            4170971.730250988,
+            1152406991.7277837,
+            398738625652.5305
+          ],
+          "dailyClosedProxyDDP05P50P95": [
+            48.540913268064145,
+            61.052650624112346,
+            78.96094109040851
+          ],
+          "dailyClosedProxyDDAtLeast60Pct": 52.8
+        },
+        {
+          "blockDays": 60,
+          "paths": 1000,
+          "endingP05P50P95": [
+            2824127.020911516,
+            1046719686.5845582,
+            512019947390.4857
+          ],
+          "dailyClosedProxyDDP05P50P95": [
+            48.06569164252367,
+            61.52096587492876,
+            78.26795048971182
+          ],
+          "dailyClosedProxyDDAtLeast60Pct": 56.6
+        }
+      ]
+    },
+    {
+      "name": "V8_EUR_SEED_2012_B_cost2",
+      "inputBlob": "b3d257725261e5062cce17eefc81bf78977718d9",
+      "rows": 1058,
+      "filledBaskets": 1055,
+      "expectedBaskets": 1055,
+      "earlyBaskets": 79,
+      "earlyClosedBalance": 78.6868421052861,
+      "lateBaskets": 976,
+      "monthlyAverage": 5.893854748603352,
+      "monthlyShortfall": 1630,
+      "monthsAtLeast15": 9,
+      "zeroMonths": 39,
+      "symbols": {
+        "EURUSD": 319,
+        "BTCUSD": 150,
+        "XAUUSD": 586
+      },
+      "badTime": 0,
+      "outOfRange": 0,
+      "cashResidual": 0.00003916025161743164,
+      "endingBalance": 489909624.69830257,
+      "dailyClosedProxyDDPct": 57.85424929160649,
+      "archivedFloatingDDPct": 61.61070656241652,
+      "mc": [
+        {
+          "blockDays": 20,
+          "paths": 1000,
+          "endingP05P50P95": [
+            1666782.9595126617,
+            469831340.4363346,
+            206543410844.27798
+          ],
+          "dailyClosedProxyDDP05P50P95": [
+            51.99083480817757,
+            65.35023680178922,
+            82.66707847064647
+          ],
+          "dailyClosedProxyDDAtLeast60Pct": 69.8
+        },
+        {
+          "blockDays": 60,
+          "paths": 1000,
+          "endingP05P50P95": [
+            1507562.631798852,
+            425381750.25634336,
+            206974782193.5093
+          ],
+          "dailyClosedProxyDDP05P50P95": [
+            50.58186215316429,
+            65.13510159319196,
+            81.32995543913233
+          ],
+          "dailyClosedProxyDDAtLeast60Pct": 71.1
+        }
+      ]
+    }
+  ]
+}
