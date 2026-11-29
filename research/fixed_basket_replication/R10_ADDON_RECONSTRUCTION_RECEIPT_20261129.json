@@ -1,0 +1,152 @@
+{
+  "status": "EXPLORATORY_R10_ADDON_RECONSTRUCTION_NOT_ORIGINAL_NOT_NATIVE",
+  "date": "2026-11-29",
+  "parent": "R10_R21_RECOVERY_RECEIPT_20261129.json",
+  "scope": "2019-Jan through 2026-Oct core; XAU signals available through 2026-01-02, BTC addon cutoff 2026-04-01, EUR 2019+ not recovered; pre2019 standalone diagnostics only",
+  "initialUSD": 100,
+  "continuousWallet": true,
+  "leverage": 200,
+  "originalBenchmark": {
+    "id": "R10_ADDON_V2_BEST_STRESS",
+    "balance": 2825797286656.5884,
+    "closedDD": 54.17440152420001
+  },
+  "data": {
+    "rawXauEur": "f4f28c8f37a40dd7e6efe01f612dafd844a344858bf5845406e32bc9b90fb19c",
+    "histData": "7963f3379fe3dd1152dad33d2bf41a02e327ce1302b95bc5f1e7ce39630a4834",
+    "btcAssembled": "cb2742468de731d3ac785e0ad2bd96d3f419bbbc8cbef1ec7eaefb083b7fd6b4",
+    "core": "c82e2d7688461669dc6ff2932ab3b1022e3ce7e33d2a2a8ea52aa417f8ffc01f"
+  },
+  "reconstructedSignalCounts": {
+    "exitGap": {
+      "XAU": 5684,
+      "EUR": 183,
+      "BTC": 845
+    },
+    "holdGap": {
+      "XAU": 5684,
+      "EUR": 181,
+      "BTC": 845
+    }
+  },
+  "grid": {
+    "cases": 128,
+    "evaluations": 256,
+    "passes": 59,
+    "gate": "Both costs closedDD<60, settled basket/month>=15, denominator 94 months including partial October",
+    "riskLevels": [
+      0,
+      0.0025,
+      0.005,
+      0.01,
+      0.015,
+      0.02,
+      0.025,
+      0.03
+    ],
+    "gapPolicies": [
+      "exitGap",
+      "holdGap"
+    ]
+  },
+  "metricOrder": [
+    "endingUSD",
+    "closedDDPct",
+    "settledBaskets",
+    "meanMonthlyBaskets"
+  ],
+  "profiles": [
+    {
+      "id": "R10_RECON_GROWTH_CLOSED_DD_GATE",
+      "core": "R10_DEFENSIVE",
+      "gap": "holdGap",
+      "xauRisk": 0.01,
+      "btcRisk": 0.03,
+      "eurRisk": 0,
+      "normal": [
+        1031265564256.4651,
+        54.62029806410236,
+        2574,
+        27.382978723404257
+      ],
+      "cost2": [
+        84011913365.53784,
+        58.9539476596204,
+        2431,
+        25.861702127659573
+      ],
+      "normalAddonPnl": {
+        "XAU": 62249019.53627965,
+        "BTC": -124729159.28543521
+      },
+      "status": "FROZEN_EXPLORATORY_SCREEN_ONLY"
+    },
+    {
+      "id": "R10_RECON_MAX_NORMAL",
+      "gap": "holdGap",
+      "xauRisk": 0.03,
+      "btcRisk": 0.03,
+      "normal": [
+        1667604382699.4807,
+        61.39108976576859,
+        2577,
+        27.414893617021278
+      ],
+      "cost2": [
+        44446967723.89777,
+        61.849046600370606,
+        2399,
+        25.52127659574468
+      ],
+      "status": "FAIL_CLOSED_DD"
+    },
+    {
+      "id": "R10_RECON_MAX_STRESS",
+      "gap": "exitGap",
+      "xauRisk": 0,
+      "btcRisk": 0.025,
+      "normal": [
+        366376363790.68774,
+        52.41202681702656,
+        1479,
+        15.73404255319149
+      ],
+      "cost2": [
+        140055367753.86914,
+        58.892084749008056,
+        1462,
+        15.553191489361701
+      ],
+      "status": "FROZEN_EXPLORATORY_SCREEN_ONLY"
+    }
+  ],
+  "mc": {
+    "type": "conditional closed-basket circular block bootstrap",
+    "block": 20,
+    "seed": 291126,
+    "simulationsPerCost": 10000,
+    "normal": {
+      "medianClosedDD": 59.36016290307924,
+      "shareDDUnder60": 0.5287
+    },
+    "cost2": {
+      "medianClosedDD": 68.11064227871202,
+      "shareDDUnder60": 0.1715
+    },
+    "limitation": "already admitted realized returns resampled; no risk sizing, margin or admission recalculation; not native strategy MC"
+  },
+  "package": {
+    "filename": "RIZAN_R10_ADDON_RECONSTRUCTION_20261129.zip",
+    "sha256": "6b13fb3f58b7d88a36263456b0cbf0240d4a6293e57430a09510ad8008ada803",
+    "sizeBytes": 612676,
+    "contents": "reconstruction Python sources, tapes, grid results, conditional MC, SHA manifests; provided separately to owner, no private market data committed"
+  },
+  "limitations": [
+    "Original R10 addon kernel and exact tapes still missing; no EUR addon in 2019+",
+    "Core PnL rescaling remains unconstrained by executable capacity and actual margin",
+    "Approximate signal, exit, fee, gap rules; in-sample tuning",
+    "Floating DD unknown; native C# 2012-2026 not executed; .algo not built",
+    "No LIVE or main changes"
+  ],
+  "liveChange": false
+}
