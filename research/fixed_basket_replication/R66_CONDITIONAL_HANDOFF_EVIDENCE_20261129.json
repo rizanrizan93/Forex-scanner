@@ -1,0 +1,110 @@
+{
+  "status": "EXECUTED_CONDITIONAL_HANDOFF_NOT_CONTINUOUS_R66_NOT_NATIVE",
+  "dateWIB": "2026-11-29",
+  "sourceArchive": "RIZAN_BTC2325_REPLAY_REPRODUCIBLE_2019_2026.zip",
+  "archiveSHA256": "c82e2d7688461669dc6ff2932ab3b1022e3ce7e33d2a2a8ea52aa417f8ffc01f",
+  "assumedHandoffUSD": 1864411.39,
+  "earlySource": "historical report only; R66 Phase A archive not located in Library or Drive; no original ledger/source",
+  "scope": "2019-2026-10-09, not continuous 2012–2026",
+  "controls": "8/8 R9 controls reproduced",
+  "counts": {
+    "baseCases": 36,
+    "guardProfiles": 72,
+    "guardRuns": 144,
+    "controls": 8,
+    "monteCarloPaths": 48000
+  },
+  "metricOrder": [
+    "profile",
+    "cost1USD",
+    "cost1ClosedDD",
+    "cost2USD",
+    "cost2ClosedDD"
+  ],
+  "base": [
+    [
+      "R9_DEFENSIVE",
+      78031082761563.52,
+      52.37,
+      27406765464457.32,
+      53.99
+    ],
+    [
+      "R9_BALANCED",
+      446130351442885.06,
+      56.61,
+      195141146675664.22,
+      60.2
+    ],
+    [
+      "R9_GROWTH",
+      325621648160906.7,
+      53.38,
+      217175150468126.7,
+      58.34
+    ],
+    [
+      "R9_AGGRESSIVE",
+      848368318279237.5,
+      54.93,
+      278475034476895.78,
+      60.18
+    ],
+    [
+      "R28_PARTIAL",
+      9938839910293780,
+      62.27,
+      2537973922671875,
+      59.93
+    ],
+    [
+      "R21_PARTIAL",
+      7730534169289213,
+      61.74,
+      1459851413202258.5,
+      59.92
+    ]
+  ],
+  "guardExample": {
+    "profile": "R28_PARTIAL",
+    "scale": 0.8,
+    "thresholds": [
+      0.25,
+      0.4
+    ],
+    "factors": [
+      0.75,
+      0.4
+    ],
+    "balance": [
+      159402623061354.28,
+      47974854203922.47
+    ],
+    "closedDD": [
+      49.03,
+      47.41
+    ],
+    "mcDDAtLeast60Pct": [
+      [
+        40.1,
+        25.2
+      ],
+      [
+        57.9,
+        48.4
+      ]
+    ]
+  },
+  "sourceSHA256": "9fc6fc3af866a9830e8a48b28e309b005bc5d474400744b6c46dbd30fe0e0575",
+  "receiptSHA256": "36b1896f28477ffb9a678cd3141a4837694d29afc52e0cb7175e21fca23dc341",
+  "limitations": [
+    "No real early capital generation; identical hypothetical handoff for both cost scenarios; initial peak assumed; no actual 2012–2018 replay",
+    "R28 and R21 partial parameter subsets on R9 tapes only; missing add-ons and original kernel",
+    "Fixed-ledger rescaling ignores volume capacity, full margin, broker stop-out, market impact and floating DD",
+    "Monte Carlo closed daily return block resampling only; in-sample selection"
+  ],
+  "nativeReplayExecuted": false,
+  "earlyReplayExecuted": false,
+  "floatingDD": null,
+  "liveChange": false
+}
