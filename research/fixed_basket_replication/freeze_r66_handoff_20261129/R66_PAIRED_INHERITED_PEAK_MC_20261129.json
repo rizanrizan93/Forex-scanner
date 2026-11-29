@@ -1,0 +1,1449 @@
+{
+  "status": "PAIRED_CONDITIONAL_CLOSED_CASH_MC_NOT_NATIVE",
+  "walletAtHandoffUSD": 1864411.39,
+  "archiveSHA256": "c82e2d7688461669dc6ff2932ab3b1022e3ce7e33d2a2a8ea52aa417f8ffc01f",
+  "originalReceiptSHA256": "a611668582799bd30097c233b27b33668eb77f7051f0627b75b7f8f274ac59f9",
+  "pairedPaths": 72000,
+  "rows": [
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.0,
+      "balance": 92131490701401.31,
+      "historicalClosedDD": 45.22398356055892,
+      "blockDays": 20,
+      "resetBreaches": 246,
+      "inheritedBreaches": 246,
+      "addedBreaches": 0,
+      "percentile95Reset": 70.17518566069451,
+      "percentile95Inherited": 70.17518566069451
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.0,
+      "balance": 92131490701401.31,
+      "historicalClosedDD": 45.22398356055892,
+      "blockDays": 60,
+      "resetBreaches": 154,
+      "inheritedBreaches": 154,
+      "addedBreaches": 0,
+      "percentile95Reset": 65.4131365534753,
+      "percentile95Inherited": 65.4131365534753
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.2,
+      "balance": 77703597566813.62,
+      "historicalClosedDD": 45.44628073605625,
+      "blockDays": 20,
+      "resetBreaches": 239,
+      "inheritedBreaches": 244,
+      "addedBreaches": 5,
+      "percentile95Reset": 70.06561852951654,
+      "percentile95Inherited": 70.0759079387433
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.2,
+      "balance": 77703597566813.62,
+      "historicalClosedDD": 45.44628073605625,
+      "blockDays": 60,
+      "resetBreaches": 155,
+      "inheritedBreaches": 156,
+      "addedBreaches": 1,
+      "percentile95Reset": 65.43600219395447,
+      "percentile95Inherited": 65.43600219395447
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.4,
+      "balance": 69480508608673.93,
+      "historicalClosedDD": 45.615101918963944,
+      "blockDays": 20,
+      "resetBreaches": 242,
+      "inheritedBreaches": 294,
+      "addedBreaches": 52,
+      "percentile95Reset": 70.03574982303432,
+      "percentile95Inherited": 71.92082318137065
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.4,
+      "balance": 69480508608673.93,
+      "historicalClosedDD": 45.615101918963944,
+      "blockDays": 60,
+      "resetBreaches": 157,
+      "inheritedBreaches": 203,
+      "addedBreaches": 46,
+      "percentile95Reset": 65.48574698568525,
+      "percentile95Inherited": 66.63497890190591
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.0,
+      "balance": 29072818628539.6,
+      "historicalClosedDD": 47.19000756994324,
+      "blockDays": 20,
+      "resetBreaches": 465,
+      "inheritedBreaches": 465,
+      "addedBreaches": 0,
+      "percentile95Reset": 77.01540253138108,
+      "percentile95Inherited": 77.01540253138108
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.0,
+      "balance": 29072818628539.6,
+      "historicalClosedDD": 47.19000756994324,
+      "blockDays": 60,
+      "resetBreaches": 395,
+      "inheritedBreaches": 395,
+      "addedBreaches": 0,
+      "percentile95Reset": 73.92832080672324,
+      "percentile95Inherited": 73.92832080672324
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.2,
+      "balance": 24566947001388.406,
+      "historicalClosedDD": 47.46567185118757,
+      "blockDays": 20,
+      "resetBreaches": 461,
+      "inheritedBreaches": 465,
+      "addedBreaches": 4,
+      "percentile95Reset": 77.08724279069773,
+      "percentile95Inherited": 77.08724279069773
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.2,
+      "balance": 24566947001388.406,
+      "historicalClosedDD": 47.46567185118757,
+      "blockDays": 60,
+      "resetBreaches": 386,
+      "inheritedBreaches": 394,
+      "addedBreaches": 8,
+      "percentile95Reset": 73.90515819000028,
+      "percentile95Inherited": 73.90515819000028
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.4,
+      "balance": 22966277459557.273,
+      "historicalClosedDD": 47.63427205681352,
+      "blockDays": 20,
+      "resetBreaches": 461,
+      "inheritedBreaches": 514,
+      "addedBreaches": 53,
+      "percentile95Reset": 77.14121637836675,
+      "percentile95Inherited": 78.39705572197491
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.4,
+      "balance": 22966277459557.273,
+      "historicalClosedDD": 47.63427205681352,
+      "blockDays": 60,
+      "resetBreaches": 386,
+      "inheritedBreaches": 441,
+      "addedBreaches": 55,
+      "percentile95Reset": 73.70848523186247,
+      "percentile95Inherited": 74.49927754247872
+    },
+    {
+      "profile": "R28_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.0,
+      "balance": 64014445030256.27,
+      "historicalClosedDD": 45.26920969848931,
+      "blockDays": 20,
+      "resetBreaches": 187,
+      "inheritedBreaches": 187,
+      "addedBreaches": 0,
+      "percentile95Reset": 68.7066885834427,
+      "percentile95Inherited": 68.7066885834427
+    },
+    {
+      "profile": "R28_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.0,
+      "balance": 64014445030256.27,
+      "historicalClosedDD": 45.26920969848931,
+      "blockDays": 60,
+      "resetBreaches": 112,
+      "inheritedBreaches": 112,
+      "addedBreaches": 0,
+      "percentile95Reset": 63.67842836466981,
+      "percentile95Inherited": 63.67842836466981
+    },
+    {
+      "profile": "R28_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.2,
+      "balance": 54125377869613.06,
+      "historicalClosedDD": 45.4575399970375,
+      "blockDays": 20,
+      "resetBreaches": 186,
+      "inheritedBreaches": 193,
+      "addedBreaches": 7,
+      "percentile95Reset": 68.60620155531372,
+      "percentile95Inherited": 68.64438193749379
+    },
+    {
+      "profile": "R28_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.2,
+      "balance": 54125377869613.06,
+      "historicalClosedDD": 45.4575399970375,
+      "blockDays": 60,
+      "resetBreaches": 111,
+      "inheritedBreaches": 111,
+      "addedBreaches": 0,
+      "percentile95Reset": 63.43704637206096,
+      "percentile95Inherited": 63.43704637206096
+    },
+    {
+      "profile": "R28_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.4,
+      "balance": 49696243722501.77,
+      "historicalClosedDD": 45.78809409949398,
+      "blockDays": 20,
+      "resetBreaches": 189,
+      "inheritedBreaches": 242,
+      "addedBreaches": 53,
+      "percentile95Reset": 68.6874336268696,
+      "percentile95Inherited": 69.78159017543496
+    },
+    {
+      "profile": "R28_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.4,
+      "balance": 49696243722501.77,
+      "historicalClosedDD": 45.78809409949398,
+      "blockDays": 60,
+      "resetBreaches": 114,
+      "inheritedBreaches": 153,
+      "addedBreaches": 39,
+      "percentile95Reset": 63.5171810082401,
+      "percentile95Inherited": 65.65018086635638
+    },
+    {
+      "profile": "R28_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.0,
+      "balance": 20430305428574.043,
+      "historicalClosedDD": 47.172790751682946,
+      "blockDays": 20,
+      "resetBreaches": 419,
+      "inheritedBreaches": 419,
+      "addedBreaches": 0,
+      "percentile95Reset": 76.4743495107757,
+      "percentile95Inherited": 76.4743495107757
+    },
+    {
+      "profile": "R28_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.0,
+      "balance": 20430305428574.043,
+      "historicalClosedDD": 47.172790751682946,
+      "blockDays": 60,
+      "resetBreaches": 346,
+      "inheritedBreaches": 346,
+      "addedBreaches": 0,
+      "percentile95Reset": 73.05036245271563,
+      "percentile95Inherited": 73.05036245271563
+    },
+    {
+      "profile": "R28_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.2,
+      "balance": 14648057985728.389,
+      "historicalClosedDD": 47.45629107717978,
+      "blockDays": 20,
+      "resetBreaches": 418,
+      "inheritedBreaches": 428,
+      "addedBreaches": 10,
+      "percentile95Reset": 76.57038758436914,
+      "percentile95Inherited": 76.57038758436914
+    },
+    {
+      "profile": "R28_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.2,
+      "balance": 14648057985728.389,
+      "historicalClosedDD": 47.45629107717978,
+      "blockDays": 60,
+      "resetBreaches": 354,
+      "inheritedBreaches": 361,
+      "addedBreaches": 7,
+      "percentile95Reset": 73.05697789836356,
+      "percentile95Inherited": 73.05697789836356
+    },
+    {
+      "profile": "R28_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.4,
+      "balance": 14622225368178.89,
+      "historicalClosedDD": 47.597657330565944,
+      "blockDays": 20,
+      "resetBreaches": 417,
+      "inheritedBreaches": 469,
+      "addedBreaches": 52,
+      "percentile95Reset": 76.58038241762169,
+      "percentile95Inherited": 77.46987731544205
+    },
+    {
+      "profile": "R28_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.15,
+        0.45,
+        0.8,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.4,
+      "balance": 14622225368178.89,
+      "historicalClosedDD": 47.597657330565944,
+      "blockDays": 60,
+      "resetBreaches": 354,
+      "inheritedBreaches": 410,
+      "addedBreaches": 56,
+      "percentile95Reset": 73.05160625700651,
+      "percentile95Inherited": 74.18798626932488
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.25,
+        0.45,
+        0.65,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.0,
+      "balance": 47203980063213.266,
+      "historicalClosedDD": 46.7892297345335,
+      "blockDays": 20,
+      "resetBreaches": 291,
+      "inheritedBreaches": 291,
+      "addedBreaches": 0,
+      "percentile95Reset": 71.926479993598,
+      "percentile95Inherited": 71.926479993598
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.25,
+        0.45,
+        0.65,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.0,
+      "balance": 47203980063213.266,
+      "historicalClosedDD": 46.7892297345335,
+      "blockDays": 60,
+      "resetBreaches": 163,
+      "inheritedBreaches": 163,
+      "addedBreaches": 0,
+      "percentile95Reset": 66.05976880001666,
+      "percentile95Inherited": 66.05976880001666
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.25,
+        0.45,
+        0.65,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.2,
+      "balance": 32351490851137.08,
+      "historicalClosedDD": 46.789229734533514,
+      "blockDays": 20,
+      "resetBreaches": 296,
+      "inheritedBreaches": 303,
+      "addedBreaches": 7,
+      "percentile95Reset": 71.91862719825168,
+      "percentile95Inherited": 71.91862719825168
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.25,
+        0.45,
+        0.65,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.2,
+      "balance": 32351490851137.08,
+      "historicalClosedDD": 46.789229734533514,
+      "blockDays": 60,
+      "resetBreaches": 165,
+      "inheritedBreaches": 168,
+      "addedBreaches": 3,
+      "percentile95Reset": 66.21832971101335,
+      "percentile95Inherited": 66.21832971101335
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.25,
+        0.45,
+        0.65,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.4,
+      "balance": 33531855260657.176,
+      "historicalClosedDD": 46.789229734533485,
+      "blockDays": 20,
+      "resetBreaches": 285,
+      "inheritedBreaches": 342,
+      "addedBreaches": 57,
+      "percentile95Reset": 71.78643681605638,
+      "percentile95Inherited": 72.94527539786192
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.25,
+        0.45,
+        0.65,
+        0.45
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.4,
+      "balance": 33531855260657.176,
+      "historicalClosedDD": 46.789229734533485,
+      "blockDays": 60,
+      "resetBreaches": 159,
+      "inheritedBreaches": 206,
+      "addedBreaches": 47,
+      "percentile95Reset": 65.96803481492951,
+      "percentile95Inherited": 67.12056168077991
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.25,
+        0.45,
+        0.65,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.0,
+      "balance": 17242104755727.082,
+      "historicalClosedDD": 49.40138924005647,
+      "blockDays": 20,
+      "resetBreaches": 503,
+      "inheritedBreaches": 503,
+      "addedBreaches": 0,
+      "percentile95Reset": 78.52995094474994,
+      "percentile95Inherited": 78.52995094474994
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.25,
+        0.45,
+        0.65,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.0,
+      "balance": 17242104755727.082,
+      "historicalClosedDD": 49.40138924005647,
+      "blockDays": 60,
+      "resetBreaches": 391,
+      "inheritedBreaches": 391,
+      "addedBreaches": 0,
+      "percentile95Reset": 74.94452964513542,
+      "percentile95Inherited": 74.94452964513542
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.25,
+        0.45,
+        0.65,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.2,
+      "balance": 11847027852451.65,
+      "historicalClosedDD": 49.40175798773785,
+      "blockDays": 20,
+      "resetBreaches": 508,
+      "inheritedBreaches": 518,
+      "addedBreaches": 10,
+      "percentile95Reset": 78.98802894963477,
+      "percentile95Inherited": 78.98802894963477
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.25,
+        0.45,
+        0.65,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.2,
+      "balance": 11847027852451.65,
+      "historicalClosedDD": 49.40175798773785,
+      "blockDays": 60,
+      "resetBreaches": 395,
+      "inheritedBreaches": 406,
+      "addedBreaches": 11,
+      "percentile95Reset": 74.84806568238979,
+      "percentile95Inherited": 74.84806568238979
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.25,
+        0.45,
+        0.65,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.4,
+      "balance": 12750835138064.9,
+      "historicalClosedDD": 49.40167445202349,
+      "blockDays": 20,
+      "resetBreaches": 490,
+      "inheritedBreaches": 542,
+      "addedBreaches": 52,
+      "percentile95Reset": 78.35212765022274,
+      "percentile95Inherited": 79.0152341485103
+    },
+    {
+      "profile": "R21_PARTIAL",
+      "scale": 0.7,
+      "guard": [
+        0.25,
+        0.45,
+        0.65,
+        0.45
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.4,
+      "balance": 12750835138064.9,
+      "historicalClosedDD": 49.40167445202349,
+      "blockDays": 60,
+      "resetBreaches": 383,
+      "inheritedBreaches": 442,
+      "addedBreaches": 59,
+      "percentile95Reset": 74.35226577271922,
+      "percentile95Inherited": 75.02611356732724
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.0,
+      "balance": 15942925901.635359,
+      "historicalClosedDD": 24.677170356315614,
+      "blockDays": 20,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 36.69328621742856,
+      "percentile95Inherited": 36.69328621742856
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.0,
+      "balance": 15942925901.635359,
+      "historicalClosedDD": 24.677170356315614,
+      "blockDays": 60,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 34.01324765449161,
+      "percentile95Inherited": 34.01324765449161
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.2,
+      "balance": 15909807353.52113,
+      "historicalClosedDD": 25.27942928664466,
+      "blockDays": 20,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 36.69211208053599,
+      "percentile95Inherited": 37.631426800787864
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.2,
+      "balance": 15909807353.52113,
+      "historicalClosedDD": 25.27942928664466,
+      "blockDays": 60,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 34.0132409315216,
+      "percentile95Inherited": 35.64694009009344
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.4,
+      "balance": 10028239733.989567,
+      "historicalClosedDD": 40.4813038499231,
+      "blockDays": 20,
+      "resetBreaches": 0,
+      "inheritedBreaches": 1,
+      "addedBreaches": 1,
+      "percentile95Reset": 36.15728594906136,
+      "percentile95Inherited": 50.34341468943092
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.4,
+      "balance": 10028239733.989567,
+      "historicalClosedDD": 40.4813038499231,
+      "blockDays": 60,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 33.83844836815404,
+      "percentile95Inherited": 49.787256817802835
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.0,
+      "balance": 15065577483.13546,
+      "historicalClosedDD": 28.7277251376172,
+      "blockDays": 20,
+      "resetBreaches": 1,
+      "inheritedBreaches": 1,
+      "addedBreaches": 0,
+      "percentile95Reset": 43.12887234359912,
+      "percentile95Inherited": 43.12887234359912
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.0,
+      "balance": 15065577483.13546,
+      "historicalClosedDD": 28.7277251376172,
+      "blockDays": 60,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 40.330790117758674,
+      "percentile95Inherited": 40.330790117758674
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.2,
+      "balance": 14913496600.24344,
+      "historicalClosedDD": 28.727094776743588,
+      "blockDays": 20,
+      "resetBreaches": 1,
+      "inheritedBreaches": 1,
+      "addedBreaches": 0,
+      "percentile95Reset": 43.23399020724994,
+      "percentile95Inherited": 43.51473831499697
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.2,
+      "balance": 14913496600.24344,
+      "historicalClosedDD": 28.727094776743588,
+      "blockDays": 60,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 40.328250210664095,
+      "percentile95Inherited": 41.114953312342614
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.4,
+      "balance": 9776315491.098507,
+      "historicalClosedDD": 40.559967815270916,
+      "blockDays": 20,
+      "resetBreaches": 1,
+      "inheritedBreaches": 7,
+      "addedBreaches": 6,
+      "percentile95Reset": 42.81050651160375,
+      "percentile95Inherited": 51.85337455455983
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.4,
+      "balance": 9776315491.098507,
+      "historicalClosedDD": 40.559967815270916,
+      "blockDays": 60,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 40.13000707114628,
+      "percentile95Inherited": 51.83015378401651
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.15,
+        0.35,
+        0.65,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.0,
+      "balance": 12438128792.937487,
+      "historicalClosedDD": 21.44262523364616,
+      "blockDays": 20,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 35.97166217668847,
+      "percentile95Inherited": 35.97166217668847
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.15,
+        0.35,
+        0.65,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.0,
+      "balance": 12438128792.937487,
+      "historicalClosedDD": 21.44262523364616,
+      "blockDays": 60,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 32.799369690977166,
+      "percentile95Inherited": 32.799369690977166
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.15,
+        0.35,
+        0.65,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.2,
+      "balance": 11345423593.203018,
+      "historicalClosedDD": 23.44327977458722,
+      "blockDays": 20,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 35.89904685515094,
+      "percentile95Inherited": 36.87228461506013
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.15,
+        0.35,
+        0.65,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.2,
+      "balance": 11345423593.203018,
+      "historicalClosedDD": 23.44327977458722,
+      "blockDays": 60,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 32.70096809553158,
+      "percentile95Inherited": 34.69547602660454
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.15,
+        0.35,
+        0.65,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.4,
+      "balance": 6893805757.72251,
+      "historicalClosedDD": 40.4813038499231,
+      "blockDays": 20,
+      "resetBreaches": 0,
+      "inheritedBreaches": 1,
+      "addedBreaches": 1,
+      "percentile95Reset": 35.0412076583506,
+      "percentile95Inherited": 49.82734606655726
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.15,
+        0.35,
+        0.65,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.4,
+      "balance": 6893805757.72251,
+      "historicalClosedDD": 40.4813038499231,
+      "blockDays": 60,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 32.40756806465384,
+      "percentile95Inherited": 48.74270883260825
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.15,
+        0.35,
+        0.65,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.0,
+      "balance": 8268510341.091225,
+      "historicalClosedDD": 24.94035015147262,
+      "blockDays": 20,
+      "resetBreaches": 1,
+      "inheritedBreaches": 1,
+      "addedBreaches": 0,
+      "percentile95Reset": 42.43621219127895,
+      "percentile95Inherited": 42.43621219127895
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.15,
+        0.35,
+        0.65,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.0,
+      "balance": 8268510341.091225,
+      "historicalClosedDD": 24.94035015147262,
+      "blockDays": 60,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 38.876190552792444,
+      "percentile95Inherited": 38.876190552792444
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.15,
+        0.35,
+        0.65,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.2,
+      "balance": 7548461894.046059,
+      "historicalClosedDD": 24.92911898479655,
+      "blockDays": 20,
+      "resetBreaches": 1,
+      "inheritedBreaches": 1,
+      "addedBreaches": 0,
+      "percentile95Reset": 42.405450150672586,
+      "percentile95Inherited": 43.19799466662754
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.15,
+        0.35,
+        0.65,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.2,
+      "balance": 7548461894.046059,
+      "historicalClosedDD": 24.92911898479655,
+      "blockDays": 60,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 38.82460225524938,
+      "percentile95Inherited": 39.550840801382186
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.15,
+        0.35,
+        0.65,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.4,
+      "balance": 4672570507.714006,
+      "historicalClosedDD": 40.559967815270916,
+      "blockDays": 20,
+      "resetBreaches": 1,
+      "inheritedBreaches": 5,
+      "addedBreaches": 4,
+      "percentile95Reset": 41.5889193039112,
+      "percentile95Inherited": 51.92929978928329
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.4,
+      "guard": [
+        0.15,
+        0.35,
+        0.65,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.4,
+      "balance": 4672570507.714006,
+      "historicalClosedDD": 40.559967815270916,
+      "blockDays": 60,
+      "resetBreaches": 0,
+      "inheritedBreaches": 0,
+      "addedBreaches": 0,
+      "percentile95Reset": 38.33430658660255,
+      "percentile95Inherited": 50.86969527261099
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.55,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.0,
+      "balance": 211718305103.6279,
+      "historicalClosedDD": 32.720849178133136,
+      "blockDays": 20,
+      "resetBreaches": 1,
+      "inheritedBreaches": 1,
+      "addedBreaches": 0,
+      "percentile95Reset": 48.30976386793538,
+      "percentile95Inherited": 48.30976386793538
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.55,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.0,
+      "balance": 211718305103.6279,
+      "historicalClosedDD": 32.720849178133136,
+      "blockDays": 60,
+      "resetBreaches": 1,
+      "inheritedBreaches": 1,
+      "addedBreaches": 0,
+      "percentile95Reset": 44.67208404886551,
+      "percentile95Inherited": 44.67208404886551
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.55,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.2,
+      "balance": 208952514992.11417,
+      "historicalClosedDD": 32.720858148911624,
+      "blockDays": 20,
+      "resetBreaches": 2,
+      "inheritedBreaches": 3,
+      "addedBreaches": 1,
+      "percentile95Reset": 48.33010055963241,
+      "percentile95Inherited": 48.58783929648133
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.55,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.2,
+      "balance": 208952514992.11417,
+      "historicalClosedDD": 32.720858148911624,
+      "blockDays": 60,
+      "resetBreaches": 1,
+      "inheritedBreaches": 1,
+      "addedBreaches": 0,
+      "percentile95Reset": 44.672152319543436,
+      "percentile95Inherited": 45.35299220656037
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.55,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.4,
+      "balance": 122126801369.29225,
+      "historicalClosedDD": 40.661504171924875,
+      "blockDays": 20,
+      "resetBreaches": 1,
+      "inheritedBreaches": 11,
+      "addedBreaches": 10,
+      "percentile95Reset": 47.46604842927973,
+      "percentile95Inherited": 54.25092297978032
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.55,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 1,
+      "assumedHandoffDD": 0.4,
+      "balance": 122126801369.29225,
+      "historicalClosedDD": 40.661504171924875,
+      "blockDays": 60,
+      "resetBreaches": 1,
+      "inheritedBreaches": 5,
+      "addedBreaches": 4,
+      "percentile95Reset": 44.579412981545865,
+      "percentile95Inherited": 53.249603970256445
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.55,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.0,
+      "balance": 179674826955.34332,
+      "historicalClosedDD": 35.51144536512335,
+      "blockDays": 20,
+      "resetBreaches": 21,
+      "inheritedBreaches": 21,
+      "addedBreaches": 0,
+      "percentile95Reset": 54.47978113414512,
+      "percentile95Inherited": 54.47978113414512
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.55,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.0,
+      "balance": 179674826955.34332,
+      "historicalClosedDD": 35.51144536512335,
+      "blockDays": 60,
+      "resetBreaches": 8,
+      "inheritedBreaches": 8,
+      "addedBreaches": 0,
+      "percentile95Reset": 51.93690217710501,
+      "percentile95Inherited": 51.93690217710501
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.55,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.2,
+      "balance": 166100877374.36072,
+      "historicalClosedDD": 35.51084905273011,
+      "blockDays": 20,
+      "resetBreaches": 21,
+      "inheritedBreaches": 21,
+      "addedBreaches": 0,
+      "percentile95Reset": 54.553595916583305,
+      "percentile95Inherited": 54.85911549118366
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.55,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.2,
+      "balance": 166100877374.36072,
+      "historicalClosedDD": 35.51084905273011,
+      "blockDays": 60,
+      "resetBreaches": 7,
+      "inheritedBreaches": 7,
+      "addedBreaches": 0,
+      "percentile95Reset": 51.939095143345604,
+      "percentile95Inherited": 51.99444230842747
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.55,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.4,
+      "balance": 105475322383.63205,
+      "historicalClosedDD": 40.76958687665765,
+      "blockDays": 20,
+      "resetBreaches": 19,
+      "inheritedBreaches": 43,
+      "addedBreaches": 24,
+      "percentile95Reset": 54.41531365423687,
+      "percentile95Inherited": 58.86344956001663
+    },
+    {
+      "profile": "R9_DEFENSIVE",
+      "scale": 0.55,
+      "guard": [
+        0.25,
+        0.35,
+        0.8,
+        0.25
+      ],
+      "cost": 2,
+      "assumedHandoffDD": 0.4,
+      "balance": 105475322383.63205,
+      "historicalClosedDD": 40.76958687665765,
+      "blockDays": 60,
+      "resetBreaches": 5,
+      "inheritedBreaches": 22,
+      "addedBreaches": 17,
+      "percentile95Reset": 51.545753319552944,
+      "percentile95Inherited": 56.472382723340935
+    }
+  ]
+}
