@@ -1,0 +1,135 @@
+{
+  "status": "M1_APPROXIMATION_ONLY_NO_NATIVE_CSHARP",
+  "source_and_result_sha256": {
+    "r66_lineage_rebuild.py": "21e8d7dfa2c6eb78070cf8220a16d8f19865cea439b9bd314282094bd91928ea",
+    "r66_seed_overlap_rebuild.py": "622f50af9c19905e7f77baef05e7ac98b00254095ffe7af47441fb12e96192eb",
+    "rizan_phase_a_tight_screen.py": "ab24e4cef263311a93d8687d81ce3349c5c68df37d6450770e83fee482d56f47",
+    "rizan_r66_reconstruction.py": "02e0a8b2773a76f53130450ab22b5c92b01e69b90c2dd01c41a795d7e4b5e4f1",
+    "screen.py": "bb06cb45b8688b6cbddb78b15736740d4c8238e33fcef267659be85485d7193a",
+    "seed_combo.py": "1afc7f1ddaa5f56a8a3dbf753b9cd3991b1af233ab228584d1e49ae06f80bdf5",
+    "fallback_screen.py": "408c10e8ef1eb0dbc99c751ae35b865ad2d0581db08c3435bfe716a1f9be10db",
+    "extended_screen_results.json": "e94ffa8d49fc085a95595d59fa18784d53e9a5fb72315dae1eb856f34209aa4d",
+    "seed_combo_results.json": "70a58aecf4c8e5602a6dc8f942b98c8c6b87861250f58e52b981ba26a3133b44",
+    "fallback_results.json": "df7c64fff9a55aa9a38e2cdc518a7eb893d470fba4909a7c315d0f63ecb82686",
+    "screen.log": "1dd0d7ed7e95620d94aea5000d14dee2c8d5560e4d66e11d6ad542c5a28df105",
+    "seed_combo.log": "026d365020a9a6e697cb6cd9f86b01093179997f9ac62627ef893b7c6abb295a",
+    "fallback.log": "64895f705c530fe26273798ee61e8c336959781e5241571949ecc42cff78a7dc"
+  },
+  "input_dir": "/mnt/data/rizan_inputs",
+  "inputs": {
+    "RIZAN_REPLAY_SETTLEMENT_2016_2026_20261017.zip": "8aede88d0be49ac8f134ad983d00ae67313fca35edd676f903b7d6b6016a3ecb",
+    "RIZAN_BTC_RAW_20261113_PART_2.zip": "9f3659e3fb82a4cfb8eeb1aed1cb241194c500e4004f44ce652aa0ecc3e62e99",
+    "RIZAN_BTC_RAW_20261113_PART_1.zip": "3f71fc9d81b6fc894321f451f3afd92f6ed6d4910eec4ac7cc79e189ae4afa79",
+    "RIZAN_NOVEMBER_REPLAY_AND_ENTRY_AUDIT_20261113.zip": "16664fc84da965b7a39a11056fd90eb707cf4b6cc16c2004cb3a48971636a56c"
+  },
+  "dependencies": [
+    "numpy",
+    "pandas",
+    "numba"
+  ],
+  "run_order": [
+    "python /mnt/data/r66/screen.py",
+    "python /mnt/data/r66/seed_combo.py",
+    "python /mnt/data/r66/fallback_screen.py"
+  ],
+  "executed": {
+    "screen_train_configs": 3032,
+    "seed_train_iterations": 1600,
+    "fallback_train_iterations": 136,
+    "fallback_attempted_iterations": 2400,
+    "cost_scenarios": [
+      1,
+      2
+    ],
+    "finalists": [
+      30,
+      40,
+      40
+    ],
+    "monte_carlo_note": "Selected finalist bootstrap paths in result JSONs; not native floating-equity risk."
+  },
+  "observed": {
+    "lineage_maximin": [
+      {
+        "balance": 408.19188776381714,
+        "dd_proxy": 48.04904072880881,
+        "baskets": 420
+      },
+      {
+        "balance": 224.1609790577785,
+        "dd_proxy": 40.3624339763467,
+        "baskets": 276
+      }
+    ],
+    "fallback_subcriteria_rank24": {
+      "modules": [
+        [
+          25,
+          26
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          25,
+          26
+        ]
+      ],
+      "seed": [
+        64,
+        1,
+        1.25,
+        4,
+        1440
+      ],
+      "risk": [
+        0.035,
+        0.025,
+        0.04,
+        0.04
+      ],
+      "guard": true,
+      "wait_days": 0,
+      "continuous": [
+        {
+          "balance": 1971.8234557947408,
+          "dd_proxy": 33.29925123791452,
+          "baskets": 498
+        },
+        {
+          "balance": 1096.899101006103,
+          "dd_proxy": 29.24652696788025,
+          "baskets": 445
+        }
+      ],
+      "holdout": [
+        {
+          "balance": 105.41110169020381,
+          "dd_proxy": 18.69746600257808,
+          "baskets": 21
+        },
+        {
+          "balance": 106.32849850347154,
+          "dd_proxy": 9.434264822091631,
+          "baskets": 7
+        }
+      ],
+      "post_hoc_selection": true,
+      "mc_not_run_for_this_rank": true
+    },
+    "fallback_max_normal_balance": 39495.02018577848
+  },
+  "limitations": [
+    "No native C# engine replay; no real tick/cTrader; no independent OOS claim; no original R66 parity.",
+    "Single global basket, fixed quantity caps, conservative M1 stop-first, approximate costs and DD proxy.",
+    "BTC begins 2019; no XAU/EUR swap; approximate BTC funding.",
+    "Fallback attempted 2400 iterations but 136 distinct training profiles; seed screen includes duplicates.",
+    "No live or frozen branch changes.",
+    "Full receipts and logs are in the downloadable checkpoint ZIP; source and summary manifest are in this branch, not the full JSON receipts."
+  ],
+  "archive": {
+    "name": "RIZAN_R1_R66_M1_RETEST_CHECKPOINT_20261129.zip",
+    "sha256": "b4f09dee2416d168953fcb61a17c6f0a7c048b4caf5102ff7ed8807da638ee1e"
+  }
+}
