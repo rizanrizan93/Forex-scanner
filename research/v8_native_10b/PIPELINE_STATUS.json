@@ -1,9 +1,9 @@
 {
-  "AsOfWIB": "2026-11-29T02:22:20.871143+07:00",
-  "CompletedFullNativeReplays": 24,
-  "CompletedPriorityChallengers": 21,
+  "AsOfWIB": "2026-11-29T08:14:09.428853+07:00",
+  "CompletedFullNativeReplays": 25,
+  "CompletedPriorityChallengers": 22,
   "PriorityChallengersTotal": 45,
-  "UniqueCompletedParameterConfigurationsExcludingId": 22,
+  "UniqueCompletedParameterConfigurationsExcludingId": 23,
   "CompletedAnnualNativeCases": 0,
   "CompletedNewModuleScreens": 0,
   "BestB1": "V7_R1_CAP",
