@@ -1,0 +1,34 @@
+{
+  "native_runs/wide_new/neighbor_b1/NEIGHBOR_7201_PHASE_A_B_cost1.json.gz": {
+    "1": {
+      "n": 90,
+      "wins": 37,
+      "mean_return_pct": 0.7620640270617324,
+      "normalized_pf": 1.3520626330929255,
+      "net_usd": 955.1400000001695
+    },
+    "-1": {
+      "n": 186,
+      "wins": 77,
+      "mean_return_pct": 1.7087995410406072,
+      "normalized_pf": 1.7361890485388427,
+      "net_usd": 836.8300000002446
+    }
+  },
+  "native_runs/wide_new/neighbor_b2/NEIGHBOR_7201_PHASE_A_B_cost2.json.gz": {
+    "1": {
+      "n": 89,
+      "wins": 37,
+      "mean_return_pct": 1.0704795213363891,
+      "normalized_pf": 1.5264718869428167,
+      "net_usd": 1222.9485000001944
+    },
+    "-1": {
+      "n": 179,
+      "wins": 71,
+      "mean_return_pct": 1.592354855277803,
+      "normalized_pf": 1.6680838587945923,
+      "net_usd": 502.8880000002878
+    }
+  }
+}
