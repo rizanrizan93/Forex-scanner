@@ -1,0 +1,138 @@
+{
+  "7600": {
+    "parent": 7500,
+    "tapes": {
+      "0": {
+        "rows": 560,
+        "prefix_rows": 256,
+        "prefix_exact": true,
+        "sha256": "654390c3209571692b4fd196587dd0e3210373c33e11e56719ef5db59111cc21"
+      },
+      "1": {
+        "rows": 876,
+        "prefix_rows": 448,
+        "prefix_exact": true,
+        "sha256": "6c455c00117616330b34cb4480c01e7c88969047d3c19f2c29757fad2fdca0e0"
+      }
+    }
+  },
+  "7601": {
+    "parent": 7501,
+    "tapes": {
+      "0": {
+        "rows": 642,
+        "prefix_rows": 306,
+        "prefix_exact": true,
+        "sha256": "48b5ba27e96587be497ffb4f0b62503b77e23e1f58f2c5d46a486f0054d3295c"
+      },
+      "1": {
+        "rows": 803,
+        "prefix_rows": 403,
+        "prefix_exact": true,
+        "sha256": "5737c895d0636ed777900d0e6c337c3eff45744dffcb4a844c79931aa5b6f9be"
+      }
+    }
+  },
+  "7602": {
+    "parent": 7502,
+    "tapes": {
+      "0": {
+        "rows": 74,
+        "prefix_rows": 35,
+        "prefix_exact": true,
+        "sha256": "33ff99d5aef41943b86f35886bd52c978ac651fc609c0689f005938748df8712"
+      },
+      "1": {
+        "rows": 876,
+        "prefix_rows": 448,
+        "prefix_exact": true,
+        "sha256": "6c455c00117616330b34cb4480c01e7c88969047d3c19f2c29757fad2fdca0e0"
+      }
+    }
+  },
+  "7603": {
+    "parent": 7503,
+    "tapes": {
+      "0": {
+        "rows": 82,
+        "prefix_rows": 50,
+        "prefix_exact": true,
+        "sha256": "d34ea119210242d949a8cee3701f0aa0fa3f598e20d2e7dffe9a1cdfe6cff068"
+      },
+      "1": {
+        "rows": 988,
+        "prefix_rows": 475,
+        "prefix_exact": true,
+        "sha256": "c85622db84cad9e405fff2078dca829f15e6a0ba25f7929704430eade65e41c1"
+      }
+    }
+  },
+  "7610": {
+    "parent": 7510,
+    "tapes": {
+      "0": {
+        "rows": 633,
+        "prefix_rows": 291,
+        "prefix_exact": true,
+        "sha256": "eda9dbe68c4b8c37173dc37c64c53ac450a5b24ab7eb31c95bc2671f35d45149"
+      },
+      "1": {
+        "rows": 876,
+        "prefix_rows": 448,
+        "prefix_exact": true,
+        "sha256": "6c455c00117616330b34cb4480c01e7c88969047d3c19f2c29757fad2fdca0e0"
+      }
+    }
+  },
+  "7611": {
+    "parent": 7511,
+    "tapes": {
+      "0": {
+        "rows": 560,
+        "prefix_rows": 256,
+        "prefix_exact": true,
+        "sha256": "654390c3209571692b4fd196587dd0e3210373c33e11e56719ef5db59111cc21"
+      },
+      "1": {
+        "rows": 1053,
+        "prefix_rows": 516,
+        "prefix_exact": true,
+        "sha256": "9cc96ce4440ab3e122a28d5091a9cd771968cde361a8f30507c0edc585dfe122"
+      }
+    }
+  },
+  "7612": {
+    "parent": 7512,
+    "tapes": {
+      "0": {
+        "rows": 642,
+        "prefix_rows": 306,
+        "prefix_exact": true,
+        "sha256": "48b5ba27e96587be497ffb4f0b62503b77e23e1f58f2c5d46a486f0054d3295c"
+      },
+      "1": {
+        "rows": 876,
+        "prefix_rows": 448,
+        "prefix_exact": true,
+        "sha256": "6c455c00117616330b34cb4480c01e7c88969047d3c19f2c29757fad2fdca0e0"
+      }
+    }
+  },
+  "7613": {
+    "parent": 7513,
+    "tapes": {
+      "0": {
+        "rows": 715,
+        "prefix_rows": 341,
+        "prefix_exact": true,
+        "sha256": "a9f4192d5bf8f2fc283dd7ce4dfb24a4fb8cd583eb73c27cec883a12de014206"
+      },
+      "1": {
+        "rows": 1053,
+        "prefix_rows": 516,
+        "prefix_exact": true,
+        "sha256": "9cc96ce4440ab3e122a28d5091a9cd771968cde361a8f30507c0edc585dfe122"
+      }
+    }
+  }
+}
