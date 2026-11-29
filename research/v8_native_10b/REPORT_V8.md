@@ -1,7 +1,7 @@
 # RIZAN V8 — actual native replay evidence
-As of 2026-11-29T19:35:52.586835+07:00. Research in progress; target USD10 billion remains unchanged.
+As of 2026-11-29T20:08:51.158637+07:00. Research in progress; target USD10 billion remains unchanged.
 
-Completed full continuous native replays: 30. Unique B1 challengers: 27. New module screens: 0. New annual-reset simulations: 0.
+Completed full continuous native replays: 31. Unique B1 challengers: 28. New module screens: 0. New annual-reset simulations: 0.
 
 | Candidate | Initial USD | Ending USD | Floating DD | PF | Baskets | Requests | Status |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -9,6 +9,7 @@ Completed full continuous native replays: 30. Unique B1 challengers: 27. New mod
 | V7_R1_CAP | 100 | 1,914,512,335.85 | 58.908457% | 2.1299 | 1040 | 215557 | B1 improvement; robustness pending |
 | V7_R1_CAP_LOCK | 100 | 1,914,512,335.85 | 58.908457% | 2.1299 | 1040 | 215557 | B1 improvement; robustness pending |
 | V7_EUR_T12_BE4 | 100 | 1,913,356,584.10 | 58.753694% | 2.1279 | 1058 | 215846 | B1 improvement; robustness pending |
+| V7_EUR_T15_BE4 | 100 | 1,913,356,584.10 | 58.753694% | 2.1279 | 1058 | 215846 | B1 improvement; robustness pending |
 | V7_EUR_T12_BE3 | 100 | 1,889,793,789.50 | 58.753694% | 2.1201 | 1058 | 214866 | B1 improvement; robustness pending |
 | V7_EUR_T15_BE3 | 100 | 1,889,793,789.50 | 58.753694% | 2.1201 | 1058 | 214866 | B1 improvement; robustness pending |
 | V7_LOCK_BTC18_ALL_CAP | 100 | 1,889,793,789.50 | 58.753694% | 2.1201 | 1058 | 214866 | B1 improvement; robustness pending |
@@ -47,6 +48,7 @@ Previous B1 native benchmark below60% is retained: USD1,838,731,373.84, floating
 | V7_R1_CAP | 52.940241% | 98.88 | 54.158354% | 27.258661% | 8 |
 | V7_R1_CAP_LOCK | 52.940241% | 98.88 | 54.158354% | 27.258661% | 8 |
 | V7_EUR_T12_BE4 | 52.765743% | 98.88 | 54.212345% | 27.273177% | 8 |
+| V7_EUR_T15_BE4 | 52.765743% | 98.88 | 54.212345% | 27.273177% | 8 |
 | V7_EUR_T12_BE3 | 52.765743% | 98.88 | 54.212345% | 27.273177% | 8 |
 | V7_EUR_T15_BE3 | 52.765743% | 98.88 | 54.212345% | 27.273177% | 8 |
 | V7_LOCK_BTC18_ALL_CAP | 52.765743% | 98.88 | 54.212345% | 27.273177% | 8 |
@@ -78,6 +80,7 @@ Previous B1 native benchmark below60% is retained: USD1,838,731,373.84, floating
 | V7_R1_CAP | 1,805,985,550.69 | 13,360,281.45 | 95,166,403.70 |
 | V7_R1_CAP_LOCK | 1,805,985,550.69 | 13,360,281.45 | 95,166,403.70 |
 | V7_EUR_T12_BE4 | 1,806,027,310.00 | 12,087,552.29 | 95,241,621.81 |
+| V7_EUR_T15_BE4 | 1,806,027,310.00 | 12,087,552.29 | 95,241,621.81 |
 | V7_EUR_T12_BE3 | 1,780,779,576.96 | 13,411,021.55 | 95,603,090.99 |
 | V7_EUR_T15_BE3 | 1,780,779,576.96 | 13,411,021.55 | 95,603,090.99 |
 | V7_LOCK_BTC18_ALL_CAP | 1,780,779,576.96 | 13,411,021.55 | 95,603,090.99 |
