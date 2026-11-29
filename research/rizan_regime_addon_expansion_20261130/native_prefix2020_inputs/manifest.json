@@ -1,0 +1,17 @@
+{
+  "xau_2012_2026.csv": {
+    "rows": 3239893,
+    "sha256": "0f4489783cfce7e44abf1f40dd91f8a247d7898b53f1a79b0e15c0361b8f063a",
+    "cutoff_exclusive": "2021-01-05"
+  },
+  "eur_2012_2026.csv": {
+    "rows": 3405926,
+    "sha256": "e7b32ffdd4b6331facb3daa1c500269a4ccec733d989b794e3f73df86d4a5112",
+    "cutoff_exclusive": "2021-01-05"
+  },
+  "BTCUSD_M1.csv": {
+    "rows": 1058400,
+    "sha256": "c44eead82098d7f9f9f93d684c62f91b911ef1876e75213003e24086345bf12c",
+    "cutoff_exclusive": "2021-01-05"
+  }
+}
