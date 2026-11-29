@@ -1,0 +1,1092 @@
+{
+  "native_runs/bull_bear_path_a2/profiles.json": {
+    "sha256": "211ab5a8c6dbd4af6e13225a906ca9e8b2e0c45420a819f079b9c6e4ca2cb88e",
+    "profiles": [
+      {
+        "Id": "UNION_7510_R4",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7510,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "UNION_7513_R4",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7513,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      }
+    ]
+  },
+  "native_runs/bull_bear_router_b2/profiles.json": {
+    "sha256": "42be1e12448112ccd7cec49f92e40e18c1b4b9384f73aa98d7532f7f620ec6d1",
+    "profiles": [
+      {
+        "Id": "ROBUST_7520",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7520,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "ROBUST_7521",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7521,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "ROBUST_7522",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7522,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "ROBUST_7523",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7523,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      }
+    ]
+  },
+  "native_runs/bull_bear_b1/profiles.json": {
+    "sha256": "2a32753af203147cd13e0172c41c0fa7c2a45498ee6218c094a8712d915520bd",
+    "profiles": [
+      {
+        "Id": "BASE7201_BUY",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7201,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 2,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 1,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "BASE7201_SELL",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7201,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 2,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 2,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "BULL_BEAR_7500",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7500,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "BULL_BEAR_7501",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7501,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "BULL_BEAR_7502",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7502,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "BULL_BEAR_7503",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7503,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      }
+    ]
+  },
+  "native_runs/bull_bear_router_b1/profiles.json": {
+    "sha256": "42be1e12448112ccd7cec49f92e40e18c1b4b9384f73aa98d7532f7f620ec6d1",
+    "profiles": [
+      {
+        "Id": "ROBUST_7520",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7520,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "ROBUST_7521",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7521,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "ROBUST_7522",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7522,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "ROBUST_7523",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7523,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      }
+    ]
+  },
+  "native_runs/bull_bear_path_a1/profiles.json": {
+    "sha256": "211ab5a8c6dbd4af6e13225a906ca9e8b2e0c45420a819f079b9c6e4ca2cb88e",
+    "profiles": [
+      {
+        "Id": "UNION_7510_R4",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7510,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "UNION_7513_R4",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7513,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      }
+    ]
+  },
+  "native_runs/bull_bear_b2/profiles.json": {
+    "sha256": "2a32753af203147cd13e0172c41c0fa7c2a45498ee6218c094a8712d915520bd",
+    "profiles": [
+      {
+        "Id": "BASE7201_BUY",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7201,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 2,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 1,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "BASE7201_SELL",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7201,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 2,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 2,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "BULL_BEAR_7500",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7500,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "BULL_BEAR_7501",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7501,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "BULL_BEAR_7502",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7502,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "BULL_BEAR_7503",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7503,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 1,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      }
+    ]
+  },
+  "native_runs/bull_bear_refine_b2/profiles.json": {
+    "sha256": "f113b94fafd822ec30af5cce09a571c07dac1763001a74a1460215b12ad535d3",
+    "profiles": [
+      {
+        "Id": "UNION_7510_R4",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7510,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "UNION_7511_R4",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7511,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "UNION_7512_R4",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7512,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "UNION_7513_R4",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7513,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "REFINE_7500_R4",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7500,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "REFINE_7500_T5",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7500,
+          "Sl": 2,
+          "Tp": 4,
+          "Hold": 3,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      }
+    ]
+  },
+  "native_runs/bull_bear_refine_b1/profiles.json": {
+    "sha256": "f113b94fafd822ec30af5cce09a571c07dac1763001a74a1460215b12ad535d3",
+    "profiles": [
+      {
+        "Id": "UNION_7510_R4",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7510,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "UNION_7511_R4",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7511,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "UNION_7512_R4",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7512,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "UNION_7513_R4",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7513,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "REFINE_7500_R4",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7500,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "REFINE_7500_T5",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2018,
+        "Seed": {
+          "Base": 7500,
+          "Sl": 2,
+          "Tp": 4,
+          "Hold": 3,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 3,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      }
+    ]
+  },
+  "native_runs/bull_bear_full/b2/profiles.json": {
+    "sha256": "f01c65b2b6d8b8ce7c0a7cd47340d5593bcc49e58bab9b693ee3218b785860c9",
+    "profiles": [
+      {
+        "Id": "FULL_SEED_7610",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2026,
+        "Seed": {
+          "Base": 7610,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "FULL_SEED_7613",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2026,
+        "Seed": {
+          "Base": 7613,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      }
+    ]
+  },
+  "native_runs/bull_bear_full/hybrid_b1/profiles.json": {
+    "sha256": "97db073cf9036b4b574c1a27092d25342daecdbc8a30dd0e90b7351c6ccf719c",
+    "profiles": [
+      {
+        "Id": "FULL_7610_HANDOFF2500_R12",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2026,
+        "Seed": {
+          "Base": 7610,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": false,
+          "HandoffEquity": 2500
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000,
+        "XauRisk": 1.25,
+        "EurRisk": 0.65,
+        "BtcBatchOrders": 16,
+        "BtcBatchRisk": 0.015,
+        "BtcBuyTarget": 18,
+        "BtcBuyHours": 72,
+        "EarlyRiskMask": 7,
+        "EarlyRiskLook": 6,
+        "EarlyRiskThreshold": 0.5,
+        "EarlyRiskFactor": 0.6,
+        "EarlyRiskLimit": 1000000000
+      }
+    ]
+  },
+  "native_runs/bull_bear_full/b1/profiles.json": {
+    "sha256": "f01c65b2b6d8b8ce7c0a7cd47340d5593bcc49e58bab9b693ee3218b785860c9",
+    "profiles": [
+      {
+        "Id": "FULL_SEED_7610",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2026,
+        "Seed": {
+          "Base": 7610,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      },
+      {
+        "Id": "FULL_SEED_7613",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2026,
+        "Seed": {
+          "Base": 7613,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": true,
+          "HandoffEquity": 1000000000000
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      }
+    ]
+  },
+  "native_runs/bull_bear_full/hybrid_b2/profiles.json": {
+    "sha256": "97db073cf9036b4b574c1a27092d25342daecdbc8a30dd0e90b7351c6ccf719c",
+    "profiles": [
+      {
+        "Id": "FULL_7610_HANDOFF2500_R12",
+        "Mode": "off",
+        "Year": 2012,
+        "EndYear": 2026,
+        "Seed": {
+          "Base": 7610,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Trend": 0,
+          "Session": 0,
+          "Risk": 2,
+          "Universe": 4,
+          "Day": 2,
+          "Threshold": 3,
+          "Direction": 0,
+          "SeedOnly": false,
+          "HandoffEquity": 2500
+        },
+        "GrowthRisk": 12,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000,
+        "XauRisk": 1.25,
+        "EurRisk": 0.65,
+        "BtcBatchOrders": 16,
+        "BtcBatchRisk": 0.015,
+        "BtcBuyTarget": 18,
+        "BtcBuyHours": 72,
+        "EarlyRiskMask": 7,
+        "EarlyRiskLook": 6,
+        "EarlyRiskThreshold": 0.5,
+        "EarlyRiskFactor": 0.6,
+        "EarlyRiskLimit": 1000000000
+      }
+    ]
+  }
+}
