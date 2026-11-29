@@ -129,9 +129,9 @@ static class Program{
  static DateTime Dt(string x)=>DateTime.Parse(x,C,DateTimeStyles.AssumeUniversal|DateTimeStyles.AdjustToUniversal);
  static IEnumerable<Bar> Read(string file){
   using var r=new StreamReader(file);
-  if(r.ReadLine()?.Trim()!="timestamp,open,high,low,close")throw new Exception("invalid CSV header "+file);
+  var header=r.ReadLine()?.Trim().Split(',');if(header==null||header.Length<5||string.Join(",",header.Take(5))!="timestamp,open,high,low,close")throw new Exception("invalid CSV header "+file);
   string? s;while((s=r.ReadLine())!=null){
-   string[] a=s.Split(',');if(a.Length!=5)throw new Exception("bad row "+file);
+   string[] a=s.Split(',');if(a.Length!=header.Length)throw new Exception("bad row "+file);
    var b=new Bar(Dt(a[0]),double.Parse(a[1],C),double.Parse(a[2],C),double.Parse(a[3],C),double.Parse(a[4],C));
    if(b.At.Ticks%TimeSpan.TicksPerMinute!=0||new[]{b.Open,b.High,b.Low,b.Close}.Any(x=>!double.IsFinite(x)||x<=0)||b.High<Math.Max(b.Open,b.Close)||b.Low>Math.Min(b.Open,b.Close)||b.High<b.Low)throw new Exception("invalid OHLC "+file);
    yield return b;
@@ -142,10 +142,12 @@ static class Program{
   if(args.Length==1&&args[0]=="--selftest"){
    var a=Dt("2019-01-01");var e=new Engine(new(){new Lane(Specs[2],Fixture(a))},1,a,a.AddDays(54));var result=e.Run();using var d=JsonDocument.Parse(JsonSerializer.Serialize(result));if(d.RootElement.GetProperty("trades").GetInt32()<1)throw new Exception("fixture did not exercise orders");Console.WriteLine("SELFTEST_PASS");return 0;
   }
-  if(args.Length!=5){Console.Error.WriteLine("Usage: R10ModuleReplay <CSV directory> <start UTC> <end exclusive UTC> <cost multiplier> <output JSON>");return 2;}
+  if(args.Length!=6){Console.Error.WriteLine("Usage: R10ModuleReplay <restored CSV directory> <start UTC> <end exclusive UTC> <cost multiplier> <output JSON> <recon|v2>");return 2;}
   DateTime start=Dt(args[1]),end=Dt(args[2]);double cost=double.Parse(args[3],C);
   if(end<=start||!double.IsFinite(cost)||cost<=0)throw new Exception("invalid run parameters");
-  var lanes=Specs.Select(s=>new Lane(s,Read(Path.Combine(args[0],s.Symbol+".csv")))).ToList();
-  var report=new Engine(lanes,cost,start,end).Run();File.WriteAllText(args[4],JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true}));return 0;
+  var names=new Dictionary<string,string>{{"XAUUSD","xau_2012_2026.csv"},{"EURUSD","eur_2012_2026.csv"},{"BTCUSD","BTCUSD_M1.csv"}};
+  var risks=args[5] switch {"recon"=>new[]{.01,0d,.03},"v2"=>new[]{.02,.005,.02},_=>throw new Exception("unknown profile")};
+  var lanes=Specs.Select((s,i)=>new Lane(s with {Risk=risks[i]},Read(Path.Combine(args[0],names[s.Symbol])))).ToList();
+  var report=new Engine(lanes,cost,start,end).Run();File.WriteAllText(args[4],JsonSerializer.Serialize(new {profile=args[5],result=report},new JsonSerializerOptions{WriteIndented=true}));return 0;
  }
 }
