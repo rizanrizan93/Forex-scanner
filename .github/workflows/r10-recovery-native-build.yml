@@ -1,0 +1,50 @@
+name: R10 recovery - isolated CSharp build and selftest
+on:
+  push:
+    branches: ['research/r10-r21-replication-20261129']
+    paths:
+      - 'research/fixed_basket_replication/r10_native_module/**'
+      - '.github/workflows/r10-recovery-native-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build price-driven addon module and test synthetic fixture
+        run: |
+          set -euo pipefail
+          p=research/fixed_basket_replication/r10_native_module
+          dotnet build "$p/R10ModuleReplay.csproj" -c Release -o r10-module-build
+          dotnet r10-module-build/R10ModuleReplay.dll --selftest
+          (cd r10-module-build && sha256sum R10ModuleReplay.dll > SHA256SUMS)
+          printf '%s\n' '{"classification":"R10_ADDON_ONLY_FIXTURE_BUILD","historicalRuns":0,"fullR10Parity":false,"nativeHistoricalDD":null,"liveApproved":false}' > r10-module-build/STATUS.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r10-module-build-fixture-only
+          path: r10-module-build/
+          if-no-files-found: error
+  baseline-build-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: bash research/fixed_basket_replication/native_baseline/build_isolated.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r10-recovery-v8-baseline-build-only
+          path: recovery-build/
+          if-no-files-found: error
