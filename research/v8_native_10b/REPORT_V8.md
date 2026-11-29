@@ -1,7 +1,7 @@
 # RIZAN V8 — actual native replay evidence
-As of 2026-11-29T19:08:08.217718+07:00. Research in progress; target USD10 billion remains unchanged.
+As of 2026-11-29T19:21:40.819852+07:00. Research in progress; target USD10 billion remains unchanged.
 
-Completed full continuous native replays: 28. Unique B1 challengers: 25. New module screens: 0. New annual-reset simulations: 0.
+Completed full continuous native replays: 29. Unique B1 challengers: 26. New module screens: 0. New annual-reset simulations: 0.
 
 | Candidate | Initial USD | Ending USD | Floating DD | PF | Baskets | Requests | Status |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -20,6 +20,7 @@ Completed full continuous native replays: 28. Unique B1 challengers: 25. New mod
 | V7_SELL8_H8 | 100 | 1,838,577,161.03 | 58.653026% | 2.1131 | 1057 | 208311 | B1 improvement; robustness pending |
 | V7_SELL6_H8 | 100 | 1,833,074,917.28 | 58.653026% | 2.1135 | 1057 | 207235 | B1 improvement; robustness pending |
 | V7_SELL4_H16 | 100 | 1,826,840,492.54 | 59.167688% | 2.1002 | 1057 | 206020 | B1 improvement; robustness pending |
+| V7_EUR_T15_BE2 | 100 | 1,811,998,569.05 | 58.742845% | 2.1075 | 1058 | 205484 | B1 improvement; robustness pending |
 | V7_EUR_T12_BE2 | 100 | 1,811,998,569.05 | 58.742845% | 2.1075 | 1058 | 205484 | B1 improvement; robustness pending |
 | V7_SELL8_H16 | 100 | 1,800,988,134.03 | 59.167688% | 2.0823 | 1057 | 207278 | REJECT: terminal forced close |
 | V7_SELL6_H16 | 100 | 1,793,990,004.49 | 59.167688% | 2.0816 | 1057 | 206080 | REJECT: terminal forced close |
@@ -56,6 +57,7 @@ Previous B1 native benchmark below60% is retained: USD1,838,731,373.84, floating
 | V7_SELL8_H8 | 53.036884% | 98.88 | 54.160708% | 27.225451% | 8 |
 | V7_SELL6_H8 | 53.041715% | 98.88 | 54.160708% | 27.225451% | 8 |
 | V7_SELL4_H16 | 53.272942% | 98.88 | 54.080092% | 27.223524% | 8 |
+| V7_EUR_T15_BE2 | 52.747688% | 98.88 | 54.128513% | 27.240762% | 8 |
 | V7_EUR_T12_BE2 | 52.747688% | 98.88 | 54.128513% | 27.240762% | 8 |
 | V7_SELL8_H16 | 53.233215% | 98.88 | 54.080092% | 27.223524% | 8 |
 | V7_SELL6_H16 | 53.233215% | 98.88 | 54.080092% | 27.223524% | 8 |
@@ -85,6 +87,7 @@ Previous B1 native benchmark below60% is retained: USD1,838,731,373.84, floating
 | V7_SELL8_H8 | 1,742,550,956.46 | 12,997,086.36 | 83,029,018.21 |
 | V7_SELL6_H8 | 1,737,637,759.09 | 12,880,485.29 | 82,556,572.89 |
 | V7_SELL4_H16 | 1,700,398,145.17 | 12,966,306.85 | 113,475,940.52 |
+| V7_EUR_T15_BE2 | 1,706,569,417.71 | 11,692,364.11 | 93,736,687.22 |
 | V7_EUR_T12_BE2 | 1,706,569,417.71 | 11,692,364.11 | 93,736,687.22 |
 | V7_SELL8_H16 | 1,700,956,418.79 | 13,180,063.23 | 86,851,552.01 |
 | V7_SELL6_H16 | 1,695,108,932.12 | 13,076,686.40 | 85,804,285.97 |
