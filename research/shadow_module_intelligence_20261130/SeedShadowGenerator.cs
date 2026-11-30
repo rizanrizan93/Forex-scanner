@@ -22,7 +22,7 @@ static class SeedShadowGenerator {
  sealed record Profile(string Id,int Year,int EndYear,Seed Seed);
  sealed record Point(long Minute,int Symbol,int Side,int Trend,double Atr,double Anchor);
  sealed record SignalRank(long Minute,int Symbol,int Side,int Module,double Score,double Scale,int GlobalSamples,int ContextSamples,bool Warmup,int Regime);
- sealed record Output(SignalRank[] Ranks,ShadowResult[] Outcomes,ShadowAudit Audit,int MissingSignals,int TotalSignals,int Bars,int WarmupBlocks);
+ sealed record Output(SignalRank[] Ranks,ShadowResult[] Outcomes,ShadowAudit Audit,MarketObservation[] Markets,int MissingSignals,int TotalSignals,int Bars,int WarmupBlocks);
  static string Sha(string path){using var f=File.OpenRead(path);return Convert.ToHexString(SHA256.HashData(f)).ToLowerInvariant();}
  static DateTime At(long minute)=>DateTime.UnixEpoch.AddMinutes(minute);
  static double D(string x)=>double.Parse(x,NumberStyles.Float,Inv);
@@ -55,7 +55,7 @@ static class SeedShadowGenerator {
   var book=new ShadowBook(specs);var ranker=new AdaptiveRanker(rankCfg);
   var detector=new CausalDailyRegimeDetector(detCfg);
   var results=new List<ShadowResult>();var ranks=new List<SignalRank>();
-  var daily=new Queue<DailyBar>();DateTime day=DateTime.MinValue,last=DateTime.MinValue;
+  var markets=new List<MarketObservation>();var daily=new Queue<DailyBar>();DateTime day=DateTime.MinValue,last=DateTime.MinValue;
   double o=0,h=0,l=0,c=0;MarketObservation? market=null;
   int ix=0,missing=0,count=0,warm=0;
   foreach(var b in bars){
@@ -64,7 +64,7 @@ static class SeedShadowGenerator {
     if(day!=DateTime.MinValue)daily.Enqueue(new(day.AddDays(1),day.AddDays(1),o,h,l,c));
     day=b.At.Date;o=b.O;h=b.H;l=b.L;c=b.C;
    }else{h=Math.Max(h,b.H);l=Math.Min(l,b.L);c=b.C;}
-   while(daily.Count>0&&daily.Peek().AvailableUtc<b.At)market=detector.Observe(b.At,daily.Dequeue()).Market;
+   while(daily.Count>0&&daily.Peek().AvailableUtc<b.At){market=detector.Observe(b.At,daily.Dequeue()).Market;markets.Add(market);}
    Regime regime=market!=null&&b.At-market.ClosedUtc<=TimeSpan.FromHours(96)?Map(market.Regime):Regime.Unknown;
    long minute=(b.At.Ticks-DateTime.UnixEpoch.Ticks)/TimeSpan.TicksPerMinute;
    while(ix<signals.Length&&signals[ix].Minute<minute){missing++;ix++;}
@@ -79,7 +79,7 @@ static class SeedShadowGenerator {
    foreach(var r in book.CompleteBar(b.AvailableUtc,b)){ranker.Publish(b.AvailableUtc,r);results.Add(r);}
   }
   missing+=signals.Length-ix;
-  return new(ranks.ToArray(),results.ToArray(),book.Audit(),missing,signals.Length,count,warm);
+  return new(ranks.ToArray(),results.ToArray(),book.Audit(),markets.ToArray(),missing,signals.Length,count,warm);
  }
  static void WriteRanks(string path,int b,IEnumerable<SignalRank> rows){
   using var f=new StreamWriter(path);f.WriteLine("base,minute,symbol,side,module,score,scale");
@@ -107,20 +107,21 @@ static class SeedShadowGenerator {
   if(cutoff>new DateTime(2026,11,13,3,0,0,DateTimeKind.Utc)||cutoff.Minute!=0||cutoff.Second!=0)throw new Exception("INVALID_CUTOFF");
   var rc=args.Length>=6?JsonSerializer.Deserialize<RankConfig>(File.ReadAllText(args[5]))!:new RankConfig();
   var dc=args.Length>=7?JsonSerializer.Deserialize<DetectorConfig>(File.ReadAllText(args[6]))!:new DetectorConfig();
-  Directory.CreateDirectory(args[3]);var manifest=new List<object>();var ranks=new List<SignalRank>();var outcomes=new List<ShadowResult>();
+  Directory.CreateDirectory(args[3]);var manifest=new List<object>();var ranks=new List<SignalRank>();var outcomes=new List<ShadowResult>();MarketObservation[]? xauMarkets=null;
   for(int sym=0;sym<2;sym++){
    if((Universes[p.Seed.Universe]&(1<<sym))==0)continue;
    string input=Path.Combine(args[2],PriceNames[sym]);if(Sha(input)!=PriceSha[sym])throw new Exception("PRIVATE_PRICE_SHA_MISMATCH");
    string tape=Path.Combine(args[1],$"base{p.Seed.Base}_symbol{sym}.bin");
    var sig=ReadTape(tape,sym,p,cutoff);var x=Run(p,sym,sig,Bars(input,sym,cutoff),rc,dc);
    if(x.MissingSignals!=0)throw new Exception("MISSING_SIGNAL_PRICE_BAR");
-   ranks.AddRange(x.Ranks);outcomes.AddRange(x.Outcomes);
+   ranks.AddRange(x.Ranks);outcomes.AddRange(x.Outcomes);if(sym==1)xauMarkets=x.Markets;
    manifest.Add(new{Symbol=sym,PriceSha=PriceSha[sym],TapeSha=Sha(tape),x.TotalSignals,x.Bars,x.WarmupBlocks,x.Audit,Outcomes=x.Outcomes.Length});
   }
   string rankPath=Path.Combine(args[3],"seed_shadow_ranks.csv");WriteRanks(rankPath,p.Seed.Base,ranks);
   string outcomePath=Path.Combine(args[3],"seed_shadow_outcomes.jsonl");
   File.WriteAllLines(outcomePath,outcomes.OrderBy(x=>x.AvailableUtc).ThenBy(x=>x.Id).Select(x=>JsonSerializer.Serialize(x)));
-  var report=new{Classification="FOUR_PATH_UNIT_RISK_SHADOW_NOT_NATIVE_PARITY",Profile=p.Id,ProfileSha=Sha(args[0]),Cutoff=cutoff,RankConfig=rc,DetectorConfig=dc,Assets=manifest,RankSha=Sha(rankPath),OutcomeSha=Sha(outcomePath)};
+  string? marketSha=null;if(xauMarkets!=null){string mp=Path.Combine(args[3],"xau_market_observations.json");File.WriteAllText(mp,JsonSerializer.Serialize(xauMarkets));marketSha=Sha(mp);}
+  var report=new{MarketSha=marketSha,Classification="FOUR_PATH_UNIT_RISK_SHADOW_NOT_NATIVE_PARITY",Profile=p.Id,ProfileSha=Sha(args[0]),Cutoff=cutoff,RankConfig=rc,DetectorConfig=dc,Assets=manifest,RankSha=Sha(rankPath),OutcomeSha=Sha(outcomePath)};
   File.WriteAllText(Path.Combine(args[3],"shadow_manifest.json"),JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true}));
   Console.WriteLine(JsonSerializer.Serialize(report));
  }
