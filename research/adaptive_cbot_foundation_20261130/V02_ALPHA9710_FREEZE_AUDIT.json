@@ -1,0 +1,256 @@
+{
+  "status": "RESEARCH_ONLY_SHADOW_V02_AND_ALPHA9710_NO_LIVE_PROMOTION",
+  "date": "2026-11-30",
+  "parent": "0c749b72aa6dacaabd64028a4629f6e48f6493a4",
+  "build": {
+    "commit": "da0545175b966ce30d9019a0b6fb0d86aa166475",
+    "run": 46424735784,
+    "artifact": 15380975775,
+    "algo": "RizanAdaptiveFoundation_V02_SHADOW_ONLY.algo",
+    "sha256": "a7afea7ddf5880536bb6bfcd6ec850ab0a40ea527d68378c241cbc3f937d4318",
+    "compile": "PASS",
+    "multi_shadow_selftest": "PASS",
+    "staging_bridge": "PASS",
+    "previous_failed_run": 46424470086,
+    "fix": "synthetic SELL quote in selftest had not reached TP; corrected quote, no core change"
+  },
+  "raw_m1_parity": {
+    "period": "2012-2018 plus warmup",
+    "module_columns": [
+      "module",
+      "raw_reference",
+      "native_Csharp",
+      "archived_tape",
+      "archived_missing"
+    ],
+    "modules": [
+      [
+        2,
+        257,
+        257,
+        256,
+        0
+      ],
+      [
+        3,
+        38,
+        38,
+        35,
+        0
+      ],
+      [
+        4,
+        51,
+        51,
+        45,
+        0
+      ],
+      [
+        6,
+        552,
+        552,
+        548,
+        0
+      ],
+      [
+        7,
+        531,
+        531,
+        530,
+        0
+      ],
+      [
+        8,
+        647,
+        647,
+        630,
+        0
+      ],
+      [
+        9,
+        196,
+        196,
+        196,
+        0
+      ]
+    ],
+    "module9_prior_audit": "FOUNDATION_AUDIT.json",
+    "new_raw_prefix_cases": 10,
+    "new_raw_prefix_passed": 10,
+    "cutoffs": [
+      "2016-01-01",
+      "2018-01-01"
+    ],
+    "notes": "Raw generators match reference; 32 extra raw signals versus archived tapes across modules 2-8 require original admission and cross-asset arbitration. Module1 7100/7201 composite not ported. No portfolio replay parity claim."
+  },
+  "alpha9710": {
+    "period": "2012-01-01 to 2019-01-01 exclusive",
+    "starting_balance": 100,
+    "leverage": 200,
+    "families": 144,
+    "configs": 1260,
+    "calibration_eligible": 1236,
+    "selection": "2012-2015 with 2012-2013 and 2014-2015 chronological folds; 2016-2018 reused diagnostic; original incumbent tape historically selected",
+    "key": [
+      15,
+      "OPEN",
+      -1,
+      "failed_break",
+      "low_vol_range"
+    ],
+    "symbol": "XAUUSD",
+    "opening_range_utc": "06:00-08:00",
+    "entry_hours_utc": "08:00-17:00",
+    "gate": {
+      "abs_h4_strength_lt": 1.2,
+      "h4_relative_atr_lt": 1,
+      "h4_efficiency_lt": 0.4
+    },
+    "sl_atr": 1.25,
+    "tp_R": 5,
+    "hold_minutes": 240,
+    "nominal_module_risk": 0.03,
+    "portfolio_nominal_risk_cap": 0.04,
+    "guard": [
+      0.32,
+      0.25,
+      0.1
+    ],
+    "signals": 237,
+    "source_sha256": "5cc212b423d8e2361a838abcf92c6798c74643f7f742d873bbb0bfdf91c8a935",
+    "screen_sha256": "c6b21784fe81dc43502c56318cab84bfd73755c7a31cc7a4831684439a7927fa",
+    "audit_sha256": "48cbb7932ba9ce5f2ff4f7722fbc54abe39dbbb50788358f9400fdfbdcb99ca2",
+    "tapes": {
+      "EUR": "012b7f5353547695da0e7340ae85b472d4cd85521f0eae63b21e1b9583562093",
+      "XAU": "c12780a54d99d0541342ca1184e6f9079763090766a5e76965eb2f3c63c9bce2",
+      "XAU_addon_delta": "c9b9a51d63591c5a60c83a266b95eff43fe7572ec2538e15aa5c50dbdd4c05e1"
+    },
+    "profile_sha256": "14aea850251bb51dc7aae353883257cb3cc23f0443208c3240c1286e369933b5",
+    "native_columns": [
+      "scenario",
+      "candidate",
+      "ending_usd",
+      "floating_dd_pct",
+      "open_risk_pct",
+      "baskets",
+      "margin_pct",
+      "receipt_sha256"
+    ],
+    "native_cases": [
+      [
+        "A1",
+        9710,
+        72952.4535,
+        45.266249,
+        3.888783,
+        1617,
+        38.282268,
+        "95510352fd6b0f62e6e0979fd0dbf186b6fa83168e8943a750b61f6e7829aea3"
+      ],
+      [
+        "A1",
+        "cap4_control",
+        52527.0675,
+        47.800593,
+        3.893225,
+        1509,
+        38.122217,
+        "65192fcf6a792407be619861813b4e77b12d7158923a6ed339952fcce99265cb"
+      ],
+      [
+        "A2",
+        9710,
+        15122.022,
+        51.955161,
+        3.850871,
+        1610,
+        33.415468,
+        "1464b529d7c438d63d2c618d0c568d3cabbdef6d7a6bd55b4757e1cecf5204be"
+      ],
+      [
+        "A2",
+        "cap4_control",
+        10148.465,
+        51.59385,
+        3.726367,
+        1499,
+        33.257916,
+        "95b9f3e5c43bbf373bfc87445b74b5b9adfd9e93056dc38a0f2706d32a8accf4"
+      ],
+      [
+        "B1",
+        9710,
+        96937.9395,
+        44.606077,
+        4.019071,
+        1619,
+        38.278662,
+        "bc3c27c61c164cfc5daaad7e1120df19b1cb65165ac64fcf289f39c1db0d5dc2"
+      ],
+      [
+        "B1",
+        "cap4_control",
+        53038.1045,
+        47.594744,
+        3.951512,
+        1511,
+        38.281715,
+        "5e7f0fef7fa1cb95bfeff326dc2188bd63fdc2636755518ed5fcffc8f04a908f"
+      ],
+      [
+        "B2",
+        9710,
+        20504.56,
+        53.45498,
+        3.834859,
+        1612,
+        33.055631,
+        "4fad2a5ef7588e565c864fa6576d43941ae3a68077f88b318ca44d9b9130c9bd"
+      ],
+      [
+        "B2",
+        "cap4_control",
+        10020.145,
+        52.879821,
+        3.692488,
+        1501,
+        32.902355,
+        "58b2b0c593bc995ca826ff39529323f6df6c4074a1f4e94fee09d50e32ed0b16"
+      ]
+    ],
+    "ledger_valid": 8,
+    "ledger_total": 8,
+    "mc_paths": 32000,
+    "mc_sampled_equity_dd_ge60_candidate_pct": [
+      1.65,
+      5.55
+    ],
+    "annual_b1_end": [
+      574.563,
+      3497.763,
+      16627.261,
+      55983.873,
+      101811.6,
+      117855.018,
+      96937.9395
+    ],
+    "annual_b1_2018_return_pct": -17.748144,
+    "disposition": "research add-on only; improves matched 4% nominal control but below uncapped 8952/9301; 2018 remains negative; target $10m not met"
+  },
+  "checkpoint": {
+    "name": "RIZAN_ADAPTIVE_V02_ALPHA9710_20261130.zip",
+    "bytes": 100010326,
+    "sha256": "72737f7f3f9766bcee945b750b11e557efd78bf410e108d9e592b063383f396f",
+    "manifested_files": 66,
+    "archive_in_chat_not_github": true,
+    "raw_private_prices_excluded": true
+  },
+  "limitations": [
+    "Native synthetic M1 paths, not actual broker ticks; cost2 does not double historical spread.",
+    "MC resampled equity marks, not fresh native market paths.",
+    "No independent OOS, no 2019-2026 challenger replay.",
+    "V0.2 multi-asset shadow-only compile and isolated tests; no cTrader Cloud runtime test, no calibrated fill parity, no full strategy selector, no real order execution, no durable shadow positions.",
+    "VPS staging not deployed, no existing VPS modifications, Frozen V1 LIVE unchanged."
+  ],
+  "live_changed": false
+}
