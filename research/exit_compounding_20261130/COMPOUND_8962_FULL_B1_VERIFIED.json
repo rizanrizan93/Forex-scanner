@@ -1,0 +1,71 @@
+{
+  "classification": "ACTUAL_NATIVE_CSHARP_MODELED_M1_B1_ONLY",
+  "profile": "COMPOUND_8962_8952_D1_756",
+  "start": "2012-01-01",
+  "cutoff": "2026-11-13T03:00:00Z",
+  "capital": 100,
+  "contributions": 100,
+  "leverage": 200,
+  "path": "B",
+  "cost": 1,
+  "endingBalance": 2536783493.7543283,
+  "maxFloatingDDPct": 56.98613801239533,
+  "maxClosedDDPct": 53.15944430544336,
+  "PF": 2.0554440783328536,
+  "baskets": 2654,
+  "monthlyMean": 14.8268156424581,
+  "orders": 380997,
+  "maxObservedMarginPct": 50.909343534677035,
+  "maxObservedOpenRiskPct": 24.74360605822523,
+  "openPositions": 0,
+  "errorCount": 0,
+  "terminalForcedCloses": 0,
+  "ledgerResidual": -0.0006132125854492188,
+  "seedHandoff": {
+    "at": "2019-06-20T07:15:00Z",
+    "balance": 158623.86564987688,
+    "seedMaxDDPct": 44.483143298026214
+  },
+  "annualEnd": [
+    652.8789999999261,
+    3482.343499999465,
+    14866.069499997633,
+    69340.58849999095,
+    147660.15899995563,
+    185206.73399993675,
+    155096.7099998985,
+    393726.1667638791,
+    2145961.4869549978,
+    5830245.787268675,
+    75168483.50487535,
+    227991891.44105262,
+    546273906.181983,
+    1338828575.1715238,
+    2536783493.7543283
+  ],
+  "annualYears": "2012-2026 inclusive",
+  "mcClosedDaily": [
+    {
+      "blockDays": 20,
+      "paths": 1000,
+      "DDge60Pct": 28.8
+    },
+    {
+      "blockDays": 60,
+      "paths": 1000,
+      "DDge60Pct": 14.6
+    }
+  ],
+  "receiptSha256": "4879c39408ef05fd075aacffe0ed8737cf51d8e0340cc0c8f6b2c0f0b47728f2",
+  "profileSha256": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+  "auditSha256": "321532c0752e8d9ffd28bbc49a76070f7a133ec22d42396c95438dde144ea79c",
+  "limitations": [
+    "Only B1 completed; A1/A2/B2 and 8960 full not run.",
+    "Monte Carlo resamples realized daily returns, not floating equity paths.",
+    "Modeled intrabar M1 paths, no real tick/broker capacity proof.",
+    "Macro off. Historical optimization reuse. No independent OOS.",
+    "Growth core aggregated margin and risk exceed nominal 50% and seed 5% respectively at observed marks.",
+    "Raw 18MB receipt saved in private downloadable archive, not pushed here.",
+    "Research-only; no main or LIVE changes."
+  ]
+}
