@@ -1,0 +1,208 @@
+{
+  "status": "FROZEN_RESEARCH_NOT_PROMOTED_V2",
+  "source_commit": "13a6a1ca74da1ceab99c69e6757f2b814282d6ee",
+  "base_tape_transfer": "research/standalone_alpha_search_20261130/NATIVE_PHASE_A_TAPES_AND_AUDIT.md",
+  "base_profile": {
+    "Id": "GUARD_8952_NORMAL_57",
+    "Mode": "off",
+    "Year": 2012,
+    "EndYear": 2018,
+    "Seed": {
+      "Base": 8952,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Trend": 0,
+      "Session": 0,
+      "Risk": 2,
+      "Universe": 4,
+      "Day": 2,
+      "Threshold": 3,
+      "Direction": 0,
+      "SeedOnly": true,
+      "HandoffEquity": 1000000000000,
+      "Modules": [
+        {
+          "Id": 1,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 3
+        },
+        {
+          "Id": 2,
+          "Sl": 1,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 1
+        },
+        {
+          "Id": 3,
+          "Sl": 2,
+          "Tp": 3,
+          "Hold": 4,
+          "Risk": 2
+        },
+        {
+          "Id": 4,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 3
+        },
+        {
+          "Id": 6,
+          "Sl": 1,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        },
+        {
+          "Id": 7,
+          "Sl": 2,
+          "Tp": 4,
+          "Hold": 3,
+          "Risk": 1
+        },
+        {
+          "Id": 8,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        },
+        {
+          "Id": 9,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 3,
+          "Risk": 0
+        }
+      ],
+      "GuardStart": 0.32,
+      "GuardFactor": 0.25,
+      "EntrySizingBuffer": 0.05
+    },
+    "GrowthRisk": 12,
+    "EarlyMask": 5,
+    "EarlyThreshold": 1000
+  },
+  "base_hashes": [
+    "012b7f5353547695da0e7340ae85b472d4cd85521f0eae63b21e1b9583562093",
+    "7ed63bb729f85017a9026c8ea4a44a7ff868ded162e437d4f1cdb2ea8e1a3253"
+  ],
+  "candidates": {
+    "9600": {
+      "id": "ROUTER_V2_9600",
+      "guard": [
+        0.35,
+        0.35,
+        0.075
+      ],
+      "modules": [
+        26,
+        33,
+        21,
+        6,
+        11,
+        28,
+        5,
+        35,
+        12,
+        29,
+        4,
+        1,
+        15,
+        16,
+        30
+      ],
+      "profile_sha256": "030cfb9b31d4fd31c07c70ed84a7242f1ed8e1b5486a538be2c14a735e38c731",
+      "tape": [
+        [
+          925,
+          "dce1d5c6dc9bb74871601fc4df1cc6191365e6140b06117316598374aba80c72",
+          "eJy9VAly5DAIpIH/v3mBpiVnKmdVstiWJcR9OeCoj2AfAO/w4f0rYMBbbouGVszCG+BB9cCLZcwCmY+BYvWV7B4u+3FwjkS/BRnITKyClZK+2mfr/lCykmRMkmCZc6nfqPS1lrJgGRWA0hnZa23rF0UfdTWoiGy4WoBvhrX4o9jnz3O5VrtYnbWERcPsy5SgFX0MstCo5uE2QezcMHFZT/QbTQlqGSuHh2rHDcs1yySzRURsakciDzF5YGW8Ftfn7rcyGB2OMbNkVQyoh163RXUYg8bobILOfT196ESZ8sQCbcUufJvheJSQykHVBhciThmJFM9XhXVqiaJOmWp99XobwP2LcPxH2JaaaF2X7XruMxmmK9JNPcTufBegKQA19jOUe3HHAYfApTsdGj/2RG1tHWnujTNNSt6Ot0GM6zfBZiehdufRnSVqaEVB2cbJvOafxssvJusv4B/2iQcG"
+        ],
+        [
+          589,
+          "10c5af4bbfc9a9a34b8c821e90a3ae7bbad12438c1888cf118f9ff25a5305a14",
+          "eJy1UlsOBCEIA+n9z7yWl8wj2ezHNpkBFUtBVFUAiAg0YSo3cE9F3wEP2BybAOqGTp1ub20gv4QfMAhmQYy+IEliRZ/qmEJ4DSfYclu0WYzhjOMvxGyYeQSlxq2TlLqQCnF8t1j3XgwsgQdub7lGjArRDGHCSicaceX3Jupa7RM7Ra7EHe/e46keIBONq5SVGnESkpn6s1n9ajo3GsH5Pe1fgXxJVscVShj/mn2J160ZizEbZV1qi9n1UX5FlD7HWnUcibkqG3wMsMH90kqchv6ED39EBNY="
+        ]
+      ]
+    },
+    "9601": {
+      "id": "ROUTER_V2_9601",
+      "guard": [
+        0.35,
+        0.35,
+        0.075
+      ],
+      "modules": [
+        28,
+        6,
+        26,
+        21,
+        33,
+        11,
+        5,
+        35,
+        12,
+        30,
+        4,
+        29,
+        1,
+        15,
+        16
+      ],
+      "profile_sha256": "dc8dbe5ae29204b1e3ce8c93d98161f7a069520fa59d671bee6eb423f998b0a7",
+      "tape": [
+        [
+          897,
+          "2fdb385ea1936a0731f35fe0e20ee372dce3ff126ee7f7f6bf49cc397f20140a",
+          "eJy9VFl2AzEIA8H9z1yQwDPJS9J+tKUT12axWJ12EWBvCGiZv5U/k5NQH+qr36zORRL3m9aNvybgWcZkN60p5mYgpCjZ8ODp/RVleGb6AMwtiUHnFriBzE3rTEphjHO0HyCpXRBZUEWWUQkozMhea2uSRInIikiSWcTk4YdpLZsoc/7XuXBrF4NZS9Sl0QiU984OGFlyqm20TReXEhWuYvHoL1rThUIvaSNYhmE5btne2VdETGl5ow7BOqgznpvrc/gN5qaAg27WXZUD4Sjq9ii6CtYZYuSWrH399aELZZiuUYM2MJbfbsBvLeSntiVUA5PBSE8XQIOB0bo19RFPZ5023fU56hkA4Jt0/CPNSDFbV8h2RQ6mglORsJ0hTedL8n0FfAf7nsoRXM+BHoFL70zoK2/jYyQ71taZ1t70pi3I4/NGBkO/Hh2zU9BtAfXEzdeThQODLaxQWN59Xn6zWn9AX5kSBu4="
+        ],
+        [
+          587,
+          "83101d1571cf75f6e6739cd74d9ca8a7e9fd009e59602c0539aca61bee776d56",
+          "eJy1U0EOwzAIg+D/v3mxIQRtlaYdZqmBUmIcQtdaBsDM4IVwewNjbv4MKGFzbAK4DB1fAlC2ngI3MMkRkcSn/NZSJHHoSx1LGLfhJkeFzZslmM48LilmI0IZrQmtSmtFgOvLYr33YoCdY+L2ljRinBDNkCatdaGRd/wOYkhMVdwPqzeTo+59XNUHyEQjlbZKI25BMqd+q7P0hx6Ji+T8XvavgIS4bphvOMK4evUlR+rMWI4ZchrmvNXQKYCHWupeHn1sgp8W6EtIVQw+JsTgfvh7cBv6E17THATw"
+        ]
+      ]
+    },
+    "9602": {
+      "id": "ROUTER_V2_9602",
+      "guard": [
+        0.35,
+        0.35,
+        0.075
+      ],
+      "modules": [
+        26,
+        33,
+        21,
+        6,
+        11,
+        27,
+        5,
+        35,
+        29,
+        3,
+        1,
+        15,
+        30
+      ],
+      "profile_sha256": "cfd6f3e8c5375b2ecc06f361ee158e8f8aa93dd189d08661c608c9fda80df051",
+      "tape": [
+        [
+          936,
+          "f38949210e68e750624283ff8b368f8207a352b4a6fd95d92fd3e5003eaa6662",
+          "eJy9VElyxEAIQ/D/P8eABD2eeHJIJZRXoFkFDjiuu8keqGV4lN8JRZ520zT0RD1aAhxaB19HKiz04QlQR52W3cMVP4bnCOR1UcR1RZvJn2aO7zzufjihJQUTrcAaBbVfXDqjbVtMbJO2sCi/cX3Wt8jy/wO9C3m+3v2f6dXbaG08SE6GnIWtrG80tyTG8gTrlppoLxefAdBt22ZYG49tmSvhlz40Mu7gujPuSUe5VgGsk472w6wrJFBMxfLZZa+OmPrUAE3HLn6G4TggJDgIbXAxYsAoVZyXgDVYcgKJmNHTqUekLW5+KMc/EkeqqrUp22butRlqKsJNM9TT+S1BWwAa7LOUFOw6mPJspdXAd/o0SzO005yx7tuDh/U2rTWbhtruo1kXszZUBXVbC0HCXS+/79Gf0hfUswaG"
+        ],
+        [
+          596,
+          "7fa1d2564c6a23db6bddffed5b07a25b4ef9aba592b14aacff625d6f943ef742",
+          "eJzFU0EOwzAIg/r/fx7GQKmaacdZ6lgCBOMQdzcAZgYX7A33cJqfAQUE+D9Nxl8JoGx9BSYwiHl58DhjHd8djspVCWOaMrNMb1vRyzUph8eGTCIjSFVZHV5J3mymYlpcJUGsX7Jcpu7oTQWxOsScICNr3Q5W3N367GFtX+IfJVogq0TH6bae4Ek0ybKlbW2LCou1WKOr743lkZZ/Beom2R1X6LHlr260hnZmTGO22sKzK43AoVaqt8bkHvpBvKBktfXjg8E6+yTlt+f2Ax+OAQRl"
+        ]
+      ]
+    }
+  }
+}
