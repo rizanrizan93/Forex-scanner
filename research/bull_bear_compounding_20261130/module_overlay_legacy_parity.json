@@ -1,0 +1,24 @@
+{
+  "legacy_receipt": "native_runs/bull_bear_refine_b1/UNION_7510_R4_B_cost1.json.gz",
+  "overlay_receipt": "native_runs/bull_bear_hetero_b1/MODULE_OVERLAY_LEGACY_7510_B_cost1.json.gz",
+  "legacy_sha256": "c28c5ece6f3233f44c0408feacae009f7558032168dafa7bffd83134dc1a5b21",
+  "overlay_sha256": "6ad1ae956ed4a9571d928508943dee5def0cd569fc549a1a3bdd85eff2bd7c2b",
+  "financial_parity": true,
+  "equal_sections": {
+    "Diagnostics": true,
+    "AdaptiveAudit": true,
+    "BtcResearchStatus": true,
+    "CashLedger": true,
+    "EquityCurve": true,
+    "CashFlows": true,
+    "Annual": true,
+    "Monthly": true,
+    "MacroAudit": true,
+    "OrderLedger": true,
+    "Ledger": true,
+    "ActualOrderMonthly": true,
+    "TraceAudit": true,
+    "Open": true,
+    "Errors": true
+  }
+}
