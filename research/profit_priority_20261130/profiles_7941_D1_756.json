@@ -1,0 +1,96 @@
+[
+  {
+    "Id": "PROFIT_7941_D1_756_H5000_G20_BTC128",
+    "Mode": "off",
+    "Year": 2012,
+    "EndYear": 2026,
+    "Seed": {
+      "Base": 7941,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Trend": 0,
+      "Session": 0,
+      "Risk": 2,
+      "Universe": 4,
+      "Day": 2,
+      "Threshold": 3,
+      "Direction": 0,
+      "SeedOnly": false,
+      "HandoffEquity": 5000,
+      "Modules": [
+        {
+          "Id": 1,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 3
+        },
+        {
+          "Id": 2,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        },
+        {
+          "Id": 3,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        },
+        {
+          "Id": 4,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 2
+        },
+        {
+          "Id": 5,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        },
+        {
+          "Id": 6,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        },
+        {
+          "Id": 7,
+          "Sl": 2,
+          "Tp": 4,
+          "Hold": 3,
+          "Risk": 0
+        },
+        {
+          "Id": 8,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        }
+      ],
+      "GuardStart": 0.3,
+      "GuardFactor": 0.35,
+      "EntrySizingBuffer": 0.05,
+      "HandoffGate": "D1_756"
+    },
+    "GrowthRisk": 20.75,
+    "EarlyMask": 5,
+    "EarlyThreshold": 1000,
+    "XauRisk": 1.65,
+    "EurRisk": 0.8,
+    "BtcBatchOrders": 128,
+    "BtcBatchSeconds": 600,
+    "BtcBatchRisk": 0.025,
+    "BtcBuyTarget": 18,
+    "BtcBuyHours": 72,
+    "EarlyRiskMask": 0
+  }
+]
