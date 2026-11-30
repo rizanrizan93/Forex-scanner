@@ -123,7 +123,7 @@ def main():
     for j,x in enumerate(chosen):
         base=7830+j;mods=[];parts=[]
         for m in range(8):
-            risk=(x['code']>>(2*m))&3
+            risk=(x['code']>>(m*2))&3
             if not risk:continue
             sl,tp,hold=p.NV[md[m]['vector']];mods.append(dict(Id=m+1,Sl=sl,Tp=tp,Hold=hold,Risk=[0,0,2,3][risk]));parts.append(a[a[:,6]==m])
         arr=np.concatenate(parts);syms=sorted(set(arr[:,1].astype(int)));x['base']=base;x['tapes']={}
