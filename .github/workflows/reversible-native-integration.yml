@@ -1,0 +1,65 @@
+name: Isolated native replay reversible integration build
+on:
+  pull_request:
+    branches: ['research/reversible-regime-router-ci-20261130']
+    paths: ['.github/workflows/reversible-native-integration.yml','research/reversible_regime_router_20261130/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build exact original plus verified research overlays
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=research/fixed_basket_replication/native_baseline
+          r=research/reversible_regime_router_20261130
+          test "$(git rev-parse HEAD:$p/original/native_replay)" = e8aa88fc892411818cd7cc7b59c09139671d8173
+          test "$(git rev-parse HEAD:$p/original/source)" = ac90373598cd758d508b87d209def40f7521a022
+          test "$(git hash-object "$p/native_v8_from_verified_original.patch")" = 6bd8efa56393512430f563da4b541a7e0f10cc5a
+          work="$(mktemp -d)"
+          cp -a "$p/original/." "$work/"
+          patch --batch --forward -d "$work" -p1 < "$p/native_v8_from_verified_original.patch"
+          python "$r/apply_verified_seed_buffer.py" "$work"
+          python "$r/apply_reversible_replay.py" "$work"
+          dotnet publish "$work/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o offline-reversible-build
+          offline-reversible-build/NovemberReplay --early-risk-selftest
+          (cd offline-reversible-build; sha256sum * > ../SHA256SUMS)
+          mv SHA256SUMS offline-reversible-build/
+          tar -czf offline-reversible-build-linux-x64.tar.gz offline-reversible-build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rizan-offline-reversible-build-linux-x64
+          path: offline-reversible-build-linux-x64.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  daily-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Execute archived ledger diagnostic
+        run: |
+          python -m pip install numpy==2.2.6
+          python research/reversible_regime_router_20261130/daily_router_screen.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daily-router-diagnostic
+          path: DAILY_ROUTER_ACTUAL.json
+          if-no-files-found: error
+          retention-days: 14
