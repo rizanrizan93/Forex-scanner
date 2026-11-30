@@ -13,7 +13,7 @@ def once(old,new):
 once('readonly Dictionary<int,SeedModule> modules=new();','readonly Dictionary<int,SeedModule> modules=new();readonly Phase10mPolicyRouter? policyRouter;')
 once('c=SeedSettings.Current;if(c==null)return;','c=SeedSettings.Current;if(c==null)return;var phaseDir=Environment.GetEnvironmentVariable("PHASE10M_EVENTS");if(!string.IsNullOrWhiteSpace(phaseDir)){if(c.Base!=8952||!c.SeedOnly)throw new Exception("PHASE10M_REQUIRES_8952_SEED");policyRouter=new Phase10mPolicyRouter(phaseDir,Environment.GetEnvironmentVariable("PHASE10M_DECISION_LOG")??throw new Exception("PHASE10M_TRACE_REQUIRED"));}')
 once('public void Enter(DateTime at){if(c==null','public void Enter(DateTime at){policyRouter?.Advance(at);if(c==null')
-once('riskIndex=m.Risk;}var sym=','riskIndex=m.Risk;}if(policyRouter!=null){int pct=policyRouter.RiskPercent(at,p.Symbol,p.Side,p.Trend>>8);if(pct==0)continue;if(pct<2||pct>4)throw new Exception("PHASE10M_INVALID_RISK");riskIndex=pct-2;}var sym=')
+once('riskIndex=m.Risk;}var sym=','riskIndex=m.Risk;}if(policyRouter!=null){int pct=policyRouter.RiskPercent(at,p.Symbol,p.Side,p.Trend>>8);if(pct==0)continue;if(pct<2||pct>(Environment.GetEnvironmentVariable("PHASE10M_POLICY_V2")=="9600"?5:4))throw new Exception("PHASE10M_INVALID_RISK");riskIndex=pct-2;}var sym=')
 once('Halted=halted,HandoffGate=','Halted=halted,Phase10mRouter=policyRouter?.Audit(),HandoffGate=')
 p.write_text(s)
 print('Optional Phase10m streaming admission overlay applied.')
