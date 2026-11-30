@@ -1,0 +1,42 @@
+name: Phase A research artifact recovery
+on:
+  push:
+    branches: ['research/phase10m-recovery-20261130']
+    paths: ['.github/workflows/phase10m-recover.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 13a6a1ca74da1ceab99c69e6757f2b814282d6ee
+          persist-credentials: false
+      - name: Decode locked research transfer
+        run: |
+          python - <<'PY'
+          import pathlib, re, hashlib, base64
+          dst=pathlib.Path('recovery')
+          files=[
+            'research/8962_full_b1_freeze_20261130/EXACT_EXIT_COMPOUND_SOURCE_TRANSFER.md',
+            'research/standalone_alpha_search_20261130/NATIVE_PHASE_A_SOURCE_TRANSFER.md',
+            'research/standalone_alpha_search_20261130/NATIVE_PHASE_A_TAPES_AND_AUDIT.md',
+            'research/exit_compounding_20261130/RESEARCH_SOURCE_AND_PROFILES.md']
+          for file in files:
+            for m in re.finditer(r'^FILE (\S+) ([a-f0-9]{64})\n([\s\S]*?)\nEND$',pathlib.Path(file).read_text(),re.M):
+              name,digest,b64=m.groups()
+              raw=base64.b64decode(b64)
+              assert hashlib.sha256(raw).hexdigest()==digest,name
+              p=dst/name
+              assert p.resolve().is_relative_to(dst.resolve())
+              p.parent.mkdir(parents=True,exist_ok=True)
+              if p.exists(): assert p.read_bytes()==raw,name
+              p.write_bytes(raw)
+          print('Recovered',len(list(dst.rglob('*'))),'paths')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase10m-locked-source-tapes
+          path: recovery
+          retention-days: 14
