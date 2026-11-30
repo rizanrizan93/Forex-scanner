@@ -33,3 +33,14 @@ once('if(!double.IsFinite(c.GuardStart)','if(!double.IsFinite(c.EntrySizingBuffe
 once('Math.Min(sym.VolumeInUnitsMax,Math.Min(reference*risk/(perRisk+risk*entryCost),reference*.5/(marginUnit+.5*entryCost)))','(1-c.EntrySizingBuffer)*Math.Min(sym.VolumeInUnitsMax,Math.Min(reference*risk/(perRisk+risk*entryCost),reference*.5/(marginUnit+.5*entryCost)))')
 p.write_text(s)
 print("Sizing reserve overlay applied; zero is legacy neutral; actual-risk check unchanged.")
+
+# Optional causal daily-market handoff gate; generated only from closed D1 prices.
+# The existing seed and core sizing/risk rules are untouched. Off preserves legacy behavior.
+s=p.read_text()
+once('double EntrySizingBuffer=0);','double EntrySizingBuffer=0,string HandoffGate="off");')
+once('readonly Dictionary<int,SeedModule> modules=new();','readonly Dictionary<int,SeedModule> modules=new();readonly HashSet<int>? gateDays;int gateBlocks;')
+once('string root=Environment.GetEnvironmentVariable("SEED_DATA")??throw new Exception("SEED_DATA_MISSING");','string root=Environment.GetEnvironmentVariable("SEED_DATA")??throw new Exception("SEED_DATA_MISSING");\n  if(c.HandoffGate!="off"){if(c.HandoffGate!="D1_504"&&c.HandoffGate!="D1_756")throw new Exception("INVALID_HANDOFF_GATE");gateDays=File.ReadAllLines(Path.Combine(root,"gate_"+c.HandoffGate+".txt")).Select(int.Parse).ToHashSet();if(gateDays.Count==0)throw new Exception("EMPTY_HANDOFF_GATE");}')
+once('if(host.Account.Balance>=Goal&&host.Account.Equity>=Goal){graduated=at;graduationBalance=host.Account.Balance;return;}','if(host.Account.Balance>=Goal&&host.Account.Equity>=Goal){if(gateDays==null||gateDays.Contains(at.Year*10000+at.Month*100+at.Day)){graduated=at;graduationBalance=host.Account.Balance;return;}gateBlocks++;}')
+once('Halted=halted,SeedMaxEquityDDPct=dd*100','Halted=halted,HandoffGate=c?.HandoffGate??"off",HandoffGateBlocks=gateBlocks,SeedMaxEquityDDPct=dd*100')
+p.write_text(s)
+print("Causal daily-regime handoff overlay applied; off is neutral.")
