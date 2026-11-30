@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13.5'
+          python-version: '3.13'
       - name: Verify frozen profile, parent tapes and admission vectors
         run: python research/phase10m_10512_permanent_freeze/restore_10512.py --verify-static
       - uses: actions/checkout@v4
