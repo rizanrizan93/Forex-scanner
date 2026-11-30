@@ -1,0 +1,118 @@
+{
+  "classification": "ACTUAL_NATIVE_CSHARP_SYNTHETIC_M1_PHASE_A_AND_RESET_DIAGNOSTICS",
+  "phaseA": {
+    "initialUSD": 100,
+    "leverage": 200,
+    "cutoff": "2019-01-01T00:00:00Z",
+    "candidate8400": {
+      "A1": {
+        "balance": 70387.2354999576,
+        "dd": 46.25712160747605,
+        "baskets": 1507
+      },
+      "A2": {
+        "balance": 17020.218000024994,
+        "dd": 53.56379066386283,
+        "baskets": 1500
+      },
+      "B1": {
+        "balance": 59407.724999958846,
+        "dd": 49.61802736906076,
+        "baskets": 1510
+      },
+      "B2": {
+        "balance": 16456.334500024524,
+        "dd": 54.62122932968938,
+        "baskets": 1503
+      }
+    },
+    "candidate8402": {
+      "A1": {
+        "balance": 67254.28600000052,
+        "dd": 44.61550691558748,
+        "baskets": 1017
+      },
+      "A2": {
+        "balance": 16155.379000021565,
+        "dd": 51.01883567880545,
+        "baskets": 1015
+      },
+      "B1": {
+        "balance": 37693.87199999574,
+        "dd": 45.340123872177514,
+        "baskets": 1020
+      },
+      "B2": {
+        "balance": 15382.954500018855,
+        "dd": 47.91880530231802,
+        "baskets": 1017
+      }
+    },
+    "candidate8401": {
+      "B1": {
+        "balance": 28515.55699999581,
+        "dd": 44.8958799809028
+      },
+      "B2": {
+        "balance": 8608.692500010899,
+        "dd": 49.01835931608364
+      }
+    }
+  },
+  "lateReset": {
+    "8400": {
+      "B1": [
+        125.63199999992833,
+        42.612564464506484
+      ],
+      "B2": [
+        100.10400000005383,
+        37.85517902913229
+      ]
+    },
+    "8401": {
+      "B1": [
+        186.8859999999617,
+        37.75653121986624
+      ],
+      "B2": [
+        151.1025000001019,
+        40.496185084886356
+      ]
+    },
+    "8402": {
+      "B1": [
+        137.25649999996455,
+        42.48109509133163
+      ],
+      "B2": [
+        144.15500000010672,
+        41.91362091437423
+      ]
+    },
+    "start": "2016-01-01",
+    "initialUSD": 100
+  },
+  "screen": {
+    "staticRisk": 1562500,
+    "session": 2388,
+    "fullDurable": 5556,
+    "intermarket": 2004,
+    "asiaGrid": 1953125,
+    "asiaRefinement": 196608,
+    "fixedGateModule": 356,
+    "fixedGateGrid": 262144,
+    "btc": 1760,
+    "neighborhood": 3915,
+    "swing": 2880
+  },
+  "qualification": "8400 is phase-A benchmark only. Full static extension failed 60% DD in proxy. Durable, intermarket, fixed gate, BTC final candidates failed locked later tests; swing zero passed development. Reused periods are not independent OOS.",
+  "fullTargetMet": false,
+  "liveModified": false,
+  "routerIntegrated": false,
+  "limitations": [
+    "Native A/B are synthetic M1 paths, not real ticks; cost multiplier does not double observed spread.",
+    "Monte Carlo realized cash not floating DD; no broker capacity certification.",
+    "No completed new full-period receipt at this checkpoint."
+  ]
+}
