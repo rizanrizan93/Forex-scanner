@@ -1,0 +1,323 @@
+{
+  "classification": "ACTUAL_NATIVE_CSHARP_SYNTHETIC_M1_PHASE_A",
+  "initial_usd": 100,
+  "cutoff": "2019-01-01T00:00:00Z",
+  "audited": 39,
+  "failures": 0,
+  "precision": "balance/DD rounded to six decimals; raw receipts and complete audit retained in local checkpoint",
+  "results": [
+    {
+      "name": "BASE7201_BUY_B",
+      "cost": 1,
+      "balance": 117.861,
+      "dd": 52.125869,
+      "baskets": 49,
+      "sha256": "8f219a7645658edad1dfecce5892966eb6764f76a32fcbdbff3312ca2754069f"
+    },
+    {
+      "name": "BASE7201_SELL_B",
+      "cost": 1,
+      "balance": 899.3685,
+      "dd": 42.750471,
+      "baskets": 191,
+      "sha256": "89161495d651fa01f59dbaaf4488f66941be5ce5c838a816830a30b0532b42c7"
+    },
+    {
+      "name": "BULL_BEAR_7500_B",
+      "cost": 1,
+      "balance": 4042.1365,
+      "dd": 50.906275,
+      "baskets": 521,
+      "sha256": "9e158b9e0ac67afb61fa1c4d89f0d54a96e7ee98ea70bb388499448f2f924fe7"
+    },
+    {
+      "name": "BULL_BEAR_7501_B",
+      "cost": 1,
+      "balance": 1571.6995,
+      "dd": 55.627411,
+      "baskets": 543,
+      "sha256": "384698b5d228bc2515c349d22465c982f3f54826559faa25d4656c0cfb563cc7"
+    },
+    {
+      "name": "BULL_BEAR_7502_B",
+      "cost": 1,
+      "balance": 3747.606,
+      "dd": 51.815398,
+      "baskets": 327,
+      "sha256": "0d60c237c330ba7673afe9a2a2fdae28b665039981d711663c56f0eb38eefc84"
+    },
+    {
+      "name": "BULL_BEAR_7503_B",
+      "cost": 1,
+      "balance": 3701.0875,
+      "dd": 52.603371,
+      "baskets": 381,
+      "sha256": "b06ed1e6aeb6b5e1e19981bcb207297be3a7bda0b374ee2756b01e1c0956250b"
+    },
+    {
+      "name": "BASE7201_BUY_B",
+      "cost": 2,
+      "balance": 110.929,
+      "dd": 52.076015,
+      "baskets": 36,
+      "sha256": "e0aa752a85ecad6e3ebe5bf42f3614de3c63f213e1c7d6efd56525385d252afe"
+    },
+    {
+      "name": "BASE7201_SELL_B",
+      "cost": 2,
+      "balance": 681.0345,
+      "dd": 34.594269,
+      "baskets": 182,
+      "sha256": "df23af59c0965aebd557d880fc1d530355308f01eb1a7e523d3a27b209671f1a"
+    },
+    {
+      "name": "BULL_BEAR_7500_B",
+      "cost": 2,
+      "balance": 490.8155,
+      "dd": 60.145163,
+      "baskets": 337,
+      "sha256": "35653367b8de42fc99022fa8fa777cee3a2cd6365497920f5579a6ad339e0186"
+    },
+    {
+      "name": "BULL_BEAR_7501_B",
+      "cost": 2,
+      "balance": 1843.9995,
+      "dd": 56.791925,
+      "baskets": 537,
+      "sha256": "a1eb36b4091bca385ebcb6626b0b7236411bb29c753717f61048c72c58e9491e"
+    },
+    {
+      "name": "BULL_BEAR_7502_B",
+      "cost": 2,
+      "balance": 2533.1715,
+      "dd": 44.267246,
+      "baskets": 313,
+      "sha256": "f729f87be35bba76edc99aa8ea2c0dc09758eca40c1fb243cd520cc6c814bcdb"
+    },
+    {
+      "name": "BULL_BEAR_7503_B",
+      "cost": 2,
+      "balance": 2710.74,
+      "dd": 52.365978,
+      "baskets": 378,
+      "sha256": "1b3f0cf76cb64f31c344eb4b60cc12cf76c13e5ace23efd63fadff65dc553a54"
+    },
+    {
+      "name": "HETERO_7700_B",
+      "cost": 1,
+      "balance": 7492.4655,
+      "dd": 60.417831,
+      "baskets": 1026,
+      "sha256": "28d81f608e4cfe3c5879d0d31b962a60d2577940825a3314be318e47ed7bd4a6"
+    },
+    {
+      "name": "MODULE_OVERLAY_LEGACY_7510_B",
+      "cost": 1,
+      "balance": 3140.1925,
+      "dd": 41.456693,
+      "baskets": 525,
+      "sha256": "6ad1ae956ed4a9571d928508943dee5def0cd569fc549a1a3bdd85eff2bd7c2b"
+    },
+    {
+      "name": "MODULE_OVERLAY_LEGACY_7510_B",
+      "cost": 2,
+      "balance": 2409.645,
+      "dd": 44.817364,
+      "baskets": 524,
+      "sha256": "63ca5e82f0bc1f37655254f2624b7fc6d377ff1d7ef017219709d16a32afd097"
+    },
+    {
+      "name": "UNION_7510_R4_A",
+      "cost": 1,
+      "balance": 5222.427,
+      "dd": 41.887809,
+      "baskets": 535,
+      "sha256": "19b12eb14a7488a8ee720aaf61ef2855b58112fbcf4724fa54b2527de77d9671"
+    },
+    {
+      "name": "UNION_7513_R4_A",
+      "cost": 1,
+      "balance": 6877.553,
+      "dd": 40.300973,
+      "baskets": 626,
+      "sha256": "1213544a2fafc806b6ec8944096168f1c97589519e18306d41155099da27d1ff"
+    },
+    {
+      "name": "UNION_7510_R4_A",
+      "cost": 2,
+      "balance": 1556.9965,
+      "dd": 44.670851,
+      "baskets": 522,
+      "sha256": "4e894c165335e9548c411cf9835b2f12913e6e065881005f905f18d81b938b2c"
+    },
+    {
+      "name": "UNION_7513_R4_A",
+      "cost": 2,
+      "balance": 2079.6945,
+      "dd": 51.551236,
+      "baskets": 615,
+      "sha256": "1addc2eda1a573ea93b26a9b54ee959701fe1df39462861c04c5dc6b4fd5fb28"
+    },
+    {
+      "name": "REFINE_7500_R4_B",
+      "cost": 1,
+      "balance": 2526.9095,
+      "dd": 39.847464,
+      "baskets": 509,
+      "sha256": "7676bbcbbf435c6f3c305df66f14a258716ae17bf3c460f150fedaa7131e7dd8"
+    },
+    {
+      "name": "REFINE_7500_T5_B",
+      "cost": 1,
+      "balance": 302.554,
+      "dd": 44.91552,
+      "baskets": 488,
+      "sha256": "87d2a18b0f2350581bf9d267401c0cea146da7e742451649248617c7dc2eb3fb"
+    },
+    {
+      "name": "UNION_7510_R4_B",
+      "cost": 1,
+      "balance": 3140.1925,
+      "dd": 41.456693,
+      "baskets": 525,
+      "sha256": "c28c5ece6f3233f44c0408feacae009f7558032168dafa7bffd83134dc1a5b21"
+    },
+    {
+      "name": "UNION_7511_R4_B",
+      "cost": 1,
+      "balance": 3850.9055,
+      "dd": 49.018095,
+      "baskets": 564,
+      "sha256": "6c2d6d0790d8621bf89e798ca44869b25933fdd8add1a8a6cb3559f8f5184299"
+    },
+    {
+      "name": "UNION_7512_R4_B",
+      "cost": 1,
+      "balance": 3965.9615,
+      "dd": 49.703757,
+      "baskets": 548,
+      "sha256": "3b19789475db767785822516539625af7ac0410d50be3207141fde80ad393573"
+    },
+    {
+      "name": "UNION_7513_R4_B",
+      "cost": 1,
+      "balance": 4012.3145,
+      "dd": 46.505,
+      "baskets": 617,
+      "sha256": "187648b64cbd2309e44a56c4aa3eb99f012efd81ef036b89a0768ef07eb44863"
+    },
+    {
+      "name": "REFINE_7500_R4_B",
+      "cost": 2,
+      "balance": 1403.971,
+      "dd": 44.291887,
+      "baskets": 497,
+      "sha256": "469560c5004bc0df88ae50b34b35e196d7b78d3d504fef6d7140232e818696ad"
+    },
+    {
+      "name": "REFINE_7500_T5_B",
+      "cost": 2,
+      "balance": 92.5355,
+      "dd": 58.712077,
+      "baskets": 319,
+      "sha256": "1cc6c8f7e3d98bed96c20133f9441450f7ea6e8be1eb07883e1302b60b83981a"
+    },
+    {
+      "name": "UNION_7510_R4_B",
+      "cost": 2,
+      "balance": 2409.645,
+      "dd": 44.817364,
+      "baskets": 524,
+      "sha256": "bfa9bf2c1fe0f187423171d08249e0256b9e23d5925b995c296e7abcd4348713"
+    },
+    {
+      "name": "UNION_7511_R4_B",
+      "cost": 2,
+      "balance": 1257.7265,
+      "dd": 43.012005,
+      "baskets": 552,
+      "sha256": "7d800d21c87d5aad6edcb4ad36832d535fbdd492a91ac341f354d47cbc4d0f18"
+    },
+    {
+      "name": "UNION_7512_R4_B",
+      "cost": 2,
+      "balance": 2009.7975,
+      "dd": 51.432327,
+      "baskets": 543,
+      "sha256": "33c7c82c996cc641452220eaa4b674eb5bb6df23539ca5f81d28cbf5fd046a4b"
+    },
+    {
+      "name": "UNION_7513_R4_B",
+      "cost": 2,
+      "balance": 2172.3485,
+      "dd": 54.673468,
+      "baskets": 614,
+      "sha256": "7d224a1499b537d72f03a09d0b0848ca6f40a9217afb0cb0b19e4114745f9c14"
+    },
+    {
+      "name": "ROBUST_7520_B",
+      "cost": 1,
+      "balance": 881.424,
+      "dd": 60.076574,
+      "baskets": 268,
+      "sha256": "83592471a626765e6c1b25f807f6e8aed6cee0a64ff2594084f89856732d6f2b"
+    },
+    {
+      "name": "ROBUST_7521_B",
+      "cost": 1,
+      "balance": 1558.4305,
+      "dd": 56.739968,
+      "baskets": 411,
+      "sha256": "e822fefe8cfc52c1f44160d586fd103f1e996865fa2aeb015e234e2164b3b707"
+    },
+    {
+      "name": "ROBUST_7522_B",
+      "cost": 1,
+      "balance": 4371.886,
+      "dd": 55.402911,
+      "baskets": 574,
+      "sha256": "c57ddff2151903a7c08e52f0cfdc145ab34f4e90f8ce0e2e46a4b1d27159b8d4"
+    },
+    {
+      "name": "ROBUST_7523_B",
+      "cost": 1,
+      "balance": 4042.1365,
+      "dd": 50.906275,
+      "baskets": 521,
+      "sha256": "009a2e6c33f15420f8dabdc2014520c74af6df93b58eaf2cf66c646902f5e836"
+    },
+    {
+      "name": "ROBUST_7520_B",
+      "cost": 2,
+      "balance": 623.531,
+      "dd": 61.033441,
+      "baskets": 348,
+      "sha256": "e350e810596d8eaf78538f4d019d0a8e2d2d04efbd5189dbd2ee7228a38d9449"
+    },
+    {
+      "name": "ROBUST_7521_B",
+      "cost": 2,
+      "balance": 251.989,
+      "dd": 49.526006,
+      "baskets": 304,
+      "sha256": "01a1a08356da34aa04c9c35221bb487e8d444cab662fc2deb08e9fc3406ababf"
+    },
+    {
+      "name": "ROBUST_7522_B",
+      "cost": 2,
+      "balance": 4036.6135,
+      "dd": 59.126109,
+      "baskets": 570,
+      "sha256": "5ae794e84cfe1b71a87b28d4da02004d5b2cd73d1958b11ca83658f7911adbad"
+    },
+    {
+      "name": "ROBUST_7523_B",
+      "cost": 2,
+      "balance": 490.8155,
+      "dd": 60.145163,
+      "baskets": 337,
+      "sha256": "4f6f2e26b747fb7ca97b66e05b6bd03e8243ff893dc7fafbda3cdadc9cdc75df"
+    }
+  ],
+  "promotion": false
+}
