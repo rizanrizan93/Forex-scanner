@@ -55,7 +55,7 @@ public sealed class AdaptiveRanker {
   double score=double.PositiveInfinity,pf=double.PositiveInfinity;
   double w=c.Length>=cfg.MinContext?cfg.ContextWeight:0;
   for(int i=0;i<4;i++){
-   var a=Metric(g,i);var b=Metric(c,i);
+   var a=Metric(g,i);var b=w>0?Metric(c,i):a;
    score=Math.Min(score,(1-w)*a.score+w*b.score);
    pf=Math.Min(pf,(1-w)*a.pf+w*b.pf);
   }
@@ -82,7 +82,7 @@ public sealed class ShadowBook {
  readonly Dictionary<ModuleKey,DateTime> cool=new();
  readonly Dictionary<Asset,DateTime> lastBar=new();
  readonly HashSet<string> ids=new(StringComparer.Ordinal);
- int submitted,completed,busy,invalid,missing,protect,gaps;
+ int submitted,completed,busy,invalid,missing,protect,gaps;DateTime clock=DateTime.MinValue;
  public ShadowBook(IEnumerable<ModuleSpec> modules){
   specs=modules.ToDictionary(x=>x.Key);
   foreach(var m in specs.Values)if(string.IsNullOrWhiteSpace(m.Key.Module)||!Enum.IsDefined(m.Key.Asset)||!Enum.IsDefined(m.Key.Side)||
@@ -93,12 +93,12 @@ public sealed class ShadowBook {
  static void Utc(DateTime t){if(t.Kind!=DateTimeKind.Utc)throw new ArgumentException("UTC_REQUIRED");}
  public bool Submit(DateTime now,Signal s){
   Utc(now);Utc(s.At);Utc(s.AvailableUtc);
-  if(s.At!=now||s.AvailableUtc>now||s.At.Ticks%TimeSpan.TicksPerMinute!=0||
+  if(now<clock||s.At!=now||s.AvailableUtc>now||s.At.Hour>=20||s.At.Ticks%TimeSpan.TicksPerMinute!=0||
      !specs.TryGetValue(s.Key,out var m)||!double.IsFinite(s.Atr)||s.Atr<=0||
      !double.IsFinite(s.Anchor)||s.Anchor<=0||!Enum.IsDefined(s.Regime)||string.IsNullOrWhiteSpace(s.Id)||
      (lastBar.TryGetValue(s.Key.Asset,out var prev)&&prev>=s.At))
     throw new ArgumentException("INVALID_OR_LATE_SIGNAL");
-  if(!ids.Add(s.Id))throw new ArgumentException("DUPLICATE_SIGNAL");
+  if(!ids.Add(s.Id))throw new ArgumentException("DUPLICATE_SIGNAL");clock=now;
   if(active.ContainsKey(s.Key)||cool.GetValueOrDefault(s.Key)>now){busy++;return false;}
   active[s.Key]=new(){S=s,Spec=m};submitted++;return true;
  }
@@ -121,12 +121,12 @@ public sealed class ShadowBook {
  }
  public List<ShadowResult> CompleteBar(DateTime now,MinuteBar b){
   Utc(now);Utc(b.At);Utc(b.AvailableUtc);
-  if(b.At.Ticks%TimeSpan.TicksPerMinute!=0||b.At.AddMinutes(1)>b.AvailableUtc||b.AvailableUtc>now||
+  if(now<clock||b.At.Ticks%TimeSpan.TicksPerMinute!=0||b.At.AddMinutes(1)>b.AvailableUtc||b.AvailableUtc>now||
      !Enum.IsDefined(b.Asset)||!new[]{b.O,b.H,b.L,b.C,b.Spread}.All(double.IsFinite)||
      b.L<=0||b.Spread<0||b.H<Math.Max(b.O,b.C)||b.L>Math.Min(b.O,b.C)||b.H<b.L)
     throw new ArgumentException("INVALID_OR_UNFINISHED_BAR");
   if(lastBar.TryGetValue(b.Asset,out var prev)){if(b.At<=prev)throw new ArgumentException("BAR_REWIND");if(b.At>prev.AddMinutes(1))gaps++;}
-  lastBar[b.Asset]=b.At;var output=new List<ShadowResult>();
+  clock=now;lastBar[b.Asset]=b.At;var output=new List<ShadowResult>();
   foreach(var g in active.Values.Where(x=>x.S.Key.Asset==b.Asset).ToArray()){
    if(g.S.At>b.At)continue;
    int sg=(int)g.S.Key.Side;
