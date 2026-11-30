@@ -2,7 +2,7 @@ name: Native Phase10M causal router build
 on:
   push:
     branches: ['research/phase10m-adaptive-freeze-20261130']
-    paths: ['.github/workflows/phase10m-native-router.yml','research/phase10m_adaptive_20261130/Phase10mPolicyRouter.cs','research/phase10m_adaptive_20261130/apply_phase10m_router.py']
+    paths: ['.github/workflows/phase10m-native-router.yml','research/phase10m_adaptive_20261130/Phase10mPolicyRouter.cs','research/phase10m_adaptive_20261130/apply_phase10m_router.py','research/profit_priority_20261130/apply_seed_buffer.py']
 permissions:
   contents: read
 jobs:
