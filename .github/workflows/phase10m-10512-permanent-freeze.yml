@@ -1,0 +1,60 @@
+name: Frozen 10512 restoration validation
+on:
+  push:
+    branches: ['freeze/phase10m-10512-20261130']
+    paths: ['research/phase10m_10512_permanent_freeze/**','.github/workflows/phase10m-10512-permanent-freeze.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Verify frozen profile, parent tapes and admission vectors
+        run: python research/phase10m_10512_permanent_freeze/restore_10512.py --verify-static
+      - uses: actions/checkout@v4
+        with:
+          ref: '03e574f523c4bf63ca42520a94472af1dc3130ad'
+          path: pinned-runtime
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Rebuild original verified C sharp engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd pinned-runtime
+          p=research/fixed_basket_replication/native_baseline
+          test "$(git rev-parse HEAD:$p/original/native_replay)" = e8aa88fc892411818cd7cc7b59c09139671d8173
+          test "$(git rev-parse HEAD:$p/original/source)" = ac90373598cd758d508b87d209def40f7521a022
+          test "$(git hash-object "$p/native_v8_from_verified_original.patch")" = 6bd8efa56393512430f563da4b541a7e0f10cc5a
+          work="$(mktemp -d)"
+          cp -a "$p/original/." "$work/"
+          patch --batch --forward -d "$work" -p1 < "$p/native_v8_from_verified_original.patch"
+          python research/profit_priority_20261130/apply_seed_buffer.py "$work"
+          dotnet publish "$work/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/offline-buffer-build"
+          cd "$RUNNER_TEMP/offline-buffer-build"
+          ./NovemberReplay --early-risk-selftest
+          sha256sum * > "$RUNNER_TEMP/runtime-sha256.txt"
+          mv "$RUNNER_TEMP/runtime-sha256.txt" SHA256SUMS
+      - name: Pack recovery sources and rebuilt runtime
+        run: |
+          mkdir -p recovery/research/phase10m_10512_permanent_freeze recovery/research/standalone_alpha_search_20261130
+          cp -a research/phase10m_10512_permanent_freeze/. recovery/research/phase10m_10512_permanent_freeze/
+          cp research/standalone_alpha_search_20261130/NATIVE_PHASE_A_TAPES_AND_AUDIT.md recovery/research/standalone_alpha_search_20261130/
+          cp -a "$RUNNER_TEMP/offline-buffer-build" recovery/
+          tar -czf freeze-10512-recovery.tar.gz recovery
+      - uses: actions/upload-artifact@v4
+        with:
+          name: freeze-10512-recovery
+          path: freeze-10512-recovery.tar.gz
+          retention-days: 14
+          if-no-files-found: error
