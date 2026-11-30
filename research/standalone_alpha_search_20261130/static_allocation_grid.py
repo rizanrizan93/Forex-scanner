@@ -31,7 +31,7 @@ def sim(a,jump,weights,begin,end,guard,scale,hard,fee):
   prev=m
   b*=1+w*r;pk=max(pk,b);dd=max(dd,1-b/pk);n+=1;last=x
   i=jump[i]
- return b,dd,n,sw,last
+ return b,dd,float(n),float(sw),last
 @njit(parallel=True)
 def grid(a1,j1,a2,j2):
  out=np.empty((N,10))
