@@ -1,0 +1,178 @@
+[
+  {
+    "Id": "GROWTH_10512_RETRO_BALANCED",
+    "Mode": "off",
+    "Year": 2012,
+    "EndYear": 2018,
+    "Seed": {
+      "Base": 10512,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Trend": 0,
+      "Session": 0,
+      "Risk": 2,
+      "Universe": 4,
+      "Day": 2,
+      "Threshold": 3,
+      "Direction": 0,
+      "SeedOnly": true,
+      "HandoffEquity": 1000000000000.0,
+      "Modules": [
+        {
+          "Id": 26,
+          "Sl": 2,
+          "Tp": 4,
+          "Hold": 3,
+          "Risk": 1
+        },
+        {
+          "Id": 33,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        },
+        {
+          "Id": 21,
+          "Sl": 1,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        },
+        {
+          "Id": 6,
+          "Sl": 1,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 1
+        },
+        {
+          "Id": 51,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 2
+        },
+        {
+          "Id": 11,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 2
+        },
+        {
+          "Id": 23,
+          "Sl": 1,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 2
+        },
+        {
+          "Id": 35,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 2
+        },
+        {
+          "Id": 5,
+          "Sl": 1,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        },
+        {
+          "Id": 29,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        },
+        {
+          "Id": 39,
+          "Sl": 2,
+          "Tp": 4,
+          "Hold": 3,
+          "Risk": 2
+        },
+        {
+          "Id": 43,
+          "Sl": 2,
+          "Tp": 4,
+          "Hold": 3,
+          "Risk": 2
+        },
+        {
+          "Id": 47,
+          "Sl": 2,
+          "Tp": 3,
+          "Hold": 3,
+          "Risk": 2
+        },
+        {
+          "Id": 3,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 2
+        },
+        {
+          "Id": 1,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        },
+        {
+          "Id": 15,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 2
+        },
+        {
+          "Id": 31,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 2
+        },
+        {
+          "Id": 30,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 1
+        },
+        {
+          "Id": 55,
+          "Sl": 2,
+          "Tp": 4,
+          "Hold": 3,
+          "Risk": 2
+        },
+        {
+          "Id": 57,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        },
+        {
+          "Id": 62,
+          "Sl": 2,
+          "Tp": 4,
+          "Hold": 3,
+          "Risk": 1
+        }
+      ],
+      "GuardStart": 0.38,
+      "GuardFactor": 0.2,
+      "EntrySizingBuffer": 0.05
+    },
+    "GrowthRisk": 12,
+    "EarlyMask": 5,
+    "EarlyThreshold": 1000
+  }
+]
