@@ -1,0 +1,302 @@
+{
+  "status": "RESEARCH_ONLY_NO_LIVE_PROMOTION",
+  "parent": "14400b5c389cbd1c8ecd29c3bec90952348bd467",
+  "period": "2012-01-01 to 2019-01-01 exclusive",
+  "initial_balance": 100,
+  "leverage": 200,
+  "screen": {
+    "module_configurations": 26184,
+    "module_calibration_eligible": 23989,
+    "module_retro_eligible": 6163,
+    "policies_per_module": 60,
+    "joint_configurations": 16461,
+    "joint_calibration_eligible": 15589,
+    "joint_retro_eligible": 3634,
+    "joint_positive_2018_all": 0
+  },
+  "causal": {
+    "prefix_tests": 36,
+    "passed": 36,
+    "decision_comparisons": 63036,
+    "scope": "new admission vectors and fixed reference shadow history; inherited policy bank is frozen, not an end-to-end raw-price audit"
+  },
+  "native": {
+    "new_completed": 15,
+    "audited_including_prior_9900_b1": 16,
+    "reconciled": 16,
+    "max_ledger_residual": 6.402842700481415e-10,
+    "mc_sampled_equity_paths": 64000,
+    "columns": [
+      "case",
+      "balance",
+      "floating_dd_pct",
+      "open_risk_pct",
+      "margin_pct",
+      "baskets",
+      "return2018_pct",
+      "receipt_sha256"
+    ],
+    "cases": [
+      [
+        "exit_9900_a1",
+        377702.8495,
+        38.953631,
+        4.216091,
+        48.99265,
+        1429,
+        -10.34658,
+        "a7ecc771aebeaf97836f61e9349b48c6af03be438c982f73149c8c2c13f82745"
+      ],
+      [
+        "exit_9900_a2",
+        38310.8525,
+        60.049705,
+        4.077808,
+        47.307686,
+        1220,
+        -14.18965,
+        "53f36ae05ad0cffc3650d54af8e40150f38833764e3b3f79d1a5791778452668"
+      ],
+      [
+        "exit_9900_b1",
+        387101.6005,
+        36.476036,
+        4.127626,
+        48.881249,
+        1430,
+        -9.72163,
+        "a549f329153b890c1239fa174529fb9c150a826475fa0a4ef58e4c2506c54bfe"
+      ],
+      [
+        "exit_9900_b2",
+        50131.9085,
+        59.641061,
+        4.041279,
+        47.338408,
+        1418,
+        -17.91259,
+        "e21b65d7833148015a79e56b3da217123ac19d90c50772990191eebff1dd2023"
+      ],
+      [
+        "joint_10011_a1",
+        493338.876,
+        36.869305,
+        4.251494,
+        40.471839,
+        1441,
+        4.45998,
+        "1842505f5fbbbfa5db63dea06009980d6774d6ea3fc0a768c8e4d30f144aa812"
+      ],
+      [
+        "joint_10011_a2",
+        56992.982,
+        49.263868,
+        3.971022,
+        35.147349,
+        1435,
+        -9.58541,
+        "c19521f0b434e241e71f3c849b2fc086c0df8c2a481995746b2edb112b86339a"
+      ],
+      [
+        "joint_10011_b1",
+        503907.9795,
+        36.823734,
+        4.178878,
+        40.507333,
+        1442,
+        4.80694,
+        "8bded9463adc8c80b8efd267c2975e2eed7921a38f90ac68a54a697d92c525fe"
+      ],
+      [
+        "joint_10011_b2",
+        71273.872,
+        48.275134,
+        4.045039,
+        35.206832,
+        1445,
+        -7.549,
+        "a07f1974efc3fae1162d3913457fafbcca3292dcc26285d3df06c1ac8bc5ba13"
+      ],
+      [
+        "joint_10012_a1",
+        483542.162,
+        38.112758,
+        4.110517,
+        48.994852,
+        1514,
+        0.91019,
+        "9ed38e17b7505211163ba0c84bbd035d345da72beda6becb36298ede701cd643"
+      ],
+      [
+        "joint_10012_a2",
+        90771.37,
+        51.539876,
+        4.052264,
+        47.401454,
+        1508,
+        -14.00508,
+        "91c8dfac9ef4ee4f257f63a987cff0b16c119d541e2e49d405ebb3235822c14d"
+      ],
+      [
+        "joint_10012_b1",
+        491829.671,
+        38.006555,
+        4.154823,
+        49.011687,
+        1514,
+        1.23188,
+        "58710d7c319838a450fa1ebe015f5c762145caa039fd092de8fba0aa333ba0c2"
+      ],
+      [
+        "joint_10012_b2",
+        81683.318,
+        51.720179,
+        4.100152,
+        47.238812,
+        1518,
+        -15.37368,
+        "218a77aa77d829335bef227b90a6696ea85296de93a86a760184e97c76048cb5"
+      ],
+      [
+        "modadapt_10001_a1",
+        442285.306,
+        36.869724,
+        4.251516,
+        40.473574,
+        1521,
+        2.8723,
+        "3da3e73cfb7c9c228ec9589b734f2bf0b388270c99ca90a3d3b3ef161d27c1b4"
+      ],
+      [
+        "modadapt_10001_a2",
+        66994.7695,
+        52.288877,
+        3.963511,
+        35.170582,
+        1516,
+        -14.60618,
+        "673ccddbd2203fab46a8b6f9d7dcebea1259e49633cae00609c6af1245912872"
+      ],
+      [
+        "modadapt_10001_b1",
+        456083.126,
+        36.826673,
+        4.179172,
+        40.510982,
+        1521,
+        3.14447,
+        "aefa3ec3d241755f4407ae10e18459cc3de8fd861f608a29c02fab0570596414"
+      ],
+      [
+        "modadapt_10001_b2",
+        64561.02,
+        53.587492,
+        4.042263,
+        35.304192,
+        1526,
+        -13.87369,
+        "e49147a61dd80a3d21e9937fec5e49f4233a8550de7a1f1a16a7205b8d7e381a"
+      ]
+    ]
+  },
+  "mc": {
+    "columns": [
+      "scenario",
+      "20_day_pct_dd_ge60",
+      "60_day_pct_dd_ge60"
+    ],
+    "growth10011": [
+      [
+        "A1",
+        0.25,
+        0
+      ],
+      [
+        "A2",
+        5.05,
+        5.9
+      ],
+      [
+        "B1",
+        0.15,
+        0
+      ],
+      [
+        "B2",
+        3.9,
+        5.1
+      ]
+    ],
+    "balanced10012": [
+      [
+        "A1",
+        0.15,
+        0.05
+      ],
+      [
+        "A2",
+        7.95,
+        5.7
+      ],
+      [
+        "B1",
+        0.05,
+        0
+      ],
+      [
+        "B2",
+        6.55,
+        6.9
+      ]
+    ],
+    "warning": "bootstrap sampled equity marks, not new native tick trajectories"
+  },
+  "capacity": {
+    "candidate": 10012,
+    "baskets_2018_b1": 277,
+    "near_cap_baskets": 277,
+    "proxy_only": true,
+    "cap_multipliers": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "B1_balances": [
+      488360.77,
+      769331.66,
+      529813.07,
+      628161.73,
+      629314.49,
+      619504.47
+    ],
+    "no_market_impact_certification": true
+  },
+  "reconstruction": {
+    "script": "restore_modadapt10012.py",
+    "local_sha256": "2ec2825fec4e2ced135763d249ef9980d6f8f8708e206e6060eff6f054aae744",
+    "verified_profiles": 3,
+    "verified_tapes": 6,
+    "requires_prior_private_checkpoint": true
+  },
+  "archive": {
+    "name": "RIZAN_PHASE10M_MODULE_ADAPTIVE_10012_20261130.zip",
+    "bytes": 82015674,
+    "manifested_files": 184,
+    "sha256": "945008a4e7d065b10775da86ad37948267f745282b380b5fd69db67441525f49",
+    "raw_prices_excluded": true,
+    "uploaded_to_github": false
+  },
+  "limitations": [
+    "Retrospective policy selection; no independent OOS",
+    "Synthetic M1 paths, not broker ticks",
+    "Cost2 does not double historical spread",
+    "Candidate decisions precomputed from causal reference shadows; not full raw-price adaptive real-time cBot integration",
+    "2018 negative in cost-stress scenarios",
+    "No continuous challenger 2012-2026 replay",
+    "Target 10 million not reached",
+    "VPS, V0.2 and Frozen V1 LIVE unchanged"
+  ]
+}
