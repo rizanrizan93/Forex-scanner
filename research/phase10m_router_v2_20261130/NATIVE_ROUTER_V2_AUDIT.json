@@ -1,0 +1,137 @@
+{
+  "status": "RESEARCH_ONLY_TARGET_NOT_MET_NO_PROMOTION",
+  "parent": "ed014b216e914eb4ea4f2b39dcb99cb804a51c15",
+  "build_commit": "5ff8c5a826409396f6601c0442f5515ddc807203",
+  "build_run": 46417780046,
+  "artifact_id": 15376348598,
+  "artifact_sha256": "cb84b9d7821eece5ab73ceabb6094147bb61578f1e3b03979a5c8d0cbcebd9c4",
+  "freeze_verify_run": 46418414174,
+  "period": "2012-01-01 to 2019-01-01 exclusive",
+  "starting_balance": 100,
+  "leverage": 200,
+  "screen": {
+    "configurations": 864,
+    "eligible": 730,
+    "calibration_scenario_evaluations": 6912,
+    "selection": "2012-2015 calibration; reused historical 2016-2018 diagnostic; policy bank historically selected"
+  },
+  "native_completed": 10,
+  "columns": [
+    "scenario",
+    "balance",
+    "floating_dd_pct",
+    "observed_open_risk_pct",
+    "baskets",
+    "precomputed_receipt_sha256",
+    "inprocess_receipt_sha256"
+  ],
+  "cases": [
+    [
+      "A1",
+      127939.70899992343,
+      38.82314455291832,
+      5.028073764233269,
+      948,
+      "8b1d752e60c2948bbc9702c1ea8b665bacf669b7700f43ebf069107f89935b0b",
+      "fa27e8a247610a31f27cdaa82ba869254eb19420de8691ad111ff29d67261035"
+    ],
+    [
+      "A2",
+      25043.71200002678,
+      52.216802666852715,
+      4.830333646261907,
+      945,
+      "3951f4503baca593a78e786eaddc1cdf8ecb280350fe8349105606f96f8543be",
+      "6ab73eb099beddb549b147cba1cde180deb1e0a68225c20c43df4c550fc8b29f"
+    ],
+    [
+      "B1",
+      98409.1814999326,
+      41.03929749567489,
+      4.996861712223087,
+      949,
+      "29becb2e09e1416a55e5c01f0449a4300050ce1dfa5b44f0872fee8da45e8917",
+      "0b68c733e5c9fb32c905fb862a1f660ad57b5b42589f849c1728bb8ab1c55017"
+    ],
+    [
+      "B2",
+      24262.520500028382,
+      52.529107140962815,
+      5.072855785981607,
+      947,
+      "e3d11b7eb754c22695b7deec59fa9d5514e022ed56957b9484b58332e64e1604",
+      "ba5f494e2a8477177946d1d777615b74242905d853fdf8cdbc8832316f456251"
+    ]
+  ],
+  "extra_native_b1": [
+    {
+      "id": 9601,
+      "balance": 142740.43049992275,
+      "floating_dd": 38.11895092896574,
+      "open_risk": 5.2449079914440295,
+      "receipt_sha256": "66f0fbbe021399e584d2ef462f4a7ac5555573599ea45b6d0a0c2013d518f977"
+    },
+    {
+      "id": 9602,
+      "balance": 96258.89699993463,
+      "floating_dd": 45.03092835163465,
+      "open_risk": 4.049967263377665,
+      "receipt_sha256": "9db6f29def50e37b01132d9d4b317dce9c861cdf3af4a9bf4486d70a7ee4a219"
+    }
+  ],
+  "parity": {
+    "decisions": 10048,
+    "mismatches": 0,
+    "ledgers_equal": "4/4",
+    "balance_equal": "4/4",
+    "max_dd_equal": "4/4",
+    "equity_curve_sampling_equal": false,
+    "trace_sha256": "9f9bc93473603a59f57ed99d72b640d88720aeef031e6f2423274db697c79cc1"
+  },
+  "causality": {
+    "event_prefix_tests": 12,
+    "passed": 12,
+    "physical_m1_prefix": [
+      {
+        "cutoff": "2016-01-01T00:00:00Z",
+        "signals": 1239,
+        "settled": 1239,
+        "pending": 0,
+        "equal": true
+      },
+      {
+        "cutoff": "2017-01-02T12:01:00Z",
+        "signals": 1696,
+        "settled": 1695,
+        "pending": 1,
+        "equal": true
+      }
+    ]
+  },
+  "mc_sampled_equity": {
+    "paths": 16000,
+    "dd_ge60_pct_range": [
+      1.8,
+      6.05
+    ],
+    "not_fresh_native_paths": true
+  },
+  "local_checkpoint": {
+    "name": "RIZAN_PHASE10M_ROUTER_V2_20261130.zip",
+    "sha256": "5470807b65ccc77ceb689c868f0951a3de34f90bec686e53c91257b2846aa8eb",
+    "bytes": 67730647,
+    "manifested_files": 116,
+    "raw_private_prices_excluded": true,
+    "not_uploaded_to_github": true
+  },
+  "limitations": [
+    "All selected policies use global pooling rather than granular regime ranking; underlying policy arms remain regime-aware.",
+    "External synthetic shadow outcomes and closed-bar features; no end-to-end raw-price streaming generator.",
+    "Historically reused tapes and candidate selection; not independent OOS.",
+    "9600 fails strict observed open risk <=5% in A1/B2, 9601 fails B1; 9602 only B1 validated.",
+    "No 2019-2026 continuous replay or full 8962 handoff validation; no promotion.",
+    "Baseline 8962 and LIVE unchanged."
+  ],
+  "baseline_unchanged": true,
+  "live_changed": false
+}
