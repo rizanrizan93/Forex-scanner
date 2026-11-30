@@ -1,0 +1,251 @@
+{
+  "status": "RESEARCH_ONLY_9810_HISTORICAL_CONSTRAINT_PASS_NO_LIVE_PROMOTION",
+  "parent": "1660d02c8181e4192ad03424ebbc3671dbbd7cf2",
+  "starting_balance": 100,
+  "leverage": 200,
+  "period": "2012-01-01 to 2019-01-01 exclusive",
+  "screen": {
+    "combination_configs": 37632,
+    "calibration_eligible": 29903,
+    "retrospective_eligible": 8342,
+    "exit_configs": 29556,
+    "exit_calibration_eligible": 24243,
+    "exit_retro_eligible": 3242,
+    "exit_positive_2018_all_paths": 1,
+    "reserve_configs": 288,
+    "unique_signal_events": 3157
+  },
+  "native_completed": 14,
+  "ledger_reconciled": 14,
+  "maximum_absolute_ledger_residual": 5.820766091346741e-10,
+  "mc_sampled_equity_paths": 56000,
+  "columns": [
+    "case",
+    "ending_balance",
+    "floating_dd_pct",
+    "open_risk_pct",
+    "margin_pct",
+    "baskets",
+    "receipt_sha256"
+  ],
+  "cases": [
+    [
+      "combo_9801_b1",
+      357181.0965,
+      36.337244,
+      4.112909,
+      49.031287,
+      1435,
+      "545157838e6ae28666ac1a91fb1bd28e36314a7a1da043848ac21f482c345dd6"
+    ],
+    [
+      "combo_9801_b2",
+      21700.4495,
+      60.142757,
+      4.052988,
+      47.299488,
+      1309,
+      "bca5a82f66a726ebd5bd4316ccf7511fd973e9d455f3a44bd1e3d350f3ce3dc3"
+    ],
+    [
+      "combo_9802_b1",
+      389610.298,
+      36.359255,
+      5.305392,
+      47.742585,
+      1438,
+      "72f630f131bfd554ddc22fac543a285a332fe0687b0c5c7a5528367fbf0a44a9"
+    ],
+    [
+      "combo_9810_a1",
+      320544.5445,
+      34.776237,
+      4.19064,
+      40.471659,
+      1452,
+      "2568400e5ed996857ef6bc63c2e2c9cda55b65f019cef51fb8e7db325eda7834"
+    ],
+    [
+      "combo_9810_a2",
+      39903.6585,
+      54.54703,
+      4.068474,
+      35.216495,
+      1446,
+      "6d7a9d14cd6244adafccd983827d5d202ab1ef0724e421619bf2c67eb65617f6"
+    ],
+    [
+      "combo_9810_b1",
+      347523.801,
+      31.44515,
+      4.174907,
+      40.513242,
+      1454,
+      "15d02d48c4bf19869e6d436bb704f017b91f0ae39d6b01e7cd3b4139862ac96d"
+    ],
+    [
+      "combo_9810_b2",
+      40517.886,
+      55.840291,
+      4.037298,
+      35.262866,
+      1454,
+      "3b982da0ef72803b12c0165bf2d9ec3214986650e1edf624d33c11dd5ae91227"
+    ],
+    [
+      "combo_9812_b1",
+      400724.299,
+      32.112188,
+      5.123743,
+      40.542011,
+      1454,
+      "5963add963457a202fe917afccaf744aa4b1e1da7c4443502832626627d3787e"
+    ],
+    [
+      "exit_9900_b1",
+      387101.6005,
+      36.476036,
+      4.127626,
+      48.881249,
+      1430,
+      "a549f329153b890c1239fa174529fb9c150a826475fa0a4ef58e4c2506c54bfe"
+    ],
+    [
+      "exit_9901_b1",
+      1037.9655,
+      49.567508,
+      4.097442,
+      40.383518,
+      1508,
+      "9783cc91ae371e1b5d2fb31a9d47cec85e8f9521cedc754b99a4b31cba820499"
+    ],
+    [
+      "reserve_9820_a1",
+      359086.982,
+      31.746629,
+      5.005759,
+      38.252827,
+      1449,
+      "8681fb477c80a1d274bc8795070110e99b45f98c246a2405bc230a0b057cf459"
+    ],
+    [
+      "reserve_9820_a2",
+      46089.6615,
+      49.830129,
+      4.769682,
+      33.36174,
+      1436,
+      "4e6d3b6b954f3155913029df975d1514cc17c78fa0818c8c13c1a00986d65dfd"
+    ],
+    [
+      "reserve_9820_b1",
+      363533.694,
+      31.933232,
+      5.152018,
+      38.323511,
+      1449,
+      "fe22f44553b7e23cbd075c561e5349b5623f9ca314ec495ba5d2d9dceb2206cb"
+    ],
+    [
+      "reserve_9820_b2",
+      45506.5035,
+      51.473554,
+      4.908137,
+      33.167076,
+      1437,
+      "05f03bf24842e20b42bfc1739e603ae0fa54c0c1526c45df5270f9b1c2a66e81"
+    ]
+  ],
+  "candidate_9810": {
+    "selection": "retrospective frontier; reused 2016-18",
+    "config": [
+      4,
+      4,
+      4,
+      2,
+      1,
+      2,
+      2
+    ],
+    "guard": [
+      0.38,
+      0.2,
+      0.05
+    ],
+    "tapes": [
+      {
+        "rows": 1444,
+        "sha256": "7cc6f27d1265831d96e5a7edd8b3d33683c9f3ed3e42ec1e48c748ccd21abb04"
+      },
+      {
+        "rows": 944,
+        "sha256": "4bea342ae3f8763334ce67c5203c1c443545bd4fc68072a2b5537d3d5a61fd4a"
+      }
+    ],
+    "mc_dd_ge60_pct": {
+      "A1": [
+        0.05,
+        0.05
+      ],
+      "A2": [
+        2.9,
+        7.1
+      ],
+      "B1": [
+        0,
+        0.05
+      ],
+      "B2": [
+        2.3,
+        8
+      ]
+    },
+    "year2018_B1_return_pct": -5.43800360390394
+  },
+  "candidate_9820": {
+    "parent": 9812,
+    "guard": [
+      0.35,
+      0.2,
+      0.1
+    ],
+    "tapes": [
+      {
+        "rows": 1444,
+        "sha256": "65596a0fd9c2e00709bd524bfd1cd8632e267ae9848f2081859a4359a65d49e8"
+      },
+      {
+        "rows": 944,
+        "sha256": "08709620bbad1a1e77ef7a3c6757bab226f957c88eb68eaf5550818061b8d86e"
+      }
+    ],
+    "disposition": "reject strict open risk limit"
+  },
+  "causality": {
+    "selected_candidates": 6,
+    "cutoffs": 6,
+    "prefix_decisions_passed": 36,
+    "stable_shadow_prefix_exact": true,
+    "stable_order_vs_original_decisions_mismatch": 0,
+    "pending_shadow_withheld": 2,
+    "scope": "precomputed historically selected arms; not full raw price real-time generator"
+  },
+  "archive": {
+    "name": "RIZAN_PHASE10M_COMBINATION_9820_20261130.zip",
+    "bytes": 67071387,
+    "manifested_files": 211,
+    "sha256": "45e6d71c5d940b8c246b839dc556d80eac87ed1ac2ef5ba238170f2847fff674",
+    "uploaded_to_github": false,
+    "raw_prices_excluded": true
+  },
+  "limitations": [
+    "Synthetic M1 native replay not actual broker ticks",
+    "MC block bootstrap on sampled equity marks, not fresh tick paths",
+    "Retrospective selection not independent OOS",
+    "2018 negative on 9810 all four paths",
+    "No full 2012–2026 continuous challenger replay",
+    "No CBot V0.2 or VPS changes",
+    "Target 10 million and 10 billion not met"
+  ],
+  "live_changed": false
+}
