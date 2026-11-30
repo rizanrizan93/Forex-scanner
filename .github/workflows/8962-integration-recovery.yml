@@ -1,0 +1,38 @@
+name: 8962 integration recovery
+on:
+  push:
+    branches: [research/8962-growth-core-integration-20261201]
+    paths: ['.github/workflows/8962-integration-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Recover pinned sources
+        run: |
+          git fetch --depth=1 origin 0e7f67044bd657b171dfd2d413066f94418ebf6f eee938826c33d9523817e5bb8b5c92c29d694616
+          git show 0e7f67044bd657b171dfd2d413066f94418ebf6f:research/standalone_alpha_search_20261130/NATIVE_PHASE_A_TAPES_AND_AUDIT.md > tapes.md
+          git show eee938826c33d9523817e5bb8b5c92c29d694616:research/8962_input_recovery_20261130/recover_8962_seed.py > recover.py
+          mkdir -p recovery
+          python recover.py tapes.md recovery/seed
+          python - <<'PY'
+          import pathlib,re,base64,hashlib
+          s=pathlib.Path('research/8962_full_b1_freeze_20261130/EXACT_EXIT_COMPOUND_SOURCE_TRANSFER.md').read_text()
+          for p,h,b in re.findall(r'^FILE (\S+) ([a-f0-9]{64})\n(.*?)^END$',s,re.M|re.S):
+              if p in ('native_runs/compound_full_verified/8962_b1/profiles.json','run_compound_verified_full.sh','EXIT_COMPOUND_REPRODUCE.md'):
+                  data=base64.b64decode(''.join(b.split()),validate=True)
+                  assert hashlib.sha256(data).hexdigest()==h,p
+                  pathlib.Path('recovery',pathlib.Path(p).name).write_bytes(data)
+          assert pathlib.Path('recovery/profiles.json').is_file()
+          PY
+          cp recover.py recovery/
+          find recovery -type f -exec sha256sum {} + > recovery/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 8962-exact-seed-profile
+          path: recovery/
+          retention-days: 7
