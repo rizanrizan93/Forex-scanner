@@ -1,0 +1,229 @@
+{
+  "status": "FROZEN_RESEARCH_NOT_LIVE",
+  "source_commit": "13a6a1ca74da1ceab99c69e6757f2b814282d6ee",
+  "base_tape_transfer": "research/standalone_alpha_search_20261130/NATIVE_PHASE_A_TAPES_AND_AUDIT.md",
+  "base_profile": {
+    "Id": "GUARD_8952_NORMAL_57",
+    "Mode": "off",
+    "Year": 2012,
+    "EndYear": 2018,
+    "Seed": {
+      "Base": 8952,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Trend": 0,
+      "Session": 0,
+      "Risk": 2,
+      "Universe": 4,
+      "Day": 2,
+      "Threshold": 3,
+      "Direction": 0,
+      "SeedOnly": true,
+      "HandoffEquity": 1000000000000,
+      "Modules": [
+        {
+          "Id": 1,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 3
+        },
+        {
+          "Id": 2,
+          "Sl": 1,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 1
+        },
+        {
+          "Id": 3,
+          "Sl": 2,
+          "Tp": 3,
+          "Hold": 4,
+          "Risk": 2
+        },
+        {
+          "Id": 4,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 3
+        },
+        {
+          "Id": 6,
+          "Sl": 1,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        },
+        {
+          "Id": 7,
+          "Sl": 2,
+          "Tp": 4,
+          "Hold": 3,
+          "Risk": 1
+        },
+        {
+          "Id": 8,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 4,
+          "Risk": 0
+        },
+        {
+          "Id": 9,
+          "Sl": 2,
+          "Tp": 5,
+          "Hold": 3,
+          "Risk": 0
+        }
+      ],
+      "GuardStart": 0.32,
+      "GuardFactor": 0.25,
+      "EntrySizingBuffer": 0.05
+    },
+    "GrowthRisk": 12,
+    "EarlyMask": 5,
+    "EarlyThreshold": 1000
+  },
+  "base_hashes": [
+    "012b7f5353547695da0e7340ae85b472d4cd85521f0eae63b21e1b9583562093",
+    "7ed63bb729f85017a9026c8ea4a44a7ff868ded162e437d4f1cdb2ea8e1a3253"
+  ],
+  "candidates": {
+    "9300": {
+      "id": "MIX_9300_TRAIN_ONLY",
+      "guard": [
+        0.35,
+        0.35,
+        0.1
+      ],
+      "modules": [
+        28,
+        35,
+        21,
+        5,
+        11,
+        30,
+        4,
+        16
+      ],
+      "profile_sha256": "a1842be5c40d06f66e3efa4506eaca6ad5ee82a97c28f3338a5629fd797d5d14",
+      "tape": [
+        [
+          1210,
+          "1a822320531312b6de64d05964050f6189cdfe39dca9688983aeda0cef9e1693",
+          "eNptVAlyAzEIwyP+/+aiAzudJO3seo0NEgga6PP1657N1h8OAG7Nanar9gg3jyxjaq/nNcu2jVeaX609WtCOJu/+zUbpSKFKN3S4FKvLl4FFNlvVmH97bi3AWy0kcX8DNC4ZnKWKx3OXvrIOyFpRkbMTdRYXxnwSoMnnFV9EV2E0z3CQy1nIILQ0AeXjR1xh1DBLXoQi8dB86P5kEHqXowz54qa+5oFxCkbwNRjFBjMa2WAwdKtdWermIsUiNkc5wtjhoJpwWQm8Punipkke/QHVweohqzhDghC2IoSVMBG8fNIAB1BWpirVjmPWEgKroCyWJaLan1ZFVGoriwWgM6WmahUkK+VXT2f2LUlXwCu7n32ier7q0Squa1ZmNwvioidLtnUSzU1lKsfaQ6qoZO1ES3sCVpIyGK1t4uzJaneOSwIAY3bK1rBo8NX6VJNUphxYOK9N3GvmJ2/ANox7iEh/zJTbJ8TjdFdvRxq7hsC5CCPpaDNwXK5oJQnWuShdm6u+/hCjIUPEjtNO6J2iUSxpG6GvZEEfaUxklJyTFu43CYMVtaqq/j8ncrYzT1XOVMM9YB53vDj/6EvHdHekWDe43eKqSFV9ExcskcCy6z3QmgJvLvQbo9LFH8KZDL8="
+        ],
+        [
+          862,
+          "4ce8e00579a4cbfc392430f9b97955162e7224643104a20b2cda74219df29c17",
+          "eNptkgEOxSAIQxvy7n/mLwKC/i3ZROgoUMxMgNZnWfKX9TU31rVMD9r3g+Ns5VgYbF/cqGhaTGcGtm8Cwq90Uv68OIWXmX9W9mDO8ihGvBTK3hjNmhikNAttZ64eQ+UtUkyRf/evQ3c1XAnz1CEaOJ5ZGaPErj91cbGagJjGhEfjOUNCVxHi1rxpwkygVG4G+FfbYcKmZnskiRU2q05dePqzW/IjGd8LFnElNY2LreVqXZeupaqgCnk3dGwENnfJmiaOWfFNy9NeTJ2RW199vdZ//6PXA/oB7XgIjQ=="
+        ]
+      ]
+    },
+    "9301": {
+      "id": "MIX_9301_B1_GROWTH_RETRO",
+      "guard": [
+        0.32,
+        0.25,
+        0.05
+      ],
+      "modules": [
+        26,
+        33,
+        21,
+        6,
+        12,
+        29,
+        4,
+        1,
+        15,
+        30
+      ],
+      "profile_sha256": "2c3d57af4880f820af0c7a2ceeed0c984a54409ee3be8ebefef95496ff1f7ee7",
+      "tape": [
+        [
+          1444,
+          "65596a0fd9c2e00709bd524bfd1cd8632e267ae9848f2081859a4359a65d49e8",
+          "eNptVAeSxDAIExr+/+YzRUB2zlviGEwRAprR3k/LcuWG8aHT3VtSYrZUq99S3fIpKykLbf23it37tBZi92wj8QD7ePwS5SRPnNyY+kyudKojWfHN00e6vk/4Xgp92f3A9DXOttWJbdImiSvmuSQvC+FE18kLSirh2LqdMuUWD5GuDgyxulKxkxbQlkqGH5w/dXvFiC+23q5SCyKmkxt92uSFKZXr5XmflCG000g5MUBy4RtHZTPDLwdxFa8qoeU+8ZNTqLRXFJGjQgeKHgkFRKw4R2cDUUh0sLLY2MddB7j55RFb65B6xB3C0HS7y6ZmLEw29ww+GGOXGIfTNhEVgpy+OZY3Ef+0a9MLOGqfleiIqtZ6ShmbeXKgyu3cqtp/NpcQEXHDTbtQJorl4MKzelUBqtPMtlLFjdNdMx/8M9tQiRXsyUo5Kc+nJ1E9M+OtKMpuD56ITqyDwriZSMtock3jBd0x4B2XM/qG/mfkCN/izfHSFamukVMTa7n9p7pa833nwh1mAcYfbq0JIA=="
+        ],
+        [
+          749,
+          "9a6c9f50b6001902109d76d50ef58c829928ac901bc9e052b65179c4b82ad12a",
+          "eNptUwkOwzAIg+D/v7nGHI3URhPLCBhjmLsbAKPxPiFr/FjdTD7z/8NcPhEDdVfcgiEzeeJ1dgT0GxEFPBnk4sJqHkmN+agSSbMzB11u80UJkWBQGhQkWEYRqq2sqygqL0tmWN/lFpZ6smRStJsLKwSEmQJlzYhVxTAIBR5Vk+56CW9k3K3P5QDn4HRpBPmzro1AK3GSCSvh46VqoifZ8stVRi8EjnMSWxaWJn+pUbpkVJ5GUXLU4WNx7tAaN3tJfc+Ztr03QnLYyqwVsz3pHg1mTPdeTZSa3CxwvkBPMjPThQn3Xb/C992xWrMZl+2Wa7IzJaTUvqsOvxfW7V5rBS9VaY93+qJosVPF378Hnxu+MauJbdAD0ZoFqg=="
+        ]
+      ]
+    },
+    "9400": {
+      "id": "RISK_9400_CAP4_GROWTH",
+      "guard": [
+        0.38,
+        0.2,
+        0.05
+      ],
+      "modules": [
+        26,
+        33,
+        21,
+        6,
+        11,
+        29,
+        3,
+        1,
+        15,
+        30
+      ],
+      "profile_sha256": "d05a4ab095aca5f0f0ff87d0e441ab97a7950c8e9f783967877b15331dfe5aa4",
+      "derived_from": 9301,
+      "risk_code_max": 3,
+      "tape": [
+        [
+          1444,
+          "7cc6f27d1265831d96e5a7edd8b3d33683c9f3ed3e42ec1e48c748ccd21abb04"
+        ],
+        [
+          749,
+          "bb61e3f75eac2fc7bc553e31c7216a0e8ba752afc3db2e0df977009419492243"
+        ]
+      ]
+    },
+    "9500": {
+      "id": "ONLINE_9500",
+      "guard": [
+        0.32,
+        0.25,
+        0.1
+      ],
+      "modules": [
+        26,
+        33,
+        21,
+        6,
+        11,
+        27,
+        35,
+        5,
+        29,
+        3,
+        1,
+        15,
+        30
+      ],
+      "profile_sha256": "3a56fd764b6c3967307b8b74dd6f5b78cb418119c140e1e8b07eac3cc9632821",
+      "tape": [
+        [
+          1300,
+          "0ad4c4ab588cbd4dde9d054e742cb3307b1e415517e98bfc4f7a36907b199249",
+          "eNpVVAGCwzAIQvz/n08Q0122tkk0qKhhFWueG+XhCfVjs7sjWTEjvZGV1cvfQ7FM2veOSv2eZ0WIb06ChwVm+9kl1gjl2oxR7JXRE3ZMeeoYyN8w+4uzg8sf2zMTpmAm+jVlE92PJiDuJK6lau3C282j0QTOeTgsowgIJdcFpXigqCyYTdg+bHrEGIRZzGf+pdeYKG8P7si5Soiuhqd+7PWJ41TJKcPKkpTEgGEVvLwtxW7fdKIv1XQ88gKbtUXuM41yWCZUkjA8++zgT+Cw93iu6lHED8WUjLfCECGIyPGYAxFpsS1ukbaNKoSxkZcXUjF3+tuW0Xn7xh5dvVN/6YKBA1PUy2MoYZjQVi1jm2ubdIn1V1n99VVdhW1dlE+ivt5yQpUOmgGm8bzqTv62/NMBqbXAX6rslq10udo2MdcLgKu4fgbTK2In1Ru2XuFvPuu1Y7qir7lzc3yOvHsj1cO7cbbAgwQ3xPwR+p1v+qPVKoGpQG5JMKoS1Srt5kH+9qydeKegCgLedSWmroVMgPJQYeiY/HdVPAJc1fF1vdWhNfNzaSZraaVKch8p33XpsltG8HMzX2Q2EWLqgvm0anOttHV82VuJPFLD2F45qHj9pfiq6Q/9MQkd"
+        ],
+        [
+          822,
+          "4e45cf7f6f4ea04b52c7ee0de176444e7b6643bbd94d2a3b698e3c6f3690a27c",
+          "eNptUwESwzAIUvn/nyegSbvN263GKiKxmRkAov9yzE70L+yFYpH/rWuZAALQj4tBh5VtcLCqsmJeKNa981nBs7AmQmquZwvSnMpFVzjyoEAkgOIfWyqjvSgZM6pAJyE+PtIHjk+sMlZbNT48J8sNWRaNr0sc3c6iYdnMw88O+w2UV+52pilXo8zDei1/hDkjNIn4ljTZEcbERKrIYSAoRzuecJPhmVWtKddwxPi22Mu02iyCWDg38MCwOplLbea7GeU7ieF0+83eSfhEzihuPb28G9pcCShq+Vq/XSLvTcwpvCx47fDc0mvzTsp+B8+1VvKetKF5v6C5bjyw8efD+fF+k3BAr+gf154FzQ=="
+        ]
+      ]
+    }
+  }
+}
