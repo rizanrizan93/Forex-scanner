@@ -1,0 +1,46 @@
+name: Adaptive cBot foundation isolated build
+on:
+  push:
+    branches: ['research/adaptive-cbot-foundation-20261130']
+    paths: ['research/adaptive_cbot_foundation_20261130/**','.github/workflows/adaptive-cbot-foundation.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            6.0.x
+            8.0.x
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build raw-M1 console and shadow cBot
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=research/adaptive_cbot_foundation_20261130
+          dotnet publish "$p/parity/Parity.csproj" -c Release -r linux-x64 --self-contained true -o "$RUNNER_TEMP/parity"
+          "$RUNNER_TEMP/parity/Parity"
+          dotnet build "$p/cbot/RizanAdaptiveFoundation.csproj" -c Release
+          mkdir -p output
+          find "$p/cbot" -name '*.algo' -type f -exec cp {} output/ \;
+          test -n "$(find output -name '*.algo' -type f -print -quit)"
+          tar -C "$RUNNER_TEMP" -czf output/parity-linux-x64.tar.gz parity
+          (cd output; sha256sum * > SHA256SUMS)
+      - name: Isolated bridge protocol tests
+        run: |
+          pip install websockets==15.0.1
+          python research/adaptive_cbot_foundation_20261130/test_staging_bridge.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-shadow-foundation
+          path: output
+          if-no-files-found: error
+          retention-days: 14
