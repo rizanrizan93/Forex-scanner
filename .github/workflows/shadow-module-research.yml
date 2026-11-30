@@ -46,6 +46,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install numpy==2.2.6
+          python research/shadow_module_intelligence_20261130/build_reversible_shadow_input.py --selftest
           python research/shadow_module_intelligence_20261130/prepare_archived_baskets.py
           dotnet run -c Release --project research/shadow_module_intelligence_20261130/ArchivedBasketRouter.csproj -- ARCHIVED_BASKET_EVENTS.json
       - uses: actions/upload-artifact@v4
