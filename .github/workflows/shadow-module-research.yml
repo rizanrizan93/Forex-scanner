@@ -1,0 +1,29 @@
+name: Shadow module research tests
+on:
+  pull_request:
+    branches: ['research/reversible-native-integration-20261130']
+    paths: ['.github/workflows/shadow-module-research.yml','research/shadow_module_intelligence_20261130/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Execute streaming shadow and ranking unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet run -c Release --project research/shadow_module_intelligence_20261130/ShadowTests.csproj | tee shadow-tests.log
+          grep -q 'ALL_SHADOW_TESTS_PASSED; SYNTHETIC UNIT TESTS ONLY' shadow-tests.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-test-log
+          path: shadow-tests.log
