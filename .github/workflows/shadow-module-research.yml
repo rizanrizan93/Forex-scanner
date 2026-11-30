@@ -27,3 +27,30 @@ jobs:
         with:
           name: shadow-test-log
           path: shadow-tests.log
+
+  archived-basket:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify native archives and execute causal event diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.2.6
+          python research/shadow_module_intelligence_20261130/prepare_archived_baskets.py
+          dotnet run -c Release --project research/shadow_module_intelligence_20261130/ArchivedBasketRouter.csproj -- ARCHIVED_BASKET_EVENTS.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archived-basket-router-diagnostic
+          path: BASKET_ROUTER_ACTUAL.json
+          if-no-files-found: error
+          retention-days: 14
