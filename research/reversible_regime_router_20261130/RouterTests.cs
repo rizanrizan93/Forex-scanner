@@ -29,6 +29,7 @@ static class Tests {
   a=r.Step(T(13),M(13,MarketRegime.Bull),A(9500));Check(a.HardPaused&&!a.AllowGrowthEntry,"latch_not_reset_by_equity");
   Check(Reject(()=>r.Step(T(12),null,A())),"clock_rewind_rejected");
   var z=new ReversibleRegimeRouter(cfg,100);Check(!z.Step(T(0),M(0,MarketRegime.Bull),A(100)).AllowRecoveryEntry,"insufficient_shadow_no_entry");
+  DetectorTests.Run();
   Console.WriteLine("ALL_ROUTER_TESTS_PASSED; NO FINANCIAL REPLAY");
  }
 }
