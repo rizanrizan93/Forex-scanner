@@ -1,0 +1,111 @@
+{
+  "classification": "RESEARCH_ONLY_NOT_LIVE",
+  "phase_a_native_cases": 50,
+  "full_native_cases": 4,
+  "audit_failures": 0,
+  "mc_paths": 108000,
+  "mc_definition": "1000 draws each of 20/60 day circular blocks per completed audited receipt, settled daily cash returns; not floating equity MC",
+  "cutoff_utc": "2026-11-13T03:00:00Z",
+  "phase_a_end_utc": "2019-01-01T00:00:00Z",
+  "initial_balance": 100,
+  "contributions": 100,
+  "results": [
+    {
+      "profile": "G25F35_A",
+      "cost": 1,
+      "balance": 3507.6889999980035,
+      "floating_dd": 44.53383999719856,
+      "baskets": 1446,
+      "monthly": 17.214285714285715,
+      "postfill_budget_closes": 98,
+      "monthly_excluding_postfill": 16.047619047619047,
+      "receipt_sha256": "4da4f9185716adac71f6ecb40f7cd9fb307c4d280376dfd9da5a9a42c5f931a9"
+    },
+    {
+      "profile": "G25F35_A",
+      "cost": 2,
+      "balance": 888.902000001027,
+      "floating_dd": 47.71514685460443,
+      "baskets": 1399,
+      "monthly": 16.654761904761905,
+      "postfill_budget_closes": 30,
+      "monthly_excluding_postfill": 16.297619047619047,
+      "receipt_sha256": "118249b4a1761361f658b8e5e9edbe19a07d17d2a809e4cc5783b04420d66aec"
+    },
+    {
+      "profile": "G25F35_B",
+      "cost": 1,
+      "balance": 3513.8799999975913,
+      "floating_dd": 48.769283549271606,
+      "baskets": 1455,
+      "monthly": 17.321428571428573,
+      "postfill_budget_closes": 123,
+      "monthly_excluding_postfill": 15.857142857142858,
+      "receipt_sha256": "0cc1530fec261c8bf7f2365963319c0c93102979d726ee1f0f96b0129215ea5c"
+    },
+    {
+      "profile": "G25F35_B",
+      "cost": 2,
+      "balance": 1493.6670000017486,
+      "floating_dd": 44.10191436058826,
+      "baskets": 1393,
+      "monthly": 16.583333333333332,
+      "postfill_budget_closes": 60,
+      "monthly_excluding_postfill": 15.869047619047619,
+      "receipt_sha256": "4bf8df7d647ccda3645b2bff101897a2f20dd0cee999af3fe43d4754700a9f7c"
+    }
+  ],
+  "full_seed_only": [
+    {
+      "profile": "7610",
+      "cost": 1,
+      "balance": 1659.2597499989747,
+      "floating_dd": 60.47863834789259,
+      "baskets": 836,
+      "receipt_sha256": "bdc4ecd01b717760c07ffcf82301f5dee2ce28c1fd712ba33f02ca57fb2ea00c"
+    },
+    {
+      "profile": "7610",
+      "cost": 2,
+      "balance": 1504.849500001646,
+      "floating_dd": 60.16352871738266,
+      "baskets": 601,
+      "receipt_sha256": "e3051e1b0c03e2a85ffa30e77fa50ab46329c96585456876c3ad04b9551de4ee"
+    },
+    {
+      "profile": "7613",
+      "cost": 1,
+      "balance": 2159.50244999862,
+      "floating_dd": 60.71193548943654,
+      "baskets": 704,
+      "receipt_sha256": "0887202122010434cfc44a21e2e677742c69a835afdea331a06fc4f398c24246"
+    },
+    {
+      "profile": "7613",
+      "cost": 2,
+      "balance": 1215.2247500020153,
+      "floating_dd": 60.58139474530122,
+      "baskets": 699,
+      "receipt_sha256": "73cdc6e4f6df71d5db53cee2f0a48a5c89eb7502e969047db1f5d8628ac9bbad"
+    }
+  ],
+  "checkpoint": {
+    "archive": "RIZAN_BULL_BEAR_COMPOUNDING_CHECKPOINT_20261130.zip",
+    "bytes": 10530848,
+    "sha256": "5c11a383c17927764251b94de65e9a977592d6067b4a46350d944f663f3f8119",
+    "location": "downloadable user archive; complete raw receipts not all stored on GitHub"
+  },
+  "status": {
+    "phase_a_frequency_dd_pass": true,
+    "full_target_pass": false,
+    "hybrid_replay_completed": false,
+    "live_modified": false
+  },
+  "limitations": [
+    "synthetic M1, modeled costs, historical spread not doubled",
+    "historical validation reused, no pristine OOS",
+    "two-way regime router and hybrid core remain unvalidated",
+    "no R66 parity claim",
+    "54 executions include repeated configurations for parity/path/cost, not 54 unique strategies"
+  ]
+}
