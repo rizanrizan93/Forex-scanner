@@ -24,10 +24,10 @@ def main():
         i=int(ids[j]);code=i//12;v=i%12;g=[1,3,5,6][v//3];buf=(v%3)*.025
         if code in seen:continue
         seen.add(code);guard,factor=p.GUARDS[g];bid=7840+len(chosen);args=(code,guard,factor,4);row=dict(base=bid,index=i,code=code,guard=float(guard),factor=float(factor),buffer=buf,train=r[i].tolist(),validation=[sim(a,*args,SPLIT,MID,sc,buf) for sc in range(4)],full=[sim(a,*args,START,MID,sc,buf) for sc in range(4)]);parts=[];mods=[]
-        for m,rowmod in enumerate(md):
+        for m in range(8):
             risk=(code>>(2*m))&3
             if risk==0:continue
-            sl,tp,hold=p.NV[rowmod['vector']];mods.append(dict(Id=m+1,Sl=sl,Tp=tp,Hold=hold,Risk=[0,0,2,3][risk]));parts.append(a[a[:,6]==m])
+            sl,tp,hold=p.NV[md[m]['vector']];mods.append(dict(Id=m+1,Sl=sl,Tp=tp,Hold=hold,Risk=[0,0,2,3][risk]));parts.append(a[a[:,6]==m])
         arr=np.concatenate(parts);syms=sorted(set(arr[:,1].astype(int)));tapes={}
         for sym in syms:
             b=arr[arr[:,1]==sym];b=b[np.lexsort((b[:,6],b[:,0]))];t=np.zeros(len(b),dtype=DT);t['t']=b[:,0];t['symbol']=sym;t['side']=b[:,2];t['atr']=b[:,3];t['anchor']=b[:,4];t['trend']=1+((b[:,6].astype(np.int32)+1)<<8);f=R/'native_seed'/f'base{bid}_symbol{sym}.bin';t.tofile(f);tapes[str(sym)]={'rows':len(t),'sha256':hashlib.sha256(t.tobytes()).hexdigest()}
