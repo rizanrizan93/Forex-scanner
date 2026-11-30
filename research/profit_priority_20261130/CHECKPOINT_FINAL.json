@@ -1,0 +1,108 @@
+{
+  "classification": "ACTUAL_NATIVE_CSHARP_SYNTHETIC_M1_RESEARCH_ONLY",
+  "status": "TARGET_10B_NOT_MET_B1_CHAMPION_ONLY",
+  "initial_usd": 100,
+  "leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "screen": {
+    "module_vector_cases": 1848,
+    "configuration_model_cases": 2932736,
+    "scenario_evaluations": 19056684,
+    "additional_walk_forward_and_stability_configuration_window_cases": 285696,
+    "additional_scenario_evaluations": 1142788
+  },
+  "native": {
+    "completed": 35,
+    "phase_a": 30,
+    "prefix2020": 4,
+    "full": 1,
+    "audit_failures": 0,
+    "monte_carlo_paths": 70000
+  },
+  "full": {
+    "profile": "PROFIT_7941_D1_756_H5000_G20_BTC128",
+    "path": "B",
+    "cost": 1,
+    "ending_balance": 2332607769.595777,
+    "floating_dd_pct": 58.84409477973691,
+    "closed_dd_pct": 52.47771160074334,
+    "pf": 2.0838058146506433,
+    "baskets": 2584,
+    "orders": 320684,
+    "contributions": 100,
+    "ledger_residual": -0.0007719993591308594,
+    "open_positions": 0,
+    "errors": 0,
+    "graduated_utc": "2019-06-20T08:10:00Z",
+    "graduation_balance": 27643.549949980417,
+    "receipt_sha256": "b6c20004b2a2c329e8d931d0a14efdd1b8525e542f3113bf6de768d50829fc79",
+    "annual_ending_balance": [
+      377.64149999997414,
+      1780.369999999887,
+      5001.275499999507,
+      18813.23149999841,
+      29300.9934999903,
+      30212.689499987267,
+      29054.96149998395,
+      71036.5730917029,
+      988066.6314731378,
+      1999262.2916165297,
+      19043855.960741464,
+      116492368.85620043,
+      373535630.3398121,
+      1136146201.3500178,
+      2332607769.595777
+    ],
+    "annual_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "mc_closed_daily_dd_ge60_pct": {
+      "block20": 34.3,
+      "block60": 17.8
+    },
+    "pending": [
+      "full A1/A2/B2 stress",
+      "adaptive tape native tests",
+      "reversible regime router",
+      "independent OOS",
+      "broker capacity validation"
+    ]
+  },
+  "archives": [
+    {
+      "name": "RIZAN_PROFIT_PRIORITY_CHECKPOINT_20261130.zip",
+      "bytes": 128044718,
+      "sha256": "1b49c0f027bed76bb505d1c9405765697fae08deccf9cb1be84bcdf7200f47ca"
+    },
+    {
+      "name": "RIZAN_PROFIT_PRIORITY_GRID_EVIDENCE_20261130.zip",
+      "bytes": 265379026,
+      "sha256": "695d4deffb85399429362d68ab1e5749d19ef0e2146e5e2ffded4856f3d8f2d0"
+    }
+  ],
+  "gate_build_commit": "03e574f523c4bf63ca42520a94472af1dc3130ad",
+  "limitations": [
+    "retrospective selection; failed diagnostic walk-forward",
+    "one-way handoff",
+    "synthetic M1 not broker ticks",
+    "no market impact certification",
+    "MC realized daily cash not floating equity",
+    "previous 7610 run OOM; no final receipt",
+    "full B1 alone does not certify robust strategy"
+  ],
+  "live_modified": false
+}
