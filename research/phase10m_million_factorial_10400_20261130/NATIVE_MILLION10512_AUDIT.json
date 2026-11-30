@@ -1,0 +1,357 @@
+{
+  "status": "RESEARCH_ONLY_10512_PHASE_A_1M_MILESTONE_TARGET_10M_NOT_MET",
+  "parent": "b786bd42b75ad9bd07bb15fb7e49582ebafd9b70",
+  "period": "2012-01-01 to 2019-01-01 exclusive",
+  "initial_usd": 100,
+  "leverage": 200,
+  "execution": "single basket, original volume cap; no leverage or capacity change",
+  "screen": {
+    "factorial_unique_encoded_configs": 3145728,
+    "calibration_proxy_scenario_evaluations": 6291456,
+    "groups": [
+      {
+        "id": 10100,
+        "configs": 1048576,
+        "eligible": 1048288,
+        "shortlist": 7962,
+        "refined": 31848,
+        "retro_eligible": 10931
+      },
+      {
+        "id": 10200,
+        "configs": 1048576,
+        "eligible": 1046080,
+        "full_B_retro_screened": 1046080,
+        "shortlist": 13855,
+        "refined": 55420,
+        "retro_eligible": 34991,
+        "disjoint_module1": true
+      },
+      {
+        "id": 10400,
+        "configs": 1048576,
+        "eligible": 1048576,
+        "shortlist": 15682,
+        "refined": 15682,
+        "retro_eligible": 9644,
+        "two_new_active_modules": true
+      }
+    ],
+    "new_alpha10300_configs": 576,
+    "new_alpha10500_configs": 2028,
+    "growth10510_configs": 8640,
+    "growth10510_retro_eligible": 6993,
+    "growth10510_positive_2018_all_proxy": 5376,
+    "raw_signal_prefix_family_checks": 432,
+    "selector_prefix_cases": 36,
+    "selector_comparisons": 52938
+  },
+  "native": {
+    "completed": 24,
+    "reconciled": 24,
+    "max_abs_ledger_residual": 1.3969838619232178e-9,
+    "monte_carlo_sampled_equity_paths": 96000,
+    "columns": [
+      "case",
+      "balance",
+      "floating_dd_pct",
+      "open_risk_pct",
+      "margin_pct",
+      "baskets",
+      "receipt_sha256"
+    ],
+    "cases": [
+      [
+        "10101_a1",
+        619876.7045,
+        37.933471,
+        4.170679,
+        48.772141,
+        1506,
+        "820e44f5a71cd54f48e923c1fd8d623431c5d3b06819700678f3b5d666a9bc0b"
+      ],
+      [
+        "10101_a2",
+        171833.847,
+        44.444639,
+        3.969663,
+        46.7844,
+        1499,
+        "88a40b79aabe0845aae7a140f1ce7574a7bcb4b1a6d062a6009e964e62f2ac15"
+      ],
+      [
+        "10101_b1",
+        615111.2895,
+        36.254469,
+        4.163594,
+        48.81684,
+        1506,
+        "a85f28058343698451e76b9043b896c18ffdd013eef34b9d4437da5816fd8b60"
+      ],
+      [
+        "10101_b2",
+        160693.5655,
+        44.130646,
+        4.046924,
+        46.815022,
+        1506,
+        "60be756ce870033a74245feb78e272fea942e5e807faf97ebc5b6f0c831749ab"
+      ],
+      [
+        "10102_a1",
+        582413.3265,
+        37.732121,
+        4.170808,
+        48.71689,
+        1507,
+        "dbe5b9080933d7a0d00ee984a46f267c0fb48973ece65b5bb822030325c1a599"
+      ],
+      [
+        "10102_a2",
+        181170.949,
+        43.934272,
+        3.969649,
+        46.685842,
+        1500,
+        "f00a7427fffa7b491bb7078837a949819783010110bc120b0423c7788be1cb59"
+      ],
+      [
+        "10102_b1",
+        576968.0725,
+        36.26547,
+        4.122161,
+        48.752788,
+        1507,
+        "9c826ee129f82149ab0f1ed4d8ffb0634312a5717f1fa69286d89ef223a3ab38"
+      ],
+      [
+        "10102_b2",
+        168064.8315,
+        43.920692,
+        4.044881,
+        46.718814,
+        1507,
+        "e01a867583c1d5eea162b7e903e61adceb95908854e24698695c04c98f242434"
+      ],
+      [
+        "10202_a1",
+        585427.955,
+        36.261838,
+        4.107768,
+        48.630917,
+        1438,
+        "ede60214e06e5ee94189c1b35df32d2addfd2cfbbfc8f72d61ff43cbbd00b84e"
+      ],
+      [
+        "10202_a2",
+        259649.167,
+        38.825847,
+        3.965858,
+        46.676463,
+        1432,
+        "b96cc9963769adc36050a3b162b0604f23be09c4ba8abbc7c530f79e46c92764"
+      ],
+      [
+        "10202_b1",
+        585610.58,
+        36.207193,
+        4.148398,
+        48.78567,
+        1438,
+        "63719df5da6b97a3242f9e06257f631cbfa6113c54d8449383d86ede7d030c18"
+      ],
+      [
+        "10202_b2",
+        264214.8665,
+        39.220524,
+        4.046578,
+        46.629562,
+        1438,
+        "2c09306521a68f3da8f3760e8d4d6cd78fe23f23ba708229eca87b5d6ea4d0b7"
+      ],
+      [
+        "10300_a1",
+        764431.359,
+        38.002992,
+        4.206554,
+        48.746702,
+        1596,
+        "1a6a575bf64302e06be2b1e764e7821f1c41eeff37266404b5a270274554b393"
+      ],
+      [
+        "10300_a2",
+        402710.5455,
+        37.789623,
+        3.971192,
+        46.715312,
+        1584,
+        "0b76d8979ccd71995c2064d3ddd2689f3efd5906e7ba589e427e3e4b81178817"
+      ],
+      [
+        "10300_b1",
+        767672.4425,
+        38.382717,
+        4.232544,
+        48.792268,
+        1596,
+        "1ee11fbeab6190f6d0330f557ff3e9f204dacc2e463c1415fdd5823557cd03dc"
+      ],
+      [
+        "10300_b2",
+        394018.89,
+        37.633123,
+        4.046806,
+        46.822573,
+        1587,
+        "49b8138cd39d0a368fe0d9adcac2ce66a5c99b1b98898f9722ad830e1089a012"
+      ],
+      [
+        "10402_a1",
+        872311.4895,
+        35.086236,
+        4.200628,
+        48.776511,
+        1599,
+        "2d5c82ddae003ba114e83abcc809d9890d09b02861e6d0dc90b3332c71e01d68"
+      ],
+      [
+        "10402_a2",
+        522910.791,
+        36.446287,
+        3.988558,
+        46.752023,
+        1584,
+        "ed1588207ddc9c706195c3e020f4813e53a71880fda5ab43ef0d51d5f395ed3a"
+      ],
+      [
+        "10402_b1",
+        876343.186,
+        34.882595,
+        4.198513,
+        48.811983,
+        1599,
+        "232311b396698ae1d965b987c26779e97fde0c96210dc092a2670d5ba12bf157"
+      ],
+      [
+        "10402_b2",
+        518566.133,
+        36.386791,
+        3.96524,
+        46.781842,
+        1584,
+        "6f16c589b26ef0d32d75c3590e21d9f4278f9115b1cb481916e20abdd454616a"
+      ],
+      [
+        "10512_a1",
+        1082677.784,
+        29.439012,
+        4.176394,
+        48.766098,
+        1713,
+        "3b30c60345edb4a348ac4d269e2071eb91f6ef3ef4f8a1ac6e10b511950f2d45"
+      ],
+      [
+        "10512_a2",
+        718273.0695,
+        35.376801,
+        3.980657,
+        46.768797,
+        1700,
+        "18ec2d863913fa4b605ada2c8f9ed8aee5d50636fcf21a1eec344a4041923bb9"
+      ],
+      [
+        "10512_b1",
+        1094821.5155,
+        27.345769,
+        4.243665,
+        48.811482,
+        1714,
+        "223cdbdd6c35da17662c15b22a7b69edb08eb91f1cc5307ca79203daaf097219"
+      ],
+      [
+        "10512_b2",
+        721451.25,
+        35.177685,
+        3.997146,
+        46.84513,
+        1701,
+        "668bb81749981a0e4de8e11e5771004e1a8c143c6aa45c423a667550f2afa3ac"
+      ]
+    ]
+  },
+  "candidate10512": {
+    "parent": 10402,
+    "selection": "retrospective balanced frontier; 2016–18 reused",
+    "config": [
+      0,
+      3,
+      10,
+      8
+    ],
+    "guard": [
+      0.38,
+      0.2,
+      0.05
+    ],
+    "active_original_families": 15,
+    "annual_B1_end": [
+      2406.018,
+      44214.3765,
+      241098.777,
+      588953.6355,
+      866301.8655,
+      996186.8155,
+      1094821.5155
+    ],
+    "annual_2018_return_pct": [
+      9.790970678,
+      5.949525664,
+      9.901225198,
+      6.117284217
+    ],
+    "mc_sampled_equity_paths": 16000,
+    "mc_dd_ge60_observed_count": 0,
+    "profile_sha256": "404e38a88b0a9c40001d24d65ae4121856fc21766afc70e98b57df990fd02021",
+    "tapes": [
+      {
+        "rows": 2043,
+        "sha256": "6237dae063f6d60aad9e178c66bc22e5d7caf70f361cce89cf8b4632c49c7160"
+      },
+      {
+        "rows": 1168,
+        "sha256": "4a13b7b772354515d625965c9be90bb240074d8cfe18be73c6e92beaaae6b0d3"
+      }
+    ],
+    "exact_restore_pass": true
+  },
+  "archive": {
+    "name": "RIZAN_PHASE10M_MILLION_10512_20261130.zip",
+    "bytes": 190780155,
+    "sha256": "d22326e24573838ba0fddab6a867cd44ac0447c1571ddc027802362c3d8789e0",
+    "manifested_files": 225,
+    "zip_integrity": "PASS",
+    "raw_private_prices_excluded": true,
+    "uploaded_to_github": false
+  },
+  "source_hashes": {
+    "phase10m_factorial10100.py": "618920fda308ae278a5a81f7c722d8135cd6a21c799c13b7cf2ac92760f795c6",
+    "phase10m_factorial10200.py": "5ede1165eae7ff81499cb8ec746ee7afd236a9d0948f9a5f827846a1d93b1256",
+    "phase10m_crosscombo10400.py": "6ee132fde4827dc4356bc0ad42d3e6d8768786de8007afff1f26e3e749c48d7b",
+    "phase10m_newalpha10300.py": "aaf5110595973168359d4e31908fb220c8696a4e54eb9ef594f4222028caac13",
+    "phase10m_addalpha10500.py": "6144e6ab75b311a163c9d59ab799d1845c319af9b8a555620b5d496f0cc9e4e5",
+    "phase10m_growth10510.py": "adf654becfdfb71766ab50b684919fd29f9684c3b9180c41d5c57dc853967663",
+    "restore_growth10512.py": "7ddb4b6f3032585f0a340e804349f24f605a1732a3a2ad53422f88b0fe8f2aec",
+    "million_factorial_native_audit.json": "99d9ecb93ba7102dc3be4f71e5b439e752940bb271958fb42e5f59eee804d953"
+  },
+  "limitations": [
+    "Retrospective reused data; no independent OOS. Full period overlap filter in 10500, so its training-ranked candidate is not independent.",
+    "Actual native synthetic M1, not real broker ticks; cost2 does not double historical spread.",
+    "MC sampled equity marks, not fresh market trajectories; 0 exceedances does not imply zero risk.",
+    "Precomputed causal admission tape; no new integrated raw-price real-time cBot, concurrent basket support or capacity expansion.",
+    "Two 10401 runs aborted before receipts; other lower-priority cases not executed; only completed receipts counted.",
+    "First 10100 JSON serialization retry and 10400 thread environment retry counted once.",
+    "No full 2012–2026 continuous replay for new candidates; target $10m and $10b not achieved.",
+    "Existing Frozen V1, VPS, cBot V0.2 unchanged."
+  ],
+  "live_changed": false
+}
