@@ -1,0 +1,218 @@
+{
+  "classification": "ACTUAL_NATIVE_CSHARP_SYNTHETIC_M1_2012_2018_PREFIX_ONLY",
+  "full_b1_terminal_receipt_present": false,
+  "full_b1_progress_count": 172,
+  "full_b1_last_progress": "MONTH COMPOUND_8962_8952_D1_756_B 2026-04-01 balance=1843248476.6722622 requests=328182 positions=0 ack=0",
+  "monthly_checkpoints_exact": 84,
+  "fresh_core_rows_exact": {
+    "XAU": 853,
+    "EUR": 171
+  },
+  "caveat": "Seed tapes were visibility-trimmed, not regenerated. No claim of independent out-of-sample tuning or a full 2012-2026 receipt.",
+  "b1": {
+    "receipt_sha256": "e8fea386bf57d07451cd9a28f63617718b3ce137e9089a288f8e1e77022140bb",
+    "actual_cutoff": "2018-12-31T21:59:00Z",
+    "ending_balance": 155096.7099998985,
+    "contributions": 100,
+    "floating_dd_pct": 44.483143298026214,
+    "closed_dd_pct": 44.22781551365477,
+    "accepted_baskets": 1521,
+    "baskets_per_month": 18.107142857142858,
+    "ledger_residual": 8.731149137020111e-11,
+    "orders": 1521,
+    "annual": {
+      "2012": {
+        "Start": 100,
+        "End": 652.8789999999261,
+        "AnnualEquityDDPct": 27.262807050208306,
+        "Baskets": 185
+      },
+      "2013": {
+        "Start": 652.8789999999261,
+        "End": 3482.343499999465,
+        "AnnualEquityDDPct": 31.135969747206005,
+        "Baskets": 205
+      },
+      "2014": {
+        "Start": 3482.343499999465,
+        "End": 14866.069499997633,
+        "AnnualEquityDDPct": 29.0650492202026,
+        "Baskets": 161
+      },
+      "2015": {
+        "Start": 14866.069499997633,
+        "End": 69340.58849999095,
+        "AnnualEquityDDPct": 37.43781119534296,
+        "Baskets": 203
+      },
+      "2016": {
+        "Start": 69340.58849999095,
+        "End": 147660.15899995563,
+        "AnnualEquityDDPct": 34.8457732976616,
+        "Baskets": 261
+      },
+      "2017": {
+        "Start": 147660.15899995563,
+        "End": 185206.73399993675,
+        "AnnualEquityDDPct": 19.623901247647186,
+        "Baskets": 217
+      },
+      "2018": {
+        "Start": 185206.73399993675,
+        "End": 155096.7099998985,
+        "AnnualEquityDDPct": 44.483143298026214,
+        "Baskets": 289
+      }
+    },
+    "pnl_2018_by_instrument": {
+      "EURUSD": {
+        "accepted_baskets": 198,
+        "net_pnl": -20285.470500057007
+      },
+      "XAUUSD": {
+        "accepted_baskets": 91,
+        "net_pnl": -9824.553499981394
+      }
+    },
+    "mc_closed_daily": [
+      {
+        "block_days": 20,
+        "paths": 1000,
+        "balance_p05_p50_p95": [
+          10325.41462321146,
+          146272.10728602577,
+          2500204.483920966
+        ],
+        "closed_daily_dd_p05_p50_p95": [
+          31.930226503511303,
+          43.51803998239815,
+          60.36465824211005
+        ],
+        "closed_daily_dd_ge60_pct": 5.4
+      },
+      {
+        "block_days": 60,
+        "paths": 1000,
+        "balance_p05_p50_p95": [
+          9733.545245694228,
+          152818.788323539,
+          2412693.606575259
+        ],
+        "closed_daily_dd_p05_p50_p95": [
+          31.452015441555446,
+          41.9527982513113,
+          57.554684443053695
+        ],
+        "closed_daily_dd_ge60_pct": 3.2
+      }
+    ],
+    "PF": 1.141637705036191,
+    "MissingActiveInstrumentMinutes": 372,
+    "MaxObservedMarginPct": 40.42010225070266,
+    "TerminalForcedCloses": 0,
+    "BtcBaskets": 0
+  },
+  "b2": {
+    "receipt_sha256": "59affcb87894a148de4256aa545d1e5302f4e401d64ca8b802e2dfa558372ea8",
+    "actual_cutoff": "2018-12-31T21:59:00Z",
+    "ending_balance": 19731.40300002632,
+    "contributions": 100,
+    "floating_dd_pct": 54.75333286330943,
+    "closed_dd_pct": 53.334667264465374,
+    "accepted_baskets": 1511,
+    "baskets_per_month": 17.988095238095237,
+    "ledger_residual": 1.4551915228366852e-11,
+    "orders": 1511,
+    "annual": {
+      "2012": {
+        "Start": 100,
+        "End": 394.1995000000487,
+        "AnnualEquityDDPct": 26.7840881859531,
+        "Baskets": 179
+      },
+      "2013": {
+        "Start": 394.1995000000487,
+        "End": 1505.50100000048,
+        "AnnualEquityDDPct": 31.887678128071666,
+        "Baskets": 205
+      },
+      "2014": {
+        "Start": 1505.50100000048,
+        "End": 4754.851500001318,
+        "AnnualEquityDDPct": 28.852861720788297,
+        "Baskets": 160
+      },
+      "2015": {
+        "Start": 4754.851500001318,
+        "End": 13261.277000005304,
+        "AnnualEquityDDPct": 39.185377801102135,
+        "Baskets": 202
+      },
+      "2016": {
+        "Start": 13261.277000005304,
+        "End": 24488.619000018254,
+        "AnnualEquityDDPct": 42.955517272933,
+        "Baskets": 261
+      },
+      "2017": {
+        "Start": 24488.619000018254,
+        "End": 25113.004000021643,
+        "AnnualEquityDDPct": 13.877569262568802,
+        "Baskets": 217
+      },
+      "2018": {
+        "Start": 25113.004000021643,
+        "End": 19731.40300002632,
+        "AnnualEquityDDPct": 35.3489258118895,
+        "Baskets": 287
+      }
+    },
+    "pnl_2018_by_instrument": {
+      "EURUSD": {
+        "accepted_baskets": 195,
+        "net_pnl": -3882.089999997177
+      },
+      "XAUUSD": {
+        "accepted_baskets": 92,
+        "net_pnl": -1499.5109999981366
+      }
+    },
+    "mc_closed_daily": [
+      {
+        "block_days": 20,
+        "paths": 1000,
+        "balance_p05_p50_p95": [
+          1751.0651045894326,
+          19063.77499965472,
+          251107.19552758316
+        ],
+        "closed_daily_dd_p05_p50_p95": [
+          34.12747910331902,
+          46.231471029065226,
+          64.40983885891126
+        ],
+        "closed_daily_dd_ge60_pct": 11.4
+      },
+      {
+        "block_days": 60,
+        "paths": 1000,
+        "balance_p05_p50_p95": [
+          1606.6086808086468,
+          19490.25079415888,
+          223756.46173307134
+        ],
+        "closed_daily_dd_p05_p50_p95": [
+          33.32982598421943,
+          45.06724996951774,
+          62.05944249833339
+        ],
+        "closed_daily_dd_ge60_pct": 7.5
+      }
+    ],
+    "PF": 1.1138436707158794,
+    "MissingActiveInstrumentMinutes": 372,
+    "MaxObservedMarginPct": 34.943488192480814,
+    "TerminalForcedCloses": 0,
+    "BtcBaskets": 0
+  }
+}
