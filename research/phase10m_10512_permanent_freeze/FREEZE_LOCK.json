@@ -163,7 +163,11 @@
   "runtime": {
     "artifact_id": 15337969498,
     "run_id": 46332424610,
-    "source_commit": "03e574f523c4bf63ca42520a94472af1dc3130ad"
+    "source_commit": "03e574f523c4bf63ca42520a94472af1dc3130ad",
+    "archive_sha256": "c84501cda4085d60034b9943bada4e4a4e8c2d4331f2e6165a76ca1c2b64c103",
+    "original_native_tree": "e8aa88fc892411818cd7cc7b59c09139671d8173",
+    "original_source_tree": "ac90373598cd758d508b87d209def40f7521a022",
+    "patch_git_blob": "6bd8efa56393512430f563da4b541a7e0f10cc5a"
   },
   "archive": {
     "name": "RIZAN_PHASE10M_MILLION_10512_20261130.zip",
@@ -171,7 +175,7 @@
     "sha256": "d22326e24573838ba0fddab6a867cd44ac0447c1571ddc027802362c3d8789e0"
   },
   "environment": {
-    "python": "3.11/3.12",
+    "python": "3.13.5",
     "numpy": "2.3.5",
     "pandas": "2.2.3"
   },
@@ -180,5 +184,19 @@
     "Exact data bytes required; no raw price redistribution.",
     "Source generator for first eight original families inherited from archived research, raw replay integration not complete.",
     "Full experiment archive is separate; no LIVE changes."
+  ],
+  "private_input_archives": [
+    {
+      "name": "RIZAN_REPLAY_SETTLEMENT_2016_2026_20261017.zip",
+      "sha256": "8aede88d0be49ac8f134ad983d00ae67313fca35edd676f903b7d6b6016a3ecb"
+    },
+    {
+      "name": "RIZAN_BTC_RAW_20261113_PART_1.zip",
+      "sha256": "3f71fc9d81b6fc894321f451f3afd92f6ed6d4910eec4ac7cc79e189ae4afa79"
+    },
+    {
+      "name": "RIZAN_BTC_RAW_20261113_PART_2.zip",
+      "sha256": "9f3659e3fb82a4cfb8eeb1aed1cb241194c500e4004f44ce652aa0ecc3e62e99"
+    }
   ]
 }
