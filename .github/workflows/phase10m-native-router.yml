@@ -1,7 +1,7 @@
-name: Native Phase10M causal router build
+name: Native Phase10M pooled router V2 build
 on:
   push:
-    branches: ['research/phase10m-adaptive-freeze-20261130']
+    branches: ['research/phase10m-router-v2-20261130']
     paths: ['.github/workflows/phase10m-native-router.yml','research/phase10m_adaptive_20261130/Phase10mPolicyRouter.cs','research/phase10m_adaptive_20261130/apply_phase10m_router.py','research/profit_priority_20261130/apply_seed_buffer.py']
 permissions:
   contents: read
@@ -37,7 +37,7 @@ jobs:
           tar -czf offline-router-build-linux-x64.tar.gz offline-router-build
       - uses: actions/upload-artifact@v4
         with:
-          name: phase10m-causal-router-linux-x64
+          name: phase10m-pooled-router-v2-linux-x64
           path: offline-router-build-linux-x64.tar.gz
           retention-days: 14
           if-no-files-found: error
