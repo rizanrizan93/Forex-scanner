@@ -1,7 +1,7 @@
-name: Adaptive cBot foundation isolated build
+name: Adaptive cBot M10 streaming parity build
 on:
   push:
-    branches: ['research/adaptive-cbot-foundation-20261130']
+    branches: ['research/adaptive-cbot-m10-alpha-20261130']
     paths: ['research/adaptive_cbot_foundation_20261130/**','.github/workflows/adaptive-cbot-foundation.yml']
 permissions:
   contents: read
