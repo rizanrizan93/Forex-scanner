@@ -1,0 +1,184 @@
+{
+  "freeze_id": "RIZAN_PHASE10M_MILLION_10512_20261130",
+  "status": "RESEARCH_ONLY",
+  "parent_commit": "16f51bdd7fd634e8c198c11cfbd971a7697ae8d8",
+  "base_transfer": "research/standalone_alpha_search_20261130/NATIVE_PHASE_A_TAPES_AND_AUDIT.md",
+  "base_transfer_git_blob": "ffec2ef203094b176943008c8a977348484828be",
+  "base_modules": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+  ],
+  "base": {
+    "0": {
+      "sha256": "012b7f5353547695da0e7340ae85b472d4cd85521f0eae63b21e1b9583562093",
+      "codes": "eNpVVAcCwyAIZPz/z4UbmCZtYlSEG1qZlfP3lbjQqL2rq7vnO6Y79rEf0xc5/b2PiM6YOVk9r3lO8I5NJOKr0IeVuBxbujBrc/WkbE7EH2MIYzfz+sdpN3EKRCUAoFRsNsEQx4J1DMK08CURuitScAu4rwxT1hfugpSXMaZRiLLQdUHD0haG6cnKMJ7SBKEpQBwEoH23ZEKrb5HcRUNtr/J01WdSRvHuVPl0O5JJkhl5MEWXolk9rbEv05SWfvv6lrFKcExFwUcJb4ER8Tt2K3vxU/46hZ5hBadFCQ6DwZmgMHu6+ktkEFPG5Hqfh69sA3EvBHbBhsX67vPrNwPDvXc/m/q58p9OK9/G5kZsT8wN10UaEpsnZsmPu9KkSKTaYhoLJPcCOAZd6f1q0UvT0lLxcgU7FNry2vRbDjNFq0qkbfguiZR8xDtGvjZsRvIswfxQVmTbQyVBWxqEyQjWBWVCnkrSpSq53+qdZRKy73iDMneAYRvBITBEBeWiMVal4CH3Dh0ConJ3Hi209mq2aHrjI3c/80+1TfuJB8qG3jg1gmRGCKJFD7EQR0zaMRipeLKIvrCOev/p+vRNJOYiTSdNxw8INwpT",
+      "rows": 1565,
+      "selected": 1364
+    },
+    "1": {
+      "sha256": "7ed63bb729f85017a9026c8ea4a44a7ff868ded162e437d4f1cdb2ea8e1a3253",
+      "codes": "eNptUwkSAyEIC+b/fy73sVNn2xGBBIKKCEhC/yRXbwBZZ2PcpbnqUgxaWBuJwljgACMdbpvvsJod2Sx4/cwIHFZmgiSzNEow00qhR7NrYLQUlQ4p63NilJeJojkwfEZrTRqIqZOpwNHQsskKDmAXsYlK4iyu+1gFO0XJqVAlXMyFRSIcmb0KgKV9qmYZ/itBZJFO6uvi+d6rdsKvB89RUPAtH7t2wSiw5sKZ1rk5ItvBr38pKckMSk4VqV4r6EcYbUqhuGORkDiHXOZGUPZd6pB8B9gVe3A/FJ65RStE7f1d/Ovru7tvhkeTEf0H2bYF0Q==",
+      "rows": 947,
+      "selected": 844
+    }
+  },
+  "extra": {
+    "10": {
+      "symbol": 1,
+      "kind": "open",
+      "key": [
+        15,
+        "OPEN",
+        -1,
+        "failed_break",
+        "low_vol_range"
+      ],
+      "rows": 237,
+      "sha256": "c9b9a51d63591c5a60c83a266b95eff43fe7572ec2538e15aa5c50dbdd4c05e1",
+      "selected": 81,
+      "codes": "eNpjZoYABjQAEkISZAaLIAF0xaQCBroDoKUAl4AA9A=="
+    },
+    "11": {
+      "symbol": 1,
+      "kind": "open",
+      "key": [
+        15,
+        "OPEN",
+        -1,
+        "sweep",
+        "low_vol_range"
+      ],
+      "rows": 408,
+      "sha256": "1a03d159bdf21e234ee406cf6c0b37d705b492f13c146a02bec8a9c1381d788b",
+      "selected": 82,
+      "codes": "eNpjZoYABihAsGB8uDwzMsCqioFiADeeGY9tNAMDYil2/wMA/X0A9w=="
+    },
+    "12": {
+      "symbol": 1,
+      "kind": "cross",
+      "key": [
+        15,
+        -1,
+        "relative_reclaim",
+        "lowvol"
+      ],
+      "rows": 161,
+      "sha256": "3510a8e71dfbf5c4248aae26eda99d1e885f693f7d532dd5603d3a1277dd5d93",
+      "selected": 161,
+      "codes": "eNpjZh7kAACZdAHk"
+    },
+    "13": {
+      "symbol": 0,
+      "kind": "cross",
+      "key": [
+        15,
+        1,
+        "relative_reclaim",
+        "lowvol"
+      ],
+      "rows": 135,
+      "sha256": "998fd7cb784c4f63400919c239aceba2440fa900728fea30d0c69fb05c843fa5",
+      "selected": 135,
+      "codes": "eNpjZh4UAABsGwGW"
+    },
+    "14": {
+      "symbol": 0,
+      "kind": "cross",
+      "key": [
+        15,
+        -1,
+        "relative_sweep",
+        "range"
+      ],
+      "rows": 103,
+      "sha256": "cad5ac2fa103d709e00714e50e64ed2600510a775f4f5093c35bf89866de6d4a",
+      "selected": 103,
+      "codes": "eNpjZqYLAAA/KwE2"
+    },
+    "15": {
+      "symbol": 0,
+      "kind": "open",
+      "key": [
+        15,
+        "OPEN",
+        -1,
+        "failed_break",
+        "range"
+      ],
+      "rows": 342,
+      "sha256": "a3aaa989bdf03e0dcd99279fcaec921ad5b20f5150c10b6b4fe38d6db2201d5f",
+      "selected": 342,
+      "codes": "eNpjZBwF1AcA5nMBVw=="
+    },
+    "16": {
+      "symbol": 0,
+      "kind": "open",
+      "key": [
+        60,
+        "PRIOR_DAY",
+        -1,
+        "sweep",
+        "low_vol_range"
+      ],
+      "rows": 99,
+      "sha256": "dbc741599fc80174c19cd16b2d7b374f18cda896b049270d7f81068d3709b14c",
+      "selected": 99,
+      "codes": "eNpjYqI5AAAnDwDH"
+    }
+  },
+  "inputs": {
+    "xau_2012_2026.csv": {
+      "rows": 2534350,
+      "sha256": "259cf78c3ec2d4ad1845f6355846cdbfd9c49ccfeca9ee18c972e08a3f350aae",
+      "cutoff_exclusive": "2019-01-04"
+    },
+    "eur_2012_2026.csv": {
+      "rows": 2662626,
+      "sha256": "a5a5bee0254417c701c726f5b35a4a8a533de82a415f17754530159aa1632c8a",
+      "cutoff_exclusive": "2019-01-04"
+    },
+    "BTCUSD_M1.csv": {
+      "rows": 44640,
+      "sha256": "96b888fbddbecce59840741fa6ead87e242db16e7de40066d19c43b470926dc2",
+      "cutoff_exclusive": "2019-02-01"
+    }
+  },
+  "profile_sha256": "404e38a88b0a9c40001d24d65ae4121856fc21766afc70e98b57df990fd02021",
+  "tapes": {
+    "0": {
+      "rows": 2043,
+      "sha256": "6237dae063f6d60aad9e178c66bc22e5d7caf70f361cce89cf8b4632c49c7160"
+    },
+    "1": {
+      "rows": 1168,
+      "sha256": "4a13b7b772354515d625965c9be90bb240074d8cfe18be73c6e92beaaae6b0d3"
+    }
+  },
+  "runtime": {
+    "artifact_id": 15337969498,
+    "run_id": 46332424610,
+    "source_commit": "03e574f523c4bf63ca42520a94472af1dc3130ad"
+  },
+  "archive": {
+    "name": "RIZAN_PHASE10M_MILLION_10512_20261130.zip",
+    "bytes": 190780155,
+    "sha256": "d22326e24573838ba0fddab6a867cd44ac0447c1571ddc027802362c3d8789e0"
+  },
+  "environment": {
+    "python": "3.11/3.12",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "limitations": [
+    "Precomputed admission codes frozen for historical reconstruction only; not a live policy.",
+    "Exact data bytes required; no raw price redistribution.",
+    "Source generator for first eight original families inherited from archived research, raw replay integration not complete.",
+    "Full experiment archive is separate; no LIVE changes."
+  ]
+}
