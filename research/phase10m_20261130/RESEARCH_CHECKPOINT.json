@@ -1,0 +1,276 @@
+{
+  "status": "RESEARCH_ONLY_TARGET_NOT_MET_NO_PROMOTION",
+  "date": "2026-11-30",
+  "parent": "13a6a1ca74da1ceab99c69e6757f2b814282d6ee",
+  "branch": "research/phase10m-recovery-20261130",
+  "target_usd": 10000000,
+  "starting_balance": 100,
+  "leverage": 200,
+  "period": "2012-01-01 through 2018-12-31",
+  "cutoff": "2019-01-01T00:00:00Z",
+  "native_build": {
+    "commit": "03e574f523c4bf63ca42520a94472af1dc3130ad",
+    "run": 46332424610,
+    "artifact": 15337969498,
+    "sha256": "c84501cda4085d60034b9943bada4e4a4e8c2d4331f2e6165a76ca1c2b64c103"
+  },
+  "overlay_build": {
+    "run": 46326369238,
+    "artifact": 15336560720,
+    "sha256": "5d58c1a9cea22c1a149162165a9c4594a457b738f3392528476854bdebca0570"
+  },
+  "recovery": {
+    "run": 46406919395,
+    "artifact": 15373395707,
+    "sha256": "80839ae612170e9b38c5442f9469f37c919ae3f2408deb830324ff89fbd9d3d7"
+  },
+  "dataset": {
+    "XAUUSD": {
+      "rows": 2534350,
+      "sha256": "259cf78c3ec2d4ad1845f6355846cdbfd9c49ccfeca9ee18c972e08a3f350aae"
+    },
+    "EURUSD": {
+      "rows": 2662626,
+      "sha256": "a5a5bee0254417c701c726f5b35a4a8a533de82a415f17754530159aa1632c8a"
+    },
+    "BTCUSD": {
+      "rows": 44640,
+      "sha256": "96b888fbddbecce59840741fa6ead87e242db16e7de40066d19c43b470926dc2"
+    }
+  },
+  "experiments": {
+    "independent_entry_family_direction_regime": 336,
+    "new_entry_configurations": 6603,
+    "global_policy_configurations": 34704,
+    "module_specific_configurations": 100000,
+    "risk_sensitivity_configurations": 2100,
+    "total_configurations": 143407,
+    "global_frontier_reevaluated": 27068,
+    "native_receipts": 24,
+    "reconciled": 24,
+    "max_abs_ledger_residual_usd": 5.238689482212067e-10,
+    "mc_sampled_equity_paths": 96000
+  },
+  "columns": [
+    "case",
+    "ending_usd",
+    "floating_dd_pct",
+    "baskets",
+    "observed_open_risk_pct",
+    "receipt_sha256"
+  ],
+  "results": [
+    [
+      "8952_A1",
+      132523.269,
+      46.709796,
+      1514,
+      5.198958,
+      "d839db9cd26f0de5de17e736d8dcbf9d6c6edcd0295c3c8e32950eee7d567e6b"
+    ],
+    [
+      "8952_A2",
+      20535.214,
+      56.158488,
+      1506,
+      4.974862,
+      "1a4baaf0c9923ce8093b2977eafc66b692a4d067f0c4183c105c9215adeeeb60"
+    ],
+    [
+      "8952_B1",
+      155096.71,
+      44.483143,
+      1521,
+      5.274396,
+      "d0a61301b8937122dda4a14856ba72be211f4ba52bd312d9b666cb1ab98b86b0"
+    ],
+    [
+      "8952_B2",
+      19731.403,
+      54.753333,
+      1511,
+      5.000209,
+      "63eeeb754652a5d07d5ce35fd15a90f753f29713b50c12dd301b65606f49f28f"
+    ],
+    [
+      "9100_B1",
+      584.893,
+      60.283054,
+      927,
+      3.221931,
+      "22c727de4e547c2c8b5bab63b4704452d9ead91c8d1437662776daa239d57741"
+    ],
+    [
+      "9100_B2",
+      270.402,
+      60.16212,
+      844,
+      3.04979,
+      "1a52a44df59942482bab2f908b2e6d91ff11a4318c958ad94f07342fc9a9912c"
+    ],
+    [
+      "9210_A1",
+      101905.236,
+      49.168616,
+      1337,
+      5.269156,
+      "e1b9424bd3aa93aa80b1268df912526924384e742d1ffd517a30e74ceb460320"
+    ],
+    [
+      "9210_A2",
+      17210.249,
+      54.252292,
+      1333,
+      4.951764,
+      "576b66d9c78d1bf03cda235d9d817e050bc8ef13b9b57c6d9ebca208bc21162a"
+    ],
+    [
+      "9210_B1",
+      223306.267,
+      37.960909,
+      1337,
+      5.154811,
+      "20cdd9f52ce4958e61cc914612370b25a5fce83bd83e2f8e9122dcb7dad0578f"
+    ],
+    [
+      "9210_B2",
+      9508.718,
+      54.607842,
+      1337,
+      5.099674,
+      "0d010262ad16015c9468916bdb86cdd7e08995a3b1d6d22d7fc7e0051f2a2055"
+    ],
+    [
+      "9211_A1",
+      75267.8825,
+      48.426966,
+      1315,
+      5.14642,
+      "086a4867ff3fedb068d1bbffa949184f1df76eac7b03bde6d0c20d50aff7aac5"
+    ],
+    [
+      "9211_A2",
+      28939.9065,
+      51.157054,
+      1310,
+      5.173413,
+      "7e442930184fe23114d87f2cfe57877c3aaf1428c5fb079bdcca7caf4285bd94"
+    ],
+    [
+      "9211_B1",
+      89825.8595,
+      48.674716,
+      1321,
+      5.164076,
+      "1088c06222f81f90b69d82e074fbe370e56340590caf11d878ed340b6bb08813"
+    ],
+    [
+      "9211_B2",
+      27860.2445,
+      51.433622,
+      1316,
+      5.096358,
+      "1181dbc710f3dc908e95a32a41557a9a273838612009e526cc83c8ae8ff6e7c6"
+    ],
+    [
+      "9300_B1",
+      230734.129,
+      37.829337,
+      1316,
+      5.165437,
+      "93935f193540c30b5f4eb0cdf6a5e2e7b47f94e500a53686f65618602a9566d9"
+    ],
+    [
+      "9300_B2",
+      38372.8715,
+      60.154805,
+      1223,
+      4.924296,
+      "96d8e4889dcaf64cafde638184381a606bf1f59fe8b0eadc68e74703aca84b5b"
+    ],
+    [
+      "9301_A1",
+      99241.0285,
+      47.568517,
+      1377,
+      5.240838,
+      "07a527aaaf62a14b2f0a9b60300022b20bbe7012f2e546910d7283872b8d9b3b"
+    ],
+    [
+      "9301_A2",
+      25280.9155,
+      53.83859,
+      1372,
+      5.118716,
+      "5e69d4c4f2827ccc7c5971bda5e2b12567e9a5d8315fbaee3b51038d3be2f662"
+    ],
+    [
+      "9301_B1",
+      215284.6995,
+      34.453353,
+      1379,
+      5.109755,
+      "5c90472115d03d769b7ced3723a208f261e2c3c7899f6db057e193bf122279f3"
+    ],
+    [
+      "9301_B2",
+      25732.621,
+      54.069561,
+      1379,
+      5.14458,
+      "ec01604bb31b714745efa69022f93c88a9ef56ed2d2727f80e40ba6bc04a06b0"
+    ],
+    [
+      "9400_A1",
+      76591.72,
+      51.0855,
+      1377,
+      4.1766,
+      "dd29bb75d6c28ccb032bc4d06d4a00d1644e82c83d07a1d5a0b4d5d38449afc0"
+    ],
+    [
+      "9400_A2",
+      25129.96,
+      54.4754,
+      1371,
+      4.0133,
+      "9b88c17f1bb1c978e1fd6f725836762948dc379f851d5e0d0337bf7ea78996d8"
+    ],
+    [
+      "9400_B1",
+      89252.4025,
+      50.015218,
+      1383,
+      4.1648,
+      "b731c60a2219c62efc2b4b10ee008151d3db61f34956abe1bc1937be848a4491"
+    ],
+    [
+      "9400_B2",
+      25136.3,
+      53.3847,
+      1374,
+      4.0642,
+      "ce17c280818d9f179db6c3fc1a383afb58bcea8be2c35eb0fc4cad24591cfd14"
+    ]
+  ],
+  "disposition": {
+    "maximum_B1": "9300 rejected: B2 DD >60%; A1/A2 not run",
+    "balanced_research": "9301 no promotion; A1 below baseline, open risk >5%",
+    "strict_observed_risk": "9400 risk <5%, lower growth",
+    "incumbent": "8952 retained; original full 8962 B1 untouched"
+  },
+  "local_checkpoint": {
+    "name": "RIZAN_PHASE10M_RESEARCH_20261130.zip",
+    "sha256": "3f5563a359624f63c5ab3c562ecbc6342b393132df239068d306a51dc4419c21",
+    "contents": "277 manifested files plus lock: actual raw native receipts, ledgers, sources, tapes, configs, grids, MC, repro script and two runtime artifact archives. Raw private prices excluded. ZIP delivered separately via chat; not uploaded to GitHub."
+  },
+  "limitations": [
+    "Synthetic intrabar M1, not real tick",
+    "Cost2 does not double spread",
+    "Reused historic sample; not independent OOS",
+    "MC on sampled equity marks; not fresh native price paths; reconstructed mark DD may understate native DD",
+    "No full 2012-2026 challenger replay",
+    "No candidate meets all promotion conditions"
+  ],
+  "live_changed": false
+}
