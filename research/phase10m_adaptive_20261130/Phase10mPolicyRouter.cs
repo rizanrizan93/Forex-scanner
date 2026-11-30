@@ -8,7 +8,9 @@ using System.Linq;
 // External synthetic shadow fills and features must be independently generated and audited.
 // Original tape signals are the incumbent candidate set; no year-based switching.
 sealed class Phase10mPolicyRouter {
- const int Window=64,Minimum=16;const double Hysteresis=.0005,Cap=.04;
+ readonly bool pooled=Environment.GetEnvironmentVariable("PHASE10M_POLICY_V2")=="9600";
+ int Window=>pooled?128:64;const int Minimum=16;double Hysteresis=>pooled?.001:.0005;double Cap=>pooled?.05:.04;
+ int pooledActive=0;
  readonly StreamReader signal,settled;
  readonly StreamWriter trace;
  string? nextSignal,nextSettled;
@@ -55,7 +57,7 @@ sealed class Phase10mPolicyRouter {
    double b=Base[m]/100d;
    double r0=m switch {1=>Rule(m,f,1,0,true,128,8,0,0),2=>.02,3=>.04,4=>b,6=>Rule(m,f,1,2,false,16,16,.15,0),7=>.05,8=>.03,9=>.04,_=>throw new Exception("INVALID_MODULE")};
    double r1=m switch {1=>Rule(m,f,1,0,true,128,8,0,1),2=>b,3=>.05,4=>.04,6=>.02,7=>b,8=>Rule(m,f,2,2,false,128,16,.15,1),9=>Rule(m,f,3,2,false,16,16,.15,0),_=>throw new Exception("INVALID_MODULE")};
-   return new[]{b,r0,r1,Math.Min(r1,Cap)};
+   return pooled?new[]{b,r0,r1,Math.Min(r1,.04),0d}:new[]{b,r0,r1,Math.Min(r1,Cap)};
  }
  void ObserveBefore(long now){
    while(nextSettled!=null&&At(nextSettled)<now){
@@ -76,7 +78,11 @@ sealed class Phase10mPolicyRouter {
    if(f.Length!=5||f.Any(x=>!double.IsFinite(x))||m<1||m>9||Base[m]==0)throw new Exception("INVALID_SIGNAL_FEATURES");
    var k=(s,m,Trend(f[0]),Vol(f[3]),f[2]>.35?1:0);var risk=Risks(m,f);int prev=active.TryGetValue(k,out int v)?v:3,sel=prev;
    var h=QueueFor(history,k);
-   if(h.Count>=Minimum){
+   if(pooled){
+     sel=pooledActive;
+     if(global.Count>=Minimum){double[] score=new double[5];for(int i=0;i<5;i++)score[i]=global.Average(x=>x[i])+(i==0?Hysteresis*.25:0);int best=0;for(int i=1;i<5;i++)if(score[i]>score[best])best=i;if(score[best]>score[sel]+Hysteresis)sel=best;}
+     pooledActive=sel;
+   }else if(h.Count>=Minimum){
      var score=new double[4];
      for(int p=0;p<4;p++)score[p]=(h.Sum(x=>x[p])+Minimum*(global.Count==0?0:global.Average(x=>x[p])))/(h.Count+Minimum);
      int best=0;for(int p=1;p<4;p++)if(score[p]>score[best])best=p;
@@ -97,5 +103,5 @@ sealed class Phase10mPolicyRouter {
    if(!decisions.TryGetValue((Epoch(at),s,side,m),out int risk))throw new Exception("MISSING_CAUSAL_DECISION");
    return risk;
  }
- public object Audit()=>new{Signals=ordinal,Settled=consumed,Pending=pending.Count,Mode="IN_PROCESS_CAUSAL_ADMISSION_EXTERNAL_SYNTHETIC_SHADOW"};
+ public object Audit()=>new{Signals=ordinal,Settled=consumed,Pending=pending.Count,Mode=pooled?"IN_PROCESS_POOLED_9600_EXTERNAL_SYNTHETIC_SHADOW":"IN_PROCESS_CAUSAL_ADMISSION_EXTERNAL_SYNTHETIC_SHADOW"};
 }
