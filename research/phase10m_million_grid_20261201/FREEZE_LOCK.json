@@ -1,0 +1,39 @@
+{
+  "freeze_id": "RIZAN_PHASE10M_MILLION_GRID_FREEZE_20261201",
+  "status": "RESEARCH_ONLY",
+  "parent_commit": "2b35309ebb9feaeb5d8ff0ca127f85050f151a83",
+  "original_10512": "64f4b0a992ec99d2c441b7e804a39bff5e2e3e34",
+  "source_git_blob": "f20c9bbf169735699eef69896526bde654802844",
+  "archive": {
+    "name": "RIZAN_PHASE10M_MILLION_GRID_20261201.zip",
+    "sha256": "3a93ba128c0cd69908355697bab6b7f2690da8d429b179996b82d87998fee1d8",
+    "uploaded_to_github": false
+  },
+  "candidates": {
+    "early_normal": {
+      "A1": 1240228.3475,
+      "A2": 879852.091,
+      "B1": 1239039.2285,
+      "B2": 871796.8,
+      "worst_dd_pct": 35.8812,
+      "profile_sha256": "e3ac9b1b7576814ced70c3312959b5fd8ee68142fa497e5deec3036427378f80",
+      "eur_tape_sha256": "181acbb3bc6efefc7eb108c0c0243dfb5f76b8ebce8ad8cab289b0846e0de367",
+      "xau_tape_sha256": "1abb25ffb52a8ee5bc16833c22bc192590d9bddbcd98522865f42d5c66241297"
+    },
+    "conf_normal": {
+      "A1": 1174393.592,
+      "A2": 816692.4635,
+      "B1": 1174421.8655,
+      "B2": 789402.4095,
+      "worst_dd_pct": 32.3447,
+      "profile_sha256": "24484ee6bf97774a7fa79f3f5847c96344ca787066974ee272e8b580d9afbb79",
+      "eur_tape_sha256": "771ed69d43f38aede0f0a910e1051cf24c350ed354466081f282d683198204a2",
+      "xau_tape_sha256": "690fbf9235f624d9a02533614d0a5561d72c655358fd2f91ed1e6b606067d63c"
+    }
+  },
+  "limitations": [
+    "Historical retrospective admissions; not a causal raw-price engine",
+    "Synthetic M1, stress MC exceedances",
+    "No LIVE changes; future research on separate branch"
+  ]
+}
