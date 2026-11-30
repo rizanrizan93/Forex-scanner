@@ -1,0 +1,214 @@
+{
+  "classification": "ACTUAL_NATIVE_CSHARP_IN_PROCESS_ADMISSION_EXTERNAL_SYNTHETIC_SHADOW",
+  "status": "FROZEN_RESEARCH_NOT_PROMOTED",
+  "target_10000000_met": false,
+  "baseline_8962_unchanged": true,
+  "live_changed": false,
+  "period": "2012-01-01 through 2018-12-31",
+  "starting_balance": 100,
+  "leverage": 200,
+  "build": {
+    "commit": "473ff28dd5f6f6c82e59fb4f174865db313f2fd0",
+    "run": 46412869785,
+    "artifact": 15375651992,
+    "artifact_sha256": "279fbe168a6abcf72fa564dc0c203553811d1b62d20382ccaa512a65a5bc55a1"
+  },
+  "frozen_candidate_verification_run": 46412098332,
+  "parameters": {
+    "window": 64,
+    "minimum": 16,
+    "hysteresis": 0.0005,
+    "cap": 0.04,
+    "guard": [
+      0.32,
+      0.25,
+      0.1
+    ]
+  },
+  "inputs": {
+    "signals_sha256": "86c3249f9be3b6cde0f7f1fe921ffb89696ad1cb98c377f0549bd570530a5add",
+    "settled_sha256": "f9477758bb36c8aaff2192c9f9b069ca098b23a4bdaca02e380a6c2ddd54a77e",
+    "expected_trace_sha256": "85fa1da38f0956c1d131f4e12d28624fa186268ec5c12fb5eebe18420ccc9a94",
+    "signals": 2512,
+    "settled_at_last_signal": 2511,
+    "pending": 1
+  },
+  "columns": [
+    "scenario",
+    "ending_balance",
+    "floating_dd_pct",
+    "observed_open_risk_pct",
+    "margin_pct",
+    "baskets",
+    "profit_factor",
+    "ledger_residual",
+    "mc_sampled_equity_dd_ge60_pct_20days",
+    "mc_sampled_equity_dd_ge60_pct_60days",
+    "receipt_sha256"
+  ],
+  "native_cases": [
+    [
+      "A1",
+      27394.482499978392,
+      46.48578300462259,
+      3.9640779010210343,
+      46.21744347838886,
+      1334,
+      1.1497826170987857,
+      -1.8189894035458565e-11,
+      3.05,
+      1.9,
+      "630cb12b5c92ec02a7271e7e9ae24e6831cc43e5af881d7afe8329635bf25f8b"
+    ],
+    [
+      "A2",
+      5177.035000006413,
+      53.28245233497106,
+      3.8515824031471264,
+      44.24433780968112,
+      1327,
+      1.1158437295063894,
+      1.546140993013978e-11,
+      7.1,
+      4,
+      "57f540f0e84fd432dcf0ce690b2b187dbee6fad6bc37ec7e88797f195ad16624"
+    ],
+    [
+      "B1",
+      26803.26099997899,
+      46.75310364894698,
+      4.087512178206033,
+      46.222895366708954,
+      1335,
+      1.1474288399101904,
+      -2.546585164964199e-11,
+      3.2,
+      1.8,
+      "b97a92e60a7c54cfe8454a00cd2c7837e862fc45976c6b71dd840a1da609a2e2"
+    ],
+    [
+      "B2",
+      5248.453000006738,
+      52.7861622192657,
+      3.880679826150054,
+      44.212573358842036,
+      1328,
+      1.1167926430740165,
+      -9.094947017729282e-13,
+      6.9,
+      4,
+      "b89aa12fdc81a522cb545356f8344698c47238902695e78ae63a46572cc2e1fa"
+    ]
+  ],
+  "decisions_matched": 10048,
+  "decisions_total": 10048,
+  "ledger_parity": "4/4 identical to native precomputed decision tape control",
+  "annual_policy_choices_columns": [
+    "year",
+    "8952",
+    "9300",
+    "9301",
+    "9400",
+    "admitted"
+  ],
+  "annual_policy_choices": [
+    [
+      2012,
+      70,
+      17,
+      14,
+      263,
+      338
+    ],
+    [
+      2013,
+      35,
+      51,
+      104,
+      113,
+      280
+    ],
+    [
+      2014,
+      15,
+      93,
+      40,
+      73,
+      155
+    ],
+    [
+      2015,
+      55,
+      203,
+      13,
+      80,
+      281
+    ],
+    [
+      2016,
+      160,
+      178,
+      44,
+      74,
+      398
+    ],
+    [
+      2017,
+      127,
+      82,
+      106,
+      33,
+      289
+    ],
+    [
+      2018,
+      175,
+      117,
+      150,
+      27,
+      381
+    ]
+  ],
+  "python_prefix_checks": {
+    "cutoffs": [
+      "2014-01-01",
+      "2016-01-01",
+      "2017-01-01",
+      "2018-01-01",
+      "2018-07-01"
+    ],
+    "signal_counts": [
+      667,
+      1239,
+      1695,
+      2043,
+      2241
+    ],
+    "all_truncation_and_future_poison_equal": true,
+    "physical_price_prefix": [
+      {
+        "cutoff": "2016-01-01T00:00:00Z",
+        "signals": 1239,
+        "settled": 1239,
+        "pending_withheld": 0,
+        "equal": true
+      },
+      {
+        "cutoff": "2017-01-02T12:01:00Z",
+        "signals": 1696,
+        "settled": 1695,
+        "pending_withheld": 1,
+        "equal": true
+      }
+    ]
+  },
+  "mc_sampled_equity_paths": 16000,
+  "audit_full_sha256": "97cf7a638b19739f4b458cf1e0fc9369f84eec17542093d21617c51203308157",
+  "limitations": [
+    "External synthetic shadow returns and closed-bar features; native selector processes them in time order, not an end-to-end raw-price streaming signal/shadow generator.",
+    "Historical tape and retrospective candidates not independent OOS.",
+    "Only Phase A, no 2019-2026 handoff replay.",
+    "Monte Carlo bootstraps sampled equity marks, not new native market paths.",
+    "Financial performance inferior; keep baseline."
+  ]
+}
