@@ -1,0 +1,20 @@
+name: Verify adaptive candidate freeze
+on:
+  push:
+    branches: ['research/phase10m-adaptive-freeze-20261130']
+    paths: ['.github/workflows/phase10m-adaptive-freeze.yml','research/phase10m_adaptive_20261130/**']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python research/phase10m_adaptive_20261130/restore_frozen_candidates.py phase10m_restored
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase10m-exact-candidates
+          path: phase10m_restored
+          retention-days: 30
