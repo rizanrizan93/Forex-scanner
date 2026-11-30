@@ -26,7 +26,7 @@ edit('Replay.cs',[
  ('if(seed.GrowthEnabled&&EarlyAllows(l.Symbol)', 'if(GrowthAdmission&&EarlyAllows(l.Symbol)'),
  ('if(seed.GrowthEnabled&&EarlyAllows("BTCUSD")', 'if(GrowthAdmission&&EarlyAllows("BTCUSD")'),
  ('seed.Manage(host.Server.TimeInUtc);seed.Enter(at);if(seed.GrowthEnabled){addon.Manage(host.Server.TimeInUtc);if(legs.All(l=>l.Basket==null&&l.Acks.Count==0)&&host.Btc?.ResearchBatchQueued!=true)addon.Enter(at);}', 'seed.Manage(host.Server.TimeInUtc);seed.Enter(at);if(ManageAddon){addon.Manage(host.Server.TimeInUtc);if(GrowthAdmission&&legs.All(l=>l.Basket==null&&l.Acks.Count==0)&&host.Btc?.ResearchBatchQueued!=true)addon.Enter(at);}'),
- ('return new{AddonAudit=addon.Audit(),SeedAudit=seed.Audit()', 'return new{RouterAudit=reversible?.Audit(),AddonAudit=addon.Audit(),SeedAudit=seed.Audit()')
+ ('return new{Diagnostics=diagnostics.Result(),AddonAudit=addon.Audit(),SeedAudit=seed.Audit()', 'return new{RouterAudit=reversible?.Audit(),Diagnostics=diagnostics.Result(),AddonAudit=addon.Audit(),SeedAudit=seed.Audit()')
 ])
 p=root/'native_replay'/'Replay.cs';s=p.read_text()
 # Keep incumbent add-on management active even in cash/recovery/drain.
