@@ -1,0 +1,145 @@
+{
+  "classification": "ACTUAL_NATIVE_CSHARP_MODELED_M1_PATHS",
+  "initial_usd": 100,
+  "leverage": 200,
+  "screen_config_model_cases": 1446836,
+  "screen_scenario_evaluations_including_repeated_validation": 17463144,
+  "completed_native": 36,
+  "audit_failures": 0,
+  "monte_carlo_realized_daily_paths": 72000,
+  "phase_a_maximin": "8950",
+  "phase_a_growth": "8952",
+  "late_reset_candidate": "8923",
+  "selected_receipts": [
+    {
+      "candidate": "8950",
+      "path": "A1",
+      "balance": 86320.62149993796,
+      "floating_dd_pct": 51.44568327705823,
+      "sha256": "8ed3ec8ae439e8aba36b2cfdd08ad1d9fa4a2c75c0e208a014ec5845f43713e2",
+      "cutoff": "2019-01-01T00:00:00Z"
+    },
+    {
+      "candidate": "8950",
+      "path": "A2",
+      "balance": 32406.147000043613,
+      "floating_dd_pct": 55.06346266944385,
+      "sha256": "f8503ab842b9ceb8927c5945de510f988bab5e617de9143876d321c1368adb41",
+      "cutoff": "2019-01-01T00:00:00Z"
+    },
+    {
+      "candidate": "8950",
+      "path": "B1",
+      "balance": 98563.983999935,
+      "floating_dd_pct": 46.24323013640797,
+      "sha256": "a276a86ea1d8baeb08a9d3fc18f209a7715655c76a81948f03aa11150389f4a0",
+      "cutoff": "2019-01-01T00:00:00Z"
+    },
+    {
+      "candidate": "8950",
+      "path": "B2",
+      "balance": 33772.46750004531,
+      "floating_dd_pct": 54.60351988753619,
+      "sha256": "e4c1188f8ead5ab8d789c7bebb16563f1ff79dc8737d5225c9a5d06fc131e607",
+      "cutoff": "2019-01-01T00:00:00Z"
+    },
+    {
+      "candidate": "8952",
+      "path": "A1",
+      "balance": 132523.26899990655,
+      "floating_dd_pct": 46.70979577919394,
+      "sha256": "420df48b464d56eeec3418c313cb027755fe73c41f8eb03be18e3abfe4769c88",
+      "cutoff": "2019-01-01T00:00:00Z"
+    },
+    {
+      "candidate": "8952",
+      "path": "A2",
+      "balance": 20535.214000027547,
+      "floating_dd_pct": 56.15848842289496,
+      "sha256": "a79ab3548ef524a215205428125d6dc398aae5e275ca924f3d70b3e599679455",
+      "cutoff": "2019-01-01T00:00:00Z"
+    },
+    {
+      "candidate": "8952",
+      "path": "B1",
+      "balance": 155096.7099998985,
+      "floating_dd_pct": 44.483143298026214,
+      "sha256": "0b78837619e2e87ebff2cb17f67b577ec6fa2e2667d6ca2a3803f44acb5688d6",
+      "cutoff": "2019-01-01T00:00:00Z"
+    },
+    {
+      "candidate": "8952",
+      "path": "B2",
+      "balance": 19731.40300002632,
+      "floating_dd_pct": 54.75333286330943,
+      "sha256": "2e504e7b88e5fb7d016dda0117971f3ee606cce4bf051b7779eaea2e05d4dfe4",
+      "cutoff": "2019-01-01T00:00:00Z"
+    },
+    {
+      "candidate": "8923_reset",
+      "path": "A1",
+      "balance": 529.9584999995502,
+      "floating_dd_pct": 45.942698103335836,
+      "sha256": "ef4ca659f4e8047d559516e133077a55bf8e0b1df410edc0f6630dfb7b125bd5",
+      "cutoff": "2019-01-01T00:00:00Z"
+    },
+    {
+      "candidate": "8923_reset",
+      "path": "A2",
+      "balance": 383.10350000028797,
+      "floating_dd_pct": 46.316623306119084,
+      "sha256": "43e6a975af5c07141a27d2276134083799ff4d4c42f2d384b0c1bd7577e78760",
+      "cutoff": "2019-01-01T00:00:00Z"
+    },
+    {
+      "candidate": "8923_reset",
+      "path": "B1",
+      "balance": 741.4314999993925,
+      "floating_dd_pct": 46.154696118905676,
+      "sha256": "bb2c7af7411f439178166ccf0ab5cf754ed256e1897b762120316dc3090d86df",
+      "cutoff": "2019-01-01T00:00:00Z"
+    },
+    {
+      "candidate": "8923_reset",
+      "path": "B2",
+      "balance": 387.2510000003045,
+      "floating_dd_pct": 45.81621334497265,
+      "sha256": "b5519bf7cfab2c2650865eb5e5fd2775587a6df4385597459c6cf08884a98c57",
+      "cutoff": "2019-01-01T00:00:00Z"
+    }
+  ],
+  "full_8800": {
+    "status": "INTERRUPTED_NO_FINAL_RECEIPT",
+    "last_month": "2025-10-01",
+    "partial_balance": 778815884.3746147,
+    "requests": 266152,
+    "reason": "Stopped after 31m41s in current research session. No restartable engine checkpoint. Restart from 2012.",
+    "invalid_previous": "Wrong short cache; excluded."
+  },
+  "full_control": {
+    "profile": "7941",
+    "B1_balance": 2332607769.595777,
+    "DD": 58.84409477973691,
+    "other_paths_unverified": true
+  },
+  "full_pending": [
+    "8960",
+    "8962"
+  ],
+  "target_10B_met": false,
+  "live_modified": false,
+  "limitations": [
+    "Retrospective selection; no independent OOS",
+    "Synthetic intrabar M1 paths",
+    "Cost2 not doubled spread",
+    "Monte Carlo settled daily returns not floating equity",
+    "Market impact and broker capacity not verified",
+    "Future robustness not proven"
+  ],
+  "local_artifacts": [
+    "RIZAN_EXIT_COMPOUND_CHECKPOINT_20261130.zip",
+    "RIZAN_EXIT_COMPOUND_GRID_EVIDENCE_20261130.zip",
+    "RIZAN_EXIT_COMPOUND_FINAL_INDEX_20261130.json",
+    "RIZAN_EXIT_COMPOUND_FINAL_TRANSFER_20261130.md"
+  ]
+}
