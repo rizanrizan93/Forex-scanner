@@ -1,0 +1,20 @@
+name: Verify V2 frozen candidate tapes
+on:
+  push:
+    branches: ['research/phase10m-router-v2-20261130']
+    paths: ['.github/workflows/phase10m-v2-freeze.yml','research/phase10m_router_v2_20261130/FREEZE_LOCK.json','research/phase10m_router_v2_20261130/restore_frozen_candidates.py']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python research/phase10m_router_v2_20261130/restore_frozen_candidates.py phase10m_v2_restored
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase10m-v2-exact-candidates
+          path: phase10m_v2_restored
+          retention-days: 30
