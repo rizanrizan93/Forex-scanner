@@ -5,7 +5,9 @@ static class V5Variants{
  public static string Mode=>Environment.GetEnvironmentVariable("RESEARCH_V5_VARIANT")??"off";
  public static bool Regime=>Mode=="53";
  public static bool MultiSeed=>Mode=="MB";
- public static bool Enabled=>Regime||MultiSeed;
+ public static bool ClockOnly=>Mode=="SC";
+ public static bool Concurrent=>Regime||MultiSeed;
+ public static bool Enabled=>Concurrent||ClockOnly;
  public static long GrowthAllowed,GrowthBlocked,SeedBlocked,SeedBudgetBlocks,SeedConcurrentEntries,SeedMissingQuote,Draining;
  public static int PeakSeedPositions;
  public static readonly List<object> Decisions=new();
