@@ -1,0 +1,27 @@
+{
+  "status": "ACTUAL_RAW_PHASE_B_PORT_AND_EVENT_TIME_XAU_ROUTER_COUNT_PARITY",
+  "build_commit": "da73e0ceda1628a75df94d6f9eb45c47fc639552",
+  "workflow_run": 46635979166,
+  "artifact": {
+    "id": 15481976386,
+    "sha256": "3e6ff2b3a0aae3c83d458e12a9d4a391aadacebdd3abd0955bc5de519bef073d"
+  },
+  "local_exit_code": 0,
+  "raw_signal_counts": {
+    "XAU_H4_TREND24_D1": 504,
+    "XAU_H4_SWEEP16_D1": 117,
+    "XAU_H2_COMPRESS32": 132,
+    "BTC_H4_BULL_COMPRESS32": 99
+  },
+  "xau_raw_total": 753,
+  "xau_online_selected": 272,
+  "original_xau_router_selected": 272,
+  "raw_physical_prefixes": 4,
+  "xau_router_physical_prefixes": 2,
+  "limitations": [
+    "Exact XAU raw and selected COUNT parity against original logged counts; selected per-timestamp parity not yet independently matched to original export.",
+    "BTC 99 raw entries before incumbent collisions; archived 69 noncolliding and 45 selected were not yet reproduced by this standalone program.",
+    "Source and event-time shadow learning only; no native order authority or portfolio P&L result.",
+    "Input aggregation uses original historical warmup and first-entry boundary for audit; production requires registered warmup and completed bar adapter."
+  ]
+}
