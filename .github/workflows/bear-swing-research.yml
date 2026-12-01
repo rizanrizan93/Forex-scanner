@@ -1,0 +1,30 @@
+name: Bear swing standalone native research
+on:
+  push:
+    branches: ['research/bear-swing-20261202']
+    paths:
+      - '.github/workflows/bear-swing-research.yml'
+      - 'research/bear_swing_20261202/**'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - shell: bash
+        run: |
+          dotnet publish research/bear_swing_20261202/BearSwing.csproj -c Release -r linux-x64 --self-contained true -o "$RUNNER_TEMP/out"
+          cd "$RUNNER_TEMP/out"
+          ./BearSwing --selftest
+          sha256sum * > "$RUNNER_TEMP/SHA256SUMS"
+          mv "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bear-swing-research-native
+          path: ${{ runner.temp }}/out
+          retention-days: 7
