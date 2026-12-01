@@ -45,7 +45,7 @@ jobs:
           mv "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: research-autonomous-growth-brain-runtime
+          name: research-autonomous-growth-brain-retention-v2-runtime
           path: ${{ runner.temp }}/build
           retention-days: 7
           if-no-files-found: error
