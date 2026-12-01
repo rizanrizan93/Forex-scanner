@@ -70,4 +70,26 @@ once(r,'AdaptiveGrowthBrain.Allow("BTCUSD",host.Server.TimeInUtc))host.Btc?.Ente
    }RecordBtc();''')
 # Keep default output identical. Extra audit in separate sidecar, not original receipt schema.
 once(r,'var result=engine.Run();AdaptiveGrowthBrain.Finish();','var result=engine.Run();AdaptiveGrowthBrain.Finish();if(UniversalGrowthV5.Enabled)File.WriteAllText(args[2]+"."+profile.Id+".v5.json",JsonSerializer.Serialize(UniversalGrowthV5.Audit()));')
+# Clear an empty rejected preparation only after queue, ACK and owned exposure
+# are gone. Record any actual history normally; never discard a filled basket.
+once(r,'if(history.Length==0)return;double pnl=history.Sum(h=>h.NetProfit);','''if(history.Length==0){
+    if(UniversalGrowthV5.Enabled&&accepted==0&&l.Basket==null&&l.Acks.Count==0){l.Tracked=null;UniversalGrowthV5.EmptyTrackedCleared++;}
+    return;
+ }double pnl=history.Sum(h=>h.NetProfit);''')
+once(r,'Observe();if(host.Positions.Any(p=>p.SymbolName=="XAUUSD")&&host.Positions.Any(p=>p.SymbolName=="EURUSD"))overlap++;','''Observe();
+   if(UniversalGrowthV5.Enabled&&seed.Active&&host.Positions.Any(p=>!UniversalGrowthV5.OwnSeed(p)))UniversalGrowthV5.MixedFamilyMinutes++;
+   if(host.Positions.Any(p=>p.SymbolName=="XAUUSD")&&host.Positions.Any(p=>p.SymbolName=="EURUSD"))overlap++;''')
+# Read the unchanged V4 paired-outcome evaluator as evidence without enabling
+# V4 risk authority. All evidence is strictly closed before the decision day.
+brain=p/'AdaptiveGrowthBrain.cs'
+once(brain,'if(!Enabled&&!V3NativeAudit.Enabled)return;','if(!Enabled&&!V3NativeAudit.Enabled&&!UniversalGrowthV5.ShadowRamp)return;')
+once(brain,'if(!Enabled)return;\n  BuildOne','if(!Enabled&&!UniversalGrowthV5.ShadowRamp)return;\n  BuildOne')
+once(brain,' public static void Observe(DateTime at,double equity,bool growth){',''' public static (int N,double Short,double Long,int Regime,double Novelty) V5Evidence(string symbol,DateTime at){
+   return daily.TryGetValue((symbol,at.Date),out var q)?(q.Count,q.Short,q.Long,q.Regime,q.Novelty):(0,0,0,0,0);
+ }
+ public static void Observe(DateTime at,double equity,bool growth){''')
+early=p/'EarlyRiskPolicy.cs'
+once(early,'double adaptive=AdaptiveGrowthBrain.Factor(symbol,at);','double adaptive=AdaptiveGrowthBrain.Factor(symbol,at)*UniversalGrowthV5.SizingFactor(balance);')
+# Apply independent BTC evidence to admission too.
+once(r,'AdaptiveGrowthBrain.Allow("BTCUSD",host.Server.TimeInUtc)){','AdaptiveGrowthBrain.Allow("BTCUSD",host.Server.TimeInUtc)&&UniversalGrowthV5.Admit("growth","BTCUSD",host.Server.TimeInUtc)){')
 print('V5_PATCH_APPLIED_REPLAY_ONLY')
