@@ -117,11 +117,11 @@ public sealed class EdgeDecay {
 public sealed record Candidate(string Id,string Group,double Score,bool Eligible,double MarginPerRisk,double MinRisk);
 public sealed record Allocation(string Id,string Group,double Risk,double EstimatedMargin);
 public static class Allocator {
-    public static Allocation[] Allocate(IEnumerable<Candidate> candidates,double totalRisk,double maxArm,IReadOnlyDictionary<string,double> groupCaps,double existingRisk,IReadOnlyDictionary<string,double> groupRisk,IReadOnlyDictionary<string,double> armRisk,int positions,int pending,double margin,double marginLimit=.45,int maxPositions=10){
+    public static Allocation[] Allocate(IEnumerable<Candidate> candidates,double totalRisk,double maxArm,IReadOnlyDictionary<string,double> groupCaps,double existingRisk,IReadOnlyDictionary<string,double> groupRisk,IReadOnlyDictionary<string,double> armRisk,int positions,int pending,double margin,double marginLimit=.45,int? maxPositions=null){
         var c=candidates.ToArray();
         if(c.Select(x=>x.Id).Distinct().Count()!=c.Length||c.Any(x=>string.IsNullOrWhiteSpace(x.Id)||string.IsNullOrWhiteSpace(x.Group)||!double.IsFinite(x.Score)||!double.IsFinite(x.MarginPerRisk)||x.MarginPerRisk<=0||!double.IsFinite(x.MinRisk)||x.MinRisk<=0))throw new ArgumentException();
-        if(new[]{totalRisk,maxArm,existingRisk,margin,marginLimit}.Concat(groupCaps.Values).Concat(groupRisk.Values).Concat(armRisk.Values).Any(x=>!double.IsFinite(x)||x<0)||positions<0||pending<0||maxPositions<1)throw new ArgumentException();
-        double risk=Math.Max(0,totalRisk-existingRisk),m=Math.Max(0,marginLimit-margin);long slots=Math.Max(0L,(long)maxPositions-positions-pending);
+        if(new[]{totalRisk,maxArm,existingRisk,margin,marginLimit}.Concat(groupCaps.Values).Concat(groupRisk.Values).Concat(armRisk.Values).Any(x=>!double.IsFinite(x)||x<0)||positions<0||pending<0||(maxPositions.HasValue&&maxPositions.Value<1))throw new ArgumentException();
+        double risk=Math.Max(0,totalRisk-existingRisk),m=Math.Max(0,marginLimit-margin);long slots=maxPositions.HasValue?Math.Max(0L,(long)maxPositions.Value-positions-pending):long.MaxValue;
         var group=groupRisk.ToDictionary(x=>x.Key,x=>x.Value);var result=new List<Allocation>();
         foreach(var x in c.Where(x=>x.Eligible&&x.Score>0).OrderByDescending(x=>x.Score).ThenBy(x=>x.Id,StringComparer.Ordinal)){
             if(slots<=0)break;if(!groupCaps.TryGetValue(x.Group,out var cap))continue;
