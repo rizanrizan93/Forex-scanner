@@ -8,10 +8,16 @@ static class V5Variants{
  public static bool ClockOnly=>Mode=="SC";
  public static bool Concurrent=>Regime||MultiSeed;
  public static bool Enabled=>Concurrent||ClockOnly;
+ static double Read(string key,double fallback,double min,double max){
+   string? v=Environment.GetEnvironmentVariable(key);if(v==null)return fallback;
+   if(!double.TryParse(v,System.Globalization.NumberStyles.Float,System.Globalization.CultureInfo.InvariantCulture,out var x)||!double.IsFinite(x)||x<min||x>max)throw new Exception("INVALID_"+key);return x;
+ }
+ public static double OverlapRisk{get;private set;}=1;
+ public static double OverlapMargin{get;private set;}=.5;
  public static long GrowthAllowed,GrowthBlocked,SeedBlocked,SeedBudgetBlocks,SeedConcurrentEntries,SeedMissingQuote,Draining;
  public static int PeakSeedPositions;
  public static readonly List<object> Decisions=new();
- public static void Reset(){if(Mode!="off"&&!Enabled)throw new Exception("INVALID_V5_VARIANT");GrowthAllowed=GrowthBlocked=SeedBlocked=SeedBudgetBlocks=SeedConcurrentEntries=SeedMissingQuote=Draining=0;PeakSeedPositions=0;Decisions.Clear();}
+ public static void Reset(){if(Mode!="off"&&!Enabled)throw new Exception("INVALID_V5_VARIANT");GrowthAllowed=GrowthBlocked=SeedBlocked=SeedBudgetBlocks=SeedConcurrentEntries=SeedMissingQuote=Draining=0;PeakSeedPositions=0;Decisions.Clear();OverlapRisk=Read("RESEARCH_MB_OVERLAP_RISK",1,.1,1);OverlapMargin=Read("RESEARCH_MB_OVERLAP_MARGIN",.5,.25,.5);}
  // Each instrument independently sees only completed UTC daily data.
  // 0 = range or insufficient history, +/-1 = trend, 3 = stress.
  public static bool Growth(string symbol,DateTime at,int side){
@@ -30,5 +36,5 @@ static class V5Variants{
    Decisions.Add(new{At=at,Symbol=symbol,Side=0,Regime=r,Novelty=n,Ready=ready,Allowed=allow,Family="seed"});
    return allow;
  }
- public static object Audit()=>new{Mode,GrowthAllowed,GrowthBlocked,SeedBlocked,SeedBudgetBlocks,SeedConcurrentEntries,SeedMissingQuote,PeakSeedPositions,Draining,Decisions};
+ public static object Audit()=>new{Mode,OverlapRisk,OverlapMargin,GrowthAllowed,GrowthBlocked,SeedBlocked,SeedBudgetBlocks,SeedConcurrentEntries,SeedMissingQuote,PeakSeedPositions,Draining,Decisions};
 }
