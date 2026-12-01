@@ -1,0 +1,46 @@
+{
+  "status": "B1_FULL_TERMINAL_VERIFIED_RESEARCH_ONLY",
+  "cutoff_utc": "2026-11-13T03:00:00Z",
+  "native_exit": 0,
+  "initial_usd": 100,
+  "ending_usd": 2889121804.3127027,
+  "floating_dd_pct": 51.939758844627946,
+  "margin_pct": 48.73842030538444,
+  "baskets": 2846,
+  "orders": 492013,
+  "receipt_sha256": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135",
+  "exact_original_receipt_parity": true,
+  "mc_paths": 16000,
+  "mc_p95_pass": false,
+  "terminal_commit": "16e13b98decb2576658bf1809d0a603fc04a49ea",
+  "stress_commit": "015789b0118f01ff65894ab3b824f77e806cf3c9",
+  "phasea_raw_reference": "3f7882bac8dcd2b12ca640258dfd30c0294fdb8c",
+  "phasea_prospective_rejected": "a933e620476574be54667ef97dcb2de54c9b138a",
+  "phasea_registry": "c0b3070dedddedc40160e2a0a65ab11d689e5d6c",
+  "archived_b2_commit": "812f54b9595eb26fd3e633397fdf079b41f9a0dd",
+  "fresh_b2_complete": false,
+  "full_adaptive_cbot_released": false,
+  "live_modified": false,
+  "background_jobs_active": false,
+  "package": {
+    "name": "RIZAN_V4_FULL_B1_TERMINAL_CHECKPOINT_20261201.zip",
+    "bytes": 58242293,
+    "sha256": "da81da58971fd3cf5ad74f1ea8ef2121d07e4d6a4d8223642ba5c91e0db184c3",
+    "manifest_entries": 67,
+    "verified": true,
+    "delivery": "chat download; not uploaded to GitHub"
+  },
+  "verified_input_archive": {
+    "name": "RIZAN_V4_VERIFIED_NATIVE_INPUTS_20261201.tar.zst",
+    "sha256": "8fd47b71a5deb93e0d1956467d8296e8e11ab272895fdb65b4bf247aaa74f09a",
+    "delivery": "separate private chat download"
+  },
+  "release_blockers": [
+    "MC P95 exceeds 60%",
+    "retrospective Phase A admissions not fully replaced",
+    "actual broker capacity and execution not certified",
+    "no independent OOS or complete adaptive order authority",
+    "10B target not reached"
+  ],
+  "next_research": "Fresh full B2, causal selector native order integration only after shadow passes, independent validation; preserve B1."
+}
