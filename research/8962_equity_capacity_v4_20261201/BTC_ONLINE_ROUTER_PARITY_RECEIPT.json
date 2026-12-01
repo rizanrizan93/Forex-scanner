@@ -1,0 +1,17 @@
+{
+  "status": "ACTUAL_BTC_ADDED_FAMILY_ONLINE_SETTLEMENT_PARITY",
+  "build_commit": "e4a0f6a0bc303483978aa6faee46eaa67828faeb",
+  "workflow_run": 46636617950,
+  "artifact": {
+    "id": 15481264659,
+    "sha256": "e78725bb2f16bdc13ccd050c3cc3dc3d04b56e9a8c41abace0601b6600274eef"
+  },
+  "local_exit_code": 0,
+  "raw": 99,
+  "noncolliding": 69,
+  "selected": 45,
+  "exact_timestamp_parity": true,
+  "atr_parity": true,
+  "physical_prefixes": 2,
+  "scope": "Used unchanged incumbent/break40 collision set derived from actual runtime exported BTC tape as test reference; production incumbent signals must be generated causally. No order authority, no new portfolio P&L."
+}
