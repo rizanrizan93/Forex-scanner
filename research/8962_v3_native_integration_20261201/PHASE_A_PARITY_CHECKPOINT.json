@@ -1,0 +1,50 @@
+{
+  "status": "PARTIAL_NATIVE_B1_PHASE_A_PARITY_NOT_TERMINAL",
+  "source": "locally executed V3 Native C# runtime artifact 15467809472 with frozen 44-module profile and audit-only flag",
+  "opening_cash_marks": [
+    [
+      "2012-01-02",
+      100
+    ],
+    [
+      "2013-01-02",
+      4421.067999999805
+    ],
+    [
+      "2014-01",
+      76429.21149999047
+    ],
+    [
+      "2015-01",
+      367750.49349997257
+    ],
+    [
+      "2016-01",
+      728164.3144999472
+    ],
+    [
+      "2017-01-02",
+      985467.128499913
+    ],
+    [
+      "2018-01",
+      1126907.8784998881
+    ],
+    [
+      "2019-01-02",
+      1239039.2284998412
+    ]
+  ],
+  "annual_reference_phase_a_parity": true,
+  "phase_a_final_balance": 1239039.2284998412,
+  "phase_a_reference_balance": 1239039.2285,
+  "xau_core_cache_sha256": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+  "latest_captured_mark": {
+    "month": "2019-08-01",
+    "cash": 2003848.9508028948,
+    "requests": 1985,
+    "positions": 0,
+    "ack": 0
+  },
+  "limitations": "Partial log is not a terminal receipt or resumable engine state; no new full-period drawdown or Monte Carlo result. V3 audit only, no trading authority."
+}
