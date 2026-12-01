@@ -1,0 +1,44 @@
+{
+  "id": "RIZAN_EQUITY_CAPACITY_V4",
+  "status": "RESEARCH_ONLY",
+  "parent": "9102437e716d3d896f2c7179279edaadcf7bae2e",
+  "frozenBenchmark": "2ece9d37c86440d408883c2288c6c4b5511dbea1",
+  "replay": {
+    "fixedPositionCap": null,
+    "leverage": 200,
+    "marginEquityLimit": 0.5,
+    "capital": 100,
+    "continuousWallet": true,
+    "preserveFrozenStrategy": true
+  },
+  "live": {
+    "positionCap": "account-specific verified value or explicitly verified no numerical limit; unknown blocks new entries",
+    "volume": "per-symbol broker min/max/step and verified aggregate exposure constraints",
+    "margin": "Symbol.GetEstimatedMargin + account margin/free margin + pending reservations + fee/slippage reserve",
+    "leverage": "per-symbol dynamic leverage tiers, actual account terms",
+    "activity": "verified account limits, rolling 24h counter with reserve for protective/closing operations",
+    "deployment": "disabled; research and demo only until all certification gates pass"
+  },
+  "sources": [
+    {
+      "url": "https://www.fpmarkets.com/en-id/education/faq/",
+      "scope": "General MT4/5 section, not proof of cTrader-specific limits",
+      "reported": {
+        "fixedOpenOrderLimit": "none stated",
+        "forexExampleMaximumLots": 50,
+        "accountActivities24h": 5000,
+        "marginCallPercent": 100,
+        "stopOutPercent": 50
+      }
+    },
+    {
+      "url": "https://help.ctrader.com/ctrader-algo/guides/estimated-margin/",
+      "scope": "cTrader margin estimate API"
+    },
+    {
+      "url": "https://help.ctrader.com/trading-with-ctrader/dynamic-leverage/",
+      "scope": "tiered leverage; not account-specific"
+    }
+  ],
+  "constraints": "No broker limit is bypassed by splitting orders. Missing broker contract or stale snapshot blocks new entries; protective management continues. Synthetic research may be uncapped but cannot claim broker-certified performance."
+}
