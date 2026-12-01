@@ -1,0 +1,18 @@
+# RIZAN Phase B multi-engine checkpoint 2026-12-01
+Research only. Preserve 8962 full B1 $2,536,783,493.7543283 and 10512 Phase A. V7_R1_CAP original $1,914,512,335.8534427, DD 58.908456975%, 1040 baskets, peak margin 54.15835377%; original freeze d8b9fecfee74fb614ce027b7865effd6eab6aa23. Source 26bf8396b6e703d650e703fca48d556252782f03 plus pinned patch. 17 archived distinct configurations reported in RESULTS_V8.json; no fresh V7 binary/receipt parity. Original data cutoff 2026-11-13 03:00 UTC, not month end.
+## Executed shadow diagnostics
+Original core cached signals, next-minute OHLC shadow exits, stop-first, previous closed daily trend/vol regime, settled outcome scoring, assumed round-trip XAU/EUR/BTC 2/0.8/12 bps; 2x cost stress. Single position per symbol, no native contract/fills/margin/capacity model. 2019–2022 calibration, 2023–2026 subsequent evaluation already used historically, not independent OOS. Second guard experiment reuses evaluation block after first experiment. No end-to-end raw signal prefix certification.
+|Symbol|Signals|Basic fixed test R|Basic router test R|Guarded test R|Guarded 2x R|Fixed 2x R|
+|---|---:|---:|---:|---:|---:|---:|
+|XAU|1606|32.9812|40.3428|33.1362|3.2636|-12.0690|
+|EUR|331|-6.8012|-14.6625|-6.8012|-14.0060|-14.0060|
+|BTC|243|34.8360|30.1676|29.3243|20.6217|26.3030|
+162 basic config evaluations, 486 guard config evaluations, 24 sizing evaluations (672 total; not unique strategy modules). Basic selector prefix tests 3/3 on prepared arrays; 12000 trade-block bootstrap paths, 0.5% normalized risk, not native floating DD. Basic XAU test positive at cost2 +11.049R vs -12.069R; calibration cost2 negative; challenger only. Guard XAU on, EUR off, BTC on but test underperforms. No promotion.
+## Shared realized-wallet proxy
+Same $100 start, 0.5% base risk, 1.5x boost only when >=20 settled trades in trailing 90 days, avg R >.15 and cash DD <10%, 3% nominal stop-risk cap. Selected via 2019–22 stress comparison under 25% cash DD. Fixed exit vs guarded at same sizing: cost1 $209.2255 vs $216.4324, cash DD 19.9591% vs 18.5046%, cost2 $96.7988 vs $118.1787, DD 28.1410% vs 24.8761%. Subsequent block multiplier cost1 1.37211 vs 1.20406, cost2 .96144 vs .97803. Relative to guarded fixed 0.5% risk, boost worsens cost2 and subsequent growth. These are diagnostic outcomes, not V7/8962 balances or broker risk certification.
+## Actual native control progress
+Different integration 10512 x 8962, original pinned runtime, 133 overlapping monthly marks exact vs prior checkpoint, latest captured 2023-12-01 opening cash $356,616,860.700371, 148889 requests, zero open positions and ACK at mark. No terminal receipt, no completed full-period floating DD or new native MC; partial log is not a resumable state. No guarantee local execution persists. Calendar splice and retrospective admissions remain. No LIVE/main/VPS edits.
+## Checkpoint
+ZIP RIZAN_PHASEB_ADAPTIVE_ROUTER_CHECKPOINT_20261201.zip, 206183 bytes, SHA256 b25cc745f2628cad107bd57e590417558ff97a99103fb505ed3b02e723dd1964, ZIP integrity PASS. Source scripts, full grids, outcomes, partial native log/audit, reproduction README and SHA256SUMS in separately delivered archive, ZIP not pushed. 
+## Next gate
+Restore V7 exact binary/source/receipt, native parity; retain Phase A bank, integrate at settled flat boundaries, then causal selection across all 2012–2026, no calendar selection or retrospective admission vectors. Paired A1/A2/B1/B2, full native equity DD, continuous $100 1:200 wallet, >=15 baskets/month, <$60% DD (strictly below 60 percent), $10B historical research objective, stress and independent OOS. No claim of future returns.
