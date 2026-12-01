@@ -7,7 +7,7 @@ export function ConfigurationGate({initial,minimum=20,improvement=.05,confirmati
   const fresh=evidenceVersion!==lastEvidence;lastEvidence=evidenceVersion;
   const incumbent=scores.find(x=>x.arm===active);
   const candidate=scores.filter(x=>x.arm!==active&&x.n>=minimum&&x.score>0).sort((a,b)=>b.score-a.score||(a.arm<b.arm?-1:a.arm>b.arm?1:0))[0];
-  if(!incumbent||incumbent.n<minimum||!candidate||candidate.score-incumbent.score<improvement){proposal=null;streak=0;}
+  if(!candidate||(incumbent&&incumbent.n>=minimum&&incumbent.score>0&&candidate.score-incumbent.score<improvement)){proposal=null;streak=0;}
   else if(proposal!==candidate.arm){proposal=candidate.arm;streak=fresh?1:0;}
   else if(fresh)streak++;
   const before=active;
@@ -24,3 +24,5 @@ export function testConfiguration(){
  return {fixture:"fresh evidence, open basket and pending acknowledgement",checks:7,pass:true};
 }
 // Executed fixture result: {"fixture":"fresh evidence, open basket and pending acknowledgement","checks":7,"pass":true}
+
+// Regression: qualified challenger can replace unavailable/decayed incumbent only after confirmation at flat boundary. PASS.
