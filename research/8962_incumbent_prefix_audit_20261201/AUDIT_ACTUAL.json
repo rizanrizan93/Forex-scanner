@@ -1,0 +1,57 @@
+{
+  "classification": "EXECUTED_CSHARP_ROUTER_DECISION_EXPORT_ONLY",
+  "artifact_commit": "4bcd3f533cb173dde0d80893bc84d713e9cf093f",
+  "artifact_zip_sha256": "6758ae15d2ae6ea0bb959ed53d88622dd67cc1a96fc46ec5ee7d1d92e86ed0ff",
+  "runtime_dll_sha256": "59dead0ee0b2a6c84ac659879f51d6fb82e1c87cc8febb9f33728bfa8004ef13",
+  "full_decision_sha256": "913beaec000c71135112522ce151ee6737a7561d0eec534985d6cf4e7678ba66",
+  "full_decisions": 2967,
+  "cuts": {
+    "2019": {
+      "rows": 1279,
+      "full_comparable_rows": 1279,
+      "sha256": "a5a0cf5ee92b7cd16d6e8589f35e0eab7f485506f3a9c0e6b507f27b043e74b5",
+      "all_fields_and_order_equal": true,
+      "only_short": 0,
+      "only_full": 0,
+      "different_shared": 0
+    },
+    "2020": {
+      "rows": 1533,
+      "full_comparable_rows": 1533,
+      "sha256": "a87015a95ab672f5a0cbf18dbe81199040c07b731e41a6125720225d1eb20fed",
+      "all_fields_and_order_equal": true,
+      "only_short": 0,
+      "only_full": 0,
+      "different_shared": 0
+    },
+    "2023": {
+      "rows": 2253,
+      "full_comparable_rows": 2253,
+      "sha256": "924859b64d3deb8566522f1a44b63523775633f4eb19447434f93a3a38ecbbc5",
+      "all_fields_and_order_equal": true,
+      "only_short": 0,
+      "only_full": 0,
+      "different_shared": 0
+    }
+  },
+  "symbols": {
+    "EURUSD": {
+      "rows": 502,
+      "nondefault": 0,
+      "rows_from_archived_b1_handoff": 312,
+      "nondefault_from_handoff_by_year": {}
+    },
+    "XAUUSD": {
+      "rows": 2465,
+      "nondefault": 316,
+      "rows_from_archived_b1_handoff": 1500,
+      "nondefault_from_handoff_by_year": {
+        "2019": 10,
+        "2020": 2,
+        "2021": 96,
+        "2025": 47,
+        "2026": 15
+      }
+    }
+  }
+}
