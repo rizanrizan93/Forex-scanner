@@ -1,0 +1,41 @@
+{
+  "status": "RESEARCH_COMPONENTS_COMPILED_NOT_TRADING_CBOT_RELEASE",
+  "capacity_execution": {
+    "commit": "57f54be260a19c2127f9edd1cf957deddb1a9733",
+    "run": 46628143690,
+    "artifact": 15477651390,
+    "sha256": "2bdf1a47f102360aa05bf4a3523a746c862e89161b64501f9571025997595557",
+    "selftests": 6
+  },
+  "adaptive_journal": {
+    "commit": "fe21b763222ab1eb706fe1e8d2b8428bb9824699",
+    "run": 46628636585,
+    "artifact": 15478960870,
+    "sha256": "9aa69178bb86551fc07055f2b552f9db0cfcf86031e3c5affed6afec8a744c39",
+    "selftests": 7,
+    "transport_exercised": false
+  },
+  "read_only_inspector": {
+    "commit": "3fd2c6f8d61f3635803f6a0bcc6edc337a24431c",
+    "run": 46626926953,
+    "artifact": 15476880793,
+    "sha256": "f64520b45e157b1581e2136a5601c5441820abd32b5fab2848c71d53af32408e",
+    "orders_possible": false
+  },
+  "speed_runtime": {
+    "commit": "d25e7957e7399c9ad44722b072d4ed12cac994cf",
+    "run": 46627570934,
+    "artifact": 15477320101,
+    "sha256": "43a50b45bbb0b31cc9af1674afb50765658cc845aef7bdd34fdda3f7b0f46dae",
+    "mark_microbenchmark_speedup": 2.982,
+    "completed_bounded_parity": true
+  },
+  "promotion_gate_commit": "4914e7c43be2aaadca57435cdd11064d11d63d57",
+  "live_deployment": false,
+  "limitations": [
+    "Broker account metadata not yet collected.",
+    "Capacity integration fixture passed; no active enforcement full financial receipt yet.",
+    "Journal restart fixture is not real durable bridge I/O or full portfolio snapshot.",
+    "Full native 2012–2026 terminal and paired cost stress pending."
+  ]
+}
