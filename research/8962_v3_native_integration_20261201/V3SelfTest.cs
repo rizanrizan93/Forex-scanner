@@ -1,6 +1,8 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
 using Rizan.Research.V3;
 
 static class V3SelfTest{
@@ -50,5 +52,55 @@ static class V3SelfTest{
     bool blocked=false;try{o.Record(new(30,31,31,.025,.01,.02,.005));}catch(ArgumentException){blocked=true;}
     Check(blocked&&o.FinalizeReview(31,true,true,false,false).Status=="HOLD_RESEARCH"&&o.FinalizeReview(31,true,true,true,true).Status=="ELIGIBLE_FOR_REVIEW","fixed horizon review");
     Console.WriteLine("PASS V3 eight-kernel C# deterministic fixture (not financial replay)");
+    AuditFixture();
  }
+ static void AuditFixture(){
+    string dir=Path.Combine(Path.GetTempPath(),"rizan-v3-fixture-"+Guid.NewGuid().ToString("N"));
+    Directory.CreateDirectory(dir);
+    string? old=Environment.GetEnvironmentVariable("RESEARCH_V3_SHADOW_AUDIT");
+    var start=new DateTime(2012,1,1,0,0,0,DateTimeKind.Utc);
+    var market=Enumerable.Range(0,180).Select(i=>new V3NativeAudit.MarketPoint(start.AddDays(i),i<60?0:i<120?4:-4,-6,0)).ToArray();
+    var outcomes=new List<V3NativeAudit.EvidencePoint>();
+    for(int i=0;i<180;i++)foreach(var arm in new[]{"BASE","TARGET_UP","STOP_DOWN"}){
+        var entry=start.AddDays(i).AddHours(1);
+        var close=entry.AddDays(2).AddHours(1);
+        double stress=arm=="TARGET_UP"?.6:arm=="BASE"?.2:.12;
+        outcomes.Add(new(arm,entry,close,stress+.04,stress));
+    }
+    // This pre-cut entry remains unsettled at earlier cutoffs; exclude from truncated feeds.
+    outcomes.Add(new("BASE",start.AddDays(22).AddHours(5),start.AddDays(170),100,100));
+    string[] ReadRows(string path,DateTime stop){
+        using var doc=JsonDocument.Parse(File.ReadAllText(path));
+        return doc.RootElement.EnumerateArray().Where(x=>x.GetProperty("Day").GetDateTime()<=stop).Select(x=>x.GetRawText()).ToArray();
+    }
+    try {
+        Environment.SetEnvironmentVariable("RESEARCH_V3_SHADOW_AUDIT","1");
+        string file=Path.Combine(dir,"v3_shadow_decisions.json");
+        V3NativeAudit.Reset(Path.Combine(dir,"receipt.json"));
+        V3NativeAudit.Build("XAUUSD",market,outcomes,start.AddDays(179));
+        V3NativeAudit.Observe(start,100);
+        V3NativeAudit.Observe(start.AddHours(3),120);
+        V3NativeAudit.Observe(start.AddDays(1),80);
+        V3NativeAudit.Finish();
+        string[] full=ReadRows(file,start.AddDays(179));
+        Check(full.Length==180&&full.Any(x=>x.Contains("\\\"ActiveShadow\\\":\\\"TARGET_UP\\\"")),"native audit emits and switches shadow");
+        using(var eq=JsonDocument.Parse(File.ReadAllText(Path.Combine(dir,"v3_equity_audit.json")))){
+            var row=eq.RootElement[1];
+            Check(Math.Abs(row.GetProperty("ObservedDD").GetDouble()-1d/3)<1e-12&&row.GetProperty("HypotheticalState").GetString()=="Paused","observed peak aligns crisis audit");
+        }
+        foreach(int cut in new[]{25,60,89,120,150}){
+            DateTime stop=start.AddDays(cut);
+            V3NativeAudit.Reset(Path.Combine(dir,"receipt.json"));
+            V3NativeAudit.Build("XAUUSD",market.Where(x=>x.Available<=stop),outcomes.Where(x=>x.Closed<stop.AddDays(1)),stop);
+            V3NativeAudit.Finish();
+            Check(ReadRows(file,stop).SequenceEqual(full.Take(cut+1)),"native audit physically truncated fixture prefix "+cut);
+        }
+        File.Delete(file);File.Delete(Path.Combine(dir,"v3_equity_audit.json"));
+        Environment.SetEnvironmentVariable("RESEARCH_V3_SHADOW_AUDIT","0");
+        V3NativeAudit.Reset(Path.Combine(dir,"receipt.json"));V3NativeAudit.Build("XAUUSD",market,outcomes,start.AddDays(179));V3NativeAudit.Finish();
+        Check(!File.Exists(file),"disabled audit writes no artifact");
+        Console.WriteLine("PASS native V3 audit integration: five physical fixture prefixes, shadow config switch, equity peak, disabled mode (not historical replay)");
+    } finally {Environment.SetEnvironmentVariable("RESEARCH_V3_SHADOW_AUDIT",old);Directory.Delete(dir,true);}
+ }
+
 }
