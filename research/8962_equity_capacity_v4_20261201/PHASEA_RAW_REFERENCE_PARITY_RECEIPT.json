@@ -1,0 +1,36 @@
+{
+  "status": "SEVEN_PHASE_A_RAW_FAMILIES_NATIVE_NUMERICAL_PARITY",
+  "source_reference": "64f4b0a992ec99d2c441b7e804a39bff5e2e3e34/research/phase10m_10512_permanent_freeze/signal_generators.py",
+  "build_commit": "611eb57e06e21deb550cd7689e7f11e5c7a57e1b",
+  "workflow": 46655365332,
+  "artifact": {
+    "id": 15490469498,
+    "sha256": "36ab40514c06815bd50f09df78e02782de06edfdcbe7e96ffb2d5658176362b1"
+  },
+  "counts": {
+    "10": 237,
+    "11": 408,
+    "12": 161,
+    "13": 135,
+    "14": 103,
+    "15": 342,
+    "16": 99
+  },
+  "total": 1485,
+  "reference_inputs": "Both exact Phase A CSV prefix hashes verified; NumPy 2.3.5 and pandas 2.2.3",
+  "original_python_raw_sha_matches": 7,
+  "all_timestamps_and_directions_equal": true,
+  "max_atr_abs_difference": 8.881784197001252e-16,
+  "anchor_max_abs_difference": 0,
+  "raw_binary_hashes_equal": false,
+  "physical_prefix_2016": true,
+  "output_sha256": "a7239abaf98eb7aa1ad9674cf6728fb8db0258990dc21f27fa842563bf69675b",
+  "reference_comparison_sha256": "bbb7a868a9792e56eb803e1af7ea618a847bb20978beb9112963277a11e3494e",
+  "reference_script_sha256": "ec186880f14b532fb9de6f5f3eb30ce0f0029ea0d78d79bb534896e353188145",
+  "limitations": [
+    "Seven additional families only; not all original seed families or 44 risk/exit variants.",
+    "No retrospective admission masks used by port. Not active order authority.",
+    "Python vs C# ATR roundoff prevents bytewise raw-tape equality, but exact event times/direction/anchor and numerical tolerance pass.",
+    "No new financial replay with this raw generator yet."
+  ]
+}
