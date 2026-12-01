@@ -1,0 +1,53 @@
+{
+  "classification": "COMPLETE_NATIVE_M1_B1_RESEARCH_ONLY",
+  "parent_freeze": "99f79dd58f46392f4ccde11fb423085eec986d27",
+  "candidate": "BTC_H4_CAP10_M45_FULL_B",
+  "runtime_build": {
+    "patch_commit": "6ff7e33255f0dfe9e58161e4dcb5ae1753587833",
+    "workflow_commit": "7022aacb6bcd24659a66f9ca31d5acfba2351760",
+    "run": 46567599696,
+    "artifact": 15448387260,
+    "zip_sha256": "d423ada0a1a7e28f99dd97652d49be8ab313c41b00de6cd82e8ed529a6c1c4a2",
+    "dll_sha256": "5d3b6904324e0acb53bdd666bf98044a91ee5bc380828908c48c0de92c0366b0"
+  },
+  "profile_sha256": "879b50d2cf6a0652a1776b08933e65bcdd761ff9c80ec39e8fa9d10ed043bcdc",
+  "base_profile": "INTEGRATE_early_normal_8962_B",
+  "profile_changes": [
+    "Id only, EndYear 2026"
+  ],
+  "env": {
+    "RESEARCH_PATH": "B",
+    "RESEARCH_COST": 1,
+    "RESEARCH_BTC_H4_COMPRESS32": 1,
+    "RESEARCH_MAX_POSITIONS": 10,
+    "RESEARCH_ENTRY_MARGIN": 0.45,
+    "RESEARCH_ADMISSION_DD_GUARD": false
+  },
+  "full_cutoff": "2026-11-13T03:00:00Z",
+  "initial_balance": 100,
+  "contributions": 100,
+  "leverage": 200,
+  "ending_balance": 54662329.10071871,
+  "max_floating_dd_pct": 37.10398942020347,
+  "max_margin_pct": 48.73842030538444,
+  "max_positions": 10,
+  "baskets": 2773,
+  "baskets_per_month": 15.491620111731844,
+  "pf": 1.6611461087148183,
+  "orders": 10841,
+  "raw_receipt_sha256": "ae37a62a5135698adf5744902c7b4990e390fbef5cdaeefb878d5b4095d12e9c",
+  "ledger_residual": -0.0000028759241104125977,
+  "mc_paths": 4000,
+  "mc_dd_p95_pct": 49.857082500640686,
+  "mc_dd_ge60": 15,
+  "max_notional": 97097536.25052631,
+  "btc_h4_family_net_pnl": -9484587.216517357,
+  "btc_h4_family_baskets": 48,
+  "limitations": [
+    "Full B1 only at this checkpoint; B2 full concurrent attempt OOM, bounded B2 completed",
+    "Synthetic M1, retrospective Phase A admission; original core tape cached; no independent OOS",
+    "10-position cap verified in replay, actual broker volume and liquidity not certified",
+    "BTC H4 added family net loss over full replay; no promotion",
+    "Not LIVE or a replacement for $2.742B benchmark"
+  ]
+}
