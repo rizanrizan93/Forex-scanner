@@ -50,9 +50,8 @@ sealed class Scenario {
   Trades.Add(new(p.P.At,t,sym,p.P.Strategy,p.Units,p.Entry,ex,pnl,pnl/p.Reserved,why));Open[sym]=null;
  }
  public void OnMinute(long t,Bar?[] latest,List<Proposal>? signals){
-  // Mark prior positions at conservative adverse OHLC, then settle existing
-  // orders before new entry. Stop wins if both levels touched in a minute.
-  Mark(t,latest,true);
+  // Only opening-price gap/deadline exits are known before new entry.
+  // Intraminute high/low exits are processed after all open-time decisions.
   for(int s=0;s<3;s++)if(Open[s] is Position p&&latest[s] is Bar b&&b.At==t){
     double ask=b.O+Cost*b.Spread,hi=b.H+Cost*b.Spread,lo=b.L+Cost*b.Spread;
     long dow=(t/1440+3)%7;
@@ -60,8 +59,7 @@ sealed class Scenario {
     else if(ask<=p.Target)Close(s,t,p.Target,"target");
     else if(t>=p.Deadline)Close(s,t,ask,"deadline");
     else if(s==2&&dow==4&&t%1440>=1260)Close(s,t,ask,"weekend");
-    else if(hi>=p.Stop)Close(s,t,p.Stop,"stop");
-    else if(lo<=p.Target)Close(s,t,p.Target,"target");
+    // Intraminute extrema not yet available at the open.
   }
   if(signals!=null)foreach(var sig in signals){
     int s=sig.Sym;
@@ -84,11 +82,14 @@ sealed class Scenario {
     if(!(qty>=step&&target>0&&refEq>0&&double.IsFinite(qty))){Rejected++;continue;}
     Balance-=qty*fee;Open[s]=new Position{P=sig,Entry=entry,Stop=stop,Target=target,Units=qty,Fee=fee,Reserved=qty*perRisk,Rate=rate,Deadline=t+sig.Hold};Entries++;
     PeakPositions=Math.Max(PeakPositions,Open.Count(x=>x!=null));
-    // Same-minute adverse mark and stops; no use of close to size new position.
-    Mark(t,latest,true);
-    if(ask0>=stop)Close(s,t,ask0,"entry_gap");
-    else if(b.H+Cost*b.Spread>=stop)Close(s,t,stop,"entry_stop");
-    else if(b.L+Cost*b.Spread<=target)Close(s,t,target,"entry_target");
+    // Do not use this minute's H/L in other symbols' open-time sizing.
+  }
+  Mark(t,latest,true);
+  for(int s=0;s<3;s++)if(Open[s] is Position p&&latest[s] is Bar b&&b.At==t){
+    double ask=b.O+Cost*b.Spread;
+    if(ask>=p.Stop)Close(s,t,ask,"gap_stop");
+    else if(b.H+Cost*b.Spread>=p.Stop)Close(s,t,p.Stop,"stop");
+    else if(b.L+Cost*b.Spread<=p.Target)Close(s,t,p.Target,"target");
   }
   double e=Mark(t,latest);
   if(t/1440!=LastDay){Curve.Add(new[]{(double)t,e,Balance});LastDay=t/1440;}
