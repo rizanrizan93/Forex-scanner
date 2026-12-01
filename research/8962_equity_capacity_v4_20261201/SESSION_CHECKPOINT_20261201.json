@@ -1,0 +1,52 @@
+{
+  "status": "PARTIAL_FULL_REPLAY_NOT_PROMOTED",
+  "immutable_baseline_commit": "2ece9d37c86440d408883c2288c6c4b5511dbea1",
+  "archived_full_b1_balance": 2889121804.3127027,
+  "position_cap_removed": true,
+  "reference_full_attempt": {
+    "last_observed_month": "2024-04-01",
+    "balance": 507970018.5051915,
+    "requests": 220535,
+    "open_positions_at_mark": 0,
+    "pending_ack_at_mark": 0,
+    "exit_code": 143,
+    "termination": "manually stopped in this session, no terminal receipt",
+    "log_sha256": "fe746e0a3b9fddbefbf585a0e8c02c284393b11e99510ff47dbbfd7c7bef2b25"
+  },
+  "speed_full_attempt": {
+    "exit_code": 134,
+    "error": "managed heap out of memory at 1.5 GiB hard limit",
+    "log_sha256": "7b85f16684ade367ad1b06ddb9448adf0ecba6ea3d82fb6687f8b6a8d861a1b8",
+    "standalone_retry_heap_default": "0xA0000000 (not yet verified)"
+  },
+  "bounded_b1_commit": "e86ed013a69bd6a27a5aaead0a08f2b70ed7e385",
+  "bounded_b2_commit": "addefc44d527b5903bab0180bfedf89978becd1c",
+  "new_terminal_sampled_equity_mc_paths": 32000,
+  "partial_monthly_balance_mc": {
+    "evaluations": 60000,
+    "marks": 148,
+    "classification": "not floating DD; not terminal",
+    "sha256": "6ff5bae91b139fe4d3665ce134f3957ee6825e00d9cd4b777398945063fd08c0"
+  },
+  "addon_screen_configs": 10980,
+  "addon_evaluations": 1321092,
+  "paired_equity_proxy_configs": 31104,
+  "validated_candidates": 0,
+  "target_10b_achieved": false,
+  "final_trading_cbot_released": false,
+  "read_only_inspector_built": true,
+  "package": {
+    "name": "RIZAN_V4_EQUITY_CAPACITY_CHECKPOINT_20261201.zip",
+    "size": 37941185,
+    "sha256": "93fa528ff114fd98f3edbf864d02bac6db4bdd557616ff86f946072a273c9ef8",
+    "manifest_entries": 67,
+    "contains_raw_prices": false
+  },
+  "live_deployment": false,
+  "limitations": [
+    "Full fresh 2012–2026 run not completed; monthly checkpoint is not restorable portfolio state.",
+    "Broker actual account limits not verified; capacity inspector read-only.",
+    "No independent OOS or robust MC DD60 pass.",
+    "No background process remains active."
+  ]
+}
