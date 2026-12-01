@@ -1,0 +1,85 @@
+{
+  "classification": "Executed BTC M1 single-position normalized-R shadow screening; not native portfolio P&L",
+  "signals": 326,
+  "paired_valid": 325,
+  "configurations": 99,
+  "cost_multipliers": [
+    1,
+    2
+  ],
+  "attempted_signal_contract_outcomes": 64548,
+  "causal_policies": 18,
+  "segments": [
+    "2019-2022",
+    "2023-2024",
+    "2025-2026-11-13"
+  ],
+  "n": [
+    161,
+    93,
+    71
+  ],
+  "base_sum_R": [
+    [
+      51.708510337731724,
+      34.14019076199117
+    ],
+    [
+      58.51890872666117,
+      43.26275156758053
+    ],
+    [
+      0.6608087490678535,
+      -8.22474895475834
+    ]
+  ],
+  "train_selected_fixed": {
+    "buy": [
+      1.5,
+      18,
+      1440
+    ],
+    "sell": [
+      1.5,
+      2,
+      480
+    ],
+    "sum_R": [
+      [
+        72.19026621682295,
+        53.05678608372774
+      ],
+      [
+        41.705710155373986,
+        25.231242066975817
+      ],
+      [
+        -8.853195583575568,
+        -19.5370866849893
+      ]
+    ]
+  },
+  "train_selected_causal_policy": {
+    "window": 20,
+    "min_n": 20,
+    "margin": 0.05,
+    "switch_opportunities": 143,
+    "sum_R": [
+      [
+        64.2575432688376,
+        44.59966837241606
+      ],
+      [
+        47.49378100089242,
+        33.48632203968565
+      ],
+      [
+        -4.060989515537693,
+        -11.959079747248538
+      ]
+    ]
+  },
+  "disposition": "REJECT BOTH; train improvement did not persist in later segments. Preserve frozen strategy. Historical segments reused, not independent OOS; overlapping shadow trades, no portfolio margin, capacity or equity compounding.",
+  "script_sha256": "c8abe892d72d92b48b6f33958c7eea35d3d197be78b334f5220f97fb85f13bb3",
+  "full_result_sha256": "80da46ac9fb6b26c2f36c1127942a49f719f0ed36caafc9cb6ce6ceadd9eddc6"
+}
