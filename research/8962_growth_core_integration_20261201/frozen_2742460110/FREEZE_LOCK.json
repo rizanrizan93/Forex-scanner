@@ -1,0 +1,118 @@
+{
+  "freeze_id": "RIZAN_8962_INTEGRATED_FULL_B1_COMPLETE_20261201",
+  "status": "FROZEN_RESEARCH_B1_ONLY_NOT_LIVE",
+  "benchmark_commit": "7c9706f367c98b050677527784780590d2547d2d",
+  "exact_profile_commit": "4e212e2dd15a4cde28b512dc1f91d80a3ce3c394",
+  "original_8962_freeze": "13a6a1ca74da1ceab99c69e6757f2b814282d6ee",
+  "phase_a_freeze": "cd63d959dbe658746cbb06316dfd1b95a3880e02",
+  "native_source_commit": "03e574f523c4bf63ca42520a94472af1dc3130ad",
+  "profile": {
+    "id": "INTEGRATE_early_normal_8962_B",
+    "path": "research/8962_growth_core_integration_20261201/frozen_2742460110/profile.json",
+    "modules": 44,
+    "sha256": "ac27519ab24e19c303c2c7ffd17a1e66de310852e83e1d7e292d120ab9c00a0f",
+    "git_blob": "e07a68146bef10e25689e93ae194c60afa70e29c"
+  },
+  "result": {
+    "start": "2012-01-01",
+    "cutoff": "2026-11-13T03:00:00Z",
+    "path": "B",
+    "cost": 1,
+    "initial_usd": 100,
+    "contributions_usd": 100,
+    "leverage": 200,
+    "ending_balance_usd": 2742460110.3876724,
+    "benchmark_original_usd": 2536783493.7543283,
+    "max_floating_dd_pct": 54.00441135709596,
+    "max_closed_dd_pct": 50.45336812272079,
+    "max_margin_pct": 49.3386930278629,
+    "pf": 2.0083124104734282,
+    "baskets": 2779,
+    "baskets_monthly": 15.525139664804469,
+    "orders": 454064,
+    "xau_baskets": 1275,
+    "eur_baskets": 1351,
+    "btc_baskets": 153,
+    "positive_years": 15,
+    "ending_open_positions": 0,
+    "native_exit": 0,
+    "ledger_residual_usd": 0.0007977485656738281
+  },
+  "handoff": {
+    "gate": "D1_756",
+    "equity_threshold_usd": 5000,
+    "graduated": "2019-06-20T07:15:00Z",
+    "graduation_balance": 1228797.5634998141
+  },
+  "reproduction": {
+    "source_refs": [
+      {
+        "commit": "53aeb2e337462e906ec516be029eed1ea2186bf6",
+        "path": "research/phase10m_million_grid_20261201/source.tar.gz.b64",
+        "git_blob": "f20c9bbf169735699eef69896526bde654802844"
+      },
+      {
+        "commit": "167d9a50f3cf756ebedaedef9c2be02be62a18a2",
+        "path": "research/8962_growth_core_integration_20261201/build_integration.py",
+        "git_blob": "37a762a1dffd8142e61e02a4bc1109dfdb2f121f"
+      }
+    ],
+    "recovery_lock": "research/8962_growth_core_integration_20261201/RECOVERY_LOCK.json",
+    "runner": {
+      "path": "research/8962_growth_core_integration_20261201/full_replay.sh",
+      "git_blob": "ac40d66947df334c0f8aa2241ac7dd5a5e38e2cb",
+      "sha256": "fec61b48656323e104b2dddfb7bf5d8fc5f4ee4e9555159ad9e5f2ba6ea03cab"
+    },
+    "auditor": {
+      "path": "research/8962_growth_core_integration_20261201/terminal_audit.py",
+      "git_blob": "44824033e03b4a9f944f0c9c9a16770a8c6d5b78",
+      "sha256": "97c7c426eed4caf5936c6d9caebf6dfd2f17502598841a182d59912d9c339d7a"
+    },
+    "market_input_sha256": {
+      "xau": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+      "eur": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+      "btc": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    },
+    "seed_sha256": {
+      "eur": "4afa823b6d468025bb4354d77a42956f45cafc4491067580b6762e5c2f389688",
+      "xau": "a4841e5758b729962539dd466b0ead9af6c9761f7fb160834496e536f16997ac",
+      "gate": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+    },
+    "core_cache_sha256": {
+      "xau": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+      "eur": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7"
+    },
+    "runtime_dll_sha256": "aeebd5957421efca21d3f6bb7feef75bc7568193cab272657aab319339be664a",
+    "runtime_zip_sha256": "c84501cda4085d60034b9943bada4e4a4e8c2d4331f2e6165a76ca1c2b64c103"
+  },
+  "evidence": {
+    "archive_name": "RIZAN_8962_INTEGRATED_FULL_B1_COMPLETE_20261201.zip",
+    "archive_sha256": "3675ae93662222302ded501cb96bc9e3ed702b8f9908d4fbddf5c838ecf81dc0",
+    "archive_bytes": 53553015,
+    "archive_entries": 28,
+    "manifest_sha256": "5aa9bff144c6325506b2273ed6a747a9a9f2e95511f5bb38d2bc7e239c6d0a7b",
+    "raw_receipt_sha256": "481962ce7ee8cfc3265da26913fe16f73dcb0150b5e33abd82ac3529d488b94e",
+    "terminal_audit_sha256": "53cbe83a4347c9d3c91b621ddbba5be2e24f9a1c957aaa203100cc2a31d0e376",
+    "full_results_sha256": "e9c0c79f042916af9ed170b7f34e618d49dda10a3c41d237dbc37c0c284aad12",
+    "archive_uploaded_to_github": false,
+    "archive_delivery": "Separate complete verified download; no private raw price CSVs included."
+  },
+  "risk": {
+    "monte_carlo_paths": 4000,
+    "mc_dd_p95_pct": 68.90867170388823,
+    "mc_dd_gte60_count": 892,
+    "mc_dd_gte60_pct": 22.3,
+    "max_simultaneous_positions": 2069,
+    "max_gross_entry_notional_usd": 17280631321.249546,
+    "missing_active_instrument_minutes": 7466,
+    "stopout_implemented": false
+  },
+  "limitations": [
+    "Synthetic M1 B1 only; A1/A2/B2 full pending",
+    "Phase A historical admission and calendar splice retrospective",
+    "Causal D1 gate only; independent OOS pending",
+    "MC stress DD and 10-position limit fail; actual broker capacity not established",
+    "Not a live release; main, VPS and cBots unchanged"
+  ],
+  "future_research_rule": "Do not alter frozen profile, tapes, source, gate or metrics; start all experiments in a separate research branch from this freeze."
+}
