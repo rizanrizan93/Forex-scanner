@@ -15,14 +15,15 @@ static class UniversalGrowthV5 {
  static readonly Dictionary<(string,string),int> trials=new();
  static readonly List<object> decisions=new();
  public static long SeedOverlapEntries,SeedBudgetBlocks,SeedOwnershipBlocks,SeedMissingQuoteBlocks;
- public static long GrowthBlockedBySeed,RotationBlocks,Explorations,NormalizedSettlements,MissingReferences;
+ public static long GrowthBlockedBySeed,RotationBlocks,Explorations,NormalizedSettlements,MissingReferences,EmptyTrackedCleared,MixedFamilyMinutes,ShadowBlocks;
+ public static bool ShadowRamp=>Rotation&&Environment.GetEnvironmentVariable("RESEARCH_V5_SHADOW_RAMP")=="1";
  public static double Peak=100;
  public static DateTime? FirstGrowthEntry,FirstSeedEntry;
  public static void Reset(){
    if(Mode!="off"&&Mode!="54"&&Mode!="55")throw new Exception("UNKNOWN_V5_MODE");
    settled.Clear();references.Clear();trials.Clear();decisions.Clear();
    SeedOverlapEntries=SeedBudgetBlocks=SeedOwnershipBlocks=SeedMissingQuoteBlocks=GrowthBlockedBySeed=RotationBlocks=Explorations=NormalizedSettlements=MissingReferences=0;
-   Peak=100;FirstGrowthEntry=FirstSeedEntry=null;
+   EmptyTrackedCleared=MixedFamilyMinutes=ShadowBlocks=0;Peak=100;FirstGrowthEntry=FirstSeedEntry=null;
  }
  public static bool OwnSeed(Position p)=>p.Label?.StartsWith("RZSEED|",StringComparison.Ordinal)==true;
  public static void Observe(double equity){if(Enabled&&double.IsFinite(equity))Peak=Math.Max(Peak,equity);}
@@ -53,6 +54,13 @@ static class UniversalGrowthV5 {
  // opportunity of a disfavored family remains eligible for discovery.
  // BTC has no seed competitor; it remains governed by existing broker/risk filters.
  public static bool Admit(string family,string symbol,DateTime now){
+   if(ShadowRamp&&family=="growth"){
+     var q=AdaptiveGrowthBrain.V5Evidence(symbol,now);
+     // Evidence comes from paired-cost independently settled virtual trades.
+     // No growth order merely because the capital threshold has been exceeded.
+     bool allowed=q.N>=8&&q.Short>.025&&q.Long>0&&q.Regime!=3&&q.Novelty<4;
+     if(!allowed){ShadowBlocks++;decisions.Add(new{At=now,Family=family,Symbol=symbol,Count=q.N,Score=q.Short,OtherCount=0,OtherScore=q.Long,Allowed=false,Exploration=false,Reason="SHADOW_WARMUP_OR_NEGATIVE_EDGE"});return false;}
+   }
    if(!Rotation||symbol=="BTCUSD")return true;
    var a=Score(family,symbol,now);var b=Score(family=="seed"?"growth":"seed",symbol,now);
    var key=(family,symbol);bool allow=true,explore=false;
@@ -63,6 +71,11 @@ static class UniversalGrowthV5 {
    decisions.Add(new{At=now,Family=family,Symbol=symbol,Count=a.N,Score=a.Score,OtherCount=b.N,OtherScore=b.Score,Allowed=allow,Exploration=explore});
    return allow;
  }
+ // Smaller starting risk for the growth family only, smoothly scaled by equity.
+ public static double SizingFactor(double reference){
+   if(!ShadowRamp)return 1;
+   return Math.Clamp(.20+.80*Math.Log10(Math.Max(100,reference)/100)/Math.Log10(50),.20,1);
+ }
  public static void SelfTest(){
    var d=new DateTime(2020,1,1,0,0,0,DateTimeKind.Utc);
    Reset();var key=("seed","EURUSD");
@@ -72,5 +85,5 @@ static class UniversalGrowthV5 {
    var old=Score("seed","EURUSD",d.AddDays(500));if(old.N!=0)throw new Exception("V5_DECAY");
    Reset();Console.WriteLine("PASS V5 strictly prior settlement, same-time exclusion, expired evidence");
  }
- public static object Audit()=>new{Mode,SeedOverlapEntries,SeedBudgetBlocks,SeedOwnershipBlocks,SeedMissingQuoteBlocks,GrowthBlockedBySeed,RotationBlocks,Explorations,NormalizedSettlements,MissingReferences,FirstGrowthEntry,FirstSeedEntry,Peak,Decisions=decisions};
+ public static object Audit()=>new{Mode,ShadowRamp,EmptyTrackedCleared,MixedFamilyMinutes,ShadowBlocks,SeedOverlapEntries,SeedBudgetBlocks,SeedOwnershipBlocks,SeedMissingQuoteBlocks,GrowthBlockedBySeed,RotationBlocks,Explorations,NormalizedSettlements,MissingReferences,FirstGrowthEntry,FirstSeedEntry,Peak,Decisions=decisions};
 }
