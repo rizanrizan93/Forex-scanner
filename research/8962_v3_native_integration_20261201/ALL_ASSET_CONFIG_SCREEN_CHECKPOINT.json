@@ -1,0 +1,114 @@
+{
+  "classification": "Actual restored 2019–2026 M1 single-position normalized-R shadow screen; not native portfolio returns",
+  "total": {
+    "signals": 2272,
+    "paired_valid": 2268,
+    "asset_specific_configurations": 259,
+    "contract_signal_evaluations": 375908,
+    "adaptive_policy_evaluations": 54
+  },
+  "segments": [
+    "2019–2022 train",
+    "2023–2024 validation",
+    "2025–2026-11-13 historical diagnostic"
+  ],
+  "XAU": {
+    "signals": 1615,
+    "paired_valid": 1612,
+    "arms": 80,
+    "attempted_outcomes": 258400,
+    "baseline": [
+      [
+        -51.662458275268776,
+        -139.54740085820356
+      ],
+      [
+        23.740124805167966,
+        -17.66591023359974
+      ],
+      [
+        23.598275971611592,
+        8.207321377387023
+      ]
+    ],
+    "train_selected_fixed": {
+      "stop_atr": 3,
+      "target_R": 8,
+      "hold_minutes": 480,
+      "sum_R": [
+        [
+          10.237788484663671,
+          -77.46045165587023
+        ],
+        [
+          15.647409037917585,
+          -14.14510531675228
+        ],
+        [
+          39.322694128617414,
+          15.735498211275782
+        ]
+      ]
+    },
+    "train_selected_policy": {
+      "window": 80,
+      "min_n": 12,
+      "margin": 0.05,
+      "switched": 603,
+      "sum_R": [
+        [
+          -32.74226546391134,
+          -133.29611181573048
+        ],
+        [
+          26.807267256155928,
+          -14.316698548264391
+        ],
+        [
+          13.668967530342066,
+          -1.0316091000079628
+        ]
+      ]
+    },
+    "disposition": "No promotion; fixed candidate loses cost1 validation versus baseline; adaptive candidate loses later diagnostic at both costs.",
+    "result_sha256": "0ce3e89bae911da9da07cc9bfeeca972ae0db3cc48a4f0d44909c6d566ddc73d"
+  },
+  "EUR": {
+    "signals": 331,
+    "paired_valid": 331,
+    "arms": 80,
+    "attempted_outcomes": 52960,
+    "baseline": [
+      [
+        55.14598302425194,
+        45.862011490491476
+      ],
+      [
+        6.930807126474152,
+        2.2089197361356616
+      ],
+      [
+        -4.398148468592113,
+        -6.977976076879802
+      ]
+    ],
+    "train_selected_fixed": "baseline",
+    "train_selected_policy": "baseline; zero switches",
+    "result_sha256": "10dcebff4708e7ca5059f03cadf4f6618fe787dd1b040ae32cca6d2a0b9cec5c"
+  },
+  "BTC": {
+    "signals": 326,
+    "paired_valid": 325,
+    "arms": 99,
+    "attempted_outcomes": 64548,
+    "checkpoint": "51967894cc2506d4a1ada7fc73e3f7ea1cc7a43d",
+    "disposition": "No promotion"
+  },
+  "fx_script_sha256": "479b48e386bd706c4f64b7e72cf357d15ca5c81609e23e7c72968187dc2814d5",
+  "limitations": [
+    "Base normalized single-position approximations are not exact layered incumbent P&L; XAU/EUR use base signal tapes only.",
+    "No future outcome used by adaptive scoring, but paired validity is retrospective for diagnostic comparison only.",
+    "All historical periods previously researched; no independent OOS.",
+    "No portfolio margin, capacity, market impact or true floating DD."
+  ]
+}
