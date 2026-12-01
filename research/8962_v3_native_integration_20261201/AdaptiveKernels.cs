@@ -141,6 +141,10 @@ public sealed class CrisisRecovery{
         if(!(reduce>0&&reduce<pause&&pause<hard&&hard<1)||recoveryDays<1||!double.IsFinite(minRecovery)||!(scale>0&&scale<1)||!(probationLoss>0&&probationLoss<hard-pause))throw new ArgumentException();
         this.reduce=reduce;this.pause=pause;this.hard=hard;this.recoveryDays=recoveryDays;this.minRecovery=minRecovery;this.scale=scale;this.probationLoss=probationLoss;
     }
+    public void MarkPeak(double equity){
+        if(!double.IsFinite(equity)||equity<0)throw new ArgumentException();
+        peak=Math.Max(peak,equity);
+    }
     public CrisisDecision Observe(long day,double equity,bool feedHealthy,bool novel,double shadowRecovery,bool flat,bool noPending,bool independentGate){
         if(day<=last||!double.IsFinite(equity)||equity<0||!double.IsFinite(shadowRecovery))throw new ArgumentException();
         bool consecutive=last!=long.MinValue&&day-last==1;last=day;peak=Math.Max(peak,equity);dd=peak>0?1-equity/peak:1;
