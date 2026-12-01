@@ -26,7 +26,9 @@ jobs:
           if grep -En 'ExecuteMarketOrder|PlaceLimitOrder|PlaceStopOrder|ClosePosition|ModifyPosition|CancelPendingOrder|HttpClient|WebSocket' RizanCapacityInspector.cs; then echo 'Unexpected trade or network operation'; exit 1; fi
           dotnet build RizanCapacityInspector.csproj -c Release
           mkdir -p "$RUNNER_TEMP/inspector"
-          find . -type f -name '*.algo' -exec cp {} "$RUNNER_TEMP/inspector/" \;
+          mapfile -t algos < <(find bin/Release -type f -name '*.algo')
+          test "${#algos[@]}" -eq 1
+          cp "${algos[0]}" "$RUNNER_TEMP/inspector/RizanCapacityInspector.algo"
           test -s "$RUNNER_TEMP/inspector/RizanCapacityInspector.algo"
           cp RizanCapacityInspector.cs RizanCapacityInspector.csproj "$RUNNER_TEMP/inspector/"
           (cd "$RUNNER_TEMP/inspector"; sha256sum *.algo *.cs *.csproj > SHA256SUMS)
