@@ -50,3 +50,5 @@ jobs:
           if-no-files-found: error
 
 # Rebuild with flat-only deferral guard.
+
+# Export paired shadow evidence for independent audit.
