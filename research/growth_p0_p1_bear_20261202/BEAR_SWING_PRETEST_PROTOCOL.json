@@ -1,0 +1,46 @@
+{
+  "status": "PREREGISTERED_SECOND_HYPOTHESIS_AFTER_FAILED_INTRADAY_SCREEN_NOT_INDEPENDENT_OOS",
+  "freeze": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "hypothesis": "Prolonged bearish regimes may reward multi-day short swing rather than intraday forced liquidation.",
+  "regime": {
+    "per_symbol": true,
+    "closed_daily_only": true,
+    "ema_fast": 60,
+    "ema_slow": 200,
+    "slope_days": 30,
+    "persistent_bear_min": 20,
+    "persistent_bear_window": 30,
+    "min_observed_days": 230
+  },
+  "families": [
+    "D1 Donchian20 breakdown",
+    "H4 lower-high EMA20 rejection",
+    "H4 compression breakdown below previous 20-bar low"
+  ],
+  "contracts": [
+    {
+      "stop_atr": 2,
+      "target_R": 3,
+      "hold_days": 5
+    },
+    {
+      "stop_atr": 2.5,
+      "target_R": 4,
+      "hold_days": 10
+    }
+  ],
+  "costs": [
+    1,
+    2
+  ],
+  "selector": {
+    "monthly": true,
+    "trailing_days": 730,
+    "min_completed_pairs": 30,
+    "min_score": 0.025,
+    "score": "mean(min(R1,R2))-sample_sd/sqrt(n)",
+    "past_only": true
+  },
+  "evaluation": "2012-2018; 2019-2022; 2023-2024; 2025-2026. Same historical data reused, not independent OOS. Do not tune to maximize past balance. Compare physical prefix 2023-01-01. No live order authority. Negative or thin samples reject.",
+  "model": "Approximate M1 bid/ask, stop-first ambiguity and adverse gap at opening, conservative daily carrying cost, broker-style BTC weekend quote exclusion. Not native C# portfolio results."
+}
