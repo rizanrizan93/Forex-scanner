@@ -1,0 +1,143 @@
+{
+  "status": "V5_RESEARCH_BOUNDED_TERMINAL_ONLY_FULL_V55_IN_PROGRESS",
+  "frozen_core": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "build_r1": {
+    "commit": "aab73a457f8ab408a934b258f9471778cfc4a56c",
+    "run": 46665647970,
+    "artifact": 15496384054,
+    "sha256": "af237bca401b7d383fe08f1fefaf6b9a68178e7983603ac3826e452596d40e85"
+  },
+  "build_r2": {
+    "commit": "bc37f44dfa1be11154550bb0fb99cc950d467c77",
+    "run": 46666350826,
+    "artifact": 15497905516,
+    "sha256": "111ed0da23010b0345163a30b9f7d2128622a295c99689c79746bfa24d75e011"
+  },
+  "initial_R1": {
+    "B1_54": 53.47099999999944,
+    "B1_55": 53.47099999999944,
+    "zero_fill_reference_lock_observed": true
+  },
+  "input_prefix_hashes": {
+    "xau": "259cf78c3ec2d4ad1845f6355846cdbfd9c49ccfeca9ee18c972e08a3f350aae",
+    "eur": "a5a5bee0254417c701c726f5b35a4a8a533de82a415f17754530159aa1632c8a",
+    "btc": "96b888fbddbecce59840741fa6ead87e242db16e7de40066d19c43b470926dc2"
+  },
+  "bounded_terminal": [
+    {
+      "mode": "54",
+      "cost": 1,
+      "balance": 53.47099999999944,
+      "dd": 49.116913765868425,
+      "margin": 15.7414948802938,
+      "baskets": 20,
+      "orders": 22,
+      "emptyTrackedCleared": 567,
+      "receipt": "25dc210c4b15b0f3c5fe533220b253feaeaa39a2a913162c5f4c9f70e1e342be",
+      "mc_p95": [
+        68.6331,
+        69.9539,
+        69.4801,
+        62.0547
+      ],
+      "mc_ge60": [
+        687,
+        616,
+        534,
+        242
+      ]
+    },
+    {
+      "mode": "54",
+      "cost": 2,
+      "balance": 53.33500000000489,
+      "dd": 49.149552847849385,
+      "margin": 15.897221323510836,
+      "baskets": 30,
+      "orders": 32,
+      "emptyTrackedCleared": 564,
+      "receipt": "9b59ba10dcea1954bf1b81825108430aabb7e238141e4e5aa414ebb4c35fd2a6",
+      "mc_p95": [
+        69.4278,
+        70.5186,
+        70.1936,
+        59.3196
+      ],
+      "mc_ge60": [
+        763,
+        668,
+        503,
+        191
+      ]
+    },
+    {
+      "mode": "55",
+      "cost": 1,
+      "balance": 1183437.0829998443,
+      "dd": 31.16586227658965,
+      "margin": 48.73842030538444,
+      "baskets": 1642,
+      "orders": 1655,
+      "receipt": "6b422120d581287d5fef866efb7c09fa8203c08f0ceb4495e09ba5ec4c70be30",
+      "shadow_blocks": 588,
+      "growth_baskets": 2,
+      "growth_net_pnl": -50967.78749999743,
+      "mc_p95": [
+        53.9219,
+        50.4648,
+        44.2854,
+        41.1865
+      ],
+      "mc_ge60": [
+        53,
+        24,
+        3,
+        0
+      ]
+    },
+    {
+      "mode": "55",
+      "cost": 2,
+      "balance": 829345.4200003438,
+      "dd": 35.85914335584034,
+      "margin": 48.817186603234056,
+      "baskets": 1634,
+      "orders": 1645,
+      "receipt": "58ed738ab94dc4c208baefc8eec8bc489b731b06a3acd47ddd2716ee4e5cd9fc",
+      "shadow_blocks": 589,
+      "mc_p95": [
+        61.3907,
+        58.51,
+        52.2421,
+        47.4335
+      ],
+      "mc_ge60": [
+        265,
+        147,
+        36,
+        4
+      ]
+    }
+  ],
+  "audit": {
+    "cutoff": "2018-12-31T21:59:00Z",
+    "ledger_reconciled": true,
+    "mc_paths": 64000,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "seed": 20261201,
+    "classification": "sampled-equity bootstrap, not native market path",
+    "full_vs_bounded_daily_shadow_prefix": 7671,
+    "exact": true
+  },
+  "limitations": [
+    "V5.5 rotation requires eight completed baskets of each family per symbol, no rotation triggered in early bounded replay.",
+    "Seed tape retains retrospective admissions, no independent OOS.",
+    "Both modes failed growth objective over 2012–18; no production promotion. Full V55 still in current-session execution at checkpoint."
+  ],
+  "live_modified": false
+}
