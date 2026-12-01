@@ -9,7 +9,7 @@ import {ControlledOptimizer,testOptimizer} from './08_controlled_self_optimizati
 
 function integratedReplay(seed=1,days=360){
  const arms=["a","b","c"],armMeta={a:{family:"trend"},b:{family:"range"},c:{family:"stress"}};
- const regime=RegimeDiscovery({warmup:10,novelty:1.5}),book=ShadowBook(arms,{window:100}),gate=ConfigurationGate({initial:"a",minimum:12,confirmations:2,cooldown:15,improvement:.03}),decay=Object.fromEntries(arms.map(a=>[a,EdgeDecay({referenceMean:.12,threshold:4,recoveryWindow:12})])),crisis=CrisisRecovery({recoveryDays:5}),opt=ControlledOptimizer({candidateId:"v3",incumbentId:"fixed-a",registeredAt:0,minimumBlocks:30});
+ const regime=RegimeDiscovery({warmup:10,novelty:1.5}),book=ShadowBook(arms,{window:100}),gate=ConfigurationGate({initial:"a",minimum:12,confirmations:2,cooldown:15,improvement:.03}),decay=Object.fromEntries(arms.map(a=>[a,EdgeDecay({referenceMean:.12,threshold:4,recoveryWindow:12})])),crisis=CrisisRecovery({recoveryDays:5}),opt=ControlledOptimizer({candidateId:"v3",incumbentId:"fixed-a",registeredAt:0,minimumBlocks:days});
  let s=seed>>>0;const rnd=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};
  let equity=100,base=100,peak=100,dd=0,basePeak=100,baseDD=0,trades=0,prev=null,version=0,states=Object.fromEntries(arms.map(a=>[a,"ACTIVE"])),trace=[];
  for(let day=0;day<days;day++){
