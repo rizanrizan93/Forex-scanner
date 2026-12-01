@@ -1,0 +1,43 @@
+{
+  "status": "ACTUAL_PROSPECTIVE_SEVEN_FAMILY_SHADOW_REJECTED",
+  "build_commit": "ad4d3850eb0c601aa24191fd973b60a4b6cfa399",
+  "workflow_run": 46656487315,
+  "artifact": {
+    "id": 15491764477,
+    "sha256": "b205c2b08ee189fb45a879cf75738d129c6f8261539b30f0e355c77346d031b7"
+  },
+  "raw_candidates": 1485,
+  "settled_pairs": 1485,
+  "admitted": 531,
+  "raw_generator_prefix": 1,
+  "physical_selector_decision_and_settlement_prefix": 2,
+  "admissions_by_family": {
+    "10": 60,
+    "11": 82,
+    "12": 93,
+    "13": 52,
+    "14": 62,
+    "15": 137,
+    "16": 45
+  },
+  "total_normal_R": 47.44537945436338,
+  "total_cost2_R": -5.3949985716385305,
+  "total_worst_paired_R": -5.4340957557511445,
+  "annual_cost2_R": {
+    "2012": -21.20653503226946,
+    "2013": 6.346350978761988,
+    "2014": 6.071362125841308,
+    "2015": 13.375930569512715,
+    "2016": -4.1214193338790475,
+    "2017": -4.404436084619035,
+    "2018": -1.456251794986998
+  },
+  "output_sha256": "227521a1bc1eb471819b2775579f325985dae1975dbbc03f40f2fa2e40ee590b",
+  "diagnostic_sha256": "23293a5241e639b9a974dec3af7023b15021fb07721dbddd9e864915a3792405",
+  "disposition": "Reject prospective policy under paired costs and negative 2016–2018 diagnostic; no promotion or native trading cBot authority. Retain frozen benchmark.",
+  "limits": [
+    "Overlapping independent virtual trades, not layered basket execution or shared-wallet P&L.",
+    "No independent OOS. Actual 2012–2018 data reused.",
+    "Candidate input is causal seven-family raw generator, not all Phase A modules. No retrospective admission flags."
+  ]
+}
