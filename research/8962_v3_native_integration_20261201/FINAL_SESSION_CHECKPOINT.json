@@ -1,0 +1,62 @@
+{
+  "status": "PARTIAL_NATIVE_REPLAY_INTERRUPTED_NOT_TERMINAL",
+  "frozen_reference": {
+    "commit": "2ece9d37c86440d408883c2288c6c4b5511dbea1",
+    "balance": 2889121804.3127027,
+    "floating_dd_pct": 51.9397588446,
+    "unchanged": true
+  },
+  "native_v3": {
+    "commit": "29413a6e76ca501675b52a60033c5c7c2f169866",
+    "ci_run": 46613966669,
+    "artifact_id": 15467809472,
+    "audit_only": true,
+    "selftests": "PASS"
+  },
+  "actual_partial_B1": {
+    "last_month_mark": "2023-10-02",
+    "cash_balance": 354808080.1875811,
+    "requests": 167542,
+    "positions": 0,
+    "ack": 0,
+    "monthly_marks": 142,
+    "annual_parity_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "all_observed_annual_match": true,
+    "log_sha256": "5940ac57ad5103256582fc13d27242337b74454ba9fd2c2b3528f76e8406e521",
+    "exit_code": 143,
+    "terminal_receipt": false
+  },
+  "completed_research": {
+    "exact_inputs": "7cb60dda5467bfe60bcf268c3f97b63700468144",
+    "phaseA": "83dad21dbb5544318a992380de4247ab7e5d173b",
+    "stress_proxy": "15162fbff428df1b150a05b145df4472c74029a7",
+    "monthly_mc": "7d6c4bd869636ec5f184588504006cec3c0689b5",
+    "asset_screen": "7ae472a17ab03a5ca356d2de13d515ab0692a00d",
+    "promotion_gate": "dfec66bf6df022b6dc59eaca8ee8a9d579c41aa8"
+  },
+  "package": {
+    "name": "RIZAN_V3_NATIVE_RESEARCH_CHECKPOINT_20261201.zip",
+    "bytes": 34180251,
+    "sha256": "4b45e63a629667ac90ba1cc6502f3afd30592f25ba60439f218ae86f99c4e1c8",
+    "note": "Local downloadable research package; not uploaded as a binary to GitHub."
+  },
+  "remaining": [
+    "Full fresh native B1 through 2026-11-13; B2 and paired A1/A2",
+    "Terminal ledger and sampled equity bootstrap; daily stress script prepared but not executed on full new receipt",
+    "Causal active strategy candidate optimization toward 10B, actual broker capacity and independent OOS",
+    "Final adaptive cBot certification; no LIVE changes"
+  ],
+  "resume": "Restart from 2012 with exact recovered inputs and verified runtime. No serialized engine state or ongoing background execution."
+}
