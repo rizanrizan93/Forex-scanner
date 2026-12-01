@@ -1,0 +1,141 @@
+{
+  "classification": "ORIGINAL_PHASE_A_BASE_REGISTRY_RECOVERY_RAW_CANDIDATE_SUPERSET",
+  "artifact": {
+    "run": 46657128994,
+    "id": 15493265310,
+    "sha256": "2ad4fcf275fdac5b2e71a58fee354e27b5165b63819a87fa8eab13cdba9bbc15"
+  },
+  "reference_input_prefix_hashes": true,
+  "base_tape_hashes_verified": true,
+  "total_tape_rows": 2512,
+  "matched_rows": 2512,
+  "modules": {
+    "1": {
+      "symbol": "XAU",
+      "tape": 272,
+      "raw": 272,
+      "key": [
+        "incumbent",
+        60,
+        -1
+      ],
+      "status": "archived incumbent tape match only; generator still required"
+    },
+    "2": {
+      "symbol": "EUR",
+      "tape": 256,
+      "raw": 257,
+      "key": [
+        "main",
+        60,
+        1,
+        8,
+        0,
+        0,
+        "sweep",
+        "trend"
+      ]
+    },
+    "3": {
+      "symbol": "EUR",
+      "tape": 35,
+      "raw": 38,
+      "key": [
+        "main",
+        120,
+        1,
+        32,
+        0.85,
+        0.35,
+        "break",
+        "trend"
+      ],
+      "alternatives": [
+        {
+          "lookback": 16,
+          "raw": 50
+        },
+        {
+          "lookback": 8,
+          "raw": 69
+        }
+      ],
+      "status": "ambiguous, smallest superset is hypothesis only"
+    },
+    "4": {
+      "symbol": "XAU",
+      "tape": 45,
+      "raw": 51,
+      "key": [
+        "main",
+        30,
+        -1,
+        32,
+        0.85,
+        0.35,
+        "retest",
+        "trend"
+      ]
+    },
+    "6": {
+      "symbol": "EUR",
+      "tape": 548,
+      "raw": 552,
+      "key": [
+        "fast",
+        10,
+        1,
+        12,
+        "sweep",
+        "range"
+      ]
+    },
+    "7": {
+      "symbol": "EUR",
+      "tape": 530,
+      "raw": 531,
+      "key": [
+        "fast",
+        10,
+        -1,
+        12,
+        "sweep",
+        "range"
+      ]
+    },
+    "8": {
+      "symbol": "XAU",
+      "tape": 630,
+      "raw": 647,
+      "key": [
+        "fast",
+        10,
+        -1,
+        12,
+        "sweep",
+        "trend"
+      ]
+    },
+    "9": {
+      "symbol": "EUR",
+      "tape": 196,
+      "raw": 196,
+      "key": [
+        "session",
+        15,
+        "ASIA",
+        1,
+        "retest",
+        "range"
+      ],
+      "status": "original session report confirms key"
+    }
+  },
+  "registry_sha256": "c503ce241f315ae1c97277124ccc16c8beca1831dc65a0669452e3d5105e16dd",
+  "script_sha256": "2169064718f36153a01b1dffceba982e6317cdb8fa117e0c8ad5e15dad850f37",
+  "limitations": [
+    "Timestamp, direction, ATR and anchor matching against generated raw supersets; not proof of exact historical admission mapping or causal future P&L.",
+    "Module 3 ambiguous; module 1 only archived incumbent tape recovered.",
+    "No raw price data pushed. No trade authority or LIVE change."
+  ]
+}
