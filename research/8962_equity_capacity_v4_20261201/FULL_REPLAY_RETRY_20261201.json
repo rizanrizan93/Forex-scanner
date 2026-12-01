@@ -1,0 +1,24 @@
+{
+  "status": "FULL_REPLAY_RETRY_LOADING_PASSED_NOT_TERMINAL",
+  "input_hashes": "verified by full launcher",
+  "runtime_artifact": 15477320101,
+  "runtime_commit": "d25e7957e7399c9ad44722b072d4ed12cac994cf",
+  "failed_attempt": {
+    "heap": "0xA0000000",
+    "processor_count": 1,
+    "exit_code": 134,
+    "stage": "after BTC tape; managed OOM"
+  },
+  "retry": {
+    "heap": "0xC0000000",
+    "processor_count": 2,
+    "parallel_replays": 0,
+    "profile": "INCUMBENT_SHADOW_OVERLAY_FULL",
+    "cost": 1,
+    "path": "B",
+    "audit_only_disabled": true,
+    "cap": null
+  },
+  "cutoff": "2026-11-13T03:00:00Z",
+  "notes": "Same feed/profile/seed/caches. This is input loading progress only, not terminal financial results."
+}
