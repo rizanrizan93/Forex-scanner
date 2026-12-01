@@ -1,0 +1,60 @@
+name: RIZAN V4 replay speed research build
+on:
+  push:
+    branches: ['research/8962-equity-capacity-v4-20261201']
+    paths:
+      - '.github/workflows/8962-v4-speed-cache.yml'
+      - 'research/8962_v3_native_integration_20261201/*.cs'
+      - 'research/8962_v3_native_integration_20261201/apply_v3_native_audit.py'
+permissions:
+  contents: read
+jobs:
+  isolated-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '03e574f523c4bf63ca42520a94472af1dc3130ad'
+          path: pinned-runtime
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Rebuild pinned replay plus opt-in audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=pinned-runtime/research/fixed_basket_replication/native_baseline
+          test "$(git -C pinned-runtime rev-parse HEAD:research/fixed_basket_replication/native_baseline/original/native_replay)" = e8aa88fc892411818cd7cc7b59c09139671d8173
+          test "$(git -C pinned-runtime hash-object research/fixed_basket_replication/native_baseline/native_v8_from_verified_original.patch)" = 6bd8efa56393512430f563da4b541a7e0f10cc5a
+          work="$(mktemp -d)"
+          cp -a "$p/original/." "$work/"
+          patch --batch --forward -d "$work" -p1 < "$p/native_v8_from_verified_original.patch"
+          python pinned-runtime/research/profit_priority_20261130/apply_seed_buffer.py "$work"
+          python research/8962_phaseb_compounding_grid_20261201/apply_btc_h4_compress32.py "$work"
+          python research/8962_adaptive_capacity_20261201/apply_capacity_guard.py "$work"
+          python research/8962_adaptive_capacity_20261201/apply_xau_swing.py "$work"
+          python research/8962_adaptive_capacity_20261201/apply_shadow_router.py "$work"
+          python research/8962_autonomous_intelligence_20261201/apply_adaptive_growth_brain.py "$work"
+          python research/8962_v3_native_integration_20261201/apply_v3_native_audit.py "$work"
+          cp research/8962_equity_capacity_v4_20261201/BrokerCapacity.cs "$work/native_replay/BrokerCapacity.cs"
+          python research/8962_equity_capacity_v4_20261201/apply_replay_speed_cache.py "$work"
+          cp research/8962_equity_capacity_v4_20261201/SpeedCacheSelfTest.cs "$work/native_replay/SpeedCacheSelfTest.cs"
+          sed -i 's/V3SelfTest.Run();return;/V3SelfTest.Run();SpeedCacheSelfTest.Run();return;/' "$work/native_replay/Replay.cs"
+          dotnet publish "$work/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/build"
+          cd "$RUNNER_TEMP/build"
+          ./NovemberReplay --early-risk-selftest
+          ./NovemberReplay --adaptive-growth-selftest
+          ./NovemberReplay --v3-selftest
+          sha256sum * > "$RUNNER_TEMP/SHA256SUMS"
+          mv "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-v4-speed-cache-runtime
+          path: ${{ runner.temp }}/build
+          retention-days: 7
+          if-no-files-found: error
