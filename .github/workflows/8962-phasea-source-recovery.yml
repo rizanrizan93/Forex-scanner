@@ -1,0 +1,60 @@
+name: RIZAN original Phase A source recovery
+on:
+  push:
+    branches: ['research/8962-equity-capacity-v4-20261201']
+    paths:
+      - '.github/workflows/8962-phasea-source-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '64f4b0a992ec99d2c441b7e804a39bff5e2e3e34'
+          persist-credentials: false
+      - name: Verify original source transfer and selected base tapes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64,gzip,hashlib,json,os,re,struct
+          from pathlib import Path
+          root=Path('research/standalone_alpha_search_20261130')
+          out=Path(os.environ['RUNNER_TEMP'])/'recovered'
+          out.mkdir()
+          lock=json.loads(Path('research/phase10m_10512_permanent_freeze/FREEZE_LOCK.json').read_text())
+          def unpack(path):
+              records={}
+              for m in re.finditer(r'^FILE (\S+) ([a-f0-9]{64})\n([\s\S]*?)\nEND$',path.read_text(),re.M):
+                  raw=base64.b64decode(m[3],validate=True)
+                  assert hashlib.sha256(raw).hexdigest()==m[2],m[1]
+                  records[m[1]]=raw
+              return records
+          src=unpack(root/'NATIVE_PHASE_A_SOURCE_TRANSFER.md')
+          tapes=unpack(root/'NATIVE_PHASE_A_TAPES_AND_AUDIT.md')
+          for k,v in src.items():
+              if k.endswith('.py') or k.endswith('/report.json') or k.endswith('/module_report.json'):
+                  p=out/'source'/k;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(v)
+          for s in range(2):
+              raw=gzip.decompress(tapes[f'native_seed/base8400_symbol{s}.bin.gz'])
+              assert len(raw)%40==0
+              b=b''.join(raw[i:i+40] for i in range(0,len(raw),40) if struct.unpack_from('<i',raw,i+20)[0]>>8 in lock['base_modules'])
+              assert len(b)==40*lock['base'][str(s)]['rows']
+              assert hashlib.sha256(b).hexdigest()==lock['base'][str(s)]['sha256']
+              (out/f'base8400_symbol{s}_filtered.bin').write_bytes(b)
+              print('VERIFIED BASE',s,len(b)//40)
+          (out/'freeze_lock.json').write_text(json.dumps(lock,indent=2)+'\n')
+          with (out/'SHA256SUMS').open('w') as f:
+              for p in sorted(out.rglob('*')):
+                  if p.is_file() and p.name!='SHA256SUMS':
+                      f.write(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(out))+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RIZAN-original-phasea-source-and-tape-registry
+          path: ${{ runner.temp }}/recovered
+          retention-days: 7
+          if-no-files-found: error
