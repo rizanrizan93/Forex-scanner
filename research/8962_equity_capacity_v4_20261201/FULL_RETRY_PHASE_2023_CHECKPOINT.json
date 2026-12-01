@@ -1,0 +1,26 @@
+{
+  "status": "ACTUAL_FULL_REPLAY_IN_PROGRESS_CHECKPOINT_NOT_TERMINAL",
+  "previous": "1696a59b390d737fb3d542dcc0e860b786cff2a3",
+  "actual_latest_mark": {
+    "date": "2023-10-02",
+    "cash_balance": 354808080.1875811,
+    "requests": 167542,
+    "open_positions": 0,
+    "pending_ack": 0
+  },
+  "completed_annual_parity_through": 2022,
+  "annual_closing_cash": {
+    "2012": 4421.067999999805,
+    "2013": 76429.21149999047,
+    "2014": 367750.49349997257,
+    "2015": 728164.3144999472,
+    "2016": 985467.128499913,
+    "2017": 1126907.8784998881,
+    "2018": 1239039.2284998412,
+    "2019": 4718805.370850431,
+    "2020": 27911439.425173026,
+    "2021": 37221690.64107631,
+    "2022": 256665873.14401904
+  },
+  "notes": "Monthly cash marks, not terminal equity receipt or serialized restart state. Benchmark unchanged. Research only."
+}
