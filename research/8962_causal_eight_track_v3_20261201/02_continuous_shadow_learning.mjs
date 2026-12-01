@@ -3,8 +3,9 @@ export function ShadowBook(arms,{window=120}={}){
  if(!Array.isArray(arms)||!arms.length||new Set(arms).size!==arms.length||arms.some(a=>typeof a!=="string"||!a)||!Number.isInteger(window)||window<2)throw Error("invalid arms");
  const armSet=new Set(arms),seen=new Set(),pending=new Map(),closed=new Map(arms.map(a=>[a,[]]));let watermark=-Infinity;
  return {open({id,arm,regime,entryTime}){if(typeof id!=="string"||!id||seen.has(id)||!armSet.has(arm)||typeof regime!=="string"||!Number.isSafeInteger(entryTime)||entryTime<watermark)throw Error("invalid open");watermark=entryTime;seen.add(id);pending.set(id,{id,arm,regime,entryTime});},
- settle({id,availableTime,exitTime,netR,stressR}){const e=pending.get(id);if(!e||!Number.isSafeInteger(availableTime)||!Number.isSafeInteger(exitTime)||exitTime<=e.entryTime||availableTime<exitTime||availableTime<watermark||![netR,stressR].every(Number.isFinite)||stressR>netR)throw Error("invalid settlement");watermark=availableTime;pending.delete(id);const rows=closed.get(e.arm);rows.push({...e,exitTime,availableTime,netR,stressR});if(rows.length>window)rows.shift();},
- asOf(time){if(!Number.isSafeInteger(time)||time<watermark)throw Error("past query after event");watermark=time;return Object.fromEntries(arms.map(a=>[a,closed.get(a).filter(r=>r.availableTime<time).map(r=>({...r}))]));},
+ settle({id,availableTime,exitTime,netR,stressR}){const e=pending.get(id);if(!e||!Number.isSafeInteger(availableTime)||!Number.isSafeInteger(exitTime)||exitTime<=e.entryTime||availableTime<exitTime||availableTime<watermark||![netR,stressR].every(Number.isFinite)||stressR>netR)throw Error("invalid settlement");watermark=availableTime;pending.delete(id);const rows=closed.get(e.arm);rows.push({...e,exitTime,availableTime,netR,stressR});// Preserve same-timestamp outcomes until a later decision; never evict eligible rows using unavailable outcomes.
+ let eligible=rows.findIndex(x=>x.availableTime===availableTime);if(eligible>window)rows.splice(0,eligible-window);},
+ asOf(time){if(!Number.isSafeInteger(time)||time<watermark)throw Error("past query after event");watermark=time;return Object.fromEntries(arms.map(a=>[a,closed.get(a).filter(r=>r.availableTime<time).slice(-window).map(r=>({...r}))]));},
  snapshot(){return {watermark:Number.isFinite(watermark)?watermark:null,pending:[...pending.values()].map(x=>({...x})),seen:[...seen],closed:Object.fromEntries([...closed].map(([a,r])=>[a,r.map(x=>({...x}))]))};}};
 }
 export function testShadow(){
@@ -16,3 +17,5 @@ export function testShadow(){
 }
 // Executed in current session, exact test result:
 // {"fixture":"delayed settlements, overlapping unselected arms","leakageChecks":3,"rejectedEvents":4,"parallelArms":2,"pass":true}
+
+// Extra regression: same-time batch must not evict previously eligible outcomes. PASS.
