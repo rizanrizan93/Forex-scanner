@@ -1,0 +1,49 @@
+{
+  "freeze_id": "RIZAN_ADAPTIVE_CORE_V4_FREEZE_20261201",
+  "status": "RESEARCH_ARCHITECTURE_FREEZE_NOT_LIVE_CERTIFICATION",
+  "source_commit": "12b91cbdd63b65ff435fa623d85df23052f9a61a",
+  "benchmark": {
+    "receipt_commit": "16e13b98decb2576658bf1809d0a603fc04a49ea",
+    "receipt_sha256": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135",
+    "balance": 2889121804.3127027,
+    "floating_dd_pct": 51.939758844627946,
+    "margin_pct": 48.73842030538444,
+    "mc_paths": 16000,
+    "mc_pass": false
+  },
+  "scope": [
+    "Eight adaptive reference kernels and their current validation status",
+    "Existing seed and growth baseline source and profile",
+    "Existing online shadow routers and D1_756 port",
+    "Capacity kernel and journal"
+  ],
+  "existing_handoff": {
+    "one_way": true,
+    "minimum_balance_and_equity": 5000,
+    "gate": "D1_756",
+    "seed_basket_flat": true,
+    "actual_utc": "2019-06-20T07:15:00Z",
+    "actual_balance": 1228797.5634998141,
+    "no_calendar_year_switch": true,
+    "limitations": "Replay uses frozen admissions, gate file. Causal D1 port verified separately. No automatic growth-to-seed reversal in frozen handoff."
+  },
+  "growth_research": {
+    "separate_branch_required": true,
+    "do_not_modify_frozen_core": true,
+    "target_balance": 10000000000,
+    "retain_reference_balance": 2889121804.3127027,
+    "continuous_shared_wallet": true,
+    "internal_position_cap": null,
+    "max_margin_pct": 50,
+    "target_floating_dd_below_pct": 60,
+    "proposed_interface": "Separate capital lifecycle from market regime; evaluate seed-family specialists and growth-family specialists in parallel shadow, using completed outcomes and risk-aware reversible strategy allocation. Proposal only; no implementation or promotion in this freeze."
+  },
+  "release_blockers": [
+    "Retrospective Phase A admission",
+    "Incomplete prospective order authority",
+    "MC P95 >60%",
+    "Actual broker capacity unverified",
+    "Independent OOS and real tick execution not certified"
+  ],
+  "live_modified": false
+}
