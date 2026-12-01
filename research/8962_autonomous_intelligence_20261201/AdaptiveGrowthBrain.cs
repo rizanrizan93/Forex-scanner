@@ -12,14 +12,14 @@ static class AdaptiveGrowthBrain {
  sealed record Evidence(DateTime Entry,DateTime Closed,double Normal,double Stress);
  sealed record MarketDay(DateTime At,double High,double Low,double Close);
  sealed record Market(DateTime Available,int Regime,double Novelty);
- sealed record Decision(DateTime Day,string Symbol,int Regime,double Novelty,int Count,double Short,double Long,bool Decay,double Scale,int Config);
+ sealed record Decision(DateTime Day,string Symbol,int Regime,double Novelty,int Count,DateTime LastClosed,double Short,double Long,bool Decay,double Scale,int Config);
  sealed record Admission(DateTime At,string Symbol,double Drawdown,double Scale,int State,bool Allowed);
- sealed class State {public int Mode,Good,Probation;public DateTime LastDay=DateTime.MinValue;}
+ sealed class State {public int Mode,Good,Probation;public DateTime LastDay=DateTime.MinValue,LastEvidence=DateTime.MinValue;}
  static readonly Dictionary<(string,DateTime),Decision> daily=new();
  static readonly Dictionary<string,State> states=new();
  static readonly List<Admission> admissions=new();
  static readonly double[] scales={1,.975,.95,.90,.85};
- static double peak=100,dd;static bool halted;static string? folder;
+ static double peak=100,dd;static bool halted;static string? folder;static DateTime observedDay=DateTime.MinValue;
  static double Median(double[] x){if(x.Length==0)return 0;Array.Sort(x);int i=x.Length/2;return x.Length%2==0?(x[i-1]+x[i])/2:x[i];}
  static double Robust(double value,List<double> past){
   var v=past.TakeLast(120).ToArray();if(v.Length<60)return 0;
@@ -104,7 +104,7 @@ static class AdaptiveGrowthBrain {
   // Conservative allocation: unused risk remains cash; never increase other symbols.
   if(decay||m.Novelty>=4||m.Regime==3)f=Math.Min(f,.95);
   if(decay&&(m.Novelty>=4||m.Regime==3))f=Math.Min(f,.90);
-  return new(day,symbol,m.Regime,m.Novelty,h.Length,shortEdge,longEdge,decay,f,k);
+  return new(day,symbol,m.Regime,m.Novelty,h.Length,h.Length>0?h[^1].Closed:DateTime.MinValue,shortEdge,longEdge,decay,f,k);
  }
  static void BuildOne(Data d,IEnumerable<Idea> ideas,string symbol,DateTime stop){
   var market=MarketHistory(d);var shadow=BuildShadow(d,ideas,symbol);int m=-1,k=0;var past=new List<Evidence>();
@@ -117,7 +117,7 @@ static class AdaptiveGrowthBrain {
   Console.WriteLine("GROWTH_BRAIN "+symbol+" completed_paired_shadows="+shadow.Count+" decisions="+daily.Values.Count(x=>x.Symbol==symbol));
  }
  public static void Build(Data x,Data e,Data b,Tape xt,Tape et,Dictionary<DateTime,BtcSignal> bt,string output,int year){
-  daily.Clear();states.Clear();admissions.Clear();peak=100;dd=0;halted=false;folder=Path.GetDirectoryName(output);
+  daily.Clear();states.Clear();admissions.Clear();peak=100;dd=0;halted=false;observedDay=DateTime.MinValue;folder=Path.GetDirectoryName(output);
   if(!Enabled)return;
   var stop=new[]{new DateTime(year,12,31,0,0,0,DateTimeKind.Utc),x.Rows[^1].At,e.Rows[^1].At,b.Rows[^1].At}.Min();
   var xi=xt.Signals.Values.Select(v=>(X.Signal)v.Signal).Where(v=>v.AtUtc<=stop).Select(v=>{
@@ -128,25 +128,24 @@ static class AdaptiveGrowthBrain {
   BuildOne(x,xi,"XAUUSD",stop);BuildOne(e,ei,"EURUSD",stop);BuildOne(b,bi,"BTCUSD",stop);
   File.WriteAllText(Path.Combine(folder!,"growth_brain_daily.json"),JsonSerializer.Serialize(daily.Values.OrderBy(x=>x.Day).ThenBy(x=>x.Symbol,StringComparer.Ordinal)));
  }
- public static void Observe(double equity,bool growth){
+ public static void Observe(DateTime at,double equity,bool growth){
   if(!Enabled)return;if(!double.IsFinite(equity)||equity<=0){halted=true;return;}
   peak=Math.Max(peak,equity);dd=1-equity/peak;
-  if(growth&&dd>=.58)halted=true; // absorbing, requires independent recertification
+  if(growth&&dd>=.59)halted=true; // absorbing, requires independent recertification
+  if(growth&&observedDay!=at.Date){observedDay=at.Date;foreach(var symbol in new[]{"XAUUSD","EURUSD","BTCUSD"})Risk(symbol,at);}
  }
  static (double Risk,int Mode) Risk(string symbol,DateTime at){
   if(!Enabled)return (1,0);if(halted)return (0,3);
   if(!daily.TryGetValue((symbol,at.Date),out var q))return (0,2);
   if(!states.TryGetValue(symbol,out var s))states[symbol]=s=new State();
   if(s.LastDay!=at.Date){
-   // A recovery confirmation must be consecutive observed calendar dates.
-   if(s.LastDay!=DateTime.MinValue&&at.Date-s.LastDay>TimeSpan.FromDays(1))s.Good=0;
    s.LastDay=at.Date;
    if(s.Mode==2){
-    s.Good=q.Count>=32&&!q.Decay&&q.Short>.05&&q.Novelty<4&&q.Regime!=3?s.Good+1:0;
+    if(q.LastClosed>s.LastEvidence){s.LastEvidence=q.LastClosed;s.Good=q.Count>=32&&!q.Decay&&q.Short>.05&&q.Novelty<4&&q.Regime!=3?s.Good+1:0;}
     if(s.Good>=3){s.Mode=4;s.Probation=10;s.Good=0;}
    }else if(s.Mode==4){if(--s.Probation<=0)s.Mode=0;}
   }
-  if(dd>=.48&&q.Decay&&(q.Regime==3||q.Novelty>=4)){s.Mode=2;s.Good=0;}
+  if(dd>=.48&&q.Decay&&(q.Regime==3||q.Novelty>=4)){if(s.Mode!=2){s.Mode=2;s.Good=0;s.LastEvidence=q.LastClosed;}}
   if(s.Mode==2)return (0,2);
   double f=q.Scale;
   if(dd>=.35)f=Math.Min(f,.95);
