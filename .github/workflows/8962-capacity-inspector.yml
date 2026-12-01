@@ -1,0 +1,38 @@
+name: RIZAN broker capacity inspector read-only build
+on:
+  push:
+    branches: ['research/8962-equity-capacity-v4-20261201']
+    paths:
+      - '.github/workflows/8962-capacity-inspector.yml'
+      - 'research/8962_equity_capacity_v4_20261201/CapacityInspector/**'
+permissions:
+  contents: read
+jobs:
+  build-read-only-inspector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Compile inspector with actual cTrader SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/8962_equity_capacity_v4_20261201/CapacityInspector
+          if grep -En 'ExecuteMarketOrder|PlaceLimitOrder|PlaceStopOrder|ClosePosition|ModifyPosition|CancelPendingOrder|HttpClient|WebSocket' RizanCapacityInspector.cs; then echo 'Unexpected trade or network operation'; exit 1; fi
+          dotnet build RizanCapacityInspector.csproj -c Release
+          mkdir -p "$RUNNER_TEMP/inspector"
+          find . -type f -name '*.algo' -exec cp {} "$RUNNER_TEMP/inspector/" \;
+          test -s "$RUNNER_TEMP/inspector/RizanCapacityInspector.algo"
+          cp RizanCapacityInspector.cs RizanCapacityInspector.csproj "$RUNNER_TEMP/inspector/"
+          (cd "$RUNNER_TEMP/inspector"; sha256sum *.algo *.cs *.csproj > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RizanCapacityInspector-read-only
+          path: ${{ runner.temp }}/inspector
+          if-no-files-found: error
+          retention-days: 7
