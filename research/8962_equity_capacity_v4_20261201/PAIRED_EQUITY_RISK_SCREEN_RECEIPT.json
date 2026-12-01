@@ -1,0 +1,18 @@
+{
+  "classification": "BOUNDED_PAIRED_CAUSAL_DAILY_EQUITY_SCALING_DIAGNOSTIC_NOT_NATIVE_OPTIMIZATION",
+  "configs": 31104,
+  "training_evaluations": 62208,
+  "training_eligible": 756,
+  "selected": 20,
+  "validation_and_full_evaluations": 80,
+  "validated_proxy_candidates": 0,
+  "train": "2019-06-21 through 2019-12-31",
+  "validation": "2020",
+  "source_sha256": "76ff2ffa2b2386070b534391d8b1188e2e0113e17153d22902646abd6c21dd26",
+  "result_sha256": "f2e14853b851b84b83d732b653ae1c598dc03ad232d62144bf87b6276ac89605",
+  "limitations": [
+    "Daily equity scaling proxy; not actual order replay or margin feasibility.",
+    "No independent OOS.",
+    "No candidate promotion; retain frozen baseline."
+  ]
+}
