@@ -1,0 +1,46 @@
+{
+  "classification": "FULL_B1_TERMINAL_EQUITY_DERIVED_STRESS_PROXY_NOT_NATIVE_TRADING",
+  "receipt_commit": "16e13b98decb2576658bf1809d0a603fc04a49ea",
+  "date_range": "2019-06-20 to 2026-11-13",
+  "days": 2703,
+  "grid_configs": 7488,
+  "grid_evaluations": 22464,
+  "underlying_future_paths": 7200,
+  "policy_evaluations": 57600,
+  "proxy_floor_2p8b_count": 0,
+  "proxy_10b_count": 0,
+  "policies": {
+    "unmodified": {
+      "historical_end": 2889121804.3127027,
+      "worst_dd_p95": 99.99173859926701,
+      "worst_breach_60": 100
+    },
+    "protective": {
+      "historical_end": 8601201.522267247,
+      "worst_dd_p95": 51.73148796372149,
+      "worst_breach_60": 3,
+      "worst_hard_stop": 95.25
+    },
+    "retention95": {
+      "historical_end": 559232918.5045547,
+      "worst_dd_p95": 76.57701430522278,
+      "worst_breach_60": 80.75,
+      "worst_hard_stop": 99.75
+    },
+    "balanced": {
+      "historical_end": 28399849.6433121,
+      "worst_dd_p95": 63.59129583088438,
+      "worst_breach_60": 16.25,
+      "worst_hard_stop": 99.75
+    }
+  },
+  "stress_sha256": "b0a22c8a5b4d65f32131512cf7377bd66496f01cd339084162d69c038963c7fe",
+  "daily_input_sha256": "c7b9bb609514fb1150c857cfd7194727f30ff5338041075a093ff7b452b06461",
+  "script_sha256": "f704417caf375e5471472428a61d6e6242fbcd86ebc8142489a2e19f54329d6b",
+  "execution_note": "Initial Numba mixed-tuple assignment failed, corrected with explicit column assignment; successful rerun. Terminal cutoff mark appended to sampled daily equity.",
+  "disposition": "REJECT all as native promotion; no target $10B or prospective robust policy.",
+  "limits": [
+    "Hypothetical daily equity scaling, not native order replay, intraday floating DD or forecasts.",
+    "Retrospective, no independent OOS or broker capacity verification."
+  ]
+}
