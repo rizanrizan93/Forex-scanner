@@ -41,12 +41,15 @@ once(s,'var sym=host.Symbols.GetSymbol(Symbols[p.Symbol]);if(!sym.MarketHours','
    if(V5Variants.Regime&&(!V5Variants.Seed(sym.Name,at)||host.Positions.Any(x=>x.SymbolName==sym.Name)))continue;
    if(V5Variants.MultiSeed&&at<cooldown.GetValueOrDefault((sym.Name,p.Trend>>8)))continue;
    if(!sym.MarketHours''')
+once(s,'if(c.GuardStart>0&&peak>0&&(peak-host.Account.Equity)/peak>=c.GuardStart)risk*=c.GuardFactor;','''if(c.GuardStart>0&&peak>0&&(peak-host.Account.Equity)/peak>=c.GuardStart)risk*=c.GuardFactor;
+   bool overlapSeed=V5Variants.MultiSeed&&Active;
+   if(overlapSeed)risk*=V5Variants.OverlapRisk;''')
 once(s,'if(units<sym.VolumeInUnitsMin){unaffordable++;continue;}','''if(V5Variants.Concurrent){
      double oldRisk=host.GuardOpenRisk(),pendingRisk=host.Engines.Sum(e=>e.PendingRisk),pendingMargin=host.Engines.Sum(e=>e.PendingMargin);
      long lo=0,hi=(long)Math.Floor(units/sym.VolumeInUnitsStep);
      while(lo<hi){long mid=lo+(hi-lo+1)/2;double q=mid*sym.VolumeInUnitsStep;
        double after=reference-q*entryCost,m=sym.GetEstimatedMargin(sign>0?TradeType.Buy:TradeType.Sell,q);
-       if(after>0&&double.IsFinite(m)&&m>0&&oldRisk+pendingRisk+q*perRisk<=host.SharedRiskBudget(after)&&host.Account.Margin+pendingMargin+m<=Math.Min(.5*after,host.SharedMarginBudget(after))&&m+pendingMargin+q*entryCost<=host.Account.FreeMargin)lo=mid;else hi=mid-1;
+       if(after>0&&double.IsFinite(m)&&m>0&&oldRisk+pendingRisk+q*perRisk<=host.SharedRiskBudget(after)&&host.Account.Margin+pendingMargin+m<=Math.Min((overlapSeed?V5Variants.OverlapMargin:.5)*after,host.SharedMarginBudget(after))&&m+pendingMargin+q*entryCost<=host.Account.FreeMargin)lo=mid;else hi=mid-1;
      }
      if(lo*sym.VolumeInUnitsStep<units)V5Variants.SeedBudgetBlocks++;
      units=lo*sym.VolumeInUnitsStep;
