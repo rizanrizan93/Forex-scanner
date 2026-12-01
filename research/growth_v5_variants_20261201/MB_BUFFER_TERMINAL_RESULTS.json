@@ -1,0 +1,72 @@
+{
+  "status": "ACTUAL_BOUNDED_NATIVE_BUFFER_RESULTS",
+  "period": "2012-2018",
+  "cutoff": "2018-12-31T21:59:00Z",
+  "native_count": 4,
+  "mc_paths": 64000,
+  "results": [
+    {
+      "mode": "buf25",
+      "cost": 1,
+      "balance": 1070889.0139997147,
+      "dd": 34.78375328773647,
+      "margin": 48.451485075575974,
+      "baskets": 2604,
+      "receipt_sha256": "7852acb8e62d2d992582d29d8e67addf88ce6789048fabf1d555efedd97d22ae",
+      "mc_p95": [
+        58.80753355583206,
+        55.65457439066945,
+        52.60547746343106,
+        50.35795003073389
+      ]
+    },
+    {
+      "mode": "buf25",
+      "cost": 2,
+      "balance": 563522.1050004903,
+      "dd": 45.53128839173712,
+      "margin": 48.81561088018807,
+      "baskets": 2581,
+      "receipt_sha256": "02b527eac7e565202683955fc737af462b4c2f3ea640341b8b1a1e613d8fcec6",
+      "mc_p95": [
+        68.82170402880978,
+        67.76018755934624,
+        62.55006775459011,
+        59.31290408348006
+      ]
+    },
+    {
+      "mode": "buf50",
+      "cost": 1,
+      "balance": 1129076.0764997115,
+      "dd": 45.988807379285845,
+      "margin": 48.829621716679796,
+      "baskets": 2621,
+      "receipt_sha256": "c414eed38258c5abb615d345a91a073ed081062f9065b3541853385bcde63e50",
+      "mc_p95": [
+        63.47605924519081,
+        61.08010546073673,
+        59.111031851373774,
+        59.204991626775715
+      ]
+    },
+    {
+      "mode": "buf50",
+      "cost": 2,
+      "balance": 340921.55400046834,
+      "dd": 53.62734416646163,
+      "margin": 48.76026972657158,
+      "baskets": 2586,
+      "receipt_sha256": "0378eab13ce3982108207691fc6da9d3d8fe432cfad5616ed676deb11c4da840",
+      "mc_p95": [
+        76.22600658810596,
+        75.90622830401476,
+        73.02840363897208,
+        70.15535365004918
+      ]
+    }
+  ],
+  "build": "08636ed7c6db27881bdef0acfe27bf128db14890",
+  "disposition": "buf25 passes observed risk both costs, B1 all MC block sizes; B2 fails MC, balance below matched single-seed. buf50 fails MC both costs. No promotion. No new full buffer runs.",
+  "limitations": "Retrospective seed tape; sampled-equity MC, synthetic M1, no independent OOS. MB default full exclusive retry in progress."
+}
