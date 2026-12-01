@@ -11,7 +11,7 @@ def once(path,old,new):
  path.write_text(x.replace(old,new))
 once(h,'EnableBtc&&p.SymbolName=="BTCUSD"&&p.Label?.StartsWith(BtcEngine.Prefix+"|",StringComparison.Ordinal)==true);','''EnableBtc&&p.SymbolName=="BTCUSD"&&p.Label?.StartsWith(BtcEngine.Prefix+"|",StringComparison.Ordinal)==true
 #if REPLAY
- || V5Variants.Enabled&&p.Label?.StartsWith("RZSEED|",StringComparison.Ordinal)==true&&(p.SymbolName=="EURUSD"||p.SymbolName=="XAUUSD")
+ || V5Variants.Concurrent&&p.Label?.StartsWith("RZSEED|",StringComparison.Ordinal)==true&&(p.SymbolName=="EURUSD"||p.SymbolName=="XAUUSD")
 #endif
  );''')
 # Expose regime from unchanged closed-day evaluator; do not enable risk authority.
@@ -33,15 +33,15 @@ once(s,'foreach(var h in host.History.Where(h=>h.Label.StartsWith("RZSEED|")&&!r
 once(s,'recorded.Add(h.PositionId);record(h);nextEntry=h.ClosingTime.AddMinutes(h.NetProfit<0?60:5);','''recorded.Add(h.PositionId);record(h);nextEntry=h.ClosingTime.AddMinutes(h.NetProfit<0?60:5);
    if(V5Variants.MultiSeed){deadlines.Remove((int)h.PositionId);if(seedModules.Remove(h.PositionId,out int m)){var k=(h.SymbolName,m);cooldown[k]=new[]{nextEntry,cooldown.GetValueOrDefault(k)}.Max();}}''')
 once(s,'if(host.Account.Balance>=Goal&&host.Account.Equity>=Goal){','if(!V5Variants.Regime&&host.Account.Balance>=Goal&&host.Account.Equity>=Goal){')
-once(s,'public void Enter(DateTime at){if(c==null||GrowthEnabled||graduated!=null||halted||Active||host.Positions.Count!=0||at<nextEntry||','''public void Enter(DateTime at,Func<string,bool>? ready=null){if(c==null||GrowthEnabled&&!V5Variants.Regime||graduated!=null||halted||!V5Variants.MultiSeed&&(Active||at<nextEntry)||!V5Variants.Enabled&&host.Positions.Count!=0||''')
+once(s,'public void Enter(DateTime at){if(c==null||GrowthEnabled||graduated!=null||halted||Active||host.Positions.Count!=0||at<nextEntry||','''public void Enter(DateTime at,Func<string,bool>? ready=null){if(c==null||GrowthEnabled&&!V5Variants.Regime||graduated!=null||halted||!V5Variants.MultiSeed&&(Active||at<nextEntry)||!V5Variants.Concurrent&&host.Positions.Count!=0||''')
 once(s,'if(at.Date!=day){day=at.Date;count=0;}if(count>=Days[c.Day])return;','''if(V5Variants.MultiSeed&&host.Account.Balance>=Goal&&host.Account.Equity>=Goal&&(gateDays==null||gateDays.Contains(at.Year*10000+at.Month*100+at.Day))){V5Variants.Draining++;return;}
   if(at.Date!=day){day=at.Date;count=0;}if(!V5Variants.MultiSeed&&count>=Days[c.Day])return;''')
 once(s,'var sym=host.Symbols.GetSymbol(Symbols[p.Symbol]);if(!sym.MarketHours','''var sym=host.Symbols.GetSymbol(Symbols[p.Symbol]);
-   if(V5Variants.Enabled&&(ready==null||!ready(sym.Name))){V5Variants.SeedMissingQuote++;continue;}
+   if(V5Variants.Concurrent&&(ready==null||!ready(sym.Name))){V5Variants.SeedMissingQuote++;continue;}
    if(V5Variants.Regime&&(!V5Variants.Seed(sym.Name,at)||host.Positions.Any(x=>x.SymbolName==sym.Name)))continue;
    if(V5Variants.MultiSeed&&at<cooldown.GetValueOrDefault((sym.Name,p.Trend>>8)))continue;
    if(!sym.MarketHours''')
-once(s,'if(units<sym.VolumeInUnitsMin){unaffordable++;continue;}','''if(V5Variants.Enabled){
+once(s,'if(units<sym.VolumeInUnitsMin){unaffordable++;continue;}','''if(V5Variants.Concurrent){
      double oldRisk=host.GuardOpenRisk(),pendingRisk=host.Engines.Sum(e=>e.PendingRisk),pendingMargin=host.Engines.Sum(e=>e.PendingMargin);
      long lo=0,hi=(long)Math.Floor(units/sym.VolumeInUnitsStep);
      while(lo<hi){long mid=lo+(hi-lo+1)/2;double q=mid*sym.VolumeInUnitsStep;
@@ -56,7 +56,7 @@ once(s,'count++;if(!result.IsSuccessful||result.Position==null){nextEntry=host.S
 once(s,'var pos=result.Position;entries++;','''var pos=result.Position;entries++;
    if(V5Variants.MultiSeed){deadlines[pos.Id]=deadline;seedModules[pos.Id]=p.Trend>>8;int n=host.Positions.Count(x=>x.Label.StartsWith("RZSEED|"));V5Variants.PeakSeedPositions=Math.Max(V5Variants.PeakSeedPositions,n);if(n>1)V5Variants.SeedConcurrentEntries++;}''')
 once(s,'if(actualRisk>reference*risk+1e-8||host.Account.Margin>host.Account.Equity*.5+1e-8||','''if(actualRisk>reference*risk+1e-8||host.Account.Margin>host.Account.Equity*.5+1e-8||
-       V5Variants.Enabled&&(host.GuardOpenRisk()+host.Engines.Sum(e=>e.PendingRisk)>host.SharedRiskBudget(Math.Min(host.Account.Balance,host.Account.Equity))+1e-8||host.Account.Margin+host.Engines.Sum(e=>e.PendingMargin)>host.SharedMarginBudget(Math.Min(host.Account.Balance,host.Account.Equity))+1e-8)||''')
+       V5Variants.Concurrent&&(host.GuardOpenRisk()+host.Engines.Sum(e=>e.PendingRisk)>host.SharedRiskBudget(Math.Min(host.Account.Balance,host.Account.Equity))+1e-8||host.Account.Margin+host.Engines.Sum(e=>e.PendingMargin)>host.SharedMarginBudget(Math.Min(host.Account.Balance,host.Account.Equity))+1e-8)||''')
 once(s,'Manage(host.Server.TimeInUtc);return;','Manage(host.Server.TimeInUtc);if(!V5Variants.MultiSeed||graduated!=null||halted)return;')
 # Track seed throughout each active minute, not only at other strategy signals.
 # Apply to both new variants; old benchmark path unchanged when off.
