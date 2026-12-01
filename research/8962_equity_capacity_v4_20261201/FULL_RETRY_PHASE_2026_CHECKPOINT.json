@@ -1,0 +1,22 @@
+{
+  "status": "NATIVE_FULL_REPLAY_IN_PROGRESS_NOT_TERMINAL",
+  "reference_commit": "2ece9d37c86440d408883c2288c6c4b5511dbea1",
+  "runtime_commit": "d25e7957e7399c9ad44722b072d4ed12cac994cf",
+  "annual_parity_through": 2025,
+  "annual_closing_balances_2023_2025": {
+    "2023": 467717921.42983377,
+    "2024": 861714890.2427611,
+    "2025": 1616516316.2788942
+  },
+  "latest_month": {
+    "date": "2026-03-02",
+    "balance": 1750565748.4640002,
+    "requests": 430379,
+    "positions": 0,
+    "ack": 0
+  },
+  "heap": "0xC0000000",
+  "processor_count": 2,
+  "release": "RESEARCH_ONLY_NO_LIVE_CHANGES",
+  "note": "Interim progress only. Terminal receipt and full MC not yet available."
+}
