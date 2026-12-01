@@ -1,0 +1,36 @@
+{
+  "classification": "ACTUAL_FEED_RESTORATION_AND_NATIVE_REPLAY_STARTED_NOT_TERMINAL",
+  "parent": "32c93a74d2188437c82530dbf5424faf7573e471",
+  "restored": {
+    "XAUUSD": {
+      "rows": 5271503,
+      "sha256": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7"
+    },
+    "EURUSD": {
+      "rows": 5534545,
+      "sha256": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5"
+    },
+    "BTCUSD": {
+      "rows": 4137300,
+      "sha256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    }
+  },
+  "restoration": "Reused raw files; pandas UTC conversion and explicit chunk formatting; verified complete file SHA-256s before atomic publication.",
+  "runtime": "d25e7957e7399c9ad44722b072d4ed12cac994cf",
+  "native_selftest": "PASS (local re-execution including speed marking, V3 and capacity)",
+  "replay": {
+    "case": "V4_FULL_B1_RESUME",
+    "cost": 1,
+    "path": "B",
+    "heap": "0xC0000000",
+    "processor_count": 2,
+    "uncapped": true,
+    "actual_latest_mark": {
+      "date": "2014-07-02",
+      "balance": 129675.53549998021,
+      "requests": 551
+    }
+  },
+  "release": false,
+  "notes": "No terminal receipt from this attempt as of checkpoint. Data remain private; no LIVE changes."
+}
