@@ -1,0 +1,103 @@
+{
+  "status": "ALL_FOUR_REQUESTED_FULL_B1_VARIANTS_TERMINAL_RESEARCH_ONLY",
+  "freeze": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "previous": "4f7c5d7f9c8376f5cd7ea6712ed11704ab47d2f0",
+  "full_B1": {
+    "V51": {
+      "balance": 883305808.2799162,
+      "dd": 61.01887851311667,
+      "margin": 50.974787835418255,
+      "commit": "6120a554a22b053673eaf67ffe3818ed57461268"
+    },
+    "V52": {
+      "balance": 1423509003.1657732,
+      "dd": 79.06291069466084,
+      "margin": 52.529743059371576,
+      "commit": "4c9a5bc5e0f1a16f6edc60311f5455a109a27f0a"
+    },
+    "V53": {
+      "balance": 9856432.458406309,
+      "dd": 61.9562982893597,
+      "margin": 56.490378329135716,
+      "commit": "4e461938e9e51ca58936cfd145a17293ab90c7f1"
+    },
+    "MB": {
+      "balance": 2861786916.862381,
+      "dd": 51.45923224422377,
+      "margin": 54.903515816381024,
+      "baskets": 3872,
+      "baskets_per_month": 21.631284916201118,
+      "orders": 483025,
+      "max_positions": 2069,
+      "peak_seed_positions": 7,
+      "seed_entries": 2782,
+      "concurrent_seed_entries": 987,
+      "seed_budget_blocks": 133,
+      "postfill_budget_closes": 13,
+      "handoff_utc": "2019-06-20T07:15:00Z",
+      "handoff_balance": 954272.9869996859,
+      "cutoff": "2026-11-13T03:00:00Z",
+      "native_exit": 0,
+      "terminal_open": 0,
+      "errors": 0,
+      "ledger_residual": -0.0003447532653808594,
+      "receipt_sha256": "dc583a62b792890b5fbf8c1672d1ee54bcec8c51f76621f72cdd82fc1dbfca13",
+      "comparison_sha256": "9d15413116372af5da3daca2356baca03b00e25e902a6560d13cfbc7d60ec418",
+      "audit_sha256": "7a3bd09672846a06e71eedad7d1a01e48f6415bac9640e3c44acd488cd26ede4",
+      "log_sha256": "22b2471774ea026ca4d36feba2891574cc953892bd8cdeed80534e5545856928",
+      "mc": {
+        "paths": 16000,
+        "blocks": [
+          12,
+          24,
+          48,
+          96
+        ],
+        "p95": [
+          77.09096223546992,
+          77.17453016895044,
+          74.43819412392394,
+          72.55017955169706
+        ],
+        "ge60": [
+          2287,
+          2137,
+          1867,
+          1511
+        ]
+      },
+      "prefix": {
+        "orders": 2616,
+        "baskets": 2616,
+        "equity": 6617,
+        "cash": 5124,
+        "annual": 7,
+        "all_exact": true
+      },
+      "baseline_retention": 0.990538686389228
+    }
+  },
+  "total_terminal": 26,
+  "total_mc_paths": 416000,
+  "full_b1_count": 4,
+  "full_b2_count": 0,
+  "full_cost2_pending": true,
+  "archive": {
+    "name": "RIZAN_V5_VARIANTS_COMPLETE_B1_20261202.zip",
+    "bytes": 86283984,
+    "sha256": "a6932362136024a3d1ae2ca2e02a2f4658363cea7018c2d25b46b29c3e097982",
+    "entries": 300,
+    "zip_integrity_verified": true,
+    "delivery": "chat sandbox download; not uploaded to GitHub"
+  },
+  "limitations": [
+    "The prior session stopped at Oct 2023; no serialized state available, so fresh continuous $100 replay was executed to terminal, no OOM.",
+    "Synthetic M1; retrospective seed admission; no independent OOS, broker capacity or real-tick certification.",
+    "No full B2 runs for four requested variants; paired stress through 2018 only.",
+    "MC sampled-equity bootstrap, not resimulated market paths.",
+    "All challengers rejected for release; target $10B not met. V4 remains untouched."
+  ],
+  "next_research": "Keep original V4 as reference; evaluate growth alpha and risk-aware overlap separately, no automatic promotion.",
+  "live_modified": false,
+  "background_jobs_active": false
+}
