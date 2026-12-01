@@ -1,0 +1,84 @@
+{
+  "classification": "ACTUAL_MB_LEDGER_ATTRIBUTION_2012_2018_EX_POST_NOT_CAUSAL_FILTER",
+  "reference": "VSC matched-clock single-seed B1/B2",
+  "method": "Join by proposal timestamp ticks, symbol and side; classify overlap by positions open at entry, based on actual order ledger. Same-side and opposing categories describe concurrent exposure at entry. USD profit attribution is path- and size-dependent, not standalone incremental strategy return.",
+  "B1": {
+    "matchedFlat": {
+      "n": 1527,
+      "pnl": 1063907.4224998693
+    },
+    "matchedOverlap": {
+      "n": 117,
+      "pnl": 72822.3089999806
+    },
+    "additionalOverlap": {
+      "n": 821,
+      "pnl": -34796.422500115055
+    },
+    "additionalFlat": {
+      "n": 151,
+      "pnl": -90807.15700001386
+    },
+    "sameSymbolAligned": {
+      "n": 404,
+      "pnl": 171633.11999997613
+    },
+    "sameSymbolOpposing": {
+      "n": 325,
+      "pnl": -97381.58550009744
+    },
+    "crossSymbolOnly": {
+      "n": 209,
+      "pnl": -36225.648000013156
+    }
+  },
+  "B2": {
+    "matchedFlat": {
+      "n": 1525,
+      "pnl": 567839.8785002796
+    },
+    "matchedOverlap": {
+      "n": 114,
+      "pnl": 48309.477500016656
+    },
+    "additionalOverlap": {
+      "n": 786,
+      "pnl": -166335.47249984907
+    },
+    "additionalFlat": {
+      "n": 152,
+      "pnl": -77002.61649997304
+    },
+    "sameSymbolAligned": {
+      "n": 380,
+      "pnl": 35214.20700007314
+    },
+    "sameSymbolOpposing": {
+      "n": 318,
+      "pnl": -97310.07299994976
+    },
+    "crossSymbolOnly": {
+      "n": 202,
+      "pnl": -55930.12899995582
+    }
+  },
+  "disposition": "Research hypothesis: test smaller incremental risk and directional conflict gates independently; never use future matched-single outcome as live admission. Do not promote.",
+  "r3": {
+    "commit": "08636ed7c6db27881bdef0acfe27bf128db14890",
+    "run": 46671751603,
+    "artifact": 15500482643,
+    "sha256": "91626f8eddaedd67b0ed9b3d1de4f2d6c1838875447a89129aad533c1421c7c3",
+    "configurations": [
+      {
+        "overlap_risk": 0.25,
+        "overlap_margin": 0.43
+      },
+      {
+        "overlap_risk": 0.5,
+        "overlap_margin": 0.45
+      }
+    ],
+    "status": "compiled; historical tests pending at this checkpoint"
+  },
+  "live_modified": false
+}
