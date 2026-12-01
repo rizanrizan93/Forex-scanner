@@ -1,0 +1,41 @@
+{
+  "status": "ACTUAL_FULL_V53_B1_TERMINAL",
+  "cutoff": "2026-11-13T03:00:00Z",
+  "balance": 9856432.458406309,
+  "dd": 61.9562982893597,
+  "margin": 56.490378329135716,
+  "baskets": 1171,
+  "orders": 11685,
+  "max_positions": 521,
+  "receipt_sha256": "6b85be5a50cf1794bc518794c40e2ebf3ab59c725c1153036105eaa3ff076627",
+  "mc": {
+    "paths": 16000,
+    "p95": [
+      85.8689669029812,
+      85.93424771073228,
+      85.29650079187662,
+      84.40462029457656
+    ],
+    "ge60": [
+      3398,
+      3452,
+      3486,
+      3365
+    ]
+  },
+  "regime_telemetry": {
+    "growth_allowed": 920,
+    "growth_blocked": 1460,
+    "seed_blocked": 1235
+  },
+  "prefix_parity": {
+    "orders": 920,
+    "baskets": 641,
+    "equity_marks": 2810,
+    "cash": 1558,
+    "regime_decisions": 2350,
+    "annual_exact": true,
+    "all_exact": true
+  },
+  "note": "No calendar gate; growth directional regime allowed per symbol, seed in range/unknown/stress. Selected diagnostic gate not optimal. Synthetic M1, retrospective seed. Risk and growth rejection. MB parallel OOM exit137 at July2015; exclusive retry started after V53 terminal."
+}
