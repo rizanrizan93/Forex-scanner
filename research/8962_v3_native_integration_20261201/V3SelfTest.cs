@@ -83,7 +83,7 @@ static class V3SelfTest{
         V3NativeAudit.Observe(start.AddDays(1),80);
         V3NativeAudit.Finish();
         string[] full=ReadRows(file,start.AddDays(179));
-        Check(full.Length==180&&full.Any(x=>x.Contains("\\\"ActiveShadow\\\":\\\"TARGET_UP\\\"")),"native audit emits and switches shadow");
+        Check(full.Length==180&&full.Any(x=>{using var q=JsonDocument.Parse(x);return q.RootElement.GetProperty("ActiveShadow").GetString()=="TARGET_UP";}),"native audit emits and switches shadow");
         using(var eq=JsonDocument.Parse(File.ReadAllText(Path.Combine(dir,"v3_equity_audit.json")))){
             var row=eq.RootElement[1];
             Check(Math.Abs(row.GetProperty("ObservedDD").GetDouble()-1d/3)<1e-12&&row.GetProperty("HypotheticalState").GetString()=="Paused","observed peak aligns crisis audit");
