@@ -1,0 +1,37 @@
+{
+  "classification": "SIMULATOR_ONLY_CAPACITY_DIAGNOSTIC",
+  "cutoff": "2020-12-31T21:59:00Z",
+  "max_simultaneous_positions": 656,
+  "max_gross_entry_notional_usd": 1440244510.5227113,
+  "minimum_margin_level_pct": 205.17694125788557,
+  "stopout_implemented": false,
+  "max_filled_entry_close_rolling_24h": 1655,
+  "symbols": {
+    "XAUUSD": {
+      "orders": 11998,
+      "min_units": 1,
+      "median_units": 1800,
+      "max_units": 1900,
+      "netted_peak_gross_units_lower_bound": 593197
+    },
+    "EURUSD": {
+      "orders": 6143,
+      "min_units": 1000,
+      "median_units": 1800000,
+      "max_units": 1900000,
+      "netted_peak_gross_units_lower_bound": 1049400000
+    },
+    "BTCUSD": {
+      "orders": 540,
+      "min_units": 0.01,
+      "median_units": 90,
+      "max_units": 90,
+      "netted_peak_gross_units_lower_bound": 2445.21
+    }
+  },
+  "notes": [
+    "Gross entry notional is simulator diagnostic, not executable broker liquidity.",
+    "Netting equal timestamps can underestimate peak exposure.",
+    "Account contract, total broker activity including amendments, aggregate symbol caps and dynamic leverage remain unverified."
+  ]
+}
