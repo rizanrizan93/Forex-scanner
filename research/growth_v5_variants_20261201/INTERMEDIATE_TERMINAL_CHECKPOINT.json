@@ -1,0 +1,50 @@
+{
+  "status": "REQUESTED_V5_VARIANTS_RESEARCH_INTERMEDIATE",
+  "freeze": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "full_B1": {
+    "V51": {
+      "balance": 883305808.2799162,
+      "dd": 61.01887851311667,
+      "margin": 50.974787835418255,
+      "receipt_commit": "6120a554a22b053673eaf67ffe3818ed57461268"
+    },
+    "V52": {
+      "balance": 1423509003.1657732,
+      "dd": 79.06291069466084,
+      "margin": 52.529743059371576,
+      "receipt_commit": "4c9a5bc5e0f1a16f6edc60311f5455a109a27f0a"
+    },
+    "V53": {
+      "balance": 9856432.458406309,
+      "dd": 61.9562982893597,
+      "margin": 56.490378329135716,
+      "receipt_commit": "4e461938e9e51ca58936cfd145a17293ab90c7f1"
+    }
+  },
+  "bounded_commit": "c1e3521080a93124fb850fddbb914d6846d23605",
+  "threshold_commit": "a0ae4aba5afcdbbea65ff630f1704428a75b5bea",
+  "buffer_commit": "a44f137653890c357d12e5509195523de5a54e48",
+  "actual_terminal_count": 25,
+  "mc_paths": 400000,
+  "MB_full": {
+    "state": "IN_PROGRESS_CURRENT_SESSION_NOT_TERMINAL",
+    "parallel_attempt_exit": 137,
+    "exclusive_retry_mark": {
+      "date": "2022-05-02",
+      "balance": 100144254.35058895,
+      "requests": 58784,
+      "positions": 0,
+      "ack": 0
+    }
+  },
+  "archive": {
+    "name": "RIZAN_V5_VARIANTS_TERMINAL_CHECKPOINT_20261201.zip",
+    "bytes": 63601650,
+    "sha256": "76033af5b25204af8c713a41329ded230aa52f871cf75cb954e5734adeafd876",
+    "entries": 285,
+    "verified_zip": true,
+    "full_MB_not_in_archive": true
+  },
+  "no_live_changes": true,
+  "release": false
+}
