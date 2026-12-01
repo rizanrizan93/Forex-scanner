@@ -1,0 +1,233 @@
+{
+  "classification": "12_ACTUAL_NATIVE_STARTUP_TERMINALS",
+  "initial_usd_each_independent_window": 100,
+  "continuous_wallet_within_each": true,
+  "seed_handoffs": 0,
+  "seed_gate_blocks": 0,
+  "mc_paths": 192000,
+  "mc_blocks": [
+    12,
+    24,
+    48,
+    96
+  ],
+  "cutoffs": {
+    "2021": "2021-12-31T21:59:00Z",
+    "2023": "2023-12-29T21:58:00Z",
+    "2025": "2025-12-31T21:58:00Z"
+  },
+  "results": [
+    {
+      "case_id": "START_2019_2021_B1",
+      "balance": 68.75489999989946,
+      "dd": 57.426963808420815,
+      "margin": 43.75185598047567,
+      "baskets": 273,
+      "btc_baskets": 0,
+      "peak_equity": 159.6306999999327,
+      "first_1000": null,
+      "receipt_sha256": "09eebc1b5aa2ede4ee928dd348dbe3fe144f93b6f609ff68e01a8f6ca9b434f6",
+      "mc_p95": [
+        76.500703464,
+        76.696873457,
+        78.323119063,
+        78.886128456
+      ]
+    },
+    {
+      "case_id": "START_2019_2021_B2",
+      "balance": 61.214850000051875,
+      "dd": 47.425776247841355,
+      "margin": 32.83906441758897,
+      "baskets": 201,
+      "btc_baskets": 0,
+      "peak_equity": 114.6751000000042,
+      "first_1000": null,
+      "receipt_sha256": "8bc815dac40e61ff06b826c223839aab7c9ac596b0350f80cdca2ba280974425",
+      "mc_p95": [
+        72.976368869,
+        73.487959288,
+        74.33118768,
+        75.797404851
+      ]
+    },
+    {
+      "case_id": "START_2021_2023_B1",
+      "balance": 57.368499999968805,
+      "dd": 46.77608996608284,
+      "margin": 36.367049266099386,
+      "baskets": 105,
+      "btc_baskets": 0,
+      "peak_equity": 104.7719999999997,
+      "first_1000": null,
+      "receipt_sha256": "399840d23e57b3c1be990ca97d4343c46386d98bc0a5161beb9802bb7b0af66d",
+      "mc_p95": [
+        66.389941342,
+        66.034244241,
+        64.281964647,
+        63.096811862
+      ]
+    },
+    {
+      "case_id": "START_2021_2023_B2",
+      "balance": 56.5305000000233,
+      "dd": 46.33621917181829,
+      "margin": 28.29102863845027,
+      "baskets": 130,
+      "btc_baskets": 0,
+      "peak_equity": 104.65200000000016,
+      "first_1000": null,
+      "receipt_sha256": "8c1233d32399297952cf4b6cdc85b64f7464856bd956ffe9426032d7df7116a2",
+      "mc_p95": [
+        70.752769103,
+        69.817636131,
+        68.510659098,
+        66.590181676
+      ]
+    },
+    {
+      "case_id": "START_2023_2025_B1",
+      "balance": 108.61794999978774,
+      "dd": 44.22147977659681,
+      "margin": 40.82333271831722,
+      "baskets": 454,
+      "btc_baskets": 0,
+      "peak_equity": 166.097449999876,
+      "first_1000": null,
+      "receipt_sha256": "291e5a09226d4081a72a7f40abaf88296a92f258ccce8ef1a39f23f3d3e54845",
+      "mc_p95": [
+        80.789118409,
+        80.021825455,
+        79.969963043,
+        76.291814371
+      ]
+    },
+    {
+      "case_id": "START_2023_2025_B2",
+      "balance": 54.505300000019304,
+      "dd": 45.49906007517473,
+      "margin": 27.69587831657474,
+      "baskets": 138,
+      "btc_baskets": 0,
+      "peak_equity": 99.35800000000006,
+      "first_1000": null,
+      "receipt_sha256": "d1e05276cc4b8fdae1bc044cf4ebac187e239d5dbbcd5902754f9d76dfd8cbff",
+      "mc_p95": [
+        71.765332001,
+        71.431263489,
+        69.19073917,
+        68.410204831
+      ]
+    },
+    {
+      "case_id": "START_GROWTH_2019_2021_B1",
+      "balance": 281203.7817549949,
+      "dd": 57.058535497481564,
+      "margin": 54.125586908359686,
+      "baskets": 419,
+      "btc_baskets": 71,
+      "peak_equity": 496064.503285098,
+      "first_1000": "2019-04-03T20:22:10Z",
+      "receipt_sha256": "2838314325c53a551e17e52f95bde97db4f77d2af7f9fb52d5e4f86946e876a3",
+      "mc_p95": [
+        81.822817052,
+        81.260720034,
+        79.151971741,
+        75.474124312
+      ]
+    },
+    {
+      "case_id": "START_GROWTH_2019_2021_B2",
+      "balance": 90667.39723716107,
+      "dd": 58.199584203315254,
+      "margin": 51.86165157425695,
+      "baskets": 418,
+      "btc_baskets": 71,
+      "peak_equity": 163407.0547138757,
+      "first_1000": "2019-04-03T20:22:11Z",
+      "receipt_sha256": "8d5d73adaf5debf4234d4f4fb7aa6014eba1e84fd479d0ef9ccb1291bc99ceee",
+      "mc_p95": [
+        83.39943711,
+        83.449014955,
+        81.204926554,
+        79.295018427
+      ]
+    },
+    {
+      "case_id": "START_GROWTH_2021_2023_B1",
+      "balance": 10451.403434719743,
+      "dd": 63.0656218327563,
+      "margin": 53.35000457248045,
+      "baskets": 178,
+      "btc_baskets": 35,
+      "peak_equity": 12125.784361352908,
+      "first_1000": "2023-01-13T21:30:00Z",
+      "receipt_sha256": "7c9c279735802ffe434a9b04664f0f4aad6270d345dd4b299c5cf2b3b5c5d9e4",
+      "mc_p95": [
+        69.830926573,
+        66.994741691,
+        69.839398318,
+        69.878354751
+      ]
+    },
+    {
+      "case_id": "START_GROWTH_2021_2023_B2",
+      "balance": 4981.73684671037,
+      "dd": 64.77162132077841,
+      "margin": 51.586563975876444,
+      "baskets": 169,
+      "btc_baskets": 34,
+      "peak_equity": 5797.732526035708,
+      "first_1000": "2023-02-03T14:15:00Z",
+      "receipt_sha256": "db957c9ff9007f9f5a7320e18e8ad71d0a966189fcc23d614da2ddd919e175ad",
+      "mc_p95": [
+        74.098357324,
+        69.499923738,
+        72.73457508,
+        72.459686945
+      ]
+    },
+    {
+      "case_id": "START_GROWTH_2023_2025_B1",
+      "balance": 367976.46010113263,
+      "dd": 62.17348619388282,
+      "margin": 54.53400137799995,
+      "baskets": 372,
+      "btc_baskets": 73,
+      "peak_equity": 486062.222280105,
+      "first_1000": "2024-01-02T04:00:01Z",
+      "receipt_sha256": "d5a00dc78d4b03915220614640adad77afe4f8114376351333dd3bdbc3cecbd2",
+      "mc_p95": [
+        79.68005323,
+        80.365485487,
+        80.947986164,
+        79.858913394
+      ]
+    },
+    {
+      "case_id": "START_GROWTH_2023_2025_B2",
+      "balance": 2378.637477144743,
+      "dd": 58.574693695886815,
+      "margin": 54.503120918705726,
+      "baskets": 224,
+      "btc_baskets": 44,
+      "peak_equity": 3307.858503460623,
+      "first_1000": "2025-05-09T21:30:00Z",
+      "receipt_sha256": "c0ef358a075bf861af045c8c5a2c5d340f8f20dba42276608b4222e7b2e52780",
+      "mc_p95": [
+        81.55928303,
+        84.240330852,
+        86.77168092,
+        86.585448504
+      ]
+    }
+  ],
+  "audit_sha256": "52b30e86247ec38cc450a8275a1d50571cdf46ab6ac143357f5249aecb57ea48",
+  "decision": "No promotion. Seed+D1_756 never reaches capital floor; growth-only higher terminal balances all three pairs but observed margin breaches and all MC P95 fail. Startup choice must be separate from market regime; don't gate EUR/BTC on XAU.",
+  "limitations": [
+    "Synthetic M1, inherited signal tapes/admissions; no independent OOS. MC sampled equity not market resimulation.",
+    "No calendar-year switching rule inferred. Historical restart tests do not establish actual 2027 returns.",
+    "No changes to frozen core or LIVE."
+  ],
+  "next": "Isolate risk allocation and entry margin reserve."
+}
