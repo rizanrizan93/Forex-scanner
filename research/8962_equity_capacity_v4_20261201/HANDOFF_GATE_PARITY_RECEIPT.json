@@ -1,0 +1,23 @@
+{
+  "status": "COMPILED_NATIVE_D1_GATE_EXACT_HISTORICAL_PARITY",
+  "source_reference": "99f79dd58f46392f4ccde11fb423085eec986d27/research/8962_growth_core_integration_20261201/verify_gate.py",
+  "build_commit": "a894980e061fc77a91d0290252ad1a3bbb2e0038",
+  "run": 46634916659,
+  "artifact": {
+    "id": 15481630711,
+    "sha256": "681d594a40ce77e00d18fb982dc68e6099bde4ed9c7c9e3e64ad3092121bf6ff"
+  },
+  "local_executed_daily_bars": 4670,
+  "local_output_allowed_days": 815,
+  "output_sha256": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156",
+  "frozen_gate_sha256": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156",
+  "exact_byte_match": true,
+  "prefix_tests": 12,
+  "synthetic_prefix_tests": 5,
+  "unfinished_bar_rejection": true,
+  "notes": [
+    "Standalone C# causal handoff kernel. Not yet installed in production cBot or order-authority replay.",
+    "Reproduced original daily aggregation including final partial UTC day; a live caller must only submit completed D1 bars and must not authorize before AvailableUtc.",
+    "Gate parity does not validate retrospective seed admission vectors or the final adaptive trading strategy."
+  ]
+}
