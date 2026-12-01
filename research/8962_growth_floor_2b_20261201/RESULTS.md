@@ -6,11 +6,10 @@ RESEARCH ONLY. Parent adaptive-capacity commit e23fa9761c2f52ecafe55a49edb057d00
 After seeing previous results, use stricter retention thresholds on development only; this is iterative research with previously reused holdout, not independent OOS.
 | minimum dev retention | eligible tuples | proxy ending USD | historical daily DD % | worst 11-year DD P95 % | worst simulated DD>=60% |
 |---|---:|---:|---:|---:|---:|
-|85%|17480*|2201520162.2832155|42.98058969922853|55.020985360866746|0.2|
+|85%|19195|2201520162.2832155|42.98058969922853|55.020985360866746|0.2|
 |90%|12980|2377000560.3495307|45.760178643046224|55.115400424654794|0|
 |95%|5300|2537077552.978842|47.280198948512734|55.73369710873401|0.2|
 |98%|1785|2703591603.8966722|49.35106110524614|57.30162252270408|0.2|
-*Use retention_results.json in archive as authoritative count for 85% row; report rounded comparison is not the receipt.
 Parameters [window days, normalized 30d shadow threshold, DD trigger, shadow risk scale, DD risk scale, hard stop]:
 85% [14,-.05,.15,.75,1,.5]; 90% [14,-.05,.30,.85,.95,.5]; 95% [14,-.05,.15,.9,1,.5]; 98% [14,-.08,.15,.95,1,.5].
 50 prefix endpoint tests passed, including truncated equity and DD equality for all 10 selected policies. 4500 paired underlying 4015-day stress paths (500 per combination of 30/90/180-day block and resample/edge decay/clustered shocks), 31500 initial and 18000 additional policy evaluations, total 49500; second experiment reuses same paired paths, not independent paths. Worst simulated baseline DD P95 99.99333772134464%. All four stricter retention candidates hard stop in 100% of paths in at least one scenario; worst median terminal multiples roughly .56–.57. Protection depends on stopping, not proven recovery. No forecast, actual future probability, independent OOS, actual native trade/margin effects or intraday DD inferred.
