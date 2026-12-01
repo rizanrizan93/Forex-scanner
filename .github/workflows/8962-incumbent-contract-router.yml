@@ -48,3 +48,5 @@ jobs:
           path: ${{ runner.temp }}/build
           retention-days: 7
           if-no-files-found: error
+
+# Rebuild with flat-only deferral guard.
