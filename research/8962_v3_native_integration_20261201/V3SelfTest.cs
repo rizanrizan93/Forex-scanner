@@ -41,7 +41,8 @@ static class V3SelfTest{
     var caps=new Dictionary<string,double>{{"USD",.007}};var used=new Dictionary<string,double>{{"USD",.004}};var empty=new Dictionary<string,double>();
     var alloc=Allocator.Allocate(cand,.015,.006,caps,.004,used,empty,8,1,.35);
     Check(alloc.Length==1&&alloc[0].Id=="XAU"&&Math.Abs(alloc[0].Risk-.003)<1e-12,"risk budget");
-    Check(Allocator.Allocate(cand,.015,.006,caps,0,empty,empty,10,0,0).Length==0,"cap10");
+    Check(Allocator.Allocate(cand,.015,.006,caps,0,empty,empty,10,0,0,maxPositions:10).Length==0,"explicit broker cap fixture");
+    Check(Allocator.Allocate(cand,.015,.006,caps,0,empty,empty,2069,0,0).Length>0,"no artificial position cap");
     var c=new CrisisRecovery(recoveryDays:3);long day=0;
     CrisisDecision Obs(double e)=>c.Observe(++day,e,true,false,.02,true,true,true);
     Check(Obs(100).Mode==CrisisMode.Normal&&Obs(65).Mode==CrisisMode.Paused,"crisis");
