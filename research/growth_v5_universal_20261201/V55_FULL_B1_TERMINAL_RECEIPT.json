@@ -1,0 +1,76 @@
+{
+  "status": "V5_5_R2_FULL_B1_TERMINAL_REJECT",
+  "reference": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "build": "bc37f44dfa1be11154550bb0fb99cc950d467c77",
+  "cutoff": "2026-11-13T03:00:00Z",
+  "balance": 16350472.155932847,
+  "initial": 100,
+  "floating_dd_pct": 53.28521448627033,
+  "margin_pct": 50.99527543123566,
+  "pf": 1.3693675941297079,
+  "baskets": 3517,
+  "orders": 14036,
+  "max_positions": 334,
+  "ledger_residual": -1.210719347000122e-7,
+  "receipt_sha256": "4019420ee36708c7ad5b03317e481135b5bc59b790b1a5f14a6ee9bc3329d61a",
+  "sidecar_sha256": "f271146de0b1761b6498afb1a47b91c392941d4e44b2ce94f73cb13a2fbe1b98",
+  "mc": {
+    "paths": 16000,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      65.75051604883123,
+      63.716728248050295,
+      60.896139638262945,
+      59.528596928415155
+    ],
+    "breach60": [
+      480,
+      381,
+      254,
+      184
+    ],
+    "equity_marks": 15397
+  },
+  "family": {
+    "seed_xau": {
+      "baskets": 1222,
+      "pnl": 1373352.17100015
+    },
+    "seed_eur": {
+      "baskets": 2057,
+      "pnl": 526517.1094993316
+    },
+    "growth_eur": {
+      "baskets": 72,
+      "pnl": 2806214.421261125
+    },
+    "growth_xau": {
+      "baskets": 82,
+      "pnl": 6320684.32426126
+    },
+    "growth_btc": {
+      "baskets": 84,
+      "pnl": 5323604.129910865
+    }
+  },
+  "actual_rotation": {
+    "mixed_family_minutes": 18436,
+    "seed_overlap_entries": 90,
+    "shadow_blocks": 1972,
+    "rotation_blocks": 390,
+    "explorations": 128,
+    "normalized_settlements": 3517,
+    "missing_references": 0
+  },
+  "limitations": [
+    "Observed margin exceeds 50%, P95 sampled-equity MC fails three block sizes, terminal below 2.889B benchmark.",
+    "Early seed retrospective admission, no independent OOS, synthetic M1 not broker ticks.",
+    "Shadow independent single-position approximation not full layered basket edge; rotation normalized realized return not complete optimal selection.",
+    "No production promotion or LIVE changes."
+  ]
+}
