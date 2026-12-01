@@ -1,0 +1,27 @@
+{
+  "classification": "C_SHARP_COMPILED_NATIVE_AUDIT_SELFTEST_PASS",
+  "preserved_freeze": "2ece9d37c86440d408883c2288c6c4b5511dbea1",
+  "previous_checkpoint": "763d28138363f287b1b7f3aafce706784dbe1f59",
+  "build_commit": "88a0ac1b28bd6227922f4bdfe9f07a3a47a48244",
+  "workflow_run": 46613248475,
+  "job": 142523579993,
+  "artifact": {
+    "id": 15469078648,
+    "bytes": 33739952,
+    "sha256": "013763b607284080a7714c1f84136c3d2e8fe39e23541ad1028f7640672ab3ac",
+    "expires": "2026-12-08T09:07:07Z"
+  },
+  "selftests": [
+    "PASS native early sizing: completed basket causality, symbol separation, threshold, reset, neutral default",
+    "PASS growth brain future-closed evidence exclusion, edge decay and bounded allocation",
+    "PASS V3 eight-kernel C# deterministic fixture (not financial replay)"
+  ],
+  "actual_financial_replay": false,
+  "execution_authority": false,
+  "limitations": [
+    "V3 audit only; no trading decisions depend on it",
+    "Three contract variants of incumbent cached tape, not all raw strategy families",
+    "Build successful with existing nullable and unused-field warnings",
+    "Historical parity not executed; no new balance claims"
+  ]
+}
