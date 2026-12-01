@@ -29,7 +29,7 @@ jobs:
           def unpack(path):
               records={}
               for m in re.finditer(r'^FILE (\S+) ([a-f0-9]{64})\n([\s\S]*?)\nEND$',path.read_text(),re.M):
-                  raw=base64.b64decode(m[3],validate=True)
+                  raw=base64.b64decode(''.join(m[3].split()),validate=True)
                   assert hashlib.sha256(raw).hexdigest()==m[2],m[1]
                   records[m[1]]=raw
               return records
