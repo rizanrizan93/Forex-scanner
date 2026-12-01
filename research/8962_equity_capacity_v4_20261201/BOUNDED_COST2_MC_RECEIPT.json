@@ -1,0 +1,46 @@
+{
+  "classification": "COMPLETED_BOUNDED_NATIVE_COST2_2012_2020_NOT_FULL_2026",
+  "cutoff": "2020-12-31T21:59:00Z",
+  "receipt_sha256": "a174b5675fbef2f01bb3e19436aaa2982b6cdb3588da849e668a5a9390009dd0",
+  "initial": 100,
+  "ending_balance": 8171010.353622917,
+  "floating_dd_pct": 58.893400931121555,
+  "closed_dd_pct": 55.787955613999415,
+  "max_margin_pct": 49.5491016400921,
+  "baskets": 2001,
+  "orders": 9132,
+  "pf": 1.3177126073373955,
+  "ledger_residual": 4.209578037261963e-7,
+  "errors": 0,
+  "terminal_open": 0,
+  "equity_points": 8670,
+  "mc": {
+    "paths_per_block": 4000,
+    "seed": 20261201,
+    "block_samples": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "dd_p95_pct": [
+      72.57891159599464,
+      71.7813038073242,
+      67.78004069574499,
+      64.57910816085678
+    ],
+    "dd_ge60_count": [
+      1275,
+      1142,
+      782,
+      481
+    ]
+  },
+  "paired_B1_receipt_commit": "e86ed013a69bd6a27a5aaead0a08f2b70ed7e385",
+  "total_new_paired_bootstrap_paths": 32000,
+  "limitations": [
+    "Cost multiplier 2 in native simulator; not actual broker fees or dynamic leverage certification.",
+    "Completed 2012–2020 only; not a full fresh 2026 result.",
+    "Sampled-equity bootstrap, not rerun price path or calibrated forecast."
+  ]
+}
