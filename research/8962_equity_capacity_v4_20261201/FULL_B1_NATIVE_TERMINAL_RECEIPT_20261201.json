@@ -1,0 +1,59 @@
+{
+  "status": "FULL_B1_NATIVE_TERMINAL_EXACT_BYTE_PARITY",
+  "reference_commit": "2ece9d37c86440d408883c2288c6c4b5511dbea1",
+  "runtime_commit": "d25e7957e7399c9ad44722b072d4ed12cac994cf",
+  "runtime_artifact": 15477320101,
+  "input_checkpoint": "f3055b16677a4ae72a17c6c1f7ff494a3edbb63c",
+  "case": "V4_FULL_B1_RESUME",
+  "cutoff": "2026-11-13T03:00:00Z",
+  "exit_code": 0,
+  "initial": 100,
+  "ending_balance": 2889121804.3127027,
+  "floating_dd_pct": 51.939758844627946,
+  "closed_dd_pct": 46.58753906644403,
+  "margin_pct": 48.73842030538444,
+  "pf": 1.9314165647619312,
+  "baskets": 2846,
+  "baskets_per_touched_month": 15.899441340782124,
+  "orders": 492013,
+  "max_positions": 2069,
+  "errors": 0,
+  "terminal_open": 0,
+  "ledger_residual": -0.0003113746643066406,
+  "receipt_sha256": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135",
+  "reference_receipt_sha256": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135",
+  "exact_byte_parity": true,
+  "terminal_audit_sha256": "2f9168e8d2dc5159c65ea7edf5770782a08fda48436c627296744d2c9e54ab66",
+  "native_log_sha256": "fe29db6af5bf176a770b646ae45e0f17c9805f298e2d8a48b75ee64aa180fe37",
+  "mc": {
+    "equity_marks": 16778,
+    "paths_per_block": 4000,
+    "seed": 20261201,
+    "block_samples": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "dd_p95_pct": [
+      68.33519663828672,
+      67.59259975518016,
+      65.61344520090739,
+      62.84494766902946
+    ],
+    "dd_ge60_count": [
+      824,
+      762,
+      575,
+      358
+    ]
+  },
+  "observed_risk_pass": true,
+  "mc_p95_risk_pass": false,
+  "live_release": false,
+  "limitations": [
+    "Synthetic M1 and retrospective Phase A admission; exact parity is reproducibility, not prospective causality.",
+    "Actual broker capacity, real ticks, stopout and independent OOS not certified.",
+    "Fresh B1 completed; archived B2 is separate. No final trading cBot authorization."
+  ]
+}
