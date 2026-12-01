@@ -1,0 +1,105 @@
+{
+  "status": "P0_P1_SHADOW_SCREEN_AND_NATIVE_ABLATION_TERMINAL_RESEARCH_ONLY",
+  "freeze": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "benchmark": {
+    "ending": 2889121804.3127027,
+    "receipt_sha256": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135"
+  },
+  "handoff": {
+    "frozen_gate_sha256": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156",
+    "historical_gate_days": 815,
+    "tradable_days": 677,
+    "actual_handoff": "2019-06-20T07:15:00Z",
+    "capital_floor": 5000,
+    "bearish_synthetic_no_gate": 367,
+    "paths_per_regime": 400,
+    "total_synthetic_paths": 2000,
+    "conditional_warm_wait_days": {
+      "2012": 2727,
+      "2016": 1266,
+      "2019": 170,
+      "2020": 5,
+      "2021": 853,
+      "2022": 488,
+      "2024": 1,
+      "2025": 26
+    },
+    "long_closed_period": {
+      "start": "2020-09-11",
+      "end": "2023-05-03",
+      "calendar_days": 965
+    },
+    "gate_only": true
+  },
+  "asset_readiness": {
+    "paired_shadow_only": true,
+    "strict_prior_close": true,
+    "lookback": 24,
+    "min_pairs": 12,
+    "max_age_days": 365,
+    "prefix_tests": 6,
+    "first_eligible": {
+      "EUR_buy": "2014-07-03",
+      "EUR_sell": "2022-07-27",
+      "XAU_buy": "2013-01-16",
+      "XAU_sell": "2013-06-28",
+      "BTC_buy": "2019-06-22",
+      "BTC_sell": "2022-10-14"
+    },
+    "any_ready_days": 2979,
+    "total_calendar_days": 5431
+  },
+  "exit_alpha": {
+    "configurations": 1053,
+    "signal_cost_evaluations": 500796,
+    "eligible_dev": 53,
+    "later_positive": 0
+  },
+  "bear_walkforward": {
+    "configurations": 54,
+    "signal_cost_evaluations": 48906,
+    "regime": "EMA60 below EMA200, slow declining, persistent 20/30 observations",
+    "outcome": "NO_POSITIVE_LATER_WALKFORWARD_CANDIDATE"
+  },
+  "ablation": {
+    "cutoff": "2020-12-31T21:59:00Z",
+    "B1": {
+      "balance": 19915594.0269151,
+      "dd": 51.6180957442974,
+      "margin": 48.73842030538444,
+      "sha256": "7d3187360227e1aa765795fd5a321a323ddd14a5737202d04242c9bafb1b9ad0",
+      "mc_p95": [
+        66.58743413774702,
+        65.3407480695277,
+        63.56306311819667,
+        60.10687389897866
+      ]
+    },
+    "B2": {
+      "balance": 7508347.122705628,
+      "dd": 59.824751182693205,
+      "margin": 49.5491016400921,
+      "sha256": "f931763a29d3c1cf5057449b8dae93870a5b344b8b8a204b66ca5bd1c7d872c9",
+      "mc_p95": [
+        71.78155176583253,
+        70.93693899386876,
+        67.90742179921706,
+        64.63987233588256
+      ]
+    },
+    "disposition": "REJECT removing BTC compression; both costs lower than incumbent"
+  },
+  "local_file_hashes": {
+    "HANDOFF_GATE_AUDIT.json": "1b08ca67cc1c0e424c424f2d1218bda373314820f5f64fc5a2571b62d06679ef",
+    "ASSET_READINESS_AUDIT.json": "630c30c4fcbb393da1bf306a4314a407d4b2391042d0fb8ba8b2364397544b18",
+    "P0_P1_EXIT_ALPHA_SCREEN.json": "e839fe1401298f408540cd737c53501ab8b6c9a0e16c47ba7307007d8e758164",
+    "BEAR_WALKFORWARD_AUDIT.json": "bcf0db0b56eec8a332fa651db91ed1bae2cad89c887ad56178d2a11b8562c9ea"
+  },
+  "limitations": [
+    "Historical tape/model selection, not independent OOS.",
+    "D1 stress and per-asset readiness not financial simulations.",
+    "Ablation bounded native synthetic M1; MC sampled equity.",
+    "No LIVE changes; preserve all incumbent modules."
+  ],
+  "next": "Actual separate $100 native restart windows with BTC present; compare seed+D1_756 and growth-only; test reduced per-asset risk allocation separately."
+}
