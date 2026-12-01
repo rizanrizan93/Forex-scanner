@@ -1,0 +1,20 @@
+{
+  "classification": "EXACT_BYTE_PARITY_ORIGINAL_PHASEB_SHADOW_ROUTER_DECISION_ARRAYS",
+  "reference_commit": "2ece9d37c86440d408883c2288c6c4b5511dbea1",
+  "reference_path": "research/8962_incumbent_intelligence_20261201/FULL_B1_COMPLETE_20261201.md",
+  "method": "Extract raw serialized JSON decision array bytes from actual online native port outputs without reparsing or reserializing; SHA-256 equality to archived benchmark decision digests.",
+  "xau": {
+    "records": 753,
+    "selected": 272,
+    "sha256": "2dfb9374079defe5fd8c217e2cddc0827c12662aead0425aa1dac89589f79987",
+    "exact": true
+  },
+  "btc": {
+    "records": 69,
+    "selected": 45,
+    "sha256": "a27cfff49396c840525ab8379dce06dd037708d43e93703df0f1b6cf9a55f0d9",
+    "exact": true,
+    "limitation": "Uses archived unchanged incumbent/break40 collision reference; live incumbent generation still required."
+  },
+  "scope": "Signal/admission port parity, not full prospective trading execution certification. Supersedes earlier XAU count-only parity statement."
+}
