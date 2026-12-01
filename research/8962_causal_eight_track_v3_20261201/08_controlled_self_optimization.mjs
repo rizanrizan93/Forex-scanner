@@ -3,7 +3,7 @@ export function ControlledOptimizer({candidateId,incumbentId,registeredAt,minimu
  if(typeof candidateId!=="string"||!candidateId||typeof incumbentId!=="string"||!incumbentId||candidateId===incumbentId||!Number.isSafeInteger(registeredAt)||!Number.isInteger(minimumBlocks)||minimumBlocks<2||![minImprovement,z,maxCandidateDD,maxStressDD].every(Number.isFinite)||z<0||!(maxCandidateDD>0&&maxCandidateDD<1&&maxStressDD>0&&maxStressDD<1))throw Error("config");
  let last=registeredAt,rows=[],closed=false,verdict=null;
  return {record({start,end,availableTime,candidate,incumbent,candidateStress,incumbentStress}){
- if(closed||!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||!Number.isSafeInteger(availableTime)||start<last||end<=start||availableTime<end||[candidate,incumbent,candidateStress,incumbentStress].some(v=>!Number.isFinite(v)||v<=-1)||candidateStress>candidate||incumbentStress>incumbent)throw Error("invalid forward block");
+ if(closed||rows.length>=minimumBlocks||!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||!Number.isSafeInteger(availableTime)||start<last||end<=start||availableTime<end||[candidate,incumbent,candidateStress,incumbentStress].some(v=>!Number.isFinite(v)||v<=-1)||candidateStress>candidate||incumbentStress>incumbent)throw Error("invalid forward block");
  last=availableTime;rows.push({candidate,incumbent,candidateStress,incumbentStress});
  },finalize({time,flat,noPending,independentOOS,capacityVerified}){
  if(closed)return {...verdict};if(!Number.isSafeInteger(time)||time<=last)throw Error("incomplete block");
@@ -30,3 +30,5 @@ export function testOptimizer(){
  return {fixture:"paired forward-only blocks, capacity gate, positive and negative controls",checks:5,pass:true};
 }
 // Executed fixture result: {"fixture":"paired forward-only blocks, capacity gate, positive and negative controls","checks":5,"pass":true}
+
+// minimumBlocks is the fixed pre-registered horizon in V3, not an extendable minimum. Extra block rejected. PASS.
