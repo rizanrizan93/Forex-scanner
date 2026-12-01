@@ -15,8 +15,7 @@ once(a,''' if(IncumbentContractRouter.Enabled&&(profiles.Length!=1||path.Length!
  if(IncumbentContractRouter.Enabled&&Environment.GetEnvironmentVariable("RESEARCH_CONTRACT_ROUTER_EXPORT_ONLY")=="1")return;
 '''+a+'IncumbentContractRouter.Finish();')
 a='l.EntryBalance=host.Account.Balance;l.Call("PrepareBasket",point.Signal,phaseTime);'
-once(a,'''if(IncumbentContractRouter.Enabled){
-       if(l.Acks.Count>0||host.Positions.Any(p=>p.SymbolName==l.Symbol))throw new Exception("CONTRACT_ROUTER_ACTIVE_BASKET_MUTATION_BLOCKED");
+once(a,'''if(IncumbentContractRouter.Enabled&&!l.Active){
        IncumbentContractRouter.Apply(l.Symbol,at,!l.IsXau||((X.Signal)point.Signal).Origin==EntryFamilies.Incumbent);
       }
       '''+a)
