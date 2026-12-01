@@ -1,0 +1,31 @@
+name: RIZAN Phase B raw entry source native port
+on:
+  push:
+    branches: ['research/8962-equity-capacity-v4-20261201']
+    paths:
+      - 'research/8962_equity_capacity_v4_20261201/PhaseBSource/**'
+      - '.github/workflows/8962-phaseb-source.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: |
+          dotnet publish research/8962_equity_capacity_v4_20261201/PhaseBSource/RizanPhaseBSource.csproj -c Release -r linux-x64 --self-contained true -o "$RUNNER_TEMP/build"
+          cd "$RUNNER_TEMP/build"
+          sha256sum * > "$RUNNER_TEMP/SHA256SUMS"
+          mv "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RizanPhaseBSource-native
+          path: ${{ runner.temp }}/build
+          retention-days: 7
+          if-no-files-found: error
