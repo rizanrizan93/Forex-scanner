@@ -1,0 +1,54 @@
+{
+  "status": "REPLAY_INTERRUPTED_SESSION_TRANSITION_NO_FINAL_ADAPTIVE_CBOT",
+  "parent_checkpoint": "3abefe004741105eac96b43a7a5380c1e4f04413",
+  "latest_prior_observed_mark": {
+    "date": "2026-03-02",
+    "balance": 1750565748.4640002,
+    "requests": 430379,
+    "annual_parity_through": 2025
+  },
+  "new_session": {
+    "active_replay_found": false,
+    "terminal_receipt_found": false,
+    "restore_attempt": "timed out during XAU CSV rewrite; archived restoration audit not accepted as fresh hash verification"
+  },
+  "verified_archived_full": {
+    "B1": {
+      "commit": "2ece9d37c86440d408883c2288c6c4b5511dbea1",
+      "balance": 2889121804.3127027,
+      "dd": 51.939758844627946,
+      "mc_p95": 67.59259975518016
+    },
+    "B2": {
+      "commit": "812f54b9595eb26fd3e633397fdf079b41f9a0dd",
+      "balance": 2441364966.2162995,
+      "dd": 58.893400931121555,
+      "mc_p95": 74.174268991831
+    }
+  },
+  "new_audit": {
+    "commit": "e5908bae0adfcf77b45fd49543e9d1ea6d31a39a",
+    "source_sha256": "4a3d58eaf9f4a2262844ed67c4b9d841baeb46f2a584fb33237821fbaa745a21",
+    "actual_recomputed_bootstrap_paths": 32000,
+    "period": "2012–2020 existing terminal receipts only",
+    "identical_previous_results": true,
+    "negative_tests": [
+      "reject 2020 receipt as 2026",
+      "reject wrong cost",
+      "reject broken annual wallet continuity"
+    ]
+  },
+  "launcher": {
+    "commit": "d95de91f679e8d0e48af70ac08f6d69dc96db53e",
+    "shell_syntax_checked": true,
+    "full_run_not_executed": true
+  },
+  "release": false,
+  "live_changes": false,
+  "remaining": [
+    "restore and hash all feeds anew",
+    "complete fresh B1/B2 2012–2026 native and terminal MC",
+    "causal Phase A admission, actual broker limits, independent OOS and active adaptive order authority"
+  ],
+  "no_background_job": true
+}
