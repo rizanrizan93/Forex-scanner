@@ -1,0 +1,20 @@
+{
+  "status": "NATIVE_CSHARP_CAPACITY_SELFTEST_PASS",
+  "commit": "e5b49f92f1f835985f68c8b2c936ddfc76aef5fb",
+  "run": 46625976312,
+  "job": 142567685210,
+  "artifact": {
+    "id": 15474743804,
+    "bytes": 33748017,
+    "sha256": "aa12db55f583c9f60f4c248e502b4e2688d63658aec9b5b53cf63d90dc05412f",
+    "expires": "2026-12-08T10:23:35Z"
+  },
+  "selftests": [
+    "native early sizing",
+    "growth brain future-closed evidence exclusion",
+    "V3 eight-kernel fixture",
+    "V3 five physical fixture prefixes and disabled-mode audit",
+    "V4 broker capacity, explicit account caps, free margin, costs, aggregate exposure, stale data, activity reserve, compounding and tiered margin"
+  ],
+  "scope": "Compiled pure research capacity kernel; not active broker adapter or execution authority. Actual LIVE account constraints unverified. No fresh terminal financial claim."
+}
