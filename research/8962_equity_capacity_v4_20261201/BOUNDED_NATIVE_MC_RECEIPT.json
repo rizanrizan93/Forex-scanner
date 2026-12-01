@@ -1,0 +1,49 @@
+{
+  "status": "COMPLETED_BOUNDED_NATIVE_2012_2020_ONLY",
+  "runtime_build": "d25e7957e7399c9ad44722b072d4ed12cac994cf",
+  "run": 46627570934,
+  "receipt_sha256": "674c98ff3b07132308d23fa45a5acae9005db1871c99930c1f5d7f29b86c4fb2",
+  "cutoff": "2020-12-31T21:59:00Z",
+  "initial": 100,
+  "ending_balance": 27911439.425173026,
+  "floating_dd_pct": 51.939758844627946,
+  "closed_dd_pct": 46.58753906644403,
+  "max_margin_pct": 48.73842030538444,
+  "orders": 18681,
+  "baskets": 2010,
+  "ledger_residual": -0.0000027492642402648926,
+  "parity": true,
+  "terminal_open": 0,
+  "errors": 0,
+  "equity_points": 8700,
+  "netted_position_peak_lower_bound": 656,
+  "max_filled_entry_close_rolling_24h": 1655,
+  "mc": {
+    "paths_per_block": 4000,
+    "seed": 20261201,
+    "block_samples": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "dd_p95_pct": [
+      66.43473097479156,
+      65.45709525383594,
+      63.60217521209083,
+      61.027366367302726
+    ],
+    "dd_ge60_count": [
+      592,
+      582,
+      407,
+      251
+    ]
+  },
+  "limitations": [
+    "Bounded actual replay only; full 2026 not completed by this receipt.",
+    "Synthetic M1; cached frozen tape, not a causality proof.",
+    "Bootstrap on sampled equity; not tick-path replay or a forecast.",
+    "Entry/close counts exclude amendments and unfilled requests; no broker certification."
+  ]
+}
