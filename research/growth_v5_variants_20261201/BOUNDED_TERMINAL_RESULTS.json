@@ -1,0 +1,222 @@
+{
+  "status": "ACTUAL_EIGHT_BOUNDED_NATIVE_TERMINAL_RESULTS",
+  "freeze": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "cutoff": "2018-12-31T21:59:00Z",
+  "initial": 100,
+  "continuous_wallet": true,
+  "mc_paths": 128000,
+  "mc_blocks": [
+    12,
+    24,
+    48,
+    96
+  ],
+  "mc_seed": 20261201,
+  "builds": {
+    "V51_V52": "bc37f44dfa1be11154550bb0fb99cc950d467c77",
+    "V53_MB": {
+      "commit": "02f5e3197f6767bd19b6a11eeda61927fc9acda2",
+      "artifact": 15499608110,
+      "sha256": "d1612fd4bf7a102e17f29a0bb6544a6602c6bdba27164a902650d34ce9228825"
+    },
+    "single_clock_control": {
+      "commit": "a3651c4aa8e7252130d4f07e4426c77061f37269",
+      "artifact": 15500202762,
+      "sha256": "dfbb89f15a3b7f62197b3506d3ff113504d90ad316f0bf9e17a4b450311110ec"
+    }
+  },
+  "results": [
+    {
+      "mode": "51",
+      "cost": 1,
+      "balance": 52.94099999999978,
+      "dd": 50.35540135033754,
+      "margin": 22.981749986508376,
+      "baskets": 30,
+      "orders": 32,
+      "maxpos": 2,
+      "receipt_sha256": "f8430b81cb1e93e552f67c6f7a94485d6edb5ef9f52172ca12e12e5729ce3f66",
+      "mc_p95": [
+        77.77244305989332,
+        79.37882812270011,
+        72.9007197614371,
+        68.6524623071464
+      ],
+      "mc_ge60": [
+        1677,
+        1594,
+        1215,
+        1105
+      ]
+    },
+    {
+      "mode": "51",
+      "cost": 2,
+      "balance": 53.35600000000577,
+      "dd": 49.853383458641254,
+      "margin": 23.148317599521395,
+      "baskets": 27,
+      "orders": 29,
+      "maxpos": 2,
+      "receipt_sha256": "3840ed2184a0854ce15b484de8fee40b08b0d9dbb3410869c3190adf89a45424",
+      "mc_p95": [
+        79.26369681792029,
+        80.15050405653143,
+        71.03965768837955,
+        67.88415775736749
+      ],
+      "mc_ge60": [
+        1711,
+        1591,
+        1089,
+        1103
+      ]
+    },
+    {
+      "mode": "52",
+      "cost": 1,
+      "balance": 1804.6501631576964,
+      "dd": 79.06291069466084,
+      "margin": 52.529743059371576,
+      "baskets": 608,
+      "orders": 1380,
+      "maxpos": 9,
+      "receipt_sha256": "08cd5afb6af2f0f237820f53242f201141de3e127cc263a16116e6c2787b77a7",
+      "mc_p95": [
+        78.60815569685997,
+        78.92036405947313,
+        76.45723866476642,
+        78.76388948905455
+      ],
+      "mc_ge60": [
+        1677,
+        1567,
+        1492,
+        1671
+      ]
+    },
+    {
+      "mode": "52",
+      "cost": 2,
+      "balance": 1493.1416815819146,
+      "dd": 84.72539147697832,
+      "margin": 52.74453107051892,
+      "baskets": 635,
+      "orders": 1390,
+      "maxpos": 10,
+      "receipt_sha256": "7bc315e05ee1a360fafe9a0d23941bf75c5adfe9939b63f1496c67f1bee9d2a8",
+      "mc_p95": [
+        80.6720203276441,
+        78.92584780541097,
+        77.03539795348009,
+        80.21976774720827
+      ],
+      "mc_ge60": [
+        1817,
+        1713,
+        1556,
+        1933
+      ]
+    },
+    {
+      "mode": "53",
+      "cost": 1,
+      "balance": 2707.4749868404488,
+      "dd": 61.9562982893597,
+      "margin": 56.490378329135716,
+      "baskets": 641,
+      "orders": 920,
+      "maxpos": 7,
+      "receipt_sha256": "f03daa86562649183d439e6e232f9330925146588b577d504d7cd54920e4ac1f",
+      "mc_p95": [
+        83.10255999895324,
+        83.83732591578081,
+        84.78018187865112,
+        81.86590700454447
+      ],
+      "mc_ge60": [
+        2424,
+        2649,
+        2676,
+        2337
+      ]
+    },
+    {
+      "mode": "53",
+      "cost": 2,
+      "balance": 441.67517368479287,
+      "dd": 66.00468164054583,
+      "margin": 56.419648358136,
+      "baskets": 545,
+      "orders": 709,
+      "maxpos": 5,
+      "receipt_sha256": "2fa1044f25b667ea1efa3b1f73c11351c6112bcfcf290a6cfa14bf8067781ee9",
+      "mc_p95": [
+        84.63719881543864,
+        85.15404266692637,
+        82.94250611596816,
+        80.0953417170208
+      ],
+      "mc_ge60": [
+        2355,
+        2313,
+        2249,
+        1996
+      ]
+    },
+    {
+      "mode": "MB",
+      "cost": 1,
+      "balance": 1011226.1519997207,
+      "dd": 51.45923224422377,
+      "margin": 54.903515816381024,
+      "baskets": 2616,
+      "orders": 2616,
+      "maxpos": 7,
+      "receipt_sha256": "7198a9f66c7dbecf64c14137a54cfd1fa572ccfdfad629de03bb9b98d0348350",
+      "mc_p95": [
+        70.95895369261423,
+        69.54827839627222,
+        68.0504249092847,
+        67.49257394982598
+      ],
+      "mc_ge60": [
+        1050,
+        896,
+        681,
+        622
+      ]
+    },
+    {
+      "mode": "MB",
+      "cost": 2,
+      "balance": 372911.2670004741,
+      "dd": 53.93590543857215,
+      "margin": 54.79249343738407,
+      "baskets": 2577,
+      "orders": 2577,
+      "maxpos": 7,
+      "receipt_sha256": "ac85e5860b4161ef090cb43347ea61b20a552b1dd3288315984cc35fe6266ee4",
+      "mc_p95": [
+        81.14376901674409,
+        80.86189962761546,
+        77.95525974446414,
+        75.53963650920964
+      ],
+      "mc_ge60": [
+        2661,
+        2442,
+        2132,
+        1792
+      ]
+    }
+  ],
+  "limitations": [
+    "All terminal receipts reconcile. Seed admission still retrospective.",
+    "V5.1/5.2 use original baseline clock. V5.3 and MB correct active-seed M1 processing; control SC required before attributing effect to concurrent basket admission alone.",
+    "V5.3 gates growth by prior daily trend aligned with side; seed available in range/unknown/stress. Chosen exploratory rules, not verified optimal.",
+    "MB removes one basket and daily cap, keeps per-module cooldown, independent deadlines, shared risk and margin checks; observed margin exceeds 50%.",
+    "MC sampled-equity bootstrap, not native market-path resimulation; no LIVE changes."
+  ],
+  "disposition": "REJECT promotion on bounded performance. Full B1 comparisons started; no terminal claim until verified."
+}
