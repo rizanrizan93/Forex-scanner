@@ -1,0 +1,70 @@
+{
+  "classification": "EXECUTED_M1_SINGLE_POSITION_ADDON_SHADOW_SCREEN_NOT_NATIVE_PORTFOLIO",
+  "source_sha256": "3c74e4cc2bb57030e5da11d2e223fa621368202451567e77b019e81d37e87d61",
+  "source_package": "addon_family_screen_v4.py in session checkpoint ZIP",
+  "period": {
+    "train": "2019–2022",
+    "validation": "2023–2024",
+    "later_diagnostic": "2025–2026-11-13"
+  },
+  "timeframes_minutes": [
+    60,
+    240
+  ],
+  "families": [
+    "breakout",
+    "sweep",
+    "pullback",
+    "compression",
+    "reversal",
+    "inside"
+  ],
+  "costs": [
+    1,
+    2
+  ],
+  "configs": 10980,
+  "unique_contract_signal_cost_evaluations": 1321092,
+  "results": {
+    "XAU": {
+      "configs": 3618,
+      "evaluations": 342756,
+      "train_eligible": 0,
+      "validation_eligible": 0,
+      "walkforward_sum_R": [
+        0,
+        0
+      ],
+      "sha256": "92425e5fe71353df43fe8b7e199c45fe9e7678fbec84b65481dd295968af3a72"
+    },
+    "EUR": {
+      "configs": 3546,
+      "evaluations": 383256,
+      "train_eligible": 6,
+      "validation_eligible": 0,
+      "walkforward_sum_R": [
+        -3.6428244454281584,
+        -11.116466558944394
+      ],
+      "sha256": "98073645d2b5fc06ba2fe089ff5c841c48e111d10c673f999cef4074d6eaa581"
+    },
+    "BTC": {
+      "configs": 3816,
+      "evaluations": 595080,
+      "train_eligible": 3,
+      "validation_eligible": 0,
+      "walkforward_sum_R": [
+        6.457993860568503,
+        -4.411586804242976
+      ],
+      "sha256": "3e29dedeb457d872e97687cc484ba81908843b9b1dab7cbcd64f5b285570b420"
+    }
+  },
+  "disposition": "REJECT_ALL; no new add-on promotion. Frozen 2.889B strategy unchanged.",
+  "limitations": [
+    "Actual restored M1 prices, completed aggregate candles and stop-first conservative ambiguity; not native layered basket execution.",
+    "Non-overlap only within each individual candidate, not shared wallet or baseline collision.",
+    "Annual scores omit cross-year settlements, which still occupy slots. All periods previously researched; not independent OOS. Heuristic lower scores unadjusted for multiple tests and serial dependence.",
+    "No new terminal balance, floating DD or broker certification."
+  ]
+}
