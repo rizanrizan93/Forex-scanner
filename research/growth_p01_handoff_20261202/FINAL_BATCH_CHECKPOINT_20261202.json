@@ -1,0 +1,226 @@
+{
+  "status": "P0_P1_AND_HANDOFF_BATCH_TERMINAL_RESEARCH_ONLY",
+  "freeze": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "benchmark": 2889121804.3127027,
+  "initial_checkpoint": "ca31d89ed295753f8684aaebc93c3fbbee5291e6",
+  "startup_12_checkpoint": "9be94ff9a10c5d7371be97abb5ac25d50398ce4c",
+  "reproduce": "4a0c991e6c48e196efa3f7f2533438d48cbfb9f3",
+  "terminal_count": 22,
+  "mc_paths": 352000,
+  "mc_blocks": [
+    12,
+    24,
+    48,
+    96
+  ],
+  "separate_gate_stress_paths": 2000,
+  "p0": {
+    "period": "2012-2020",
+    "results": [
+      {
+        "mode": "NO_BTC_COMPRESS",
+        "cost": 1,
+        "balance": 19915594.0269151,
+        "dd": 51.6180957442974,
+        "margin": 48.73842030538444,
+        "receipt_sha256": "7d3187360227e1aa765795fd5a321a323ddd14a5737202d04242c9bafb1b9ad0",
+        "mc_p95": [
+          66.58743414,
+          65.34074807,
+          63.56306312,
+          60.1068739
+        ]
+      },
+      {
+        "mode": "NO_BTC_COMPRESS",
+        "cost": 2,
+        "balance": 7508347.122705628,
+        "dd": 59.824751182693205,
+        "margin": 49.5491016400921,
+        "receipt_sha256": "f931763a29d3c1cf5057449b8dae93870a5b344b8b8a204b66ca5bd1c7d872c9",
+        "mc_p95": [
+          71.78155177,
+          70.93693899,
+          67.9074218,
+          64.63987234
+        ]
+      },
+      {
+        "mode": "RESERVE_XAU",
+        "cost": 1,
+        "balance": 17244164.125803277,
+        "dd": 54.50946181861499,
+        "margin": 48.73842030538444,
+        "receipt_sha256": "7e41a74ddf8a668dd32d3afbe85e01a916553d8c4a1afc65b94654762fd15023",
+        "mc_p95": [
+          65.76412722,
+          66.14684653,
+          63.7311025,
+          61.07435798
+        ]
+      },
+      {
+        "mode": "RESERVE_XAU",
+        "cost": 2,
+        "balance": 7707179.891710148,
+        "dd": 58.950214892278574,
+        "margin": 48.80955234763341,
+        "receipt_sha256": "87c99d1e581fd200d99a1020db805055f047ee634ae438c187fa31ae725bd1f3",
+        "mc_p95": [
+          71.81308143,
+          71.16016012,
+          67.44647119,
+          64.8165508
+        ]
+      },
+      {
+        "mode": "REDUCE_XAU",
+        "cost": 1,
+        "balance": 27859379.022976413,
+        "dd": 51.95469015377553,
+        "margin": 48.73842030538444,
+        "receipt_sha256": "df1516c075e57dd043fd3d32a82f8af8c3b4be22e24e959fabbfb08b44ef71ad",
+        "mc_p95": [
+          65.38921323,
+          64.42661222,
+          62.7901119,
+          59.37337117
+        ]
+      },
+      {
+        "mode": "REDUCE_XAU",
+        "cost": 2,
+        "balance": 8640138.9030882,
+        "dd": 58.54225589534442,
+        "margin": 49.6300250636705,
+        "receipt_sha256": "6208ca8a41f4b172dc24def8cee3f3d7ec5482f6070a1a51d8da628e853dcf8e",
+        "mc_p95": [
+          71.35659868,
+          70.64200385,
+          66.68107409,
+          63.58768807
+        ]
+      }
+    ],
+    "parameters": {
+      "RESERVE_XAU": {
+        "EurRisk": 0.6,
+        "BtcBatchRisk": 0.02
+      },
+      "REDUCE_XAU": {
+        "XauRisk": 1.35
+      }
+    },
+    "next": "REDUCE_XAU candidate retained for full native test; MC fails; no promotion."
+  },
+  "buffer42": {
+    "audit_sha256": "72c65648fdf4c6e902df3bc39a24750dfaf6a79e79616ffad2e2c3bdf5191fd2",
+    "results": [
+      {
+        "period": "2021-2023",
+        "cost": 1,
+        "balance": 10480.12908237478,
+        "dd": 63.040128435902176,
+        "margin": 46.45048037831287,
+        "baskets": 178,
+        "receipt_sha256": "6a8b5fa8293cc8a98fae400e2db3f1932a0612252e298334232a63350b9919f5",
+        "mc_p95": [
+          69.74352709869707,
+          67.12754949984621,
+          69.83005676538826,
+          69.9198516349259
+        ]
+      },
+      {
+        "period": "2021-2023",
+        "cost": 2,
+        "balance": 4974.485783475862,
+        "dd": 64.79843495685425,
+        "margin": 46.33566160689667,
+        "baskets": 170,
+        "receipt_sha256": "1ff19ac3abc0699ffe1f8dd970847a7119aada63ac56a00fe0d2a671a4e6c661",
+        "mc_p95": [
+          74.29386575978462,
+          69.72247129421434,
+          72.80247029450909,
+          72.65778583357407
+        ]
+      },
+      {
+        "period": "2023-2025",
+        "cost": 1,
+        "balance": 834418.5335058651,
+        "dd": 62.25761252469375,
+        "margin": 45.97302772936618,
+        "baskets": 362,
+        "receipt_sha256": "8439e72e92ca036d6447e4ea9de98b5fe971fdd60ce24c663ffbbfc599cfea6e",
+        "mc_p95": [
+          77.42984622795723,
+          78.43806006711331,
+          77.84724299744299,
+          77.2454423284341
+        ]
+      },
+      {
+        "period": "2023-2025",
+        "cost": 2,
+        "balance": 2651.1394579460525,
+        "dd": 60.05059279962597,
+        "margin": 46.51579700617563,
+        "baskets": 228,
+        "receipt_sha256": "80486279154847d60fa3ea47b3d4115913c6406232876f357564ccc0d151913f",
+        "mc_p95": [
+          81.84099176011148,
+          83.2164219454437,
+          84.66856650685828,
+          85.50615103595801
+        ]
+      }
+    ],
+    "decision": "All four observed margins pass, all DD and MC fail. No promotion."
+  },
+  "p1": {
+    "session_screen": {
+      "configurations": 72,
+      "signal_contract_cost_evaluations": 136734,
+      "physical_prefix": "2023-01-01",
+      "all_symbols_exact": true,
+      "EUR": {
+        "total_R_cost2_2019_2022": -17.034762941527635,
+        "total_R_cost2_2023_2024": 4.399978227537012,
+        "total_R_cost2_2025_2026": 5.016626236261092
+      },
+      "XAU": {
+        "total_R_cost2_2025_2026": 3.7480132574376914
+      },
+      "BTC": "no admission",
+      "sha256": "c32bc2b4417e4fe982f5027cd3b55f8f65753085110080b78d16f89439411b9a"
+    },
+    "total_screens": 1179,
+    "signal_cost_evaluations": 686436,
+    "decision": "No new production admission; all session results are diagnostic shadows."
+  },
+  "handoff_design": {
+    "status": "PROPOSAL_NOT_IMPLEMENTED",
+    "capital_lifecycle": "Seed A and EUR-BTC Growth B0 evaluated separately; B1 multi-asset activation based on capacity and evidence.",
+    "D1_756": "retain baseline, test XAU-specific confirmation rather than global gate; no calendar-year trigger",
+    "warmup": "preload closed history",
+    "require_no_lookahead": true
+  },
+  "archive": {
+    "name": "RIZAN_P0_P1_HANDOFF_RESEARCH_20261202.zip",
+    "bytes": 58400992,
+    "sha256": "9383c6655008b6028395a050698d27beb27e24ed1c76e9d5eb364e35809e064d",
+    "entries": 256,
+    "receipts": 22,
+    "manifest_verified": true
+  },
+  "limitations": [
+    "All 22 replays are bounded, no new full 2012-2026 P0 result; sampled equity Monte Carlo only.",
+    "Inherited retrospective seed and reused historical data; actual broker capacity not certified.",
+    "2027-2037 synthetic gate stress is not future financial replay.",
+    "No target $10B achieved."
+  ],
+  "live_modified": false,
+  "background_jobs_active": false
+}
