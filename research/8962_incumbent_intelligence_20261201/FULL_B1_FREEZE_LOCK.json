@@ -1,0 +1,89 @@
+{
+  "freeze_id": "RIZAN_8962_INCUMBENT_INTELLIGENCE_FULL_B1_20261201",
+  "status": "RESEARCH_B1_CHALLENGER_NOT_LIVE",
+  "parent_freeze": "99f79dd58f46392f4ccde11fb423085eec986d27",
+  "report_commit": "a45f019fe9937233b8e819e9d86d3abe097e3406",
+  "profile": {
+    "path": "research/8962_incumbent_intelligence_20261201/FULL_B1_PROFILE.json",
+    "git_blob": "327ecbe75daa5170b621ab6bb02db5471f5e0542",
+    "sha256": "a423771dbf12cec790c864a9e41a66a7636388ec6eed79b09486ba28a4283748",
+    "modules": 44,
+    "changes_from_parent": "Id only"
+  },
+  "runtime": {
+    "source_base": "03e574f523c4bf63ca42520a94472af1dc3130ad",
+    "workflow_run": 46569576739,
+    "artifact": 15450180441,
+    "zip_sha256": "fa894d2ddc37fb9d91df091b47b1c6e36e025d54cd8127e418f4a9106941d91c",
+    "dll_sha256": "ed11d60f6d669f25ce55de45881af545003bf2d224f4d5b09fc4aeeb8726370b"
+  },
+  "switches": {
+    "RESEARCH_PATH": "B",
+    "RESEARCH_COST": 1,
+    "RESEARCH_BTC_H4_COMPRESS32": 1,
+    "RESEARCH_XAU_H2_COMPRESS32": 1,
+    "RESEARCH_XAU_H4_SWEEP16": 1,
+    "RESEARCH_XAU_H4_TREND24": 1,
+    "RESEARCH_SHADOW_ROUTER": 1,
+    "RESEARCH_CONTRACT_ROUTER": false,
+    "RESEARCH_ADMISSION_DD_GUARD": false,
+    "RESEARCH_MAX_POSITIONS": null,
+    "RESEARCH_ENTRY_MARGIN": null,
+    "RESEARCH_EXPERT_SCHEDULE": null
+  },
+  "result": {
+    "cutoff": "2026-11-13T03:00:00Z",
+    "initial_balance": 100,
+    "contributions": 100,
+    "leverage": 200,
+    "ending_balance": 2889121804.3127027,
+    "maximum_floating_dd_pct": 51.939758844627946,
+    "maximum_closed_dd_pct": 46.58753906644403,
+    "max_margin_pct": 48.73842030538444,
+    "pf": 1.9314165647619312,
+    "baskets": 2846,
+    "baskets_per_month": 15.899441340782124,
+    "growth_baskets": 1086,
+    "growth_baskets_per_month": 12.066666666666666,
+    "orders": 492013,
+    "maximum_positions": 2069,
+    "maximum_notional_usd": 17280631321.249546,
+    "terminal_open": 0,
+    "ledger_residual_usd": -0.0003113746643066406,
+    "native_exit": 0
+  },
+  "decision_audit": {
+    "xau_candidates": 753,
+    "xau_selected": 272,
+    "btc_candidates": 69,
+    "btc_selected": 45,
+    "prefix_rows_2020": 227,
+    "prefix_equal": true,
+    "xau_sha256": "2dfb9374079defe5fd8c217e2cddc0827c12662aead0425aa1dac89589f79987",
+    "btc_sha256": "a27cfff49396c840525ab8379dce06dd037708d43e93703df0f1b6cf9a55f0d9"
+  },
+  "mc": {
+    "paths": 4000,
+    "dd_p95_pct": 67.59259975518016,
+    "dd_ge60": 762,
+    "method": "Sampled equity moving block bootstrap; not new market paths"
+  },
+  "evidence": {
+    "receipt_sha256": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135",
+    "audit_sha256": "ccd16f92f60be17b7db0cdce32450111223f73ee12c8059cbc6e686a9b46d086",
+    "stress_sha256": "deafa47500ac784a077879eb51b44ebf7ab62bb8365be9b60aa6604db2463c28",
+    "archive": "RIZAN_8962_INCUMBENT_INTELLIGENCE_FULL_B1_20261201.zip",
+    "archive_sha256": "f438ef2b05f13a3269c576d47735dbaa8d7b68d3103e04d0f849022f635dc2da",
+    "archive_bytes": 165887514,
+    "archive_entries": 132,
+    "archive_uploaded_to_github": false
+  },
+  "limitations": [
+    "Phase A retrospective admission preserved; adaptive selection only for added modules, not all original contracts",
+    "B2 full/A1/A2 pending",
+    "Synthetic M1 not real ticks; no stopout or broker capacity validation; exceeds 10-position limit",
+    "MC DD P95 exceeds 60%; 11-year protective and retention simulations proxy only",
+    "Historical return not a future forecast; no independent OOS",
+    "No changes to LIVE, VPS or original freeze"
+  ]
+}
