@@ -1,0 +1,46 @@
+{
+  "status": "ACTUAL_FULL_V52_B1_TERMINAL",
+  "cutoff": "2026-11-13T03:00:00Z",
+  "balance": 1423509003.1657732,
+  "dd": 79.06291069466084,
+  "margin": 52.529743059371576,
+  "pf": 2.073796306441977,
+  "baskets": 1738,
+  "orders": 157211,
+  "max_positions": 1874,
+  "receipt_sha256": "bc58a6cfe4bd7f285488ea1d866e38cb1a68b09638b4907ed6797800513f6003",
+  "mc": {
+    "paths": 16000,
+    "p95": [
+      83.7698259421716,
+      83.44147577243376,
+      82.44048422995289,
+      82.63419157412025
+    ],
+    "ge60": [
+      3324,
+      3236,
+      3207,
+      3278
+    ]
+  },
+  "prefix_parity": {
+    "V51": {
+      "orders": 32,
+      "baskets": 30,
+      "equity_marks": 177,
+      "cash": 62,
+      "annual_exact": true,
+      "all_exact": true
+    },
+    "V52": {
+      "orders": 1380,
+      "baskets": 608,
+      "equity_marks": 2746,
+      "cash": 1989,
+      "annual_exact": true,
+      "all_exact": true
+    }
+  },
+  "note": "V52 handoff $5000 plus flat; no D1_756. All tests terminal and reconciled. Synthetic M1, retrospective seed; no full B2 rerun or deployment authorization."
+}
