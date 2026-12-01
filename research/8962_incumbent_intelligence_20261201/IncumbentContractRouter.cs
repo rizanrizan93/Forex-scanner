@@ -118,6 +118,13 @@ static class IncumbentContractRouter {
             var c=configs[pick];choices.Add((symbol,i.At),new(i.At,symbol,regime,pick,c.Stop,c.Target,scores.ToArray()));
             active.Add(new(i,configs,d.Rows[row],xau,regime,be));cursor=row;
         }
+        // Complete pending shadow pairs for post-decision evaluation only.
+        // No choices are recomputed and no future result enters a previous score.
+        while(cursor<d.Rows.Length&&active.Count>0){
+            var bar=d.Rows[cursor++];
+            for(int k=active.Count-1;k>=0;k--){var o=active[k].Step(bar);if(o!=null){completed.Add(o);active.RemoveAt(k);}}
+        }
+        File.WriteAllText(Path.Combine(folder!,symbol+"_contract_shadow_evidence.json"),JsonSerializer.Serialize(new{Configs=configs,Completed=completed.OrderBy(z=>z.Entry),Censored=active.Count}));
         Console.WriteLine(symbol+"_INCUMBENT_CONTRACT_ROUTER decisions="+choices.Values.Count(q=>q.Symbol==symbol)+" alternatives="+choices.Values.Count(q=>q.Symbol==symbol&&q.Pick>0));
     }
     public static void Build(Data x,Data e,Tape xt,Tape et,ResearchCase p,string output){
