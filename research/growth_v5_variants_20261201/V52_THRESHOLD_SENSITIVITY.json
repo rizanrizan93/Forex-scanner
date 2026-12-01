@@ -1,0 +1,141 @@
+{
+  "status": "ACTUAL_EQUITY_THRESHOLD_SENSITIVITY_2012_2018_TERMINAL",
+  "configurations": 4,
+  "completed_native": 8,
+  "mc_paths": 128000,
+  "cutoff": "2018-12-31T21:59:00Z",
+  "same_seed_original": true,
+  "gate": "off",
+  "flat_required": true,
+  "results": [
+    {
+      "threshold": 1000,
+      "cost": 1,
+      "balance": 369.0223394736353,
+      "dd": 79.6227199686936,
+      "margin": 48.75543789433768,
+      "baskets": 534,
+      "handoff": "2012-08-21T12:48:18Z",
+      "receipt_sha256": "e2b038e88aa8022908dd979c236d1d36545d4dec16b1c513736b003882d0b2c4",
+      "mc_p95": [
+        79.75940216137052,
+        77.22619656390623,
+        77.1106175427796,
+        81.65241662274502
+      ]
+    },
+    {
+      "threshold": 1000,
+      "cost": 2,
+      "balance": 232.86892631621052,
+      "dd": 83.59366664580767,
+      "margin": 47.69159539566197,
+      "baskets": 552,
+      "handoff": "2012-11-02T14:00:00Z",
+      "receipt_sha256": "f6a3b3de5809affe9c2230ac6160b708bfc88a2e7051817a093317213e0d4c6c",
+      "mc_p95": [
+        82.96477982150044,
+        81.90150428287612,
+        82.10959924101431,
+        85.60541118593864
+      ]
+    },
+    {
+      "threshold": 50000,
+      "cost": 1,
+      "balance": 19909.55624473425,
+      "dd": 77.07060517453105,
+      "margin": 56.220544851466585,
+      "baskets": 712,
+      "handoff": "2013-09-24T14:30:00Z",
+      "receipt_sha256": "90c19b36af73ea35fd374ebb0dd2e2229677a701ed267a32fa94424e12f88816",
+      "mc_p95": [
+        68.55880197128924,
+        67.37115047297073,
+        67.38582995433735,
+        69.72247894543983
+      ]
+    },
+    {
+      "threshold": 50000,
+      "cost": 2,
+      "balance": 16681.683065824465,
+      "dd": 76.74495754908348,
+      "margin": 57.51939589592141,
+      "baskets": 821,
+      "handoff": "2014-07-30T12:30:00Z",
+      "receipt_sha256": "425bc08b37eff15da1f3d3e27cac6ff3baeb8d8cf6e663ce45f3b67c9efdcad8",
+      "mc_p95": [
+        75.999724825704,
+        75.11821540625503,
+        72.21990801945253,
+        75.97276802318402
+      ]
+    },
+    {
+      "threshold": 250000,
+      "cost": 1,
+      "balance": 132335.16122366878,
+      "dd": 71.73719096010632,
+      "margin": 49.909130913801526,
+      "baskets": 877,
+      "handoff": "2014-11-28T17:50:13Z",
+      "receipt_sha256": "42806ff24b00c8979155e920b8a34d17133a46fe73c7384bc6195a6c475e508c",
+      "mc_p95": [
+        66.86915915901204,
+        64.2903921568239,
+        64.55819115829584,
+        68.65789442771488
+      ]
+    },
+    {
+      "threshold": 250000,
+      "cost": 2,
+      "balance": 102431.275926431,
+      "dd": 68.44427164570763,
+      "margin": 48.80955234763341,
+      "baskets": 904,
+      "handoff": "2015-03-06T16:50:31Z",
+      "receipt_sha256": "2dd0b82a3f56b070e438d0b5d155c065fb76c2ba18fe55a364890966fcb81e7b",
+      "mc_p95": [
+        73.1953987595628,
+        70.42854289502351,
+        66.77039383259704,
+        70.20726529114344
+      ]
+    },
+    {
+      "threshold": 1000000,
+      "cost": 1,
+      "balance": 606804.5758815748,
+      "dd": 54.55538089213523,
+      "margin": 51.79131092110571,
+      "baskets": 1247,
+      "handoff": "2016-11-25T20:00:00Z",
+      "receipt_sha256": "1c994108fc24cf74ca44e1d97ad1809abd1e4726e466131723b1a122bf7cd0e5",
+      "mc_p95": [
+        62.718222398561515,
+        58.050896979478374,
+        55.66653156290885,
+        57.000106768176636
+      ]
+    },
+    {
+      "threshold": 1000000,
+      "cost": 2,
+      "balance": 871796.8000003407,
+      "dd": 35.855599067668656,
+      "margin": 48.80955234763341,
+      "baskets": 1633,
+      "handoff": null,
+      "receipt_sha256": "a96be14171d70c41ac725f40deb5b8a3299efbc774821a114c623029b770010c",
+      "mc_p95": [
+        61.11988810544905,
+        58.250196125164834,
+        51.98867490358276,
+        47.241435344341184
+      ]
+    }
+  ],
+  "conclusion": "No threshold pair improves original seed benchmark with historical risk limits. 1M B2 never hands off, so no growth validation in that arm. Chosen diagnostic thresholds; no optimality claim. Full MC market paths and OOS absent."
+}
