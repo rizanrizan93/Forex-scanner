@@ -28,8 +28,9 @@ static class V3NativeAudit {
   if(!Enabled)return;
   var m=market.OrderBy(x=>x.Available).ToArray();
   var h=evidence.Where(x=>x.Closed>x.Entry&&double.IsFinite(x.Normal)&&double.IsFinite(x.Stress))
-    .OrderBy(x=>x.Entry).ThenBy(x=>x.Arm,StringComparer.Ordinal).ThenBy(x=>x.Closed)
-    .Select((x,i)=>(Id:symbol+":"+i,Row:x)).ToArray();
+    .OrderBy(x=>x.Entry).ThenBy(x=>x.Arm,StringComparer.Ordinal)
+    .Select(x=>(Id:symbol+":"+x.Arm+":"+x.Entry.Ticks.ToString("D19",System.Globalization.CultureInfo.InvariantCulture),Row:x)).ToArray();
+  if(h.Select(x=>x.Id).Distinct(StringComparer.Ordinal).Count()!=h.Length)throw new Exception("duplicate V3 arm/entry");
   var arms=new[]{"BASE","TARGET_UP","STOP_DOWN"};
   if(h.Any(x=>!arms.Contains(x.Row.Arm)))throw new Exception("unknown V3 arm");
   var families=arms.ToDictionary(x=>x,x=>"INCUMBENT_CONTRACT");
@@ -70,8 +71,10 @@ static class V3NativeAudit {
   if(!Enabled)return;
   if(!double.IsFinite(equity)||equity<0)return;
   peak=Math.Max(peak,equity);
+  crisis.MarkPeak(equity);
   if(at.Date<=lastDay)return;
   lastDay=at.Date;
+  // Daily first-observation diagnostic uses all previously observed peaks; not an intraday risk gate.
   // No proof of independently recovered edge, fresh feed, or real flat state here.
   var risk=crisis.Observe(Day(at),equity,true,false,0,false,false,false);
   marks.Add(new(at,equity,peak,peak>0?1-equity/peak:1,risk.Mode.ToString()));
