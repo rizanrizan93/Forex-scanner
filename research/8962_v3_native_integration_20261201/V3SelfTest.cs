@@ -54,6 +54,7 @@ static class V3SelfTest{
     Check(blocked&&o.FinalizeReview(31,true,true,false,false).Status=="HOLD_RESEARCH"&&o.FinalizeReview(31,true,true,true,true).Status=="ELIGIBLE_FOR_REVIEW","fixed horizon review");
     Console.WriteLine("PASS V3 eight-kernel C# deterministic fixture (not financial replay)");
     AuditFixture();
+    BrokerCapacity.SelfTest();
  }
  static void AuditFixture(){
     string dir=Path.Combine(Path.GetTempPath(),"rizan-v3-fixture-"+Guid.NewGuid().ToString("N"));
