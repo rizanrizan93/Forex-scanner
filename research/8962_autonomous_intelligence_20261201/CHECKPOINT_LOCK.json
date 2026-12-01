@@ -1,0 +1,111 @@
+{
+  "checkpoint": "RIZAN_8962_AUTONOMOUS_INTELLIGENCE_CHECKPOINT_20261201",
+  "status": "RESEARCH_CHECKPOINT_NO_PROMOTION",
+  "parent": "2ece9d37c86440d408883c2288c6c4b5511dbea1",
+  "frozen_B1": {
+    "balance": 2889121804.3127027,
+    "float_dd": 51.939758844627946,
+    "baskets": 2846,
+    "receipt_sha256": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135"
+  },
+  "native": [
+    {
+      "case": "full_B2",
+      "cutoff": "2026-11-13T03:00:00Z",
+      "balance": 2441364966.2162995,
+      "dd": 58.893400931121555,
+      "margin": 49.5491016400921,
+      "baskets": 2833,
+      "baskets_month": 15.8268156424581,
+      "pf": 1.8976668802604804,
+      "max_positions": 1928,
+      "mc_p95": 74.174268991831,
+      "mc_ge60": 1755,
+      "receipt_sha256": "98bd8509676efffa374c3658c5513abe6aa4a343c06919251431c8f16543088b"
+    },
+    {
+      "case": "brain_B1_2020",
+      "balance": 21763039.54682534,
+      "dd": 51.74001253477927,
+      "baskets": 2013,
+      "mc_p95": 66.00846978219546,
+      "mc_ge60": 617,
+      "receipt_sha256": "8b25220275f463b0c33ce3abd0d95bc75b623607910d78c303a44621df4d8389"
+    },
+    {
+      "case": "brain_B2_2020",
+      "balance": 4210310.552693935,
+      "dd": 53.28933088007819,
+      "baskets": 1979,
+      "mc_p95": 71.4004747080785,
+      "mc_ge60": 1116,
+      "receipt_sha256": "2e0aab1a94a1120cbfc44bd636a81e8bf23754985881a7175ef36e620c99f3db"
+    },
+    {
+      "case": "brain_retention_B1_2020",
+      "balance": 27906583.602028355,
+      "dd": 52.04851701876292,
+      "baskets": 2010,
+      "mc_p95": 65.4920945706724,
+      "mc_ge60": 583,
+      "receipt_sha256": "eb2aa7c8bb176c652fd535e99bdbc0ec4c185b2164e703493610ec75769a6d0c"
+    },
+    {
+      "case": "brain_retention_B2_2020",
+      "balance": 5311734.834372063,
+      "dd": 54.62609642379769,
+      "baskets": 1990,
+      "mc_p95": 71.45621605139874,
+      "mc_ge60": 1130,
+      "receipt_sha256": "694ff0fc2c271de5b110d653bc39a23932630c088e065caead8256fc97ef21f4"
+    }
+  ],
+  "native_bounded_cutoff": "2020-12-31T21:59:00Z",
+  "native_audits": "Five complete, 4000 sampled-equity bootstrap paths each, ledger reconciled, no open terminal positions or errors",
+  "router_audit": {
+    "full_B1_B2_byte_identical": true,
+    "xau_sha256": "2dfb9374079defe5fd8c217e2cddc0827c12662aead0425aa1dac89589f79987",
+    "btc_sha256": "a27cfff49396c840525ab8379dce06dd037708d43e93703df0f1b6cf9a55f0d9",
+    "brain_daily_prefix": 8766,
+    "added_router_prefix": 107,
+    "all_four_bounded_brain_daily_sha256": "29644b2601fd6cd07086c5d56b697e11ab4657fda77b425b42a5807aa70b0010"
+  },
+  "research": {
+    "evaluations": 30775,
+    "stress_paths": 3450,
+    "stress_policy_evaluations": 12450,
+    "monte_carlo_paths": 20000,
+    "online_clusters": 3,
+    "unknown_days": 36,
+    "online_ret95_proxy_balance": 2679464074.078775,
+    "online_ret95_daily_dd": 46.92937829946301,
+    "crisis_eligible": 0,
+    "contract_XAU_finalists_validation_negative": 5,
+    "contract_EUR_eligible": 0
+  },
+  "source": {
+    "tar_sha256": "5c8f3110258619334ff79f9a0810d563673e453b2b745f4cf32d73c6c311ce27",
+    "v1_commit": "5b31d0fd15529f25f6163afcd094a1d2c97dbea7",
+    "v1_artifact": 15460592989,
+    "v2_commit": "4cd761e03fbb7566d459a32f6bfbd0bbef7ef4d1",
+    "v2_artifact": 15462097117,
+    "reproduce_commit": "4fe13f4dad4864a987311c42d529c9dbfab23e35"
+  },
+  "archive": {
+    "name": "RIZAN_8962_AUTONOMOUS_INTELLIGENCE_CHECKPOINT_20261201.zip",
+    "sha256": "b10a6a0ebd4c9a1e28933b034a70663311c4f3de4ec2fdcbec80752e5dec52b2",
+    "bytes": 131227233,
+    "entries": 143,
+    "manifest_verified": 142,
+    "archive_uploaded_to_github": false
+  },
+  "limitations": [
+    "No full autonomous V1/V2 2012-2026 replay; bounded tests fail promotion",
+    "Retrospective Phase A preserved, no independent OOS",
+    "Online clustering proxy only; C# uses robust novelty heuristic; single-position shadows approximate full baskets",
+    "No real ticks, broker stop-out/capacity, or ten-position validation; MC P95 above 60",
+    "Stress paths hypothetical, unannounced gaps can breach 60%; recovery not guaranteed",
+    "No ongoing native jobs; target $10B and all-eight certification not achieved",
+    "No LIVE/main/VPS changes"
+  ]
+}
