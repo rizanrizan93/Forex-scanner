@@ -1,0 +1,35 @@
+{
+  "status": "V55_B1_PHYSICAL_PREFIX_MATCH",
+  "full_receipt_sha": "4019420ee36708c7ad5b03317e481135b5bc59b790b1a5f14a6ee9bc3329d61a",
+  "bounded_receipt_sha": "6b422120d581287d5fef866efb7c09fa8203c08f0ceb4495e09ba5ec4c70be30",
+  "cutoff_exclusive": "2019-01-01",
+  "daily_shadow_decisions": {
+    "rows": 7671,
+    "exact": true
+  },
+  "order_ledger": {
+    "rows": 1655,
+    "exact": true
+  },
+  "basket_ledger": {
+    "rows": 1642,
+    "exact": true
+  },
+  "equity_curve": {
+    "rows": 5835,
+    "exact": true
+  },
+  "cash_ledger": {
+    "rows": 3296,
+    "exact": true
+  },
+  "admission_decisions": {
+    "rows": 2265,
+    "exact": true
+  },
+  "annual_exact": true,
+  "limitations": [
+    "Physical 2018 feed prefix matches full 2026 feed decisions and trading ledger. This checks this boundary, not all possible future leakage.",
+    "Same retrospective seed tape and inherited strategy selections; no independent OOS or live validation."
+  ]
+}
