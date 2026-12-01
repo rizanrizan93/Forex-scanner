@@ -1,0 +1,78 @@
+{
+  "status": "V51_FULL_B1_AND_MATCHED_CLOCK_CONTROL_TERMINAL",
+  "baseline": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "V51": {
+    "cutoff": "2026-11-13T03:00:00Z",
+    "balance": 883305808.2799162,
+    "floating_dd": 61.01887851311667,
+    "margin": 50.974787835418255,
+    "pf": 2.0815184965176603,
+    "baskets": 1079,
+    "orders": 93967,
+    "max_positions": 1800,
+    "ledger_residual": -0.00047218799591064453,
+    "receipt_sha256": "d3d5fcacd5cd1d417723f220e8475a384fe3a41a887c296c87a9428172e5c2b3",
+    "mc_paths": 16000,
+    "mc_p95": [
+      83.34154310134285,
+      83.5266647610998,
+      83.90955848244653,
+      84.53677389781073
+    ],
+    "mc_ge60": [
+      3248,
+      3264,
+      3323,
+      3394
+    ],
+    "profit_by_asset": {
+      "EUR": 4221491.50325489,
+      "XAU": 788486843.4334142,
+      "BTC": 90597373.34277567
+    },
+    "disposition": "FAIL historical DD, margin, MC, frequency and growth objective"
+  },
+  "SC": {
+    "cutoff": "2018-12-31T21:59:00Z",
+    "B1": {
+      "balance": 1239039.2284998412,
+      "dd": 31.158448991127553,
+      "margin": 48.73842030538444,
+      "baskets": 1641,
+      "sha": "daa1511d95364bed5b5511495d1b72b4e499d6834e074e2fcd321eeaa4a62340",
+      "mc_p95": [
+        53.3421457884916,
+        50.29842931910946,
+        43.856631180835734,
+        40.63372209911935
+      ],
+      "mc_ge60": [
+        54,
+        22,
+        2,
+        0
+      ]
+    },
+    "B2": {
+      "balance": 871796.8000003407,
+      "dd": 35.855599067668656,
+      "margin": 48.80955234763341,
+      "baskets": 1633,
+      "sha": "6bdbb8d3a37d131ffa18bc86bcfe2c0df50c748d11f19f42035d116b8b254b95",
+      "mc_p95": [
+        61.11988810544905,
+        58.250196125164834,
+        51.98867490358276,
+        47.241435344341184
+      ],
+      "mc_ge60": [
+        242,
+        141,
+        25,
+        4
+      ]
+    },
+    "classification": "Matched clock control preserves original seed admissions, one active basket, daily cap and sizing. Financial summary parity in B1/B2; receipt differs by scenario identity. MC sampled equity bootstrap; 32000 paths."
+  },
+  "note": "MB uses independent deadlines and shared margin/risk; comparison with SC includes additional reservation and cooldown changes, not pure cap-only. No prospective seed admission or live certification."
+}
