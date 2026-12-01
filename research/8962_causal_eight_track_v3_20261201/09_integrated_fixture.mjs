@@ -14,13 +14,18 @@ function integratedReplay(seed=1,days=360){
  let equity=100,base=100,peak=100,dd=0,basePeak=100,baseDD=0,trades=0,prev=null,version=0,states=Object.fromEntries(arms.map(a=>[a,"ACTIVE"])),trace=[];
  for(let day=0;day<days;day++){
   const t=day*4+1;
-  if(prev){for(const a of arms){book.settle({id:`${day-1}:${a}`,exitTime:t-1,availableTime:t,netR:prev.r[a],stressR:prev.r[a]-.08});states[a]=decay[a].settled({time:t,stressR:prev.r[a]-.08}).status;}version++;}
+  if(prev){for(const a of arms){book.settle({id:`${day-1}:${a}`,exitTime:t-1,availableTime:t,netR:prev.r[a],stressR:prev.r[a]-.08});states[a]=decay[a].settled({time:t,stressR:prev.r[a]-.08}).status;
+ // Mock external recertification solely to exercise the synthetic state transition; never production evidence.
+ if(states[a]==="RECOVERY_CANDIDATE"&&decay[a].approveRecovery({time:t+1,independentGate:true}))states[a]="ACTIVE";}version++;}
   const phase=Math.floor(day/90)%4,centers=[[0,0,0],[4,3,4],[-4,-3,-4],[0,0,0]],features=centers[phase].map(x=>x+(rnd()-.5)*.2);
   const rg=regime.observe(t,features),rows=book.asOf(t+1);
   const best=selectStrategy({time:t+1,regime:rg.regime,book:rows,armMeta,minimum:12,z:1});
   const eligible=best.scores.filter(x=>states[x.arm]==="ACTIVE");
   const conf=gate.evaluate({time:t+1,scores:eligible,flat:true,noPending:true,evidenceVersion:version});
-  const health=crisis.observe({day,equity,feedHealthy:day!==150,novelRegime:rg.regime==="UNKNOWN",shadowRecovery:0,flat:true,noPending:true,independentGate:false});
+  const recoveryRows=eligible.length?rows[eligible[0].arm].filter(x=>x.regime===rg.regime).slice(-12):[];
+ const shadowRecovery=recoveryRows.length===12?recoveryRows.reduce((sum,x)=>sum+.006*x.stressR,0):0;
+ const mockRecoveryGate=recoveryRows.length===12&&eligible[0]?.score>0;
+ const health=crisis.observe({day,equity,feedHealthy:day!==150,novelRegime:rg.regime==="UNKNOWN",shadowRecovery,flat:true,noPending:true,independentGate:mockRecoveryGate});
   const pick=eligible.find(x=>x.arm===conf.active);
   const a=allocateCapital({candidates:pick&&conf.admit&&health.admit?[{id:pick.arm,group:"SHARED",score:pick.score,eligible:true,marginPerRisk:20,minRisk:.0005}]:[],totalRisk:.006*health.riskScale,maxArm:.006,groupCaps:{SHARED:.006},positions:0,pending:0,marginFraction:0});
   if(a.allocations.reduce((x,y)=>x+y.risk,0)>.006*health.riskScale+1e-12||(!health.admit&&a.allocations.length)||rg.regime==="UNKNOWN"&&a.allocations.length)throw Error("integrated risk invariant");
@@ -48,3 +53,5 @@ function testIntegration(){
  return {classification:"SYNTHETIC_REFERENCE_FIXTURE_ONLY",prefixes,paths:simulations.length,daysPerPath:360,avgEnd:avg("equity"),avgFixedEnd:avg("base"),avgTrades:avg("trades"),adaptiveDDP95:percentile("dd",.95),fixedDDP95:percentile("baseDD",.95),adaptiveOutperform:simulations.filter(x=>x.equity>x.base).length,zeroTradePaths:simulations.filter(x=>x.trades===0).length,reviewEligible:simulations.filter(x=>x.review==="ELIGIBLE_FOR_REVIEW").length,pass:true};
 }
 console.log(JSON.stringify({units:[testRegime(),testShadow(),testStrategy(),testConfiguration(),testDecay(),testAllocation(),testCrisis(),testOptimizer()],integrated:testIntegration()},null,2));
+
+// Mock recertification in this fixture is deliberately not independent OOS evidence. No candidate promotion allowed.
