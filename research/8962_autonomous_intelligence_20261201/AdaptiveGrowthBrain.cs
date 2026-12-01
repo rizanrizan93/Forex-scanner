@@ -8,6 +8,7 @@ using E=Rizan.Portfolio.Eur;
 // they are NOT full independent native queue/basket executions.
 static class AdaptiveGrowthBrain {
  public static bool Enabled=>Environment.GetEnvironmentVariable("RESEARCH_GROWTH_BRAIN")=="1";
+ static bool Retention=>Environment.GetEnvironmentVariable("RESEARCH_GROWTH_BRAIN_RETENTION")=="1";
  sealed record Idea(DateTime At,int Side,double Atr,double Anchor,double Stop,double Target,int Hold);
  sealed record Evidence(DateTime Entry,DateTime Closed,double Normal,double Stress);
  sealed record MarketDay(DateTime At,double High,double Low,double Close);
@@ -145,11 +146,17 @@ static class AdaptiveGrowthBrain {
     if(s.Good>=3){s.Mode=4;s.Probation=10;s.Good=0;}
    }else if(s.Mode==4){if(--s.Probation<=0)s.Mode=0;}
   }
-  if(dd>=.48&&q.Decay&&(q.Regime==3||q.Novelty>=4)){if(s.Mode!=2){s.Mode=2;s.Good=0;s.LastEvidence=q.LastClosed;}}
+  if(dd>=(Retention?.52:.48)&&q.Decay&&(!Retention||q.Long<0)&&(q.Regime==3||q.Novelty>=4)){if(s.Mode!=2){s.Mode=2;s.Good=0;s.LastEvidence=q.LastClosed;}}
   if(s.Mode==2)return (0,2);
   double f=q.Scale;
-  if(dd>=.35)f=Math.Min(f,.95);
-  if(s.Mode==4)f=Math.Min(f,.85);
+  if(Retention){
+   // v2: require actual portfolio DD plus independent shadow warning.
+   // Preserve healthy incumbent risk, no multiplier greater than one.
+   bool warning=q.Decay||q.Regime==3||q.Novelty>=4;
+   f=dd>=.45&&q.Decay?.95:dd>=.35&&warning?.975:1;
+   if(dd>=.35&&q.Config>0&&warning)f=Math.Min(f,.975);
+  }else if(dd>=.35)f=Math.Min(f,.95);
+  if(s.Mode==4)f=Math.Min(f,Retention?.95:.85);
   return (f,s.Mode==4?4:f<1?1:0);
  }
  public static bool Allow(string symbol,DateTime at){
