@@ -1,0 +1,38 @@
+name: RIZAN V5 read-only broker probe
+on:
+  push:
+    branches: ['research/rizan-v5-autonomous-20261202']
+    paths:
+      - 'research/rizan_v5_broker_probe_20261202/**'
+      - '.github/workflows/rizan-v5-broker-probe-20261202.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            6.0.x
+            8.0.x
+      - name: Compile against real cTrader SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet build research/rizan_v5_broker_probe_20261202/RizanV5BrokerProbe.csproj -c Release
+          mkdir -p "$RUNNER_TEMP/probe"
+          find research/rizan_v5_broker_probe_20261202 -name '*.algo' -type f -exec cp -v {} "$RUNNER_TEMP/probe/" \;
+          test -n "$(find "$RUNNER_TEMP/probe" -name '*.algo' -type f -print -quit)"
+          cd "$RUNNER_TEMP/probe"
+          sha256sum *.algo > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rizan-v5-broker-probe
+          path: ${{ runner.temp }}/probe
+          if-no-files-found: error
+          retention-days: 7
