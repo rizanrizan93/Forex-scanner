@@ -1,0 +1,52 @@
+{
+  "status": "ACTUAL_DESCRIPTIVE_DIAGNOSTIC",
+  "receipt_sha256": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135",
+  "script_sha256": "97e231a39f126ad47634307835043d731b72bf3f9719b77f3bb541788439aacb",
+  "full_local_diagnostic_sha256": "9c4847e6a43db0a8175d7f41c331cfa5e17d84bf7d6dfa782ca9e254450f22cd",
+  "marks": 16778,
+  "recorded_max_dd_pct": 51.939758844627946,
+  "first_sample_recording_max_dd": "2020-02-06T01:00:00Z",
+  "worst_sampled_mark": {
+    "at": "2020-02-06T01:00:00Z",
+    "equity": 3748742.6078578215,
+    "balance": 3786479.9461058564,
+    "historical_peak": 7785313.711634839,
+    "sampled_dd_pct": 51.848534988956494
+  },
+  "annual_marks_dd_ge_40": {
+    "2020": 465,
+    "2021": 116,
+    "other_years": 0
+  },
+  "growth_basket_diagnostics_2020_onward": [
+    {
+      "symbol": "XAUUSD",
+      "baskets": 595,
+      "winning": 285,
+      "losing": 310,
+      "basket_pf": 2.1414449064274725,
+      "median_reference_balance_return_pct": -0.0898644563799151
+    },
+    {
+      "symbol": "EURUSD",
+      "baskets": 242,
+      "winning": 136,
+      "losing": 106,
+      "basket_pf": 1.4596943248424057,
+      "median_reference_balance_return_pct": 0.006650629349516236
+    },
+    {
+      "symbol": "BTCUSD",
+      "baskets": 166,
+      "winning": 90,
+      "losing": 76,
+      "basket_pf": 1.3692547198042158,
+      "median_reference_balance_return_pct": null
+    }
+  ],
+  "limitations": [
+    "Recorded sample DD is not a time-weighted duration or a complete tick-by-tick equity path. Exact trough timestamp may be between marks.",
+    "Positive historical basket PF and sample distribution do not establish independent alpha or causal attribution.",
+    "BTC reference balances are zero, so normalized returns unavailable. No parameter selection by year or future knowledge."
+  ]
+}
