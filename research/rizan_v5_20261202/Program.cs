@@ -94,3 +94,44 @@ for(int i=0;i<20000;i++){
 }
 Check(pc>0&&pd>0,"nontrivial capacity fixture");
 Console.WriteLine($"PASS capacity assertions={checks-before} exhaustive_fixture_cases=20000 allowed={pc} denied={pd}");
+
+
+int authBefore=checks;
+var auth=new OrderAuthority(cfg);
+var aa=A(p:1);
+var vv=new BrokerView(1,aa,new[]{"old"});
+var symbol=new SymbolCapacity(1,100,1,100,0,0,new LeverageTier[]{new(null,200)});
+OrderProposal P(string id)=>new(id,symbol,new CapacityRequest(20,10,500,500,9));
+Check(!auth.Reserve(P("x"),t).Allowed,"no view");
+Check(auth.Observe(vv,t),"initial view");
+Check(!auth.Observe(vv,t),"repeated revision");
+Check(!auth.Observe(new BrokerView(2,A(p:2),new[]{"old","old"}),t),"duplicate broker positions");
+var concurrent=new AdmissionResult[128];
+System.Threading.Tasks.Parallel.For(0,128,i=>concurrent[i]=auth.Reserve(P("parallel"+i),t));
+Check(concurrent.Count(x=>x.Allowed)==1,"atomic reservation single winner");
+var winner=auth.Journal.Single();
+Check(winner.Units==16,"risk scaled and normalized exactly");
+Check(auth.MarkSubmitted(winner.Id,t),"submit");
+Check(!auth.MarkSubmitted(winner.Id,t),"duplicate submission");
+Check(auth.MarkUnknown(winner.Id),"unknown timeout");
+Check(!auth.ConfirmRejected(winner.Id,false),"unknown cannot release on timeout");
+Check(!auth.Reserve(P("new"),t).Allowed,"unresolved exposure blocks");
+Check(auth.Observe(new BrokerView(2,A(p:1,seconds:1),new[]{"old"}),t.AddSeconds(1)),"post submit view");
+Check(!auth.ConfirmVisibleFill(winner.Id,"old",2),"old position not proof");
+Check(!auth.ConfirmVisibleFill(winner.Id,"not-visible",2),"missing position not proof");
+Check(auth.Observe(new BrokerView(3,A(p:2,risk:160,m:8,seconds:2),new[]{"old","newpos"}),t.AddSeconds(2)),"visible fill view");
+Check(!auth.ConfirmVisibleFill(winner.Id,"newpos",2),"wrong revision");
+Check(auth.ConfirmVisibleFill(winner.Id,"newpos",3),"confirmed fill");
+Check(!auth.Reserve(P(winner.Id),t.AddSeconds(2)).Allowed,"duplicate client id");
+var second=auth.Reserve(P("second"),t.AddSeconds(2));Check(second.Allowed,"release after reconciliation");
+Check(auth.Observe(new BrokerView(4,A(p:2,seconds:3,feed:false),new[]{"old","newpos"}),t.AddSeconds(3)),"unhealthy view observed");
+Check(!auth.MarkSubmitted("second",t.AddSeconds(3)),"new revision invalidates reservation");
+Check(auth.ConfirmRejected("second",false),"cancel never submitted");
+Check(!auth.Reserve(P("third"),t.AddSeconds(3)).Allowed,"unhealthy feed denied");
+Check(auth.Observe(new BrokerView(5,A(p:2,seconds:4),new[]{"old","newpos"}),t.AddSeconds(4)),"fresh reconciled view");
+Check(!auth.Reserve(P("stale"),t.AddSeconds(10)).Allowed,"stale view denied");
+Check(auth.Reserve(P("definite"),t.AddSeconds(4)).Allowed&&auth.MarkSubmitted("definite",t.AddSeconds(4)),"second submit");
+Check(auth.ConfirmRejected("definite",true),"definitive reject releases");
+Check(auth.Observe(new BrokerView(6,A(e:4900,p:2,seconds:5),new[]{"old","newpos"}),t.AddSeconds(5)),"drawdown observed independent of order");
+Check(auth.RiskState.Halted&&!auth.Reserve(P("halted"),t.AddSeconds(5)).Allowed,"latched halt");
+Console.WriteLine($"PASS authority assertions={checks-authBefore} concurrent_contenders=128 accepted_reservations=1");
