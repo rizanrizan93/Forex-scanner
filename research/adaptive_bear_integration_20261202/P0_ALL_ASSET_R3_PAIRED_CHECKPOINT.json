@@ -1,0 +1,39 @@
+{
+  "status": "ACTUAL_NATIVE_ALL_ASSET_R3_COST_PAIR_COMPLETE",
+  "runtime": 15560005853,
+  "initial": 5000,
+  "multiplier": 0.65,
+  "assets": "XAU EUR BTC",
+  "period": "2019-2026-11-13",
+  "baskets": {
+    "all": 126,
+    "XAU": 80,
+    "EUR": 32,
+    "BTC": 14
+  },
+  "B1": {
+    "balance": 354404.3388746852,
+    "dd": 36.590801582646314,
+    "margin": 43.782365801794285,
+    "pf": 1.9011369669164613,
+    "worst_mc_p95": 56.39731027971301,
+    "raw_sha256": "4ab761a4b7be0ab70e8dd62c5a2453db69ce601852e0d579d3b5d8c8cb8cd914"
+  },
+  "B2": {
+    "balance": 223007.6388421059,
+    "dd": 39.06671844221732,
+    "margin": 43.939441607221276,
+    "pf": 1.7966496990866254,
+    "mc_p95": [
+      60.516159275800696,
+      55.88094149192069,
+      51.13252514691086,
+      48.39562517256574
+    ],
+    "raw_sha256": "732f83fce489e49ebb00c7f7f6d3d336283a8004b0263e447f692e1a0a11c5e9",
+    "local_audit_sha256": "df6f68f716be246656b32ba689bb31c0a7cb574fc5426b98bd993ac640e93150"
+  },
+  "mc_paths_new": 16000,
+  "decision": "Adding EUR increases baskets 94→126 and balance but cost2 MC fails by 0.516pp. Test reduced all-asset multipliers .55/.60; no promotion. Isolated diagnostic, not integrated $100 continuous V4.",
+  "live_modified": false
+}
