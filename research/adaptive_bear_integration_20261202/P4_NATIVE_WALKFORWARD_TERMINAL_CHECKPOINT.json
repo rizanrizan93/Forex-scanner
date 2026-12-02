@@ -1,0 +1,50 @@
+{
+  "status": "NATIVE_TEMPORAL_VALIDATION_COMPLETE_DRAWDOWN_PASS_PERSISTENT_SAMPLE_FAIL",
+  "train_commit": "d27220f9f0edb46eb73a326f00911f2284675049",
+  "selection_sha256": "504d61189d78e578fd978da85b4e4fe80ea3d6cf02426e6144205d93e9210c5c",
+  "report_sha256": "ce0adff856b0457d7bce5f797b24dd48ba7d77cf2f858da370128e979146b4b3",
+  "period": "2023-2026-11-13T03:00Z",
+  "initial": 5000,
+  "assets": "XB",
+  "cases": 4,
+  "mc_paths": 32000,
+  "drawdown": {
+    "multiplier": 0.65,
+    "passed": true,
+    "B1": {
+      "balance": 33505.457884722215,
+      "DD": 25.35688647967807,
+      "margin": 25.882429992866328,
+      "baskets": 30,
+      "MC_P95": 36.08719361195606,
+      "sha256": "7d637b3887ea093e5872514d078f545afe9c69d33549c37dc7367164ed2a8681"
+    },
+    "B2": {
+      "balance": 28796.112283859773,
+      "DD": 26.896610556644696,
+      "margin": 26.012480481475585,
+      "baskets": 30,
+      "MC_P95": 38.70266449892325,
+      "sha256": "a861c6e544dec06e2f6ec2e730337f165930f00a38f9816d48da56dd161a0e1d"
+    }
+  },
+  "persistent": {
+    "multiplier": 0.35,
+    "passed": false,
+    "reason": "7 baskets, 37 equity marks; insufficient 96-mark bootstrap sample; not counted as MC pass",
+    "B1": {
+      "balance": 8885.375934835094,
+      "DD": 26.2914752543027,
+      "baskets": 7,
+      "sha256": "68c2bac5f92a05cf0355b63bca88ea2a57097673c072a690d200509f7502adbf"
+    },
+    "B2": {
+      "balance": 7902.559161819277,
+      "DD": 28.376062099454312,
+      "baskets": 7,
+      "sha256": "eeda5770486236dc7efd8f2c75f9f5cf45576b7a5641acd4264b6646127b6e44"
+    }
+  },
+  "all_cases_no_cashflow_errors_or_open_positions": true,
+  "limitations": "Temporal restart validation, reused development history, not independent OOS or integrated V4 results. No promotion."
+}
