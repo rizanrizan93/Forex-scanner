@@ -1,0 +1,13 @@
+{
+  "status": "PASS_FIXTURES_NOT_FINANCIAL_REPLAY",
+  "source": "da80303eadcd08ab9d77a83a53e518ff0a85565f",
+  "workflow": 46869365851,
+  "job": 143419130484,
+  "paths": 12,
+  "daily_records": 48216,
+  "annual_prefixes": 120,
+  "stress_days": 9524,
+  "regime_count": 5,
+  "assertions": 133,
+  "scope": "Synthetic 2027-2037 D1 regime detection, prefix equality, calendar invariance; not market forecasts or full wallet simulations. Native synthetic one-year paired stress is a separate diagnostic."
+}
