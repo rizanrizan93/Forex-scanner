@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_FRESH_NATIVE_V4_B1_PREFIX_NONTERMINAL",
+  "parent": "9ffbc9b508456a26bf44e126a35a1c17929b26d8",
+  "runtime_artifact": 15477320101,
+  "input_checkpoint": "b4abf37ec59699a72c3e23ec8d08a2f562f1aa68",
+  "initial": 100,
+  "cost": 1,
+  "requested_cutoff": "2026-11-13T03:00:00Z",
+  "continuous_wallet": true,
+  "monthly_marks": 113,
+  "previous_partial_overlap": 100,
+  "previous_partial_identical": 100,
+  "latest": {
+    "at": "2021-05-03",
+    "balance": 41974501.43418091,
+    "requests": 31685,
+    "positions": 0,
+    "ack": 0
+  },
+  "first_2021_mark": {
+    "at": "2021-01-04",
+    "balance": 27911439.425173026,
+    "requests": 18681,
+    "matches_archived_bounded_2020_balance_and_orders": true
+  },
+  "snapshot_log_sha256": "ca2adb1fce2a023e909bc808aec5298bf542389e84ba6dbe14089f44af8b5518",
+  "pair_audit": {
+    "commit": "9ffbc9b508456a26bf44e126a35a1c17929b26d8",
+    "local_source_sha256": "04dd370ca87a632ae4e3c26c74a9a8378129248f5b44d564316162834c511074",
+    "fixture_status": "Python compilation, positive ledger reconciliation/self-comparison, five rejection fixtures PASS; no actual paired terminal audit yet."
+  },
+  "terminal_receipt": false,
+  "new_mc_paths": 0,
+  "classification": "Current invocation in progress at snapshot, no continuation guarantee from this checkpoint. Not serialized simulator state. Do not extrapolate or promote.",
+  "protected": "No strategy, frozen ref, main, VPS or LIVE changes."
+}
