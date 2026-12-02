@@ -1,0 +1,89 @@
+{
+  "status": "ACTUAL_4_BOUNDED_NATIVE_CONTROLS_EXACT_ARCHIVED_PARITY",
+  "prereg": "9b70058bf950f58588df4412d7d9c45e62649735",
+  "runner": "7194f28009053a6a39e0e0871b6c5a08e877768c",
+  "runtime": {
+    "INDEX": 15607527632,
+    "TRACE": 15606307499
+  },
+  "period": "2020 isolated CP18 training, physical cutoff 2020-12-31T21:59:00Z",
+  "initial": 1000000,
+  "controls": [
+    {
+      "cost": 1,
+      "balance": 3581944.436556404,
+      "dd": 22.56811217979446,
+      "margin": 43.45964237982372,
+      "baskets": 168,
+      "orders": 1267,
+      "fills": 1253,
+      "peak": 47,
+      "receipt_sha256": "9c71799579a926bca56410cf59fb1c372f798a9c9300874d33cabe63fb7868e9",
+      "paired_audit_sha256": "2a6b7ddacefc95a2b4a28ebff52c903b59409aac5eccf9a0cc3088ef394cf28d",
+      "trace_sha256": "d6624cacd86658bfa372919aa06d5bae62adfcd45eb10e569565d1008f964b74",
+      "ledger_residual": 2.1886080503463745e-8,
+      "preflight": {
+        "calls": 2604,
+        "reduced": 377,
+        "blocked": 33
+      },
+      "xau": {
+        "calls": 1359,
+        "symbol_risk": 320,
+        "symbol_risk_reduced": 299,
+        "symbol_risk_blocked": 21,
+        "portfolio_risk": 11,
+        "low_dd_symbol_risk_calls": 308,
+        "low_dd_reduced_only_approved_requested_units": 0.3721384651592373,
+        "all_dd_reduced_only_ratio": 0.375743862950286
+      }
+    },
+    {
+      "cost": 2,
+      "balance": 3021520.1634823494,
+      "dd": 23.481797202699507,
+      "margin": 42.88774893456403,
+      "baskets": 169,
+      "orders": 1199,
+      "fills": 1189,
+      "peak": 42,
+      "receipt_sha256": "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1",
+      "paired_audit_sha256": "4a12651b2be8bc2495cdfe3b11b8ca4bd9b94977fc19bee7bdab63768346b86e",
+      "trace_sha256": "6ce4ecd36ccb3865282b5359d8ee4b610b0fa3bae4ed2be5833e48fe2d5b49d7",
+      "ledger_residual": 0,
+      "preflight": {
+        "calls": 2492,
+        "reduced": 419,
+        "blocked": 35
+      },
+      "xau": {
+        "calls": 1322,
+        "symbol_risk": 343,
+        "symbol_risk_reduced": 321,
+        "symbol_risk_blocked": 22,
+        "portfolio_risk": 11,
+        "low_dd_symbol_risk_calls": 324,
+        "low_dd_reduced_only_approved_requested_units": 0.3279455632268416,
+        "all_dd_reduced_only_ratio": 0.3321815207261422
+      }
+    }
+  ],
+  "all": {
+    "exit_zero": true,
+    "exact_raw_archive_sha_both_runtime_both_cost": true,
+    "gate_counters_identical_INDEX_TRACE": true,
+    "telemetry_counters_reconciled": true,
+    "zero_errors_deposits_unresolved_open": true,
+    "new_mc_paths": 0
+  },
+  "auditor_sha256": "97760fd478400b9297c92afa80c067ce393ab541492dda4bfbd44fb59950d51a",
+  "interpretation": "Historical bounded telemetry directly establishes the first-rejected-step symbol stress cap is the most frequent XAU binding mask in 2020 CP18 control at both costs. Not a causal effect of altering the budget; repeated calls not unique trades. Counts are disjoint exclusive masks in these cases. No removal of risk limits or order protections. Full 2012–2026 parity still required before locked financial ablations. Frequency 14.0/14.0833 below15 even here. MC previously audited identical equity series, not new independent MC.",
+  "archive": {
+    "name": "RIZAN_CP33B_BOUNDED_PARITY_FREQUENCY_EVIDENCE_20261203.zip",
+    "sha256": "cbe4ed33a907ea9456fcd6bef144d7bc8bfa00a0c5519a09d1d628c5226971f2",
+    "bytes": 3740708,
+    "verified_files": 54,
+    "private_feeds_excluded": true
+  },
+  "no_promotion": true
+}
