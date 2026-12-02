@@ -1,0 +1,150 @@
+{
+  "status": "P1_D1_HISTORICAL_DIAGNOSTIC_EXECUTED_NO_FINANCIAL_REPLAY",
+  "parent": "a9234257f18ce47715fbf430c827c789b2fb8f19",
+  "source_commits": [
+    "ff505effa1104254ed5dc44b5b9e4cd48b38ebc7",
+    "39f76bedfe419149c586bea2c92761aad5718b95"
+  ],
+  "source_sha256": {
+    "daily_cpp": "0c691051ba2337ea64e0c8f8deaa3b914288b9b23f09c1ca1d8867e5d11d699a",
+    "daily_audit_py": "b8a4f09c83b8bb3ef3db2ab3055f0269cbc7e977ee117ee3a9c4d9631fcb34d9"
+  },
+  "local_full_receipt_sha256": "79f596e29b43a8c7c62fa5cd2ff88363fd9cedb42427964c890fff721ed9b465",
+  "m1_rows": 14943348,
+  "qualifying_d1": 10642,
+  "physical_prefix_and_future_mutation_tests": 30,
+  "passes": 30,
+  "symbols": {
+    "XAU": {
+      "rows": 5271503,
+      "daily": 3874,
+      "early": 907,
+      "persistent": 872,
+      "drawdown": 1126,
+      "transitions": 362,
+      "regimes": {
+        "UNKNOWN": 229,
+        "RECOVERY": 1724,
+        "EARLY": 492,
+        "SIDEWAYS": 336,
+        "PERSISTENT": 726,
+        "ACCELERATING": 211,
+        "RALLY": 151,
+        "CAPITULATION": 5
+      },
+      "daily_sha256": "d8e9f0a12377266a1f21d51de521662a5311580b278f2f85ab5ec03f1f806046",
+      "forward5_mean_pct": {
+        "periods": [
+          "2012-2018",
+          "2019-2022",
+          "2023-2026"
+        ],
+        "drawdown": [
+          0.023655,
+          -0.132374,
+          0.112036
+        ],
+        "drawdown_plus_veto": [
+          0.115869,
+          -0.113295,
+          0.144136
+        ],
+        "persistent": [
+          0.020186,
+          -0.440779,
+          3.580864
+        ],
+        "persistent_last_n": 2
+      }
+    },
+    "EUR": {
+      "rows": 5534545,
+      "daily": 3895,
+      "early": 1237,
+      "persistent": 1367,
+      "drawdown": 1337,
+      "transitions": 328,
+      "regimes": {
+        "UNKNOWN": 229,
+        "SIDEWAYS": 351,
+        "RECOVERY": 1353,
+        "EARLY": 387,
+        "PERSISTENT": 1385,
+        "ACCELERATING": 68,
+        "RALLY": 122
+      },
+      "daily_sha256": "ce8663c2167eabcc6fabc45df9f5db48c4cc5543112e5e8e7b01e2ec8bdd9a6e",
+      "forward5_mean_pct": {
+        "periods": [
+          "2012-2018",
+          "2019-2022",
+          "2023-2026"
+        ],
+        "drawdown": [
+          0.10225,
+          0.020295,
+          -0.041644
+        ],
+        "drawdown_plus_veto": [
+          0.083238,
+          0.00873,
+          -0.053812
+        ],
+        "persistent": [
+          0.10292,
+          0.070508,
+          -0.417366
+        ]
+      }
+    },
+    "BTC": {
+      "rows": 4137300,
+      "daily": 2873,
+      "early": 734,
+      "persistent": 651,
+      "drawdown": 809,
+      "transitions": 228,
+      "regimes": {
+        "UNKNOWN": 229,
+        "RECOVERY": 1305,
+        "EARLY": 411,
+        "SIDEWAYS": 182,
+        "ACCELERATING": 147,
+        "PERSISTENT": 500,
+        "RALLY": 91,
+        "CAPITULATION": 8
+      },
+      "daily_sha256": "7df3dd0116021a5cd110dc12b1b515eb2cca60bca00efc6f099d99083849cf08",
+      "forward5_mean_pct": {
+        "periods": [
+          "2012-2018",
+          "2019-2022",
+          "2023-2026"
+        ],
+        "drawdown": [
+          null,
+          -0.304674,
+          -0.845274
+        ],
+        "drawdown_plus_veto": [
+          null,
+          -0.383994,
+          -0.740421
+        ],
+        "persistent": [
+          null,
+          -0.148155,
+          -0.356432
+        ]
+      }
+    }
+  },
+  "limits": [
+    "Row counts match old receipt but not canonical M1 SHA-256, nor flag-by-flag native parity",
+    "Daily forward returns are overlapping ex-post labels, before costs, not tradable returns or independent OOS",
+    "P1 H4/H1 SMC and actual order selection not complete",
+    "No native financial replay or MC since this checkpoint"
+  ],
+  "decision": "Do not use daily regime alone as entry; BTC gate negative forward mean in both modern windows, require prospective settled conditional entry expectancy. Preserve incumbent; no promotion.",
+  "live_modified": false
+}
