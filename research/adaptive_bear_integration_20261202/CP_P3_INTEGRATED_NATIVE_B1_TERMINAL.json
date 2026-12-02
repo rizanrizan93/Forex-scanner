@@ -1,0 +1,81 @@
+{
+  "status": "COMPLETED_NATIVE_B1_RESEARCH_NOT_PROMOTED",
+  "source": "dc854f5bfdf8d929ab7f487349560ae197f7bdba",
+  "artifact": 15567991749,
+  "profile_sha256": "a423771dbf12cec790c864a9e41a66a7636388ec6eed79b09486ba28a4283748",
+  "start": 100,
+  "contributions": 100,
+  "leverage": 200,
+  "period": "2012-01-02 to 2026-11-13T03:00:00Z",
+  "cost": 1,
+  "result": {
+    "balance": 2903585692.6357017,
+    "floating_dd_pct": 51.939758844627946,
+    "closed_dd_pct": 46.58753906644403,
+    "margin_pct": 48.73842030538444,
+    "pf": 1.9401782715579692,
+    "baskets": 2845,
+    "months": 179,
+    "baskets_per_month": 15.893854748603353,
+    "baskets_by_asset": {
+      "XAU": 1317,
+      "EUR": 1351,
+      "BTC": 177
+    },
+    "orders": 490223,
+    "maximum_positions": 2069,
+    "maximum_gross_notional": 17280631321.249546,
+    "open_positions": 0,
+    "errors": 0,
+    "ledger_residual_usd": 0.00030422210693359375
+  },
+  "archived_v4_control": {
+    "receipt_commit": "16e13b98decb2576658bf1809d0a603fc04a49ea",
+    "balance": 2889121804.3127027,
+    "delta_usd": 14463888.322999,
+    "delta_pct": 0.500632694039016,
+    "comparison": "historical archived control, fresh paired off-mode pending"
+  },
+  "admissions": {
+    "drawdown_allowed": 6,
+    "persistent_allowed": 0,
+    "matched_exact_baskets": 3,
+    "matched_pnls": [
+      -24463379.31158044,
+      -14357088.284211537,
+      17819095.736840915
+    ],
+    "note": "matched basket PnL not incremental attribution; 3 admissions without matched new basket"
+  },
+  "annual_balance": {
+    "2012": 4421.067999999805,
+    "2013": 76429.21149999047,
+    "2014": 367750.49349997257,
+    "2015": 728164.3144999472,
+    "2016": 985467.128499913,
+    "2017": 1126907.8784998881,
+    "2018": 1239039.2284998412,
+    "2019": 4718805.370850431,
+    "2020": 27911439.425173026,
+    "2021": 37221690.64107631,
+    "2022": 256665873.14401904,
+    "2023": 467717921.42983377,
+    "2024": 861714890.2427611,
+    "2025": 1616516316.2788942,
+    "2026": 2903585692.6357017
+  },
+  "sha256": {
+    "raw": "c3fb52a6e82b6f83b34d857077d71b19d496051068b8c7d068b3b389b7cc3ede",
+    "audit": "11b018eb911fe1465dabb8b398dcc34965f4ea08eff7d74d7343af88f571f57a",
+    "admission": "2cc6089bff5828b267bebee5f0402bcf87279c40dd3398a561df2ee52638b0cb",
+    "log": "63b42f6278ec6685449de9d1b1156953b28a1495d182c81a089a22cc9db01de1"
+  },
+  "limitations": [
+    "Synthetic M1 execution, retrospective Phase A admissions inherited, actual broker capacity/stopout not certified",
+    "B2 and individual full challenger/control replays pending",
+    "six admissions only, no full independent strategy selection, no independent OOS",
+    "$10B target not met"
+  ],
+  "promotion": false,
+  "live_modified": false
+}
