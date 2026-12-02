@@ -1,0 +1,84 @@
+{
+  "status": "R3_DRAWDOWN_PAIRED_REFINEMENT_TERMINAL",
+  "source_commit": "234b6f25852dfbe1571bd0285ce545b78608d51c",
+  "prior_checkpoint": "36bc4284782c3ea3e848400fe56a396beec73159",
+  "native_cases_cumulative": 13,
+  "mc_paths_cumulative": 208000,
+  "period": "2019-2026-11-13",
+  "initial": 5000,
+  "baskets_each": 94,
+  "results": [
+    {
+      "m": 0.35,
+      "cost": 1,
+      "balance": 124013.76,
+      "dd": 25.2,
+      "margin": 19.5,
+      "pf": 2.698,
+      "mc_p95_max": 39.141,
+      "sha256": "95a8643cf544cbf722c1994121af08d39ed2133b3cdbcf06044b751f5fade370"
+    },
+    {
+      "m": 0.5,
+      "cost": 1,
+      "balance": 183512.3,
+      "dd": 30.84,
+      "margin": 20.04,
+      "pf": 2.49,
+      "mc_p95_max": 47.229,
+      "sha256": "eeea3630fc9df08ef6da9d92530e69400c740737e6056ecdd8f5736308b49b7a"
+    },
+    {
+      "m": 0.65,
+      "cost": 1,
+      "balance": 224675.08,
+      "dd": 35.95,
+      "margin": 26.12,
+      "pf": 2.307,
+      "mc_p95_max": 53.229,
+      "sha256": "ae457ba18a03e92f86694739b9de58eafac970d819b979024842a5f45bf47293"
+    },
+    {
+      "m": 0.7,
+      "cost": 1,
+      "balance": 234344.61,
+      "dd": 37.45,
+      "margin": 28.17,
+      "pf": 2.252,
+      "mc_p95_max": 54.82,
+      "sha256": "0c0d81466e7975fc16ed26368da920a09a3e66619f7e10b72a5c9ddc5da6ad64"
+    },
+    {
+      "m": 0.7,
+      "cost": 2,
+      "balance": 155373.62,
+      "dd": 38.2,
+      "margin": 28.19,
+      "pf": 2.117,
+      "mc_p95_max": 57.982,
+      "sha256": "f1035a6832ae6f6e5286e33026aa8e8091e3fb9484aa066385a1483a14066dee"
+    },
+    {
+      "m": 0.75,
+      "cost": 1,
+      "balance": 243207.1,
+      "dd": 38.71,
+      "margin": 30.21,
+      "pf": 2.199,
+      "mc_p95_max": 56.18,
+      "sha256": "f41e6a0ddfedf6342527cbd8f3b7f122da8ec1c2797612d92c9ca734a3204175"
+    },
+    {
+      "m": 0.75,
+      "cost": 2,
+      "balance": 159941.32,
+      "dd": 39.42,
+      "margin": 30.23,
+      "pf": 2.075,
+      "mc_p95_max": 59.199,
+      "sha256": "36bf29c522b599212da68eb80d38e3e0c96ee591e03c6ac47fbf34129fc175d7"
+    }
+  ],
+  "note": "metrics rounded for compact index; raw gzip hashes identify actual receipts; 0.75 highest tested risk-passing, 0.65 preferred buffer, no independent OOS or integrated V4 test. MC sampled equity only. No promotion.",
+  "live_modified": false
+}
