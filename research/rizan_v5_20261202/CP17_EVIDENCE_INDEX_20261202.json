@@ -1,0 +1,34 @@
+{
+  "label": "RIZAN_V5_UNCAPPED40_FULL_DIAGNOSTIC_20261202",
+  "status": "FREEZE_RESEARCH_EVIDENCE_ONLY",
+  "paired_terminal": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "B1_terminal": "b4307bb135a5c3572a9d5e0cf098130e5e98311f",
+  "inputs": "ac59907205fd06d5d2cd5c1e48783283a141b699",
+  "prereg": "5666a739b36de72cdbc45997dc44e16e4d8139f7",
+  "archive": {
+    "name": "RIZAN_V5_CP17_UNCAPPED40_20261202.zip",
+    "bytes": 52237744,
+    "sha256": "83cd048ca19c1e5b47fb7e41c7da346682fbee147027791249cf41a76da52e6a",
+    "verified_entries": 38,
+    "manifest_entry": 1,
+    "private_feeds_excluded": true,
+    "raw_receipts_delivered_in_archive_not_git": true
+  },
+  "actual_terminal_replays": 2,
+  "mc_paths": 32000,
+  "running_replay_processes": 0,
+  "remaining": [
+    "Improve growth opportunity frequency 12.08/12.11 to >=15 without loosening risk limits",
+    "Evaluate causal adaptive risk/strategy allocation, benchmark $804.627m/$292.861m rather than forcing $10B",
+    "Broker-certified capacity including exposure, activity rate, tiers and stopout; simulated 1151/1097 concurrent positions and $7.22B/$3.64B gross notional not verified",
+    "Prospective seed and handoff selection, independent OOS, real tick and market-path stress, durable broker execution and integrated subledger"
+  ],
+  "unchanged": [
+    "Frozen V4",
+    "Frozen R3",
+    "main",
+    "VPS",
+    "LIVE cBots",
+    "CP15 capped evidence"
+  ]
+}
