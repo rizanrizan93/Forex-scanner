@@ -1,0 +1,22 @@
+{
+  "status": "CP33_PHYSICAL_SEED_PREFIX_NATIVE_BUILD_FIXTURES_PASS_FINANCIAL_PENDING",
+  "source": "4082fd6a752bcde0b15e5375b9fb04d94c9d19a3",
+  "workflow_commit": "67577e591f93a7d04a0228a9c0e5064ab465af20",
+  "input_checkpoint": "42c59d8c44f11c7d982b91908047302d4012cc47",
+  "workflow_run": 46909269832,
+  "job": 143559923178,
+  "artifact": 15619307411,
+  "zip_bytes": 33782906,
+  "zip_sha256": "e3b79ecc7e1801d2404cfe5204e3b5cb438bfffc84f3e8a9c773c77cc7c4b9f9",
+  "manifest_ok": 187,
+  "fixtures": {
+    "new_cutoff_assertions": 20002,
+    "randomized": 10000,
+    "first_factor_assertions": 60004,
+    "normal_btc_cutoff_identity": true,
+    "empty_btc_fail_closed": true,
+    "legacy_selftests": "PASS"
+  },
+  "limitations": "Nonempty stream cutoff parity established only on fixtures; full native financial parity and bounded actual Seed replay not yet tested. Explicit opt-in empty BTC only 2012–2018 Seed diagnostic; no look-ahead price bars in physically truncated dataset. Retrospective seed module/tape selection not cured. No new strategy results or promotion.",
+  "next": "After CP33 full controls and diagnostic parity, establish actual seed prefix CONTROL financial parity on strictly earlier orders/equity vs full CP17 (exclude terminal forced closes at cutoff), then one-factor paired Seed04/Seed025."
+}
