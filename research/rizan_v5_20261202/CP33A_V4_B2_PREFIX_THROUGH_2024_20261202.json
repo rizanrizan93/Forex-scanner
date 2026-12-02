@@ -1,0 +1,18 @@
+{
+  "status": "ACTUAL_NATIVE_PREFIX_NOT_TERMINAL",
+  "runtime_artifact": 15477320101,
+  "cost": 2,
+  "initial_balance": 100,
+  "latest_mark_utc": "2025-01-02",
+  "balance": 555345490.9728671,
+  "requests": 229910,
+  "positions": 0,
+  "ack": 0,
+  "monthly_marks": 157,
+  "prefix_log_bytes": 17956,
+  "prefix_log_sha256": "6432ea62d073bfd9699f94354f30d5be8f95dff191dc31217d918be14b38396e",
+  "terminal_receipt": false,
+  "mc": false,
+  "reference_terminal_hash": "98bd8509676efffa374c3658c5513abe6aa4a343c06919251431c8f16543088b",
+  "note": "Running full 2012–2026 requested. This prefix is not successful full replay, not evidence of exact B2 terminal parity, not a candidate, and not a promotion."
+}
