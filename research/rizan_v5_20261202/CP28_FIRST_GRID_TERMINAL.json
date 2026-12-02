@@ -1,0 +1,50 @@
+{
+  "status": "SIX_ACTUAL_NATIVE_TERMINAL_REPLAYS_NO_QUALIFYING_CANDIDATE",
+  "prereg": "e7f8c4086a708aa1d20866074380e1a76a081f90",
+  "runtime": 15595880635,
+  "initial": 1000000,
+  "year": 2020,
+  "off_parity": {
+    "B1": "8f350f5ac46032927fe3755b160d0dc627e3d1e6a3d015bf79d153e979c6efe9",
+    "B2": "0b3347c671d4ec25f299411df1698ada6d1c842557e03d05cb9edaad3c9cd2dc",
+    "byte_identical_to_CP19_corrected": true,
+    "orders": 2442,
+    "equity": 3328
+  },
+  "results": [
+    {
+      "cost": 1,
+      "arm": "ROUTER_ONLY and EXPANDED exact duplicate",
+      "balance": 3192329.6828055107,
+      "dd": 22.574371634055204,
+      "margin": 43.14832170966255,
+      "baskets": 155,
+      "mc_p95": 32.91242118306105,
+      "raw_sha256": "ad2b0d5c22851489452cae54eeebfc8773a0c8c2facdb31956cca15f73c02b3a"
+    },
+    {
+      "cost": 2,
+      "arm": "ROUTER_ONLY and EXPANDED exact duplicate",
+      "balance": 2682939.0277087027,
+      "dd": 23.59116922048938,
+      "margin": 42.58365519172042,
+      "baskets": 156,
+      "mc_p95": 34.919252876891235,
+      "raw_sha256": "738f78ecd85a9ff23f126c5d62dc889472f6ad7fe8403ab69e1f43e801ea6c7f"
+    }
+  ],
+  "MC": {
+    "evaluations": 64000,
+    "distinct_receipt_paths": 32000,
+    "method": "sampled equity bootstrap"
+  },
+  "reachability": {
+    "new_XAU_raw_candidates": 387,
+    "new_selected": 0,
+    "legacy_router_only_XAU_selected": 20,
+    "BTC_selected": 4,
+    "scope": "2019 warmup plus 2020 replay tape; raw candidates are not filled trades"
+  },
+  "decision": "All new arms fail frequency >=180 and paired balance relative to control. No new XAU fills; do not relax gates post-hoc. Champion-plus experiment independently preregistered.",
+  "no_live_changes": true
+}
