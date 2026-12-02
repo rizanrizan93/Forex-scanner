@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using Rizan.V5;
+using Rizan.Portfolio;
 using C=ResearchShadowRouter.Candidate;
 
 // Native research adapter. Generates optional new signal families and selects
