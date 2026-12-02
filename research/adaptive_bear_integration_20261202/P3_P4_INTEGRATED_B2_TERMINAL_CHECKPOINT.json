@@ -1,0 +1,55 @@
+{
+  "status": "FULL_NATIVE_ADAPTIVE_B2_TERMINAL_EXACT_ARCHIVED_CONTROL_PARITY",
+  "runtime_artifact": 15567991749,
+  "runtime_source": "dc854f5bfdf8d929ab7f487349560ae197f7bdba",
+  "period": "2012-2026-11-13T03:00:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "deposits": 0,
+  "balance": 2441364966.2162995,
+  "floating_dd_pct": 58.893400931121555,
+  "margin_pct": 49.5491016400921,
+  "pf": 1.8976668802604804,
+  "baskets": 2833,
+  "orders": 415178,
+  "error_count": 0,
+  "terminal_open": 0,
+  "ledger_residual": 0.0006899833679199219,
+  "raw_receipt_sha256": "98bd8509676efffa374c3658c5513abe6aa4a343c06919251431c8f16543088b",
+  "archived_control": "812f54b9595eb26fd3e633397fdf079b41f9a0dd",
+  "archived_raw_sha256": "98bd8509676efffa374c3658c5513abe6aa4a343c06919251431c8f16543088b",
+  "exact_byte_parity": true,
+  "delta_balance": 0,
+  "selector": {
+    "admissions": 6,
+    "matched_baskets": 4,
+    "daily_sha256": "63caa714dcd86714770022fa3f6539dfdf256bcbc1a4016f06b955fc274187dc",
+    "effect": "none in terminal financial receipt despite eligible scoped sizing"
+  },
+  "mc": {
+    "paths": 16000,
+    "method": "moving noncircular block bootstrap on sampled log equity marks, 4000/block",
+    "seed": 20261202,
+    "marks": 16690,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      75.58294597191882,
+      74.45032883754675,
+      71.32482281001458,
+      68.78897753111015
+    ],
+    "breach60": [
+      1974,
+      1794,
+      1329,
+      956
+    ]
+  },
+  "decision": "No promotion: B1 only +0.50%, B2 no incremental profit, MC tail fails both costs. Exact archive B2 parity is strong control evidence, not a new off-mode build run. Synthetic M1, retrospective seed and broker capacity remain blockers.",
+  "live_modified": false
+}
