@@ -1,0 +1,14 @@
+{
+  "status": "PREREGISTERED_PHASE_AND_ALLOCATION_DIAGNOSTICS",
+  "parent": "2815c2523f12c23da30860ca65538769ff498e41",
+  "CP29": {
+    "policy": "Use observed balance/equity >= existing $5000 handoff goal, flat/reconciled exposure, DD <20%, at least 3 distinct newly matured qualified daily growth evidence records; no calendar membership. Evidence from existing paired shadow GrowthBrain daily features, with n>=32, long>0.05, short>=0, no decay/stress/novelty>=4. Seed tape remains retrospectively selected, so this is transition-only diagnostic, not full causal seed.",
+    "native_window": "2012 through physically truncated 2014-12-31; exact old seed inputs truncated to prefix; BTC helper nonoverlap as required by simulator; $100 continuous within window; both costs.",
+    "constraints": "Test optional one-way gate only; reversible phase state tested in fixtures, not wired to actual native lifecycle until safe drain/reconcile."
+  },
+  "CP30": {
+    "policy": "Optional daily per-symbol stressed cap from completed GrowthBrain features. Unknown/evidence <32 -> incumbent 4%; decay/negative long -> 2%; stress or novelty warning ->3%; else 4%. No increase above current cap; aggregate risk 10%, margin50%, no position cap.",
+    "window": "2020 isolated $1m, same CP18 CONTROL signal router, both costs; compare preregistered base; frequency >=180 and balance not worse paired."
+  },
+  "limits": "Risk cap decision cannot use current/future closed trade. GrowthBrain used for read-only evidence, not its older admission scale. Both policies off default. No claims of production, true ticks or independent OOS."
+}
