@@ -26,5 +26,7 @@ def file_once(path,a,b):
 file_once(p/'ReplaySizing.cs','balance=peak=100;','balance=peak=global::NativeBearAdmission.Initial;')
 file_once(p/'ReplaySizing.cs','InitialCash=100,','InitialCash=global::NativeBearAdmission.Initial,')
 file_once(p/'ReplayDiagnostics.cs','double peak=100,','double peak=NativeBearAdmission.Initial,')
+# A disallowed original signal cannot trigger a handoff or index a filtered tape.
+once('ResearchXau.IsOriginal(at)&&phaseTime', 'ResearchXau.IsOriginal(at)&&xt.Signals.ContainsKey(at)&&phaseTime')
 r.write_text(s)
 print('NATIVE_BEAR_PATCH_APPLIED')
