@@ -7,7 +7,7 @@ namespace Rizan.V5;
 // pending orders and reserved but unacknowledged exposure in each account snapshot.
 public sealed record RiskConfig(double SoftDD=.20,double DefensiveDD=.30,double FreezeDD=.45,double HaltDD=.50,
  double MarginLimit=.50,double OpenRiskLimit=.10,double SingleBasketLimit=.025,double StressFactor=1.5,
- double MinimumFreeMarginFraction=.20,int MaxSnapshotAgeSeconds=5,int MaxPositions=10){
+ double MinimumFreeMarginFraction=.20,int MaxSnapshotAgeSeconds=5,int? MaxPositions=10){
  public void Validate(){
   if(!double.IsFinite(SoftDD)||!double.IsFinite(DefensiveDD)||!double.IsFinite(FreezeDD)||!double.IsFinite(HaltDD)||
      !(0<SoftDD&&SoftDD<DefensiveDD&&DefensiveDD<FreezeDD&&FreezeDD<HaltDD&&HaltDD<1)||
@@ -16,7 +16,7 @@ public sealed record RiskConfig(double SoftDD=.20,double DefensiveDD=.30,double 
      !double.IsFinite(SingleBasketLimit)||SingleBasketLimit<=0||SingleBasketLimit>OpenRiskLimit||
      !double.IsFinite(StressFactor)||StressFactor<1||
      !double.IsFinite(MinimumFreeMarginFraction)||MinimumFreeMarginFraction<0||MinimumFreeMarginFraction>=1||
-     MaxSnapshotAgeSeconds<1||MaxPositions<1)throw new ArgumentException("INVALID_RISK_CONFIG");
+     MaxSnapshotAgeSeconds<1||(MaxPositions.HasValue&&MaxPositions.Value<1))throw new ArgumentException("INVALID_RISK_CONFIG");
  }
 }
 public sealed record AccountSnapshot(DateTimeOffset At,double Balance,double Equity,double Margin,double OpenRisk,
@@ -45,7 +45,7 @@ public sealed class PortfolioRiskGovernor {
   if(!a.Reconciled||!a.FeedHealthy||!a.AllProtected)return Deny("UNSAFE_STATE");
   if(!double.IsFinite(r.RequestedRisk)||r.RequestedRisk<=0||!double.IsFinite(r.RequestedMargin)||r.RequestedMargin<=0||
      r.AdditionalPositions<=0)return Deny("INVALID_REQUEST");
-  if((long)a.Positions+a.ReservedPositions+r.AdditionalPositions>cfg.MaxPositions)return Deny("POSITION_CAP");
+  if(cfg.MaxPositions.HasValue&&(long)a.Positions+a.ReservedPositions+r.AdditionalPositions>cfg.MaxPositions.Value)return Deny("POSITION_CAP");
   if(dd>=cfg.FreezeDD)return Deny("DD_FREEZE");
   double capital=Math.Min(a.Balance,a.Equity);
   if(capital<=0)return Deny("NO_CAPITAL");
