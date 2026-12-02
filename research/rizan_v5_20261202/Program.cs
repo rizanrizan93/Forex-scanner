@@ -135,3 +135,10 @@ Check(auth.ConfirmRejected("definite",true),"definitive reject releases");
 Check(auth.Observe(new BrokerView(6,A(e:4900,p:2,seconds:5),new[]{"old","newpos"}),t.AddSeconds(5)),"drawdown observed independent of order");
 Check(auth.RiskState.Halted&&!auth.Reserve(P("halted"),t.AddSeconds(5)).Allowed,"latched halt");
 Console.WriteLine($"PASS authority assertions={checks-authBefore} concurrent_contenders=128 accepted_reservations=1");
+
+
+var freeAuth=new OrderAuthority(cfg);
+Check(freeAuth.Observe(new BrokerView(1,A(m:3000),Array.Empty<string>()),t),"free margin regression snapshot");
+var freeDecision=freeAuth.Reserve(new OrderProposal("margin-regression",symbol,new CapacityRequest(10,1,100,100,1)),t);
+Check(freeDecision.Allowed,"30% existing margin should not violate 20% minimum free margin");
+Console.WriteLine("PASS free-margin regression (existing margin 30%, free-margin floor 20%)");
