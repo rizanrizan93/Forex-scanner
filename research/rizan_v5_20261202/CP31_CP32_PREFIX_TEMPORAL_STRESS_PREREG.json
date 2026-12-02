@@ -1,0 +1,13 @@
+{
+  "status": "PREREGISTERED_CP31_CP32_DIAGNOSTICS",
+  "parent": "21c0fef0dddc89f54c3b33096c09a491e3c643f4",
+  "CP31": {
+    "physical_prefix": "CHAMPION_REBUILT 2020, both costs, truncate all feeds to 2020-07-01 exclusive, rebuild tapes. Compare exact pre-cutoff order/equity and causal decision/regime records; EUR virtual-state reconstruction must match originals.",
+    "temporal_reference": "Fixed CHAMPION_REBUILT and matched control 2021, $1m isolated wallet, both costs, physically separate warmup and cutoff 2022-01-01. No selected winner; not independent OOS because V4 development saw these years."
+  },
+  "CP32": {
+    "daily_fixture": "12 seeded synthetic daily paths spanning 2027-01-01 to 2037-12-31 with alternating bull/bear/range/recovery drift, volatility shocks and regime breaks. Compare annual prefix and time-shift invariant labels/values; no financial result or forecast.",
+    "native_scenario": "Two exogenous joint block-resampled M1 paths (sustain_bear, bear_whipsaw) using previous stress generator, shifted +2555 days preserving weekdays; 2027 diagnostic calendar, $1m isolated wallet, cost2, fixed control and champion-rebuilt. Set XAU both permission flags=1 only during synthetic segment as explicit permissive stress assumption (not real permissions); same for both arms. No frozen seed tape, no future forecast, no 11-year native stress claim."
+  },
+  "requirements": "Same risk caps, no fixed position ceiling. Separate terminal audits, no promotion based on synthetic paths or failed training. If runtime/time blocks, record incomplete."
+}
