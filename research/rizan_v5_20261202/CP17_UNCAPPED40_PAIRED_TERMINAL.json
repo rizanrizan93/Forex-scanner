@@ -1,0 +1,137 @@
+{
+  "status": "PAIRED_FULL_NATIVE_TERMINAL_NUMERICAL_GATES_PASS_RESEARCH_ONLY",
+  "prereg": "5666a739b36de72cdbc45997dc44e16e4d8139f7",
+  "runtime_artifact": 15585443711,
+  "profile": "UNCAPPED40",
+  "initial": 100,
+  "continuous": true,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "months": 179,
+  "nominal_leverage": 200,
+  "caps": {
+    "artificial_position_cap": null,
+    "broker_limit": null,
+    "seed_stress_cap": 0.06,
+    "symbol_stress_cap": 0.04,
+    "portfolio_stress_cap": 0.1,
+    "margin": 0.5
+  },
+  "results": [
+    {
+      "cost": 1,
+      "balance": 804627299.3579174,
+      "dd": 31.63927491814695,
+      "margin": 49.01065995890148,
+      "pf": 1.8179169525127918,
+      "baskets": 2844,
+      "frequency": 15.888268156424582,
+      "growth_frequency_2020_onward": 12.08433734939759,
+      "requests": 146135,
+      "fills": 145996,
+      "max_positions": 1151,
+      "symbol_peaks": {
+        "XAUUSD": 942,
+        "EURUSD": 1048,
+        "BTCUSD": 128
+      },
+      "gross_notional": 7223138663.267372,
+      "ledger_residual": 0.0004315376281738281,
+      "mc_p95": [
+        50.86722932423693,
+        46.97097405627581,
+        44.47340257194935,
+        42.16942420985424
+      ],
+      "breach60": [
+        19,
+        8,
+        4,
+        0
+      ],
+      "raw_sha256": "e0965272e6274c5cdd8063a323cda5f26ca2de0349116ae0bc66b8adee596aca",
+      "symbol_net_pnl": {
+        "XAUUSD": 641200897.3568559,
+        "EURUSD": 20048424.043090355,
+        "BTCUSD": 143377877.9575691
+      }
+    },
+    {
+      "cost": 2,
+      "balance": 292860841.6488881,
+      "dd": 35.57996389017945,
+      "margin": 49.621448610433724,
+      "pf": 1.7822888149094023,
+      "baskets": 2814,
+      "frequency": 15.720670391061452,
+      "growth_frequency_2020_onward": 12.108433734939759,
+      "requests": 68369,
+      "fills": 68215,
+      "max_positions": 1097,
+      "symbol_peaks": {
+        "XAUUSD": 492,
+        "EURUSD": 1060,
+        "BTCUSD": 105
+      },
+      "gross_notional": 3639703922.261053,
+      "ledger_residual": -0.00014859437942504883,
+      "mc_p95": [
+        55.72240045927755,
+        54.45727458944587,
+        51.147826115953976,
+        48.482293799198814
+      ],
+      "breach60": [
+        81,
+        64,
+        26,
+        5
+      ],
+      "raw_sha256": "33cb20933c55a22e6a5bd94a6ee455369e56081f8bbba5c2d6719b26b12f8bff",
+      "symbol_net_pnl": {
+        "XAUUSD": 224692483.9784488,
+        "EURUSD": 9033658.540268673,
+        "BTCUSD": 59134599.13032439
+      }
+    }
+  ],
+  "all_numeric_gates_pass_both": true,
+  "common": {
+    "errors": 0,
+    "quarantine": false,
+    "unresolved": 0,
+    "open_end": 0,
+    "deposit": 0,
+    "ledger_peak_matches_diagnostics": true
+  },
+  "seed_parity": {
+    "classification": "archived capped control, not a physical lookahead prefix",
+    "cutoff": "2019-06-20T07:15:00Z",
+    "B1": {
+      "orders": 1757,
+      "equity_marks": 6247,
+      "exact": true,
+      "handoff_balance": 1077103.8989998214
+    },
+    "B2": {
+      "orders": 1725,
+      "equity_marks": 6169,
+      "exact": true,
+      "handoff_balance": 534732.291000322
+    }
+  },
+  "mc": {
+    "paths": 32000,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "paths_per_arm_block": 4000,
+    "seed": "20261202+block",
+    "type": "sampled equity bootstrap, not price path reexecution"
+  },
+  "baseline_capped": "CP15 archival, same input; no fresh full off-mode",
+  "decision": "Research numerical pass; $10B goal fails; growth-only frequency below15; no broker-certified unlimited position capacity, true ticks, stopout, prospective Seed or independent OOS. Freeze evidence, not promotion.",
+  "no_live_changes": true
+}
