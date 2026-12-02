@@ -1,0 +1,21 @@
+{
+  "status": "PASS_CAUSAL_CORE_FIXTURES_AND_NATIVE_BUILD",
+  "prereg": "e7f8c4086a708aa1d20866074380e1a76a081f90",
+  "source": "269d80f73a9be18aa0c125f151e5cf2b3366ca87",
+  "fixture_run": 46865401168,
+  "job": 143405321323,
+  "log": "PASS CP23-26 causal fixtures assertions=10197 future_mutations=10000 daily_prefix_cases=93 registry=7",
+  "native_run": 46865401184,
+  "native_job": 143405323051,
+  "artifact": 15595880635,
+  "sha256": "28c662cacc8236d21f577474b2fc4c98831358a6d8c05e4cbc134bd97acf22ea",
+  "archive_verified": true,
+  "internal_manifest_verified": true,
+  "initial_compile_errors": [
+    "missing Rizan.Portfolio using for native adapter",
+    "local variable cp collision and UTC DateTime conversion in fixtures; corrected"
+  ],
+  "scope": "CP23 regime classifier; CP24 initial seven-family registry; CP25 paired shadow R; CP26 mature lower confidence scoring; CP27 three new XAU origins with existing native basket contracts. No exact R3 integration, no EUR new family, no full adaptive seed/handoff, no production broker certification.",
+  "rules": "Optional RESEARCH_V5_CAUSAL_ROUTER and RESEARCH_V5_CAUSAL_EXPANDED. No strategy/risk changes in off mode; fresh bounded financial parity still required.",
+  "next": "Native 2020 OFF parity, ROUTER_ONLY and EXPANDED paired costs; retain raw receipts and MC. Test physical cutoff decisions; no promotion if gates fail."
+}
