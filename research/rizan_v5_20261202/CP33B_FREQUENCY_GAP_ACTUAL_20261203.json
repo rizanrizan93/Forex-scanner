@@ -1,0 +1,137 @@
+{
+  "status": "ACTUAL_READONLY_FOUR_TERMINAL_LEDGER_FREQUENCY_AUDIT",
+  "parent": "6475d8bd5b49851556688ecd0beabd84407a9cf9",
+  "script_sha256": "2b606b6f3b181a984c167c0733a28a593e97cc26b2e55a1ab1804ffa68462135",
+  "full_output_sha256": "e82f33f25436710f5f6353dcb1cb12e201a6781c9e54305fb868ea125eab9380",
+  "period": "2020-01-01 through 2026-11-13T03:00Z",
+  "months": 83,
+  "sources": {
+    "XAU": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+    "EUR": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7",
+    "BTC": "68f86f8000f6c2858fe07183c7b174175bafa2cd43d8791488223f9c21fca879"
+  },
+  "columns": [
+    "case",
+    "accepted",
+    "aggregate_shortfall",
+    "months_below15",
+    "sum_monthly_shortfalls"
+  ],
+  "frequency": [
+    [
+      "V4_B1",
+      1003,
+      242,
+      63,
+      280
+    ],
+    [
+      "V4_B2",
+      999,
+      246,
+      64,
+      282
+    ],
+    [
+      "CP17_B1",
+      1003,
+      242,
+      64,
+      282
+    ],
+    [
+      "CP17_B2",
+      1005,
+      240,
+      64,
+      280
+    ]
+  ],
+  "source_counts": [
+    1403,
+    288,
+    255
+  ],
+  "symbol_order": [
+    "XAUUSD",
+    "EURUSD",
+    "BTCUSD"
+  ],
+  "timestamp_exact_matches": {
+    "V4_B1": [
+      342,
+      242,
+      166
+    ],
+    "V4_B2": [
+      340,
+      240,
+      166
+    ],
+    "CP17_B1": [
+      340,
+      238,
+      166
+    ],
+    "CP17_B2": [
+      340,
+      240,
+      166
+    ]
+  },
+  "unmatched_no_recorded_active_basket": {
+    "V4_B1": [
+      727,
+      2,
+      37
+    ],
+    "V4_B2": [
+      734,
+      2,
+      37
+    ],
+    "CP17_B1": [
+      725,
+      2,
+      37
+    ],
+    "CP17_B2": [
+      726,
+      2,
+      37
+    ]
+  },
+  "unmatched_in_all_four": [
+    1052,
+    46,
+    88
+  ],
+  "unmatched_only_cp17_b1_vs_v4_b1": [
+    9,
+    4,
+    0
+  ],
+  "accepted_without_exact_source_timestamp": {
+    "V4_B1": [
+      253,
+      0,
+      0
+    ],
+    "V4_B2": [
+      253,
+      0,
+      0
+    ],
+    "CP17_B1": [
+      259,
+      0,
+      0
+    ],
+    "CP17_B2": [
+      259,
+      0,
+      0
+    ]
+  },
+  "interpretation": "The observed shortfall is shared by V4 and CP17; cannot attribute frequency deficit solely to V5 admission. XAU base tape does not represent all native added-family signals; match uses exact timestamp, not identity of strategy. No recorded active basket is not actual account flatness, or entry qualification. Prioritize source and signal-level filter telemetry, session/gate/confirmation/admission reasons and causal replay; do not indiscriminately enable unmatched timestamps or infer profit. 2020–26 previously used development data. No new financial replay or MC in this audit."
+}
