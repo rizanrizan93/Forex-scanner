@@ -1,0 +1,57 @@
+{
+  "status": "COMPILED_NATIVE_PREFLIGHT_AND_FIXTURES_PASS",
+  "source": "67ead7661c79498b4608610ca6536804869e7f1d",
+  "fixture_run": 46839397394,
+  "native_run": 46839397317,
+  "artifact": 15582894010,
+  "sha256": "e37f7ff76d474e0f2c5f7f4a664050987cf4e789867c9d50fbc151865994e1b5",
+  "observed_log": "PASS growth envelope assertions=23038 cases=20000 allowed=3030 denied=16970",
+  "profiles": {
+    "BALANCED25": [
+      4,
+      4,
+      2,
+      0.025
+    ],
+    "BALANCED40": [
+      4,
+      4,
+      2,
+      0.04
+    ],
+    "XAU40": [
+      6,
+      2,
+      2,
+      0.04
+    ],
+    "EUR40": [
+      3,
+      5,
+      2,
+      0.04
+    ]
+  },
+  "features": [
+    "pre-intent caps on XAU/EUR quantity and BTC volume",
+    "global 10 physical slots and explicit symbol quotas",
+    "per-symbol and aggregate stress-adjusted risk budgets",
+    "idempotent DD envelope; no repeated multiplicative sizing at identical snapshot",
+    "actual synchronous fill gate rechecks and does not resize growth intents",
+    "only simulator-proven V5_ADMISSION_DENIED handled as definite no-fill; all other broker failures still quarantine",
+    "original batch virtual-child accounting and exits retained"
+  ],
+  "limitations": [
+    "No actual financial growth validation yet",
+    "Existing child quantities per physical position and original partial close behavior retained, not general arbitrary virtual ledger consolidation",
+    "Flat stub margin, no actual account specs or stopout",
+    "No async broker transport or real partial fills",
+    "Prior CP11 full diag B1 stopped after quarantine June 2019, no terminal outcome; B2 not started"
+  ],
+  "preregistered_next": {
+    "full_diagnostic": "BALANCED40, seed 0.06 (nonqualifying diagnostic), both costs 1 and 2, exact full canonical inputs, no reset/deposit; do not promote even if profitable without all gates",
+    "reason": "reference with 4/4/2 slots, 4% symbol stressed cap, 10% portfolio stressed cap; not selected by results",
+    "other_profiles": "evaluate in separate growth calibration where possible; do not infer superiority from unexecuted profiles"
+  },
+  "live_modified": false
+}
