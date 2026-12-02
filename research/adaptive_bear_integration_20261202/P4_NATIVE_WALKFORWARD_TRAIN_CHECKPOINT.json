@@ -1,0 +1,55 @@
+{
+  "status": "TRAIN_COMPLETE_SELECTION_LOCKED_BEFORE_VALIDATION",
+  "preregistered_commit": "13d7c3ace1de528463da2922e91a2aad225ddc0e",
+  "train": "2019-2022 physical price prefix",
+  "native_cases": 20,
+  "mc_paths": 320000,
+  "initial_diagnostic_wallet": 5000,
+  "assets": "XAU BTC",
+  "selected": {
+    "drawdown": {
+      "multiplier": 0.65,
+      "B1": {
+        "balance": 33075.94,
+        "baskets": 64,
+        "DD": 35.95,
+        "MC_P95": 55.55
+      },
+      "B2": {
+        "balance": 25525.32,
+        "baskets": 64,
+        "DD": 36.93,
+        "MC_P95": 59.14
+      }
+    },
+    "persistent": {
+      "multiplier": 0.35,
+      "B1": {
+        "balance": 10778.33,
+        "baskets": 30,
+        "DD": 27.49,
+        "MC_P95": 34.02
+      },
+      "B2": {
+        "balance": 9327.42,
+        "baskets": 30,
+        "DD": 28.12,
+        "MC_P95": 36.78
+      }
+    }
+  },
+  "eligible_drawdown": [
+    0.65,
+    0.5,
+    0.35
+  ],
+  "eligible_persistent": [
+    0.35,
+    0.5,
+    0.65,
+    0.75,
+    1
+  ],
+  "next": "Fixed selected profiles, 2023-2026 temporal restart validation both costs; no retuning",
+  "limitation": "Reused historical development data; not independent OOS, diagnostic standalone not V4 shared wallet. Exact receipts packaged locally."
+}
