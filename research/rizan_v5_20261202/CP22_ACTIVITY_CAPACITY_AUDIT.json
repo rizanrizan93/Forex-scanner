@@ -1,0 +1,34 @@
+{
+  "status": "ACTUAL_CP17_LEDGER_CAPACITY_AUDIT_DONE_CERTIFICATION_BLOCKED",
+  "source_script": "81fad0f210fb5f0d196d412a3248dd429291f90d",
+  "source_receipts": "CP17_UNCAPPED40_PAIRED_TERMINAL.json",
+  "B1": {
+    "fills": 145996,
+    "open_close_events": 291992,
+    "peak_1s": 1048,
+    "peak_60s": 1053,
+    "peak_1h": 1429,
+    "peak_24h": 3484,
+    "peak_positions": 1151,
+    "max_gross_notional": 7223138663.267372
+  },
+  "B2": {
+    "fills": 68215,
+    "open_close_events": 136430,
+    "peak_1s": 1060,
+    "peak_60s": 1065,
+    "peak_1h": 1429,
+    "peak_24h": 2578,
+    "peak_positions": 1097,
+    "max_gross_notional": 3639703922.261053
+  },
+  "max_units_each_arm": {
+    "XAUUSD": 1900,
+    "EURUSD": 1900000,
+    "BTCUSD": 90
+  },
+  "method": "Trailing rolling windows (t-width,t] count recorded entry and close timestamps. Includes server-side stops and simultaneous closing events, NOT necessarily client order requests; excludes modifications and rejected requests. Does not establish applicable broker quota.",
+  "stopout_model": false,
+  "required": "Actual FP Markets DEMO read-only probe log CP14; broker-confirmed aggregate notional, leverage tier, max order size, activity/rejection limits and stopout mode, followed by controlled demo order lifecycle verification. No fixed synthetic position limit reinstated.",
+  "live_modified": false
+}
