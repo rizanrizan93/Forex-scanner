@@ -1,0 +1,448 @@
+{
+  "status": "CP33A_RUNTIME_VERIFIED_CP33B_ARCHIVAL_DIAGNOSTIC_ONLY_FULL_REPLAY_BLOCKED",
+  "parent": "d17a2fdb27cefa1244508fc92c11f02e26500b77",
+  "source_refs": {
+    "frozen_v4": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+    "v4_b1": "16e13b98decb2576658bf1809d0a603fc04a49ea",
+    "v4_b2": "812f54b9595eb26fd3e633397fdf079b41f9a0dd",
+    "cp17": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+    "cp31": "52566f5dd8001cec47be434fcbf5f497fc6f2e6a"
+  },
+  "actual_runtime_checks": [
+    {
+      "id": 15477320101,
+      "zip_sha256": "43a50b45bbb0b31cc9af1674afb50765658cc845aef7bdd34fdda3f7b0f46dae",
+      "manifest_files_ok": 187,
+      "selftests": [
+        "early-risk PASS",
+        "adaptive-growth PASS",
+        "v3 eight-kernel PASS",
+        "v3 integration PASS",
+        "v4 broker capacity PASS",
+        "v4 bitwise speed mark PASS"
+      ],
+      "speed_fixture_ms": [
+        1964.01,
+        390.18
+      ]
+    },
+    {
+      "id": 15585443711,
+      "zip_sha256": "9733f86957188a2db6d5dd28436e348faef5fe3ea64b75cb21819f623554fdd1",
+      "manifest_files_ok": 187,
+      "selftests": [
+        "early-risk PASS",
+        "adaptive-growth PASS",
+        "v3 eight-kernel PASS",
+        "v3 integration PASS",
+        "v4 broker capacity PASS",
+        "v4 bitwise speed mark PASS"
+      ],
+      "speed_fixture_ms": [
+        1917.8,
+        381.48
+      ]
+    }
+  ],
+  "classification": "Actual self-contained native C# fixture execution, NOT financial replay or new MC; archive receipt summaries read, raw receipts not restored.",
+  "canonical_inputs": {
+    "XAU": {
+      "rows": 5271503,
+      "sha256": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7"
+    },
+    "EUR": {
+      "rows": 5534545,
+      "sha256": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5"
+    },
+    "BTC": {
+      "rows": 4137300,
+      "sha256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    },
+    "profile": "a423771dbf12cec790c864a9e41a66a7636388ec6eed79b09486ba28a4283748",
+    "seed_xau": "4afa823b6d468025bb4354d77a42956f45cafc4491067580b6762e5c2f389688",
+    "seed_eur": "a4841e5758b729962539dd466b0ead9af6c9761f7fb160834496e536f16997ac",
+    "seed_gate": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35a74156",
+    "tape_xau": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+    "tape_eur": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7"
+  },
+  "benchmark": {
+    "v4_b1": {
+      "status": "FULL_B1_NATIVE_TERMINAL_EXACT_BYTE_PARITY",
+      "reference_commit": "2ece9d37c86440d408883c2288c6c4b5511dbea1",
+      "runtime_commit": "d25e7957e7399c9ad44722b072d4ed12cac994cf",
+      "runtime_artifact": 15477320101,
+      "input_checkpoint": "f3055b16677a4ae72a17c6c1f7ff494a3edbb63c",
+      "case": "V4_FULL_B1_RESUME",
+      "cutoff": "2026-11-13T03:00:00Z",
+      "exit_code": 0,
+      "initial": 100,
+      "ending_balance": 2889121804.3127027,
+      "floating_dd_pct": 51.939758844627946,
+      "closed_dd_pct": 46.58753906644403,
+      "margin_pct": 48.73842030538444,
+      "pf": 1.9314165647619312,
+      "baskets": 2846,
+      "baskets_per_touched_month": 15.899441340782124,
+      "orders": 492013,
+      "max_positions": 2069,
+      "errors": 0,
+      "terminal_open": 0,
+      "ledger_residual": -0.0003113746643066406,
+      "receipt_sha256": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135",
+      "reference_receipt_sha256": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135",
+      "exact_byte_parity": true,
+      "terminal_audit_sha256": "2f9168e8d2dc5159c65ea7edf5770782a08fda48436c627296744d2c9e54ab66",
+      "native_log_sha256": "fe29db6af5bf176a770b646ae45e0f17c9805f298e2d8a48b75ee64aa180fe37",
+      "mc": {
+        "equity_marks": 16778,
+        "paths_per_block": 4000,
+        "seed": 20261201,
+        "block_samples": [
+          12,
+          24,
+          48,
+          96
+        ],
+        "dd_p95_pct": [
+          68.33519663828672,
+          67.59259975518016,
+          65.61344520090739,
+          62.84494766902946
+        ],
+        "dd_ge60_count": [
+          824,
+          762,
+          575,
+          358
+        ]
+      },
+      "observed_risk_pass": true,
+      "mc_p95_risk_pass": false,
+      "live_release": false,
+      "limitations": [
+        "Synthetic M1 and retrospective Phase A admission; exact parity is reproducibility, not prospective causality.",
+        "Actual broker capacity, real ticks, stopout and independent OOS not certified.",
+        "Fresh B1 completed; archived B2 is separate. No final trading cBot authorization."
+      ]
+    },
+    "v4_b2": {
+      "case": "full_B2",
+      "cutoff": "2026-11-13T03:00:00Z",
+      "balance": 2441364966.2162995,
+      "dd": 58.893400931121555,
+      "margin": 49.5491016400921,
+      "baskets": 2833,
+      "baskets_month": 15.8268156424581,
+      "pf": 1.8976668802604804,
+      "max_positions": 1928,
+      "mc_p95": 74.174268991831,
+      "mc_ge60": 1755,
+      "receipt_sha256": "98bd8509676efffa374c3658c5513abe6aa4a343c06919251431c8f16543088b"
+    },
+    "cp17": [
+      {
+        "cost": 1,
+        "balance": 804627299.3579174,
+        "dd": 31.63927491814695,
+        "margin": 49.01065995890148,
+        "pf": 1.8179169525127918,
+        "baskets": 2844,
+        "frequency": 15.888268156424582,
+        "growth_frequency_2020_onward": 12.08433734939759,
+        "requests": 146135,
+        "fills": 145996,
+        "max_positions": 1151,
+        "symbol_peaks": {
+          "XAUUSD": 942,
+          "EURUSD": 1048,
+          "BTCUSD": 128
+        },
+        "gross_notional": 7223138663.267372,
+        "ledger_residual": 0.0004315376281738281,
+        "mc_p95": [
+          50.86722932423693,
+          46.97097405627581,
+          44.47340257194935,
+          42.16942420985424
+        ],
+        "breach60": [
+          19,
+          8,
+          4,
+          0
+        ],
+        "raw_sha256": "e0965272e6274c5cdd8063a323cda5f26ca2de0349116ae0bc66b8adee596aca",
+        "symbol_net_pnl": {
+          "XAUUSD": 641200897.3568559,
+          "EURUSD": 20048424.043090355,
+          "BTCUSD": 143377877.9575691
+        }
+      },
+      {
+        "cost": 2,
+        "balance": 292860841.6488881,
+        "dd": 35.57996389017945,
+        "margin": 49.621448610433724,
+        "pf": 1.7822888149094023,
+        "baskets": 2814,
+        "frequency": 15.720670391061452,
+        "growth_frequency_2020_onward": 12.108433734939759,
+        "requests": 68369,
+        "fills": 68215,
+        "max_positions": 1097,
+        "symbol_peaks": {
+          "XAUUSD": 492,
+          "EURUSD": 1060,
+          "BTCUSD": 105
+        },
+        "gross_notional": 3639703922.261053,
+        "ledger_residual": -0.00014859437942504883,
+        "mc_p95": [
+          55.72240045927755,
+          54.45727458944587,
+          51.147826115953976,
+          48.482293799198814
+        ],
+        "breach60": [
+          81,
+          64,
+          26,
+          5
+        ],
+        "raw_sha256": "33cb20933c55a22e6a5bd94a6ee455369e56081f8bbba5c2d6719b26b12f8bff",
+        "symbol_net_pnl": {
+          "XAUUSD": 224692483.9784488,
+          "EURUSD": 9033658.540268673,
+          "BTCUSD": 59134599.13032439
+        }
+      }
+    ],
+    "cp31": [
+      {
+        "cost": 1,
+        "balance": 779153816.0664943,
+        "baseline": 804627299.3579174,
+        "delta_pct": -3.1658736053015613,
+        "dd": 31.585656988704468,
+        "margin": 49.01065995890148,
+        "mc_p95": 50.315146269509995,
+        "baskets": 2876,
+        "baskets_month": 16.067039106145252,
+        "growth_baskets": 1035,
+        "growth_months": 83,
+        "growth_baskets_month": 12.46987951807229,
+        "max_positions": 1148,
+        "max_gross_entry_notional": 7127421813.530531,
+        "pf": 1.8030203138616145,
+        "filled_orders": 149905,
+        "ledger_residual": 0.0004659891128540039,
+        "sha256": "0c37faedc48ecc5e30ab8919279c4e81b38e364504ba6c17ebf59792164f7c9c",
+        "new_origins": {
+          "V5_EUR_H1_BULL20": [
+            18,
+            -8781446.540686123
+          ],
+          "V5_XAU_H2_RANGE_SWEEP": [
+            3,
+            23255.84797369249
+          ],
+          "V5_EUR_H1_BEAR20": [
+            11,
+            -508840.04431580036
+          ]
+        }
+      },
+      {
+        "cost": 2,
+        "balance": 270052198.2797614,
+        "baseline": 292860841.6488881,
+        "delta_pct": -7.788218882629616,
+        "dd": 35.62465350764802,
+        "margin": 49.621448610433724,
+        "mc_p95": 56.16023270892783,
+        "baskets": 2846,
+        "baskets_month": 15.899441340782124,
+        "growth_baskets": 1037,
+        "growth_months": 83,
+        "growth_baskets_month": 12.493975903614459,
+        "max_positions": 1094,
+        "max_gross_entry_notional": 3447323966.861053,
+        "pf": 1.7526496694464322,
+        "filled_orders": 68574,
+        "ledger_residual": -0.00011742115020751953,
+        "sha256": "ad262f431d4b4a823c73448c7b36d1729010b4c41c9720712035d46861e19324",
+        "new_origins": {
+          "V5_EUR_H1_BULL20": [
+            18,
+            -4018304.3899205877
+          ],
+          "V5_XAU_H2_RANGE_SWEEP": [
+            3,
+            -495.39671052065967
+          ],
+          "V5_EUR_H1_BEAR20": [
+            11,
+            -173203.97707892949
+          ]
+        }
+      }
+    ]
+  },
+  "derived": {
+    "balance_delta_pct": [
+      -72.14976197414661,
+      -88.00421707931802
+    ],
+    "cost2_retention_pct": [
+      84.50197435677445,
+      36.397079975112376
+    ],
+    "b1_fill_change_pct": -70.32680030812195,
+    "b1_basket_change_pct": -0.07027406886859211,
+    "b1_handoff": {
+      "v4": 1228797.5634998141,
+      "v5": 1077103.8989998214,
+      "delta_pct": -12.344886497654228,
+      "v4_growth_multiple": 2351.1780053371986,
+      "v5_growth_multiple": 747.0284901067384,
+      "post_handoff_multiple_ratio": 0.3177251949495002,
+      "log_gap_fraction_seed": 0.10307226857703453
+    },
+    "instrument_share_pct": [
+      {
+        "XAUUSD": 79.68918995884383,
+        "EURUSD": 2.4916413537957394,
+        "BTCUSD": 17.819168687310455
+      },
+      {
+        "XAUUSD": 76.72332000300453,
+        "EURUSD": 3.084625986196252,
+        "BTCUSD": 20.192054010851717
+      }
+    ],
+    "growth_shortfall": [
+      2.9156626506024104,
+      2.8915662650602414
+    ],
+    "target_multipliers": [
+      {
+        "target": 1000000000,
+        "vs_cp17_b1": 1.2428114243675148,
+        "vs_cp17_b2": 3.4145910199865623
+      },
+      {
+        "target": 1500000000,
+        "vs_cp17_b1": 1.864217136551272,
+        "vs_cp17_b2": 5.121886529979844
+      },
+      {
+        "target": 2000000000,
+        "vs_cp17_b1": 2.4856228487350296,
+        "vs_cp17_b2": 6.829182039973125
+      },
+      {
+        "target": 2900000000,
+        "vs_cp17_b1": 3.6041531306657926,
+        "vs_cp17_b2": 9.90231395796103
+      },
+      {
+        "target": 10000000000,
+        "vs_cp17_b1": 12.428114243675147,
+        "vs_cp17_b2": 34.145910199865625
+      }
+    ],
+    "static_budget_geometry": [
+      {
+        "dd": 0,
+        "scale": 1,
+        "unstressed_symbol_before_existing_risk": 0.02666666666666667,
+        "unstressed_portfolio_before_existing_risk": 0.06666666666666667,
+        "margin_budget": 0.5
+      },
+      {
+        "dd": 0.2,
+        "scale": 0.75,
+        "unstressed_symbol_before_existing_risk": 0.02,
+        "unstressed_portfolio_before_existing_risk": 0.05000000000000001,
+        "margin_budget": 0.375
+      },
+      {
+        "dd": 0.3,
+        "scale": 0.35,
+        "unstressed_symbol_before_existing_risk": 0.009333333333333332,
+        "unstressed_portfolio_before_existing_risk": 0.02333333333333333,
+        "margin_budget": 0.175
+      },
+      {
+        "dd": 0.45,
+        "scale": 0,
+        "unstressed_symbol_before_existing_risk": 0,
+        "unstressed_portfolio_before_existing_risk": 0,
+        "margin_budget": 0
+      },
+      {
+        "dd": 0.5,
+        "scale": 0,
+        "unstressed_symbol_before_existing_risk": 0,
+        "unstressed_portfolio_before_existing_risk": 0,
+        "margin_budget": 0
+      }
+    ]
+  },
+  "interpretation": [
+    "B1 handoff capital and subsequent growth factor are an accounting decomposition, NOT causal ablation; order count comparability requires raw ledger, B1 V4 orders vs V5 fills.",
+    "GrowthEnvelope applies DD scaling to risk and margin budgets; preflight and fill recheck actual geometry; OrderAuthority re-plans exact units; reject when required growth resize changes child contract. Multiple constraints can be binding simultaneously, not evidence of double scaling.",
+    "4% symbol stress cap / 1.5 implies 2.6667% nominal before existing risk at normal DD; 0.9333% at DD>=30%; scaled margin 17.5% at DD>=30%.",
+    "No new historical PnL, MC, annual ledger or causal attribution claimed. Both prior V4 costs fail MC gate."
+  ],
+  "blockers": [
+    "Canonical private 14,943,348 M1 rows, profile/seed and exact tapes absent from current runtime; named input and raw receipt archives not found in Library searches. Prior restore additionally requires exact extensions and timestamp correction. Do not substitute feed.",
+    "No installed dotnet SDK and direct git network unavailable; self-contained binaries work; source build possible through existing branch-scoped CI after deliberate source changes, not run here.",
+    "No broker-certified margin/volume/stopout, prospective seed or independent OOS."
+  ],
+  "preregistration": {
+    "classification": "locked before any CP33 financial experiment",
+    "period": "2012 through 2026-11-13T03:00Z",
+    "initial": 100,
+    "costs": [
+      1,
+      2
+    ],
+    "leverage": 200,
+    "no_position_cap": true,
+    "controls": [
+      "fresh frozen V4 paired both costs exact archived byte parity",
+      "fresh CP17 paired both costs exact receipt parity",
+      "V5 overlay gate OFF full parity with V4"
+    ],
+    "ablation_order": [
+      "seed only",
+      "growth preflight only with all protection retained",
+      "symbol risk budget",
+      "portfolio risk budget",
+      "stress factor",
+      "DD scaling",
+      "margin allocation",
+      "authority",
+      "normalization",
+      "post-fill admission",
+      "compounding",
+      "entry/exit"
+    ],
+    "protocol": "First compare V4/CP17 off vs on with same market/profile/tapes. Then isolate one factor from CP17 while retaining hard caps/protection; diagnostic risk bypasses only in offline non-promotable arms and cannot disable real protection/ledger invariants. Add independent counters of binding constraint, desired/normalized/admitted volume, capital and stage, rejection reason and realized path. For interaction test select predeclared promising factors from train only; 2020/2021 prior used train; 2022-2026 chronological reused validation not independent OOS; no post-validation retuning of gates. Fresh full paired only after input parity. Compare worst MC P95 over blocks 12/24/48/96, 4000 paths/block/cost; sampled equity bootstrap not market paths.",
+    "gates": {
+      "dd_lt": 60,
+      "mc_p95_lt": 60,
+      "margin_lte": 50,
+      "baskets_month_gte": 15,
+      "growth_baskets_month_gte": 15,
+      "zero_deposit": true,
+      "no_errors": true,
+      "ledger_reconciled": true,
+      "causality_required_for_promotion": true,
+      "broker_capacity_required_for_promotion": true
+    },
+    "next": "Restore exact verified input bundle and raw V4/CP17 receipts; fresh paired runs first, then instrumented one-factor ablation. No promotion."
+  },
+  "protected": "No main, frozen commits, VPS or LIVE changes; no running jobs."
+}
