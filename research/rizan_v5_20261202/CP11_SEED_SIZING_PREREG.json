@@ -1,0 +1,29 @@
+{
+  "status": "PREREGISTERED_BEFORE_NEW_REPLAY",
+  "parent": "15256039e6a8ea6a71d284f725998c2e452ff5c6",
+  "seed_sizing": {
+    "stress": 1.5,
+    "stressed_single_basket_caps": [
+      0.025,
+      0.04,
+      0.06
+    ],
+    "aggregate_cap": 0.1,
+    "margin_cap": 0.5,
+    "max_positions": 10,
+    "free_margin_floor": 0.2,
+    "soft_dd": 0.2,
+    "defensive_dd": 0.3,
+    "freeze_dd": 0.45,
+    "halt_dd": 0.5
+  },
+  "train": "Jan-Jun 2012, both costs, already used for CP10 development; not OOS",
+  "selection": "Among candidate profiles that pass error/ledger/no funding/margin/DD and >=15 baskets per calendar month at both costs, select highest min paired log growth; if none, report no qualifying candidate. No retroactive threshold changes.",
+  "validation": "Freeze winner before testing July-Dec 2012 if data and time permit; distinct seed-wallet diagnostic, not continuous history or independent OOS.",
+  "limits": [
+    "Seed exact absolute stop from pre-delay request must be used in risk sizing. Reprice at actual synchronous fill, preserve incumbent absolute exit and never increase requested units.",
+    "No growth resizing/consolidation promotion based on Seed result.",
+    "MC sampled equity diagnostic only; use physical prefix for execution causality where possible; seed tape provenance remains retrospective."
+  ],
+  "risk_note": "4/6% stressed per basket are research hypotheses, not live recommendations. All retain aggregate 10%, hard margin 50%."
+}
