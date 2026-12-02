@@ -1,0 +1,110 @@
+{
+  "status": "P0_RUNTIME_RECOVERED_P1_SHADOW_REFERENCE_ONLY_BLOCKED_FINANCIAL_REPLAY",
+  "parent_freeze": "e84da87549ddec0c4df5565d18823cd8519780fa",
+  "v4_freeze": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "native_artifacts": [
+    {
+      "id": 15558855894,
+      "sha256": "d8d93d43850efb6f3baabf0d7fb8d239cec7ef1276f537c57aaae69263786f1a",
+      "checks": [
+        "SHA256SUMS all pass",
+        "persistent --bear-selftest PASS"
+      ]
+    },
+    {
+      "id": 15560005853,
+      "sha256": "1eb28a067fabb6c12691688b7fe02d7372b56c053a341cb9feede8092eed140d",
+      "checks": [
+        "SHA256SUMS all pass",
+        "persistent --bear-selftest PASS",
+        "drawdown --bear-selftest PASS",
+        "early --bear-selftest PASS"
+      ]
+    },
+    {
+      "id": 15477320101,
+      "sha256": "43a50b45bbb0b31cc9af1674afb50765658cc845aef7bdd34fdda3f7b0f46dae",
+      "checks": [
+        "SHA256SUMS all pass",
+        "--early-risk-selftest PASS"
+      ]
+    }
+  ],
+  "restored_inputs": [
+    {
+      "path": "profile/seed/base10512_symbol0.bin",
+      "sha256": "4afa823b6d468025bb4354d77a42956f45cafc4491067580b6762e5c2f389688"
+    },
+    {
+      "path": "profile/seed/base10512_symbol1.bin",
+      "sha256": "a4841e5758b729962539dd466b0ead9af6c9761f7fb160834496e536f16997ac"
+    },
+    {
+      "path": "profile/seed/gate_D1_756.txt",
+      "sha256": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+    }
+  ],
+  "missing_or_unverified_inputs": [
+    {
+      "path": "native_inputs/xau_2012_2026.csv",
+      "sha256": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7"
+    },
+    {
+      "path": "native_inputs/eur_2012_2026.csv",
+      "sha256": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5"
+    },
+    {
+      "path": "native_inputs/BTCUSD_M1.csv",
+      "sha256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    },
+    {
+      "path": "profile/frozen_profile.json",
+      "sha256": "a423771dbf12cec790c864a9e41a66a7636388ec6eed79b09486ba28a4283748",
+      "available_wrong_sha256": "ac27519ab24e19c303c2c7ffd17a1e66de310852e83e1d7e292d120ab9c00a0f"
+    },
+    {
+      "path": "runs/fresh_eur_tape.json",
+      "sha256": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7"
+    },
+    {
+      "path": "runs/fresh_xau_tape.json",
+      "sha256": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e"
+    }
+  ],
+  "shadow": {
+    "source_commit": "12693ec59ec4107f83f6f4844205bbf273231754",
+    "receipt_commit": "569c6bc8820834c6dae12bd41fccab88162bcaeb",
+    "harness_commit": "c283e686f67484681a366fc4841efb25f2b3b015",
+    "property_trials": 4096,
+    "classification": "synthetic reference, not native order routing",
+    "limitations": [
+      "No H4/H1 SMC implementation or historical seven-state classification validation",
+      "Gate, portfolio state and paired settlements are external inputs; production provenance validation required",
+      "No C# port or order lifecycle integration; no independent OOS",
+      "Risk multipliers illustrative and unoptimized; no portfolio-level DD guarantee",
+      "R3 original patch rejects Seed!=null; do not enable it on integrated profile. Preserve native tape off-mode and implement at admission point with one order authority."
+    ]
+  },
+  "proposed_next": {
+    "risk_multiplier_grid": [
+      0.2,
+      0.25,
+      0.35,
+      0.5,
+      0.65,
+      0.8,
+      1
+    ],
+    "seed_unchanged": true,
+    "paired_costs": [
+      1,
+      2
+    ],
+    "validation": "restore exact data and profile; reproduce B1 and B2 controls; port reference to C# and add per-symbol prospective order arbiter; compare native shared-wallet variants on predeclared walk-forward windows; evaluate MC P95 at all blocks and full historical floating DD; no promotion until all gates pass"
+  },
+  "new_financial_native_replay_count": 0,
+  "new_financial_mc_paths": 0,
+  "promotion": "NOT_APPROVED",
+  "live_modified": false,
+  "background_jobs_active": false
+}
