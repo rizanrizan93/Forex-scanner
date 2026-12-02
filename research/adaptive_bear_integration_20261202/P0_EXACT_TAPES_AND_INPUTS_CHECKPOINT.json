@@ -1,0 +1,27 @@
+{
+  "status": "ALL_CANONICAL_REPLAY_INPUTS_AND_BOTH_TAPES_RESTORED",
+  "parent": "8119d3f8ae5497a4fd68a78896b64aceba673da8",
+  "v4_runtime_artifact": 15477320101,
+  "method": "Execute pinned V4 runtime with exact M1 feeds, existing exact EUR tape, no cached XAU tape and empty profile array []; native builds XAU tape, no financial cases executed.",
+  "exit_code": 0,
+  "xau_tape_sha256": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+  "eur_tape_sha256": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7",
+  "native_log": [
+    "INPUT XAU=5271503 EUR=5534545",
+    "XAU_SIGNAL_PARITY=12",
+    "GENERATED_F005_SIGNALS=2468",
+    "XAU_H2_COMPRESS32 RAW=132 NONCOLLIDING_ADDED=132",
+    "XAU_H4_SWEEP16_D1 RAW=117 NONCOLLIDING_ADDED=117",
+    "XAU_H4_TREND24_D1 RAW=504",
+    "XAU_CAUSAL_SHADOW_ROUTER candidates=753 selected=272",
+    "XAU_SWING_NATIVE_NONCOLLIDING=246",
+    "TAPES XAU=3708 EUR=502",
+    "BTC_CAUSAL_SHADOW_ROUTER candidates=69 selected=45",
+    "NATIVE_SOURCE_BTC_TAPE primary=144 total=289"
+  ],
+  "frozen_profile_verified": true,
+  "all_three_m1_verified": true,
+  "all_seed_inputs_verified": true,
+  "financial_cases_completed": 0,
+  "live_modified": false
+}
