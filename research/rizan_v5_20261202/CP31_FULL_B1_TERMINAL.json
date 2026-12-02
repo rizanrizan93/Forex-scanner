@@ -1,0 +1,48 @@
+{
+  "status": "ACTUAL_FULL_NATIVE_B1_NO_PROMOTION",
+  "preregistered": "21c0fef0dddc89f54c3b33096c09a491e3c643f4",
+  "initial": 100,
+  "continuous": true,
+  "cost": 1,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "balance": 779153816.0664943,
+  "baseline_balance": 804627299.3579174,
+  "relative_delta_pct": -3.1658736053015613,
+  "dd": 31.585656988704468,
+  "margin": 49.01065995890148,
+  "mc_p95": 50.315146269509995,
+  "baskets": 2876,
+  "baskets_month": 16.067039106145252,
+  "growth_baskets_2020_onward": 1035,
+  "growth_months": 83,
+  "growth_baskets_month": 12.46987951807229,
+  "max_positions": 1148,
+  "max_gross_entry_notional": 7127421813.530531,
+  "pf": 1.8030203138616145,
+  "ledger_residual": 0.0004659891128540039,
+  "zero_errors_cashflows_open_quarantine_unresolved": true,
+  "seed_parity": {
+    "handoff": "2019-06-20T07:15:00Z",
+    "orders": 1757,
+    "equity_marks": 6247,
+    "exact": true
+  },
+  "new_origins": {
+    "V5_EUR_H1_BULL20": {
+      "baskets": 18,
+      "pnl": -8781446.540686123
+    },
+    "V5_XAU_H2_RANGE_SWEEP": {
+      "baskets": 3,
+      "pnl": 23255.84797369249
+    },
+    "V5_EUR_H1_BEAR20": {
+      "baskets": 11,
+      "pnl": -508840.04431580036
+    }
+  },
+  "raw_sha256": "0c37faedc48ecc5e30ab8919279c4e81b38e364504ba6c17ebf59792164f7c9c",
+  "baseline_sha256": "e0965272e6274c5cdd8063a323cda5f26ca2de0349116ae0bc66b8adee596aca",
+  "mc_paths": 16000,
+  "limitations": "Fixed champion-plus supplemental reference retains retrospective seed/handoff, CP29/30 disabled, synthetic intraminute path; no real tick or broker stopout model. Fails benchmark, growth basket gate, $10B aspiration; B2 pending."
+}
