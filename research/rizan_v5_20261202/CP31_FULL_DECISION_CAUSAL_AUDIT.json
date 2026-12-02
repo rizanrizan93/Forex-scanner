@@ -1,0 +1,41 @@
+{
+  "status": "ACTUAL_FULL_TAPE_AUDIT_STRICT_MATURITY_PASS",
+  "scope": "Champion Plus full XAU/EUR challenger decisions from both cost arms. Identical decision and regime bytes across B1/B2. Not certification of retrospective seed/handoff, all inherited tapes, independent OOS, or financial execution alpha.",
+  "total_decisions": 4911,
+  "future_or_equal_lastclose_with_samples": 0,
+  "by_symbol": {
+    "XAUUSD": {
+      "decisions": 1573,
+      "reasons": {
+        "REGIME_MISMATCH": 1319,
+        "EDGE_BELOW_THRESHOLD": 195,
+        "INSUFFICIENT_EVIDENCE": 24,
+        "POSITIVE_PAIRED_EDGE": 19,
+        "VOLATILITY_STRESS": 16
+      },
+      "selected": {
+        "V5_XAU_H2_RANGE_SWEEP": 10,
+        "V5_XAU_H4_BEAR24": 9
+      },
+      "decision_sha256": "2deece7500ee8c14b0e639b8585df88150cbe03c862f29ee2bd0d2e9d5812bfc",
+      "regime_sha256": "7280f8f380ce3faa5689e3b511f92d6416f73afabfaf9fa503558ab5cfe1beea"
+    },
+    "EURUSD": {
+      "decisions": 3338,
+      "reasons": {
+        "REGIME_MISMATCH": 2158,
+        "EDGE_BELOW_THRESHOLD": 867,
+        "VOLATILITY_STRESS": 203,
+        "INSUFFICIENT_EVIDENCE": 66,
+        "POSITIVE_PAIRED_EDGE": 44
+      },
+      "selected": {
+        "V5_EUR_H1_BULL20": 29,
+        "V5_EUR_H1_BEAR20": 15
+      },
+      "decision_sha256": "dfb9328503db6ec0138c20d0cb960e9c956663339e71d2ea569b212dfde04b0c",
+      "regime_sha256": "16e586cac25fb24f7a2674669b0f13305d0befd9fdf27ecee667afa146060a3e"
+    }
+  },
+  "warning": "63 shadow selections are not equivalent to native baskets. Both cost arms use paired shadow evidence independent of realized wallet; all selected outcomes still require native fill and portfolio constraints."
+}
