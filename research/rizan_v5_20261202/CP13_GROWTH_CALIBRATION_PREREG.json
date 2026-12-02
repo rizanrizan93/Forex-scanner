@@ -1,0 +1,61 @@
+{
+  "status": "PREREGISTERED_BEFORE_GROWTH_CALIBRATION",
+  "parent": "800d7240cb83d24691d8c75c2d04477bfd2a0bc5",
+  "initial": 1000000,
+  "classification": "isolated growth diagnostic; separate from continuous $100 full replay, no transfer of funds or profits",
+  "train": {
+    "start": "2020-01-01",
+    "end_exclusive": "2021-01-01",
+    "warmup_start": "2018-01-01 XAU/EUR, 2019 BTC"
+  },
+  "validation": {
+    "start": "2021-01-01",
+    "end_exclusive": "2022-01-01",
+    "warmup_start": "2018-01-01 XAU/EUR, 2019 BTC"
+  },
+  "profiles": {
+    "BALANCED25": [
+      4,
+      4,
+      2,
+      0.025
+    ],
+    "BALANCED40": [
+      4,
+      4,
+      2,
+      0.04
+    ],
+    "XAU40": [
+      6,
+      2,
+      2,
+      0.04
+    ],
+    "EUR40": [
+      3,
+      5,
+      2,
+      0.04
+    ]
+  },
+  "costs": [
+    1,
+    2
+  ],
+  "requirements": {
+    "balance_gt_initial": true,
+    "dd_lt_60": true,
+    "mc_p95_lt_60_all_blocks": true,
+    "margin_le_50": true,
+    "positions_le_10": true,
+    "accepted_baskets_ge_180": true,
+    "zero_errors": true,
+    "zero_cashflows": true,
+    "no_open_end": true,
+    "no_quarantine": true
+  },
+  "selection": "highest minimum paired log return among both-cost pass; freeze before separate 2021 run. If none, report no qualifying profile; no post-hoc relaxation.",
+  "mc": "4000 sampled-equity paths/block, blocks 12/24/48/96, seed 20261202+block; insufficient observations fail sample gate",
+  "limitations": "2012–2026 data previously used for development, temporal validation is not independent OOS. Diagnostic starting balance is explicitly synthetic, not a historical handoff. Broker stub assumptions, not cTrader."
+}
