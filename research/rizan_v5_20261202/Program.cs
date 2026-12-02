@@ -224,3 +224,40 @@ Check(GrowthEnvelope.Size(uc,A(p:100,m:5000),gs,gi with{SymbolPositions=100})==0
 Check(GrowthEnvelope.Size(uc,A(p:100),gs,gi with{Symbol="UNKNOWN",SymbolPositions=100})==0,"uncapped unknown symbol fails closed");
 Check(GrowthEnvelope.Size(uc,A(p:100,e:5400),gs,gi with{SymbolPositions=100})==0,"uncapped drawdown freeze retained");
 Console.WriteLine("PASS uncapped position regression: 12 assertions including 100 open positions, explicit broker cap, unchanged risk/margin/DD");
+
+
+int causalBefore=checks;
+var crng=new Random(20261206);
+var cdays=new List<CompletedDay>();double cp=2000;
+for(int i=0;i<1000;i++){
+ double delta=i<250?-.006:i<500?.007:i<750?0:-.003;
+ double p=cp*Math.Exp(delta+(crng.NextDouble()-.5)*.006);
+ cdays.Add(new(t.Date.AddDays(i),cp,Math.Max(p,cp)*1.002,Math.Min(p,cp)*.998,p,1440));cp=p;
+}
+var regimeFull=CausalRegime.Build(cdays);
+Check(regimeFull.Any(x=>x.Regime==MarketRegime.Bear)&&regimeFull.Any(x=>x.Regime==MarketRegime.Bull)&&regimeFull.Any(x=>x.Regime==MarketRegime.Recovery),"regime reachability");
+Check(regimeFull[0].Regime==MarketRegime.Unknown&&CausalRegime.At(regimeFull,cdays[0].Day)==null,"daily availability and warmup");
+Check(CausalRegime.At(regimeFull,cdays[^1].Day.AddDays(6))==null,"stale regime rejected");
+for(int cut=80;cut<=1000;cut+=10){
+ var prefix=CausalRegime.Build(cdays.Take(cut));
+ Check(prefix.SequenceEqual(regimeFull.Take(cut)),"physical daily prefix parity");
+ var altered=cdays.Select((x,i)=>i<cut?x:x with{Open=x.Open*3,High=x.High*3,Low=x.Low*3,Close=x.Close*3}).ToArray();
+ Check(CausalRegime.Build(altered).Take(cut).SequenceEqual(prefix),"future price mutation invariant");
+}
+var fdef=CausalFamilyRegistry.Get("XAUUSD","V5_XAU_H2_RANGE_SWEEP")!;
+var fm=new RegimePoint(t.AddDays(-1),MarketRegime.Range,false,0,.01,200);
+var fe=Enumerable.Range(1,30).Select(i=>new FamilyEvidence(fdef.Id,MarketRegime.Range,1,t.AddDays(-i-1),t.AddDays(-i),.5,.4)).ToList();
+var fs=CausalFamilySelector.Score(fdef,fm,1,t,fe);
+Check(fs.Eligible&&fs.Samples==30,"positive paired score");
+Check(!CausalFamilySelector.Score(fdef,fm,-1,t,fe).Eligible,"opposite side evidence excluded");
+Check(!CausalFamilySelector.Score(fdef,fm with{Stress=true},1,t,fe).Eligible,"stress veto");
+Check(!CausalFamilySelector.Score(fdef,fm with{Regime=MarketRegime.Bear},1,t,fe).Eligible,"regime mismatch");
+Check(!CausalFamilySelector.Score(fdef,fm with{Available=t.AddMinutes(1)},1,t,fe).Eligible,"future regime veto");
+Check(!CausalFamilySelector.Score(fdef,fm,1,t,fe.Take(7)).Eligible,"minimum evidence");
+Check(!CausalFamilySelector.Score(fdef,fm,1,t,fe.Select(x=>x with{StressR=-.8})).Eligible,"stress edge loss veto");
+for(int i=0;i<10000;i++){
+ var x=new FamilyEvidence(fdef.Id,MarketRegime.Range,1,t.AddDays(-1),t.AddMinutes(i),crng.NextDouble()*1000,-crng.NextDouble()*1000);
+ Check(CausalFamilySelector.Score(fdef,fm,1,t,fe.Append(x))==fs,"unmatured paired outcome invariant");
+}
+Check(CausalFamilyRegistry.Definitions.Select(x=>x.Id).Distinct().Count()==7,"unique registry");
+Console.WriteLine($"PASS CP23-26 causal fixtures assertions={checks-causalBefore} future_mutations=10000 daily_prefix_cases=93 registry=7");
