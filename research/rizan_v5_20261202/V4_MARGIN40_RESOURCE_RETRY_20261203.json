@@ -1,0 +1,16 @@
+{
+  "status": "V4_MARGIN40_B2_RESOURCE_FAILURE_NO_FINANCIAL_RECEIPT_RETRY_SAME_CONFIG",
+  "prereg": "8efe23ec78a8f476ac570fe7a1646a3b24d937b0",
+  "generator": "c5f707c6a3f5d04ac3094edff0e1380d32daba58",
+  "native_exit": 134,
+  "log_sha256": "716c02f91e1f84f8f7478985aa71e8a92d687f0c2f6d4ae7800d6d21b8561c26",
+  "error": "Out of memory while loading native input after BTC tape generation. cgroup oom=0, oom_kill=0; process-level GC limit 0x30000000.",
+  "retry": {
+    "change": "Resource settings only; replace DOTNET_GCHeapHardLimit=0x30000000 DOTNET_gcServer=0 DOTNET_PROCESSOR_COUNT=1 with DOTNET_GCHeapHardLimit=0x60000000 DOTNET_gcServer=0 DOTNET_PROCESSOR_COUNT=2, use standalone execution after full INDEX B2 terminated",
+    "runner_sha256": "ae99b0b3e1212d0106723456c6aa1207c03a45870719f13461abf508432d7cd3",
+    "old_failed_dir": "growth_train_2020/v4_reopen/MARGIN40_B2_RESOURCE_FAILED",
+    "risk_and_trade_params_unchanged": true
+  },
+  "financial_cases_completed": 0,
+  "no_promotion": true
+}
