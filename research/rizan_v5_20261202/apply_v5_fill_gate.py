@@ -89,3 +89,10 @@ edit('InitialCash=100,','InitialCash=global::Rizan.V5.DiagnosticWallet.Initial,'
 p=d/'ReplayDiagnostics.cs'
 edit('double peak=100,','double peak=global::Rizan.V5.DiagnosticWallet.Initial,')
 print("V5_ISOLATED_DIAGNOSTIC_WALLET_PATCH_APPLIED")
+
+# CP19 optional audit-only correction: pinned Record(Leg) omitted the XAU
+# basket's actual Origin, so the Trade default GUARD47 was always written.
+# This changes no settlement amount, decision, risk or order timing. Off is neutral.
+p=d/'Replay.cs'
+edit('RecordV5(new((DateTime)b.AtUtc,at,l.Symbol,pnl,host.Account.Balance,children,l.EntryBalance,accepted));', 'RecordV5(new((DateTime)b.AtUtc,at,l.Symbol,pnl,host.Account.Balance,children,l.EntryBalance,accepted,l.IsXau&&Environment.GetEnvironmentVariable("RESEARCH_V5_ORIGIN_AUDIT")=="1"?(string)b.Origin:"GUARD47"));')
+print("V5_CP19_OPTIONAL_XAU_ORIGIN_AUDIT_PATCH_APPLIED")
