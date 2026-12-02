@@ -1,0 +1,19 @@
+{
+  "status": "P0_ORIGINAL_ARCHIVES_RECOVERED_RAW_EXTRACTED_NORMALIZATION_INCOMPLETE",
+  "parent": "b7abefef301066fb97cbfef48bbc65483d29c3cd",
+  "archives": [
+    "RIZAN_REPLAY_SETTLEMENT_2016_2026_20261017.zip",
+    "RIZAN_NOVEMBER_REPLAY_AND_ENTRY_AUDIT_20261113.zip",
+    "RIZAN_BTC_RAW_20261113_PART_1.zip",
+    "RIZAN_BTC_RAW_20261113_PART_2.zip"
+  ],
+  "restoration_source": "research/fixed_basket_replication/native_baseline/restore_native_inputs.py",
+  "btc_raw_sha256": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504",
+  "btc_packed_sha256": "cb2742468de731d3ac785e0ad2bd96d3f419bbbc8cbef1ec7eaefb083b7fd6b4",
+  "eur_tape_sha256": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7",
+  "xau_tape_found_sha256": "cafc705dbbd7b40b146166c1ee8cd5e885019654c8d36cebefadde68453f2627",
+  "xau_tape_expected_sha256": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+  "normalized_feeds_verified": 0,
+  "partial_xau_output": "timed out during write; never use for replay",
+  "live_modified": false
+}
