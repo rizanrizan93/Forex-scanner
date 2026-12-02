@@ -1,0 +1,22 @@
+{
+  "status": "V4R01_NATIVE_BUILD_AND_FIXTURES_PASS_FINANCIAL_PENDING",
+  "prereg": "696620ce2fe760cf0e0ce3e7a274c4d0f3baa3e2",
+  "source": "6f1a147bce33b4d59222457b38c534e05d7eb343",
+  "build_commit": "e39f5f339dc4d26fd10bd2685c65a0312df4bb23",
+  "workflow_run": 46999077301,
+  "job": 143886404206,
+  "artifact": 15667528561,
+  "bytes": 33784292,
+  "zip_sha256": "e438e26fac7dc31ee5bf05e26a6b3fbc03f3d8e138affab81d3b17d14465f257",
+  "manifest_verified": 187,
+  "fixtures": {
+    "new_assertions": 90025,
+    "modes": 3,
+    "monotone_factor": true,
+    "control_exact": true,
+    "invalid_active_input_fail_closed": true,
+    "reversible_equity_path": true,
+    "legacy_native_selftests": "PASS"
+  },
+  "limits": "Pure kernel fixtures only; bounded control exact raw parity required before active arms. No new financial result or promotion. Active taper scales native growth preflight risk only, no direct exits or margin changes, no independent OOS. Stops new risk at DD55 without latch; if flat, observed equity cannot recover without separately validated recovery path."
+}
