@@ -22,16 +22,20 @@ internal sealed class V5ReplayGate {
   seedSizing=Environment.GetEnvironmentVariable("RESEARCH_V5_SEED_SIZING")=="1";
   seedCap=seedSizing?double.Parse(Environment.GetEnvironmentVariable("RESEARCH_V5_SEED_CAP")??"0.025",CultureInfo.InvariantCulture):.025;
   if(seedCap!=.025&&seedCap!=.04&&seedCap!=.06)throw new ArgumentException("UNREGISTERED_SEED_CAP");
-  var profile=Environment.GetEnvironmentVariable("RESEARCH_V5_GROWTH_PROFILE")??"BALANCED25";
+  var profile=Environment.GetEnvironmentVariable("RESEARCH_V5_GROWTH_PROFILE")??"UNCAPPED40";
   growthConfig=profile switch{
+   "UNCAPPED40"=>new(SymbolStressCap:.04,UncappedPositions:true),
+   "UNCAPPED25"=>new(SymbolStressCap:.025,UncappedPositions:true),
    "BALANCED25"=>new(4,4,2,.025),
    "BALANCED40"=>new(4,4,2,.04),
    "XAU40"=>new(6,2,2,.04),
    "EUR40"=>new(3,5,2,.04),
    _=>throw new ArgumentException("UNREGISTERED_GROWTH_PROFILE")
   };
+  var limit=Environment.GetEnvironmentVariable("RESEARCH_V5_BROKER_MAX_POSITIONS");
+  if(limit!=null){if(!int.TryParse(limit,NumberStyles.None,CultureInfo.InvariantCulture,out int n)||n<1)throw new ArgumentException("INVALID_EXPLICIT_BROKER_POSITION_LIMIT");growthConfig=growthConfig with{BrokerMaxPositions=n};}
   growthConfig.Validate();
-  authority=new(new RiskConfig(SingleBasketLimit:GrowthEnabled?Math.Max(seedCap,growthConfig.SymbolStressCap):seedCap));
+  authority=new(new RiskConfig(SingleBasketLimit:GrowthEnabled?Math.Max(seedCap,growthConfig.SymbolStressCap):seedCap,MaxPositions:growthConfig.PositionLimit));
  }
  static DateTimeOffset Time(DateTime at)=>new(DateTime.SpecifyKind(at,DateTimeKind.Utc));
  public void Observe(DateTime at,double balance,double equity)=>authority.ObserveEquity(Time(at),balance,equity);
