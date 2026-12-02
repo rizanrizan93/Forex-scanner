@@ -1,0 +1,33 @@
+{
+  "status": "NATIVE_CSHARP_OVERLAY_BUILD_AND_LOCAL_SELFTESTS_PASS",
+  "parent": "36ac27b162c2572465fea22cf3e1c02cdda56e54",
+  "build_commit": "dc854f5bfdf8d929ab7f487349560ae197f7bdba",
+  "first_build": {
+    "commit": "fdd3ced2e5c49604e2d57dec7323d38d51930391",
+    "run": 46804501465,
+    "result": "FAILED CS7036 missing symbol argument",
+    "corrected": true
+  },
+  "build_run": 46804593771,
+  "artifact": 15567991749,
+  "archive_sha256": "dfe5819765069df03be4a008735212dbc4a7f940e1ff1357ac066c1f6976ff9a",
+  "local_tests": [
+    "archive SHA-256",
+    "runtime SHA256SUMS",
+    "adaptive mode bear-overlay-selftest",
+    "drawdown mode bear-overlay-selftest",
+    "persistent mode bear-overlay-selftest",
+    "early risk native",
+    "V3 deterministic fixture and physical fixture prefix",
+    "V4 capacity self-test",
+    "V4 speed mark bitwise fixture"
+  ],
+  "architecture": "opt-in scoped risk overlay on existing sell signal; same order authority, no second wallet, seed/buy unaffected by scope; paired single-position shadow outcomes settled strictly before daily decision; not an independent native shadow execution",
+  "limitations": [
+    "Current overlay risk factor is not identical to isolated profile multiplier; requires new integrated validation",
+    "H4/H1 SMC and persistent storage not complete",
+    "No historical integrated financial replay yet",
+    "No release"
+  ],
+  "live_modified": false
+}
