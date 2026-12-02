@@ -1,0 +1,41 @@
+{
+  "status": "RESEARCH_CHECKPOINT_P0_P1_NATIVE_PILOT_COMPLETE_NOT_PROMOTED",
+  "prior": "bc7082d7f446cc21929d354a9ea4b7a1fc7f03ee",
+  "package": {
+    "name": "RIZAN_V5_CP09_NATIVE_PILOT_20261202.zip",
+    "bytes": 67549082,
+    "sha256": "e11a868ca1b59272e711771c265b649379ba0920d3991e8fbf8bd5e4d05189a9",
+    "entries": 72,
+    "manifest_verified": 71,
+    "zip_integrity": "PASS",
+    "private_feeds_excluded": true,
+    "delivery": "chat download; raw receipts and runtime bundled, not uploaded as binary to GitHub"
+  },
+  "actual_completed": {
+    "native_cases": 6,
+    "period": "2012-01-02–2012-06-29",
+    "sampled_equity_mc_paths": 64000,
+    "off_mode_byte_parity_both_costs": true,
+    "atomic_authority_assertions": 29,
+    "concurrent_reservation_contenders": 128
+  },
+  "active_gate": "reject-only; one-position seed pilot, not actual Growth capacity test",
+  "decision": "Reject current active profile for insufficient activity and growth; preserve off parity and safety controls",
+  "blockers": [
+    "Seed-aware sizing prior to execution with risk-cap idempotence and exact anchor stop recalculation",
+    "Broker minimum lot and cost constraints, active 12–14 baskets in six months",
+    "Growth child consolidation and virtual subledger; 10-position cap not exercised in this pilot",
+    "Full control attempt timed out at June 2012 without terminal receipt; full 2012–2026 parity and paired native replays outstanding",
+    "Actual FP Markets margin tier and stop-out, true ticks, production order lifecycle, independent OOS"
+  ],
+  "next": [
+    "Build seed-aware sizing and explicit risk budget envelope rather than blindly rejecting resized proposals",
+    "Predeclare paired cost and disjoint temporal windows; test minimum volume affordability, actual fill protection, ledger and DD",
+    "Integrate growth virtual subledger and consolidated basket execution, then full off/risk/capacity/joint B1/B2",
+    "Run full Monte Carlo and scenario execution; retain P2–P10 roadmap"
+  ],
+  "no_background_jobs": true,
+  "live_modified": false,
+  "main_modified": false,
+  "frozen_v4_unchanged": true
+}
