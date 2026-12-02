@@ -1,0 +1,55 @@
+{
+  "status": "ACTUAL_ARCHIVED_XAU_DIRECTION_FLAG_REGENERATION_EXACT_AT_SOURCE_TIMESTAMPS",
+  "source": "893c5e90be44cc9100306f1b87a99acbf7ad45aa",
+  "script_sha256": "dac857eec9fdecfbce0185cd36fe60f510c5bec1347ac14982f6be39f934e3d1",
+  "output_sha256": "0993775fe8d5006af4ef3e988c994475a39e7a705bf737c324a99edfc4255912",
+  "archives": {
+    "RAW_XAU_EUR_REPLAY_EVIDENCE.zip": "f4f28c8f37a40dd7e6efe01f612dafd844a344858bf5845406e32bc9b90fb19c",
+    "RIZAN_XAU_REPLAY_2016_20261009_KOREKSI_UTC.zip": "9a929b2ac3c5481a7cb9f96e9e17efa13a54917e07cfbe120ebad912d639456d",
+    "RIZAN_REPLAY_SETTLEMENT_2016_2026_20261017.zip": "8aede88d0be49ac8f134ad983d00ae67313fca35edd676f903b7d6b6016a3ecb",
+    "RIZAN_NOVEMBER_REPLAY_AND_ENTRY_AUDIT_20261113.zip": "16664fc84da965b7a39a11056fd90eb707cf4b6cc16c2004cb3a48971636a56c"
+  },
+  "member_hashes": {
+    "old_calendar": "6ac3b409cbd3c5ece2f398152339a22bdcbcc41c4a80dc5f01a58b2492c78d6e",
+    "corrected_calendar": "5061272200e0f9c2e8482a852a0be9ad734d047798c94a32967a0efca5c016ef",
+    "corrected_macro": "3fdd837947c29c6bca6c5b6751a199398e64778885c040f2d7edaf657819ab72"
+  },
+  "archive_code": [
+    "settlement prepare_xau.py",
+    "settlement prep/prepare_inputs.py",
+    "November november_prepare.py"
+  ],
+  "rule": "Legacy BUY requires latest available DFII10 delta <=0, SELL latest DGS10 delta >=0. Availability approximated as observation date +2 US federal business days at New York midnight, <=7 calendar day freshness, finite delta; no archived scheduled event within [t-30min,t+495min]. November maps flags via original timestamp <= corrected timestamp, never shifts flags forward; new extension fail closed. Last corrected old row 2026-10-09 20:58Z.",
+  "source_count": 1403,
+  "canonical_m1_matches": 1400,
+  "legacy_both_flag_pairs_exact": 1371,
+  "extension_both_zero": 29,
+  "missing_m1": 3,
+  "exclusive_reason_counts": {
+    "PASS": 683,
+    "YIELD_DIRECTION": 560,
+    "YIELD_DIRECTION+NEWS_WINDOW": 54,
+    "NEWS_WINDOW": 74,
+    "EXTENSION_UNKNOWN_FAIL_CLOSED": 29,
+    "NO_M1_ROW": 3
+  },
+  "by_side": {
+    "1": {
+      "PASS": 429,
+      "YIELD_DIRECTION+NEWS_WINDOW": 37,
+      "NEWS_WINDOW": 55,
+      "YIELD_DIRECTION": 360,
+      "EXTENSION_UNKNOWN_FAIL_CLOSED": 11
+    },
+    "-1": {
+      "YIELD_DIRECTION": 200,
+      "PASS": 254,
+      "NEWS_WINDOW": 19,
+      "YIELD_DIRECTION+NEWS_WINDOW": 17,
+      "EXTENSION_UNKNOWN_FAIL_CLOSED": 18,
+      "NO_M1_ROW": 3
+    }
+  },
+  "limits": "Exact source flag regeneration from lagged historical snapshots, not true macro vintage certification. Calendar archives lack as-of publication metadata; scheduled known in advance is plausible but cannot assume retrospectively. 2026 extension has missing complete news eligibility. No financial effect, new candidate, parameter change, or MC. Preserve fail-closed. Candidate replacement must be prospective, separately preregistered, and tested on physical prefixes with real availability timestamps and independently validated calendar.",
+  "priority": "Keep original locked first-factor ablations. Add prospective XAU macro-direction and calendar lineage audit to CP35 frequency research; no date-specific rule or bypass."
+}
