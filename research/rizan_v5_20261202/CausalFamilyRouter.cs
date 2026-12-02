@@ -156,3 +156,18 @@ static class CausalFamilyRouter {
   return result;
  }
 }
+
+static class ProspectivePhaseGate {
+ public static bool Enabled=>Environment.GetEnvironmentVariable("RESEARCH_V5_PHASE_GATE")=="1";
+ static CausalPhasePolicy? policy;static DateTime lastDay=DateTime.MinValue;
+ static readonly List<object> observations=new();
+ public static bool Allow(DateTime at,double balance,double equity,double peak,int positions,int pending,bool reconciled,double goal){
+  policy??=new(goal);
+  var ready=AdaptiveGrowthBrain.V5Readiness(at);
+  var input=new PhaseObservation(at,balance,equity,peak,positions,pending,reconciled,ready.Ready,ready.LastClosed);
+  var decision=policy.Step(input);
+  if(at.Date!=lastDay||decision.Phase==CapitalPhase.Growth){observations.Add(new{Input=input,Decision=decision});lastDay=at.Date;}
+  return decision.Phase==CapitalPhase.Growth&&decision.AllowNewRisk;
+ }
+ public static object Audit()=>new{Enabled,Observations=observations};
+}
