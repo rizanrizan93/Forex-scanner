@@ -1,0 +1,37 @@
+{
+  "status": "PREREGISTERED_SEPARATE_V4_REOPEN_RESEARCH_TRACK",
+  "parent": "00b1657500dee4ad03dde3788f785d2a121fd4a1",
+  "authorization": "Reopen frozen V4 modules for isolated research, retain original frozen commit and CP17 incumbent. No changes to frozen, main, VPS, LIVE.",
+  "pinned_frozen_v4": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "pinned_runtime": {
+    "artifact": 15585443711,
+    "sha256": "9733f86957188a2db6d5dd28436e348faef5fe3ea64b75cb21819f623554fdd1",
+    "equivalence": "Both full gate-off V5 receipts exactly equal V4."
+  },
+  "classification": "Independent V4 existing DD guard reactivation study, NOT CP33B risk ablation or waiver of full TRACE/INDEX prerequisites. No new source changes to trade logic.",
+  "initial": 1000000,
+  "train_window": "2020 physical CP18 training inputs, no Seed or addon, cutoff 2020-12-31T21:59:00Z",
+  "arms": {
+    "V4_CONTROL": {
+      "RESEARCH_ADMISSION_DD_GUARD": 0
+    },
+    "V4_EXISTING_DD_GUARD": {
+      "RESEARCH_ADMISSION_DD_GUARD": 1
+    }
+  },
+  "costs": [
+    1,
+    2
+  ],
+  "other_flags": "V5 gate off, all CP18 frozen V4 signal/profile flags unchanged, no artificial position limit, nominal leverage 200, diagnostic wallet enabled. Guard is original V4 apply_capacity_guard.py code: halve nominal shared-risk budget threshold at observed equity <=75% peak via min(nominal, reference*PortfolioRiskPercent/200); growth new entries permanently halted after observed equity <=50% peak. Existing close/protection unchanged. No hidden increase of budget.",
+  "comparison": "Both V4 control arms terminal first, compare guard arms with exact corresponding input/cost. Evaluate ledger, actual floating DD, margin, accepted baskets and common MC 4000/block 12/24/48/96. Compare worst-cost log return and retention; report if guard reduces compounding. Training-only screening; 2020 previously reused, isolated starting balance, not independent OOS. No candidate promoted even if bounded gates pass. Require full paired $100 continuous replay, physical prefix, true price-path/broker stress, causal Seed and >=15 Growth and overall baskets/month for promotion. Do not retune based on validation.",
+  "hard_gates": {
+    "floating_dd_lt": 60,
+    "mc_worst_p95_lt": 60,
+    "margin_lte": 50,
+    "baskets_per_month_gte": 15,
+    "zero_errors_deposits_open": true,
+    "ledger_reconciliation": true
+  },
+  "execution": "Full INDEX_B2 underway, no duplicate. Sequential bounded processes only with verified memory headroom; no new full replay in parallel. No new financial arms in locked CP33B before independent full parity. Checkpoint each actual terminal."
+}
