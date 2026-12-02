@@ -1,0 +1,37 @@
+{
+  "status": "PREMIUM_MONTHLY_NATIVE_TERMINAL_REJECT",
+  "parent": "d07ad5bfbedd8c41f35bcf74398aab38a423f8da",
+  "configs": 192,
+  "evaluations": 27552,
+  "proposals": 40,
+  "source_sha256": "6d92a1bea7418fd2be823ec08501e44129d044f7048457581f8acdd093530739",
+  "screen_sha256": "87d218f99e501c638425278570110f0ca721c9e5b99f0f1a072eba6f8d176e3a",
+  "proposals_sha256": "d982a8790bdb38bce6e1c7c6923eeecb1a1ca0c7660248deb32cc3a7bf3d55e3",
+  "physical_prefix": true,
+  "native": {
+    "full_cases": 8,
+    "prefix_cases": 8,
+    "receipt_sha256": "fab1182af2ea72f2815610bae0484de2e5aca8c663acdedcb7259d929ef3cf15",
+    "prefix_sha256": "ba5ca7f30f467bc825640c6c48fbeaa512942711e4be284ecb4c45c10ff2976e",
+    "audit_sha256": "9cb26964217be39c853cef05ce6f6665da2a2082fe951bc340352d81b0360e00",
+    "mc_paths": 128000,
+    "ending": [
+      98.51776025221874,
+      99.68456091450459,
+      85.06604128879349,
+      89.97979837295141,
+      4403.429695736492,
+      4383.3472552079875,
+      3848.656405094911,
+      3804.483778147323
+    ],
+    "ordering": "initial 100,5000; risk 1%,2%; costs 1,2"
+  },
+  "next": {
+    "source_sha256": "e4fd9751b1ae7a3b4853690669c03ab686126b3d98433ec5ca5009f04ca00a4f",
+    "name": "Premium expanding annual evidence",
+    "reason": "Rare signals; 3-year rolling selector unstable; test expanding all prior paired settlements, minimum 30, chronological halves positive and last16 nonnegative; annual re-selection",
+    "classification": "exploratory; observed previous result used to motivate; no independent OOS"
+  },
+  "live_modified": false
+}
