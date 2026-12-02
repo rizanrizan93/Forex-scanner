@@ -57,3 +57,15 @@ Real ticks, stopout, latency, actual FP Markets capacity, production execution,
 retrospective Phase A, full adaptive selection and out-of-sample remain open.
 The 10-position rule is a research cap, not a stated FP Markets broker cap.
 No ongoing job required. No main, LIVE, VPS or frozen branch changes.
+
+
+## CP05–CP10 continuation (latest)
+- CP05 authority compiled: e4196b9b8c56e1b15ce737671eaf7b7b8b2fc7af; 29 assertions and 128 simultaneous contenders, one reservation.
+- CP06 native runtime: 5c97d9127f379debc8cde615b9443bcf296d8d96; artifact 15580861295 SHA256 52ccdf2adde0799b93fb57767e0ab76b94005d8963e3ad6835037ef2d8fd76e2.
+- CP07 exact canonical inputs: 1a4b639ae28667b5ceeaa151b728d404176ed06b.
+- CP08 six actual native pilot receipts: 4feccda7c505a28b82b72b5cc15bb7c69428ecab. Physically truncated Jan–Jun 2012 XAU/EUR, BTC helper nonoverlap. Exact off-mode parity both costs. Active reject-only $107.62/$109.99, DD 9.22/5.27%, 14/12 baskets. Control $232.31/$176.55, DD 26.53/26.24%, 106/97 baskets. No full history result.
+- CP09 MC: bc7082d7f446cc21929d354a9ea4b7a1fc7f03ee; 64,000 sampled-equity paths, sparse active sample, no promotion.
+- CP10 evidence index: 94d42cc7f768cf3e1207d69f22ab79a9f8abba40. Download ZIP RIZAN_V5_CP09_NATIVE_PILOT_20261202.zip, SHA256 e11a868ca1b59272e711771c265b649379ba0920d3991e8fbf8bd5e4d05189a9. Contains both pinned runtimes, six raw receipts, configs, scripts and exact pilot manifests; private feed data excluded. Full input attempt timed out; no jobs remain.
+
+### Resume HERE (supersedes earlier immediate next steps)
+Implement seed-aware sizing before submission with a risk-budget envelope, min-volume affordability and exact absolute protection/risk/fee recomputation. No double scaling; independent post-normalization and post-fill checks; maintain off parity. Do not silently change fixed growth child contracts. Test both costs on predeclared longer separate windows, then growth consolidated virtual subledger and 10-position capacity pilot. Obtain broker specs, full 2012–2026 control/risk-only/capacity-only/joint and MC. No promotion from small bounded sample. P0/P1 remain incomplete; keep P2–P10 roadmap and frozen incumbents untouched.
