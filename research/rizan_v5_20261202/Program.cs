@@ -260,5 +260,5 @@ for(int i=0;i<10000;i++){
  var x=new FamilyEvidence(fdef.Id,MarketRegime.Range,1,ct.AddDays(-1),ct.AddMinutes(i),crng.NextDouble()*1000,-crng.NextDouble()*1000);
  Check(CausalFamilySelector.Score(fdef,fm,1,ct,fe.Append(x))==fs,"unmatured paired outcome invariant");
 }
-Check(CausalFamilyRegistry.Definitions.Select(x=>x.Id).Distinct().Count()==7,"unique registry");
-Console.WriteLine($"PASS CP23-26 causal fixtures assertions={checks-causalBefore} future_mutations=10000 daily_prefix_cases=93 registry=7");
+Check(CausalFamilyRegistry.Definitions.Select(x=>x.Id).Distinct().Count()==10,"unique registry");
+Console.WriteLine($"PASS CP23-26 causal fixtures assertions={checks-causalBefore} future_mutations=10000 daily_prefix_cases=93 registry=10");
