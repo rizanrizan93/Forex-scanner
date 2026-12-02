@@ -1,0 +1,21 @@
+"""Opt-in synchronous fill rejection pilot. Off mode must retain original receipt."""
+from pathlib import Path
+import sys,shutil
+d=Path(sys.argv[1])/'native_replay'
+src=Path(__file__).resolve().parent
+for name in ('PortfolioRiskGovernor.cs','BrokerCapacityPlanner.cs','OrderAuthority.cs','V5ReplayGate.cs'):
+ shutil.copy2(src/name,d/name)
+p=d/'ApiStubs.cs'
+def edit(a,b):
+ s=p.read_text()
+ assert s.count(a)==1,(a[:100],s.count(a))
+ p.write_text(s.replace(a,b))
+edit('public int Requests,Closes;', 'internal readonly V5ReplayGate? V5Gate=V5ReplayGate.Enabled?new V5ReplayGate():null;public int Requests,Closes;')
+edit('  var pos=new Position{EntryTime=Server.TimeInUtc,Id=Requests,', '  string? v5Id=null;if(V5Gate!=null){v5Id=Requests.ToString(System.Globalization.CultureInfo.InvariantCulture);Mark();if(!V5Gate.Admit(v5Id,Server.TimeInUtc,Account,Positions,Symbols,PendingOrders.Count,side,symbol,volume,sl,slip,feeUnit,actualVolume,FeeFactor))return new(){IsSuccessful=false,Error="V5_ADMISSION_DENIED"};}\n  var pos=new Position{EntryTime=Server.TimeInUtc,Id=Requests,')
+edit('Positions.Add(pos);Account.Balance-=actualVolume*feeUnit;Mark();return new(){Position=pos};', 'Positions.Add(pos);Account.Balance-=actualVolume*feeUnit;Mark();if(V5Gate!=null)V5Gate.Fill(v5Id!,Server.TimeInUtc,Account,Positions,Symbols,PendingOrders.Count,pos,FeeFactor);return new(){Position=pos};')
+edit('if(Positions.Count==0){Account.Equity=Account.Balance;Account.Margin=0;return;}', 'if(Positions.Count==0){Account.Equity=Account.Balance;Account.Margin=0;V5Gate?.Observe(Server.TimeInUtc,Account.Balance,Account.Equity);return;}')
+edit('Account.Equity=Account.Balance+pnl;Account.Margin=margin;', 'Account.Equity=Account.Balance+pnl;Account.Margin=margin;V5Gate?.Observe(Server.TimeInUtc,Account.Balance,Account.Equity);')
+p=d/'Replay.cs'
+edit('var result=engine.Run();AdaptiveGrowthBrain.Finish();','var result=engine.Run();AdaptiveGrowthBrain.Finish();if(V5ReplayGate.Enabled)File.WriteAllText(args[2]+".v5_gate.json",JsonSerializer.Serialize(engine.V5Audit()));')
+edit(' public object? Summary;', ' public object? Summary;\n public object? V5Audit()=>host.V5Gate?.Audit();')
+print("V5_NATIVE_REJECT_ONLY_PATCH_APPLIED")
