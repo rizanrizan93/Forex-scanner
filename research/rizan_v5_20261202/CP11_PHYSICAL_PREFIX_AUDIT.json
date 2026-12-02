@@ -1,0 +1,44 @@
+{
+  "status": "PASS_BOUNDED_SEED_EXECUTION_PREFIX_ONLY",
+  "prior": "02aded5e7b7f9789d1de47b8d95eb9c07c1d22b7",
+  "cap": 0.06,
+  "physical_cutoff_exclusive": "2012-04-01",
+  "actual_cutoff": "2012-03-30T21:00:00Z",
+  "truncated": {
+    "xau": {
+      "rows": 146617,
+      "sha256": "5f4864b87f2a5038bb1c8b641be12057ced822425d57fc973f45313ea10f0c6c"
+    },
+    "eur": {
+      "rows": 154184,
+      "sha256": "59b9ba26e7892969e2f5d4d5abd3cb6997ae25da03bf18044d4fe3015799d6bc"
+    },
+    "seed_xau": "d29d01fca2474b65a39f26e58f5caa45fa54927b8f80a32bd077f2c24147d701",
+    "seed_eur": "c4293269d8496112066b2a08bd0adedb8551a74f0fb79260efd042741f12af65"
+  },
+  "unchanged": [
+    "BTC 2019 helper (nonoverlap, zero BTC fills)",
+    "D1_756 handoff gate (no handoff within prefix)",
+    "retrospectively selected seed configuration"
+  ],
+  "recomputed_tapes": true,
+  "cases": [
+    {
+      "cost": 1,
+      "ledger_rows": 46,
+      "equity_rows": 158,
+      "all_exact": true,
+      "forced_close": 0,
+      "raw_sha256": "dd8e11e84742e4dd35d5fac91a8ff7914d57d49807cc85dcc9ee1ee8ef343e90"
+    },
+    {
+      "cost": 2,
+      "ledger_rows": 33,
+      "equity_rows": 108,
+      "all_exact": true,
+      "forced_close": 0,
+      "raw_sha256": "c5fed5b440127451203c909973caa7ec1b1ab6b58e3b45bedc09d30a31e896bc"
+    }
+  ],
+  "limitations": "Compared strictly before terminal cutoff, exact order and sampled equity records. Does not certify causal generation/selection of seed tape, D1 gate, all assets or full growth engine."
+}
