@@ -1,0 +1,35 @@
+{
+  "status": "PHYSICAL_ALL_ASSET_PREFIX_PASS_BOTH_COSTS",
+  "prereg": "28727431c6fe65d40021e743664225cce0e37324",
+  "runtime": 15595849871,
+  "profile": "CHAMPION_REBUILT",
+  "cutoff": "2020-07-01T00:00:00Z",
+  "results": [
+    {
+      "cost": 1,
+      "orders": 589,
+      "equity": 758,
+      "xau_regimes": 642,
+      "eur_regimes": 646,
+      "xau_decisions": 281,
+      "eur_decisions": 620,
+      "full_sha256": "cb1d7a4f24ebb62d7012f92792d4aa404dc178334211a3cc86cd4f6511d5f9ee",
+      "prefix_sha256": "650ec29c2f2588274edc000e3dcba2ad979c5d347081a33e33c995fe69b8885b"
+    },
+    {
+      "cost": 2,
+      "orders": 572,
+      "equity": 758,
+      "xau_regimes": 642,
+      "eur_regimes": 646,
+      "xau_decisions": 281,
+      "eur_decisions": 620,
+      "full_sha256": "46d5468f8986171b251904c95b34d37bff79222857d9da34d5557f02eda3ba99",
+      "prefix_sha256": "d32573846cb573715769aecde4dd0ecfa4688bab8cec75f67216ce6a2ceb0b3b"
+    }
+  ],
+  "all_exact": true,
+  "forced_terminal_closes": 0,
+  "method": "Physically truncated all three input files, regenerated base tapes and new candidate selection. Exact strict pre-cutoff order, equity, XAU/EUR regime and decision rows; BTC legacy champion unchanged.",
+  "limits": "Fixed policy bounded test, not proof of causal prior seed/parameter selection or independent OOS. Candidate financial gate failed."
+}
