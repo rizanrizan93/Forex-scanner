@@ -80,19 +80,30 @@ static class CausalFamilyRouter {
    if(b.High>hi+.05*atr&&b.Close<hi-.05*atr&&b.Close<b.Open)candidates.Add(new(at,"V5_EUR_H1_RANGE_SWEEP",-1,dist,RP.C.EurStop,RP.C.EurTarget,240));
   }
   var selected=SelectSymbol(d,candidates,"EURUSD");
-  var ordered=primary.Signals.OrderBy(x=>x.Key).ToArray();int j=-1;
+  var selectedByTime=selected.ToDictionary(x=>x.At);
   var merged=new Dictionary<DateTime,SignalPoint>(primary.Signals);
-  foreach(var c in selected){
-   while(j+1<ordered.Length&&ordered[j+1].Key<c.At)j++;
-   if(j<0||c.At-ordered[j].Key>TimeSpan.FromDays(7)||merged.ContainsKey(c.At))continue;
-   int i=d.Lower(c.At);if(i>=d.Rows.Length||d.Rows[i].At!=c.At)continue;
-   // AsiaExtra is reused solely as incumbent 0.1 requested-risk probation.
-   // The most recent prior original virtual-state snapshot is used, never
-   // a future signal's fast/slow state. Approximation, not original EUR parity.
-   var p=ordered[j].Value;
-   merged[c.At]=new(new E.Signal(c.At,c.Side,c.Atr,0,0,true),p.Fast,p.Slow);
-   eurOrigins[c.At]=c.Origin;
+  var state=new E.EurState();int parity=0;
+  // Reconstruct the incumbent virtual feedback at every completed M1 step.
+  // The new challenger never changes the incumbent's independent virtual tape.
+  for(int i=0;i<d.Rows.Length;i++){
+   var b=d.Rows[i];
+   if(i>0&&state.Virtual!=null){
+    var p=d.Rows[i-1];var q=E.FrozenCore.VirtualStep(state.Virtual,new E.Candle(p.At,p.Open,p.High,p.Low,p.Close));
+    if(q!=null){state.Fast=2d/3*q.Value.R+state.Fast/3;state.Slow=2d/9*q.Value.R+7d/9*state.Slow;state.LastExitUtc=q.Value.AtUtc;state.Virtual=null;}
+   }
+   if(primary.Signals.TryGetValue(b.At,out var original)){
+    if(state.Fast!=original.Fast||state.Slow!=original.Slow)throw new InvalidOperationException("V5_EUR_VIRTUAL_STATE_PARITY");
+    parity++;
+    var sig=(E.Signal)original.Signal;
+    if(state.Virtual==null&&(state.LastExitUtc==default||b.At>state.LastExitUtc))
+     state.Virtual=new(){AtUtc=sig.AtUtc,LastUtc=sig.AtUtc,LastClose=b.Open,Side=sig.Side,Distance=sig.Distance,Entry=b.Open+(sig.Side==1?.00012:0)+sig.Side*.00001};
+   }else if(selectedByTime.TryGetValue(b.At,out var c)){
+    merged[c.At]=new(new E.Signal(c.At,c.Side,c.Atr,0,0,true),state.Fast,state.Slow);
+    eurOrigins[c.At]=c.Origin;
+   }
   }
+  if(parity!=primary.Signals.Count)throw new InvalidOperationException("V5_EUR_MISSING_ORIGINAL_STATE");
+  Console.WriteLine("V5_EUR_VIRTUAL_STATE_PARITY="+parity);
   Console.WriteLine("V5_CAUSAL_EUR_ATTACHED "+eurOrigins.Count);
   return new(merged,primary.Confirmations);
  }
