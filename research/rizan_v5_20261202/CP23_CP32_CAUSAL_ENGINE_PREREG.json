@@ -1,0 +1,43 @@
+{
+  "status": "PREREGISTERED_CP23_CP32_RESEARCH_ONLY",
+  "parent": "380123953b2017d671f3ac1bef2900d53bbf08e4",
+  "benchmark": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "mandate": {
+    "continuous_initial": 100,
+    "margin_cap": 0.5,
+    "dd_lt": 60,
+    "mc_p95_lt": 60,
+    "minimum_growth_baskets_month": 15,
+    "aspirational_balance": 10000000000,
+    "artificial_position_cap": null
+  },
+  "steps": {
+    "CP23": "completed daily bar EMA20/80, ATR, trend, recovery, stress orthogonal, strict availability",
+    "CP24": "explicit family registry; initially XAU swing candidates and BTC compression, no claim of complete legacy registry",
+    "CP25": "paired normal/stress M1 single-position shadow evidence, strict maturity, no censored outcome",
+    "CP26": "regime-aware lower-confidence weighted score, probation, abstain, deterministic tie-break",
+    "CP27": "new XAU bearish breakdown, range sweep and recovery breakout candidates; not exact Bear R3 integration",
+    "CP28": "predeclared two router modes and paired 2020 diagnostic; maintain fixed risk limits",
+    "CP29": "prospective seed/handoff outstanding",
+    "CP30": "causal configuration/portfolio allocation outstanding",
+    "CP31": "native bounded, physical prefix; full continuous replay only for candidate passing screening",
+    "CP32": "synthetic future regimes, not forecast; no claim without execution"
+  },
+  "screen": {
+    "year": 2020,
+    "initial": 1000000,
+    "warmup": "same CP18 inputs, physically cut at 2021-01-01",
+    "costs": [
+      1,
+      2
+    ],
+    "arms": [
+      "ROUTER_ONLY",
+      "EXPANDED"
+    ],
+    "gates": "Both arms profitable, margin<=50, DD<60, MC P95<60, >=180 baskets/year, no errors/deposits/open/quarantine, worst-cost terminal balance >= CP18 CONTROL $3021520.1634823494",
+    "selection": "highest minimum paired log growth among passes; freeze before 2021 distinct diagnostic; no post-hoc gate relaxation",
+    "limits": "Single-position shadows approximate edge; do not treat as basket replay. 2020 already development data. No independent OOS. Native execution only through existing V5 gates. No broker certification."
+  },
+  "protection": "Frozen V4, R3, CP17, main, VPS and LIVE untouched; opt-in research source only."
+}
