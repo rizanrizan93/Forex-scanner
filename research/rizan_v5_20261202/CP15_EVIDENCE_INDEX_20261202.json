@@ -1,0 +1,47 @@
+{
+  "label": "RIZAN_V5_BALANCED40_FULL_DIAGNOSTIC_20261202",
+  "status": "research evidence frozen, no promotion or live deployment",
+  "latest_full": "8cd52540ce858a42933debf5be65dfcc3ae6dbe5",
+  "checkpoint_refs": {
+    "CP11_pilot": "02aded5e7b7f9789d1de47b8d95eb9c07c1d22b7",
+    "CP11_prefix": "e55aff73a2d1069b00bbde582f284147bd6d9ff7",
+    "CP12_archive": "9d458ec72f962d8ea07c2dca60476d123c8f1e8b",
+    "CP12_envelope": "800d7240cb83d24691d8c75c2d04477bfd2a0bc5",
+    "CP12_virtual_subledger": "2a435a8cbf6ef687c3caee47eb4ef62a3b9e543a",
+    "CP13_train": "9f7be724fdf7ee047a4d5f7d562a700947dfae03",
+    "CP13_prefix": "54f8bc5e6c402eca645deb74d05717eeaad60f5a",
+    "CP13_reference_2021": "1ee3712419cd4bd92e4b6e3c38a8fc5f7ef42f02",
+    "CP14_probe": "3fa7efb8ee35b424490c23f7f08f4fe7c7387989",
+    "CP15_full": "8cd52540ce858a42933debf5be65dfcc3ae6dbe5"
+  },
+  "archive": {
+    "name": "RIZAN_V5_CP11_CP15_20261202.zip",
+    "sha256": "467c1207f8cdc757f95123ab8ae1e311043d3b8b737f4f37e89f4e911bfd41b1",
+    "bytes": 122037110,
+    "verified_entries": 371,
+    "private_M1_CSV_excluded": true,
+    "raw_receipts_delivered_in_archive_not_git": true
+  },
+  "current_turn_valid_native_terminal_runs": 24,
+  "mc_paths": 288000,
+  "invalid_attempts": [
+    "CP11 full B1 quarantine; stopped, no terminal receipt",
+    "2021 reference initial wrong outer end-year=2020; zero trades excluded; corrected and rerun both arms"
+  ],
+  "remaining": [
+    "Actual FP Markets DEMO broker metadata and capacity/stopout certification",
+    "Integrate virtual subledger with durable external journal and verified partial fill/close/unknown broker outcome",
+    "Fresh full off parity, risk-only and capacity-only paired ablations",
+    "Causal seed generation and prospective regime/handoff selection, independent OOS",
+    "Increase growth-only basket frequency >=15 and improve risk-adjusted terminal balance under physical limits; no target forcing",
+    "Native true-tick and market-path stress validation; production .algo not built"
+  ],
+  "running_replay_processes": 0,
+  "unchanged_by_this_research": [
+    "Frozen V4",
+    "Frozen R3",
+    "main",
+    "VPS",
+    "LIVE cBots"
+  ]
+}
