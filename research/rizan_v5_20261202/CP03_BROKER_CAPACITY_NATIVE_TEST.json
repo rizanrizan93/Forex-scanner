@@ -1,0 +1,26 @@
+{
+  "status": "PASS_ISOLATED_CSHARP_CAPACITY_PLANNER",
+  "source_commit": "6a34388363c3c39d8e63dda1704918656da4701e",
+  "test_commit": "96e73393d7a84164f4a2f76a8de4e64c8e5a26b8",
+  "run": 46829928459,
+  "job": 143284165225,
+  "observed_log": [
+    "PASS deterministic assertions=148950 randomized_account_states=50000 allowed=16487 denied=33513",
+    "PASS capacity assertions=91868 exhaustive_fixture_cases=20000 allowed=17289 denied=2711"
+  ],
+  "checks": [
+    "Volume min/max/step and non-contiguous feasible quantity",
+    "Exhaustive brute-force quantity and minimum child-count parity",
+    "Margin and risk budgets",
+    "Tier validation and conservative repricing under modeled leverage",
+    "Contract compatibility and duplicate intent rejection"
+  ],
+  "assumptions": [
+    "Explicit illustrative margin schedule: max of incremental marginal tier model and whole gross exposure repricing less observed symbol margin",
+    "No verified FP Markets tier data or broker execution",
+    "Capacity oracle shares margin estimator: verifies search and splitting, not real margin accuracy",
+    "Consolidation exact contract only; actual queue behavior, partial fills, virtual per-child exit ledger and price impact unverified"
+  ],
+  "next": "Implement single replay order authority with atomic reservation and independent post-normalization checks; neutral off parity; full capacity-constrained replay on verified feeds.",
+  "live_modified": false
+}
