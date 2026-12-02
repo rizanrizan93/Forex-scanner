@@ -50,7 +50,7 @@ public static class CausalFamilyRegistry {
  };
  public static FamilyDefinition? Get(string symbol,string id)=>Definitions.SingleOrDefault(x=>x.Symbol==symbol&&x.Id==id);
 }
-public sealed record FamilyEvidence(string Id,MarketRegime Regime,DateTime Entry,DateTime Closed,double NormalR,double StressR);
+public sealed record FamilyEvidence(string Id,MarketRegime Regime,int Side,DateTime Entry,DateTime Closed,double NormalR,double StressR);
 public sealed record FamilyScore(int Samples,int SameRegimeSamples,DateTime LastClosed,double Score,bool Eligible,string Reason);
 public static class CausalFamilySelector {
  // Prior evidence is closed strictly BEFORE the decision. Weighted effective
@@ -60,7 +60,7 @@ public static class CausalFamilySelector {
   if(family==null||market==null||market.Available>now||now-market.Available>TimeSpan.FromDays(4))return No("UNKNOWN_OR_STALE");
   if(side is not (1 or -1)||(family.Side!=0&&family.Side!=side)||!family.Regimes.Contains(market.Regime))return No("REGIME_MISMATCH");
   if(market.Stress)return No("VOLATILITY_STRESS");
-  var h=source.Where(x=>x.Id==family.Id&&x.Entry<x.Closed&&x.Closed<now&&x.Closed>=now.AddDays(-730)&&double.IsFinite(x.NormalR)&&double.IsFinite(x.StressR))
+  var h=source.Where(x=>x.Id==family.Id&&x.Side==side&&x.Entry<x.Closed&&x.Closed<now&&x.Closed>=now.AddDays(-730)&&double.IsFinite(x.NormalR)&&double.IsFinite(x.StressR))
     .OrderBy(x=>x.Closed).ThenBy(x=>x.Entry).TakeLast(64).ToArray();
   int n=h.Length,same=h.Count(x=>x.Regime==market.Regime);
   if(n<8||same<3)return new(n,same,n==0?DateTime.MinValue:h[^1].Closed,0,false,"INSUFFICIENT_EVIDENCE");
