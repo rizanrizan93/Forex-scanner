@@ -96,3 +96,20 @@ print("V5_ISOLATED_DIAGNOSTIC_WALLET_PATCH_APPLIED")
 p=d/'Replay.cs'
 edit('RecordV5(new((DateTime)b.AtUtc,at,l.Symbol,pnl,host.Account.Balance,children,l.EntryBalance,accepted));', 'RecordV5(new((DateTime)b.AtUtc,at,l.Symbol,pnl,host.Account.Balance,children,l.EntryBalance,accepted,l.IsXau&&Environment.GetEnvironmentVariable("RESEARCH_V5_ORIGIN_AUDIT")=="1"?(string)b.Origin:"GUARD47"));')
 print("V5_CP19_OPTIONAL_XAU_ORIGIN_AUDIT_PATCH_APPLIED")
+
+# CP23-27 opt-in family-level causal router. Preserve all legacy off behavior.
+for name in ('CausalFamilyCore.cs','CausalFamilyRouter.cs'):
+ shutil.copy2(src/name,d/name)
+p=d/'ResearchShadowRouter.cs'
+edit('        if(!Enabled)return candidates;', '''        if(CausalFamilyRouter.Enabled){
+            if(!btc)CausalFamilyRouter.Expand(data,candidates);
+            return CausalFamilyRouter.Select(data,candidates,btc);
+        }
+        if(!Enabled)return candidates;''')
+p=d.parent/'source'/'EntryFamilies.cs'
+edit('origin==XauDisplacement||origin==XauH2Compress32||origin==XauH4Sweep16||origin==XauH4Trend24;', 'origin==XauDisplacement||origin==XauH2Compress32||origin==XauH4Sweep16||origin==XauH4Trend24||origin=="V5_XAU_H4_BEAR24"||origin=="V5_XAU_H2_RANGE_SWEEP"||origin=="V5_XAU_H4_RECOVERY";')
+edit('origin==XauH4Trend24 ? c with', '''origin=="V5_XAU_H4_BEAR24" ? c with{RiskFraction=Math.Min(c.RiskFraction,.025),MarginFraction=Math.Min(c.MarginFraction,.25),TargetR=2.5,StopAtrMultiplier=1.5,HoldMinutes=1440,Stages=1,Depths=new[]{0d,-1d,-2d},InitialFraction=1} :
+        origin=="V5_XAU_H2_RANGE_SWEEP" ? c with{RiskFraction=Math.Min(c.RiskFraction,.025),MarginFraction=Math.Min(c.MarginFraction,.25),TargetR=2,StopAtrMultiplier=1.5,HoldMinutes=720,Stages=1,Depths=new[]{0d,-1d,-2d},InitialFraction=1} :
+        origin=="V5_XAU_H4_RECOVERY" ? c with{RiskFraction=Math.Min(c.RiskFraction,.025),MarginFraction=Math.Min(c.MarginFraction,.25),TargetR=3,StopAtrMultiplier=1.5,HoldMinutes=1440,Stages=1,Depths=new[]{0d,-1d,-2d},InitialFraction=1} :
+        origin==XauH4Trend24 ? c with''')
+print("V5_CP23_27_CAUSAL_ROUTER_PATCH_APPLIED")
