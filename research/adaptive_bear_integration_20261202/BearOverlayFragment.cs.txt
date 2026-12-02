@@ -1,0 +1,99 @@
+ // Research-only Bear R3 route: one order authority, existing signal contracts.
+ // Shadow outcomes are single-position approximations; native basket replay is still required.
+ public static string BearMode=>Environment.GetEnvironmentVariable("RESEARCH_BEAR_OVERLAY")??"off";
+ public static bool BearEnabled=>BearMode!="off";
+ sealed record BearMarket(DateTime Available,bool Draw,bool Persistent,string Regime);
+ sealed record BearDaily(DateTime Day,string Symbol,BearMarket? Market,int DrawCount,double DrawScore,int PersistentCount,double PersistentScore);
+ sealed record BearAdmission(DateTime At,string Symbol,int Side,string Selected,double Factor,bool Allowed,double DD,double Margin,int Count,double Score,string Reason);
+ sealed record BearPrevious(string Mode,DateTime Since);
+ static readonly Dictionary<(string,DateTime),BearDaily> bearDaily=new();
+ static readonly Dictionary<string,BearPrevious> bearPrevious=new();
+ static readonly List<BearAdmission> bearAdmissions=new();
+ static double bearPeak=100,bearDD;
+ static string? bearContextSymbol;static double bearContextFactor=1;
+ static int BearMinSamples=>int.Parse(Environment.GetEnvironmentVariable("RESEARCH_BEAR_MIN_SAMPLES")??"30",System.Globalization.CultureInfo.InvariantCulture);
+ static double BearMultiplier(string mode){
+  double x=double.Parse(Environment.GetEnvironmentVariable(mode=="drawdown"?"RESEARCH_BEAR_DRAW_MULT":"RESEARCH_BEAR_PERSIST_MULT")??(mode=="drawdown"?"0.65":"0.50"),System.Globalization.CultureInfo.InvariantCulture);
+  if(!double.IsFinite(x)||x<=0||x>1)throw new Exception("BEAR_INVALID_MULTIPLIER");return x;
+ }
+ static BearMarket? BearAt(List<BearMarket> ds,DateTime at){
+  int lo=0,hi=ds.Count;while(lo<hi){int m=(lo+hi)/2;if(ds[m].Available<=at)lo=m+1;else hi=m;}
+  if(lo==0||at-ds[lo-1].Available>TimeSpan.FromDays(4))return null;return ds[lo-1];
+ }
+ static List<BearMarket> BearHistory(Data d){
+  var ds=NativeBearAdmission.Aggregate(d.Rows);var gates=NativeBearAdmission.Build(ds);var output=new List<BearMarket>();
+  var closes=new List<double>();var highs=new List<double>();var es=new List<double>();var lr=new List<double>();double f=0,m=0,s=0;
+  for(int i=0;i<ds.Count;i++){
+   var b=ds[i];double c=b.Close;f=i==0?c:f+(c-f)*2/21;s=i==0?c:s+(c-s)*2/201;m=i==0?c:m+(c-m)*2/61;
+   if(i>0)lr.Add(Math.Log(c/closes[^1]));string regime="UNKNOWN";
+   if(i>=229){
+    var r=lr.TakeLast(20).ToArray();double avg=r.Average(),sd=Math.Sqrt(r.Sum(x=>(x-avg)*(x-avg))/19);
+    double r5=c/closes[i-5]-1,r20=c/closes[i-20]-1,dd=c/highs.TakeLast(60).Max()-1;
+    bool persistent=m<s&&c<s&&s<es[i-30];
+    regime=persistent&&r[^1]<-Math.Max(.025,3*sd)?"CAPITULATION":persistent&&c>f&&r5>Math.Max(.01,2*sd)?"RALLY":persistent&&f<m&&r20< -Math.Max(.04,4*sd)?"ACCELERATING":persistent?"PERSISTENT":f<m&&c<m&&dd< -Math.Max(.02,3*sd)?"EARLY":c>s&&f>m&&s>es[i-30]?"RECOVERY":"SIDEWAYS";
+   }
+   var g=gates[i];output.Add(new(g.AvailableUtc,g.Drawdown,g.Persistent,regime));closes.Add(c);highs.Add(b.High);es.Add(s);
+  }return output;
+ }
+ static (int Count,double Score) BearScore(IEnumerable<Evidence> source,DateTime day){
+  var h=source.Where(x=>x.Closed<day&&x.Closed>=day.AddDays(-730)).Select(x=>Math.Min(x.Normal,x.Stress)).ToArray();
+  if(h.Length<Math.Max(2,BearMinSamples))return(h.Length,0);
+  double mean=h.Average(),sd=Math.Sqrt(h.Sum(x=>(x-mean)*(x-mean))/(h.Length-1));
+  return(h.Length,mean-1.5*sd/Math.Sqrt(h.Length));
+ }
+ static void BuildBearOne(Data d,IEnumerable<Idea> source,string symbol,DateTime stop){
+  var market=BearHistory(d);var shadows=BuildShadow(d,source.Where(x=>x.Side<0));
+  var draw=shadows.Where(x=>BearAt(market,x.Entry)?.Draw==true).ToArray();
+  var persistent=shadows.Where(x=>BearAt(market,x.Entry)?.Persistent==true).ToArray();
+  for(var day=new DateTime(2012,1,1,0,0,0,DateTimeKind.Utc);day<=stop.Date;day=day.AddDays(1)){
+   var a=BearScore(draw,day);var b=BearScore(persistent,day);
+   bearDaily[(symbol,day)]=new(day,symbol,BearAt(market,day),a.Count,a.Score,b.Count,b.Score);
+  }
+  Console.WriteLine("BEAR_OVERLAY "+symbol+" draw_shadow="+draw.Length+" persistent_shadow="+persistent.Length);
+ }
+ static void BearReset(){
+  bearDaily.Clear();bearPrevious.Clear();bearAdmissions.Clear();bearPeak=100;bearDD=0;bearContextSymbol=null;bearContextFactor=1;
+  if(BearEnabled&&BearMode!="drawdown"&&BearMode!="persistent"&&BearMode!="adaptive")throw new Exception("BEAR_BAD_MODE");
+  if(BearEnabled){if(BearMinSamples<2)throw new Exception("BEAR_BAD_MIN_SAMPLE");BearMultiplier("drawdown");BearMultiplier("persistent");}
+ }
+ static void BearObserve(double equity){if(!BearEnabled)return;if(!double.IsFinite(equity)||equity<=0){bearDD=1;return;}bearPeak=Math.Max(bearPeak,equity);bearDD=1-equity/bearPeak;}
+ public readonly struct BearScope:IDisposable{
+  public bool Allowed{get;}
+  public BearScope(bool allowed){Allowed=allowed;}
+  public void Dispose(){bearContextSymbol=null;bearContextFactor=1;}
+ }
+ public static double BearFactor(string symbol)=>BearEnabled&&symbol==bearContextSymbol?bearContextFactor:1;
+ public static BearScope BeginBear(string symbol,int side,DateTime at,double balance,double equity,double margin,bool growth){
+  if(!BearEnabled)return new(true);
+  if(bearContextSymbol!=null)throw new Exception("BEAR_NESTED_CONTEXT");
+  if(side>=0||!growth||symbol=="EURUSD"||Math.Min(balance,equity)<5000)return new(true);
+  if(!double.IsFinite(equity)||!double.IsFinite(margin)||equity<=0)return new(false);
+  if(!bearDaily.TryGetValue((symbol,at.Date),out var q)||q.Market==null||q.Market.Regime=="UNKNOWN"||q.Market.Regime=="RALLY"||q.Market.Regime=="CAPITULATION"||q.Market.Regime=="RECOVERY"||q.Market.Regime=="SIDEWAYS")return new(true);
+  bool draw=(BearMode=="drawdown"||BearMode=="adaptive")&&q.Market.Draw&&q.DrawCount>=BearMinSamples&&q.DrawScore>0;
+  bool persistent=(BearMode=="persistent"||BearMode=="adaptive")&&q.Market.Persistent&&q.PersistentCount>=BearMinSamples&&q.PersistentScore>0;
+  if(!draw&&!persistent)return new(true);
+  string selected=draw&&(!persistent||q.DrawScore>=q.PersistentScore)?"drawdown":"persistent";
+  if(bearPrevious.TryGetValue(symbol,out var old)&&((old.Mode=="drawdown"&&draw)||(old.Mode=="persistent"&&persistent))){
+   double oldScore=old.Mode=="drawdown"?q.DrawScore:q.PersistentScore,best=selected=="drawdown"?q.DrawScore:q.PersistentScore;
+   if(at-old.Since<TimeSpan.FromDays(10)||best<oldScore+.05)selected=old.Mode;
+  }
+  if(!bearPrevious.TryGetValue(symbol,out var prev)||prev.Mode!=selected)bearPrevious[symbol]=new(selected,at);
+  double marginPct=margin/equity;double score=selected=="drawdown"?q.DrawScore:q.PersistentScore;int count=selected=="drawdown"?q.DrawCount:q.PersistentCount;
+  bool allowed=bearDD<.50&&marginPct<.45;double factor=allowed?Math.Min(BearMultiplier(selected),Math.Min(Math.Max(0,Math.Min(1,(.50-bearDD)/.20)),Math.Max(0,Math.Min(1,(.45-marginPct)/.10)))):0;
+  if(factor<=0)allowed=false;
+  bearAdmissions.Add(new(at,symbol,side,selected,factor,allowed,bearDD,marginPct,count,score,allowed?"CAUSAL_SHADOW":"PORTFOLIO_VETO"));
+  if(allowed){bearContextSymbol=symbol;bearContextFactor=factor;}return new(allowed);
+ }
+ public static void BearSelfTest(){
+  var t=new DateTime(2020,1,1,0,0,0,DateTimeKind.Utc);
+  var h=Enumerable.Range(1,40).Select(i=>new Evidence(t.AddDays(-i-1),t.AddDays(-i),.6,.5)).ToArray();
+  var a=BearScore(h,t);var b=BearScore(h.Append(new Evidence(t.AddDays(-1),t,100,100)),t);if(a!=b||a.Score<=0)throw new Exception("BEAR_FUTURE_LEAK");
+  BearReset();bearDaily[("XAUUSD",t.Date)]=new(t,"XAUUSD",new(t,true,true,"PERSISTENT"),40,.6,40,.4);
+  using(var scope=BeginBear("XAUUSD",-1,t,10000,10000,1000,true)){
+   if(BearEnabled&&(!scope.Allowed||BearFactor("XAUUSD")>=1||BearFactor("BTCUSD")!=1))throw new Exception("BEAR_CONTEXT");
+  }
+  if(BearFactor("XAUUSD")!=1)throw new Exception("BEAR_SCOPE_LEAK");
+  using(var scope=BeginBear("XAUUSD",1,t,10000,10000,1000,true)){if(!scope.Allowed||BearFactor("XAUUSD")!=1)throw new Exception("BEAR_BUY_CHANGED");}
+  using(var scope=BeginBear("XAUUSD",-1,t,10000,10000,1000,false)){if(!scope.Allowed||BearFactor("XAUUSD")!=1)throw new Exception("BEAR_SEED_CHANGED");}
+  BearReset();Console.WriteLine("PASS Bear overlay settled evidence exclusion, scoped factor, incumbent buy and seed neutral");
+ }
