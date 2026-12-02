@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AssemblyName>RizanV5BrokerProbe</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="cTrader.Automate" Version="1.0.21" /></ItemGroup>
+</Project>
