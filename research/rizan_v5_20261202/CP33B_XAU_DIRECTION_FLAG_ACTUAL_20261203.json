@@ -1,0 +1,59 @@
+{
+  "status": "ACTUAL_CANONICAL_XAU_DIRECTION_FLAG_READONLY_AUDIT",
+  "source": "7f89be89cc325bbd75f2ddb72ef381b314251368",
+  "script_sha256": "32cd10eabe36c271c4f85b5fc9bae0b38e568720346647efe18fdaf05811a2a2",
+  "output_sha256": "87f0e05e0583efb92cc47ff3092259bc88b906323299d957e1e4334e81f4d346",
+  "feed_sha256": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+  "tape_sha256": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+  "source_count": 1403,
+  "exact_feed_matches": 1400,
+  "code": "Original Replay.cs Data.Load maps p[7]/p[8] to BuyOk/SellOk, V8 patch retains directional condition before PrepareBasket. Native source timestamp tape may not equal fully merged tape. Exact timestamp match is not proof of same side or strategy family.",
+  "columns": [
+    "case",
+    "accepted_exact_pass",
+    "no_active_fail",
+    "no_active_missing_m1",
+    "no_active_pass",
+    "active_or_tie_fail",
+    "active_or_tie_pass"
+  ],
+  "counts": [
+    [
+      "V4_B1",
+      342,
+      586,
+      3,
+      138,
+      131,
+      203
+    ],
+    [
+      "V4_B2",
+      340,
+      586,
+      3,
+      145,
+      131,
+      198
+    ],
+    [
+      "CP17_B1",
+      340,
+      586,
+      3,
+      136,
+      131,
+      207
+    ],
+    [
+      "CP17_B2",
+      340,
+      589,
+      3,
+      134,
+      128,
+      209
+    ]
+  ],
+  "interpretation": "Most unmatched XAU base source timestamps without recorded active basket fail the canonical direction flag. Same pattern in V4 and CP17; not specifically V5 admission. Flag failures are not evidence of profitable opportunities. Need recover generation code, validate as-of provenance/physical prefixes, then preregister causal replacement or alternative families with intact execution/risk checks. No bypass, no financial experiment, no new MC."
+}
