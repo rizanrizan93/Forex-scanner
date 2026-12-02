@@ -1,0 +1,87 @@
+{
+  "status": "completed_annual_receipt_audit",
+  "classification": "actual standalone native annual summaries, not independent OOS",
+  "receipt_sha256": "c2b84eccccca64e296eaad629bc7aba251aa0223c1a5a3973500031798d4940b",
+  "D065_XB_B2": [
+    {
+      "year": 2019,
+      "end": 5327.37,
+      "baskets": 2
+    },
+    {
+      "year": 2020,
+      "end": 4697.04,
+      "baskets": 1
+    },
+    {
+      "year": 2021,
+      "end": 9370.52,
+      "baskets": 29
+    },
+    {
+      "year": 2022,
+      "end": 25525.32,
+      "baskets": 32
+    },
+    {
+      "year": 2023,
+      "end": 43093.74,
+      "baskets": 8
+    },
+    {
+      "year": 2024,
+      "end": 43093.74,
+      "baskets": 0
+    },
+    {
+      "year": 2025,
+      "end": 47181.76,
+      "baskets": 2
+    },
+    {
+      "year": 2026,
+      "end": 148801.21736259208,
+      "baskets": 20
+    }
+  ],
+  "periods": {
+    "D065_XB_B2": {
+      "p2019_2022": {
+        "multiple": 5.105,
+        "baskets": 64,
+        "max_annual_dd_pct": 36.93
+      },
+      "p2023_2026": {
+        "multiple": 5.83,
+        "baskets": 30,
+        "max_annual_dd_pct": 27.01
+      }
+    },
+    "Persistent_B2": {
+      "p2019_2022": {
+        "multiple": 1.703,
+        "baskets": 30
+      },
+      "p2023_2026": {
+        "multiple": 1.523,
+        "baskets": 7
+      }
+    },
+    "D065_ALL_B1": {
+      "p2019_2022": {
+        "multiple": 14.824,
+        "baskets": 86
+      },
+      "p2023_2026": {
+        "multiple": 4.781,
+        "baskets": 40
+      },
+      "losing_years": [
+        2020,
+        2024
+      ]
+    }
+  },
+  "decision": "Keep specialist rather than standalone growth; very sparse 2024/2025, must not extrapolate future compound growth.",
+  "promotion": false
+}
