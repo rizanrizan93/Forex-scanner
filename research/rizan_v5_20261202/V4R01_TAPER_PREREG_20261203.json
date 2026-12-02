@@ -1,0 +1,133 @@
+{
+  "status": "PREREGISTERED_V4R01_TAPER_ONE_FACTOR",
+  "parent": "285fe5a149724bfc6ff508c89416617242594256",
+  "pinned_cp17": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "frozen_v4": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "scope": "Separate V4R research track, not waiver of CP33B full diagnostic parity. Rebuild exact CP17 runtime; V5 gate OFF for all V4R arms. Existing V4 sizing, signal, native exits, margin policy, ledger and stop protection preserved. No position cap. No legacy DD guard or MARGIN40 in this first-factor test.",
+  "factor": "Multiply native ResearchAdmissionRisk budget only by piecewise-linear factor based on current marked account equity versus maximum observed equity. Never increase existing budget. Do not scale margin directly; MARGIN40 only for future interaction. No calendar switch or future marks. Observe current peak, monotone drawdown taper; no permanent latch at DD50. At DD>=55% block new risk, existing management continues; if flat, recovery cannot occur without a separately validated recovery mechanism.",
+  "arms": {
+    "CONTROL": {
+      "knots": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "TAPER10": {
+      "knots": [
+        [
+          0,
+          1
+        ],
+        [
+          0.1,
+          1
+        ],
+        [
+          0.2,
+          0.75
+        ],
+        [
+          0.3,
+          0.5
+        ],
+        [
+          0.4,
+          0.25
+        ],
+        [
+          0.45,
+          0.1
+        ],
+        [
+          0.55,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "TAPER05": {
+      "knots": [
+        [
+          0,
+          1
+        ],
+        [
+          0.05,
+          1
+        ],
+        [
+          0.15,
+          0.75
+        ],
+        [
+          0.25,
+          0.5
+        ],
+        [
+          0.35,
+          0.25
+        ],
+        [
+          0.45,
+          0.1
+        ],
+        [
+          0.55,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "TAPER15": {
+      "knots": [
+        [
+          0,
+          1
+        ],
+        [
+          0.15,
+          1
+        ],
+        [
+          0.25,
+          0.75
+        ],
+        [
+          0.35,
+          0.5
+        ],
+        [
+          0.45,
+          0.2
+        ],
+        [
+          0.55,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "tests": {
+    "native_fixture": "Finite, monotone, non-increasing, bounded factor; control exact; invalid account fails closed for active taper; recovery path factor rises with observed equity; no permanent latch; unknown arm rejected.",
+    "bounded_train": "2020 exact CP18 physical inputs, isolated $1m, both costs, no Seed/addon, same signal and profile flags. New runtime CONTROL must have raw exact V4 reopened control hashes 1a176a9284d77920f7a08c93a8eaa5fa58be7b260d629941642e3d1ef5c2e511 / 6cfe95380e285b0a567079ae40628c6acb849f15d747c9ae834e724dd7cdbf66 before any active taper. All three taper arms at both costs; no re-tuning on validation.",
+    "screening": "Report actual terminal balance/DD/margin/baskets/ledger plus common MC 4000/block/cost at 12/24/48/96. If none pass all numeric gates, no winner. Report component tradeoffs and possible separately preregistered interaction only. Previously researched window not independent OOS.",
+    "full": "Before any candidate promotion actual paired continuous $100 2012–2026, both-cost observed DD and MC P95<60%, observed margin<=50%, >=15 baskets/month overall and Growth, causal Seed/phase selection, physical prefix, broker/price path stress, reconciled ledger. 2020 isolated wallet is not full result."
+  },
+  "protected": "No frozen V4/V1/R3/CP17/main/VPS/LIVE modifications."
+}
