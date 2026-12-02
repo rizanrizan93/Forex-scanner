@@ -1,0 +1,68 @@
+{
+  "status": "RESEARCH_TERMINAL_CHECKPOINT_NO_PROMOTION_P3_AND_P4_GATES_OUTSTANDING",
+  "frozen_v4": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "frozen_r3": "e84da87549ddec0c4df5565d18823cd8519780fa",
+  "research_branch": "research/adaptive-bear-integration-20261202",
+  "native_receipts_packaged": {
+    "canonical_history": 35,
+    "physical_training_prefix": 20,
+    "synthetic_market_paths": 12,
+    "total": 67
+  },
+  "sampled_equity_mc_path_evaluations_cumulative": 864000,
+  "proxy_mc_paths_separate": 22000,
+  "integrated": {
+    "cost1": {
+      "balance": 2903585692.64,
+      "dd_pct": 51.94,
+      "margin_pct": 48.74,
+      "baskets": 2845,
+      "mc_p95": 68.3,
+      "incremental_profit": true
+    },
+    "cost2": {
+      "balance": 2441364966.2162995,
+      "dd_pct": 58.8934,
+      "margin_pct": 49.5491,
+      "baskets": 2833,
+      "mc_p95": 75.58294597191882,
+      "incremental_profit": false,
+      "exact_archived_control_sha256": "98bd8509676efffa374c3658c5513abe6aa4a343c06919251431c8f16543088b"
+    }
+  },
+  "promotion": "REJECTED_CURRENT_OVERLAY",
+  "candidates": {
+    "primary": {
+      "name": "R3 Drawdown XB 0.65x",
+      "status": "STANDALONE_TEMPORAL_PASS_RESEARCH_ONLY"
+    },
+    "secondary": {
+      "name": "R3 Drawdown ALL 0.60x",
+      "status": "POST_SELECTION_TEMPORAL_PASS_RESEARCH_ONLY"
+    },
+    "defensive": {
+      "name": "R3 Persistent ALL 0.65x",
+      "status": "INSUFFICIENT_TEMPORAL_SAMPLE"
+    }
+  },
+  "evidence": {
+    "archive": "RIZAN_ADAPTIVE_BEAR_P0_P4_CONTINUATION_20261202.zip",
+    "bytes": 188225002,
+    "sha256": "edb67e3f354748537cb80959c09cb27aac742ab25f67cdac40bcb81928eb3d96",
+    "entries": 461,
+    "zip_test": "PASS",
+    "all_manifest_entries_verified": true,
+    "private_market_feeds_excluded": true,
+    "raw_receipts_and_runtime_in_download_not_pushed_to_git": true
+  },
+  "unfinished": [
+    "Fresh off-mode control on current overlay build, separate integrated drawdown-only and persistent-only runs; current integrated adaptive path is incumbent SELL risk scaling, not complete cross-module adaptive selection",
+    "New ALL risk profiles not integrated into V4",
+    "Independent OOS and full financial-state physical prefix/restart proof",
+    "Broker capacity/stopout and realistic execution (2069 max simultaneous positions, gross entry notional ~17.28B in B1)",
+    "Integrated Monte Carlo DD gate and incremental profit both cost scenarios; $10B not achieved"
+  ],
+  "recommended_next": "Research portfolio-level growth risk and causal seed admissions, then separate integrated candidate arms and capacity validation before any promotion. No background tasks running.",
+  "live_modified": false,
+  "main_modified": false
+}
