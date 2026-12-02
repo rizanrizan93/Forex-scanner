@@ -1,0 +1,134 @@
+{
+  "status": "V2_SCREEN_NATIVE_TERMINAL_REJECT",
+  "parent": "b6962ba7f111ea667668346a6fe113185ea20bbd",
+  "frozen_v4": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "configs": 192,
+  "evaluations": 163680,
+  "proposals": 296,
+  "prefix_proposals": 250,
+  "physical_prefix": true,
+  "screen_sha256": "0ccca34d75703d2451c4c51e5b0ce291e33452a2c752a1fa6bdf80cdab7f7bab",
+  "source_sha256": "1e7b9bf7bf292b1b40f2a8172d6c925fc8c833b9dd36ef94f43844217d15f8b7",
+  "kernel_sha256": "f905e506dcae1a6a9e7b7c0f0762d352d2923a7010eac7bf25732e07a7419165",
+  "proposals_sha256": "a76cde95caf267fbeb72f1bcc50585bbae70c7ed65d2094ceab265ed0bf0e88d",
+  "native": {
+    "runtime_commit": "e968822f8b25dc83fab33385ddf57c2a887bf5ed",
+    "runtime_sha256": "8e3cc515e4f6857191983a5e311f5e7cc7c0e473c5c4acc39f9475671beef530",
+    "cutoff": "2026-11-13T03:00:00Z",
+    "rows": 14943348,
+    "full_cases": 8,
+    "prefix_cases": 8,
+    "receipt_sha256": "f716ccaf41e8702133052f67e4a9f909949a92256694e82d6b2b342b266bf1e6",
+    "prefix_sha256": "019a0cac6565c33e7273892f8b3c52044e4b6d2075495ab9a43a65a6ce957463",
+    "audit_sha256": "aa6a9504a7e5ec9cee06590e591b3ab5aa38ee1e22c145c258c6642ad633303f",
+    "mc_paths": 128000,
+    "results": [
+      {
+        "initial": 100,
+        "risk": 0.01,
+        "cost": 1,
+        "balance": 100.70739386603229,
+        "dd": 5.4669067479286,
+        "margin": 11.166786171551953,
+        "entries": 6
+      },
+      {
+        "initial": 100,
+        "risk": 0.01,
+        "cost": 2,
+        "balance": 102.60904509141264,
+        "dd": 2.2094374188372177,
+        "margin": 6.358659781099203,
+        "entries": 4
+      },
+      {
+        "initial": 100,
+        "risk": 0.02,
+        "cost": 1,
+        "balance": 90.01016823230613,
+        "dd": 30.736272638748037,
+        "margin": 21.95999609712229,
+        "entries": 85
+      },
+      {
+        "initial": 100,
+        "risk": 0.02,
+        "cost": 2,
+        "balance": 92.56935997879178,
+        "dd": 20.889161641840413,
+        "margin": 16.53945385201283,
+        "entries": 73
+      },
+      {
+        "initial": 5000,
+        "risk": 0.01,
+        "cost": 1,
+        "balance": 4079.5773651739637,
+        "dd": 30.674502676107373,
+        "margin": 11.544143365757188,
+        "entries": 192
+      },
+      {
+        "initial": 5000,
+        "risk": 0.01,
+        "cost": 2,
+        "balance": 3719.1177189886494,
+        "dd": 30.92850117900144,
+        "margin": 9.76642274012735,
+        "entries": 193
+      },
+      {
+        "initial": 5000,
+        "risk": 0.02,
+        "cost": 1,
+        "balance": 3126.0064831496525,
+        "dd": 53.694170202344424,
+        "margin": 23.414228039704007,
+        "entries": 192
+      },
+      {
+        "initial": 5000,
+        "risk": 0.02,
+        "cost": 2,
+        "balance": 2663.152056130398,
+        "dd": 54.35026402715669,
+        "margin": 19.722594627806146,
+        "entries": 193
+      }
+    ]
+  },
+  "note": "First prefix comparison failed because cutoff month appeared in bounded list; corrected both decision lists to exclusive cutoff, no change to selection. All final raw/settled/proposal and financial prefix checks passed. Native standalone, approximate costs, sampled daily-equity MC not market-path re-execution. Reused history. Reject profit promotion.",
+  "next": {
+    "name": "premium retracement challenger",
+    "source_sha256": "6d92a1bea7418fd2be823ec08501e44129d044f7048457581f8acdd093530739",
+    "tf": [
+      30,
+      60
+    ],
+    "regime": "H4 EMA20 below EMA80, close between EMA20-.75ATR and EMA80+.25ATR; entry high >=60% prior 24-bar range",
+    "contracts": [
+      [
+        1,
+        2,
+        480
+      ],
+      [
+        1.5,
+        3,
+        1440
+      ],
+      [
+        2,
+        4,
+        2880
+      ],
+      [
+        1.5,
+        5,
+        4320
+      ]
+    ],
+    "status": "exploratory, informed by first V2 result; no result at protocol checkpoint"
+  },
+  "live_modified": false
+}
