@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {selectBear,classifyRegime} from './shadow_reference.mjs';
+const config={ddSoft:.30,ddStop:.50,marginStop:.45,marginBuffer:.10,minGrowthEquity:5000,lookbackMs:730*86400000,minSamples:30,stderrPenalty:1.5,minDwellMs:10*86400000,switchPremium:.05,multiplier:{PERSISTENT:.5,DRAWDOWN:.35}};
+const now=Date.UTC(2026,10,13),day=86400000;
+const settled=["DRAWDOWN","PERSISTENT"].flatMap(mode=>Array.from({length:40},(_,i)=>({id:mode+i,symbol:"XAUUSD",mode,closedAt:now-(i+1)*day,r1:.7+(i%3)*.1,r2:.5+(i%3)*.1-(mode==="PERSISTENT"?.1:0)})));
+const base={now,regime:"PERSISTENT",gate:{available:now-day,persistent:true,drawdown:true},portfolio:{balance:10000,equity:9800,dd:.2,margin:.2,lifecycle:"GROWTH"},settled,symbol:"XAUUSD",config};
+const r=selectBear(base);
+assert.equal(r.selected,"DRAWDOWN"); assert.equal(r.bearMultiplier,.35); assert.equal(r.shadowOnly,true);
+for(const delta of [0,1])assert.deepEqual(r,selectBear({...base,settled:[...settled,{...settled[0],id:"future"+delta,closedAt:now+delta,r1:999,r2:999}]}));
+for(const available of [now-5*day,now+1])assert.equal(selectBear({...base,gate:{...base.gate,available}}).reason,"STALE_OR_FUTURE_GATE");
+assert.equal(selectBear({...base,portfolio:{...base.portfolio,lifecycle:"SEED"}}).reason,"SEED_UNCHANGED");
+for(const p of [{dd:.5},{margin:.45}])assert.equal(selectBear({...base,portfolio:{...base.portfolio,...p}}).reason,"PORTFOLIO_RISK");
+assert.equal(selectBear({...base,regime:"RALLY"}).reason,"REGIME_VETO");
+assert.equal(selectBear({...base,settled:settled.map(x=>({...x,r2:-1}))}).selected,"V4");
+assert.equal(selectBear({...base,symbol:"BTCUSD"}).selected,"V4");
+assert.equal(selectBear({...base,settled:[...settled,settled[0]]}).reason,"DUPLICATE_OUTCOME");
+assert.equal(selectBear({...base,previous:{mode:"PERSISTENT",since:now-day}}).selected,"PERSISTENT");
+assert.equal(selectBear({...base,previous:{mode:"PERSISTENT",since:now-day},gate:{...base.gate,persistent:false}}).selected,"DRAWDOWN");
+const bars=Array.from({length:500},(_,i)=>({available:now+(i-499)*day,close:1000-i,high:1001-i,low:999-i})), prior=bars[349].available;
+assert.deepEqual(classifyRegime(bars,prior),classifyRegime(bars.slice(0,350),prior));
+assert.deepEqual(classifyRegime(bars,prior),classifyRegime(bars.map((x,i)=>i>349?{...x,close:x.close*2,high:x.high*2,low:x.low*2}:x),prior));
+assert.equal(classifyRegime(bars.slice(0,200),bars[199].available).regime,"UNKNOWN");
+assert.ok(["PERSISTENT","ACCELERATING"].includes(classifyRegime(bars,now).regime));
+let rand=123456789;const rnd=()=>{rand=(Math.imul(rand,1664525)+1013904223)>>>0;return rand/4294967296;};
+for(let i=0;i<4096;i++){const dd=rnd()*.8,margin=rnd()*.6;const z=selectBear({...base,portfolio:{...base.portfolio,dd,margin}});assert.ok(z.shadowOnly&&z.bearMultiplier>=0&&z.bearMultiplier<=.5);if(dd>=config.ddStop||margin>=config.marginStop)assert.equal(z.bearMultiplier,0);}
+console.log("PASS: reference assertions and 4096 account-state trials; synthetic only");
