@@ -1,0 +1,46 @@
+{
+  "label": "RIZAN_V5_CAUSAL_CHAMPION_PLUS_CP23_CP32_20261202",
+  "status": "RESEARCH_CYCLE_TERMINAL_NO_PROMOTION",
+  "incumbent": "CP17 UNCAPPED40 5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "refs": {
+    "prereg": "e7f8c4086a708aa1d20866074380e1a76a081f90",
+    "core": "652853459ad145bfa047866c09560ec1152681c2",
+    "first_grid": "01204bbe8483940c91539856fdcd10058048af0b",
+    "champion": "a5def239168ce212b0fc8a48556411144678d21b",
+    "eur_rebuilt": "b7a07be336d5f00c63e5aa325f3f24d187bc8846",
+    "phase_cap": "acd413fc691af54591765cdd9049f2f23318a1f4",
+    "prefix": "f80cf782b786f69a717905caef81df40de0b7993",
+    "temporal_2021": "af5a1388ffdd68bb8edc687a7be41e755d770f71",
+    "walk_2022": "c8db6d43302449bc6afb567bcac816bf7bedcd7f",
+    "full": "52566f5dd8001cec47be434fcbf5f497fc6f2e6a",
+    "synthetic_daily": "38cf8909fc95deefe570e0d2b72e45c5ae4be4d1",
+    "synthetic_native": "b5f42abedb0471b4b21e2d0a52833dff37f8115b"
+  },
+  "archive": {
+    "name": "RIZAN_V5_CP23_CP32_20261202.zip",
+    "bytes": 178284311,
+    "sha256": "3f684d65e1e966169035463eee5aca34295d18eddd429a4427be936acdc07a28",
+    "manifest_files": 602,
+    "zip_entries": 603,
+    "verified": true,
+    "raw_receipts_in_archive_not_git": true,
+    "private_csv_excluded": true
+  },
+  "counts": {
+    "native_receipts_total": 38,
+    "valid_native_receipts": 34,
+    "invalid_initial_wiring_receipts": 4,
+    "mc_evaluations_total": 480000,
+    "mc_valid_evaluations": 416000,
+    "mc_unique_equity_series": 21,
+    "mc_distinct_equity_series_evaluations": 336000
+  },
+  "decision": "No promotion: candidate full balance lower both costs, growth frequency <15, bear stress fails, retrospective seed not resolved. Exact R3 integration remains open. Full new continuous replay used incumbent seed/handoff with phase and cap flags off. No production readiness claim. No processes running.",
+  "next": [
+    "Integrate exact Bear R3 sell module as isolated candidate rather than generic new H4 bear origin; test reachability, paired mature evidence and realistic basket shadow PnL; preserve R3 source and CP17.",
+    "Build prospective seed tape generation and family-level strategy selection from completed bars; native reversible phase must drain and reconcile before reactivation.",
+    "Add BTC/EUR causal opportunities and evaluate paired cost robust log growth and growth frequency without changing hard caps. Dynamic config and cross-symbol allocation remain unfinished.",
+    "Full native replay, fresh controls, temporal selection, independent OOS, real tick/stopout/actual broker certification and sustained bear stress. CP14 demo probe required."
+  ],
+  "protected": "Frozen V4, R3, CP17, main, VPS, LIVE unchanged by research."
+}
