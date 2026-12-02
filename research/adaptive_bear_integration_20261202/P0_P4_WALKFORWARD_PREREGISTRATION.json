@@ -1,0 +1,53 @@
+{
+  "status": "PREREGISTERED_NATIVE_TEMPORAL_RESTART_TEST_NOT_YET_RESULT",
+  "train": {
+    "start": 2019,
+    "end": 2022,
+    "initial": 5000,
+    "assets": "XB",
+    "risk_multipliers": [
+      0.35,
+      0.5,
+      0.65,
+      0.75,
+      1
+    ],
+    "gates": [
+      "drawdown",
+      "persistent"
+    ],
+    "costs": [
+      1,
+      2
+    ],
+    "canonical_physical_prefix_exclusive": "2023-01-01T00:00:00Z",
+    "inputs": {
+      "XAU": {
+        "rows": 3946407,
+        "sha256": "e8b58ecc8f2ee0e9d3a0999a810a133d2f57de157ecf41faf238d87771c1800e"
+      },
+      "EUR": {
+        "rows": 4146620,
+        "sha256": "24a1bae9557c149f9832d51a8ee0bf18015abde510200e82a519c9e7bae2881a"
+      },
+      "BTC": {
+        "rows": 2103840,
+        "sha256": "d5de9365a896baabf27b3a7c982092d0ab8a16b1855fef530cc82ec398969141"
+      }
+    }
+  },
+  "selection": "For each gate, select highest minimum of paired log growth with both costs profitable, at least 15 baskets each, actual floating DD<60%, margin<=50%, and all available 12/24/48/96 mark block P95<60%. Exclude too-short samples for bootstrap blocks rather than silently pass. If none qualifies, reject selection.",
+  "validation": {
+    "start": 2023,
+    "end": 2026,
+    "initial": 5000,
+    "assets": "XB",
+    "costs": [
+      1,
+      2
+    ],
+    "use": "selected training multiplier unchanged; separate diagnostic wallet, not deposit into shared V4"
+  },
+  "limits": "Reused historical development data, not independent OOS; restart windows are disjoint diagnostic portfolios, not main continuous shared wallet. No prospective selection from realized V4 ledger. This is protocol, not result.",
+  "live_modified": false
+}
