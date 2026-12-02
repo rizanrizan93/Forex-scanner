@@ -229,11 +229,11 @@ Console.WriteLine("PASS uncapped position regression: 12 assertions including 10
 int causalBefore=checks;
 var ct=t.UtcDateTime;
 var crng=new Random(20261206);
-var cdays=new List<CompletedDay>();double cp=2000;
+var cdays=new List<CompletedDay>();double causalPrice=2000;
 for(int i=0;i<1000;i++){
  double delta=i<250?-.006:i<500?.007:i<750?0:-.003;
- double p=cp*Math.Exp(delta+(crng.NextDouble()-.5)*.006);
- cdays.Add(new(ct.Date.AddDays(i),cp,Math.Max(p,cp)*1.002,Math.Min(p,cp)*.998,p,1440));cp=p;
+ double p=causalPrice*Math.Exp(delta+(crng.NextDouble()-.5)*.006);
+ cdays.Add(new(ct.Date.AddDays(i),causalPrice,Math.Max(p,causalPrice)*1.002,Math.Min(p,causalPrice)*.998,p,1440));causalPrice=p;
 }
 var regimeFull=CausalRegime.Build(cdays);
 Check(regimeFull.Any(x=>x.Regime==MarketRegime.Bear)&&regimeFull.Any(x=>x.Regime==MarketRegime.Bull)&&regimeFull.Any(x=>x.Regime==MarketRegime.Recovery),"regime reachability");
