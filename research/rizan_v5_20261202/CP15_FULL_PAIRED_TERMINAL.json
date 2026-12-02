@@ -1,0 +1,112 @@
+{
+  "status": "paired full native terminal results; full historical numerical gate PASS; no production promotion",
+  "preregistered_build_checkpoint": "800d7240cb83d24691d8c75c2d04477bfd2a0bc5",
+  "runtime_artifact": 15582894010,
+  "profile": "BALANCED40",
+  "seed_stress_cap": 0.06,
+  "initial": 100,
+  "continuous": true,
+  "deposits": 0,
+  "leverage_nominal": 200,
+  "period": "2012-01-01 through available data 2026-11-13T03:00:00Z",
+  "calendar_months": 179,
+  "results": [
+    {
+      "cost": 1,
+      "raw_sha256": "587ea59b00d064d33eddca0ea93da59489ca009a168a2b44e3cfa8a8cb523d24",
+      "balance": 25813486.098013096,
+      "dd": 28.88896671507833,
+      "margin": 49.01065995890148,
+      "open_risk_pct": 5.01311130289315,
+      "pf": 1.7939325136610211,
+      "baskets": 2853,
+      "frequency": 15.938547486033519,
+      "growth_frequency_2020_onward": 12.19277108433735,
+      "requests": 5732,
+      "fills": 5716,
+      "max_positions": 10,
+      "max_gross_entry_notional": 48723251.5422,
+      "ledger_residual": 6.332993507385254e-7,
+      "handoff_balance": 1077103.8989998214,
+      "mc_p95": [
+        49.202060468146904,
+        45.460180839405574,
+        41.21663617679205,
+        37.15138911930496
+      ],
+      "breach60": [
+        13,
+        2,
+        0,
+        0
+      ],
+      "marks": 16725
+    },
+    {
+      "cost": 2,
+      "raw_sha256": "4306bc2b9505e0a5532c1447d7bf9a799cc0ddf3e8c39ad9ccd8294bc60201d4",
+      "balance": 20269383.299768195,
+      "dd": 32.08777692555207,
+      "margin": 48.648013416673415,
+      "open_risk_pct": 5.089010728593122,
+      "pf": 1.7054285298791243,
+      "baskets": 2818,
+      "frequency": 15.743016759776536,
+      "growth_frequency_2020_onward": 12.156626506024097,
+      "requests": 5606,
+      "fills": 5564,
+      "max_positions": 10,
+      "max_gross_entry_notional": 48724562.5659,
+      "ledger_residual": -2.384185791015625e-7,
+      "handoff_balance": 534732.291000322,
+      "mc_p95": [
+        54.686026453640636,
+        52.923463134425965,
+        48.073433685491516,
+        43.45522044222754
+      ],
+      "breach60": [
+        53,
+        32,
+        11,
+        1
+      ],
+      "marks": 16647
+    }
+  ],
+  "common": {
+    "symbol_peak": {
+      "XAUUSD": 4,
+      "EURUSD": 4,
+      "BTCUSD": 2
+    },
+    "ledger_interval_peak": 10,
+    "errors": 0,
+    "quarantine": false,
+    "unresolved": 0,
+    "open_end": 0,
+    "handoff": "2019-06-20T07:15:00Z",
+    "all_numeric_checks_pass": true
+  },
+  "mc": {
+    "paths": 32000,
+    "paths_per_cost_per_block": 4000,
+    "block_lengths": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "seeds": "20261202+block",
+    "type": "sampled-equity log-return block bootstrap, not market-price execution replay"
+  },
+  "archived_v4_reference": {
+    "b1_balance": 2889121804.3127,
+    "b2_balance": 2441364966.2163,
+    "b1_maxpos": 2069,
+    "b2_maxpos": 1928,
+    "comparison": "archived references, not new full off-mode controls"
+  },
+  "decision": "Freeze research evidence only, no strategy promotion. $10B aspiration fails; CP11 H1 and CP13 isolated growth frequency gates fail; 2020 onward full frequency under 15. Separate broker certification, production subledger integration, fresh full off/risk-only/capacity-only ablations, historical parameter-selection causality, independent OOS, true tick/stopout/latency remain open.",
+  "no_live_or_vps_changes": true
+}
