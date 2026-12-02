@@ -1,0 +1,23 @@
+{
+  "status": "CP33B_FIRST_FACTOR_NATIVE_BUILD_FIXTURES_PASS_FINANCIAL_PENDING",
+  "prereg": "3b00ae92ce3cd6a7c1969a288660b0aeb9ba5799",
+  "source": "9da3c973c1f58e4a8510ef38d0779c642ecf46cd",
+  "build_commit": "c0da47e200048823c6cfa624cc781af49cd79046",
+  "pinned_cp17": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "workflow_run": 46899081452,
+  "job": 143523375995,
+  "artifact": 15612702589,
+  "bytes": 33782525,
+  "zip_sha256": "3ecb51672cfcff35761e48ffad18037361ac27e09f0233894157e558f8666294",
+  "manifest_verified": 187,
+  "fixtures": {
+    "random_cases": 20000,
+    "new_assertions": 60004,
+    "control_formula_bitwise": true,
+    "seed_and_preflight_separate": true,
+    "reject_unknown_or_combined_mode": true,
+    "legacy_and_native_selftests": "PASS"
+  },
+  "limits": "Tests arithmetic helper, not historical trading outcomes or financial parity. First-factor runtime must match pinned CP17 CONTROL before experiment. No actual admission/post-fill changes, no new financial arms executed. No promotion.",
+  "next": "Complete fresh pinned CP17 paired + gate-off controls, telemetry/index parity, then registered one-factor research. Keep all hard gates."
+}
