@@ -1,0 +1,46 @@
+{
+  "status": "ACTUAL_NATIVE_TEMPORAL_REFERENCE_NO_PROMOTION",
+  "initial": 1000000,
+  "year": 2021,
+  "scope": "Physically separate cutoff with warmup, fixed policy. Not independent OOS: previously researched years. No walk-forward winner selected because all training candidates failed.",
+  "results": [
+    {
+      "case": "control_b1",
+      "balance": 1981279.7127854524,
+      "dd": 20.51080465812549,
+      "margin": 26.475815013103176,
+      "baskets": 145,
+      "mc": 33.4280585011041,
+      "sha256": "a9090bcc08d1fefc3018c04e70d789faf49900f7097efd734afe897953dc1451"
+    },
+    {
+      "case": "control_b2",
+      "balance": 1758103.5277506397,
+      "dd": 20.381479988240486,
+      "margin": 26.71663604517718,
+      "baskets": 144,
+      "mc": 35.37574441861303,
+      "sha256": "cfa8412a0979ad070d6ef8eb5a6151857b01bc3afcbf6a723924abd8674de036"
+    },
+    {
+      "case": "champion_b1",
+      "balance": 1982280.9436022157,
+      "dd": 20.51032954753107,
+      "margin": 26.461409040680525,
+      "baskets": 148,
+      "mc": 33.7670648025075,
+      "sha256": "06b7b74780f6147d1d4b56d18fe4d9b34ffc7e7161cbe4de24b05fd66e779c55"
+    },
+    {
+      "case": "champion_b2",
+      "balance": 1757389.3006324605,
+      "dd": 20.38254412847276,
+      "margin": 26.728210931236173,
+      "baskets": 147,
+      "mc": 36.07127973858424,
+      "sha256": "4186f411606583d73c0e37e3c65bb0c1284a43be453e2f5650fe0ef9c1282b13"
+    }
+  ],
+  "mc_paths": 64000,
+  "decision": "Three more baskets per cost; cost1 slight improvement, cost2 regression; both below 180. Reject promotion."
+}
