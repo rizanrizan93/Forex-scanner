@@ -291,3 +291,32 @@ for(int i=0;i<20000;i++){
  Check(cap>=.02&&cap<=.04,"bounded capital allocation");
 }
 Console.WriteLine($"PASS CP29-30 phase/capital assertions={checks-phaseBefore} allocations=20000");
+
+
+int stressBefore=checks,totalFutureDays=0,totalFuturePrefixes=0;
+var futureRegimes=new HashSet<MarketRegime>();int futureStressDays=0;
+for(int scenario=0;scenario<12;scenario++){
+ var rngF=new Random(20271201+scenario);var daysF=new List<CompletedDay>();double pF=2000;
+ var startF=new DateTime(2027,1,1,0,0,0,DateTimeKind.Utc);var endF=new DateTime(2038,1,1,0,0,0,DateTimeKind.Utc);
+ for(var dayF=startF;dayF<endF;dayF=dayF.AddDays(1)){
+  int ix=(int)(dayF-startF).TotalDays,block=(ix/(120+scenario*11))%6;
+  double drift=block==0?.003:block==1?-.004:block==2?0:block==3?.004:block==4?-.001:0;
+  double vol=block==4?.055:block==5?.025:.012;
+  double shock=ix%317==0?-.10:ix%241==0?.08:0;
+  double close=pF*Math.Exp(drift+vol*(rngF.NextDouble()-.5)+shock);
+  double spread=(.002+vol*.25)*pF;
+  daysF.Add(new(dayF,pF,Math.Max(pF,close)+spread,Math.Max(.01,Math.Min(pF,close)-spread),close,1440));pF=close;
+ }
+ var z=CausalRegime.Build(daysF);
+ totalFutureDays+=z.Count;futureStressDays+=z.Count(x=>x.Stress);
+ foreach(var x in z)futureRegimes.Add(x.Regime);
+ for(int yr=2028;yr<=2037;yr++){
+  var boundary=new DateTime(yr,1,1,0,0,0,DateTimeKind.Utc);
+  var pref=CausalRegime.Build(daysF.Where(x=>x.Day<boundary));
+  Check(pref.SequenceEqual(z.Where(x=>x.Available<=boundary)),"future regime scenario prefix parity");totalFuturePrefixes++;
+ }
+ var shifted=CausalRegime.Build(daysF.Select(x=>x with{Day=x.Day.AddDays(-5479)}));
+ Check(shifted.Select(x=>x with{Available=x.Available.AddDays(5479)}).SequenceEqual(z),"calendar-independent regime classifier");
+}
+Check(futureRegimes.Contains(MarketRegime.Bull)&&futureRegimes.Contains(MarketRegime.Bear)&&futureRegimes.Contains(MarketRegime.Range)&&futureRegimes.Contains(MarketRegime.Recovery)&&futureStressDays>0,"future scenario reachability");
+Console.WriteLine($"PASS CP32 synthetic daily scenario fixtures assertions={checks-stressBefore} paths=12 daily_records={totalFutureDays} annual_prefixes={totalFuturePrefixes} stress_days={futureStressDays} regime_count={futureRegimes.Count}; no financial simulation");
