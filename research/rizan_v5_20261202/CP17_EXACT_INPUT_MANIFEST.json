@@ -1,0 +1,39 @@
+{
+  "status": "CANONICAL_INPUTS_RESTORED_VERIFIED",
+  "prereg": "5666a739b36de72cdbc45997dc44e16e4d8139f7",
+  "runtime_artifact": 15585443711,
+  "internal_manifest_verified": true,
+  "inputs": {
+    "XAU": {
+      "rows": 5271503,
+      "sha256": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7"
+    },
+    "EUR": {
+      "rows": 5534545,
+      "sha256": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5"
+    },
+    "BTC": {
+      "rows": 4137300,
+      "sha256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    },
+    "profile": "a423771dbf12cec790c864a9e41a66a7636388ec6eed79b09486ba28a4283748",
+    "seed_xau": "4afa823b6d468025bb4354d77a42956f45cafc4491067580b6762e5c2f389688",
+    "seed_eur": "a4841e5758b729962539dd466b0ead9af6c9761f7fb160834496e536f16997ac",
+    "seed_gate": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35a74156",
+    "tape_xau": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+    "tape_eur": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7"
+  },
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "run_env": {
+    "RESEARCH_V5_FILL_GATE": 1,
+    "RESEARCH_V5_SEED_SIZING": 1,
+    "RESEARCH_V5_SEED_CAP": 0.06,
+    "RESEARCH_V5_GROWTH_ENVELOPE": 1,
+    "RESEARCH_V5_GROWTH_PROFILE": "UNCAPPED40",
+    "RESEARCH_MAX_POSITIONS": "unset",
+    "RESEARCH_V5_BROKER_MAX_POSITIONS": "unset",
+    "RESEARCH_V5_DIAG_INITIAL": "unset"
+  },
+  "classification": "Input parity only, not terminal financial result; private CSVs excluded from repository."
+}
