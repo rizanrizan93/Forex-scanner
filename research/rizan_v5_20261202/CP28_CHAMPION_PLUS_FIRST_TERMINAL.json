@@ -1,0 +1,33 @@
+{
+  "status": "FOUR_VALID_NATIVE_TERMINAL_REPLAYS_EXACT_CONTROL_DUPLICATES",
+  "prereg": "2815c2523f12c23da30860ca65538769ff498e41",
+  "build": "f2dfb2b525a074a90ac1fbfd8618b5eb9425270c",
+  "runtime": 15597105068,
+  "archive_sha256": "24a77641d06593ef397324d11ecdba4c74c8c0d4b5d9d918d863e91798dd326d",
+  "initial": 1000000,
+  "year": 2020,
+  "arms": [
+    "CHAMPION_XAU",
+    "CHAMPION_ALL"
+  ],
+  "cost1": {
+    "balance": 3581944.436556404,
+    "baskets": 168,
+    "raw_sha256": "8f350f5ac46032927fe3755b160d0dc627e3d1e6a3d015bf79d153e979c6efe9"
+  },
+  "cost2": {
+    "balance": 3021520.1634823494,
+    "baskets": 169,
+    "raw_sha256": "0b3347c671d4ec25f299411df1698ada6d1c842557e03d05cb9edaad3c9cd2dc"
+  },
+  "both_arms_byte_identical_to_off": true,
+  "mc": "Already verified on identical control receipts; do not count duplicated bootstrap evaluations as new.",
+  "xau_new_selected": 0,
+  "eur": {
+    "raw": 853,
+    "selected": 11,
+    "attached": 0,
+    "reason": "latest original signal Fast/Slow snapshot >7 days old at all selected timestamps"
+  },
+  "decision": "No financial change and fails frequency. Reconstruct causal virtual state rather than bypass freshness gate; replacement prereg dc75be33078d62b77fced5e83c49bb41085cf10b."
+}
