@@ -1,0 +1,45 @@
+{
+  "status": "BOUNDED_ADAPTIVE_EXECUTION_CAUSALITY_PASS_NO_PROMOTION",
+  "prereg": "d6f938061113bc60c5ccc699c56f6cde66c18864",
+  "runtime": 15585443711,
+  "cutoff": "2020-07-01T00:00:00Z",
+  "physical_inputs": {
+    "XAU": [
+      882315,
+      "bab4e8f9183dee59290f07de34ff3a4c12b973166867c96d5207e762d0f7865a"
+    ],
+    "EUR": [
+      930565,
+      "79e1edce157bfdf104117836ed7c16a029277eff7fd8d3e487f79d3640f26497"
+    ],
+    "BTC": [
+      787680,
+      "c1af7fdf6ec49eacd2339de3fc4a7ae63fc002b88854c462e3ae1c70883186fe"
+    ]
+  },
+  "results": [
+    {
+      "cost": 1,
+      "raw_sha256": "57b109d795f7461a41f6224cdac4f041d3b305d561b2c425a97004aa5c38981d",
+      "full_raw_sha256": "bfb96f76d9011ccbbdacf48597cd593175c185c150aef8e82c418b29d10cd20e",
+      "orders": 561,
+      "equity": 751,
+      "daily": 9312,
+      "admission": 123,
+      "all_exact": true,
+      "forced_closes": 0
+    },
+    {
+      "cost": 2,
+      "raw_sha256": "286b56149109aa49db703f3b38254471e29ea7dd5d4b8d043706463fa294e161",
+      "full_raw_sha256": "deba78082221fde66d90cac890d3660d02a4cc74a324bfac5087690900c9125b",
+      "orders": 543,
+      "equity": 751,
+      "daily": 9312,
+      "admission": 123,
+      "all_exact": true,
+      "forced_closes": 0
+    }
+  ],
+  "classification": "Physical all-asset prefix with regenerated tapes; fixed adaptive policy, not independent OOS or proof of causal retrospective seed selection. Adaptive arm financially inferior in 2020, no promotion. Full strategy registry with bull/bear/sideways/recovery remains open."
+}
