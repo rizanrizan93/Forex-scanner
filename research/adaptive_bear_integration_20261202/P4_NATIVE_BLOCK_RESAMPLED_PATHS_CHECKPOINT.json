@@ -1,0 +1,80 @@
+{
+  "status": "EIGHT_ACTUAL_NATIVE_SCENARIO_REEXECUTIONS_COMPLETE",
+  "source_commit": "316d6c179e714d7b54fda062f2501d0ea9fa62c6",
+  "source_sha256": "a693678de8019e5d92145ce13068821081620180f175ac004490b2a7bda28595",
+  "index_sha256": "ab68e553bfa9e0295dbe46301d15c6d1fba1d98010d5b7c85424a42d563e208e",
+  "runtime": 15560005853,
+  "initial": 5000,
+  "period": "2019 warmup, synthetic 2020",
+  "cost": 2,
+  "multiplier": 0.65,
+  "assets": "ALL",
+  "paths": 4,
+  "block_days": 5,
+  "results": [
+    {
+      "scenario": "sustain_bear",
+      "draw": {
+        "balance": 15408.1056528669,
+        "dd": 34.58772586028607,
+        "baskets": 29,
+        "sha256": "bcff9419e9542620e98e0f4c7623ad4a40b66343672d483a6391f72d5d77e0b0"
+      },
+      "persistent": {
+        "balance": 15673.02097673967,
+        "dd": 34.82464344234393,
+        "baskets": 30,
+        "sha256": "edbe1c4ae7da6c7640639d9e9e0e10e2d7c80e8b43c099bf0ef05b4d028b1d8c"
+      }
+    },
+    {
+      "scenario": "bear_whipsaw",
+      "draw": {
+        "balance": 7343.21686013772,
+        "dd": 26.656727809512414,
+        "baskets": 8,
+        "sha256": "481ad7e0d0f608658840f14af8b8bfaad9bbea2dbd9e8b4114a804832700cc65"
+      },
+      "persistent": {
+        "balance": 5802.2155760589085,
+        "dd": 26.655130862586283,
+        "baskets": 7,
+        "sha256": "39f657affed2b01a22ccf897e6bef13cf7070ff3ca70d9271557f384ba5165fd"
+      }
+    },
+    {
+      "scenario": "volatile_range",
+      "draw": {
+        "balance": 6091.80826776313,
+        "dd": 33.13577948019699,
+        "baskets": 4,
+        "sha256": "8bc96a41037c5addd1c041fee971c3ebd1b158a083e732d8df190c686fe7245d"
+      },
+      "persistent": {
+        "balance": 6236.382245242126,
+        "dd": 33.13577948019699,
+        "baskets": 3,
+        "sha256": "cccc517d43861ee61ebea464c5c74f131717da98972900871a5edc62e989d33c"
+      }
+    },
+    {
+      "scenario": "bull_late_crash",
+      "draw": {
+        "balance": 5105.551083487016,
+        "dd": 7.360982557261547,
+        "baskets": 1,
+        "sha256": "b5463bbba766a292d747a6249b39b619950e76c3e9056248d815cd23484c8c4c"
+      },
+      "persistent": {
+        "balance": 5000,
+        "dd": 0,
+        "baskets": 0,
+        "sha256": "f3df1f0b3bef7dd5dbf45016a028a24420b7ba3d3cb030d1eb7fdb6a48c51b66"
+      }
+    }
+  ],
+  "errors": 0,
+  "open_at_end": 0,
+  "decision": "Retain research specialist. Sustained bear is strongest in these particular paths; nonbear sample sparse or absent. Four constructed paths not enough for MC P95 calibration, no integrated V4 replay or actual live capacity certification.",
+  "live_modified": false
+}
