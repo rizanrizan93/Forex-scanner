@@ -1,0 +1,80 @@
+{
+  "source_commit": "fdeec82db24f128539868cf4a61ca6e01c59e7f9",
+  "router_path": "research/rizan_v5_20261202/CausalFamilyRouter.cs",
+  "classification": "Source reachability audit and synthetic transcription of candidate predicates; no C# replay, scoring, attachments, fills, P&L or holdout.",
+  "fixture": {
+    "period_shift_days": 2191,
+    "last_decision_utc": "Wednesday at 08:00 UTC",
+    "bars_per_family": 81,
+    "first_80_bar_OHLC": [
+      100,
+      101,
+      99,
+      100
+    ],
+    "last_bar_OHLC": [
+      100,
+      104,
+      99,
+      103
+    ],
+    "bars_count_equals_timeframe": true,
+    "weekend_or_feed_gaps_not_modeled": true,
+    "results": [
+      {
+        "symbol": "XAU",
+        "tf": 240,
+        "baselineYearGuards": {
+          "raw": 2018,
+          "emit": 2019
+        },
+        "modernDate": "2019-06-12T08:00:00.000Z",
+        "earlyDate": "2013-06-12T08:00:00.000Z",
+        "pinnedModern": {
+          "inputBars": 81,
+          "opportunity": true,
+          "atr": 2.2142857142857144
+        },
+        "pinnedEarly": {
+          "inputBars": 0,
+          "opportunity": false
+        },
+        "earlyWithShiftedYearGuards": {
+          "inputBars": 81,
+          "opportunity": true,
+          "atr": 2.2142857142857144
+        }
+      },
+      {
+        "symbol": "EUR",
+        "tf": 60,
+        "baselineYearGuards": {
+          "raw": 2018,
+          "emit": 2019
+        },
+        "modernDate": "2019-06-12T08:00:00.000Z",
+        "earlyDate": "2013-06-12T08:00:00.000Z",
+        "pinnedModern": {
+          "inputBars": 81,
+          "opportunity": true,
+          "atr": 2.2142857142857144
+        },
+        "pinnedEarly": {
+          "inputBars": 0,
+          "opportunity": false
+        },
+        "earlyWithShiftedYearGuards": {
+          "inputBars": 81,
+          "opportunity": true,
+          "atr": 2.2142857142857144
+        }
+      }
+    ]
+  },
+  "inference": "At this source revision, every new XAU/EUR family is excluded before 2019 by shared per-symbol year guards. CP29 handoff and a portfolio replay covering the early era do not establish opportunity coverage for these families.",
+  "next_gate": [
+    "On the pinned comparator, label these families modern-only. In a separate experiment, allow an explicit per-run raw start and first-decision time with adequate causal warmup.",
+    "Run identical bars shifted across eras through native C# candidate generation. Check 2020 default mode parity. Record raw, eligible, attached/selected, submitted and filled counts by family and era.",
+    "Do not qualify on chronology fixture results alone. Keep UNCAPPED40 and frozen branches unchanged."
+  ]
+}
