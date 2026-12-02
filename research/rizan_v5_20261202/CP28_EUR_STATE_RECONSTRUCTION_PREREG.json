@@ -1,0 +1,7 @@
+{
+  "status": "PREDECLARED_CAUSAL_STATE_RECONSTRUCTION",
+  "prior": "2815c2523f12c23da30860ca65538769ff498e41",
+  "observed": "11 EUR bull challenger decisions eligible, zero attached because original virtual-state signal snapshots were >7 days old; no financial result improvement.",
+  "fix": "Recompute incumbent EUR virtual state from every completed preceding M1 bar using pinned FrozenCore.VirtualStep; validate Fast/Slow exactly at every original signal time; original signals retain precedence; new signals do not affect incumbent virtual feedback. Attach only at actual M1 timestamp, with existing 0.1 AsiaExtra requested-risk probation. No threshold relaxation.",
+  "test": "Same 2020 both costs; verify state parity, actual new fills, all previous numeric gates, MC; only promote after temporal validation."
+}
