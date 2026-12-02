@@ -1,0 +1,29 @@
+{
+  "status": "ACTUAL_ARCHIVE_AUDIT_COMPLETE_EXACT_CONSOLIDATION_INSUFFICIENT",
+  "script": "f305751e30dc83861cf64a623b74586aef39a1ae",
+  "source_archive_sha256": "edb67e3f354748537cb80959c09cb27aac742ab25f67cdac40bcb81928eb3d96",
+  "results": {
+    "B1": {
+      "orders": 490223,
+      "same_fill_exit_groups": 490223,
+      "optimistic_signal_groups": 2845,
+      "optimistic_capped_orders": 440317,
+      "optimistic_interval_peak": 2235
+    },
+    "B2": {
+      "orders": 415178,
+      "same_fill_exit_groups": 415178,
+      "optimistic_signal_groups": 2833,
+      "optimistic_capped_orders": 372416,
+      "optimistic_interval_peak": 2004
+    }
+  },
+  "stub_max_units": {
+    "XAUUSD": 2000,
+    "EURUSD": 2000000,
+    "BTCUSD": 100
+  },
+  "classification": "Same fill and exit time/price groups are an observable necessary condition, not complete contract equality. Optimistic grouping uses entire signal total, earliest open/latest close (hindsight), not a causal or counterfactual replay; peak is deliberately pessimistic assuming all volume held for whole interval. Stub volume limits not actual broker specs.",
+  "finding": "Original XauBatchExecution and EurBatchExecution already represent multiple virtual children per broker position. Max volume and timing prevent preserving historical total notional with 10 slots by exact consolidation alone. Allocate capacity before durable intent; no silent post-intent resize in growth.",
+  "next": "Slot-aware growth envelope, pre-send normalization, deterministic simulator-only rejection handling, separately certify actual virtual child lifecycle and broker partial fills."
+}
