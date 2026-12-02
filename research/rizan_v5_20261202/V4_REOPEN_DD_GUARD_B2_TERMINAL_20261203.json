@@ -1,0 +1,53 @@
+{
+  "status": "ACTUAL_V4_EXISTING_DD_GUARD_B2_TERMINAL_FAILED_QUALIFICATION",
+  "prereg": "1fc6c615bea0dadd3b5bb83467a40b2441b55406",
+  "runtime_artifact": 15585443711,
+  "period": "2020 isolated $1m, V5 gate off, legacy V4 DD guard on",
+  "cost": 2,
+  "exit": 0,
+  "receipt_sha256": "9910cae7f40b64bacca0f9b8006a24a4ed557fd570c49dd6fa7afec6c85c6156",
+  "balance": 1893462.3220538564,
+  "dd": 50.78126093400472,
+  "margin": 54.40328484910909,
+  "baskets": 111,
+  "frequency": 9.25,
+  "orders": 1812,
+  "fills": 1812,
+  "peak_positions": 83,
+  "ledger_residual": -3.4924596548080444e-8,
+  "guard": {
+    "peak": 3847035.4137171106,
+    "halted": true,
+    "halt_blocks": 102,
+    "reduced_checks": 21681
+  },
+  "mc": {
+    "marks": 1109,
+    "paths": 16000,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      82.93050703902686,
+      82.04539887745635,
+      78.3236213230197,
+      77.09689632113358
+    ],
+    "breach60": [
+      1781,
+      1680,
+      1597,
+      1625
+    ]
+  },
+  "gates": {
+    "dd": true,
+    "mc": false,
+    "margin": false,
+    "frequency": false
+  },
+  "decision": "Reject old guard as candidate because B2 fails multiple hard gates; complete B1 as preregistered. Permanent halt after 50% observed DD prevents subsequent recovery trades. Reduction in DD not enough; no post hoc retuning or claim of full $100 replay."
+}
