@@ -1,0 +1,24 @@
+{
+  "status": "PASS_ISOLATED_NATIVE_VIRTUAL_SUBLEDGER",
+  "source": "cb2a186e029d976b487a852e0090c29213cc41f3",
+  "test": "70e2d65c904382e09078d17eacf177685dd31479",
+  "run": 46840393609,
+  "job": 143319229302,
+  "actual_log": "PASS virtual ledger assertions=39235 cases=5000",
+  "checks": [
+    "Exact compatible contract group only",
+    "Duplicate event rejection",
+    "Reject overfill and overclose",
+    "Confirmed partial fill across child allocations",
+    "FIFO allocation by broker position id",
+    "Proportional entry/exit commission and signed swap conservation",
+    "Independent physical PnL oracle",
+    "No residual virtual volume or fees"
+  ],
+  "limitations": [
+    "Not integrated into the full replay under test (which retains original batch virtual-child lifecycle).",
+    "Caller must authenticate broker events; no durable external event journal, arbitrary per-child stop/target, or actual broker partial-close certification.",
+    "FIFO is an explicit research policy, does not guarantee same execution as separate orders."
+  ],
+  "next": "Integrate ledger with production execution lifecycle and independent restart/duplicate event tests after broker metadata and strategy gates."
+}
