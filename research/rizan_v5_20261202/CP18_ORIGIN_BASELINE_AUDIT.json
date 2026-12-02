@@ -1,0 +1,87 @@
+{
+  "status": "ACTUAL_CP17_LEDGER_ORIGIN_AUDIT",
+  "source": "CP17 archived raw receipts",
+  "method": "Group Ledger by symbol+Origin excluding SEED; realized closed basket PnL and PF. Not counterfactual attribution. No strategy disabled based on in-sample audit alone.",
+  "B1": [
+    [
+      "XAUUSD",
+      "GUARD47",
+      649,
+      640705521.424829,
+      1.9780617314346676
+    ],
+    [
+      "EURUSD",
+      "GUARD47",
+      261,
+      19466796.076088473,
+      1.4359654225431744
+    ],
+    [
+      "BTCUSD",
+      "BTC_H4_BREAK40_ALL",
+      68,
+      86490473.10397643,
+      1.7902666451846652
+    ],
+    [
+      "BTCUSD",
+      "BTC_H4_BULL_COMPRESS32",
+      29,
+      -10377079.78420625,
+      0.7349686632986431
+    ],
+    [
+      "BTCUSD",
+      "INCUMBENT",
+      80,
+      67264484.63779886,
+      1.5050135450557696
+    ]
+  ],
+  "B2": [
+    [
+      "XAUUSD",
+      "GUARD47",
+      649,
+      224493185.58294287,
+      1.8990213924018768
+    ],
+    [
+      "EURUSD",
+      "GUARD47",
+      263,
+      8698324.644769154,
+      1.290441348507702
+    ],
+    [
+      "BTCUSD",
+      "BTC_H4_BREAK40_ALL",
+      68,
+      48931811.318075426,
+      2.387228216299833
+    ],
+    [
+      "BTCUSD",
+      "BTC_H4_BULL_COMPRESS32",
+      29,
+      -5921135.163017516,
+      0.5214945660557433
+    ],
+    [
+      "BTCUSD",
+      "INCUMBENT",
+      80,
+      16123922.975266498,
+      1.358095494891042
+    ]
+  ],
+  "columns": [
+    "symbol",
+    "origin",
+    "baskets",
+    "net_pnl",
+    "profit_factor"
+  ],
+  "finding": "No XAU added-family origin recorded in actual closed ledger; distinguish routing loss vs incorrect origin attribution before conclusions. BTC bull compression negative both costs; candidate for prospective shadow probation, not retrospective removal."
+}
