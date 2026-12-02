@@ -128,6 +128,7 @@ print("V5_CP28_CHAMPION_PLUS_EUR_PATCH_APPLIED")
 shutil.copy2(src/'CausalPhaseCapital.cs',d/'CausalPhaseCapital.cs')
 p=d/'AdaptiveGrowthBrain.cs'
 edit('  if(!Enabled&&!V3NativeAudit.Enabled)return;', '  if(!Enabled&&!V3NativeAudit.Enabled&&!ProspectivePhaseGate.Enabled&&Environment.GetEnvironmentVariable("RESEARCH_V5_ADAPTIVE_CAPS")!="1")return;')
+edit('  if(!Enabled)return;\n  BuildOne(x,xi,"XAUUSD",stop);','  if(!Enabled&&!ProspectivePhaseGate.Enabled&&Environment.GetEnvironmentVariable("RESEARCH_V5_ADAPTIVE_CAPS")!="1")return;\n  BuildOne(x,xi,"XAUUSD",stop);')
 edit(' public static void SelfTest(){',''' static global::Rizan.V5.AllocationEvidence? V5Evidence(string symbol,DateTime at){
   if(!daily.TryGetValue((symbol,at.Date),out var q))return null;
   return new(q.Day,q.LastClosed,q.Count,q.Long,q.Short,q.Decay,q.Regime,q.Novelty);
