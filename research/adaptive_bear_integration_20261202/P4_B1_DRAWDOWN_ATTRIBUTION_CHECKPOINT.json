@@ -1,0 +1,40 @@
+{
+  "status": "NATIVE_RECEIPT_MAX_DRAWDOWN_INTERVAL_ATTRIBUTION",
+  "source_commit": "51154f269abace548d3bfa20a8c91e5f961c0c1c",
+  "receipt_sha256": "a9352fb1f5ebdb397c4d27c683fca5604af98ac98891b6c82d2ba3492756889c",
+  "peak_at": "2019-11-07T17:00:40Z",
+  "trough_at": "2020-02-06T00:24:20Z",
+  "recovered_at": "2020-03-26T16:51:40Z",
+  "float_dd_pct": 51.939758844627946,
+  "realized_pnl_by_group": [
+    {
+      "symbol": "XAUUSD",
+      "origin": "GUARD47",
+      "baskets": 19,
+      "pnl": -2537502.4158550734
+    },
+    {
+      "symbol": "EURUSD",
+      "origin": "GUARD47",
+      "baskets": 15,
+      "pnl": -746424.2206055811
+    },
+    {
+      "symbol": "BTCUSD",
+      "origin": "BTC_H4_BREAK40_ALL",
+      "baskets": 1,
+      "pnl": -140443.97329771094
+    },
+    {
+      "symbol": "BTCUSD",
+      "origin": "INCUMBENT",
+      "baskets": 3,
+      "pnl": 446591.03636709147
+    }
+  ],
+  "max_simultaneous_positions": 2069,
+  "max_gross_entry_notional_usd": 17280631321.249546,
+  "stopout_implemented": false,
+  "decision": "The worst observed DD predates all Bear overlay selections. Address existing growth GUARD47 XAU/EUR risk and broker capacity separately; cannot treat realized cash PnL as floating causal attribution. No release.",
+  "live_modified": false
+}
