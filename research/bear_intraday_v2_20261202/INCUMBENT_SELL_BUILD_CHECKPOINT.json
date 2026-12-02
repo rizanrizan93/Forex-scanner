@@ -1,0 +1,39 @@
+{
+  "status": "NATIVE_INCUMBENT_SELL_BUILD_SELFTEST_PASSED",
+  "freeze": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "previous": "3140e6e6cc38fc3fb8bdb888b19fdef027867469",
+  "build": {
+    "commit": "f0777ec7f3374a578e18b9cc54cde15a0d000e42",
+    "run": 46784689874,
+    "artifact": 15558855894,
+    "sha256": "d8d93d43850efb6f3baabf0d7fb8d239cec7ef1276f537c57aaae69263786f1a",
+    "selftest": "PASS native bear completed-day prefix, changed-future invariance, stale/missing gate rejection",
+    "source": "473b883a08d46a4ceafeabd2404581a447500f14"
+  },
+  "experiment": {
+    "start_years": [
+      2012,
+      2019
+    ],
+    "end_year": 2026,
+    "costs": [
+      1,
+      2
+    ],
+    "gate_modes": [
+      "drawdown",
+      "persistent"
+    ],
+    "initial": 100,
+    "seed": null,
+    "early_mask": 7,
+    "margin_admission": 0.42,
+    "leverage": 200,
+    "continuous_wallet": true,
+    "isolated_growth_only": true,
+    "launcher_sha256": "859c8e4afe8854f8f50f47c69f554b06fd6369913f356ce4172751ce674b147a",
+    "audit_sha256": "6c6da9cab139cc6f28197236ae79b15af2f7a2e4739d12467d8e7eec1387883e"
+  },
+  "classification": "Build and self-test actual, no financial result claimed yet. D1 gate selected for exploratory research after historical attribution; not independent OOS.",
+  "live_modified": false
+}
