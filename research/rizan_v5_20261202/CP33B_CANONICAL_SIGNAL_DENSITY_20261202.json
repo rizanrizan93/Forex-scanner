@@ -1,0 +1,79 @@
+{
+  "status": "CP33B_ACTUAL_CANONICAL_SIGNAL_DENSITY_DIAGNOSTIC_NOT_EXECUTED_TRADES",
+  "period": "2020-01-01 through 2026-11-13T03:00:00Z",
+  "months": 83,
+  "source_hashes": {
+    "XAU": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+    "EUR": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7",
+    "BTC": "68f86f8000f6c2858fe07183c7b174175bafa2cd43d8791488223f9c21fca879"
+  },
+  "counts": {
+    "XAU": {
+      "signals": 1403,
+      "long": 892,
+      "short": 511,
+      "annual": [
+        213,
+        205,
+        215,
+        179,
+        188,
+        209,
+        194
+      ]
+    },
+    "EUR": {
+      "signals": 288,
+      "long": 206,
+      "short": 82,
+      "annual": [
+        41,
+        43,
+        41,
+        40,
+        57,
+        42,
+        24
+      ]
+    },
+    "BTC": {
+      "signals": 255,
+      "long": 198,
+      "short": 57,
+      "annual": [
+        43,
+        38,
+        30,
+        31,
+        46,
+        42,
+        25
+      ],
+      "origins": {
+        "INCUMBENT": 123,
+        "BTC_H4_BREAK40_ALL": 93,
+        "BTC_H4_BULL_COMPRESS32": 39
+      }
+    }
+  },
+  "combined": {
+    "signals": 1946,
+    "signals_month": 23.44578313253012,
+    "long": 1296,
+    "short": 650,
+    "months_ge15_raw": 75,
+    "months_lt15_raw": 8,
+    "monthly_min": 9,
+    "monthly_max": 37,
+    "monthly_median": 24
+  },
+  "local_detail_sha256": "a755be69b3113fdc47c495f7b82c523528dcc5884d65472eb04ff5e0fd302411",
+  "reference_v4_growth": {
+    "source": "a45f019fe9937233b8e819e9d86d3abe097e3406",
+    "baskets": 1086,
+    "months": 90,
+    "frequency": 12.066666666666666
+  },
+  "method": "Read Signals array for XAU/EUR and native BTC dictionary values. Filter At UTC to fixed interval, count by side, calendar month, year and origin where present. XAU source excludes later attached addons; not same numerator or period as archived V4 phase growth. BTC includes native selected families. Raw signals not accepted baskets; do not divide actual basket counts by these counts to claim conversion. Side bias is descriptive, not expectancy.",
+  "implication": "Instrument rejection reasons, deduplication, overlap, signal qualification and risk capacity before proposing frequency improvements. No strategy changes or promotion."
+}
