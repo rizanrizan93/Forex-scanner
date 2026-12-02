@@ -1,0 +1,40 @@
+{
+  "status": "both terminal; non-promotional reference diagnostic; frequency fails",
+  "prereg": "1ba19abae2974ad52211338bca43380496c60e41",
+  "profile": "BALANCED40",
+  "runtime_artifact": 15583788317,
+  "initial": 1000000,
+  "cutoff": "2021-12-31T21:59:00Z",
+  "input_hashes": {
+    "XAU": "5d4904d01157f3e002fb201f277a5cf7351bab825262a6781094719341930735",
+    "EUR": "93e766d1bb5d18929eb793f3a8af85c6c5df6563403acb421dabcec199380826",
+    "BTC": "c6f8eed8dd0f9ad1b7d8f6cbbdd7a1fddd3d66f283d1f93ecb77179702e8948c",
+    "profile": "98cfaee1d024020c2eb12c0754f25fdbd0f8533023d0adfc10a08bb48ca86a89"
+  },
+  "results": [
+    {
+      "cost": 1,
+      "balance": 1771512.670411428,
+      "dd": 15.73045793699357,
+      "margin": 6.840722154875563,
+      "positions": 9,
+      "baskets": 145,
+      "mc_p95": 29.752367726432023,
+      "raw_sha256": "f9af9c230a3b218007886de096814da893fed06e9ad34baffee26c7f1ad06f85"
+    },
+    {
+      "cost": 2,
+      "balance": 1600674.5324501519,
+      "dd": 15.958590529465901,
+      "margin": 7.290736937545943,
+      "positions": 9,
+      "baskets": 145,
+      "mc_p95": 31.893560089652066,
+      "raw_sha256": "4233134362b8f9126d7a38fd80cf034b5480e64f5bf52046da54f695d3bd2c70"
+    }
+  ],
+  "mc_paths": 32000,
+  "invalid_attempt": "outer end-year mistakenly 2020 produced zero trades with profile Year=2021; excluded, cached tapes removed, both valid arms rebuilt with 2021 outer end-year and verified actual cutoff.",
+  "selected": null,
+  "limits": "Failed 180-basket gate in both years; historical development periods not independent OOS."
+}
