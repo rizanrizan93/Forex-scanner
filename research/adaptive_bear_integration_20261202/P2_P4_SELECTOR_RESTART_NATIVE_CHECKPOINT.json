@@ -1,0 +1,29 @@
+{
+  "status": "NATIVE_SELECTOR_SNAPSHOT_RESTORE_SELFTEST_PASS",
+  "source_commit": "beea52a732efd1c2447a60fefa6295ca19758b2e",
+  "run": 46811875752,
+  "artifact": 15571311868,
+  "artifact_sha256": "2fb48d4ded206c38d719f51f6cf989903d7d25aeb9af35dab9b25245725f256a",
+  "local_sha256_verified": true,
+  "local_internal_manifest_pass": true,
+  "local_selftests": {
+    "adaptive": "PASS",
+    "drawdown": "PASS",
+    "persistent": "PASS"
+  },
+  "tests": [
+    "snapshot refused while order scope active",
+    "restored next action and risk multiplier exactly match continuous selector",
+    "future snapshot rejected",
+    "changed decision prefix rejected",
+    "settlement exclusion and neutral incumbent seed/buy"
+  ],
+  "changes": [
+    "configurable lookback days 90-3650",
+    "configurable confidence penalty 0-3",
+    "same defaults 730 and 1.5",
+    "selector-state snapshot binds configuration and prefix hash"
+  ],
+  "limitations": "Selector snapshot only. No whole-account, pending/open-order, native replay cursor, or live restart certification. No new financial result from this revision yet.",
+  "live_modified": false
+}
