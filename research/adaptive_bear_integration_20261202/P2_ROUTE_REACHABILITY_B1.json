@@ -1,0 +1,32 @@
+{
+  "status": "NATIVE_SHADOW_ROUTE_REACHABILITY_AUDIT",
+  "parent": "cad593e9cd402f7511b5d6876fc09a995512d757",
+  "daily_sha256": "63caa714dcd86714770022fa3f6539dfdf256bcbc1a4016f06b955fc274187dc",
+  "daily_rows": 16293,
+  "min_samples": 30,
+  "lookback_days": 730,
+  "eligible_days": {
+    "XAUUSD": {
+      "drawdown": 64,
+      "drawdown_2015": 19,
+      "drawdown_2026": 45,
+      "persistent": 0
+    },
+    "EURUSD": {
+      "drawdown": 0,
+      "persistent": 0
+    },
+    "BTCUSD": {
+      "drawdown": 0,
+      "persistent": 0
+    }
+  },
+  "actual_adaptive_b1": {
+    "selected_admissions": 6,
+    "matched_filled_baskets": 3,
+    "all_selected": "XAUUSD drawdown June-July 2026",
+    "raw_receipt_sha256": "c3fb52a6e82b6f83b34d857077d71b19d496051068b8c7d068b3b389b7cc3ede"
+  },
+  "decision": "Persistent is unreachable under this configuration; drawdown-only should be equivalent to adaptive on this deterministic history, but separate replay not executed. Do not claim complete adaptive module selection. Recompute scores when lowering sample threshold. Not independent OOS.",
+  "live_modified": false
+}
