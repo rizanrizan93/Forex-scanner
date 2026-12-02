@@ -1,0 +1,117 @@
+{
+  "status": "CP33A_FRESH_CP17_B1_TERMINAL_EXACT_RECEIPT_AND_MC_PARITY",
+  "parent": "b1ce0f9fdfb2327d27cdf117d58ac38aea1c7ced",
+  "runtime": 15585443711,
+  "pinned_reference": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "initial": 100,
+  "cost": 1,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "exit": 0,
+  "continuous": true,
+  "deposit": 0,
+  "errors": 0,
+  "open_end": 0,
+  "quarantine": false,
+  "unresolved": 0,
+  "balance": 804627299.3579174,
+  "dd": 31.63927491814695,
+  "margin": 49.01065995890148,
+  "pf": 1.8179169525127918,
+  "baskets": 2844,
+  "baskets_month": 15.888268156424582,
+  "growth_baskets_month": 12.08433734939759,
+  "requests": 146135,
+  "fills": 145996,
+  "peak_positions": 1151,
+  "ledger_residual": -0.0004315376281738281,
+  "raw_sha256": "e0965272e6274c5cdd8063a323cda5f26ca2de0349116ae0bc66b8adee596aca",
+  "expected_sha256": "e0965272e6274c5cdd8063a323cda5f26ca2de0349116ae0bc66b8adee596aca",
+  "gate_sha256": "0a1d06154bb33710bc46278d7f537ceea5f2dd82c187ecfcc68c921abbce59cc",
+  "native_log_sha256": "cfec5a1e9cd33b0d0f4f26e31e37a6f265c2130b753dd2af93cdacf9d53fa439",
+  "audit_sha256": "5c77b575c7530d1413f44f3b56d5730213ad8e8e823917014e74e7baffa0ffba",
+  "audit_script_sha256": "70ed2ab4a984c8461ac6d0ab07755f4aa2e211aee13145496bd5eb3379c03659",
+  "mc": {
+    "paths": 16000,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      50.86722932423693,
+      46.97097405627581,
+      44.47340257194935,
+      42.16942420985424
+    ],
+    "breach60": [
+      19,
+      8,
+      4,
+      0
+    ],
+    "exact_archive_parity": true,
+    "marks": 16747,
+    "classification": "sampled-equity bootstrap not market-path"
+  },
+  "handoff": {
+    "at": "2019-06-20T07:15:00Z",
+    "balance": 1077103.8989998214,
+    "dd": 28.88896671507833,
+    "entries": 1757,
+    "requests": 1765
+  },
+  "gate": {
+    "attempts": 146135,
+    "accepted": 145996,
+    "resized": 393,
+    "preflightCalls": 284398,
+    "preflightReduced": 1097,
+    "preflightBlocked": 260,
+    "denied": {
+      "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 2,
+      "BELOW_BROKER_MINIMUM": 6,
+      "GROWTH_ENVELOPE_CHANGED": 123,
+      "GROWTH_ANCHOR_CROSSED": 8
+    },
+    "unresolved": 0
+  },
+  "matched_v4_same_cost": {
+    "matched": 2818,
+    "v4_only": 28,
+    "cp17_only": 26,
+    "matched_growth_xau": 580,
+    "v4_only_growth_xau": 15,
+    "cp17_only_growth_xau": 19,
+    "median_reference_balance_ratio": 0.2363585779982236,
+    "median_accepted_children_ratio": 0.16464774959247888,
+    "median_normalized_pnl_delta_pp": 0.008566573918129275,
+    "matched_v4_growth_xau_pnl": 2519580834.3749394,
+    "matched_cp17_growth_xau_pnl": 638646108.0514354,
+    "classification": "Timestamp/symbol matched descriptive accounting; no causal factor effect. Fewer calls clipped does not bound growth effect."
+  },
+  "annual_end": [
+    2371.9069999998687,
+    27574.8489999946,
+    214121.08949997835,
+    579729.1599999527,
+    833773.4639999184,
+    975214.2139998944,
+    1087345.5639998484,
+    1634997.8336779836,
+    5611060.295043093,
+    12144892.183945427,
+    34033351.93983028,
+    86496242.64079921,
+    208514841.55468962,
+    412719133.39597183,
+    804627299.3579174
+  ],
+  "archive": {
+    "name": "RIZAN_CP33A_CP17_B1_FULL_EVIDENCE_20261202.zip",
+    "bytes": 10593550,
+    "sha256": "4e4b7cd556cb64b8947a16631e6a26afbaf4ca0c799450e334e076fa50f98d60",
+    "verified_manifest_entries": 25
+  },
+  "decision": "Fresh B1 reproduces CP17 and archive MC; fails growth frequency gate. No promotion. B2 control started during session; its final status separate. Frozen and LIVE unchanged."
+}
