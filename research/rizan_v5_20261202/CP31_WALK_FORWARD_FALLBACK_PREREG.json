@@ -1,0 +1,19 @@
+{
+  "status": "PREREGISTERED_SECOND_FORWARD_FOLD",
+  "scope": "Historical development years, not independent OOS; isolated diagnostic wallets $1m per fold, not main continuous $100 replay.",
+  "rule": "Prior completed year both costs must have >=180 baskets, DD<60, MC P95<60, margin<=50 and ending balance >= same-cost control; otherwise retain incumbent. No parameter fitting to test year.",
+  "fold1": {
+    "train": 2020,
+    "test": 2021,
+    "chosen": "UNCAPPED40",
+    "reason": "No challenger qualifies. Fixed reference evaluation complete."
+  },
+  "fold2": {
+    "train": 2021,
+    "test": 2022,
+    "chosen": "UNCAPPED40",
+    "reason": "Champion Plus 148/147 baskets and cost2 underperformance. Evaluate frozen control and reference, physically truncate inputs before 2023."
+  },
+  "risk": "Same UNCAPPED40 hard caps, no artificial position limit; no promotion from this exercise.",
+  "notes": "Two chronological selection/fallback folds; no successful adaptive candidate. 2022 test not yet run at this checkpoint."
+}
