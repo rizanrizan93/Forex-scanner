@@ -173,3 +173,35 @@ for(int i=0;i<20000;i++){
 }
 Check(geAllowed>0&&geDenied>0,"nontrivial growth test");
 Console.WriteLine($"PASS growth envelope assertions={checks-growthBefore} cases=20000 allowed={geAllowed} denied={geDenied}");
+
+
+int ledgerBefore=checks;
+var vl=new VirtualBasketLedger(new[]{q0 with{SignalId="v1",Units=2},q0 with{SignalId="v2",Units=3}},1);
+Check(vl.ConfirmFill("f1","p1",3,2000,3),"partial fill");
+Check(!vl.ConfirmFill("f1","p1",3,2000,3),"duplicate fill rejected");
+Check(!vl.ConfirmFill("f2","p2",3,2001,3),"overfill rejected");
+Check(vl.ConfirmFill("f2","p2",2,2001,2),"remaining fill");
+Check(vl.ConfirmClose("c1","p1",1,1990,1,-.1m),"partial close");
+Check(!vl.ConfirmClose("c1","p1",1,1990,1,-.1m),"duplicate close");
+Check(!vl.ConfirmClose("invalid","p2",3,1990,1),"overclose");
+Check(vl.ConfirmClose("c2","p1",2,1992,2,-.2m)&&vl.ConfirmClose("c3","p2",2,1995,2,-.3m),"terminal closes");
+var vs=vl.Snapshot();Check(vs.Remaining==0&&vs.Filled==5&&vs.Closed==5&&vs.EntryFees==5&&vs.AllocatedEntryFees==5&&vs.ExitFees==5,"volume and fee conservation");
+Check(vs.Gross==38&&vs.RealizedNet==27.4m&&vs.Children.Sum(x=>x.Realized)==vs.RealizedNet,"realized accounting");
+Reject(()=>new VirtualBasketLedger(new[]{q0,q0 with{SignalId="v2",TargetPrice=1970}},1),"incompatible exit ledger");
+var lrng=new Random(20261205);
+for(int i=0;i<5000;i++){
+ int a1=lrng.Next(1,20),a2=lrng.Next(1,20),a3=lrng.Next(1,20),total=a1+a2+a3,n1=lrng.Next(1,total),n2=total-n1;
+ var l=new VirtualBasketLedger(new[]{q0 with{SignalId="a",Units=a1},q0 with{SignalId="b",Units=a2},q0 with{SignalId="c",Units=a3}},1);
+ decimal fee1=lrng.Next(1,100)/100m,fee2=lrng.Next(1,100)/100m;
+ Check(l.ConfirmFill("1","x",n1,2000,fee1)&&l.ConfirmFill("2","y",n2,2010,fee2),"random fill allocation");
+ decimal xfee=.31m,yfee=.37m,sw=-.13m;int q1=lrng.Next(1,n1+1);
+ Check(l.ConfirmClose("3","x",q1,1990,xfee,sw),"random partial close");
+ if(n1>q1)Check(l.ConfirmClose("4","x",n1-q1,1980,.23m),"residual close");
+ Check(l.ConfirmClose("5","y",n2,2005,yfee),"second position close");
+ var z=l.Snapshot();decimal expectedGross=q1*10+(n1-q1)*20+n2*5,expectedNet=expectedGross-fee1-fee2-xfee-yfee-(n1>q1?.23m:0)+sw;
+ Check(z.Filled==total&&z.Closed==total&&z.Remaining==0&&z.Fragments.Length==0,"random volume conserved");
+ Check(Math.Abs(z.AllocatedEntryFees-z.EntryFees)<.00000000000000000001m,"random entry fee conserved");
+ Check(z.Gross==expectedGross&&Math.Abs(z.RealizedNet-expectedNet)<.00000000000000000001m,"independent physical PnL oracle");
+ Check(Math.Abs(z.Children.Sum(x=>x.Realized)-z.RealizedNet)<.00000000000000000001m&&z.Children.All(x=>x.Requested==x.Filled&&x.Filled==x.Closed),"child reconciliation");
+}
+Console.WriteLine($"PASS virtual ledger assertions={checks-ledgerBefore} cases=5000");
