@@ -12,6 +12,8 @@
  static double bearPeak=100,bearDD;
  static string? bearContextSymbol;static double bearContextFactor=1;
  static int BearMinSamples=>int.Parse(Environment.GetEnvironmentVariable("RESEARCH_BEAR_MIN_SAMPLES")??"30",System.Globalization.CultureInfo.InvariantCulture);
+ static int BearLookbackDays=>int.Parse(Environment.GetEnvironmentVariable("RESEARCH_BEAR_LOOKBACK_DAYS")??"730",System.Globalization.CultureInfo.InvariantCulture);
+ static double BearConfidence=>double.Parse(Environment.GetEnvironmentVariable("RESEARCH_BEAR_CONFIDENCE")??"1.5",System.Globalization.CultureInfo.InvariantCulture);
  static double BearMultiplier(string mode){
   double x=double.Parse(Environment.GetEnvironmentVariable(mode=="drawdown"?"RESEARCH_BEAR_DRAW_MULT":"RESEARCH_BEAR_PERSIST_MULT")??(mode=="drawdown"?"0.65":"0.50"),System.Globalization.CultureInfo.InvariantCulture);
   if(!double.IsFinite(x)||x<=0||x>1)throw new Exception("BEAR_INVALID_MULTIPLIER");return x;
@@ -36,10 +38,10 @@
   }return output;
  }
  static (int Count,double Score) BearScore(IEnumerable<Evidence> source,DateTime day){
-  var h=source.Where(x=>x.Closed<day&&x.Closed>=day.AddDays(-730)).Select(x=>Math.Min(x.Normal,x.Stress)).ToArray();
+  var h=source.Where(x=>x.Closed<day&&x.Closed>=day.AddDays(-BearLookbackDays)).Select(x=>Math.Min(x.Normal,x.Stress)).ToArray();
   if(h.Length<Math.Max(2,BearMinSamples))return(h.Length,0);
   double mean=h.Average(),sd=Math.Sqrt(h.Sum(x=>(x-mean)*(x-mean))/(h.Length-1));
-  return(h.Length,mean-1.5*sd/Math.Sqrt(h.Length));
+  return(h.Length,mean-BearConfidence*sd/Math.Sqrt(h.Length));
  }
  static void BuildBearOne(Data d,IEnumerable<Idea> source,string symbol,DateTime stop){
   var market=BearHistory(d);var shadows=BuildShadow(d,source.Where(x=>x.Side<0),symbol);
@@ -54,7 +56,7 @@
  static void BearReset(){
   bearDaily.Clear();bearPrevious.Clear();bearAdmissions.Clear();bearPeak=100;bearDD=0;bearContextSymbol=null;bearContextFactor=1;
   if(BearEnabled&&BearMode!="drawdown"&&BearMode!="persistent"&&BearMode!="adaptive")throw new Exception("BEAR_BAD_MODE");
-  if(BearEnabled){if(BearMinSamples<2)throw new Exception("BEAR_BAD_MIN_SAMPLE");BearMultiplier("drawdown");BearMultiplier("persistent");}
+  if(BearEnabled){if(BearMinSamples<2||BearLookbackDays<90||BearLookbackDays>3650||!double.IsFinite(BearConfidence)||BearConfidence<0||BearConfidence>3)throw new Exception("BEAR_BAD_SCORE_CONFIG");BearMultiplier("drawdown");BearMultiplier("persistent");}
  }
  static void BearObserve(double equity){if(!BearEnabled)return;if(!double.IsFinite(equity)||equity<=0){bearDD=1;return;}bearPeak=Math.Max(bearPeak,equity);bearDD=1-equity/bearPeak;}
  public readonly struct BearScope:IDisposable{
@@ -85,6 +87,45 @@
   bearAdmissions.Add(new(at,symbol,side,selected,factor,allowed,bearDD,marginPct,count,score,allowed?"CAUSAL_SHADOW":"PORTFOLIO_VETO"));
   if(allowed){bearContextSymbol=symbol;bearContextFactor=factor;}return new(allowed);
  }
+ // Selector-only snapshot, at an entry-scope boundary. NOT full account/order checkpoint.
+ sealed record BearStateSnapshot(DateTime AsOf,string Config,string PrefixHash,double Peak,double DD,Dictionary<string,BearPrevious> Previous);
+ static string BearConfigIdentity()=>JsonSerializer.Serialize(new{Mode=BearMode,MinSamples=BearMinSamples,LookbackDays=BearLookbackDays,Confidence=BearConfidence,Draw=BearMultiplier("drawdown"),Persistent=BearMultiplier("persistent")});
+ static string BearPrefixHash(DateTime asOf){
+  var rows=bearDaily.Values.Where(x=>x.Day<=asOf.Date).OrderBy(x=>x.Day).ThenBy(x=>x.Symbol,StringComparer.Ordinal);
+  return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(JsonSerializer.Serialize(rows))));
+ }
+ static string BearSnapshot(DateTime asOf){
+  if(bearContextSymbol!=null||bearPrevious.Values.Any(x=>x.Since>asOf))throw new Exception("BEAR_SNAPSHOT_UNSAFE");
+  return JsonSerializer.Serialize(new BearStateSnapshot(asOf,BearConfigIdentity(),BearPrefixHash(asOf),bearPeak,bearDD,new Dictionary<string,BearPrevious>(bearPrevious)));
+ }
+ static void BearRestore(string json,DateTime now){
+  if(bearContextSymbol!=null)throw new Exception("BEAR_RESTORE_ACTIVE_SCOPE");
+  var p=JsonSerializer.Deserialize<BearStateSnapshot>(json)??throw new Exception("BEAR_STATE_INVALID");
+  if(p.AsOf>now||p.Config!=BearConfigIdentity()||p.PrefixHash!=BearPrefixHash(p.AsOf)||!double.IsFinite(p.Peak)||p.Peak<100||!double.IsFinite(p.DD)||p.DD<0||p.DD>1||p.Previous==null||p.Previous.Any(x=>x.Value.Since>p.AsOf||(x.Value.Mode!="drawdown"&&x.Value.Mode!="persistent")))throw new Exception("BEAR_STATE_MISMATCH");
+  bearPeak=p.Peak;bearDD=p.DD;bearPrevious.Clear();foreach(var x in p.Previous)bearPrevious.Add(x.Key,x.Value);
+ }
+ static void BearSnapshotSelfTest(DateTime t){
+  if(!BearEnabled)return;
+  BearReset();
+  var symbol="XAUUSD";var next=t.AddDays(1);
+  var first=new BearDaily(t,symbol,new(t,true,true,"PERSISTENT"),40,.6,40,.4);
+  var second=new BearDaily(next,symbol,new(next,true,true,"PERSISTENT"),40,.4,40,.7);
+  void Load(){bearDaily[(symbol,t.Date)]=first;bearDaily[(symbol,next.Date)]=second;}
+  Load();BearObserve(12000);
+  using(var scope=BeginBear(symbol,-1,t,10000,10000,1000,true)){
+   if(!scope.Allowed)throw new Exception("BEAR_SNAPSHOT_TEST_INITIAL");
+   bool refused=false;try{BearSnapshot(t);}catch(Exception){refused=true;}if(!refused)throw new Exception("BEAR_SNAPSHOT_ACTIVE_SCOPE");
+  }
+  string snapshot=BearSnapshot(t);double expected;string chosen;
+  using(var scope=BeginBear(symbol,-1,next,9000,9000,1000,true)){if(!scope.Allowed)throw new Exception("BEAR_SNAPSHOT_TEST_CONTINUOUS");expected=BearFactor(symbol);chosen=bearAdmissions[^1].Selected;}
+  BearReset();Load();
+  bool futureRejected=false;try{BearRestore(snapshot,t.AddMinutes(-1));}catch(Exception){futureRejected=true;}if(!futureRejected)throw new Exception("BEAR_RESTORE_FUTURE");
+  BearRestore(snapshot,next);
+  using(var scope=BeginBear(symbol,-1,next,9000,9000,1000,true)){if(!scope.Allowed||BearFactor(symbol)!=expected||bearAdmissions[^1].Selected!=chosen)throw new Exception("BEAR_RESTART_PARITY");}
+  BearReset();Load();bearDaily[(symbol,t.Date)]=first with{DrawScore=.3};
+  bool changedRejected=false;try{BearRestore(snapshot,next);}catch(Exception){changedRejected=true;}if(!changedRejected)throw new Exception("BEAR_RESTORE_PREFIX_MISMATCH");
+  BearReset();Console.WriteLine("PASS Bear selector snapshot restore, hysteresis and risk parity, future and changed-prefix rejection");
+ }
  public static void BearSelfTest(){
   var t=new DateTime(2020,1,1,0,0,0,DateTimeKind.Utc);
   var h=Enumerable.Range(1,40).Select(i=>new Evidence(t.AddDays(-i-1),t.AddDays(-i),.6,.5)).ToArray();
@@ -96,5 +137,5 @@
   if(BearFactor("XAUUSD")!=1)throw new Exception("BEAR_SCOPE_LEAK");
   using(var scope=BeginBear("XAUUSD",1,t,10000,10000,1000,true)){if(!scope.Allowed||BearFactor("XAUUSD")!=1)throw new Exception("BEAR_BUY_CHANGED");}
   using(var scope=BeginBear("XAUUSD",-1,t,10000,10000,1000,false)){if(!scope.Allowed||BearFactor("XAUUSD")!=1)throw new Exception("BEAR_SEED_CHANGED");}
-  BearReset();Console.WriteLine("PASS Bear overlay settled evidence exclusion, scoped factor, incumbent buy and seed neutral");
+  BearReset();BearSnapshotSelfTest(t);Console.WriteLine("PASS Bear overlay settled evidence exclusion, scoped factor, incumbent buy and seed neutral");
  }
