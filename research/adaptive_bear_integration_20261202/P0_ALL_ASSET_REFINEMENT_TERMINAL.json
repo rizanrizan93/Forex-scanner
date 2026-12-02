@@ -1,0 +1,54 @@
+{
+  "status": "ACTUAL_NATIVE_PAIRED_ALL_ASSET_DRAWDOWN_REFINEMENT_PASS",
+  "runtime": 15560005853,
+  "period": "2019-2026-11-13",
+  "initial": 5000,
+  "assets": "ALL",
+  "baskets": 126,
+  "index_sha256": "eb470b2756c39f3de3e4517238c75891b06d75a4fc888a91dd186163b2ce17ed",
+  "results": [
+    {
+      "m": 0.55,
+      "cost": 1,
+      "balance": 298778.7351117301,
+      "dd": 34.096251615182446,
+      "margin": 36.45530579017521,
+      "pf": 1.9791892353891725,
+      "mc_p95": 52.53865753643798,
+      "sha256": "318701bbfc53abcc643e0819fe0a3829eb367f8114c9a026fb39699802469893"
+    },
+    {
+      "m": 0.55,
+      "cost": 2,
+      "balance": 193916.28151300835,
+      "dd": 36.29220800611924,
+      "margin": 36.544701590595736,
+      "pf": 1.8934363911401206,
+      "mc_p95": 55.92576810396466,
+      "sha256": "65db6568922058c9444701b879bce28b6e7d15a7adad3d3395c18e01bb66d6f0"
+    },
+    {
+      "m": 0.6,
+      "cost": 1,
+      "balance": 328079.58487693267,
+      "dd": 35.586522671705424,
+      "margin": 40.096109816940825,
+      "pf": 1.9626674255858592,
+      "mc_p95": 54.46627153747718,
+      "sha256": "3d0bcd08f2b8264348840fd2c3f765719dbc34d7fd5c8d4e69491c70f9ca19f5"
+    },
+    {
+      "m": 0.6,
+      "cost": 2,
+      "balance": 205984.88106703426,
+      "dd": 38.001613505876755,
+      "margin": 40.21279873820252,
+      "pf": 1.8426307803086224,
+      "mc_p95": 58.32896692150117,
+      "sha256": "733270bf05c7e5f9f36ca6e721b2783a5fd64db731b941540e3e42626dd03517"
+    }
+  ],
+  "mc_paths": 64000,
+  "decision": "Drawdown ALL .60 highest tested all-asset paired risk-passing candidate; .55 more buffer. Persistent ALL .65 from 4fcba2e056820bdbd52b96ff5c74572d96a3c664. These are isolated development-history specialists, not yet integrated into V4 or approved for LIVE.",
+  "live_modified": false
+}
