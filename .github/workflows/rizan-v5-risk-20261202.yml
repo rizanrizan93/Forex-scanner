@@ -1,0 +1,22 @@
+name: RIZAN V5 research risk core
+on:
+  push:
+    branches: ['research/rizan-v5-autonomous-20261202']
+    paths:
+      - 'research/rizan_v5_20261202/*.cs'
+      - 'research/rizan_v5_20261202/*.csproj'
+      - '.github/workflows/rizan-v5-risk-20261202.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project research/rizan_v5_20261202/RizanV5RiskTests.csproj -c Release
