@@ -1,0 +1,88 @@
+{
+  "status": "ACTUAL_NATIVE_R3_COST2_RISK_GRID_COMPLETE",
+  "parent": "7b21e254650eaca96536c142c1331155631fa3bf",
+  "runtime": 15560005853,
+  "period": "2019-2026-11-13",
+  "initial": 5000,
+  "assets": "XB",
+  "cost": 2,
+  "profiles_sha256": "b694c30a1ca3fe964ca78c174b8a301a703d643ef8b96da7ded8d35a11522b68",
+  "risk_scaling": "Scale XauRisk, EurRisk, BtcBatchRisk by multiplier; retain GrowthRisk, all other incumbent parameters and admission 0.42. No deposits.",
+  "results": [
+    {
+      "m": 1,
+      "balance": 177550.55650536995,
+      "dd": 43.16943004149874,
+      "margin": 40.48704861943357,
+      "pf": 1.8826554167888594,
+      "mc_p95": [
+        63.45883201708047,
+        57.38435769661862,
+        53.60889524801276,
+        49.37740070110623
+      ],
+      "sha256": "6e3120b1ea10d0c5407cc2ad25e6b86b2633a365ba80ea4277b2ac1b00ab56b3"
+    },
+    {
+      "m": 0.8,
+      "balance": 165145.92452802,
+      "dd": 40.25955823254173,
+      "margin": 32.24234956182017,
+      "pf": 2.035971706199276,
+      "mc_p95": [
+        60.20691571567346,
+        53.61139029346862,
+        49.8061973708503,
+        45.518076617942754
+      ],
+      "sha256": "3faf2fb4c58cb5f742a89718521bfcbd8d8666a33d79f4fa1d94ad02d90b7eea"
+    },
+    {
+      "m": 0.65,
+      "balance": 148801.21736259104,
+      "dd": 36.93271341036588,
+      "margin": 26.109288967478303,
+      "pf": 2.1593289737368737,
+      "mc_p95": [
+        56.5398714911271,
+        49.73921509973596,
+        46.326079741512046,
+        42.10080502076523
+      ],
+      "sha256": "3d5c0a56bbb0539db82b83ec6d61df7d3b932281228ee10224c80b0840009bdc"
+    },
+    {
+      "m": 0.5,
+      "balance": 124831.805471157,
+      "dd": 32.749521028929834,
+      "margin": 20.022125936967026,
+      "pf": 2.29639808167966,
+      "mc_p95": [
+        50.85816184684647,
+        44.77745904937612,
+        42.48162343530753,
+        38.87761824771429
+      ],
+      "sha256": "005623ee1c5164e12a9b3c2f7e1ab759bfd98af3a1518e07c0c7489aa71f1185"
+    },
+    {
+      "m": 0.35,
+      "balance": 87285.96991711848,
+      "dd": 27.06890843469868,
+      "margin": 19.964330764389725,
+      "pf": 2.448751382815351,
+      "mc_p95": [
+        42.61979829226048,
+        37.41642661068464,
+        35.24208921844838,
+        32.43298100609892
+      ],
+      "sha256": "904d120fafd7ae655975180f377c67b978ec87f6c3748217445b7ec5e443d227"
+    }
+  ],
+  "baskets_each": 94,
+  "mc_paths": 80000,
+  "mc_method": "sampled log-equity moving noncircular blocks 12/24/48/96; 4000 paths per block; seed 20261202 + block size; not market-path execution simulation",
+  "decision": "0.65 highest tested cost2 balance meeting MC P95 <60%, 0.50 and 0.35 retained for risk; pair cost1 and refine .70/.75; no promotion or integrated results.",
+  "live_modified": false
+}
