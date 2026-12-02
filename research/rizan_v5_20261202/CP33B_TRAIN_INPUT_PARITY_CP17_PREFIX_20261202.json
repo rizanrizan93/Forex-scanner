@@ -1,0 +1,42 @@
+{
+  "status": "ACTUAL_INPUT_PARITY_AND_FRESH_CP17_B1_NONTERMINAL_PREFIX",
+  "parent": "9653d06cf8d97df68483ad1af21f0e6981559938",
+  "training_input_restoration": {
+    "reference": "research/rizan_v5_20261202/CP13_ISOLATED_GROWTH_INPUTS.json",
+    "script_sha256": "c8942fdaffa4b41836cfbedcfc392d14339dc023a9e24a0dfd46ad74d190401e",
+    "audit_sha256": "8a2278fb6a5fbefa17baaa888ebcb63a8294a4473642566bd845755f89f34106",
+    "rows": {
+      "XAU": 1060697,
+      "EUR": 1117352,
+      "BTC": 1052640
+    },
+    "hashes": {
+      "XAU": "bb95e0e950a7e04c3a1680de28335e2a55a3b8239dfc13bcb9e53afdca0533b7",
+      "EUR": "83ae369c601a5828b8c61f4ce6c3b963e61aa9ccc467001d2ccec2aeafa85581",
+      "BTC": "7721c3ba7bf628ace7cb475bd34d33e7fe989a636922a1827cb4c11884678c84",
+      "profile": "86254cba0549eabdf7f9e69070ec48a2a7640898845b92d110914782478e9ff5"
+    },
+    "all_exact": true,
+    "physical_cutoff_exclusive": "2021-01-01",
+    "financial_cases": 0
+  },
+  "cp17_b1": {
+    "runtime_artifact": 15585443711,
+    "initial": 100,
+    "cost": 1,
+    "requested_full_cutoff": "2026-11-13T03:00:00Z",
+    "monthly_marks": 139,
+    "latest": {
+      "at": "2023-07-03",
+      "balance": 52296357.45704948,
+      "requests": 22743,
+      "positions": 0,
+      "ack": 0
+    },
+    "prefix_sha256": "dc8ca84aca2977534be1d0dbac1c1d5ffb26578c23a7d6df4e3dd376630fd8d1",
+    "bytes": 15877,
+    "seed_2014_end_matches_archived_bounded_cp29": 214121.08949997835,
+    "terminal": false
+  },
+  "limitations": "Snapshot not serialized simulator state or terminal. No new financial ablation, MC or promotion. Original CP17 full replay continues in this turn; record final outcome separately."
+}
