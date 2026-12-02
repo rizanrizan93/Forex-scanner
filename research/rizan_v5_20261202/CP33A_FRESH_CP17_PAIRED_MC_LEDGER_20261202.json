@@ -1,0 +1,124 @@
+{
+  "status": "CP33A_FRESH_CP17_PAIRED_TERMINAL_AND_MC_EXACT_PARITY_COMPLETE_GATE_OFF_OPEN",
+  "parent": "ae5c6419664aa7358b94925e9f911265d47484c6",
+  "reference": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "runtime": 15585443711,
+  "initial": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "continuous": true,
+  "deposit": 0,
+  "errors": 0,
+  "open_end": 0,
+  "quarantine": false,
+  "unresolved": 0,
+  "b1_checkpoint": "f6dbeb25a3201a41348f76549a9a424df5c703bd",
+  "b1_intensity_checkpoint": "234aa3b351142a234642d1569aed567b34eae672",
+  "b2": {
+    "balance": 292860841.6488881,
+    "dd": 35.57996389017945,
+    "margin": 49.621448610433724,
+    "pf": 1.7822888149094023,
+    "baskets": 2814,
+    "baskets_month": 15.720670391061452,
+    "growth_baskets_month": 12.108433734939759,
+    "requests": 68369,
+    "fills": 68215,
+    "peak_positions": 1097,
+    "ledger_residual": 0.00014859437942504883,
+    "raw_sha256": "33cb20933c55a22e6a5bd94a6ee455369e56081f8bbba5c2d6719b26b12f8bff",
+    "native_log_sha256": "5951a335739b3dd4f6c74b91151a9f412434788be5891849f3195779831afa2d",
+    "gate_sha256": "5f7439dbcfad983b61abaa57a49539f7f89ae161d801af36514caf1e017c940d",
+    "audit_sha256": "5a6aecf688ce8b2a31650ada7063183eeca477a689585b3d31598b01b11a06ca",
+    "matched_intensity_sha256": "40c8b53374731d24e3b469360ad1156c8f70df9b5fc9b23f7036071fbe572459",
+    "drawdown_sha256": "d6c762cd2a681c774972602bca97dbd99ffa1e12317f0af223fb8bca53257fa0",
+    "mc": {
+      "marks": 16650,
+      "paths": 16000,
+      "blocks": [
+        12,
+        24,
+        48,
+        96
+      ],
+      "p95": [
+        55.72240045927755,
+        54.45727458944587,
+        51.147826115953976,
+        48.482293799198814
+      ],
+      "breach60": [
+        81,
+        64,
+        26,
+        5
+      ],
+      "exact_archive_parity": true
+    },
+    "handoff": {
+      "at": "2019-06-20T07:15:00Z",
+      "balance": 534732.291000322,
+      "dd": 32.08777692555207
+    },
+    "gate": {
+      "attempts": 68369,
+      "accepted": 68215,
+      "resized": 490,
+      "preflightCalls": 132359,
+      "preflightReduced": 1757,
+      "preflightBlocked": 260,
+      "denied": {
+        "BELOW_BROKER_MINIMUM": 23,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 5,
+        "GROWTH_ENVELOPE_CHANGED": 126
+      },
+      "unresolved": 0
+    },
+    "matched_v4": {
+      "matched": 2781,
+      "v4_only": 52,
+      "cp17_only": 33,
+      "growth_xau_matched": 579,
+      "median_capital_ratio": 0.11248864965651244,
+      "median_children_ratio": 0.08472012102874432,
+      "median_intensity": 0.5991264016329311,
+      "train_n": 186,
+      "train_median_intensity": 0.33583862819517596,
+      "reused_n": 393,
+      "reused_median_intensity": 0.789215696331438
+    },
+    "drawdown": {
+      "peak": "2023-05-16T17:10:20Z",
+      "trough": "2023-09-15T12:40:40Z",
+      "recovered": "2023-12-11T14:30:18Z",
+      "peak_to_recovery_days": 208.88886574074073
+    },
+    "annual_end": [
+      778.3055000001145,
+      5568.666000001715,
+      28003.002000006854,
+      233614.4430000591,
+      421831.7780001476,
+      513843.5960002073,
+      572333.1960002903,
+      731006.4131235094,
+      2120871.6507152314,
+      3894287.8341088104,
+      10298253.63427735,
+      20559383.692926865,
+      57444177.155899115,
+      136360374.98547155,
+      292860841.6488881
+    ],
+    "archive": {
+      "name": "RIZAN_CP33A_CP17_B2_FULL_EVIDENCE_20261202.zip",
+      "bytes": 7700778,
+      "sha256": "e336f18bbfbc4178b4cb932aa2ea56e1cd4c7ed28a8320fccc67ce7fd1f3efe7",
+      "verified_manifest_entries": 26
+    }
+  },
+  "new_full_native_cases": 2,
+  "new_mc_evaluations": 32000,
+  "distinct_equity_series": 2,
+  "mc_type": "sampled equity block bootstrap, NOT price-path execution",
+  "decision": "Paired fresh CP17 control complete with exact archived raw and MC parity; both fail Growth frequency >=15. No new financial ablation or promotion. Continue V5 gate-off controls then diagnostic parity. All frozen and live resources unchanged."
+}
