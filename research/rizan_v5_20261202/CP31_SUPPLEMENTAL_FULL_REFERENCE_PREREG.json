@@ -1,0 +1,20 @@
+{
+  "status": "PREREGISTERED_SUPPLEMENTAL_FULL_REFERENCE_NOT_SELECTION",
+  "parent": "dc75be33078d62b77fced5e83c49bb41085cf10b",
+  "runtime_artifact": 15595849871,
+  "sha256": "9de82c2e763c931181349afc623c3c7cea1d0e7c7ed5378d1540065ea3934c08",
+  "policy": "CHAMPION_REBUILT fixed; legacy original signals preserved; XAU challengers and causal EUR virtual-state reconstruction enabled; old Seed/Handoff retained, adaptive caps OFF; all risk limits unchanged",
+  "rationale": "2020 screening can underrepresent bear/range/recovery. User requested actual full 2012-2026 testing. Supplemental reference regardless of screening, NOT reversal of selection gate; cannot promote if screen fails.",
+  "initial": 100,
+  "continuous": true,
+  "costs": [
+    1,
+    2
+  ],
+  "cutoff": "2026-11-13T03:00Z",
+  "months": 179,
+  "inputs": "exact CP17 canonical SHA256; same profile, seed, no deposits, origin audit on (audit-only parity verified in CP19)",
+  "gate": "DD<60, MC P95<60, margin<=50, total avg>=15, growth avg>=15, no errors/cashflows/open/quarantine/unresolved; compare both to CP17 and no fixed position cap. Any failure blocks promotion.",
+  "MC": "4k paths/block 12/24/48/96, per cost 16k; sampled equity bootstrap, not market path execution",
+  "limitations": "Historical selection bias, broker constraints, true ticks and independent OOS remain; one-way phase policy/cap diagnostics separate. If execution interrupted no terminal claim."
+}
