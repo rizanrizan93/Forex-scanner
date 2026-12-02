@@ -1,0 +1,16 @@
+{
+  "status": "RESEARCH_PROXY_REJECTED_NO_PROMOTION",
+  "classification": "Causal daily equity scaling proxy, not native order replay",
+  "configs": 1800,
+  "training_cutoff": "2022-12-31",
+  "validation": "2023 onward through data cutoff",
+  "candidates": 11,
+  "proxy_mc_paths": 22000,
+  "lowest_selected_mc_p95": 64.18031126729909,
+  "best_retention_candidate": {
+    "end_proxy": 2526239835.520072,
+    "mc_p95": 68.7177280021325
+  },
+  "report_sha256": "dea5e006242bf8dc0d494d32c87a5d9be07970f084e46075aad8078275dea6c8",
+  "limitations": "Equity returns are scaled, not native position sizes or execution; daily marks omit intraday floating risk; source is historical development data; some configurations give identical effective policy. No promoted candidate."
+}
