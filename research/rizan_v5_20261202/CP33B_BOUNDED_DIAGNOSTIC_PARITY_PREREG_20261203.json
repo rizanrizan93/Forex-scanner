@@ -1,0 +1,22 @@
+{
+  "status": "PREREGISTERED_ENGINEERING_BOUNDED_CONTROL_PARITY_ONLY",
+  "parent": "905b5d29e09fb0b36b784f801617dff6d3d84d07",
+  "purpose": "Verify independent diagnostic runtimes on exact archived CP18 2020 financial control before expensive full diagnostic runs. Does not satisfy or change mandatory full CP33 control and TRACE/INDEX parity prerequisites for ablation. No strategy/risk change.",
+  "inputs": "Physical exact CP13/CP18 2020 training feeds and profile, previously restored CP33B. Initial $1m explicitly isolated, no seed, no deposit.",
+  "arms": [
+    "INDEX_B2",
+    "TRACE_B2",
+    "INDEX_B1",
+    "TRACE_B1"
+  ],
+  "reference": {
+    "B1": "9c71799579a926bca56410cf59fb1c372f798a9c9300874d33cabe63fb7868e9",
+    "B2": "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1"
+  },
+  "runtime": {
+    "INDEX": 15607527632,
+    "TRACE": 15606307499
+  },
+  "policy": "All CP18 CONTROL parameters unchanged; V5 UNCAPPED40 exact flags, telemetry opt-in only on TRACE. Require terminal native exit0, exact raw hash, independently reconcile telemetry counts to gate/receipt. If hashes mismatch, no parity claim. Execute one bounded process at a time, only if memory headroom adequate; active full control never duplicated. Bound GC heap for memory isolation, not strategy change. No new risk configuration, candidate or promotion.",
+  "protected": "Only research branch; unchanged main/frozen/VPS/LIVE."
+}
