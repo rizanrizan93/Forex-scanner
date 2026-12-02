@@ -1,0 +1,66 @@
+{
+  "status": "completed_conditional_diagnostic",
+  "canonical_m1_rows": 14943348,
+  "complete_bars": {
+    "XAU_H1": 87879,
+    "XAU_H4": 20784,
+    "EUR_H1": 92564,
+    "EUR_H4": 22311,
+    "BTC_H1": 68955,
+    "BTC_H4": 17239
+  },
+  "prefix_future_tests": {
+    "passed": 24,
+    "total": 24
+  },
+  "features": "H4 EMA20<50, price below EMA20 and two confirmed lower highs/lows; H1 prior 10-bar high sweep and bearish rejection >=.5 ATR14 or bearish displacement >=ATR14 breaking prior 10-bar low, recent 3 bars; 2-min availability buffer; 2-right confirmed pivots",
+  "basket_count": 94,
+  "missing": 0,
+  "cost2_results": [
+    {
+      "filter": "all",
+      "n": 94,
+      "win_pct": 62.76595744680851,
+      "mean_return_pct": 4.421189085274277
+    },
+    {
+      "filter": "H4",
+      "n": 31,
+      "win_pct": 64.51612903225806,
+      "mean_return_pct": 2.92873070627229
+    },
+    {
+      "filter": "H1",
+      "n": 39,
+      "win_pct": 69.23076923076923,
+      "mean_return_pct": 5.047419280458714
+    },
+    {
+      "filter": "both",
+      "n": 12,
+      "win_pct": 75,
+      "mean_return_pct": 3.20492225450413
+    }
+  ],
+  "h1_cost2_by_period": [
+    {
+      "period": "2019-2022",
+      "n": 26,
+      "mean_return_pct": 4.824119774974097,
+      "win_pct": 73.07692307692307
+    },
+    {
+      "period": "2023-2026",
+      "n": 13,
+      "mean_return_pct": 5.494018291427946,
+      "win_pct": 61.53846153846154
+    }
+  ],
+  "sha256": {
+    "aggregate_source": "d1fd68a7ee83152785b897fb10fab5038ceb2a6699a1dd8084f2264b23251971",
+    "audit_source": "2c59d09fdf9c4ae43b590d0c32c47275dc64e7c8c6f24cf38eabaa4d1895e248",
+    "receipt": "269b090fc4afcefd93ada373b64357df59363f4087b6b85b5e049712f8fdca94"
+  },
+  "decision": "Retain H1 as research feature only; H4/H1 hard intersection too sparse; no filtered native rerun or independent OOS; not promoted.",
+  "promotion": false
+}
