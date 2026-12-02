@@ -1,0 +1,29 @@
+{
+  "status": "REPLACEMENT_ARM_PREDECLARED",
+  "parent": "a25fec5d933cb61282f2868fd582f634a047d158",
+  "failed": {
+    "arm": "EFFICIENCY",
+    "costs": [
+      1,
+      2
+    ],
+    "exit_code": 134,
+    "reason": "V8_PROFILE_OUTSIDE_RESEARCH_BOUNDS; EurRisk 1.2 >0.8, BtcBatchRisk .035 >.025",
+    "financial_receipts": 0
+  },
+  "replacement": {
+    "name": "EFFICIENCY_R1",
+    "XauRisk": 1.2,
+    "EurRisk": 0.8,
+    "BtcBatchRisk": 0.025,
+    "all_other_fields": "same CONTROL",
+    "hypothesis": "Reduce dominant XAU requested risk to free room for other instruments; test capital efficiency without increasing any incumbent bounds"
+  },
+  "window": "Same 2020 physical input and $1m diagnostic wallet",
+  "costs": [
+    1,
+    2
+  ],
+  "gates": "Identical original preregistration. No change based on financial results of rejected arm.",
+  "limits": "Do not modify V8 validation or expand risk bounds."
+}
