@@ -1,0 +1,16 @@
+{
+  "status": "NATIVE_BUILD_AND_CORE_FIXTURES_PASS",
+  "prereg": "5e8195b053c2cd80fdef712efa98dd70f0636bf5",
+  "source": "fdeec82db24f128539868cf4a61ca6e01c59e7f9",
+  "fixture_run": 46867635090,
+  "fixture_job": 143413101718,
+  "fixture_log": "PASS CP29-30 phase/capital assertions=20014 allocations=20000",
+  "native_run": 46867775909,
+  "job": 143413577148,
+  "artifact": 15595849871,
+  "sha256": "9de82c2e763c931181349afc623c3c7cea1d0e7c7ed5378d1540065ea3934c08",
+  "manifest_verified": true,
+  "initial_build_failure": "post-V3 Build guard mismatch; fixed, actual native build succeeded",
+  "scope": "CP29 pure reversible drain/recovery/halt fixture, native one-way prospective readiness gate only. CP30 dynamic cap from completed evidence, baseline cap never increased. Both opt-in.",
+  "no_live_changes": true
+}
