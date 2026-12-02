@@ -1,0 +1,94 @@
+{
+  "status": "8_VALID_NATIVE_TERMINAL_RUNS_2_REJECTED_CONFIGS_NO_SELECTION",
+  "prereg": "a25fec5d933cb61282f2868fd582f634a047d158",
+  "replacement": "e63fbccc9816644e4ed76698459bef73cb0ddf35",
+  "runtime": 15585443711,
+  "initial": 1000000,
+  "year": 2020,
+  "results": [
+    {
+      "arm": "CONTROL",
+      "B1": [
+        3581944.436556404,
+        22.56811217979446,
+        168,
+        33.225959953975234
+      ],
+      "B2": [
+        3021520.1634823494,
+        23.481797202699507,
+        169,
+        35.22699849949471
+      ]
+    },
+    {
+      "arm": "EFFICIENCY_R1",
+      "B1": [
+        3581944.436556404,
+        22.56811217979446,
+        168,
+        33.225959953975234
+      ],
+      "B2": [
+        3021520.1634823494,
+        23.481797202699507,
+        169,
+        35.22699849949471
+      ],
+      "exact_raw_parity": true
+    },
+    {
+      "arm": "OPPORTUNITY",
+      "B1": [
+        3767300.4010516074,
+        22.475061403698234,
+        174,
+        33.48927063127842
+      ],
+      "B2": [
+        3248511.937271821,
+        22.661950120881105,
+        174,
+        35.80923149492641
+      ]
+    },
+    {
+      "arm": "ADAPTIVE",
+      "B1": [
+        3540714.9244710044,
+        22.639929573065004,
+        168,
+        33.195878540126145
+      ],
+      "B2": [
+        2977565.1374028903,
+        23.557847100443073,
+        169,
+        35.0759972305229
+      ],
+      "admission_records_each": 245
+    }
+  ],
+  "columns": [
+    "balance",
+    "floating_dd_pct",
+    "accepted_baskets",
+    "worst_mc_p95_pct"
+  ],
+  "mc_evaluations": 128000,
+  "unique_raw_receipt_mc_paths": 96000,
+  "duplicates": "R1 raw receipts identical to control, MC recalculated but not independent",
+  "invalid_attempts": [
+    {
+      "arm": "EFFICIENCY",
+      "costs": [
+        1,
+        2
+      ],
+      "exit": 134,
+      "reason": "V8_PROFILE_OUTSIDE_RESEARCH_BOUNDS"
+    }
+  ],
+  "all_other_numeric_checks_pass": true,
+  "decision": "All fail both-cost frequency gate. R1 effect neutral in this sample, suggests tighter envelope/other bounds binding, not proof of universally redundant parameter. Adaptive incumbent brain lowers terminal balance on both costs. Opportunity ablation not a promotion or causal policy."
+}
