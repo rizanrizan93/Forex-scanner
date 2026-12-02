@@ -1,0 +1,157 @@
+{
+  "status": "PERSISTENCE_ONLY_NATIVE_TERMINALS_AND_R3_CORRECTION",
+  "parent": "9ae075f655307850412aeacb6c577cb9451c8652",
+  "frozen_v4": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "native_cases": 8,
+  "mc_paths": 128000,
+  "audit_sha256": "cccf157e851a726e76435e9bd30122d54b8d1dfef5c1845a2862b0da2b2e7676",
+  "parity_diagnostic_sha256": "8eaf6590d10992bda900460afa0de1741bee03b1f1b579f865eaa613ba143b45",
+  "classification": "Actual R1/R2 persistence-window-only gate (causal but missing requirement that latest D1 still meets raw condition); not identical to initial Python definition. Keep separately as exploratory hysteresis candidate, not strict gate.",
+  "results": [
+    {
+      "mode": "drawdown",
+      "start": 2012,
+      "cost": 1,
+      "balance": 55.416940227497,
+      "dd": 49.71930740764684,
+      "margin": 43.560718788384,
+      "baskets": 75,
+      "sha": "bb314227201ab6f61daaae9ad6ef9396e32fe150394aaf774df25058295f379c",
+      "mc": [
+        78.00147545,
+        77.58114817,
+        76.73279808,
+        77.21362208
+      ]
+    },
+    {
+      "mode": "drawdown",
+      "start": 2012,
+      "cost": 2,
+      "balance": 54.00373093501547,
+      "dd": 50.56241439479364,
+      "margin": 46.80985911397664,
+      "baskets": 70,
+      "sha": "d846f3be9eac371c393693a1c4715ef3882feec0863743826ace8a1da8be41cf",
+      "mc": [
+        78.35498414,
+        79.17979576,
+        77.49487128,
+        76.51928963
+      ]
+    },
+    {
+      "mode": "drawdown",
+      "start": 2019,
+      "cost": 1,
+      "balance": 4135.7307216435265,
+      "dd": 43.42393091705012,
+      "margin": 46.56695982984463,
+      "baskets": 141,
+      "sha": "01bbc9265a087c169dc8efcc5125da40c83671113880a71f3bac5df7b0787cde",
+      "mc": [
+        68.06807783,
+        63.71958416,
+        56.39241077,
+        54.49410282
+      ]
+    },
+    {
+      "mode": "drawdown",
+      "start": 2019,
+      "cost": 2,
+      "balance": 1051.6445361990109,
+      "dd": 46.75197279466334,
+      "margin": 47.078759106682035,
+      "baskets": 140,
+      "sha": "2867704a3681c567f19cf15745a1371db5931315f402dab99d84e074682e36eb",
+      "mc": [
+        71.77522852,
+        66.48215232,
+        60.58872965,
+        58.7814549
+      ]
+    },
+    {
+      "mode": "persistent",
+      "start": 2012,
+      "cost": 1,
+      "balance": 62.30146654328999,
+      "dd": 50.646398688387215,
+      "margin": 18.061909370964514,
+      "baskets": 55,
+      "sha": "3673ff615e13a90255cc1d8ef0c9dcb4d18d45bacf0b4c1aff1f007e44737aea",
+      "mc": [
+        62.77950564,
+        63.74565225,
+        69.39970505,
+        72.88547048
+      ]
+    },
+    {
+      "mode": "persistent",
+      "start": 2012,
+      "cost": 2,
+      "balance": 61.04873093500792,
+      "dd": 50.131160742228474,
+      "margin": 10.060298175821973,
+      "baskets": 45,
+      "sha": "453e3b78dfc421a9cb9af88e2eb61fecfd689dcf843933ed0aa1fcbe58d812e4",
+      "mc": [
+        64.94069387,
+        66.43241128,
+        72.51340239,
+        74.84375335
+      ]
+    },
+    {
+      "mode": "persistent",
+      "start": 2019,
+      "cost": 1,
+      "balance": 670.4814384724156,
+      "dd": 30.77942138209624,
+      "margin": 46.07991162398523,
+      "baskets": 68,
+      "sha": "72a2a22f51c7a447ea46a4e1c50ddd73c1a82519985319ea053a990b14cc58d7",
+      "mc": [
+        45.77150863,
+        42.32042703,
+        36.15944837,
+        34.27701979
+      ]
+    },
+    {
+      "mode": "persistent",
+      "start": 2019,
+      "cost": 2,
+      "balance": 429.73143905045185,
+      "dd": 32.84035879548072,
+      "margin": 46.39541263029729,
+      "baskets": 66,
+      "sha": "d35738c170d859f729bd4847c302e4c1849cdc6f115fb317ff59990a57517b0b",
+      "mc": [
+        50.61005404,
+        44.50545551,
+        39.21022326,
+        37.25359994
+      ]
+    }
+  ],
+  "r2": {
+    "commit": "d0bc4928a544c587d9d9f282e4494eacdab2ed5b",
+    "run": 46785325198,
+    "artifact": 15558314734,
+    "sha256": "13b34a804733e136bf6840630c9b7a84bf387d806b3f4e6b4c89b19cd8f7b554",
+    "fix": "Filtered XAU original handoff index; first aborted 2019 trial saved; fresh rerun terminal."
+  },
+  "r3": {
+    "commit": "a6bae4a2fae6c063b41d759cb579b5aa38a474df",
+    "run": 46785814925,
+    "artifact": 15560005853,
+    "sha256": "1eb28a067fabb6c12691688b7fe02d7372b56c053a341cb9feede8092eed140d",
+    "fix": "Require current raw bearish flag as well as historical persistence; recovery selftest passed",
+    "status": "compiled; actual financial tests underway at checkpoint"
+  },
+  "decision": "Retain persistent-only 2019 pair as preliminary positive risk-passing research candidate, but sparse and fails 2012 startup; do not promote. R3 strict comparison required.",
+  "live_modified": false
+}
