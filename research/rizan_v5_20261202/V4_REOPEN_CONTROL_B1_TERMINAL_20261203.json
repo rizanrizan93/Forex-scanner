@@ -1,0 +1,49 @@
+{
+  "status": "ACTUAL_V4_REOPEN_BOUNDED_CONTROL_B1_TERMINAL",
+  "prereg": "1fc6c615bea0dadd3b5bb83467a40b2441b55406",
+  "runner": "1a509f3ad852832ea11c9d4319b20048abd196df",
+  "audit_source": "c2734d439b6a8ef5f986a874b367680f3f323df8",
+  "runtime_artifact": 15585443711,
+  "period": "2020 isolated $1m V4-style wallet, V5 gate off",
+  "cost": 1,
+  "exit": 0,
+  "receipt_sha256": "1a176a9284d77920f7a08c93a8eaa5fa58be7b260d629941642e3d1ef5c2e511",
+  "balance": 6976348.153723897,
+  "dd": 55.1892048747619,
+  "margin": 54.30191621467144,
+  "baskets": 170,
+  "frequency": 14.166666666666666,
+  "orders": 4724,
+  "fills": 4724,
+  "peak_positions": 222,
+  "ledger_residual": 3.3527612686157227e-7,
+  "mc": {
+    "marks": 1666,
+    "paths": 16000,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      79.10897540667115,
+      79.0067428356928,
+      78.46554520295176,
+      74.0416789985541
+    ],
+    "breach60": [
+      1550,
+      1576,
+      1504,
+      1342
+    ]
+  },
+  "gates": {
+    "dd": true,
+    "mc": false,
+    "margin": false,
+    "frequency": false
+  },
+  "classification": "Both isolated V4 controls now terminal. No final candidate. 2020 reused history, not full $100. Guard pair pending."
+}
