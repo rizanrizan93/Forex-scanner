@@ -1,0 +1,49 @@
+{
+  "status": "ACTUAL_NATIVE_STRESS_FAIL_NO_PROMOTION",
+  "preregistered": "28727431c6fe65d40021e743664225cce0e37324",
+  "scope": "Two exogenous synthetic M1 2027 paths, shifted +2555 days preserving weekdays, cost2, isolated $1m, no seed. XAU buy_ok=sell_ok=1 on synthetic segment in both arms; explicitly permissive, not historical broker permission. Not forecast or 11-year wallet replay.",
+  "cutoff": "2027-12-30T21:59:00Z",
+  "generator_sha256": "1d11a65d82c39bacf8fef883966a4f2e7d985f6a97c5f3a4ff62b3f21544e2df",
+  "runner_sha256": "3f97dc8eb9b4a09e79f53ed69fdf6901763cd8160d2dfbbef297446f3d06a92f",
+  "results": [
+    {
+      "scenario": "sustain_bear",
+      "arm": "control and champion exact byte duplicate",
+      "balance": 600147.5235080727,
+      "dd": 43.43022846576648,
+      "margin": 13.728462796299922,
+      "baskets": 164,
+      "mc_p95": 60.12152994133919,
+      "raw_sha256": "7beb07454e64ace4d4888f64a2aef64efb8299797182083e3cf5f9119ba2241f"
+    },
+    {
+      "scenario": "bear_whipsaw",
+      "arm": "control",
+      "balance": 561644.0409671481,
+      "dd": 45.384421962096766,
+      "margin": 12.249154216474485,
+      "baskets": 154,
+      "mc_p95": 63.92108187941652,
+      "raw_sha256": "0755582db2da59679d7facc37ed43005e345380e1f121d8bf855cb3a54abdfff"
+    },
+    {
+      "scenario": "bear_whipsaw",
+      "arm": "champion",
+      "balance": 572665.004177469,
+      "dd": 45.22276434027371,
+      "margin": 16.705318983050077,
+      "baskets": 159,
+      "mc_p95": 64.59548592469481,
+      "raw_sha256": "93bcb84e760594e65b18424ef5fe50eb80150fc6fa661ca3dc5b14ac6274ad81",
+      "new_origin_baskets": {
+        "V5_XAU_H4_BEAR24": 5,
+        "V5_EUR_H1_BEAR20": 2,
+        "V5_XAU_H4_RECOVERY": 1
+      }
+    }
+  ],
+  "native_runs": 4,
+  "mc_evaluations": 64000,
+  "distinct_receipt_mc_paths": 48000,
+  "decision": "Both stress scenarios lose capital; MC P95 exceeds 60 in all arms. Candidate rejected. R3 exact module not integrated; improve prolonged bear selection before promotion. Full 2027-2037 financial replay not performed."
+}
