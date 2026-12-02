@@ -1,0 +1,55 @@
+{
+  "status": "PREREGISTERED_NO_NEW_FINANCIAL_EXPERIMENT",
+  "parent": "8f907f933b00452b7e65c0258a22896f06b78eec",
+  "pinned_cp17": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "prerequisite": "Complete fresh V4 (done), fresh CP17 both costs and V5 gate-off both costs exact receipt parity, then verify telemetry/index independent parity before using their outputs. Do not execute new financial arms before controls.",
+  "first_factor": "Seed cap only; compare lower cap with same growth settings, preserve governor SingleBasketLimit .06 for all arms; avoid changing growth authority with seed cap.",
+  "arms": {
+    "CONTROL": {
+      "seed_cap": 0.06,
+      "preflight_buffer": "BASE"
+    },
+    "SEED04": {
+      "seed_cap": 0.04,
+      "preflight_buffer": "BASE"
+    },
+    "SEED025": {
+      "seed_cap": 0.025,
+      "preflight_buffer": "BASE"
+    },
+    "PREFLIGHT_COST1": {
+      "seed_cap": 0.06,
+      "preflight_buffer": "COST1"
+    },
+    "PREFLIGHT_BASE_ONLY": {
+      "seed_cap": 0.06,
+      "preflight_buffer": "BASE_ONLY"
+    }
+  },
+  "preflight_formulas": {
+    "BASE": "nativeRiskUnit*1.05+spread+2*slip+2*fee",
+    "COST1": "nativeRiskUnit*1.05+spread+slip+fee",
+    "BASE_ONLY": "nativeRiskUnit*1.05+spread"
+  },
+  "protection": "These are pre-send estimate alternatives only. Actual fill geometry, stress 1.5, symbol stress cap 4%, portfolio stress cap 10%, margin 50%, DD scale/freeze/latch, order authority, normalization, reserve and post-fill checks unchanged; no cap bypass. More aggressive preflight can increase rejected exact-volume requests; measure instead of assuming better returns. No simultaneous seed/preflight change in first ablation.",
+  "seed_train": "2012–2018 physically truncated; identical causal input availability; $100 continuous within window; legacy retrospective seed remains noncausal and nonpromotable.",
+  "growth_train": "2020 isolated $1m diagnostic using identical CP18 profile/signal/warmup input (2018 XAU/EUR, 2019 BTC); 2021 chronological validation only after training lock; not continuous $100 or independent OOS.",
+  "full_validation": "If a single-factor alternative passes predeclared both-cost profit/risk/frequency and improves minimum paired log return vs matching control, run actual continuous $100 full 2012–2026 plus cost stress, MC, physical prefix, ledger and broker stress. Previously researched years are not independent OOS. No post hoc relaxation. No promotion if gates fail.",
+  "gates": {
+    "floating_dd_lt": 60,
+    "mc_worst_p95_lt": 60,
+    "margin_lte": 50,
+    "baskets_per_month_gte": 15,
+    "growth_baskets_per_month_gte": 15,
+    "zero_deposits": true,
+    "zero_errors": true,
+    "zero_unresolved": true,
+    "ledger_reconciled": true,
+    "no_artificial_position_limit": true,
+    "prospective_causality_required": true,
+    "broker_capacity_certification_required": true
+  },
+  "mc": "4000 sampled-equity paths/block/cost, blocks 12,24,48,96, seed 20261202+block; no market-path claim",
+  "decision_rule": "If no pair qualifies, report no winner and do not tune using validation. Seed diagnostics never count as growth target success. All gates and frozen policy restrictions retained.",
+  "protected": "Research branch only; no changes to frozen V4/V1/R3, CP17, main, VPS, LIVE."
+}
