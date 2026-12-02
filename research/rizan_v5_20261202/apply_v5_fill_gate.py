@@ -1,4 +1,4 @@
-"""Opt-in synchronous fill rejection pilot. Off mode must retain original receipt."""
+"""Opt-in synchronous fill gate with seed-only sizing. Off mode must retain original receipt."""
 from pathlib import Path
 import sys,shutil
 d=Path(sys.argv[1])/'native_replay'
@@ -11,7 +11,14 @@ def edit(a,b):
  assert s.count(a)==1,(a[:100],s.count(a))
  p.write_text(s.replace(a,b))
 edit('public int Requests,Closes;', 'internal readonly V5ReplayGate? V5Gate=V5ReplayGate.Enabled?new V5ReplayGate():null;public int Requests,Closes;')
-edit('  var pos=new Position{EntryTime=Server.TimeInUtc,Id=Requests,', '  string? v5Id=null;if(V5Gate!=null){v5Id=Requests.ToString(System.Globalization.CultureInfo.InvariantCulture);Mark();if(!V5Gate.Admit(v5Id,Server.TimeInUtc,Account,Positions,Symbols,PendingOrders.Count,side,symbol,volume,sl,slip,feeUnit,actualVolume,FeeFactor))return new(){IsSuccessful=false,Error="V5_ADMISSION_DENIED"};}\n  var pos=new Position{EntryTime=Server.TimeInUtc,Id=Requests,')
+edit('  Requests++;BeforeMarketFill?.Invoke();', '''  double v5SeedStop=double.NaN;
+  if(V5Gate!=null&&label.StartsWith("RZSEED|",StringComparison.Ordinal)){
+   var before=Symbols.GetSymbol(symbol);int d=side==TradeType.Buy?1:-1;
+   double beforeSlip=(symbol=="BTCUSD"?before.Bid*.0001:symbol=="XAUUSD"?.05:.00001)*FeeFactor;
+   v5SeedStop=(d>0?before.Ask:before.Bid)+d*beforeSlip-d*sl*before.PipSize;
+  }
+  Requests++;BeforeMarketFill?.Invoke();''')
+edit('  var pos=new Position{EntryTime=Server.TimeInUtc,Id=Requests,', '  string? v5Id=null;if(V5Gate!=null){v5Id=Requests.ToString(System.Globalization.CultureInfo.InvariantCulture);Mark();if(!V5Gate.Admit(v5Id,Server.TimeInUtc,Account,Positions,Symbols,PendingOrders.Count,side,symbol,volume,sl,slip,feeUnit,actualVolume,FeeFactor,label,v5SeedStop,out var approvedVolume))return new(){IsSuccessful=false,Error="V5_ADMISSION_DENIED"};actualVolume=approvedVolume;LastVolume=approvedVolume;}\n  var pos=new Position{EntryTime=Server.TimeInUtc,Id=Requests,')
 edit('Positions.Add(pos);Account.Balance-=actualVolume*feeUnit;Mark();return new(){Position=pos};', 'Positions.Add(pos);Account.Balance-=actualVolume*feeUnit;Mark();if(V5Gate!=null)V5Gate.Fill(v5Id!,Server.TimeInUtc,Account,Positions,Symbols,PendingOrders.Count,pos,FeeFactor);return new(){Position=pos};')
 edit('if(Positions.Count==0){Account.Equity=Account.Balance;Account.Margin=0;return;}', 'if(Positions.Count==0){Account.Equity=Account.Balance;Account.Margin=0;V5Gate?.Observe(Server.TimeInUtc,Account.Balance,Account.Equity);return;}')
 edit('Account.Equity=Account.Balance+pnl;Account.Margin=margin;', 'Account.Equity=Account.Balance+pnl;Account.Margin=margin;V5Gate?.Observe(Server.TimeInUtc,Account.Balance,Account.Equity);')
