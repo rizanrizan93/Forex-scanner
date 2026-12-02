@@ -1,0 +1,108 @@
+{
+  "status": "STANDALONE_RESEARCH_COMPLETE_AND_INCUMBENT_ATTRIBUTION",
+  "frozen_v4": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "parent": "569d7e1f85ba61a44704c37cba3475f6e6d2a4dd",
+  "expand": {
+    "configs": 192,
+    "reused_premium_contract_grid": true,
+    "evaluations": 27552,
+    "proposals": 4,
+    "source_sha256": "e4fd9751b1ae7a3b4853690669c03ab686126b3d98433ec5ca5009f04ca00a4f",
+    "screen_sha256": "e99483ea3f968bf8288810abf79e370e27410cf7f6cffbf80ffaa15c51f04fc7",
+    "proposals_sha256": "0f10c9c29e729047bee2979fbfa8c94fece096c5cfb4f106fd530d8a9f9de165",
+    "receipt_sha256": "6e2cb2bf791fc295e34c7ac30d8db6b34355bcb4a566799996454438575b6183",
+    "prefix_sha256": "5d9a6651533a77325262d0ee6ef3eb26040ba5426b21b43a85617b214d599391",
+    "audit_sha256": "dba492e750c1c03fe3c221887390698087ad2a47f8cf01ccaaa9279c27d7a3e2",
+    "native_cases": 8,
+    "mc_paths": 96000,
+    "ending": [
+      100,
+      100,
+      103.0467096868885,
+      97.20915226716684,
+      5064.155262675286,
+      5047.34998573788,
+      5127.008687783913,
+      5086.9856961560445
+    ],
+    "disposition": "4 fills per active $5k case: insufficient sample, reject promotion"
+  },
+  "momentum": {
+    "configs": 216,
+    "evaluations": 76000,
+    "proposals": 214,
+    "source_sha256": "e3ff18f6d631a89e8cbeb042eda76c5233bc97cd73cc8c8336e7c60c6663881e",
+    "screen_sha256": "f15b1db4cbc82a0b144b0fbefd028ca7e08fcd02713c8bee4366bafa3b54dcdf",
+    "proposals_sha256": "32f6746dd8f1afb62ef5edb8c52e1e6dee4f5291e5a3001a9edff3328b6d491c",
+    "receipt_sha256": "cc99fdc4b00913c9b54418f34b219ca64efddff6ab5a9437790070f432151eb8",
+    "prefix_sha256": "3a9c8956b898a9d6ff62816c0707abed86a71af2fdba1b421230c9a56adfee48",
+    "audit_sha256": "4f4dab80be432ba5346dfc6a8ccfee215b4a07f6e4da19a08b3609776881fd8a",
+    "native_cases": 8,
+    "mc_paths": 64000,
+    "ending": [
+      100,
+      100,
+      100,
+      100,
+      4540.442981299089,
+      4355.220352107469,
+      4023.1662143689173,
+      3593.737865487774
+    ],
+    "disposition": "No $100 fills, all $5k arms negative"
+  },
+  "totals": {
+    "unique_contract_configs": 600,
+    "config_evaluations_including_repeat_selector": 792,
+    "paired_signal_cost_evaluations": 294784,
+    "native_full_cases": 32,
+    "native_prefix_cases": 32,
+    "mc_paths": 416000
+  },
+  "attribution": {
+    "source_receipt_sha256": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135",
+    "source_script_sha256": "976ce633765c89bdbcb321005160efdb9cb937ec8a4afe9fcc7329e2fac42f52",
+    "receipt_sha256": "f2e2e6b25c265d909ba5d49f5269a3ff577421bf4edbb0a5a402601b4e62d684",
+    "group_csv_sha256": "63b800563d536fbaba8b85613791e572711dbdd0dd12f96dee0f04efefe9a235",
+    "orders": 492013,
+    "baskets": 2846,
+    "classification": "Ex-post attribution only, entry-time closed-D1 flags, not counterfactual or an admissible outcome-based signal mask",
+    "findings": [
+      {
+        "symbol": "XAUUSD",
+        "family": "RZXRC1",
+        "regime": "drawdown",
+        "side": "Sell",
+        "baskets": 74,
+        "pnl_approx": 326287322.38,
+        "pf_approx": 2.47,
+        "mean_pnl_over_prior_cash_pct_approx": 1.748
+      },
+      {
+        "symbol": "BTCUSD",
+        "family": "RZBTC8500283",
+        "regime": "drawdown",
+        "side": "Sell",
+        "baskets": 14,
+        "pnl_approx": 55505315.95,
+        "pf_approx": 3.15,
+        "mean_pnl_over_prior_cash_pct_approx": 0.871
+      },
+      {
+        "symbol": "EURUSD",
+        "family": "RZEF245",
+        "regime": "persistent",
+        "side": "Sell",
+        "baskets": 28,
+        "pnl_approx": 2622033.75,
+        "mean_pnl_over_prior_cash_pct_approx": -0.364
+      }
+    ]
+  },
+  "next": "Isolate unchanged incumbent SELL signal generation and order execution with causal closed-day per-asset gate; no filtering on realized ledger outcome; no LIVE change.",
+  "limitations": [
+    "Historical research reused; approximate costs in standalone replay; daily-equity bootstrap not market-path resimulation.",
+    "No robust new alpha, no integrated V4 performance uplift established."
+  ],
+  "live_modified": false
+}
