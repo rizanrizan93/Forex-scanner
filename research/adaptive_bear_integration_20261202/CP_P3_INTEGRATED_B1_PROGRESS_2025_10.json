@@ -1,0 +1,25 @@
+{
+  "status": "partial_native_progress_not_terminal",
+  "source": "dc854f5bfdf8d929ab7f487349560ae197f7bdba",
+  "runtime_artifact": 15567991749,
+  "initial": 100,
+  "requested_period": "2012-2026",
+  "cost": 1,
+  "leverage": 200,
+  "mode": "adaptive",
+  "profile_sha256": "a423771dbf12cec790c864a9e41a66a7636388ec6eed79b09486ba28a4283748",
+  "observed_monthly_marks": 166,
+  "last_mark": {
+    "date": "2025-10-01",
+    "balance": 981754957.544014,
+    "requests": 387436,
+    "positions": 0,
+    "ack": 0
+  },
+  "sha256": {
+    "log_snapshot": "05880a5a5cb182fdda714d13ae9080b46b9e13058719b71ddd8b87ccb73d8590",
+    "monthly_snapshot": "aa63fb332062a6d859e91571e278976885321a38f91d2d570257a6b6edee2f57"
+  },
+  "limitations": "Not a final result, no final floating DD, margin, ledger, incremental profit or promotion. Logs do not constitute resumable serialized state.",
+  "promotion": false
+}
