@@ -1,0 +1,148 @@
+{
+  "status": "all 8 native runs terminal; no qualifying profile; no promotion",
+  "prereg": "b3d25d6dead57a085b93286b766e6ff64a044df0",
+  "runtime_artifact": 15583788317,
+  "initial": 1000000,
+  "cutoff": "2020-12-31T21:59:00Z",
+  "paths": 128000,
+  "results": [
+    {
+      "profile": "BALANCED25",
+      "both_pass": false,
+      "arms": [
+        {
+          "cost": 1,
+          "balance": 2253477.3377141,
+          "dd": 16.20758653127381,
+          "margin": 5.775665767761417,
+          "max_positions": 9,
+          "baskets": 171,
+          "mc_p95_max": 22.176766699215467,
+          "raw_sha256": "696befeadf2bea2d0491caa7a09aed154375566e8330812f70616f7f9b68cf1b",
+          "failed_gates": [
+            "frequency >=180 accepted baskets in 12 months"
+          ],
+          "all_other_numeric_checks_pass": true
+        },
+        {
+          "cost": 2,
+          "balance": 2057260.9235143089,
+          "dd": 16.652081948914876,
+          "margin": 5.801576941917382,
+          "max_positions": 9,
+          "baskets": 171,
+          "mc_p95_max": 23.644636978938202,
+          "raw_sha256": "0c84cf5ffaddd5e7cdd6159da3435d8fc7d7ab3842a7df4af15d760e242ac988",
+          "failed_gates": [
+            "frequency >=180 accepted baskets in 12 months"
+          ],
+          "all_other_numeric_checks_pass": true
+        }
+      ]
+    },
+    {
+      "profile": "BALANCED40",
+      "both_pass": false,
+      "arms": [
+        {
+          "cost": 1,
+          "balance": 2861549.7692195666,
+          "dd": 20.615167470086796,
+          "margin": 6.342940577582704,
+          "max_positions": 8,
+          "baskets": 169,
+          "mc_p95_max": 27.996567232317567,
+          "raw_sha256": "6c68accaed07d2fea822f953edc72621fc02ba7fffda24bdaec7f77ac12f84aa",
+          "failed_gates": [
+            "frequency >=180 accepted baskets in 12 months"
+          ],
+          "all_other_numeric_checks_pass": true
+        },
+        {
+          "cost": 2,
+          "balance": 2605384.5996140447,
+          "dd": 21.671910005026408,
+          "margin": 6.346619335718884,
+          "max_positions": 8,
+          "baskets": 169,
+          "mc_p95_max": 30.35023035652803,
+          "raw_sha256": "a6991204ba49fef55e4cc4e59874757f99e2d68fa47963b10e2f35bb058858b2",
+          "failed_gates": [
+            "frequency >=180 accepted baskets in 12 months"
+          ],
+          "all_other_numeric_checks_pass": true
+        }
+      ]
+    },
+    {
+      "profile": "XAU40",
+      "both_pass": false,
+      "arms": [
+        {
+          "cost": 1,
+          "balance": 2789762.262431822,
+          "dd": 20.618936514624593,
+          "margin": 8.812469461967195,
+          "max_positions": 8,
+          "baskets": 169,
+          "mc_p95_max": 29.716719404266584,
+          "raw_sha256": "b7961606536d00fae8557f5b941164c4c4790e61c74d5a4c5eda2695f4d87e3d",
+          "failed_gates": [
+            "frequency >=180 accepted baskets in 12 months"
+          ],
+          "all_other_numeric_checks_pass": true
+        },
+        {
+          "cost": 2,
+          "balance": 2549269.5480130953,
+          "dd": 20.919830443657602,
+          "margin": 8.861126028513237,
+          "max_positions": 8,
+          "baskets": 169,
+          "mc_p95_max": 31.465771233433127,
+          "raw_sha256": "88e66af3df9125867974403861a920613b6a476f46f6b466ec76991c01e0f922",
+          "failed_gates": [
+            "frequency >=180 accepted baskets in 12 months"
+          ],
+          "all_other_numeric_checks_pass": true
+        }
+      ]
+    },
+    {
+      "profile": "EUR40",
+      "both_pass": false,
+      "arms": [
+        {
+          "cost": 1,
+          "balance": 2763732.1082148645,
+          "dd": 19.49437932086526,
+          "margin": 5.442746009597052,
+          "max_positions": 8,
+          "baskets": 169,
+          "mc_p95_max": 26.515208353905724,
+          "raw_sha256": "3bc09b6c93d3560264ff7cdffcc73f8d2704cb767f385d2713f0bf5767014ae5",
+          "failed_gates": [
+            "frequency >=180 accepted baskets in 12 months"
+          ],
+          "all_other_numeric_checks_pass": true
+        },
+        {
+          "cost": 2,
+          "balance": 2539443.2711103023,
+          "dd": 20.65393128926522,
+          "margin": 5.453832742382677,
+          "max_positions": 8,
+          "baskets": 169,
+          "mc_p95_max": 28.665576784619855,
+          "raw_sha256": "f789f5b4ccef0aacadaab6a93c3e93d25f5fd448e27ddcc18afee0708bf2af24",
+          "failed_gates": [
+            "frequency >=180 accepted baskets in 12 months"
+          ],
+          "all_other_numeric_checks_pass": true
+        }
+      ]
+    }
+  ],
+  "selected": null,
+  "notes": "All arms profitable and zero cashflows, open at end, errors, quarantine, unresolved; reconciled ledger. BALANCED40 highest worst-cost ending balance but fails original frequency gate; no retrospective relaxation. 2021 reference diagnostic is separately preregistered, not a selected winner."
+}
