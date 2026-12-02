@@ -113,3 +113,13 @@ edit('origin==XauH4Trend24 ? c with', '''origin=="V5_XAU_H4_BEAR24" ? c with{Ris
         origin=="V5_XAU_H4_RECOVERY" ? c with{RiskFraction=Math.Min(c.RiskFraction,.025),MarginFraction=Math.Min(c.MarginFraction,.25),TargetR=3,StopAtrMultiplier=1.5,HoldMinutes=1440,Stages=1,Depths=new[]{0d,-1d,-2d},InitialFraction=1} :
         origin==XauH4Trend24 ? c with''')
 print("V5_CP23_27_CAUSAL_ROUTER_PATCH_APPLIED")
+
+# CP28 champion-plus overlay: the original family router remains champion.
+# Select challengers only at noncolliding timestamps; no replacement of incumbent.
+p=d/'ResearchShadowRouter.cs'
+edit('if(CausalFamilyRouter.Enabled){','if(CausalFamilyRouter.Enabled&&!CausalFamilyRouter.ChampionPlus){')
+edit('Console.WriteLine((btc?"BTC":"XAU")+"_CAUSAL_SHADOW_ROUTER candidates="+candidates.Count+" selected="+result.Count);\n        return result;', 'Console.WriteLine((btc?"BTC":"XAU")+"_CAUSAL_SHADOW_ROUTER candidates="+candidates.Count+" selected="+result.Count);\n        return CausalFamilyRouter.AddChallengers(data,result,btc);')
+p=d/'Replay.cs'
+edit('false,()=>Data.EurTape(edata));','false,()=>Data.EurTape(edata));etape=CausalFamilyRouter.AttachEur(edata,etape);')
+edit('l.IsXau&&Environment.GetEnvironmentVariable("RESEARCH_V5_ORIGIN_AUDIT")=="1"?(string)b.Origin:"GUARD47"', 'Environment.GetEnvironmentVariable("RESEARCH_V5_ORIGIN_AUDIT")=="1"?(l.IsXau?(string)b.Origin:CausalFamilyRouter.EurOrigin((DateTime)b.AtUtc)):"GUARD47"')
+print("V5_CP28_CHAMPION_PLUS_EUR_PATCH_APPLIED")
