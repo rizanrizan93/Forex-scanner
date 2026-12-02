@@ -74,7 +74,7 @@ public sealed class OrderAuthority {
        plan.Risk*(decimal)config.StressFactor>capital*(decimal)config.SingleBasketLimit||
        margin>capital*(decimal)config.MarginLimit||
        (decimal)a.Equity-margin<(decimal)a.Equity*(decimal)config.MinimumFreeMarginFraction||
-       (long)a.Positions+a.ReservedPositions+plan.OrderUnits.Count>config.MaxPositions)
+       (config.MaxPositions.HasValue&&(long)a.Positions+a.ReservedPositions+plan.OrderUnits.Count>config.MaxPositions.Value))
        return Deny("POST_NORMALIZATION_RISK");
     orders.Add(p.Id,new Reservation(p.Id,revision,plan.TotalUnits,(double)plan.Risk,(double)plan.IncrementalMargin,1,"RESERVED"));
     return new(true,"RESERVED",plan);
