@@ -1,0 +1,32 @@
+{
+  "status": "ACTUAL_PAIRED_NATIVE_EUR_STATE_PARITY_AND_NEW_FILLS_NOT_PROMOTED",
+  "prereg": "dc75be33078d62b77fced5e83c49bb41085cf10b",
+  "runtime": 15595849871,
+  "initial": 1000000,
+  "year": 2020,
+  "virtual_state_original_signals_exact": 97,
+  "new_attached": 11,
+  "new_closed_baskets_each": 4,
+  "results": [
+    {
+      "cost": 1,
+      "balance": 3523596.479025202,
+      "dd": 22.602261755537295,
+      "baskets": 172,
+      "mc_p95": 33.71183420352768,
+      "new_pnl": -59737.14223685332,
+      "raw_sha256": "cb1d7a4f42b4f24ebb62d7012f92792d4aa404dc178334211a3cc86cd4f6511d5f9ee"
+    },
+    {
+      "cost": 2,
+      "balance": 2977552.3821221315,
+      "dd": 23.766681958762288,
+      "baskets": 173,
+      "mc_p95": 35.59684803135749,
+      "new_pnl": -57683.833763153714,
+      "raw_sha256": "46d5468f8986171b251904c95b34d37bff79222857d9da34d5557f02eda3ba99"
+    }
+  ],
+  "mc_paths": 32000,
+  "decision": "Actual additional EUR fills observed, but net loss both costs and <180 basket gate. No promotion. Full fixed supplemental reference preregistered separately to measure regimes across whole history, not rescue failed screen."
+}
