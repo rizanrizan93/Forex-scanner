@@ -1,0 +1,49 @@
+{
+  "label": "RIZAN_V5_CP18_CP22_DIAGNOSTIC_20261202",
+  "status": "RESEARCH_CHECKPOINT_NOT_PROMOTED",
+  "baseline": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "baseline_resume": "a0cf59e7403f4726f6132e8802b7b7aace13972b",
+  "refs": {
+    "prereg": "a25fec5d933cb61282f2868fd582f634a047d158",
+    "control": "e8b8e25e4cf46e746c77cf460ebec2ca119b6b2b",
+    "grid": "b26b26c31191f00f82faf84cc04d10ee83fc741b",
+    "exit_release": "47f4f0e2a8ba71471f01886c733886195c152c13",
+    "origin_correction": "1be45a28bab7d4de463287de2070ff5e308e39b3",
+    "adaptive_prefix": "6133424085c5c8365b9129a685a4a96c25b3fabb",
+    "broker_audit": "0aa59792246dd0b99d3a6d68d6b8c4a8b9b581af"
+  },
+  "archive": {
+    "name": "RIZAN_V5_CP18_CP22_20261202.zip",
+    "bytes": 79957229,
+    "sha256": "eec7c5d5d83ce754322f00bc91bd2248de8f86aafcb3e37c53969ceac0f96d94",
+    "manifest_entries": 206,
+    "total_entries": 207,
+    "private_csv_excluded": true,
+    "raw_receipts_delivered_in_zip_not_git": true
+  },
+  "actual": {
+    "native_terminal_runs": 14,
+    "financial_diagnostic_cases": 10,
+    "audit_only_origin_cases": 2,
+    "adaptive_prefix_cases": 2,
+    "invalid_config_attempts": 2,
+    "mc_evaluations": 160000,
+    "mc_unique_receipt_evaluations": 128000
+  },
+  "decision": "All 2020 paired financial candidates fail 180 baskets/year; no selected winner or full new replay. CP19 audit correction proven exact financial parity, CP21 bounded adaptive prefix exact, CP22 actual broker certification blocked. Maintain CP17 uncapped risk policy and benchmark.",
+  "next": [
+    "CP18/19 implement new causal signal opportunities, not disable shadow router. Recover correct full historical XAU family attribution and test risk-efficient EUR/BTC strategies. Train/lock on physically truncated periods, validate later windows and independent OOS.",
+    "CP20/21 build family-level regime/shadow registry including validated Bear R3 candidates, bullish, sideways, recovery, mature outcomes strictly before decision, hysteresis and abstain, portfolio risk envelope unchanged; full matched native validation.",
+    "CP22 run CP14 probe only on FP Markets DEMO with user-provided redacted metadata; add actual exposure/leverage tier/stopout and real tick/transport stress, durable partial-fill lifecycle."
+  ],
+  "running_replay_processes": 0,
+  "unchanged": [
+    "Frozen V4",
+    "Frozen R3",
+    "main",
+    "VPS",
+    "LIVE cBots",
+    "CP17 benchmark",
+    "CP15 capped comparator"
+  ]
+}
