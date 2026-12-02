@@ -1,0 +1,97 @@
+{
+  "status": "IMPLEMENTATION_AND_NATIVE_PILOT_PASS_NO_PROFILE_PROMOTED",
+  "prereg": "6b5b83c4164eec43497a537537ae873a1c0a1c09",
+  "source": "7ffaa5a551fb938f9fff96e348bdca602a3e87ed",
+  "fixture_run": 46837993727,
+  "native_run": 46837993809,
+  "artifact": 15583033841,
+  "artifact_sha256": "022b5e59825ecf3a1cf2bd4baf1deb5ba6043ae00070e7064c56a40034847e44",
+  "period": "2012-01-02 to 2012-06-29",
+  "native_terminal_cases": 8,
+  "off_byte_parity": true,
+  "inputs": "identical to CP08 bounded pilot",
+  "results": [
+    {
+      "cap": 0.025,
+      "cost": 1,
+      "balance": 111.164499999985,
+      "dd": 15.160930312140222,
+      "margin": 17.357725634470302,
+      "baskets": 56,
+      "mc_p95": 31.338678823927584,
+      "raw_sha256": "2352e880c40030472ad4f9aad8546b659546050434610f281ffa27cde0648720"
+    },
+    {
+      "cap": 0.025,
+      "cost": 2,
+      "balance": 112.08800000000473,
+      "dd": 13.297596670764955,
+      "margin": 12.746376811594034,
+      "baskets": 50,
+      "mc_p95": 29.201151396202068,
+      "raw_sha256": "8e77f241183bae7b74fd6a22708aee37e7462d867ba4a61c274af44ca5f793b6"
+    },
+    {
+      "cap": 0.04,
+      "cost": 1,
+      "balance": 201.6284999999653,
+      "dd": 15.985729879403216,
+      "margin": 28.610033561438836,
+      "baskets": 96,
+      "mc_p95": 34.667550520177684,
+      "raw_sha256": "40b982c34e89b4cca485bc249f21ea5025c97d2f797f493d6c1d1a5a397281f0"
+    },
+    {
+      "cap": 0.04,
+      "cost": 2,
+      "balance": 93.58500000000842,
+      "dd": 21.071274953819476,
+      "margin": 19.839969568874462,
+      "baskets": 69,
+      "mc_p95": 49.356931051733866,
+      "raw_sha256": "7ea982e22b00e7b1378ac70aaad5e416828f365e681108497372d6b6d6c4eff5"
+    },
+    {
+      "cap": 0.06,
+      "cost": 1,
+      "balance": 217.9839999999532,
+      "dd": 25.068710764451573,
+      "margin": 44.728824976273295,
+      "baskets": 104,
+      "mc_p95": 48.54443585887196,
+      "raw_sha256": "d1ee03c2b481b0c54494af3375e91786666ab19ede433745315e4ed47dcd3595"
+    },
+    {
+      "cap": 0.06,
+      "cost": 2,
+      "balance": 124.49350000001192,
+      "dd": 24.326521079058395,
+      "margin": 33.926688581526854,
+      "baskets": 80,
+      "mc_p95": 56.258620829629315,
+      "raw_sha256": "ffd6b1cd2a1066a75c5c6cf16701d6aa0c6a238845d82e04acffeee73166d7c0"
+    }
+  ],
+  "mc": {
+    "method": "noncircular moving block bootstrap sampled log equity changes",
+    "paths": 96000,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "paths_per_block_per_case": 4000,
+    "seed": "20261202+block",
+    "classification": "diagnostic, no market path replay, development sample"
+  },
+  "all": {
+    "errors": 0,
+    "cashflows": 0,
+    "open": 0,
+    "unresolved": 0,
+    "position_peak": 1,
+    "contributions": 100
+  },
+  "decision": "NONE passes both-cost >=90 basket gate; 6% diagnostic highest worst-cost balance only. Seed cap applies after 1.5 stress; not a live setting. No promotion. No independent OOS. Fill-time resize in native stub, not pre-submit live implementation."
+}
