@@ -1,0 +1,32 @@
+{
+  "status": "USER_AUTHORIZED_POLICY_CHANGE_IMPLEMENTED_AND_CSHARP_CI_PASS",
+  "prior_checkpoint": "a97e0849e995d423b46826a78c0d054c9d16a349",
+  "supersedes": "Artificial research cap of ten physical positions and static 4/4/2 symbol quotas only; original lock and CP15 evidence retained",
+  "default_research_profile": "UNCAPPED40",
+  "config": {
+    "artificial_max_positions": null,
+    "symbol_slot_quotas": null,
+    "optional_explicit_broker_limit": "RESEARCH_V5_BROKER_MAX_POSITIONS; absent means unknown/not imposed in research, not broker-certified unlimited",
+    "symbol_stressed_risk_cap": 0.04,
+    "portfolio_stressed_risk_cap": 0.1,
+    "stress_factor": 1.5,
+    "margin_cap": 0.5,
+    "seed_cap_for_next_matched_comparison": 0.06,
+    "leverage_nominal": 200,
+    "drawdown_guard": "unchanged"
+  },
+  "source_commit": "dd566486ad70ff785fe0f0fb63a26279d8768fc7",
+  "audit_commit": "d71d064bc7e8fbf0d245b00eaf4015cd126cb223",
+  "ci": {
+    "fixture_run": 46843778106,
+    "native_run": 46843778197,
+    "log": "PASS uncapped position regression: 12 assertions including 100 open positions, explicit broker cap, unchanged risk/margin/DD",
+    "artifact": 15585443711,
+    "sha256": "9733f86957188a2db6d5dd28436e348faef5fe3ea64b75cb21819f623554fdd1",
+    "download_hash_verified": true
+  },
+  "legacy_controls": "BALANCED40 and other named capped profiles remain explicitly selectable solely for comparison. Default new replay profile UNCAPPED40. Do not set RESEARCH_MAX_POSITIONS=10. Full audit counts positions without pass/fail ceiling unless explicit --max-positions supplied.",
+  "financial_replay": "Not executed for CP16. CP15 $25.813m/$20.269m receipts remain for capped reference only; no new terminal PnL, DD or MC result claimed.",
+  "next": "Matched full native B1/B2 UNCAPPED40, same inputs, seed cap .06, continuous $100, report actual peak positions, order counts, gross notional, DD, margin, MC, frequency; separate broker certification before live. No forced target.",
+  "live_modified": false
+}
