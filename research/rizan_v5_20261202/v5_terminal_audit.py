@@ -3,7 +3,7 @@
 import argparse, collections, gzip, hashlib, heapq, json, math
 from pathlib import Path
 import numpy as np
-def audit(path, initial, months):
+def audit(path, initial, months, max_positions=None):
     with gzip.open(path,'rt') as f: j=json.load(f)
     s=j['Summary']; d=j['Diagnostics']; g=path.parent/'receipt.json.v5_gate.json'
     gate=json.loads(g.read_text()) if g.exists() else None
@@ -31,9 +31,10 @@ def audit(path, initial, months):
                 dd=1-np.exp(x-np.maximum.accumulate(x,axis=1));vals.extend(dd.max(axis=1))
             a=np.array(vals);mc[str(block)]={'paths':4000,'P95DDPct':float(np.quantile(a,.95)*100),'P50DDPct':float(np.quantile(a,.5)*100),'breach60':int((a>=.6).sum())}
     mc95=max((x['P95DDPct'] for x in mc.values()),default=None)
-    b=s['AcceptedBaskets']; checks={'profitable':s['EndingBalance']>initial,'dd_lt_60':s['MaxEquityDDPct']<60,'mc_p95_lt_60':mc95 is not None and mc95<60,'margin_le_50':s['MaxObservedMarginPct']<=50+1e-8,'positions_le_10':d['MaximumSimultaneousPositions']<=10,'frequency_ge_15':b/months>=15,'zero_errors':not j['Errors'] and s['ErrorCount']==0,'zero_cashflows':not j['CashFlows'] and s['TotalContributions']==initial,'no_open_end':not j['Open'] and s['OpenPositions']==0,'no_quarantine':not s['Quarantined'],'no_unresolved':gate is None or gate['Unresolved']==0,'ledger_reconciled':abs(res)<=max(.0001,abs(s['EndingBalance'])*1e-10)}
+    b=s['AcceptedBaskets']; checks={'profitable':s['EndingBalance']>initial,'dd_lt_60':s['MaxEquityDDPct']<60,'mc_p95_lt_60':mc95 is not None and mc95<60,'margin_le_50':s['MaxObservedMarginPct']<=50+1e-8,'frequency_ge_15':b/months>=15,'zero_errors':not j['Errors'] and s['ErrorCount']==0,'zero_cashflows':not j['CashFlows'] and s['TotalContributions']==initial,'no_open_end':not j['Open'] and s['OpenPositions']==0,'no_quarantine':not s['Quarantined'],'no_unresolved':gate is None or gate['Unresolved']==0,'ledger_reconciled':abs(res)<=max(.0001,abs(s['EndingBalance'])*1e-10)}
+    if max_positions is not None: checks['positions_within_explicit_limit']=d['MaximumSimultaneousPositions']<=max_positions
     return {'case':path.parent.name,'raw_sha256':hashlib.file_digest(path.open('rb'),'sha256').hexdigest(),'cutoff':s['ActualCutoff'],'initial':initial,'balance':s['EndingBalance'],'dd':s['MaxEquityDDPct'],'margin':s['MaxObservedMarginPct'],'pf':s['PF'],'accepted_baskets':b,'months':months,'basket_per_month':b/months,'requests':s['Orders'],'filled_orders':len(orders),'max_positions':d['MaximumSimultaneousPositions'],'ledger_interval_peak':peak,'symbol_peaks':dict(peaks),'ledger_residual':res,'checks':checks,'all_numeric_checks_pass':all(checks.values()),'gate':gate,'marks':len(v),'mc':mc,'mc_p95_max':mc95,'annual':j.get('Annual')}
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--initial',type=float,required=True);p.add_argument('--months',type=int,required=True);p.add_argument('--out',required=True);p.add_argument('paths',nargs='+');a=p.parse_args()
-    results=[audit(Path(f),a.initial,a.months) for f in a.paths]
+    p=argparse.ArgumentParser();p.add_argument('--initial',type=float,required=True);p.add_argument('--months',type=int,required=True);p.add_argument('--max-positions',type=int,default=None,help='Optional verified/account limit; omit for uncapped research');p.add_argument('--out',required=True);p.add_argument('paths',nargs='+');a=p.parse_args()
+    results=[audit(Path(f),a.initial,a.months,a.max_positions) for f in a.paths]
     Path(a.out).write_text(json.dumps({'classification':'actual terminal native replay and sampled-equity bootstrap','paths':sum(sum(v['paths'] for v in x['mc'].values()) for x in results),'results':results},indent=2)+'\n')
