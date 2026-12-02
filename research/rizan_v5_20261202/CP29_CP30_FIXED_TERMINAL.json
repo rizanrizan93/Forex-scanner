@@ -1,0 +1,88 @@
+{
+  "status": "BOUNDED_NATIVE_TERMINAL_NO_PROMOTION",
+  "runtime": {
+    "artifact": 15596762891,
+    "sha256": "0624218ffd056b92cfa3df3af504abdce623d1864035de0002b1203ee140ab3e",
+    "source": "cc5baa35ddbc3e75139ed5b421de141b5faa61a8",
+    "run": 46869048814
+  },
+  "invalid_initial_wiring": "dbe448334eaf9332f4e3925f6b35dee08d3a7d4e",
+  "phase": {
+    "cutoff": "2014-12-31T21:59:00Z",
+    "initial": 100,
+    "daily_records_each": 3288,
+    "readiness": [
+      {
+        "cost": 1,
+        "observations": 315,
+        "ready": 0,
+        "balance": 214121.08949997835,
+        "dd": 28.88896671507833,
+        "margin": 49.01065995890148,
+        "baskets": 642,
+        "mc_p95": 55.64534449116489,
+        "sha256": "0d92bc6e0dceb7fef01ceaf19533debe57008dbed7f6c2dcfbbee44d4b7a4a7d"
+      },
+      {
+        "cost": 2,
+        "observations": 230,
+        "ready": 0,
+        "balance": 28003.002000006854,
+        "dd": 32.08777692555207,
+        "margin": 48.648013416673415,
+        "baskets": 611,
+        "mc_p95": 60.37917289070506,
+        "sha256": "2f4c00508a2f76a8495ce05bd0c14b338e8df65c22a54e68efb08041bef54f52"
+      }
+    ],
+    "control_order_equity_ledger_exact": true,
+    "handoff": false,
+    "blocker": "No qualifying mature growth evidence at observed handoff checks; cost2 MC gate fails. Full causal seed and native reversible phase remain unfinished."
+  },
+  "capital": {
+    "initial": 1000000,
+    "year": 2020,
+    "daily_records_each": 9864,
+    "cap_schedule_days": {
+      "XAUUSD": {
+        "0.02": 268,
+        "0.03": 23,
+        "0.04": 75
+      },
+      "EURUSD": {
+        "0.02": 61,
+        "0.03": 53,
+        "0.04": 252
+      },
+      "BTCUSD": {
+        "0.02": 9,
+        "0.03": 61,
+        "0.04": 296
+      }
+    },
+    "results": [
+      {
+        "cost": 1,
+        "balance": 2973849.263547568,
+        "dd": 16.95278122618977,
+        "margin": 43.15366966479727,
+        "baskets": 168,
+        "mc_p95": 25.13455511024415,
+        "sha256": "e46b08fd47fb992accee272ae17e78911329d3a0019af91544d8d3c817e1a94c"
+      },
+      {
+        "cost": 2,
+        "balance": 2572661.7201003395,
+        "dd": 17.46888822183564,
+        "margin": 41.52049239091848,
+        "baskets": 168,
+        "mc_p95": 26.806587515864795,
+        "sha256": "37b9592caedffbc7ff9e783f34aa09b4a61685123a4468deeb859bc44f325c62"
+      }
+    ],
+    "blocker": "Both balances below CP18 control; 14 baskets/month. No promotion."
+  },
+  "mc_paths": 64000,
+  "method": "sampled-equity block bootstrap; phase financial series duplicate controls",
+  "protected": "research branch only"
+}
