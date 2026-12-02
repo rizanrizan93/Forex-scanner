@@ -1,0 +1,40 @@
+{
+  "status": "ACTUAL_ARCHIVED_LEDGER_AUDIT_COMPLETE",
+  "source_commit": "f23617160906f39f9399d0b51ad69be213964ac6",
+  "archive": "RIZAN_ADAPTIVE_BEAR_P0_P4_CONTINUATION_20261202.zip",
+  "sha256": "edb67e3f354748537cb80959c09cb27aac742ab25f67cdac40bcb81928eb3d96",
+  "orders_examined": 905401,
+  "observed_concurrency": {
+    "B1": {
+      "orders": 490223,
+      "peak": 2069,
+      "entries_at_or_above_10": 479315,
+      "pct": 97.77489020303005,
+      "peak_per_symbol": {
+        "XAUUSD": 1800,
+        "EURUSD": 1048,
+        "BTCUSD": 128
+      },
+      "baskets_per_calendar_month": 15.893854748603353
+    },
+    "B2": {
+      "orders": 415178,
+      "peak": 1928,
+      "entries_at_or_above_10": 404345,
+      "pct": 97.39075769910737,
+      "peak_per_symbol": {
+        "XAUUSD": 1800,
+        "EURUSD": 1060,
+        "BTCUSD": 128
+      },
+      "baskets_per_calendar_month": 15.8268156424581
+    }
+  },
+  "notes": [
+    "Both interval peaks match simulator diagnostics",
+    "Ten-position cap is historical user constraint; not a verified FP Markets limit",
+    "Exits before equal-timestamp entries; not a counterfactual rejection count or future balance estimate",
+    "Child order consolidation and per-basket partial exits must preserve execution semantics; cannot assume unchanged profit"
+  ],
+  "next": "Build capacity-aware planner; test tiered margin and volume increments, then integrate with atomic reservations and replay with realistic broker settings."
+}
