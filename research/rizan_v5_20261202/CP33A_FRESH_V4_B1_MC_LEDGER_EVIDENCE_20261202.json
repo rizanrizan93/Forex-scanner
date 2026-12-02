@@ -1,0 +1,112 @@
+{
+  "status": "CP33A_V4_B1_FULL_NATIVE_AND_MC_REPRODUCED",
+  "parent": "5b1ed460c4f978f0c939d7371052cd0a7629e954",
+  "raw_sha256": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135",
+  "exact_byte_parity": true,
+  "terminal_audit_sha256": "2f9168e8d2dc5159c65ea7edf5770782a08fda48436c627296744d2c9e54ab66",
+  "terminal_audit_archive_parity": true,
+  "native_log_sha256": "1e8a2722caaf3907bdbbe15779ee0e041bd5d25a4b7d18ce1d1a16463ae91735",
+  "common_mc_sha256": "61629b2a092e99fc7b5adc474040cb73326e4f68027b5d760b640b2eacb00f16",
+  "ledger_attribution_sha256": "11f318d3aba67620c7f5655ed43b46af2288090f20974b1485a6f860c293bb97",
+  "mc": {
+    "classification": "sampled-equity block bootstrap on one terminal series, not market paths",
+    "total_new_evaluations": 32000,
+    "distinct_series": 1,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "paths_per_block_per_method": 4000,
+    "original": {
+      "marks": 16778,
+      "seed": 20261201,
+      "p95": [
+        68.33519663828672,
+        67.59259975518016,
+        65.61344520090739,
+        62.84494766902946
+      ],
+      "breach60": [
+        824,
+        762,
+        575,
+        358
+      ]
+    },
+    "cp17_method": {
+      "marks": 16779,
+      "seed_rule": "20261202+block",
+      "p95": [
+        68.53403097036771,
+        67.31450836673254,
+        66.43725257136335,
+        63.08599258315226
+      ],
+      "breach60": [
+        903,
+        778,
+        663,
+        347
+      ]
+    },
+    "both_fail_p95_gate": true
+  },
+  "balance": 2889121804.3127027,
+  "dd": 51.939758844627946,
+  "margin": 48.73842030538444,
+  "baskets": 2846,
+  "baskets_month": 15.899441340782124,
+  "growth_baskets_month_2020_2026": 12.08433734939759,
+  "peak_positions": 2069,
+  "orders": 492013,
+  "ledger_residual": -0.0003113746643066406,
+  "annual_end": [
+    4421.067999999805,
+    76429.21149999047,
+    367750.49349997257,
+    728164.3144999472,
+    985467.128499913,
+    1126907.8784998881,
+    1239039.2284998412,
+    4718805.370850431,
+    27911439.425173026,
+    37221690.64107631,
+    256665873.14401904,
+    467717921.42983377,
+    861714890.2427611,
+    1616516316.2788942,
+    2889121804.3127027
+  ],
+  "symbol_pnl": {
+    "XAUUSD": 2570632794.1957574,
+    "EURUSD": 30889685.46745085,
+    "BTCUSD": 287599224.6492943
+  },
+  "symbol_fills": {
+    "XAUUSD": 410605,
+    "EURUSD": 67996,
+    "BTCUSD": 13412
+  },
+  "archival_cp17_comparison": {
+    "reference": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+    "balance_gap": 2084494504.9547853,
+    "absolute_gap_attribution": {
+      "XAUUSD": 1929431896.8389015,
+      "EURUSD": 10841261.424360495,
+      "BTCUSD": 144221346.69172522
+    },
+    "xau_gap_share_pct": 92.56114095060916,
+    "classification": "Accounting PnL decomposition only; path-dependent sizing and cross-asset compounding mean NOT causal isolated effects."
+  },
+  "archive": {
+    "name": "RIZAN_CP33A_V4_B1_FULL_EVIDENCE_20261202.zip",
+    "bytes": 23819741,
+    "sha256": "00f9133211589684e1abcb0d1792952c025d4e3742eea1ebe0d34e68915725a2",
+    "verified_manifest_entries": 27,
+    "private_m1_excluded": true
+  },
+  "next": "Fresh V4 B2 is next control; then CP17 both costs and V5 off-mode parity, telemetry/index parity and one-factor ablations. No promotion; CP17 incumbent. Real ticks, causal seed, broker certification and independent OOS remain open.",
+  "protected": "No changes to frozen baseline/main/VPS/LIVE"
+}
