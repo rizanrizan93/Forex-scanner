@@ -1,0 +1,49 @@
+{
+  "project": "RIZAN_AUTONOMOUS_ADAPTIVE_ENGINE_V5",
+  "status": "RESEARCH_ONLY",
+  "parent": "405c3ea934ece76858ef9127446ba1b0a4ccfa19",
+  "frozen_v4": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "frozen_bear": "e84da87549ddec0c4df5565d18823cd8519780fa",
+  "baseline": {
+    "B1": 2889121804.3127027,
+    "B2": 2441364966.2162995,
+    "dd_B1": 51.939758844627946,
+    "dd_B2": 58.893400931121555,
+    "mc_B1": 68.335196638,
+    "mc_B2": 74.174268991831
+  },
+  "gates": {
+    "initial": 100,
+    "leverage": 200,
+    "continuous_shared_wallet": true,
+    "deposits": 0,
+    "history": "2012-2026-11-13 (extend with verified inputs only)",
+    "floating_dd_pct_lt": 60,
+    "mc_p95_pct_lt": 60,
+    "margin_pct_lte": 50,
+    "mean_baskets_per_calendar_month_gte": 15,
+    "aspirational_balance": 10000000000,
+    "live_risk_limits": "separate conservative certification; not research limits"
+  },
+  "roadmap": [
+    "P0 portfolio governor",
+    "P1 broker capacity",
+    "P2 causal phase transition",
+    "P3 adaptive strategy selection",
+    "P4 shadow learning",
+    "P5 compounding",
+    "P6 macro and SMC ICT",
+    "P7 deep validation",
+    "P8 recovery",
+    "P9 actual cTrader algo build",
+    "P10 DEMO forward then explicit LIVE approval"
+  ],
+  "rules": [
+    "No modifications to main, LIVE, VPS or frozen branches",
+    "No promotion based solely on historical balance",
+    "All tests record actual result and distinction between fixtures, proxy, native simulator and cTrader",
+    "Every success or blocked terminal state checkpointed; no background jobs claimed",
+    "No future candles, retrospective admissions explicitly uncertified"
+  ],
+  "next": "P0 native risk governor pure decision core; order admission integration only after fixture and neutral-off parity."
+}
