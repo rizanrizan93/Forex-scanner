@@ -53,3 +53,44 @@ for(int i=0;i<50000;i++){
 }
 Check(allowed>0&&denied>0,"nontrivial fixture");
 Console.WriteLine($"PASS deterministic assertions={checks} randomized_account_states=50000 allowed={allowed} denied={denied}");
+
+
+var tiers=new LeverageTier[]{new(1000,200),new(2000,100),new(null,50)};
+var spec=new SymbolCapacity(2,10,1,100,900,4.5m,tiers);
+Check(BrokerCapacityPlanner.EstimateIncrementalMargin(spec,2)==6.5m,"tier repricing conservative");
+var cp=BrokerCapacityPlanner.Plan(spec,new CapacityRequest(25,1,25,100,2));
+Check(cp.Allowed&&cp.TotalUnits==20&&cp.OrderUnits.Count==2,"max child capacity");
+var gap=BrokerCapacityPlanner.Plan(spec with{MinUnits=8},new CapacityRequest(15,1,15,100,2));
+Check(gap.TotalUnits==10&&gap.OrderUnits.Count==1,"discontinuous feasible volume");
+Check(!BrokerCapacityPlanner.Plan(spec,new CapacityRequest(1,1,10,100,2)).Allowed,"below min");
+Check(!BrokerCapacityPlanner.Plan(spec with{Tiers=Array.Empty<LeverageTier>()},new CapacityRequest(10,1,10,100,2)).Allowed,"unknown tier rejected");
+Check(!BrokerCapacityPlanner.Plan(spec with{Tiers=new LeverageTier[]{new(1000,50),new(null,100)}},new CapacityRequest(10,1,10,100,2)).Allowed,"invalid increasing leverage");
+var q0=new OrderIntent("a","XAUUSD","SELL","MARKET",t,2000,2010,1980,"exit","lifecycle",1);
+var grouped=BasketConsolidation.Group(new[]{q0,q0 with{SignalId="b",Units=2},q0 with{SignalId="c",TargetPrice=1970},q0 with{SignalId="d",DecisionAt=t.AddSeconds(1)},q0 with{SignalId="e",LifecyclePolicyHash="other"}});
+Check(grouped.Count==4&&grouped[0].Units==3&&grouped[0].SourceIds.Count==2,"exact compatible consolidation");
+Reject(()=>BasketConsolidation.Group(new[]{q0,q0}),"duplicate order");
+Reject(()=>BasketConsolidation.Group(new[]{q0 with{StopPrice=1990}}),"invalid protection");
+var rng2=new Random(20261203);int pc=0,pd=0;int before=checks;
+for(int i=0;i<20000;i++){
+ decimal step=rng2.Next(1,4),min=rng2.Next(1,9)*step,max=min+rng2.Next(0,12)*step,price=rng2.Next(1,30);
+ decimal ex=rng2.Next(0,3000),observed=ex/200;
+ var s=new SymbolCapacity(min,max,step,price,ex,observed,tiers);
+ var v=new CapacityRequest(rng2.Next(1,121)*step+step/2,rng2.Next(1,10),rng2.Next(1,1000),rng2.Next(1,250),rng2.Next(1,11));
+ var plan=BrokerCapacityPlanner.Plan(s,v);
+ decimal best=0;int count=0;
+ for(decimal u=step;u<=v.DesiredUnits;u+=step){
+  for(int n=1;n<=v.FreePositionSlots;n++){
+   if(u<min*n||u>max*n||u*v.RiskPerUnit>v.RiskBudget||BrokerCapacityPlanner.EstimateIncrementalMargin(s,u)>v.MarginBudget)continue;
+   if(u>best){best=u;count=n;}break;
+  }
+ }
+ Check(plan.TotalUnits==best,"brute force volume parity");
+ if(plan.Allowed){
+  pc++;Check(plan.OrderUnits.Count==count&&plan.OrderUnits.Count<=v.FreePositionSlots,"minimal child count");
+  Check(plan.OrderUnits.All(x=>x>=min&&x<=max&&x%step==0),"volume normalization");
+  Check(plan.OrderUnits.Sum()==plan.TotalUnits&&plan.TotalUnits<=v.DesiredUnits,"volume conservation");
+  Check(plan.Risk<=v.RiskBudget&&plan.IncrementalMargin<=v.MarginBudget,"capacity budgets");
+ }else{pd++;Check(best==0,"deny parity");}
+}
+Check(pc>0&&pd>0,"nontrivial capacity fixture");
+Console.WriteLine($"PASS capacity assertions={checks-before} exhaustive_fixture_cases=20000 allowed={pc} denied={pd}");
