@@ -49,7 +49,7 @@ static class NativeBearAdmission {
    double sd=0;if(returns.Count>=20){var r=returns.TakeLast(20).ToArray();var m=r.Average();sd=Math.Sqrt(r.Sum(x=>(x-m)*(x-m))/19);}
    bool v=i>=80&&e20<e60&&b.Close<e60&&b.Close/high.TakeLast(60).Max()-1 < -3*sd;
    early.Add(a);strict.Add(s);stress.Add(v);
-   result.Add(new(b.DayUtc.AddDays(1),early.Count>=30&&early.TakeLast(30).Count(x=>x)>=20,strict.Count>=30&&strict.TakeLast(30).Count(x=>x)>=20,stress.Count>=20&&stress.TakeLast(20).Count(x=>x)>=12));
+   result.Add(new(b.DayUtc.AddDays(1),a&&early.Count>=30&&early.TakeLast(30).Count(x=>x)>=20,s&&strict.Count>=30&&strict.TakeLast(30).Count(x=>x)>=20,v&&stress.Count>=20&&stress.TakeLast(20).Count(x=>x)>=12));
    close.Add(b.Close);high.Add(b.High);slow100.Add(e100);slow200.Add(e200);
   }return result;
  }
@@ -76,6 +76,7 @@ static class NativeBearAdmission {
   var ds=Enumerable.Range(0,500).Select(i=>new Daily(start.AddDays(i),1000-i+1,1000-i,1440)).ToArray();
   var full=Build(ds);var prefix=Build(ds.Take(350));if(!full.Take(350).SequenceEqual(prefix)||!prefix[^1].Persistent||prefix[^1].AvailableUtc!=ds[349].DayUtc.AddDays(1))throw new Exception("BEAR_D1_PREFIX");
   var altered=ds.Take(350).Concat(ds.Skip(350).Select(p=>p with{High=p.High*2,Close=p.Close*2}));if(!Build(altered).Take(350).SequenceEqual(prefix))throw new Exception("BEAR_D1_FUTURE_READ");
+  var recovery=ds.Take(350).Append(new Daily(ds[350].DayUtc,5000,4900,1440));if(Build(recovery)[^1].Persistent)throw new Exception("BEAR_CURRENT_REGIME_INVALIDATION");
   if(Mode=="persistent"&&(Allowed(prefix,ds[0].DayUtc)||!Allowed(prefix,ds[349].DayUtc.AddDays(1))||Allowed(prefix,ds[349].DayUtc.AddDays(6))))throw new Exception("BEAR_FRESHNESS");
   Console.WriteLine("PASS native bear completed-day prefix, changed-future invariance, stale/missing gate rejection");
  }
