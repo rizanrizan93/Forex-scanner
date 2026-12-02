@@ -205,3 +205,22 @@ for(int i=0;i<5000;i++){
  Check(Math.Abs(z.Children.Sum(x=>x.Realized)-z.RealizedNet)<.00000000000000000001m&&z.Children.All(x=>x.Requested==x.Filled&&x.Filled==x.Closed),"child reconciliation");
 }
 Console.WriteLine($"PASS virtual ledger assertions={checks-ledgerBefore} cases=5000");
+
+
+var uncappedCfg=cfg with{MaxPositions=null};
+var ug=new PortfolioRiskGovernor(uncappedCfg);
+Check(ug.Evaluate(A(p:100),R(),t).Allowed,"uncapped governor accepts over ten positions within budget");
+Check(!ug.Evaluate(A(p:100,m:5000),R(),t).Allowed,"uncapped governor retains margin budget");
+Check(!ug.Evaluate(A(p:100,risk:1000),R(),t).Allowed,"uncapped governor retains aggregate risk budget");
+var ua=new OrderAuthority(uncappedCfg);
+Check(ua.Observe(new BrokerView(1,A(p:100),Enumerable.Range(0,100).Select(x=>"p"+x).ToArray()),t),"uncapped account view");
+Check(ua.Reserve(new OrderProposal("uncapped-order",symbol,new CapacityRequest(10,1,100,100,1)),t).Allowed,"uncapped final authority");
+var uc=gc with{UncappedPositions=true};
+Check(uc.PositionLimit==null,"no synthetic position limit");
+Check(GrowthEnvelope.Size(uc,A(p:100),gs,gi with{SymbolPositions=100})>0,"growth without symbol slot quota");
+Check(GrowthEnvelope.Size(uc with{BrokerMaxPositions=100},A(p:100),gs,gi with{SymbolPositions=100})==0,"explicit broker cap enforced");
+Check(GrowthEnvelope.Size(uc with{BrokerMaxPositions=101},A(p:100),gs,gi with{SymbolPositions=100})>0,"explicit broker cap allows next slot");
+Check(GrowthEnvelope.Size(uc,A(p:100,m:5000),gs,gi with{SymbolPositions=100})==0,"uncapped growth retains margin budget");
+Check(GrowthEnvelope.Size(uc,A(p:100),gs,gi with{Symbol="UNKNOWN",SymbolPositions=100})==0,"uncapped unknown symbol fails closed");
+Check(GrowthEnvelope.Size(uc,A(p:100,e:5400),gs,gi with{SymbolPositions=100})==0,"uncapped drawdown freeze retained");
+Console.WriteLine("PASS uncapped position regression: 12 assertions including 100 open positions, explicit broker cap, unchanged risk/margin/DD");
