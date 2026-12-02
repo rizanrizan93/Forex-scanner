@@ -46,7 +46,10 @@ public static class CausalFamilyRegistry {
   new("BTC_H4_BULL_COMPRESS32","BTCUSD","bull compression",new[]{MarketRegime.Bull,MarketRegime.Range,MarketRegime.Recovery},1),
   new("V5_XAU_H4_BEAR24","XAUUSD","bear continuation",new[]{MarketRegime.Bear},-1),
   new("V5_XAU_H2_RANGE_SWEEP","XAUUSD","range sweep",new[]{MarketRegime.Range},0),
-  new("V5_XAU_H4_RECOVERY","XAUUSD","recovery breakout",new[]{MarketRegime.Recovery},1)
+  new("V5_XAU_H4_RECOVERY","XAUUSD","recovery breakout",new[]{MarketRegime.Recovery},1),
+  new("V5_EUR_H1_BULL20","EURUSD","trend breakout",new[]{MarketRegime.Bull,MarketRegime.Recovery},1),
+  new("V5_EUR_H1_BEAR20","EURUSD","bear breakdown",new[]{MarketRegime.Bear},-1),
+  new("V5_EUR_H1_RANGE_SWEEP","EURUSD","range sweep",new[]{MarketRegime.Range},0)
  };
  public static FamilyDefinition? Get(string symbol,string id)=>Definitions.SingleOrDefault(x=>x.Symbol==symbol&&x.Id==id);
 }
