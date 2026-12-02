@@ -1,0 +1,114 @@
+{
+  "status": "BEAR_V2_RESEARCH_TERMINAL_CHECKPOINT_NO_PROMOTION",
+  "frozen_v4": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "parent": "a3459fe7f75ce82214dd60c8f0d5b9b1a4f1cecb",
+  "unique_configurations": 600,
+  "configuration_evaluations": 792,
+  "signal_cost_evaluations": 294784,
+  "native_full_cases": 46,
+  "native_bounded_cases": 33,
+  "mc_paths": 640000,
+  "incumbent_audit_sha256": "a1f7dd4eb4790b9ba5e37ee0c80d7d5b6f9e8e6f15dfad602a7d92110f84cdca",
+  "r3_grown_wallet": {
+    "period": "2019–2026-11-13",
+    "initial": 5000,
+    "assets": "XAUUSD BTCUSD",
+    "entry_margin_reserve": 0.42,
+    "results": [
+      {
+        "mode": "drawdown",
+        "cost": 1,
+        "balance": 281812.7954651213,
+        "dd": 40.651321544771804,
+        "margin": 40.429294492879635,
+        "baskets": 94,
+        "pf": 1.9700910628523245,
+        "mc_p95": [
+          59.126841753447735,
+          54.50731432420154,
+          49.2045760736215,
+          45.33722102682597
+        ],
+        "receipt_sha256": "10ff2f0b9b42e92e1a6692071452c3be0915cf94873cc00961ca86344a51278a"
+      },
+      {
+        "mode": "drawdown",
+        "cost": 2,
+        "balance": 177550.55650536995,
+        "dd": 43.16943004149874,
+        "margin": 40.48704861943357,
+        "baskets": 94,
+        "pf": 1.8826554167888594,
+        "mc_p95": [
+          63.17914380223479,
+          58.016630646796855,
+          53.13400196135891,
+          49.10725767177678
+        ],
+        "receipt_sha256": "1f08829284899f9987a91ab421e70c7ca8f49f4699be82d919228ad4ff660a46"
+      },
+      {
+        "mode": "persistent",
+        "cost": 1,
+        "balance": 18107.148531193816,
+        "dd": 32.56072302852291,
+        "margin": 20.221101382113392,
+        "baskets": 37,
+        "pf": 2.112138301735149,
+        "mc_p95": [
+          49.06556715140395,
+          41.576472314253095,
+          38.543735710633584,
+          35.89734727878341
+        ],
+        "receipt_sha256": "82dc4eb03c1829f61251df4a8b870fb2c230a21dc235e31665ed0273ad1b6e86"
+      },
+      {
+        "mode": "persistent",
+        "cost": 2,
+        "balance": 12970.398506161808,
+        "dd": 34.12365923276856,
+        "margin": 20.326721350538037,
+        "baskets": 37,
+        "pf": 1.7248238580017932,
+        "mc_p95": [
+          53.710834299067436,
+          45.62517354170094,
+          42.86881939962407,
+          39.46608298697448
+        ],
+        "receipt_sha256": "9882341d6e6c8e7e2877c1a64e4e92273b42a9a9ead24bd5adae51d0cdb32a6f"
+      }
+    ]
+  },
+  "mc_blocks": [
+    12,
+    24,
+    48,
+    96
+  ],
+  "archive": {
+    "name": "RIZAN_BEAR_V2_INCUMBENT_RESEARCH_20261202.zip",
+    "bytes": 139738332,
+    "sha256": "78d3abd83b886d3d9f38fad3177c1bb3fdf3b7b991f557fa95203545f85c6bbd",
+    "manifest_entries": 328,
+    "manifest_verified": true,
+    "delivery": "chat download, private inputs separate"
+  },
+  "decision": {
+    "drawdown": "Retain growth challenger; B2 MC P95 63.18 fails. No promotion.",
+    "persistent": "Retain risk-passing challenger; 37 baskets too sparse for robustness certification.",
+    "hysteresis": "Retain modern $100 risk-passing R1/R2 variant separately; failed startup 2012, originally differed from current-state specification.",
+    "standalone": "Rejected for insufficient expectancy or sample."
+  },
+  "limitations": [
+    "Native M1 synthetic execution, approximate costs and historical signal selection; no independent OOS or actual broker capacity.",
+    "MC sampled equity, not re-execution of market paths.",
+    "No integrated full V4 incremental uplift tested; independent $5000 wallet is diagnostic, not a deposit.",
+    "No $10B result.",
+    "R1 filtered-tape crash fixed R2; R1/R2 current-condition discrepancy fixed R3, independent 10642 D1 observations ×3 flags exact. Failed attempts excluded from terminal counts."
+  ],
+  "next": "Predeclare bounded risk multipliers for drawdown and persistent, validate on disjoint restart windows, then compare integrated shared-wallet challenger with unchanged baseline, both costs, full native and MC.",
+  "live_modified": false,
+  "background_jobs_active": false
+}
