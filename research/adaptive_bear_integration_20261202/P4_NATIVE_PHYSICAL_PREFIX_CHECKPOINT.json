@@ -1,0 +1,33 @@
+{
+  "status": "PASS_NATIVE_PHYSICAL_PREFIX_FEATURE_AND_SIGNAL_REBUILD",
+  "cutoff_exclusive": "2026-06-23T00:00:00Z",
+  "runtime_artifact": 15571311868,
+  "inputs": {
+    "XAU": {
+      "rows": 5130950,
+      "sha256": "0f89036ba8f5fa7dc14763f6a44986a7f23816f990771b48a214cab8a2141b09"
+    },
+    "EUR": {
+      "rows": 5388197,
+      "sha256": "02cc2bcb4108e017220dc0d82701ebe768082570c120be88e3ab7123616e361a"
+    },
+    "BTC": {
+      "rows": 3931200,
+      "sha256": "ae307db9427ac6cc0010f9ea4dfa40dc9579e3d2305f35a9d2c452664e820ecc"
+    }
+  },
+  "exact_counts": {
+    "bear_daily": 15861,
+    "xau_signal": 2371,
+    "eur_signal": 487,
+    "xau_confirmation": 48532,
+    "btc_signal": 281
+  },
+  "total": 67532,
+  "missing": 0,
+  "extra": 0,
+  "mismatch": 0,
+  "bear_full_sha256": "63caa714dcd86714770022fa3f6539dfdf256bcbc1a4016f06b955fc274187dc",
+  "bear_prefix_sha256": "cf928b17b6271911d9e0b90babddd0600d495e106847659f979545fb248305e9",
+  "limitations": "Native tape and feature export, actual physical truncation. Does not prove full financial state prefix parity, untouched OOS, nor all incumbent modules."
+}
