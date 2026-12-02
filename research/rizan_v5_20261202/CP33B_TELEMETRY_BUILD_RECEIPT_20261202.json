@@ -1,0 +1,27 @@
+{
+  "status": "CP33B_NATIVE_TELEMETRY_BUILD_AND_FIXTURES_PASS_NO_FINANCIAL_PARITY_YET",
+  "source": "ca8bf8bfa0227441513b266374e5a6f280c8460d",
+  "pinned_cp17": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "failed_run": {
+    "id": 46887194546,
+    "job": 143481342572,
+    "error": "CS0136 fixture variable aa collision",
+    "fixed_by": "ca8bf8bfa0227441513b266374e5a6f280c8460d"
+  },
+  "successful_run": {
+    "id": 46887419778,
+    "job": 143482131110,
+    "artifact": 15606307499,
+    "zip_bytes": 33785036,
+    "zip_sha256": "5fdd7a6a6798f7269be69871ead8b30bdd02ffbb55e5d1d86f6e0aae9f379c8e",
+    "manifest_files_verified": 187,
+    "fixture_assertions": 40003,
+    "randomized_envelope_inputs": 20000,
+    "bitwise_sizing_on_off": true,
+    "explicit_symbol_margin_freeze_tests": true,
+    "legacy_suites_and_native_selftests_pass": true
+  },
+  "scope": "Observer only; opt in RESEARCH_CP33_TELEMETRY=1. Capture first rejected step binding mask and requested/approved volume by stage, month, symbol and DD band, plus admission counts. Multiple reasons possible; not causal effects. No sizing or strategy parameters changed. Raw financial receipt parity and actual historical telemetry remain untested.",
+  "next": "After fresh controls pass, compare CP17 exact pinned vs telemetry-enabled bounded and full paired native; require financial parity before using counters for one-factor ablations.",
+  "protected": "Research branch only; no frozen/main/VPS/LIVE changes."
+}
