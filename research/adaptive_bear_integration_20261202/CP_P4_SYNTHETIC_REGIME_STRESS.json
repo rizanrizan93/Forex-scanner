@@ -1,0 +1,67 @@
+{
+  "status": "completed_feature_stress_only",
+  "seed": 20261202,
+  "checks": {
+    "passed": 18,
+    "total": 18,
+    "types": [
+      "price scale",
+      "calendar shift",
+      "physical prefix",
+      "future mutation"
+    ]
+  },
+  "segments": {
+    "warmup_bull": {
+      "days": 360,
+      "unknown": 229,
+      "recovery": 131
+    },
+    "early_bear": {
+      "days": 80,
+      "first_bear_label_day": 24,
+      "draw_gate_days": 46
+    },
+    "persistent_bear": {
+      "days": 260,
+      "strict_gate_days": 249,
+      "draw_gate_days": 260
+    },
+    "bear_rally": {
+      "days": 22,
+      "rally_label_days": 20,
+      "strict_gate_days": 22
+    },
+    "bear_resume": {
+      "days": 200,
+      "first_bear_label_day": 4
+    },
+    "capitulation": {
+      "days": 3,
+      "capitulation_label_days": 2
+    },
+    "sideways": {
+      "days": 180,
+      "persistent_label_days": 161,
+      "accelerating_label_days": 19,
+      "strict_gate_days": 180
+    },
+    "recovery": {
+      "days": 300,
+      "first_recovery_label_day": 48,
+      "strict_gate_days": 32
+    }
+  },
+  "sha256": {
+    "script": "6fc88ad0d5c768f131b2cda546f98801ea4069802969be22d9f730fac727a5ba",
+    "receipt": "12ea743b7a77db67fc05d9fd789a598b83fd05e000af3bd73d5c06f38b7d67bb"
+  },
+  "limitations": [
+    "synthetic D1 feature test, not full order/portfolio stress",
+    "early bear lag 24 days",
+    "sideways transition misclassified as bear throughout 180-day scenario",
+    "recovery label lag 48 days",
+    "H4/H1 confirmation and chop veto need research"
+  ],
+  "promotion": false
+}
