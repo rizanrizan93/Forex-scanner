@@ -1,0 +1,64 @@
+{
+  "status": "R3_STRICT_GATE_PARITY_AND_MODERN_DRAWDOWN_PAIR_TERMINAL",
+  "parent": "236e90aac91e6898ef98ff3611436b0545d40667",
+  "frozen_v4": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "build": "a6bae4a2fae6c063b41d759cb579b5aa38a474df",
+  "native_gate_parity": {
+    "sha256": "6bb9419b3d17e8551f7e5df31921cabfae6e09c664517aa418ca05d85290705d",
+    "days": {
+      "EUR": 3895,
+      "XAU": 3874,
+      "BTC": 2873
+    },
+    "flags_per_day": 3,
+    "mismatches": 0
+  },
+  "prefix": {
+    "sha256": "db32caa14684f153acd6d4a690986338f154f354ccd1c54666352ebaccabc6c9",
+    "cutoff": "2020-12-31T21:59:00Z",
+    "balance": 143.6591999999933,
+    "receipt_sha256": "53bb4e32a4f0d12457abc0f2c49c4be7a346f452eee0b884ec6f0b1a3139b19d",
+    "order_rows": 11,
+    "basket_rows": 7,
+    "equity_rows": 36,
+    "cash_rows": 18,
+    "all_exact": true,
+    "limitation": "Explicit cutoff, BTC data and base tape remain full."
+  },
+  "drawdown_2019_2026": {
+    "initial": 100,
+    "margin_admission": 0.42,
+    "B1": {
+      "balance": 5482.567289588978,
+      "dd": 42.10302161598438,
+      "margin": 46.386141835588,
+      "baskets": 126,
+      "orders": 283,
+      "pf": 1.7064053051024892,
+      "sha256": "3e3c6d19adb1827324eddcd1a050f473629c5d2813c140ff1e470f70f9b8c531",
+      "mc": [
+        60.33622691417927,
+        55.488185481989305,
+        49.633533229962104,
+        46.094343372815885
+      ]
+    },
+    "B2": {
+      "balance": 3071.6147935456816,
+      "dd": 42.580033703697445,
+      "margin": 46.39541263029729,
+      "baskets": 126,
+      "orders": 259,
+      "pf": 1.6349029666415433,
+      "sha256": "76e7be2d84624b885eaf55679bfe3ac6cae90dfba28cc948db584a1f339ddae6",
+      "mc": [
+        64.00413683339632,
+        58.479086172447694,
+        52.377080774127926,
+        48.51445241952039
+      ]
+    }
+  },
+  "decision": "R3 strict D1 gate exact; profitable modern start both costs, historical DD and margin pass, MC short block fails. Research challenger only; no promotion. Grown wallet XAU/BTC pair testing in same session.",
+  "live_modified": false
+}
