@@ -39,6 +39,11 @@ public sealed class OrderAuthority {
    revision=v.Revision;view=new(v.Revision,v.Account,v.PositionIds.ToArray());return true;
   }
  }
+ // Update high-water mark without inventing a new broker position revision.
+ // Caller supplies real observed equity, never a future/forecast mark.
+ public void ObserveEquity(DateTimeOffset at,double balance,double equity){
+  lock(gate){governor.Evaluate(new AccountSnapshot(at,balance,equity,0,0,0,0,0,0,false,false,false),new RiskRequest(0,0,0),at);}
+ }
  public AdmissionResult Reserve(OrderProposal p,DateTimeOffset now){
   lock(gate){
    if(p==null||string.IsNullOrWhiteSpace(p.Id))return Deny("INVALID_ID");
