@@ -1,0 +1,44 @@
+{
+  "status": "POST_SELECTION_TEMPORAL_STABILITY_COMPLETE",
+  "period": "2023-2026-11-13T03:00Z",
+  "classification": "Native standalone 5000 diagnostic; post-selection from development history; not independent OOS or V4 integration",
+  "cases": 4,
+  "mc_paths": 32000,
+  "report_sha256": "94d2ca4b9fe10cc0e04c3e9c24531d80e083fe305101243c97d8c7d581c5d615",
+  "drawdown_all": {
+    "multiplier": 0.6,
+    "passed": true,
+    "B1": {
+      "balance": 23640.553650827584,
+      "dd": 31.286880846906822,
+      "baskets": 40,
+      "mc_p95": 47.223136839046205,
+      "sha256": "540272b8f5c7356c3537746c3d9f431cdc99a910e8c1ef6ce31c6b4cfc2a4703"
+    },
+    "B2": {
+      "balance": 19431.193101884295,
+      "dd": 35.54461978167451,
+      "baskets": 40,
+      "mc_p95": 51.17847676032399,
+      "sha256": "521b69384001a569330c4aef59d4f1170385449ec6e276fe7aa3de1f18b38984"
+    }
+  },
+  "persistent_all": {
+    "multiplier": 0.65,
+    "passed": false,
+    "reason": "10 baskets and 49 equity marks; insufficient sample for preregistered risk gate",
+    "B1": {
+      "balance": 9047.210059517243,
+      "dd": 26.28101629193648,
+      "baskets": 10,
+      "sha256": "ff5d9c08b91a981452b63ab9af85489b23637eab477f94d18bf9ed89da7ba7eb"
+    },
+    "B2": {
+      "balance": 7984.892418240958,
+      "dd": 28.403872481565923,
+      "baskets": 10,
+      "sha256": "c09a51b4891b2c2485e843516fedc7c443689e980af2cbdbd9532fc5115e5724"
+    }
+  },
+  "decision": "Retain Drawdown XB 0.65x as primary challenger; ALL 0.60x secondary candidate; Persistent research only. No promotion."
+}
