@@ -1,0 +1,40 @@
+{
+  "status": "completed_proxy_only",
+  "input": "12 completed native arms, 94 matched baskets each",
+  "arms": [
+    0.35,
+    0.5,
+    0.65,
+    0.7,
+    0.75,
+    1
+  ],
+  "nonsequential_transitions": 9,
+  "selection": "730 days; >=15 prior baskets fully settled across every arm and cost; maximize min(cost-specific log growth - 1.5 closed DD); closed DD <40%; cold start .35",
+  "causality_tests": {
+    "passed": 8,
+    "total": 8
+  },
+  "choices": {
+    "0.35": 58,
+    "0.50": 19,
+    "0.65": 2,
+    "1.00": 15
+  },
+  "result": {
+    "cost1": {
+      "ending_proxy": 135281.2539307336,
+      "closed_dd_pct": 30.05634997303264
+    },
+    "cost2": {
+      "ending_proxy": 92858.97068530192,
+      "closed_dd_pct": 30.664529895809867
+    }
+  },
+  "sha256": {
+    "script": "7b21e18bc2bcbef5004ed8adc76f836387ee426402e25be48d34bfa9305ac727",
+    "receipt": "6be19529dad2969bc35c9f94eed66809a5f6f28a44fcf4654c1c6df8d9cdcfbf"
+  },
+  "decision": "Reject adaptive multiplier as superior candidate: both costs underperform fixed .65/.75. Proxy, not native wallet execution or floating DD. Reused development data, not independent OOS.",
+  "promotion": false
+}
