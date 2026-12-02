@@ -1,0 +1,67 @@
+{
+  "status": "NATIVE_R3_REFERENCE_COST1_REPRODUCED_EXACT_NUMERIC_METRICS",
+  "parent": "7b66a90108d933d044d9de02585fc4d398677ce6",
+  "runtime": 15560005853,
+  "initial": 5000,
+  "period": "2019-2026-11-13",
+  "assets": "XAU BTC",
+  "profile_mutations": {
+    "Id": "R3_DRAW_REFERENCE_XB",
+    "Year": 2019,
+    "EndYear": 2026,
+    "Seed": null,
+    "EarlyMask": 7
+  },
+  "env": {
+    "RESEARCH_NATIVE_BEAR": "drawdown",
+    "RESEARCH_BEAR_INITIAL": "5000",
+    "RESEARCH_BEAR_ASSETS": "XB",
+    "RESEARCH_ENTRY_MARGIN": "0.42",
+    "RESEARCH_PATH": "B",
+    "RESEARCH_COST": "1",
+    "RESEARCH_BTC_H4_COMPRESS32": "1",
+    "RESEARCH_XAU_H2_COMPRESS32": "1",
+    "RESEARCH_XAU_H4_SWEEP16": "1",
+    "RESEARCH_XAU_H4_TREND24": "1",
+    "RESEARCH_SHADOW_ROUTER": "1"
+  },
+  "summary": {
+    "balance": 281812.7954651213,
+    "dd": 40.651321544771804,
+    "margin": 40.429294492879635,
+    "pf": 1.9700910628523245,
+    "baskets": 94,
+    "xau": 80,
+    "btc": 14,
+    "orders": 350,
+    "errors": 0,
+    "cashflows": 0,
+    "terminal_open": 0
+  },
+  "raw_gzip_sha256": "ef65283b793f11a25bd3a59428af2ad23d41aff46487ec42b992e91640556004",
+  "profile_sha256": "8aeec8bb94f866bb1a91e0b8a08f97c0348bd1b14df79f81f446b5cfb35b05ef",
+  "classification": "Native financial replay executed in this chat. Summary numerical parity with frozen receipt, not byte-identical raw receipt (profile ID changed). Diagnostic isolated $5000 wallet; not integrated V4 or deposit.",
+  "mc": {
+    "method": "Moving noncircular contiguous block bootstrap on sampled log equity returns; seed 20261202 + block; 4000 paths/block",
+    "marks": 493,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      59.93936614375164,
+      54.31441212113529,
+      49.760002346227026,
+      45.618696589844234
+    ],
+    "breach60": [
+      196,
+      57,
+      23,
+      0
+    ]
+  },
+  "live_modified": false
+}
