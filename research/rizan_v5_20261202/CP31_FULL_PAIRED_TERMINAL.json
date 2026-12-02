@@ -1,0 +1,89 @@
+{
+  "status": "ACTUAL_FULL_NATIVE_PAIRED_NO_PROMOTION",
+  "prereg": "21c0fef0dddc89f54c3b33096c09a491e3c643f4",
+  "runtime": 15595849871,
+  "initial": 100,
+  "continuous": true,
+  "nominal_leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "months": 179,
+  "results": [
+    {
+      "cost": 1,
+      "balance": 779153816.0664943,
+      "baseline": 804627299.3579174,
+      "delta_pct": -3.1658736053015613,
+      "dd": 31.585656988704468,
+      "margin": 49.01065995890148,
+      "mc_p95": 50.315146269509995,
+      "baskets": 2876,
+      "baskets_month": 16.067039106145252,
+      "growth_baskets": 1035,
+      "growth_months": 83,
+      "growth_baskets_month": 12.46987951807229,
+      "max_positions": 1148,
+      "max_gross_entry_notional": 7127421813.530531,
+      "pf": 1.8030203138616145,
+      "filled_orders": 149905,
+      "ledger_residual": 0.0004659891128540039,
+      "sha256": "0c37faedc48ecc5e30ab8919279c4e81b38e364504ba6c17ebf59792164f7c9c",
+      "new_origins": {
+        "V5_EUR_H1_BULL20": [
+          18,
+          -8781446.540686123
+        ],
+        "V5_XAU_H2_RANGE_SWEEP": [
+          3,
+          23255.84797369249
+        ],
+        "V5_EUR_H1_BEAR20": [
+          11,
+          -508840.04431580036
+        ]
+      }
+    },
+    {
+      "cost": 2,
+      "balance": 270052198.2797614,
+      "baseline": 292860841.6488881,
+      "delta_pct": -7.788218882629616,
+      "dd": 35.62465350764802,
+      "margin": 49.621448610433724,
+      "mc_p95": 56.16023270892783,
+      "baskets": 2846,
+      "baskets_month": 15.899441340782124,
+      "growth_baskets": 1037,
+      "growth_months": 83,
+      "growth_baskets_month": 12.493975903614459,
+      "max_positions": 1094,
+      "max_gross_entry_notional": 3447323966.861053,
+      "pf": 1.7526496694464322,
+      "filled_orders": 68574,
+      "ledger_residual": -0.00011742115020751953,
+      "sha256": "ad262f431d4b4a823c73448c7b36d1729010b4c41c9720712035d46861e19324",
+      "new_origins": {
+        "V5_EUR_H1_BULL20": [
+          18,
+          -4018304.3899205877
+        ],
+        "V5_XAU_H2_RANGE_SWEEP": [
+          3,
+          -495.39671052065967
+        ],
+        "V5_EUR_H1_BEAR20": [
+          11,
+          -173203.97707892949
+        ]
+      }
+    }
+  ],
+  "seed_parity": {
+    "handoff": "2019-06-20T07:15:00Z",
+    "orders": 3482,
+    "equity_records": 12416,
+    "exact": true
+  },
+  "mc_paths": 32000,
+  "checks": "Both full numeric basic gates pass incl full-history frequency, zero errors/cashflows/open positions/quarantine/unresolved. Growth-only frequency, benchmark improvement, $10B and synthetic stress fail.",
+  "limitations": "Supplemental fixed reference despite failed screen, not selected winner. CP29/30 disabled. Retrospective seed/handoff retained; no true tick or stopout/broker capacity certification, no independent OOS; no promotion. No running replay jobs."
+}
