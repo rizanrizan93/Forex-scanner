@@ -1,0 +1,86 @@
+{
+  "status": "SIX_ACTUAL_BOUNDED_NATIVE_REPLAYS_COMPLETE_OFF_PARITY_PASS_ACTIVE_NOT_PROMOTED",
+  "runtime_v5": 15580861295,
+  "runtime_v4": 15477320101,
+  "period": "2012-01-02 through 2012-06-29T21:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "inputs": {
+    "xau": {
+      "rows": 234725,
+      "sha256": "da772524d255519174eaa47b8e849436a5bfacf333014a0c8be32d3d9a0d53ff"
+    },
+    "eur": {
+      "rows": 247663,
+      "sha256": "9d091dd13dbe672317ef137f3d1f83b4010e96dd64435bdea680dd63f5d2a37c"
+    },
+    "btc_helper_nonoverlap": {
+      "rows": 260640,
+      "sha256": "0df8ea2337cf132998b2d83bf921d928b18e70ccdd8b9fda0cf6f8a8c9f6b69e"
+    }
+  },
+  "profile_sha256": "51b2648eb3e424b089ffce44d47d0756a39d955706ad006c8c500190e330043b",
+  "new_tapes": {
+    "eur": "6e2d5c4edd7aad3f63a836bed909c321f72452055e42361f2483e1c578461382",
+    "xau": "fa095ca43756012fb6b9f82c5ae3748a0ea1451321b3369676732365e009f760"
+  },
+  "results": [
+    {
+      "cost": 1,
+      "control_and_off": {
+        "balance": 232.308999999947,
+        "dd": 26.532334584159017,
+        "margin": 48.73842030538444,
+        "baskets": 106,
+        "sha256": "071d18088b62647a2f7a4f96c43c104c792ba6c78bf43e8ab24efdb3cf0643e5"
+      },
+      "active": {
+        "balance": 107.62049999999667,
+        "dd": 9.219143576826234,
+        "margin": 13.613427168035894,
+        "baskets": 14,
+        "requests": 147,
+        "denied": {
+          "BELOW_BROKER_MINIMUM": 83,
+          "RESIZE_REQUIRED": 49,
+          "POST_FILL_STRESS": 1
+        },
+        "sha256": "200c332064d232d78a1b52731c1ce19c02bf67e52fb8b5de7460f6bcd6077c28"
+      }
+    },
+    {
+      "cost": 2,
+      "control_and_off": {
+        "balance": 176.55400000002018,
+        "dd": 26.238094026442383,
+        "margin": 47.69159539566197,
+        "baskets": 97,
+        "sha256": "8cae4ec330e82750cbc204bfdca0c74f9a16dc7f133f0025acab57e511a8fe88"
+      },
+      "active": {
+        "balance": 109.99350000000098,
+        "dd": 5.271554683193751,
+        "margin": 13.46571944759153,
+        "baskets": 12,
+        "requests": 145,
+        "denied": {
+          "BELOW_BROKER_MINIMUM": 85,
+          "RESIZE_REQUIRED": 48
+        },
+        "sha256": "d8334c1131067c4ed7de9371afffb544fabbe40851ab20d7b59d25f7ed22eb59"
+      }
+    }
+  ],
+  "all": {
+    "exit": 0,
+    "errors": 0,
+    "cashflows": 0,
+    "terminal_open": 0,
+    "peak_positions": 1,
+    "unresolved": 0
+  },
+  "audit_sha256": "e06c576d810fc10d414ee9550992f22156474bda06dd6e844831ee8b5e3434f5",
+  "full_input_control_attempt": "Timed out without terminal output after June 2012 mark; not counted. No full 2012-2026 parity yet.",
+  "decision": "Active reject-only gate sharply reduces risk but suppresses almost all trades. Seed min-volume constraints and actual resized execution must be addressed, not simply relaxed to force profit. No promotion. BTC nonoverlap; not proof of full causal replay or growth capacity. All six are bounded seed cases.",
+  "live_modified": false
+}
