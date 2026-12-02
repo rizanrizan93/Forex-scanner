@@ -1,0 +1,33 @@
+{
+  "status": "ISOLATED_DIAGNOSTIC_NATIVE_BUILD_AND_INPUTS_VERIFIED",
+  "prereg": "b3d25d6dead57a085b93286b766e6ff64a044df0",
+  "build": "b2b813b3cfe2f84420e30c2ea287540c16cc8aae",
+  "run": 46839917770,
+  "artifact": 15583788317,
+  "artifact_sha256": "d2870c97919bf4daf5d28fd31a6501595517df896ea3e50660bbab8c167e06e3",
+  "internal_manifest_verified": true,
+  "initial": 1000000,
+  "train_cutoff": "2021-01-01 exclusive",
+  "inputs": {
+    "xau": {
+      "rows": 1060697,
+      "sha256": "bb95e0e950a7e04c3a1680de28335e2a55a3b8239dfc13bcb9e53afdca0533b7"
+    },
+    "eur": {
+      "rows": 1117352,
+      "sha256": "83ae369c601a5828b8c61f4ce6c3b963e61aa9ccc467001d2ccec2aeafa85581"
+    },
+    "btc": {
+      "rows": 1052640,
+      "sha256": "7721c3ba7bf628ace7cb475bd34d33e7fe989a636922a1827cb4c11884678c84"
+    },
+    "profile": "86254cba0549eabdf7f9e69070ec48a2a7640898845b92d110914782478e9ff5"
+  },
+  "profile_changes": {
+    "Year": 2020,
+    "EndYear": 2020,
+    "Seed": null,
+    "Addon": null
+  },
+  "classification": "Separate $1m wallet, NOT a continuous $100 result. Results pending until terminal receipt."
+}
