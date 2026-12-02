@@ -1,0 +1,29 @@
+{
+  "status": "pass exact bounded execution prefix in both cost arms; fixed parameters only, no OOS claim",
+  "cutoff": "2020-07-01T00:00:00Z",
+  "prereg": "41e5e9222cfeb682caaada8807c102ed4c013017",
+  "results": [
+    {
+      "cost": 1,
+      "full_sha256": "6c68accaed07d2fea822f953edc72621fc02ba7fffda24bdaec7f77ac12f84aa",
+      "prefix_sha256": "e9c382cd3cf5584c8cd535b6c255131f79d48d58fac05c4525859c21f1b7c0fa",
+      "order_rows": 301,
+      "equity_rows": 751,
+      "exact": true,
+      "forced_closes": 0
+    },
+    {
+      "cost": 2,
+      "full_sha256": "a6991204ba49fef55e4cc4e59874757f99e2d68fa47963b10e2f35bb058858b2",
+      "prefix_sha256": "b601aaec38dd2b97605e3cad0b8301a3a4882ab85752f01370db208522c0c148",
+      "order_rows": 304,
+      "equity_rows": 751,
+      "exact": true,
+      "forced_closes": 0
+    }
+  ],
+  "limitations": [
+    "All three market feeds physically truncated, signals regenerated; same synthetic execution model.",
+    "No independent historical selection test, no future robustness guarantee, no causal seed tape generation certification."
+  ]
+}
