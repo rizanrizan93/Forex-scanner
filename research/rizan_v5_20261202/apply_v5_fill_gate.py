@@ -70,3 +70,22 @@ edit('        if(!result.IsSuccessful||result.Position==null){state.Fault=true;S
 #endif
         if(!result.IsSuccessful||result.Position==null){state.Fault=true;Save();throw new InvalidOperationException("BTC_BATCH_ORDER_UNCONFIRMED");}''')
 print("V5_NATIVE_GROWTH_PREFLIGHT_PATCH_APPLIED")
+
+# Optional isolated diagnostic wallet. Default 100 is exactly the incumbent
+# basis. Reject an attempt to combine synthetic initial balance and Seed.
+p=d/'Replay.cs'
+edit('var engine=new Simulation(scenario,xdata,edata,xtape,etape,bdata,selectedBtc);','if(global::Rizan.V5.DiagnosticWallet.Enabled&&profile.Seed!=null)throw new Exception("V5_DIAGNOSTIC_REQUIRES_GROWTH_ONLY");var engine=new Simulation(scenario,xdata,edata,xtape,etape,bdata,selectedBtc);')
+edit('double lastCash=100;', 'double lastCash=global::Rizan.V5.DiagnosticWallet.Initial;')
+edit('units=1,navPeak=100,navDD;double minimumEquity=100;','units=1,navPeak=global::Rizan.V5.DiagnosticWallet.Initial,navDD;double minimumEquity=global::Rizan.V5.DiagnosticWallet.Initial;')
+edit('double peak=100,dd,closedPeak=100,','double peak=global::Rizan.V5.DiagnosticWallet.Initial,dd,closedPeak=global::Rizan.V5.DiagnosticWallet.Initial,')
+edit('host.BeforeMarketFill=WaitForBroker;host.CreateEngines();','host.Account.Balance=host.Account.Equity=global::Rizan.V5.DiagnosticWallet.Initial;host.BeforeMarketFill=WaitForBroker;host.CreateEngines();')
+edit('double previous=100;','double previous=global::Rizan.V5.DiagnosticWallet.Initial;')
+edit('Math.Abs(100+cashFlows.Sum','Math.Abs(global::Rizan.V5.DiagnosticWallet.Initial+cashFlows.Sum')
+edit('TotalContributions=100+cashFlows.Sum','TotalContributions=global::Rizan.V5.DiagnosticWallet.Initial+cashFlows.Sum')
+edit('TradingPnl=host.Account.Balance-100-cashFlows.Sum','TradingPnl=host.Account.Balance-global::Rizan.V5.DiagnosticWallet.Initial-cashFlows.Sum')
+p=d/'ReplaySizing.cs'
+edit('balance=peak=100;','balance=peak=global::Rizan.V5.DiagnosticWallet.Initial;')
+edit('InitialCash=100,','InitialCash=global::Rizan.V5.DiagnosticWallet.Initial,')
+p=d/'ReplayDiagnostics.cs'
+edit('double peak=100,','double peak=global::Rizan.V5.DiagnosticWallet.Initial,')
+print("V5_ISOLATED_DIAGNOSTIC_WALLET_PATCH_APPLIED")
