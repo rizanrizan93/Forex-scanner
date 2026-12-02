@@ -1,0 +1,30 @@
+{
+  "status": "PAIRED_NATIVE_ABLATION_COMPLETE_NO_PROMOTION",
+  "prereg": "a25fec5d933cb61282f2868fd582f634a047d158",
+  "initial": 1000000,
+  "year": 2020,
+  "profile": "UNCAPPED40",
+  "ablation": "RESEARCH_SHADOW_ROUTER=0",
+  "results": [
+    {
+      "cost": 1,
+      "balance": 3767300.4010516074,
+      "dd": 22.48,
+      "margin": 43.26,
+      "baskets": 174,
+      "positions": 52,
+      "mc_p95": 33.48927063127842
+    },
+    {
+      "cost": 2,
+      "balance": 3248511.94,
+      "dd": 22.66,
+      "margin": 42.03,
+      "baskets": 174,
+      "positions": 43,
+      "mc_p95": 35.80923149492641
+    }
+  ],
+  "mc_paths": 32000,
+  "decision": "Fails 180 annual basket gate; shadow filter bypass is diagnostic only and not a causal new strategy. XAU ledger legacy GUARD47 default identified; do not treat legacy origin counts as actual family counts. Audit-only correction pending native verification."
+}
