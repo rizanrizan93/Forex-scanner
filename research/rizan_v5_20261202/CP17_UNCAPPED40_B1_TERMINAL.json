@@ -1,0 +1,62 @@
+{
+  "status": "B1_FULL_NATIVE_TERMINAL_NUMERIC_GATES_PASS_B2_PENDING",
+  "prereg": "5666a739b36de72cdbc45997dc44e16e4d8139f7",
+  "runtime_artifact": 15585443711,
+  "profile": "UNCAPPED40",
+  "initial": 100,
+  "cost": 1,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "raw_sha256": "e0965272e6274c5cdd8063a323cda5f26ca2de0349116ae0bc66b8adee596aca",
+  "balance": 804627299.3579174,
+  "dd": 31.63927491814695,
+  "margin": 49.01065995890148,
+  "pf": 1.8179169525127918,
+  "baskets": 2844,
+  "calendar_months": 179,
+  "baskets_per_month": 15.888268156424582,
+  "requests": 146135,
+  "fills": 145996,
+  "peak_positions": 1151,
+  "symbol_peaks": {
+    "XAUUSD": 942,
+    "EURUSD": 1048,
+    "BTCUSD": 128
+  },
+  "max_gross_entry_notional": 7223138663.267372,
+  "ledger_residual": 0.0004315376281738281,
+  "mc": {
+    "paths": 16000,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      50.86722932423693,
+      46.97097405627581,
+      44.47340257194935,
+      42.16942420985424
+    ],
+    "breach60": [
+      19,
+      8,
+      4,
+      0
+    ],
+    "classification": "sampled-equity block bootstrap only"
+  },
+  "all_numeric_checks_pass": true,
+  "errors": 0,
+  "quarantine": false,
+  "unresolved": 0,
+  "open_end": 0,
+  "cashflows": 0,
+  "monthly_prefix_vs_cp15": {
+    "identical_records": 90,
+    "first_difference": "2019-07-02"
+  },
+  "comparison": "CP15 archived BALANCED40 cost1 $25.813m; no fresh full off-control.",
+  "decision": "B1 numerical PASS only; no promotion. B2 and broker capacity, stopout, true ticks, causal selection, independent OOS remain.",
+  "live_modified": false
+}
