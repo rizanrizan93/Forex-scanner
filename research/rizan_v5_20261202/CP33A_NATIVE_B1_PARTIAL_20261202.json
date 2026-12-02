@@ -1,0 +1,93 @@
+{
+  "status": "CP33A_COMPLETE_INPUT_PARITY_PARTIAL_NATIVE_B1_NOT_TERMINAL",
+  "input_checkpoint": "b4abf37ec59699a72c3e23ec8d08a2f562f1aa68",
+  "runner_commit": "a9bb47e914bfe88ba9981c76458038531890f7a8",
+  "runner_sha256": "dbee5113717d4db10284a8083ddfc53804abfa9f7ecc38b54b037dc7b44cddbb",
+  "runner_validation": "bash -n and VERIFY mode actual PASS, all 10 canonical inputs and 374 runtime file hashes; new runner financial cases not executed",
+  "canonical_bundle": {
+    "name": "RIZAN_CP33_CANONICAL_INPUTS_20261202.tar.zst",
+    "bytes": 183987326,
+    "sha256": "5d7852b1b4541d5ca126f8a07cf6ac203437f0a98af5fceed67831d40616c090",
+    "zstd_test": "PASS",
+    "tar_members_verified": true,
+    "private_data_not_in_git": true
+  },
+  "xau_tape": {
+    "sha256": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+    "native_regenerated": true,
+    "exact": true
+  },
+  "actual_b1_attempt": {
+    "runtime_artifact": 15477320101,
+    "cost": 1,
+    "initial": 100,
+    "requested_period": "2012-2026",
+    "continuous": true,
+    "timeout_seconds": 210,
+    "timeout_set_for_this_attempt": true,
+    "exit_code": 124,
+    "monthly_log_marks": 100,
+    "latest_mark": {
+      "at": "2020-04-01",
+      "balance": 6091297.375756186,
+      "requests": 6044,
+      "positions": 0,
+      "ack": 0
+    },
+    "annual_first_marks": [
+      [
+        "2012-01-02",
+        100,
+        0
+      ],
+      [
+        "2013-01-02",
+        4421.067999999805,
+        236
+      ],
+      [
+        "2014-01-03",
+        76429.21149999047,
+        460
+      ],
+      [
+        "2015-01-06",
+        367750.49349997257,
+        645
+      ],
+      [
+        "2016-01-04",
+        728164.3144999472,
+        873
+      ],
+      [
+        "2017-01-02",
+        985467.128499913,
+        1153
+      ],
+      [
+        "2018-01-02",
+        1126907.8784998881,
+        1350
+      ],
+      [
+        "2019-01-02",
+        1239039.2284998412,
+        1641
+      ],
+      [
+        "2020-01-02",
+        4718805.370850431,
+        4576
+      ]
+    ],
+    "log_sha256": "fa797061a56b96140c9edb9f2f104afb7c7a29222ecb2bc51383e70c92be8d02",
+    "terminal_receipt": false,
+    "comparison_with_older_integrated_progress": "91 of 99 overlapping monthly lines identical ignoring case label, first divergence 2019-08-01. Older integrated run is not Frozen V4 terminal reference; this is diagnostic only."
+  },
+  "financial_replay_completed": 0,
+  "new_mc_paths": 0,
+  "active_jobs": 0,
+  "next": "Sequential V4_B1 V4_B2 CP17_B1 CP17_B2 V5_OFF_B1 V5_OFF_B2 using verified inputs and runtime; allocate sufficient per-case time; no changes until full controls match or divergence investigated. Run CP33B as preregistered only after parity. CP17 incumbent unchanged.",
+  "protected": "No modifications to Frozen V4, V1, R3, CP17, CP23-32, main, VPS or LIVE."
+}
