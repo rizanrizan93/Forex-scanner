@@ -1,0 +1,103 @@
+{
+  "status": "EXECUTED_JS_REFERENCE_TESTS_ONLY",
+  "source_commit": "12693ec59ec4107f83f6f4844205bbf273231754",
+  "config": {
+    "ddSoft": 0.3,
+    "ddStop": 0.5,
+    "marginStop": 0.45,
+    "marginBuffer": 0.1,
+    "minGrowthEquity": 5000,
+    "lookbackMs": 63072000000,
+    "minSamples": 30,
+    "stderrPenalty": 1.5,
+    "minDwellMs": 864000000,
+    "switchPremium": 0.05,
+    "multiplier": {
+      "PERSISTENT": 0.5,
+      "DRAWDOWN": 0.35
+    }
+  },
+  "checks": [
+    {
+      "name": "eligible drawdown remains shadow-only",
+      "pass": true
+    },
+    {
+      "name": "future outcomes ignored",
+      "pass": true
+    },
+    {
+      "name": "same-timestamp outcomes ignored",
+      "pass": true
+    },
+    {
+      "name": "stale gate",
+      "pass": true
+    },
+    {
+      "name": "future gate",
+      "pass": true
+    },
+    {
+      "name": "seed protected",
+      "pass": true
+    },
+    {
+      "name": "high drawdown blocked",
+      "pass": true
+    },
+    {
+      "name": "high margin blocked",
+      "pass": true
+    },
+    {
+      "name": "rally veto",
+      "pass": true
+    },
+    {
+      "name": "cost2 negative rejected",
+      "pass": true
+    },
+    {
+      "name": "symbol isolated",
+      "pass": true
+    },
+    {
+      "name": "duplicates rejected",
+      "pass": true
+    },
+    {
+      "name": "hysteresis retains eligible persistent",
+      "pass": true
+    },
+    {
+      "name": "hysteresis cannot keep ineligible persistent",
+      "pass": true
+    },
+    {
+      "name": "historical prefix invariant",
+      "pass": true
+    },
+    {
+      "name": "changed future invariant",
+      "pass": true
+    },
+    {
+      "name": "warmup fail closed",
+      "pass": true
+    },
+    {
+      "name": "declining synthetic series persistent",
+      "pass": true
+    },
+    {
+      "name": "4096 seeded account-state property trials",
+      "pass": true
+    }
+  ],
+  "seed": 123456789,
+  "property_trials": 4096,
+  "synthetic": true,
+  "native_financial_replay": false,
+  "live_modified": false
+}
