@@ -262,3 +262,32 @@ for(int i=0;i<10000;i++){
 }
 Check(CausalFamilyRegistry.Definitions.Select(x=>x.Id).Distinct().Count()==10,"unique registry");
 Console.WriteLine($"PASS CP23-26 causal fixtures assertions={checks-causalBefore} future_mutations=10000 daily_prefix_cases=93 registry=10");
+
+
+int phaseBefore=checks;
+var phasePolicy=new CausalPhasePolicy(5000);
+var pd0=ct.AddDays(100);
+PhaseObservation PO(int day,double eq=6000,double peak=6000,int positions=0,int pending=0,bool ready=true,bool reconciled=true,int evidenceOffset=-1)=>new(pd0.AddDays(day),eq,eq,peak,positions,pending,reconciled,ready,pd0.AddDays(day+evidenceOffset));
+Check(phasePolicy.Step(PO(0,evidenceOffset:0)).Phase==CapitalPhase.Seed,"future maturity not counted");
+Check(phasePolicy.Step(PO(1)).QualifiedEvidence==1,"first distinct mature evidence");
+Check(phasePolicy.Step(PO(2,evidenceOffset:-2)).QualifiedEvidence==1,"duplicate evidence not counted");
+Check(phasePolicy.Step(PO(3)).QualifiedEvidence==2,"second maturity");
+Check(phasePolicy.Step(PO(4,positions:1)).Phase==CapitalPhase.Seed,"no handoff while exposed");
+Check(phasePolicy.Step(PO(4)).Phase==CapitalPhase.Growth,"flat handoff after 3 mature observations");
+var drain=phasePolicy.Step(PO(5,eq:4000,positions:2));
+Check(drain.Drain&&!drain.AllowNewRisk&&drain.Phase==CapitalPhase.Growth,"drain before phase switch");
+Check(phasePolicy.Step(PO(5,eq:4000)).Phase==CapitalPhase.Recovery,"recovery after flat");
+Check(phasePolicy.Step(PO(6,eq:2900)).Phase==CapitalPhase.Halted,"hard halt");
+Check(!phasePolicy.Step(PO(7)).AllowNewRisk,"halt absorbing");
+var ae=new AllocationEvidence(ct.Date,ct.AddDays(-1),40,.2,.1,false,1,1);
+Check(AdaptiveCapitalBudget.Cap(.04,ct,ae)==.04,"healthy cap neutral");
+Check(AdaptiveCapitalBudget.Cap(.04,ct,ae with{Decay=true})==.02,"decay cap halves");
+Check(AdaptiveCapitalBudget.Cap(.04,ct,ae with{Regime=3})==.03,"stress cap");
+Check(AdaptiveCapitalBudget.Cap(.04,ct,ae with{LastClosed=ct.AddMinutes(1),Decay=true})==.04,"future outcome cannot affect cap");
+var phaseRng=new Random(20261207);
+for(int i=0;i<20000;i++){
+ var e=ae with{Samples=phaseRng.Next(0,100),Long=phaseRng.NextDouble()*2-1,Short=phaseRng.NextDouble()*2-1,Decay=phaseRng.Next(2)==1,Regime=phaseRng.Next(4),Novelty=phaseRng.NextDouble()*10};
+ double cap=AdaptiveCapitalBudget.Cap(.04,ct,e);
+ Check(cap>=.02&&cap<=.04,"bounded capital allocation");
+}
+Console.WriteLine($"PASS CP29-30 phase/capital assertions={checks-phaseBefore} allocations=20000");
