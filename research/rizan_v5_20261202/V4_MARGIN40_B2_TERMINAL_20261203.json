@@ -1,0 +1,49 @@
+{
+  "status": "ACTUAL_V4_MARGIN40_B2_TERMINAL_MARGIN_GATE_PASSES_OTHER_GATES_FAIL",
+  "prereg": "8efe23ec78a8f476ac570fe7a1646a3b24d937b0",
+  "resource_retry": "dfbff88234264e6502fc8a4afb404e0661a90627",
+  "runtime_artifact": 15585443711,
+  "initial": 1000000,
+  "period": "2020 isolated physical CP18 inputs, V4 gate-off, margin buffer .40 only",
+  "cost": 2,
+  "exit": 0,
+  "receipt_sha256": "dcb501449020d670f756cdb53484691a09cfecbd957d5b14550409b83ece0ca7",
+  "audit_sha256": "2940830942147775ed0e0b75c2392a12dd1a5651fb1f67be49a2a5d018cd166e",
+  "balance": 4060070.99658432,
+  "dd": 58.67293618499379,
+  "margin": 43.78418051546849,
+  "baskets": 170,
+  "orders": 3317,
+  "fills": 3317,
+  "peak_positions": 108,
+  "ledger_residual": 1.7136335372924805e-7,
+  "mc": {
+    "paths": 16000,
+    "marks": 1662,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      81.11676839580369,
+      81.13750697886289,
+      79.02262725056232,
+      76.32798083182482
+    ],
+    "breach60": [
+      1737,
+      1712,
+      1629,
+      1478
+    ]
+  },
+  "gates": {
+    "dd": true,
+    "margin": true,
+    "mc": false,
+    "frequency": false
+  },
+  "decision": "Entry margin40 empirically fixes observed margin in this bounded B2 case, with slightly higher balance vs matched V4 control. Still fails MC and frequency. Not standalone candidate or evidence for full wallet; B1 paired run required."
+}
