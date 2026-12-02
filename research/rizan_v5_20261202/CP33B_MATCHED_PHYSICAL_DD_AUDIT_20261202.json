@@ -1,0 +1,174 @@
+{
+  "status": "ACTUAL_TERMINAL_LEDGER_READONLY_DIAGNOSTIC_NOT_CAUSAL_ABLATION",
+  "parent": "8c8f2367b9810bcbe0cb0cbd90504a0c380a4728",
+  "sources": {
+    "v4_b1": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135",
+    "v4_b2": "98bd8509676efffa374c3658c5513abe6aa4a343c06919251431c8f16543088b",
+    "cp17_b1": "e0965272e6274c5cdd8063a323cda5f26ca2de0349116ae0bc66b8adee596aca",
+    "cp17_b2": "33cb20933c55a22e6a5bd94a6ee455369e56081f8bbba5c2d6719b26b12f8bff"
+  },
+  "physical_audit": {
+    "script_sha256": "522da744066ca6e23abbefa2eac87e7ac05066a5418e2aa33d5dc2ecdff4d955",
+    "b1_sha256": "b02da128eb3b09b7f8e0cd57155ee226c093105b8f57a8dc9be7996acf570186",
+    "b2_sha256": "6cc11bf04bdfb1caecdfbcfe65627a3cb012c5a6c39253331a690cbfbfb3acc9",
+    "both_all_basket_pnl_reconciled": true,
+    "matched_baskets": [
+      984,
+      982
+    ],
+    "matched_xau": [
+      580,
+      579
+    ],
+    "columns": [
+      "cost",
+      "period",
+      "n",
+      "median_volume_ratio",
+      "median_physical_fill_count_ratio",
+      "median_mean_units_per_fill_ratio",
+      "median_volume_per_reference_dollar_ratio"
+    ],
+    "xau": [
+      [
+        1,
+        "2020_2021",
+        183,
+        0.0830652319996018,
+        0.0859375,
+        1,
+        0.3328086032886725
+      ],
+      [
+        2,
+        "2020_2021",
+        186,
+        0.08933176697403253,
+        0.11269841269841269,
+        0.8999106032840638,
+        0.33583862819517596
+      ],
+      [
+        1,
+        "2022_2026",
+        397,
+        0.23317073170731709,
+        0.23367697594501718,
+        1,
+        0.9999966748032777
+      ],
+      [
+        2,
+        "2022_2026",
+        393,
+        0.08008658008658008,
+        0.08487084870848709,
+        1,
+        0.789215696331438
+      ]
+    ]
+  },
+  "dd_conditioned": {
+    "script_sha256": "511bbdc54f0f9333513df2b150a40b8450c0fa0e463c14766fe1b882ece52740",
+    "output_sha256": "62badb50b19951d751de7ac7d185f3dcbce1d1ee13f1eb45d8cbb582183c6da4",
+    "method": "Strict prior UTC equity sample for each matched XAU basket, instantaneous DD=100*(1-Equity/Peak) rather than cumulative recorded max DD field; exclude if either sample absent or older than 24h. Median paired volume/reference balance ratio. No future join or financial resimulation.",
+    "excluded": [
+      170,
+      170
+    ],
+    "columns": [
+      "cost",
+      "period",
+      "cp17_dd_band_pct",
+      "n",
+      "median_normalized_volume_ratio",
+      "median_max_sample_age_hours"
+    ],
+    "rows": [
+      [
+        1,
+        "2020_2021",
+        "00-20",
+        126,
+        0.3116359767994529,
+        1
+      ],
+      [
+        1,
+        "2020_2021",
+        "20-30",
+        10,
+        0.5114116849646193,
+        2.625
+      ],
+      [
+        2,
+        "2020_2021",
+        "00-20",
+        123,
+        0.3092586620058019,
+        1.0833333333333333
+      ],
+      [
+        2,
+        "2020_2021",
+        "20-30",
+        16,
+        0.6107160167761073,
+        1
+      ],
+      [
+        1,
+        "2022_2026",
+        "00-20",
+        251,
+        0.9999987970214672,
+        2
+      ],
+      [
+        2,
+        "2022_2026",
+        "00-20",
+        243,
+        0.7559628294274019,
+        2
+      ],
+      [
+        1,
+        "2022_2026",
+        "20-30",
+        20,
+        1.0572498919915307,
+        1.8333333333333335
+      ],
+      [
+        2,
+        "2022_2026",
+        "20-30",
+        19,
+        0.9999723471286844,
+        1.1666666666666667
+      ],
+      [
+        1,
+        "2022_2026",
+        "30-45",
+        3,
+        1.4537888431002741,
+        21.5
+      ],
+      [
+        2,
+        "2022_2026",
+        "30-45",
+        8,
+        0.42439827173023453,
+        10.458333333333334
+      ]
+    ]
+  },
+  "interpretation": "Early Growth reduction visible even at CP17 prior-sample DD below 20%. DD scaling alone cannot be established as dominant; prioritize direct symbol/portfolio risk, preflight cost and capacity telemetry. This is associative accounting, not an estimate of isolated changes. Median ratios need not multiply; actual exact preflight snapshot unavailable. Selection of matched trades and sample-age exclusions can bias estimates; reuse of 2022–26 not independent validation. Preserve hard gates; no date-based policy.",
+  "financial_experiments_new": 0,
+  "mc_paths_new": 0,
+  "protected": "No changes to protected baselines/main/VPS/LIVE."
+}
