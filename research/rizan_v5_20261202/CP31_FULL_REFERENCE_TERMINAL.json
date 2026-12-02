@@ -1,0 +1,119 @@
+{
+  "status": "ACTUAL_PAIRED_FULL_NATIVE_TERMINAL_RESEARCH_ONLY_REJECT_PROMOTION",
+  "prereg": "21c0fef0dddc89f54c3b33096c09a491e3c643f4",
+  "runtime_artifact": 15595849871,
+  "profile": "CHAMPION_REBUILT UNCAPPED40",
+  "continuous": true,
+  "initial": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "months": 179,
+  "nominal_leverage": 200,
+  "hard_caps_unchanged": true,
+  "artificial_positions_limit": null,
+  "old_seed_and_handoff": true,
+  "adaptive_caps": false,
+  "prospective_handoff": false,
+  "results": [
+    {
+      "cost": 1,
+      "balance": 779153816.0664943,
+      "dd": 31.585656988704468,
+      "margin": 49.01065995890148,
+      "pf": 1.8030203138616145,
+      "baskets": 2876,
+      "frequency": 16.067039106145252,
+      "growth_frequency": 12.46987951807229,
+      "fills": 149905,
+      "peak_positions": 1148,
+      "peak_gross_notional": 7127421813.530531,
+      "ledger_residual": 0.0004659891128540039,
+      "raw_sha256": "0c37faedc48ecc5e30ab8919279c4e81b38e364504ba6c17ebf59792164f7c9c",
+      "mc_p95": 50.315146269509995,
+      "breach60": [
+        22,
+        10,
+        3,
+        0
+      ],
+      "relative_balance_delta_pct": -3.1658736053015613,
+      "new_origin_baskets_and_pnl": {
+        "V5_EUR_H1_BULL20": [
+          18,
+          -8781446.540686123
+        ],
+        "V5_XAU_H2_RANGE_SWEEP": [
+          3,
+          23255.84797369249
+        ],
+        "V5_EUR_H1_BEAR20": [
+          11,
+          -508840.04431580036
+        ]
+      }
+    },
+    {
+      "cost": 2,
+      "balance": 270052198.2797614,
+      "dd": 35.62465350764802,
+      "margin": 49.621448610433724,
+      "pf": 1.7526496694464322,
+      "baskets": 2846,
+      "frequency": 15.899441340782124,
+      "growth_frequency": 12.493975903614459,
+      "fills": 68574,
+      "peak_positions": 1094,
+      "peak_gross_notional": 3447323966.861053,
+      "ledger_residual": -0.00011742115020751953,
+      "raw_sha256": "ad262f431d4b4a823c73448c7b36d1729010b4c41c9720712035d46861e19324",
+      "mc_p95": 56.16023270892783,
+      "breach60": [
+        80,
+        62,
+        26,
+        12
+      ],
+      "relative_balance_delta_pct": -7.788218882629616,
+      "new_origin_baskets_and_pnl": {
+        "V5_EUR_H1_BULL20": [
+          18,
+          -4018304.3899205877
+        ],
+        "V5_XAU_H2_RANGE_SWEEP": [
+          3,
+          -495.39671052065967
+        ],
+        "V5_EUR_H1_BEAR20": [
+          11,
+          -173203.97707892949
+        ]
+      }
+    }
+  ],
+  "common": {
+    "numeric_full_period_checks_pass": true,
+    "errors": 0,
+    "cashflows": 0,
+    "open_end": 0,
+    "quarantine": false,
+    "unresolved": 0
+  },
+  "seed_parity": {
+    "handoff": "2019-06-20T07:15:00Z",
+    "orders": 3482,
+    "equity_marks": 12416,
+    "exact_both": true,
+    "classification": "against archived CP17, not prospective seed certification"
+  },
+  "mc": {
+    "paths": 32000,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "type": "sampled-equity log-return moving-block bootstrap, not market-path reexecution"
+  },
+  "decision": "Full reference both costs lower than CP17; growth frequency below15; $10B not achieved; CP32 synthetic bear failures. No promotion. True tick, stopout, real broker capacity, causal seed and independent OOS still not certified.",
+  "protected": "No changes to CP17, Frozen V4/R3, main, VPS or LIVE."
+}
