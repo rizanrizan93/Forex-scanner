@@ -1,0 +1,33 @@
+{
+  "status": "ACTUAL_FULL_INDEX_B2_NATIVE_TERMINAL_EXACT_CP17_PARITY",
+  "runtime_artifact": 15607527632,
+  "reference": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "cutoff": "2026-11-13T03:00:00Z",
+  "initial": 100,
+  "continuous": true,
+  "cost": 2,
+  "exit": 0,
+  "receipt_sha256": "33cb20933c55a22e6a5bd94a6ee455369e56081f8bbba5c2d6719b26b12f8bff",
+  "raw_byte_equal": true,
+  "monthly_marks_exact": 179,
+  "gate_sidecar_sha256": "5f7439dbcfad983b61abaa57a49539f7f89ae161d801af36514caf1e017c940d",
+  "gate_exact_json_equal": true,
+  "balance": 292860841.6488881,
+  "dd": 35.57996389017945,
+  "margin": 49.621448610433724,
+  "baskets": 2814,
+  "requests": 68369,
+  "fills": 68215,
+  "peak": 1097,
+  "ledger_residual": 0.00014859437942504883,
+  "mc_worst_p95_reused": 55.72240045927755,
+  "new_mc_paths": 0,
+  "audit_sha256": "cb32a19eb25d6d55d0209f4f158bdce47ec5f94c9eebb5842b83701a457595a9",
+  "archive": {
+    "name": "RIZAN_CP33B_INDEX_B2_FULL_EVIDENCE_20261203.zip",
+    "bytes": 7652832,
+    "sha256": "6a33714209cff54b5d7913bd0b496521287559dc74eea7da30b476bba8e0eb93",
+    "verified_entries": 9
+  },
+  "decision": "INDEX_B2 full parity complete. Identical equity, no duplicate MC claim. INDEX_B1, TRACE_B1/B2 mandatory before locked CP33 financial ablation. No new candidate; growth frequency below15. No live or baseline changes."
+}
