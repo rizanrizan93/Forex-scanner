@@ -1,0 +1,31 @@
+{
+  "status": "ALL_THREE_CANONICAL_M1_FEEDS_EXACT",
+  "parent": "9814ba669b90afcaa6c6e1dfdbf420323e5bc6db",
+  "source_commit": "2005a2820ac2ab4b8b2c1bdcee91436f016187a3",
+  "source_sha256": "efceaf2f96a55d7843c60a00e37fa7c1348cd6fad2a49fda108ef70056747a03",
+  "pandas": "2.2.3",
+  "feed_hashes": {
+    "XAU": {
+      "rows": 5271503,
+      "sha256": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7"
+    },
+    "EUR": {
+      "rows": 5534545,
+      "sha256": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5"
+    },
+    "BTC": {
+      "rows": 4137300,
+      "sha256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    }
+  },
+  "total_rows": 14943348,
+  "exact_profile_and_seed": true,
+  "eur_tape_exact": true,
+  "xau_tape_mismatch": {
+    "found": "cafc705dbbd7b40b146166c1ee8cd5e885019654c8d36cebefadde68453f2627",
+    "expected": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e"
+  },
+  "macro_off_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "procedure": "Run EUR and XAU separately until ext file exists; concatenate each symbol numbered CSV parts and verify expected SHA-256 before use. Private data not pushed.",
+  "live_modified": false
+}
