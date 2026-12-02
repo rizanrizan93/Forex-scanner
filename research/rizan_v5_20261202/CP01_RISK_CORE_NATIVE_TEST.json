@@ -1,0 +1,31 @@
+{
+  "status": "PASS_ISOLATED_CSHARP_RISK_CORE",
+  "source": "c8525515524a03448d21ffbb0c521ef0e576199a",
+  "tests": "9150b0c82ffbd895e5983358dc2d20d5b0235467",
+  "ci_commit": "a899ac059e0ca394b3b69f292d486bdf34042773",
+  "run": 46829338336,
+  "job": 143282212126,
+  "observed_log": "PASS deterministic assertions=148950 randomized_account_states=50000 allowed=16487 denied=33513",
+  "config_defaults": {
+    "softDD": 0.2,
+    "defensiveDD": 0.3,
+    "freezeDD": 0.45,
+    "haltDD": 0.5,
+    "marginLimit": 0.5,
+    "openRiskLimit": 0.1,
+    "singleBasketLimit": 0.025,
+    "stressFactor": 1.5,
+    "minFreeMarginFraction": 0.2,
+    "maxSnapshotAgeSeconds": 5,
+    "maxPositions": 10
+  },
+  "limits": [
+    "Fixtures only, no replay or market risk calibration",
+    "Order authority and atomic reservations are not integrated; inputs must include existing and pending exposure",
+    "Linear scale must be converted to broker-normalized volume then independently rechecked; nonlinear tier margins not modeled",
+    "External durable checkpoint and reconciliation are required before any restart or trading",
+    "Thresholds are proposed, unoptimized"
+  ],
+  "next": "Audit baseline actual order concurrency; create broker volume planner and integrate admission before financial replay.",
+  "live_modified": false
+}
