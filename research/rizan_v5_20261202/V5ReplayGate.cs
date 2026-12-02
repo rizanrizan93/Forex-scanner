@@ -58,9 +58,10 @@ internal sealed class V5ReplayGate {
   return new(++revisions,new AccountSnapshot(at,a.Balance,a.Equity,a.Margin,risk,0,0,positions.Count,pending,pending==0,true,allProtected),
    positions.Select(x=>x.Id.ToString(System.Globalization.CultureInfo.InvariantCulture)).ToArray());
  }
+ double SymbolCap(string symbol,DateTime at)=>Environment.GetEnvironmentVariable("RESEARCH_V5_ADAPTIVE_CAPS")=="1"?AdaptiveGrowthBrain.V5Cap(symbol,at,growthConfig.SymbolStressCap):growthConfig.SymbolStressCap;
  double GrowthSize(BrokerView v,IReadOnlyList<Position> positions,SymbolsCollection symbols,string symbol,double desired,double step,double riskUnit,double costUnit,double feeFactor){
   var s=symbols.GetSymbol(symbol);
-  return GrowthEnvelope.Size(growthConfig,v.Account,authority.RiskState,new GrowthCapacityInput(symbol,desired,s.VolumeInUnitsMin,s.VolumeInUnitsMax,step,
+  return GrowthEnvelope.Size(growthConfig with{SymbolStressCap=SymbolCap(symbol,v.Account.At.UtcDateTime)},v.Account,authority.RiskState,new GrowthCapacityInput(symbol,desired,s.VolumeInUnitsMin,s.VolumeInUnitsMax,step,
    riskUnit,costUnit,s.Ask/s.Leverage,positions.Where(p=>p.SymbolName==symbol).Sum(p=>PositionRisk(p,symbols,feeFactor)),positions.Count(p=>p.SymbolName==symbol)));
  }
  // Sizing before durable intent creation. The existing native engine retains its
@@ -103,7 +104,7 @@ internal sealed class V5ReplayGate {
    decimal riskUnit=(decimal)(distance+Math.Max(0,s.Ask-s.Bid)+2*Math.Abs(slip)+2*Math.Abs(feeUnit));
    decimal capital=(decimal)Math.Min(a.Balance,a.Equity);
    if(capital<=0)return Deny("NO_CAPITAL");
-   double cap=seed?seedCap:growth?growthConfig.SymbolStressCap:.025;
+   double cap=seed?seedCap:growth?SymbolCap(symbol,at):.025;
    if(growth&&GrowthSize(View(now,a,positions,symbols,pending,feeFactor),positions,symbols,symbol,volume,s.VolumeInUnitsStep,(double)riskUnit,costUnit,feeFactor)<volume-1e-8)return Deny("GROWTH_ENVELOPE_CHANGED");
    decimal safeCapital=seed?capital-(decimal)(volume*costUnit):capital;
    if(safeCapital<=0)return Deny("NO_POST_COST_CAPITAL");
