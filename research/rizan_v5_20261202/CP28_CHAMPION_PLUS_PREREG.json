@@ -1,0 +1,12 @@
+{
+  "status": "SECOND_STAGE_RESEARCH_PREREGISTERED_BEFORE_EXECUTION",
+  "parent": "652853459ad145bfa047866c09560ec1152681c2",
+  "motivation": "ROUTER_ONLY first valid cost1 diagnostic suppresses productive original swing signals (155 baskets); preserve incumbent router and test incremental opportunities, not overwrite incumbent.",
+  "policy": "Legacy router remains champion, optional added XAU bear/range/recovery families use causal scoring; candidates may only augment noncolliding times. No replacement at a champion timestamp. Original XAU main tape retains precedence. Additional EUR candidates use the original EUR native contract at explicit reduced requested risk via AsiaExtra=true; prior mature virtual-state snapshot, strict previous-time use, no assumption of original EUR filter parity. Use same shadow maturity and regime constraints; distinct EUR IDs and audit-only origin mapping.",
+  "new_EUR_hypotheses": [
+    "H1 trend breakout bull/bear, 20-bar high/low, ATR distance clamped to incumbent EUR range",
+    "H1 range liquidity sweep in completed range regime"
+  ],
+  "selection": "Evaluate champion-plus XAU only, then XAU+EUR, costs1/2 on 2020 training; same gates. If no qualifying candidate, no promotion. Second-stage development uses already seen history; distinct later temporal validation and independent OOS remain required.",
+  "limits": "No exact Bear R3 integration; no unverified changes to BTC sell contract; no risk increase or artificial position limit. Shadow models approximate native basket. Candidate claims require actual native fills."
+}
