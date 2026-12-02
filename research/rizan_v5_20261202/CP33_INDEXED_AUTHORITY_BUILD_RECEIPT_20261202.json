@@ -1,0 +1,27 @@
+{
+  "status": "CP33_ENGINEERING_INDEXED_AUTHORITY_NATIVE_FIXTURE_PARITY_ONLY",
+  "source": "6650e446c149faf7b6ba528e6585df0f380acbf6",
+  "pinned_cp17": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "failed_build": {
+    "run": 46888713319,
+    "job": 143486660070,
+    "error": "CS0136 fixture variable second shadowing",
+    "fixed_by": "6650e446c149faf7b6ba528e6585df0f380acbf6"
+  },
+  "success": {
+    "run": 46888899844,
+    "job": 143487322389,
+    "artifact": 15607527632,
+    "bytes": 33781646,
+    "zip_sha256": "7dda16392e27de1cf342a1210b513862be4cd213425481d589e231851ae0dd2a",
+    "manifest_ok": 187,
+    "fixture_cases": 20000,
+    "assertions": 140021,
+    "reference_reserve_ms": 1241.543,
+    "indexed_reserve_ms": 58.29,
+    "microbenchmark_speedup": 21.29941670955567,
+    "legacy_and_native_selftests": "PASS"
+  },
+  "classification": "O(1) single-unresolved reservation index instead of scanning retained order journal. Test original and patched C# classes on identical sequential reservation, rejection, unknown, fill, duplicate and reconciliation cycles; journal and risk state parity checked. Existing concurrency fixtures pass. Timing measured only Reserve function, not full native replay. No policy or source strategy change. Actual financial parity, restart durability and broker verification still required.",
+  "next": "Keep isolated from telemetry arm; use only after fresh pinned control parity and matched bounded/full receipts. No production promotion."
+}
