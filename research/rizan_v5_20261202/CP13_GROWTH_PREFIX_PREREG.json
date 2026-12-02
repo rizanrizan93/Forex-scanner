@@ -1,0 +1,28 @@
+{
+  "classification": "causality diagnostic, not OOS or promotion",
+  "runtime_artifact": 15583788317,
+  "profile": "BALANCED40",
+  "initial": 1000000,
+  "physical_cutoff_exclusive": "2020-07-01T00:00:00Z",
+  "control": "2020 full training receipt, same build/profile/cost",
+  "costs": [
+    1,
+    2
+  ],
+  "prefix_hashes": {
+    "XAU": {
+      "rows": 882315,
+      "sha256": "bab4e8f9183dee59290f07de34ff3a4c12b973166867c96d5207e762d0f7865a"
+    },
+    "EUR": {
+      "rows": 930565,
+      "sha256": "79e1edce157bfdf104117836ed7c16a029277eff7fd8d3e487f79d3640f26497"
+    },
+    "BTC": {
+      "rows": 787680,
+      "sha256": "c1af7fdf6ec49eacd2339de3fc4a7ae63fc002b88854c462e3ae1c70883186fe"
+    },
+    "profile": "86254cba0549eabdf7f9e69070ec48a2a7640898845b92d110914782478e9ff5"
+  },
+  "test": "Exact ordered fully closed orders and sampled equity rows strictly earlier than actual prefix cutoff; exclude only explicit terminal closes at cutoff, disclose counts; no reuse of future signal tapes. This tests fixed parameter execution, not parameter selection."
+}
