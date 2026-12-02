@@ -1,0 +1,78 @@
+{
+  "status": "FOUR_ACTUAL_NATIVE_SYNTHETIC_PRICE_PATH_CASES_COMPLETE",
+  "source_commit": "d803d7b87662d1ec3ae39fe8e163d404a7ae20a4",
+  "source_sha256": "3aee5195b6ed52ee7a28f0a013199fbd0a722a5ce83ebab8fba58582bfa93210",
+  "runtime": 15560005853,
+  "raw_receipt_index_sha256": "6ac1afca3b70f2c99f7cfc3b97749e1452aad03c1207690a9c9364387d6bd4ad",
+  "inputs": {
+    "XAU": {
+      "rows": 706919,
+      "sha256": "95b7dbb664acd9244305720b4e7c2a7da31b245a0cff6cb817dbec805234049b"
+    },
+    "EUR": {
+      "rows": 744745,
+      "sha256": "cb1eff08f8093d01fac3e21f3833038817a16b8e13659dea725443d514e6e8ae"
+    },
+    "BTC": {
+      "rows": 1052640,
+      "sha256": "49e2a3f233dbb5ee8f36d920cddd7d24d8570c9748a93167c16769e7970322ee"
+    }
+  },
+  "profile": "P0 all-asset growth-only .65 scaling with year and endYear 2020; mode drawdown/persistent; 2019 warmup; initial 5000, no seed or deposits; entry margin .42; leverage 200",
+  "results": [
+    {
+      "mode": "drawdown",
+      "cost": 1,
+      "balance": 7529.346198934882,
+      "dd": 24.65691019624441,
+      "margin": 38.612000479321914,
+      "baskets": 14,
+      "pf": 1.540784831895112,
+      "sha256": "a2af68bb36e3caa5f752749a2f3d6989eb8ff9924d923030365fbe5239b518fb"
+    },
+    {
+      "mode": "drawdown",
+      "cost": 2,
+      "balance": 6772.939979186496,
+      "dd": 26.07655481762651,
+      "margin": 38.69423649838233,
+      "baskets": 14,
+      "pf": 1.3699549849030668,
+      "sha256": "b903d5ce6da99f4d7be75c6bc7e3fbb24e6b41f8943f95576a6ecaade8a96013"
+    },
+    {
+      "mode": "persistent",
+      "cost": 1,
+      "balance": 6884.576721842447,
+      "dd": 24.660044829388784,
+      "margin": 38.57398081627076,
+      "baskets": 18,
+      "pf": 1.374807854060826,
+      "sha256": "6ceabf512a16d7635e8cac440eca80fd57152cd19293810cae4d24ec903b206d"
+    },
+    {
+      "mode": "persistent",
+      "cost": 2,
+      "balance": 6114.738686208066,
+      "dd": 26.06652838037984,
+      "margin": 38.674047931579985,
+      "baskets": 18,
+      "pf": 1.2164740455478678,
+      "sha256": "6c14da44a8faf5756df49dd431e7aa39928e12a5c0020ee9edd46871b02be642"
+    }
+  ],
+  "terminal": {
+    "cutoff": "2020-12-31T21:59:00Z",
+    "all_errors": 0,
+    "all_open": 0
+  },
+  "limitations": [
+    "One deterministic transformed M1 stress path, not 2020 historical performance or 2027 prediction",
+    "2019 unchanged warmup, no seed or V4 shared-wallet integration",
+    "Small sample 14-18 baskets; cannot certify robustness or market-path Monte Carlo distribution",
+    "Artificial scenario generator uses full source-day close to create exogenous prices, not a trade feature",
+    "Broker capacity, true ticks and stopout not certified"
+  ],
+  "decision": "Positive on this one scenario at both costs; retain research challenger, no promotion.",
+  "live_modified": false
+}
