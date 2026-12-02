@@ -1,0 +1,55 @@
+{
+  "status": "NATIVE_R3_GATE_PARITY_AND_PERSISTENT_PAIRED_REPRODUCTION_COMPLETE",
+  "parent": "7f2916f0bcd7437f24e31d5866903a14d143f2d8",
+  "parity_source": "444c78d95b63c5d6fcdb4515d4605d63f5166189",
+  "native_gate_parity": {
+    "XAU": 3874,
+    "EUR": 3895,
+    "BTC": 2873,
+    "total_flags": 31926,
+    "mismatches": 0,
+    "receipt_sha256": "4971e77a869b34c3ae6d988a5204dbe655a5f90e3163eea01ae800d3ae9c86f2"
+  },
+  "native_cases_cumulative": 15,
+  "new_mc_paths": 240000,
+  "persistent": {
+    "initial": 5000,
+    "period": "2019–2026-11-13",
+    "B1": {
+      "balance": 18107.148531193816,
+      "dd": 32.56072302852291,
+      "margin": 20.221101382113392,
+      "pf": 2.112138301735149,
+      "baskets": 37,
+      "mc_p95": [
+        49.869497168048525,
+        41.51632403338842,
+        38.61308995407593,
+        35.66572202709107
+      ],
+      "sha256": "698029068648b076de5d13f042ea195470ad3bae6db666f74064121f62625fb3"
+    },
+    "B2": {
+      "balance": 12970.398506161808,
+      "dd": 34.12365923276856,
+      "margin": 20.326721350538037,
+      "pf": 1.7248238580017932,
+      "baskets": 37,
+      "mc_p95": [
+        55.13168912904081,
+        45.08829897253698,
+        42.90775144082393,
+        39.203191766766125
+      ],
+      "sha256": "982073ba2d320f90b889d627ff1027088e7404331069f5429a2676a529a742a6"
+    }
+  },
+  "mc_full_receipt_sha256": "27bc6b52bd8d0c0f516f368faecae00ac730801c21b81329f8b10f9822d56c8b",
+  "mc_script_sha256": "3c24608e049c83914c6039cfbd43794c458980cc3f64bf09edd87a0692e44581",
+  "limits": [
+    "persistent remains sparse, only 37 filled baskets",
+    "parity confirms flags, not trading robustness or future profitability",
+    "equity MC not new market path execution"
+  ],
+  "live_modified": false
+}
