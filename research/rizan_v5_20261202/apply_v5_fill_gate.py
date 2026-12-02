@@ -3,7 +3,7 @@ from pathlib import Path
 import sys,shutil
 d=Path(sys.argv[1])/'native_replay'
 src=Path(__file__).resolve().parent
-for name in ('PortfolioRiskGovernor.cs','BrokerCapacityPlanner.cs','OrderAuthority.cs','V5ReplayGate.cs'):
+for name in ('PortfolioRiskGovernor.cs','BrokerCapacityPlanner.cs','OrderAuthority.cs','GrowthEnvelope.cs','V5ReplayGate.cs'):
  shutil.copy2(src/name,d/name)
 p=d/'ApiStubs.cs'
 def edit(a,b):
@@ -12,10 +12,10 @@ def edit(a,b):
  p.write_text(s.replace(a,b))
 edit('public int Requests,Closes;', 'internal readonly V5ReplayGate? V5Gate=V5ReplayGate.Enabled?new V5ReplayGate():null;public int Requests,Closes;')
 edit('  Requests++;BeforeMarketFill?.Invoke();', '''  double v5SeedStop=double.NaN;
-  if(V5Gate!=null&&label.StartsWith("RZSEED|",StringComparison.Ordinal)){
+  if(V5Gate!=null&&(label.StartsWith("RZSEED|",StringComparison.Ordinal)||(V5ReplayGate.GrowthEnabled&&symbol!="BTCUSD"))){
    var before=Symbols.GetSymbol(symbol);int d=side==TradeType.Buy?1:-1;
    double beforeSlip=(symbol=="BTCUSD"?before.Bid*.0001:symbol=="XAUUSD"?.05:.00001)*FeeFactor;
-   v5SeedStop=(d>0?before.Ask:before.Bid)+d*beforeSlip-d*sl*before.PipSize;
+   v5SeedStop=(d>0?before.Ask:before.Bid)+(label.StartsWith("RZSEED|",StringComparison.Ordinal)?d*beforeSlip:0)-d*sl*before.PipSize;
   }
   Requests++;BeforeMarketFill?.Invoke();''')
 edit('  var pos=new Position{EntryTime=Server.TimeInUtc,Id=Requests,', '  string? v5Id=null;if(V5Gate!=null){v5Id=Requests.ToString(System.Globalization.CultureInfo.InvariantCulture);Mark();if(!V5Gate.Admit(v5Id,Server.TimeInUtc,Account,Positions,Symbols,PendingOrders.Count,side,symbol,volume,sl,slip,feeUnit,actualVolume,FeeFactor,label,v5SeedStop,out var approvedVolume))return new(){IsSuccessful=false,Error="V5_ADMISSION_DENIED"};actualVolume=approvedVolume;LastVolume=approvedVolume;}\n  var pos=new Position{EntryTime=Server.TimeInUtc,Id=Requests,')
@@ -26,3 +26,47 @@ p=d/'Replay.cs'
 edit('var result=engine.Run();AdaptiveGrowthBrain.Finish();','var result=engine.Run();AdaptiveGrowthBrain.Finish();if(V5ReplayGate.Enabled)File.WriteAllText(args[2]+".v5_gate.json",JsonSerializer.Serialize(engine.V5Audit()));')
 edit(' public object? Summary;', ' public object? Summary;\n public object? V5Audit()=>host.V5Gate?.Audit();')
 print("V5_NATIVE_REJECT_ONLY_PATCH_APPLIED")
+
+# Research-only integration at the incumbent's pre-intent quantity sizing.
+p=d.parent/'source'/'PortfolioHost.cs'
+edit('        if(lo<requested)PortfolioBudgetBlocks++;\n        return lo;', '''#if REPLAY
+        if(V5Gate!=null&&V5ReplayGate.GrowthEnabled&&lo>0){
+            Mark();
+            double approved=V5Gate.Preflight(Server.TimeInUtc,Account,Positions,Symbols,PendingOrders.Count,caller.Instrument,lo*childUnits,childUnits,perChildRisk/childUnits,FeeFactor);
+            lo=Math.Min(lo,(int)Math.Floor(approved/childUnits+1e-8));
+        }
+#endif
+        if(lo<requested)PortfolioBudgetBlocks++;
+        return lo;''')
+edit('        units=lo*sym.VolumeInUnitsStep;\n        return Math.Max(0,units);', '''        units=lo*sym.VolumeInUnitsStep;
+#if REPLAY
+        if(V5Gate!=null&&V5ReplayGate.GrowthEnabled&&units>0){
+            Mark();units=V5Gate.Preflight(Server.TimeInUtc,Account,Positions,Symbols,PendingOrders.Count,"BTCUSD",units,sym.VolumeInUnitsStep,value*(distance+price*.0012),FeeFactor);
+        }
+#endif
+        return Math.Max(0,units);''')
+# The stub can prove V5_ADMISSION_DENIED before creation of a position.
+# ONLY the simulator may interpret this specific locally generated response as
+# a definite no-fill. All real/unknown broker errors retain quarantine behavior.
+for leg in ('xau','eur'):
+ p=d.parent/'source'/leg/'RizanRobot.cs'
+ edit('        if(!trade.IsSuccessful||trade.Position==null){Quarantine("BATCH_ORDER_RESULT_UNCERTAIN_OR_REJECTED:"+trade.Error);return;}','''#if REPLAY
+        if(V5ReplayGate.GrowthEnabled&&!trade.IsSuccessful&&trade.Position==null&&trade.Error=="V5_ADMISSION_DENIED"){
+            ClearPending();CancelQueue();_status="V5_SIMULATOR_DEFINITE_DENIAL";Changed();Persist();return;
+        }
+#endif
+        if(!trade.IsSuccessful||trade.Position==null){Quarantine("BATCH_ORDER_RESULT_UNCERTAIN_OR_REJECTED:"+trade.Error);return;}''')
+p=d.parent/'source'/'BtcEngine.cs'
+edit('        if(!result.IsSuccessful||result.Position==null){state.Fault=true;throw new Exception("BTC_ORDER_NOT_CONFIRMED");}', '''#if REPLAY
+        if(V5ReplayGate.GrowthEnabled&&!result.IsSuccessful&&result.Position==null&&result.Error=="V5_ADMISSION_DENIED"){
+            state.Sending=false;state.BatchActive=false;state.BatchRemaining=0;Save();return true;
+        }
+#endif
+        if(!result.IsSuccessful||result.Position==null){state.Fault=true;throw new Exception("BTC_ORDER_NOT_CONFIRMED");}''')
+edit('        if(!result.IsSuccessful||result.Position==null){state.Fault=true;Save();throw new InvalidOperationException("BTC_BATCH_ORDER_UNCONFIRMED");}', '''#if REPLAY
+        if(V5ReplayGate.GrowthEnabled&&!result.IsSuccessful&&result.Position==null&&result.Error=="V5_ADMISSION_DENIED"){
+            state.Sending=false;CancelResearchQueue();Save();return;
+        }
+#endif
+        if(!result.IsSuccessful||result.Position==null){state.Fault=true;Save();throw new InvalidOperationException("BTC_BATCH_ORDER_UNCONFIRMED");}''')
+print("V5_NATIVE_GROWTH_PREFLIGHT_PATCH_APPLIED")
