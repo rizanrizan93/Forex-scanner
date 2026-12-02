@@ -1,0 +1,61 @@
+{
+  "status": "FOUR_ADDITIONAL_NATIVE_PAIRED_CASES_COMPLETE",
+  "runtime": 15560005853,
+  "initial": 5000,
+  "period": "2019-2026-11-13",
+  "multiplier": 0.65,
+  "index_sha256": "ca7f669792bd2d0a68e91241a727af9127f00b3951b694d016618ec5c07cbd13",
+  "results": [
+    {
+      "mode": "early",
+      "assets": "XB",
+      "cost": 1,
+      "balance": 25319.696500999577,
+      "dd": 36.19116994736659,
+      "margin": 22.79769679625341,
+      "pf": 1.6203085311734888,
+      "baskets": 63,
+      "mc_p95": 59.24944306232488,
+      "sha256": "e1363c81c931bed89b2e94a6fd430e14f0052b662372f3fe1d08b2b1811ab96d"
+    },
+    {
+      "mode": "early",
+      "assets": "XB",
+      "cost": 2,
+      "balance": 18067.03071005073,
+      "dd": 36.853887958210436,
+      "margin": 22.87472065372904,
+      "pf": 1.4681728648692391,
+      "baskets": 63,
+      "mc_p95": 63.98417899275242,
+      "sha256": "46a75b253f66d1b76568e740f1131e13e311c2c7c64c342219087015474461fe"
+    },
+    {
+      "mode": "persistent",
+      "assets": "ALL",
+      "cost": 1,
+      "balance": 41480.46212808213,
+      "dd": 32.43468674671054,
+      "margin": 45.98630678652994,
+      "pf": 2.201368986284892,
+      "baskets": 68,
+      "mc_p95": 51.62220756718968,
+      "sha256": "c301128dcff75fd8efa3777f3aaab1ea96e45e0ca6854533af743303b62429cf"
+    },
+    {
+      "mode": "persistent",
+      "assets": "ALL",
+      "cost": 2,
+      "balance": 26637.67798314156,
+      "dd": 35.06478015346393,
+      "margin": 46.0454454576207,
+      "pf": 1.837715345805304,
+      "baskets": 68,
+      "mc_p95": 58.048920888106124,
+      "sha256": "9125bcb2ed0876f09eb3667dcc7bb169565aa6337313c525ab90b25a5e361911"
+    }
+  ],
+  "mc_paths": 64000,
+  "decision": "Persistent all-asset .65 passes isolated historical paired DD and MC gates; 68 baskets vs prior XB 37, 31 EUR entries. Keep as standalone research challenger, no integrated promotion. Early cost2 fails MC.",
+  "live_modified": false
+}
