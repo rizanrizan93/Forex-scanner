@@ -1,0 +1,11 @@
+{
+  "status": "INVALID_ACTIVE_EVIDENCE_WIRING_NOT_PROMOTED",
+  "runtime": 15595849871,
+  "reason": "V3 patch has two Build() guards. CP29/30 opened the first, but second if(!Enabled)return before BuildOne still skipped daily evidence when GrowthBrain old admission disabled.",
+  "observed": {
+    "CP29": "Both prospective bounded receipts equal financial control; 315/230 observations all Ready=false, no growth_brain_daily.json, no handoff. Not a valid active readiness test.",
+    "CP30": "Both cap receipts byte-identical to CP19 corrected control, no daily evidence file; not a valid active risk allocation test."
+  },
+  "valid_controls": "The CP29 control receipts are actual bounded controls; retain hashes and MC. CP28 champion-rebuilt financial tests and current CP31 full reference use both flags OFF and are unaffected.",
+  "fix": "Patch second guard to allow read-only evidence BuildOne whenever phase gate or adaptive caps enabled. Repeat both active cost arms; require daily feature file and non-neutral evidence coverage audit before interpretation."
+}
