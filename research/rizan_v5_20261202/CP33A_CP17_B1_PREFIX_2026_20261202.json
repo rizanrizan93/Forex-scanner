@@ -1,0 +1,38 @@
+{
+  "status": "ACTUAL_CP17_B1_PREFIX_THROUGH_2025_NOT_TERMINAL",
+  "parent": "1efcd2c25738d38fb01289c2739659a29283062c",
+  "runtime": 15585443711,
+  "initial": 100,
+  "cost": 1,
+  "cutoff_requested": "2026-11-13T03:00:00Z",
+  "monthly_marks": 170,
+  "latest": {
+    "at": "2026-02-03",
+    "balance": 406505637.5405563,
+    "requests": 115573,
+    "positions": 0,
+    "ack": 0
+  },
+  "annual_ending_2012_2025": [
+    2371.9069999998687,
+    27574.8489999946,
+    214121.08949997835,
+    579729.1599999527,
+    833773.4639999184,
+    975214.2139998944,
+    1087345.5639998484,
+    1634997.8336779836,
+    5611060.295043093,
+    12144892.183945427,
+    34033351.93983028,
+    86496242.64079921,
+    208514841.55468962,
+    412719133.39597183
+  ],
+  "annual_values_definition": "First monthly marks in following calendar year; not verified terminal annual ledger yet.",
+  "prefix_log_sha256": "10067336cb67060eac8a544fed1e75d16722d0e3596f96891823cf34e4321dcc",
+  "prefix_log_bytes": 19405,
+  "terminal_receipt": false,
+  "new_mc_paths": 0,
+  "classification": "Actual in-session nonterminal replay. Snapshot is not serialized simulator state. No new candidate."
+}
