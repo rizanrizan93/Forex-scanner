@@ -1,0 +1,24 @@
+{
+  "status": "RESEARCH_CHECKPOINT_NOT_PROMOTED",
+  "terminal_native": "a07723e62c0246916fa05546c2abfc57dbfbd04a",
+  "terminal_mc": "7fa547eb99d0372fee5079ab4b4ae6f563321c29",
+  "package": {
+    "name": "RIZAN_ADAPTIVE_BEAR_P0_P4_CHECKPOINT_20261202.zip",
+    "bytes": 127963557,
+    "sha256": "c66e695a4fd660e1a5e248be2a40b340025759add7ef83fbe9f3ab6e37e801f6",
+    "entries": 136,
+    "zip_integrity": "testzip pass",
+    "location": "delivered in chat; binary not uploaded to GitHub; raw private market feeds excluded"
+  },
+  "completed_native_cases": 17,
+  "new_mc_paths": 272000,
+  "remaining": [
+    "ALL cost2, early bear expansion serial native",
+    "fresh matched off-mode control, integrated cost2, individual integrated drawdown/persistent arms",
+    "complete adaptive selection across incumbent modules",
+    "independent OOS, actual native execution-path stress, full restart state and capacity validation"
+  ],
+  "frozen_v4_unchanged": true,
+  "live_unchanged": true,
+  "promotion": false
+}
