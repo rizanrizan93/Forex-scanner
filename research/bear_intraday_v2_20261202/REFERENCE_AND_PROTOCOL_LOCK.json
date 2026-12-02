@@ -1,0 +1,41 @@
+{
+  "status": "REFERENCE_AUDIT_AND_PREREGISTERED_RESEARCH",
+  "frozen_v4": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "parent": "410296422038a16ddde9845d482a527a6edbb1d2",
+  "source_references": [
+    {
+      "commit": "64f4b0a992ec99d2c441b7e804a39bff5e2e3e34",
+      "path": "research/phase10m_10512_permanent_freeze/signal_generators.py",
+      "sha": "2882a076736936c130929acade7ec1f2ac99a2d0",
+      "patterns": [
+        "sweep",
+        "failed_break",
+        "relative_reclaim"
+      ]
+    },
+    {
+      "checkpoint": "410296422038a16ddde9845d482a527a6edbb1d2",
+      "findings": "Prior H4/D1 swing and trailing short arms all lose at doubled costs; $100 no fills."
+    }
+  ],
+  "plan": {
+    "regime": "completed D1 persistent bearish plus optional H4 direction",
+    "execution": "M15/M30 short entry; next available quote at bar close only; stop and target tested on M1",
+    "families": [
+      "liquidity sweep rejection",
+      "bearish displacement/FVG retest",
+      "breakdown/retest",
+      "lower-high rejection"
+    ],
+    "contracts": "ATR and structural invalidation, paired 1x/2x cost",
+    "admission": "monthly selection using prior settled paired trades, no future outcomes",
+    "validation": [
+      "raw and settlement prefix",
+      "standalone native C# continuous shared wallet",
+      "MC sampled equity, cost2",
+      "only integrate after edge and risk gate"
+    ],
+    "no_live_changes": true
+  },
+  "note": "Research protocol, not a result. No claim that future bear regimes are predictable."
+}
