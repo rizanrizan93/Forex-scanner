@@ -1,0 +1,38 @@
+{
+  "status": "ACTUAL_CP17_B2_PREFIX_THROUGH_2025_NOT_TERMINAL",
+  "parent": "8c658cb0b342fbebccd68ec3f201d0f4c99b0f34",
+  "runtime": 15585443711,
+  "initial": 100,
+  "cost": 2,
+  "cutoff_requested": "2026-11-13T03:00:00Z",
+  "monthly_marks": 171,
+  "latest": {
+    "at": "2026-03-02",
+    "balance": 140826823.89757186,
+    "requests": 51463,
+    "positions": 0,
+    "ack": 0
+  },
+  "annual_ending_2012_2025": [
+    778.3055000001145,
+    5568.666000001715,
+    28003.002000006854,
+    233614.4430000591,
+    421831.7780001476,
+    513843.5960002073,
+    572333.1960002903,
+    731006.4131235094,
+    2120871.6507152314,
+    3894287.8341088104,
+    10298253.63427735,
+    20559383.692926865,
+    57444177.155899115,
+    136360374.98547155
+  ],
+  "annual_values_definition": "First monthly marks in following calendar year; not terminal annual ledger yet.",
+  "prefix_log_sha256": "053628e63d79663a3aa75680fa2107615188bf2d6f134e02f50013ab4412d23f",
+  "prefix_log_bytes": 19472,
+  "terminal_receipt": false,
+  "new_mc_paths": 0,
+  "classification": "Nonterminal actual in-session replay; not serialized simulator state."
+}
