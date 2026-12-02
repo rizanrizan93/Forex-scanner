@@ -4,10 +4,11 @@ namespace Rizan.V5;
 // units and order step are native broker units. No future or historical selection input.
 // This is a flat incremental margin pilot, not broker certification.
 public sealed record GrowthSlotConfig(int XauSlots=4,int EurSlots=4,int BtcSlots=2,
- double SymbolStressCap=.025,double PortfolioStressCap=.10,double MarginCap=.50,double Stress=1.5){
+ double SymbolStressCap=.025,double PortfolioStressCap=.10,double MarginCap=.50,double Stress=1.5,bool UncappedPositions=false,int? BrokerMaxPositions=null){
+ public int? PositionLimit=>UncappedPositions?BrokerMaxPositions:Math.Min(10,BrokerMaxPositions??10);
  public int Slots(string s)=>s=="XAUUSD"?XauSlots:s=="EURUSD"?EurSlots:s=="BTCUSD"?BtcSlots:0;
  public void Validate(){
-  if(XauSlots<1||EurSlots<1||BtcSlots<1||(long)XauSlots+EurSlots+BtcSlots>10||
+  if((!UncappedPositions&&(XauSlots<1||EurSlots<1||BtcSlots<1||(long)XauSlots+EurSlots+BtcSlots>10))||(BrokerMaxPositions.HasValue&&BrokerMaxPositions.Value<1)||
      !double.IsFinite(SymbolStressCap)||!double.IsFinite(PortfolioStressCap)||!double.IsFinite(MarginCap)||!double.IsFinite(Stress)||
      SymbolStressCap<=0||SymbolStressCap>PortfolioStressCap||PortfolioStressCap>.10||MarginCap<=0||MarginCap>.50||Stress<1)
    throw new ArgumentException("INVALID_GROWTH_CONFIG");
@@ -26,7 +27,8 @@ public static class GrowthEnvelope {
      !V(r.DesiredUnits)||!V(r.MinUnits)||!V(r.MaxUnits)||!V(r.Step)||!V(r.RiskPerUnit)||!V(r.EntryCostPerUnit)||
      !V(r.MarginPerUnit)||!V(r.SymbolOpenRisk)||r.SymbolOpenRisk>a.OpenRisk+1e-8||r.MinUnits<=0||r.MaxUnits<r.MinUnits||
      r.Step<=0||r.RiskPerUnit<=0||r.MarginPerUnit<=0||a.Positions<0||a.ReservedPositions<0||r.SymbolPositions<0||
-     r.SymbolPositions>a.Positions||(long)a.Positions+a.ReservedPositions>=10||r.SymbolPositions>=cfg.Slots(r.Symbol))return 0;
+     r.SymbolPositions>a.Positions||cfg.Slots(r.Symbol)==0||
+     (cfg.PositionLimit.HasValue&&(long)a.Positions+a.ReservedPositions>=cfg.PositionLimit.Value)||(!cfg.UncappedPositions&&r.SymbolPositions>=cfg.Slots(r.Symbol)))return 0;
   double dd=Math.Max(state.Drawdown,state.Peak>0?Math.Max(0,1-a.Equity/state.Peak):0);
   if(dd>=.45)return 0;
   double scale=Scale(dd);
