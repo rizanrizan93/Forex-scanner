@@ -1,0 +1,15 @@
+{
+  "status": "PREREGISTERED_FIXED_POLICY_CAUSALITY_TEST",
+  "parent": "b26b26c31191f00f82faf84cc04d10ee83fc741b",
+  "profile": "UNCAPPED40",
+  "arm": "ADAPTIVE",
+  "runtime": 15585443711,
+  "initial": 1000000,
+  "costs": [
+    1,
+    2
+  ],
+  "cutoff_exclusive": "2020-07-01",
+  "test": "Rebuild all three physical feeds, same warmup and profile, no cached full signal tape. Compare all strictly pre-terminal orders/equity rows and GrowthBrain admission rows, plus daily features known before cutoff. Identify any forced terminal closures. No strategy selection or future OOS claim.",
+  "next": "Only if exact parity, keep existing GrowthBrain as causality-tested bounded module; it remains nonpromoted due performance/frequency."
+}
