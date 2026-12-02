@@ -13,6 +13,18 @@ using E=Rizan.Portfolio.Eur;
 static class NativeBearAdmission {
  public static string Mode=>Environment.GetEnvironmentVariable("RESEARCH_NATIVE_BEAR")??"off";
  public static bool Enabled=>Mode!="off";
+ // Independent portfolio-size diagnostic only. No deposits or balance resets.
+ public static double Initial {
+  get {
+   string v=Environment.GetEnvironmentVariable("RESEARCH_BEAR_INITIAL")??"100";
+   if(v=="100")return 100;
+   if(!Enabled)throw new Exception("NONDEFAULT_INITIAL_REQUIRES_BEAR_RESEARCH");
+   return v switch{"5000"=>5000,"100000"=>100000,_=>throw new Exception("INVALID_BEAR_INITIAL")};
+  }
+ }
+ public static string Assets=>Environment.GetEnvironmentVariable("RESEARCH_BEAR_ASSETS")??"ALL";
+ static bool Asset(string symbol)=>Assets=="ALL"||Assets=="XB"&&symbol!="EURUSD";
+
  public sealed record Daily(DateTime DayUtc,double High,double Close,int Count);
  public sealed record Decision(DateTime AvailableUtc,bool Early,bool Persistent,bool Drawdown);
  public static List<Daily> Aggregate(IEnumerable<Row> rows){
@@ -49,12 +61,13 @@ static class NativeBearAdmission {
  }
  public static (Tape Xau,Tape Eur,Dictionary<DateTime,BtcSignal> Btc) Filter(Data xd,Data ed,Data bd,Tape xt,Tape et,Dictionary<DateTime,BtcSignal> bt,string output){
   if(!Enabled)return(xt,et,bt);
+  if(Assets!="ALL"&&Assets!="XB")throw new Exception("INVALID_BEAR_ASSETS");
   if(Mode!="sell"&&Mode!="early"&&Mode!="persistent"&&Mode!="drawdown")throw new Exception("INVALID_NATIVE_BEAR_MODE");
   var x=Build(Aggregate(xd.Rows));var e=Build(Aggregate(ed.Rows));var b=Build(Aggregate(bd.Rows));
-  var nx=xt.Signals.Where(p=>((X.Signal)p.Value.Signal).Side<0&&Allowed(x,p.Key)).ToDictionary(p=>p.Key,p=>p.Value);
-  var ne=et.Signals.Where(p=>((E.Signal)p.Value.Signal).Side<0&&Allowed(e,p.Key)).ToDictionary(p=>p.Key,p=>p.Value);
-  var nb=bt.Where(p=>p.Value.Side<0&&Allowed(b,p.Key)).ToDictionary(p=>p.Key,p=>p.Value);
-  File.WriteAllText(output+".bear_gate.json",JsonSerializer.Serialize(new{Mode,XauDays=x,EurDays=e,BtcDays=b,XauSignals=nx.Keys.OrderBy(k=>k),EurSignals=ne.Keys.OrderBy(k=>k),BtcSignals=nb.Keys.OrderBy(k=>k),InputSignals=new{Xau=xt.Signals.Count,Eur=et.Signals.Count,Btc=bt.Count},OutputSignals=new{Xau=nx.Count,Eur=ne.Count,Btc=nb.Count}}));
+  var nx=xt.Signals.Where(p=>Asset("XAUUSD")&&((X.Signal)p.Value.Signal).Side<0&&Allowed(x,p.Key)).ToDictionary(p=>p.Key,p=>p.Value);
+  var ne=et.Signals.Where(p=>Asset("EURUSD")&&((E.Signal)p.Value.Signal).Side<0&&Allowed(e,p.Key)).ToDictionary(p=>p.Key,p=>p.Value);
+  var nb=bt.Where(p=>Asset("BTCUSD")&&p.Value.Side<0&&Allowed(b,p.Key)).ToDictionary(p=>p.Key,p=>p.Value);
+  File.WriteAllText(output+".bear_gate.json",JsonSerializer.Serialize(new{Mode,Initial,Assets,XauDays=x,EurDays=e,BtcDays=b,XauSignals=nx.Keys.OrderBy(k=>k),EurSignals=ne.Keys.OrderBy(k=>k),BtcSignals=nb.Keys.OrderBy(k=>k),InputSignals=new{Xau=xt.Signals.Count,Eur=et.Signals.Count,Btc=bt.Count},OutputSignals=new{Xau=nx.Count,Eur=ne.Count,Btc=nb.Count}}));
   Console.WriteLine($"BEAR_NATIVE_GATE {Mode} XAU={nx.Count} EUR={ne.Count} BTC={nb.Count}");
   return(new Tape(nx,xt.Confirmations),new Tape(ne,et.Confirmations),nb);
  }
