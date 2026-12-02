@@ -46,3 +46,10 @@ public static class GrowthEnvelope {
   return volume+1e-10>=r.MinUnits&&Fits(lo)?Math.Min(volume,r.DesiredUnits):0;
  }
 }
+
+public static class DiagnosticWallet {
+ // Strictly separate from continuous historical wallet. Only the preregistered
+ // isolated growth diagnostic may use this non-default initial capital.
+ public static bool Enabled=>Environment.GetEnvironmentVariable("RESEARCH_V5_DIAG_INITIAL")!=null;
+ public static double Initial=>!Enabled?100:Environment.GetEnvironmentVariable("RESEARCH_V5_DIAG_INITIAL")=="1000000"?1000000:throw new ArgumentException("UNREGISTERED_DIAGNOSTIC_INITIAL");
+}
