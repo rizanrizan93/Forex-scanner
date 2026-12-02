@@ -1,0 +1,31 @@
+{
+  "status": "NATIVE_CONTROL_PAIR_COMPLETE",
+  "prereg": "a25fec5d933cb61282f2868fd582f634a047d158",
+  "initial": 1000000,
+  "year": 2020,
+  "results": [
+    {
+      "cost": 1,
+      "balance": 3581944.436556404,
+      "dd": 22.56811217979446,
+      "margin": 43.45964237982372,
+      "baskets": 168,
+      "peak_positions": 47,
+      "mc_p95": 33.225959953975234,
+      "raw_sha256": "9c71799579a926bca56410cf59fb1c372f798a9c9300874d33cabe63fb7868e9"
+    },
+    {
+      "cost": 2,
+      "balance": 3021520.1634823494,
+      "dd": 23.481797202699507,
+      "margin": 42.88774893456403,
+      "baskets": 169,
+      "peak_positions": 42,
+      "mc_p95": 35.22699849949471,
+      "raw_sha256": "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1"
+    }
+  ],
+  "mc_paths": 32000,
+  "all_except_frequency_pass": true,
+  "decision": "Reference arm only; insufficient frequency. Not part of continuous $100 wallet."
+}
