@@ -1,0 +1,45 @@
+{
+  "status": "native_shadow_evidence_table_exported",
+  "rows": 16293,
+  "source_artifact": 15567991749,
+  "minimum_settled_samples": 30,
+  "lookback_days": 730,
+  "after_handoff": {
+    "XAU": {
+      "bear_regime_days": 716,
+      "max_draw_count": 177,
+      "max_persistent_count": 77,
+      "eligible_draw_days": 45,
+      "eligible_persistent_days": 0,
+      "eligible_range": [
+        "2026-06-11",
+        "2026-07-28"
+      ],
+      "potential_sell_signals": 18
+    },
+    "BTC": {
+      "bear_regime_days": 1058,
+      "max_draw_count": 12,
+      "max_persistent_count": 13,
+      "eligible_draw_days": 0,
+      "eligible_persistent_days": 0
+    },
+    "EUR": {
+      "bear_regime_days": 1295,
+      "max_draw_count": 19,
+      "max_persistent_count": 17,
+      "eligible_draw_days": 0,
+      "eligible_persistent_days": 0
+    }
+  },
+  "sha256": {
+    "daily_export": "63caa714dcd86714770022fa3f6539dfdf256bcbc1a4016f06b955fc274187dc",
+    "signal_audit": "a230be0be987e7a9c08aa2fa2e67221ae52402520670bf33f9d684bd392dbf0c"
+  },
+  "limitations": [
+    "Potential opportunities only; not actual admission or execution counts.",
+    "No lower-threshold sensitivity from this table because scores below configured min 30 are zeroed.",
+    "Persistent/BTC/EUR selector not certified; EUR excluded in overlay v1."
+  ],
+  "promotion": false
+}
