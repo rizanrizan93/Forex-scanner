@@ -1,0 +1,29 @@
+{
+  "status": "COMPILED_OPT_IN_NATIVE_SIMULATOR_FILL_GATE",
+  "source": "8197f39741ac210c6af4387ed8621f92c4e3b1ef",
+  "patch": "80337f1c380c2c6ba0266c432fa0408b95af7c57",
+  "ci_commit": "a643ec876e032392c7e32707c145d08b8217bced",
+  "run": 46832111440,
+  "job": 143291496568,
+  "artifact": 15580861295,
+  "artifact_sha256": "52ccdf2adde0799b93fb57767e0ab76b94005d8963e3ad6835037ef2d8fd76e2",
+  "archive_verified": true,
+  "internal_manifest_verified": true,
+  "local_selftests": [
+    "PASS native early sizing",
+    "PASS growth brain",
+    "PASS V3 eight kernels",
+    "PASS V3 physical fixture prefixes",
+    "PASS V4 capacity",
+    "PASS V4 bitwise speed mark fixture"
+  ],
+  "mode": "RESEARCH_V5_FILL_GATE=1; default off",
+  "classification": "Build and legacy selftests only; fresh historical off parity and active financial replay not yet completed",
+  "limitations": [
+    "Synchronous fill gate after simulated broker delay, not real pre-send atomic reservation over network",
+    "Reject-only when scaled plan differs from incumbent child volume; no order consolidation or virtual subledger",
+    "Uses flat simulator leverage and approximate execution-cost buffers, not broker-verified dynamic leverage",
+    "Positions and pending orders visible in simulator; no asynchronous unknown/partial-fill certification"
+  ],
+  "next": "Reconstruct canonical input hashes and run matched bounded B1 off/active control pilot; full B1/B2 only with terminal receipts."
+}
