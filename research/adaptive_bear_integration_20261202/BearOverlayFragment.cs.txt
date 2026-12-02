@@ -67,8 +67,9 @@
   if(!BearEnabled)return new(true);
   if(bearContextSymbol!=null)throw new Exception("BEAR_NESTED_CONTEXT");
   if(side>=0||!growth||symbol=="EURUSD"||Math.Min(balance,equity)<5000)return new(true);
-  if(!double.IsFinite(equity)||!double.IsFinite(margin)||equity<=0)return new(false);
-  if(!bearDaily.TryGetValue((symbol,at.Date),out var q)||q.Market==null||q.Market.Regime=="UNKNOWN"||q.Market.Regime=="RALLY"||q.Market.Regime=="CAPITULATION"||q.Market.Regime=="RECOVERY"||q.Market.Regime=="SIDEWAYS")return new(true);
+  if(!double.IsFinite(equity)||!double.IsFinite(margin)||!double.IsFinite(balance)||equity<=0||margin<0)return new(false);
+  BearObserve(equity);
+  if(!bearDaily.TryGetValue((symbol,at.Date),out var q)||q.Market==null||q.Market.Available>at||at-q.Market.Available>TimeSpan.FromDays(4)||q.Market.Regime=="UNKNOWN"||q.Market.Regime=="RALLY"||q.Market.Regime=="CAPITULATION"||q.Market.Regime=="RECOVERY"||q.Market.Regime=="SIDEWAYS")return new(true);
   bool draw=(BearMode=="drawdown"||BearMode=="adaptive")&&q.Market.Draw&&q.DrawCount>=BearMinSamples&&q.DrawScore>0;
   bool persistent=(BearMode=="persistent"||BearMode=="adaptive")&&q.Market.Persistent&&q.PersistentCount>=BearMinSamples&&q.PersistentScore>0;
   if(!draw&&!persistent)return new(true);
