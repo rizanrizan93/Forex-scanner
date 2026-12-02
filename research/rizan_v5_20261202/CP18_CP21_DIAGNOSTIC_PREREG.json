@@ -1,0 +1,52 @@
+{
+  "status": "PREREGISTERED_CP18_CP21_NATIVE_DIAGNOSTICS",
+  "parent": "a0cf59e7403f4726f6132e8802b7b7aace13972b",
+  "runtime_artifact": 15585443711,
+  "phase": "isolated growth, not continuous wallet; $1m starting balance",
+  "window": "2020-01-01 through 2020-12-31, physical feed cutoff 2021-01-01; warmup from 2018 XAU/EUR and 2019 BTC",
+  "costs": [
+    1,
+    2
+  ],
+  "controls": {
+    "profile": "UNCAPPED40",
+    "seed": null,
+    "addon": null,
+    "unchanged_caps": "4% symbol stress, 10% portfolio stress, 50% margin, 1.5 stress multiplier; no artificial position cap"
+  },
+  "arms": {
+    "CONTROL": {
+      "shadow_router": 1,
+      "growth_brain": 0
+    },
+    "EFFICIENCY": {
+      "shadow_router": 1,
+      "growth_brain": 0,
+      "EurRisk": 1.2,
+      "BtcBatchRisk": 0.035
+    },
+    "OPPORTUNITY": {
+      "shadow_router": 0,
+      "growth_brain": 0
+    },
+    "ADAPTIVE": {
+      "shadow_router": 1,
+      "growth_brain": 1
+    }
+  },
+  "rationale": "EFFICIENCY changes only incumbent desired EUR and BTC exposure; hard risk budgets unchanged. OPPORTUNITY bypasses incumbent added-family shadow filtering solely as ablation, not acceptable without new causal selector. ADAPTIVE activates existing causal GrowthBrain, not novel full adaptive strategy registry.",
+  "gates": {
+    "profit": true,
+    "dd_lt": 60,
+    "mc_p95_lt": 60,
+    "margin_lte": 50,
+    "baskets_gte": 180,
+    "zero_errors": true,
+    "zero_cashflows": true,
+    "no_open_end": true,
+    "no_quarantine": true,
+    "ledger_reconciled": true
+  },
+  "selection": "Require both cost arms, compare worst-cost log return vs control and frequency; reject any failure. If no winner no promotion; 2021 separate temporal diagnostic only if time allows; previously developed history not independent OOS.",
+  "cp22": "Broker certification requires actual demo metadata; no live or VPS interaction."
+}
