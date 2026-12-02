@@ -1,0 +1,12 @@
+{
+  "status": "EXACT_CANONICAL_BTC_RESTORED",
+  "parent": "9873509ed999e3a3ba101c0276ec6afb377202a0",
+  "source_commit": "df5b2a2339b1f0cb17f7c928771896ad9d777f84",
+  "source_sha256": "4b69c6258cf9e4dd03542c345adaceeb3415568db11a18763618c58e1e785ff8",
+  "rows": 4137300,
+  "sha256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51",
+  "expected_sha256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51",
+  "pandas": "2.2.3",
+  "procedure": "Run chunk script until ext created; concatenate numbered csv parts in lexical order and verify SHA-256. Original archives user-private, not pushed.",
+  "live_modified": false
+}
