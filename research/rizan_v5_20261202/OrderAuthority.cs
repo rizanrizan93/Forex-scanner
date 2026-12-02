@@ -7,7 +7,7 @@ namespace Rizan.V5;
 // BrokerView must be sourced from a reconciled authoritative account, with
 // external pending exposure included in AccountSnapshot.Reserved*.
 public sealed record BrokerView(long Revision,AccountSnapshot Account,IReadOnlyCollection<string> PositionIds);
-public sealed record OrderProposal(string Id,SymbolCapacity Symbol,CapacityRequest Request);
+public sealed record OrderProposal(string Id,SymbolCapacity Symbol,CapacityRequest Request,bool BudgetEnvelope=false);
 public sealed record AdmissionResult(bool Allowed,string Reason,CapacityPlan? Plan);
 public sealed record Reservation(string Id,long AtRevision,decimal Units,double Risk,double Margin,int Slots,string Status);
 public sealed class OrderAuthority {
@@ -56,7 +56,7 @@ public sealed class OrderAuthority {
    var v=p.Request with{FreePositionSlots=Math.Min(1,p.Request.FreePositionSlots)};
    CapacityPlan first=BrokerCapacityPlanner.Plan(p.Symbol,v);
    if(!first.Allowed)return Deny(first.Reason);
-   var q=governor.Evaluate(a,new RiskRequest((double)first.Risk,(double)first.IncrementalMargin,first.OrderUnits.Count),now);
+   var q=governor.Evaluate(a,new RiskRequest((double)first.Risk,(double)first.IncrementalMargin,first.OrderUnits.Count,p.BudgetEnvelope),now);
    if(!q.Allowed)return Deny(q.Reason);
    // A scale applies once. Re-run the nonlinear margin and volume planner
    // at the reduced budget, then independently check exact hard budgets.
