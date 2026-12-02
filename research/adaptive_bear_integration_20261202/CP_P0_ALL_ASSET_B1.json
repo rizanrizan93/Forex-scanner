@@ -1,0 +1,42 @@
+{
+  "status": "native_cost1_complete_cost2_pending",
+  "source_runtime_artifact": 15560005853,
+  "profile": "R3_DRAW_M065_ALL",
+  "initial": 5000,
+  "leverage": 200,
+  "asset_mode": "ALL",
+  "cost": 1,
+  "period": "2019-2026-11-13",
+  "balance": 354404.3388746852,
+  "floating_dd_pct": 36.590801582646314,
+  "margin_pct": 43.782365801794285,
+  "pf": 1.9011369669164613,
+  "baskets": {
+    "total": 126,
+    "XAU": 80,
+    "EUR": 32,
+    "BTC": 14
+  },
+  "monte_carlo": {
+    "paths": 16000,
+    "worst_p95_dd_pct": 56.39731027971301,
+    "block_p95": {
+      "12": 56.39731027971301,
+      "24": 52.31379828406022,
+      "48": 46.88871935427144,
+      "96": 44.050487728718544
+    }
+  },
+  "sha256": {
+    "profile": "662de27e3cf897c89a550dd9fc0e22285b8efad6d8387f35778292b1763e1a13",
+    "raw_receipt": "4ab761a4b7be0ab70e8dd62c5a2453db69ce601852e0d579d3b5d8c8cb8cd914",
+    "mc_receipt": "885796fbf6d56e28939103edb4cc0bf0bafb8c4620fc9a3dea6b903f75467479"
+  },
+  "comparison_XB_cost1": 224675.08323251703,
+  "limitations": [
+    "all-asset diagnostic, not integrated V4",
+    "paired cost2 incomplete",
+    "early gate parallel run killed: cgroup 4 GiB and oom_kill=1; serial scheduling required"
+  ],
+  "promotion": false
+}
