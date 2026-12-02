@@ -1,0 +1,54 @@
+{
+  "status": "PREREGISTERED_BEFORE_REPLAY",
+  "parent": "ee1520b015c3f6489d2716c5abcbb21c1843c241",
+  "runtime": {
+    "artifact": 15585443711,
+    "sha256": "9733f86957188a2db6d5dd28436e348faef5fe3ea64b75cb21819f623554fdd1"
+  },
+  "profile": "UNCAPPED40",
+  "initial": 100,
+  "nominal_leverage": 200,
+  "seed_stressed_cap": 0.06,
+  "symbol_stressed_cap": 0.04,
+  "portfolio_stressed_cap": 0.1,
+  "stress": 1.5,
+  "margin_cap": 0.5,
+  "artificial_position_cap": null,
+  "broker_position_cap": null,
+  "costs": [
+    1,
+    2
+  ],
+  "period": "2012 through 2026-11-13T03:00Z",
+  "calendar_months": 179,
+  "compare": "CP15 BALANCED40 archived terminal receipts 8cd52540ce858a42933debf5be65dfcc3ae6dbe5",
+  "gates": {
+    "floating_dd_lt": 60,
+    "mc_p95_lt": 60,
+    "margin_lte": 50,
+    "avg_baskets_per_month_gte": 15,
+    "no_deposits": true,
+    "no_errors": true,
+    "no_quarantine": true,
+    "zero_unresolved": true,
+    "ledger_reconciled": true
+  },
+  "position_count": "Diagnostic only; report gross notional, orders, peak positions and symbol peaks.",
+  "mc": {
+    "type": "sampled-equity moving-block bootstrap",
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "paths_per_block": 4000,
+    "seed": "20261202+block"
+  },
+  "limitations": [
+    "Research-only uncapped not broker-certified unlimited",
+    "No promotion without causal seed, broker and independent OOS certification",
+    "Identical archived inputs, no financial assumptions from partial log"
+  ],
+  "next": "Run full paired native replay and save each terminal receipt + MC; if execution interrupted record blocker and do not claim terminal result."
+}
