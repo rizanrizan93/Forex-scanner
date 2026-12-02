@@ -1,0 +1,84 @@
+{
+  "status": "ACTUAL_PAIRED_V4_MARGIN40_BOUNDED_NATIVE_TERMINAL",
+  "prereg": "8efe23ec78a8f476ac570fe7a1646a3b24d937b0",
+  "generator": "c5f707c6a3f5d04ac3094edff0e1380d32daba58",
+  "resource_retry": "dfbff88234264e6502fc8a4afb404e0661a90627",
+  "runtime_artifact": 15585443711,
+  "period": "2020 physically truncated CP18 inputs, isolated $1m, V4 gate-off, entry margin cap .4 only",
+  "results": [
+    {
+      "cost": 1,
+      "balance": 6936721.6125863455,
+      "dd": 55.19101802910426,
+      "margin": 43.67262506440627,
+      "baskets": 170,
+      "orders": 4604,
+      "fills": 4604,
+      "peak_positions": 184,
+      "ledger_residual": 1.8905848264694214e-7,
+      "mc_p95": [
+        78.71670545004741,
+        78.95057103784049,
+        78.09264642780069,
+        73.71826144140083
+      ],
+      "mc_breach60": [
+        1533,
+        1550,
+        1477,
+        1313
+      ],
+      "delta_balance_pct": -0.568012666002049,
+      "delta_margin_pp": -10.629291150265168,
+      "receipt_sha256": "b3a843b39cb3255562fa49568e53ca69f09e3e134577473d4097da1728d81aca",
+      "audit_sha256": "ef52f02f265729a68720ff621cd60ba0187b44b1c21733d10acd57ff73864993"
+    },
+    {
+      "cost": 2,
+      "balance": 4060070.99658432,
+      "dd": 58.67293618499379,
+      "margin": 43.78418051546849,
+      "baskets": 170,
+      "orders": 3317,
+      "fills": 3317,
+      "peak_positions": 108,
+      "ledger_residual": 1.7136335372924805e-7,
+      "mc_p95": [
+        81.11676839580369,
+        81.13750697886289,
+        79.02262725056232,
+        76.32798083182482
+      ],
+      "mc_breach60": [
+        1737,
+        1712,
+        1629,
+        1478
+      ],
+      "delta_balance_pct": 0.8180572594349789,
+      "delta_margin_pp": -10.6191043336406,
+      "receipt_sha256": "dcb501449020d670f756cdb53484691a09cfecbd957d5b14550409b83ece0ca7",
+      "audit_sha256": "2940830942147775ed0e0b75c2392a12dd1a5651fb1f67be49a2a5d018cd166e"
+    }
+  ],
+  "actual_new_mc_paths": 32000,
+  "total_v4_reopen_new_mc_paths": 96000,
+  "all": {
+    "exit_zero": true,
+    "ledger_reconciled": true,
+    "zero_errors_deposits_open": true,
+    "margin_pass": true,
+    "dd_pass": true,
+    "mc_pass": false,
+    "frequency_pass": false
+  },
+  "decision": "REJECT standalone promotion. Retain MARGIN40 as experimental factor for later interaction; near-control balance and >10pp observed margin improvement in 2020 both costs. Not causal generalization to other periods, no live margin guarantee. Test independent preregistered early smooth risk taper next; keep V4 original order/exit modules and existing hard gates. Full CP33 diagnostic parity still mandatory.",
+  "paired_result_sha256": "ce2bf0a3a469d1ebcd9cd44e542ec58a7858b1772827479adfa6bae1cb107fe5",
+  "archive": {
+    "name": "RIZAN_V4_MARGIN40_PAIRED_EVIDENCE_20261203.zip",
+    "bytes": 2057239,
+    "sha256": "d91307578cdff13eb47c9440d54cca89a689b7b7d56b8df4b9bb4ecfc12e553f",
+    "verified_entries": 23
+  },
+  "protected": "No main/frozen/VPS/LIVE changes. All native processes finished."
+}
