@@ -1,0 +1,119 @@
+{
+  "status": "V4_PAIRED_FRESH_NATIVE_CONTROLS_EXACT_BYTE_PARITY_COMPLETE_CP33A_REMAINS_OPEN",
+  "parent": "bd663da46f06a11dc0e930a2ad048af31727e14a",
+  "b1": {
+    "terminal_checkpoint": "5b1ed460c4f978f0c939d7371052cd0a7629e954",
+    "audit_checkpoint": "da428b26af24374349902d135f316674139bbdb1",
+    "balance": 2889121804.3127027,
+    "dd": 51.939758844627946,
+    "margin": 48.73842030538444,
+    "baskets": 2846,
+    "orders": 492013,
+    "growth_frequency": 12.08433734939759,
+    "mc_original_worst": 68.33519663828672,
+    "mc_common_worst": 68.53403097036771,
+    "receipt_sha256": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135",
+    "archive_sha256": "00f9133211589684e1abcb0d1792952c025d4e3742eea1ebe0d34e68915725a2"
+  },
+  "b2": {
+    "balance": 2441364966.2162995,
+    "dd": 58.893400931121555,
+    "margin": 49.5491016400921,
+    "baskets": 2833,
+    "orders": 415178,
+    "max_positions": 1928,
+    "pf": 1.8976668802604804,
+    "growth_frequency": 12.036144578313253,
+    "equity_marks": 16689,
+    "ledger_residual": -0.0006933212280273438,
+    "mc_original": [
+      74.95416785383591,
+      74.174268991831,
+      70.96925415719079,
+      68.7003468126432
+    ],
+    "mc_original_breach60": [
+      1946,
+      1755,
+      1298,
+      968
+    ],
+    "mc_common": [
+      75.58294597191882,
+      74.45032883754675,
+      71.32482281001458,
+      68.78897753111015
+    ],
+    "mc_common_breach60": [
+      1974,
+      1794,
+      1329,
+      956
+    ],
+    "mc_blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "receipt_sha256": "98bd8509676efffa374c3658c5513abe6aa4a343c06919251431c8f16543088b",
+    "terminal_audit_sha256": "c9dda69de8402ed605f44fce8c3c04f7d5ad569709414eb563c8c2dc045a7471",
+    "common_mc_sha256": "e421709b19c1ceb6df622ececa82f2fe276a65ed240e0b63363ce024b7cbe318",
+    "ledger_sha256": "76856c8d58e89650c082ab84dcc7be4940decbe1bab2ca000ba9d15b2ba4f8d8",
+    "native_log_sha256": "cecb8f876e7523183838fda47521ce2e4e451fbf2f721e677ce12e4fc2859c27",
+    "symbol_net_pnl": {
+      "XAUUSD": 2295556995.995823,
+      "EURUSD": 20106643.895775035,
+      "BTCUSD": 125701226.32407439
+    },
+    "annual_ending_balances": [
+      2365.548500000345,
+      23497.992500008775,
+      196086.14550003925,
+      516650.19000010955,
+      717669.2100001982,
+      813307.2000002577,
+      871796.8000003407,
+      2457006.0984520223,
+      8171010.353622917,
+      12303042.390269907,
+      113053811.07420516,
+      261019382.50112373,
+      555345490.9728671,
+      1244702188.2410095,
+      2441364966.2162995
+    ],
+    "archive": {
+      "name": "RIZAN_CP33A_V4_B2_FULL_EVIDENCE_20261202.zip",
+      "sha256": "5c5f8d3076b9e795c34b03fca1ad7ce86f546b369a542f8266ab3a0579c34f4e",
+      "bytes": 20288733,
+      "verified_manifest_entries": 28
+    }
+  },
+  "mc_total_evaluations": 64000,
+  "mc_distinct_equity_series": 2,
+  "mc_classification": "sampled-equity block bootstrap, not price-path reexecution",
+  "cost2_retention_pct": 84.50197435677445,
+  "matched_basket_audit": {
+    "sha256": "50a81d8d66afc089f28e279c02430357b9a1f51322b5135a1d6802b6a46921ad",
+    "matched_total": 2826,
+    "b1_only": 20,
+    "b2_only": 7,
+    "growth_xau_matched": 589,
+    "growth_xau_b1_only": 6,
+    "growth_xau_b2_only": 4,
+    "median_growth_xau_accepted_children_ratio": 0.8609144237405107,
+    "classification": "Exact symbol+entry timestamp descriptive accounting, not causal decomposition"
+  },
+  "supplement": {
+    "name": "RIZAN_CP33A_B1_FORENSIC_SUPPLEMENT_20261202.zip",
+    "sha256": "6755b52b0dc6b0772cd04e563148a9e7815cc4a9d09882fbf73d5fb0a952efa2",
+    "bytes": 9262
+  },
+  "tools": {
+    "name": "RIZAN_CP33B_AUDIT_TOOLS_20261202.zip",
+    "sha256": "e5c5d4a5995e4d5ae2af308acff3e2aa05393b54a3bec0f81a63160616cacfd8",
+    "bytes": 6609
+  },
+  "decision": "Both V4 costs fail MC P95 and Growth frequency gate. No promotion. CP17 remains incumbent. Fresh CP17 B1/B2, V5 gate-off B1/B2, historical telemetry/index parity and causal ablations not executed in this cycle. No processes running; no edits to main, frozen sources, VPS or LIVE."
+}
