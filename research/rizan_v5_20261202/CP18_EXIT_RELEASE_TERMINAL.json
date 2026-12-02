@@ -1,0 +1,31 @@
+{
+  "status": "PAIRED_NATIVE_TERMINAL_REJECTED",
+  "prereg": "dbb552bbb310396a74d8f5f1153ee2f8fbed03",
+  "initial": 1000000,
+  "year": 2020,
+  "results": [
+    {
+      "cost": 1,
+      "balance": 3396536.497322135,
+      "dd": 23.15024999593852,
+      "margin": 46.196206856851674,
+      "baskets": 173,
+      "max_positions": 47,
+      "mc_p95": 35.82168951945169,
+      "raw_sha256": "7612bac8d420e01ba1493050b142f034599c957397ae1e8901c5268636ed9135"
+    },
+    {
+      "cost": 2,
+      "balance": 2849254.012074684,
+      "dd": 23.37399533507437,
+      "margin": 44.21792981445511,
+      "baskets": 174,
+      "max_positions": 41,
+      "mc_p95": 38.09242332903072,
+      "raw_sha256": "5fd1e752332e33ee10f44eda607e68f969f2200393079e2e5db90e7420eb6948"
+    }
+  ],
+  "mc_paths": 32000,
+  "all_except_frequency_pass": true,
+  "decision": "Earlier exits increase activity but decrease paired balances and fail 180 basket gate; do not promote."
+}
