@@ -15,6 +15,8 @@ public sealed class OrderAuthority {
  readonly RiskConfig config;
  readonly PortfolioRiskGovernor governor;
  readonly Dictionary<string,Reservation> orders=new(StringComparer.Ordinal);
+ readonly HashSet<string> confirmedPositionIds=new(StringComparer.Ordinal);
+ HashSet<string> preSubmitPositions=new(StringComparer.Ordinal);
  long revision=-1;
  BrokerView? view;
  public OrderAuthority(RiskConfig cfg){config=cfg;governor=new(cfg);}
@@ -79,6 +81,7 @@ public sealed class OrderAuthority {
    if(!orders.TryGetValue(id,out var r)||r.Status!="RESERVED"||view==null||
       view.Revision!=r.AtRevision||now<view.Account.At||
       now-view.Account.At>TimeSpan.FromSeconds(config.MaxSnapshotAgeSeconds))return false;
+   preSubmitPositions=new HashSet<string>(view.PositionIds,StringComparer.Ordinal);
    orders[id]=r with{Status="SUBMITTED"};return true;
   }
  }
@@ -104,8 +107,9 @@ public sealed class OrderAuthority {
    if(!orders.TryGetValue(id,out var r)||(r.Status!="SUBMITTED"&&r.Status!="UNKNOWN")||
       view==null||view.Revision!=observedRevision||observedRevision<=r.AtRevision||
       !view.Account.Reconciled||!view.Account.FeedHealthy||
+      string.IsNullOrWhiteSpace(positionId)||preSubmitPositions.Contains(positionId)||confirmedPositionIds.Contains(positionId)||
       !view.PositionIds.Contains(positionId,StringComparer.Ordinal))return false;
-   orders[id]=r with{Status="FILLED_VISIBLE"};return true;
+   confirmedPositionIds.Add(positionId);orders[id]=r with{Status="FILLED_VISIBLE"};return true;
   }
  }
 }
