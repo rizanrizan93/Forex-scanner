@@ -142,3 +142,34 @@ Check(freeAuth.Observe(new BrokerView(1,A(m:3000),Array.Empty<string>()),t),"fre
 var freeDecision=freeAuth.Reserve(new OrderProposal("margin-regression",symbol,new CapacityRequest(10,1,100,100,1)),t);
 Check(freeDecision.Allowed,"30% existing margin should not violate 20% minimum free margin");
 Console.WriteLine("PASS free-margin regression (existing margin 30%, free-margin floor 20%)");
+
+
+int growthBefore=checks;
+var gc=new GrowthSlotConfig();
+var gs=new RiskState(10000,0,false,t);
+var gi=new GrowthCapacityInput("XAUUSD",100,1,100,1,10,.2,.5,0,0);
+Check(GrowthEnvelope.Size(gc,A(),gs,gi)==16,"initial growth risk capacity");
+var gq=GrowthEnvelope.Size(gc,A(e:7900),gs,gi);
+Check(gq==9,"soft DD scales budget");
+Check(GrowthEnvelope.Size(gc,A(e:7900),gs,gi with{DesiredUnits=gq})==gq,"idempotent growth recheck");
+Check(GrowthEnvelope.Size(gc,A(p:4),gs,gi with{SymbolPositions=4})==0,"per symbol slot quota");
+Check(GrowthEnvelope.Size(gc,A(p:10),gs,gi)==0,"total slot quota");
+Check(GrowthEnvelope.Size(gc,A(e:5400),gs,gi)==0,"freeze");
+var gg=G();gg.Evaluate(A(),R(),t);var ddInput=A(e:7900,seconds:1);
+Check(gg.Evaluate(ddInput,new RiskRequest(50,100,1,true),t.AddSeconds(1)).Scale==1,"idempotent risk envelope");
+var grng=new Random(20261204);int geAllowed=0,geDenied=0;
+for(int i=0;i<20000;i++){
+ var sy=new[]{"XAUUSD","EURUSD","BTCUSD"}[grng.Next(3)];
+ double e=10000*(.45+.6*grng.NextDouble()),m=grng.Next(0,5000),risk=grng.Next(0,600),sr=risk*grng.NextDouble();int pos=grng.Next(0,11),sp=grng.Next(0,pos+1);
+ var ga=A(e,m,risk,p:pos);var req=new GrowthCapacityInput(sy,grng.Next(1,151),1,100,1,grng.Next(1,20),.1+grng.NextDouble(),.1+grng.NextDouble()*3,sr,sp);
+ var actual=GrowthEnvelope.Size(gc,ga,gs,req);double dd=Math.Max(0,1-e/10000),scale=GrowthEnvelope.Scale(dd),best=0;
+ if(dd<.45&&pos<10&&sp<gc.Slots(sy))for(int u=1;u<=Math.Min(req.DesiredUnits,req.MaxUnits);u++){
+  double c=Math.Min(ga.Balance,ga.Equity-u*req.EntryCostPerUnit);
+  if(c>0&&(sr+u*req.RiskPerUnit)*gc.Stress<=c*gc.SymbolStressCap*scale+1e-10&&(risk+u*req.RiskPerUnit)*gc.Stress<=c*gc.PortfolioStressCap*scale+1e-10&&m+u*req.MarginPerUnit<=c*gc.MarginCap*scale+1e-10)best=u;
+ }
+ Check(actual==best,"growth brute force parity");
+ if(actual>0){geAllowed++;Check(GrowthEnvelope.Size(gc,ga,gs,req with{DesiredUnits=actual})==actual,"growth recheck invariant");}
+ else geDenied++;
+}
+Check(geAllowed>0&&geDenied>0,"nontrivial growth test");
+Console.WriteLine($"PASS growth envelope assertions={checks-growthBefore} cases=20000 allowed={geAllowed} denied={geDenied}");
