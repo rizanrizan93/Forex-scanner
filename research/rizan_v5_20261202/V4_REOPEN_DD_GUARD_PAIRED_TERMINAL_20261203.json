@@ -1,0 +1,91 @@
+{
+  "status": "ACTUAL_FOUR_V4_REOPEN_BOUNDED_NATIVE_TERMINAL_LEGACY_GUARD_REJECTED",
+  "prereg": "1fc6c615bea0dadd3b5bb83467a40b2441b55406",
+  "runner": "1a509f3ad852832ea11c9d4319b20048abd196df",
+  "audit_source": "c2734d439b6a8ef5f986a874b367680f3f323df8",
+  "runtime_artifact": 15585443711,
+  "period": "2020 isolated $1m physical CP18 dataset, V5 off, both costs",
+  "results": [
+    {
+      "arm": "CONTROL_B1",
+      "balance": 6976348.153723897,
+      "dd": 55.1892048747619,
+      "margin": 54.30191621467144,
+      "baskets": 170,
+      "mc_worst": 79.10897540667115,
+      "sha256": "1a176a9284d77920f7a08c93a8eaa5fa58be7b260d629941642e3d1ef5c2e511",
+      "audit_sha256": "3405a7b4ab7ffda217fb2ce0e465e69deeb3e06b7c936ba734bac27135521a3c"
+    },
+    {
+      "arm": "CONTROL_B2",
+      "balance": 4027126.7935034144,
+      "dd": 58.7070737471197,
+      "margin": 54.40328484910909,
+      "baskets": 170,
+      "mc_worst": 81.32238755789825,
+      "sha256": "6cfe95380e285b0a567079ae40628c6acb849f15d747c9ae834e724dd7cdbf66",
+      "audit_sha256": "878d7193860f0f73648c0e976019c89efeaee7a7041abd3b2e2b3b10f148893c"
+    },
+    {
+      "arm": "DD_GUARD_B1",
+      "balance": 2298319.455278476,
+      "dd": 50.61448154724213,
+      "margin": 54.30191621467144,
+      "baskets": 121,
+      "orders": 2311,
+      "peak": 98,
+      "ledger_residual": 9.499490261077881e-8,
+      "mc_worst": 80.82374660864659,
+      "mc_p95": [
+        80.82374660864659,
+        79.6228031108273,
+        79.03654168999277,
+        75.9821388415125
+      ],
+      "mc_breach60": [
+        1677,
+        1586,
+        1609,
+        1558
+      ],
+      "halted": true,
+      "halt_blocks": 86,
+      "reduced_checks": 28157,
+      "sha256": "e19b3052c51f3ddb673be76151bbd5a003e556786a8ff0ff7284fe07d9c0abc8",
+      "audit_sha256": "4b627efa1a5876443a1ae15a6bec67fd44cb94e0bda9b57a81492ed8c6c7a431"
+    },
+    {
+      "arm": "DD_GUARD_B2",
+      "balance": 1893462.3220538564,
+      "dd": 50.78126093400472,
+      "margin": 54.40328484910909,
+      "baskets": 111,
+      "mc_worst": 82.93050703902686,
+      "halted": true,
+      "sha256": "9910cae7f40b64bacca0f9b8006a24a4ed557fd570c49dd6fa7afec6c85c6156",
+      "audit_sha256": "071ab35f520ba3c87b5dc43aa6c6768fc0c4d89aaaa624758181c95b0926e246"
+    }
+  ],
+  "mc": {
+    "actual_new_paths": 64000,
+    "method": "sampled-equity noncircular moving blocks; 4000 per block per arm; not price path or forecast"
+  },
+  "all": {
+    "exit_zero": true,
+    "ledger_reconciled": true,
+    "zero_deposits_errors_open": true
+  },
+  "retention": [
+    0.3294444893854184,
+    0.47017698203801317
+  ],
+  "decision": "REJECT legacy DD guard, despite lower observed DD, both cost arms permanently halted, worse MC, unchanged observed >50% margin, and lower frequency/profit. V4 control is also not promotable. Need earlier bounded adaptive taper and margin buffer as independent future arms. No CP33 parity waiver. No new full $100 financial candidate.",
+  "paired_result_sha256": "f0d62897c38d94403e9cd4694c234fe4d35933b5336c9261fff91caf08c321e3",
+  "archive": {
+    "name": "RIZAN_V4_REOPEN_DD_GUARD_PAIRED_EVIDENCE_20261203.zip",
+    "bytes": 3243482,
+    "sha256": "f99a46cc122dfe22d3a5e6616ee3b6b8161c2bd7b9278b7882a92913fc878e43",
+    "verified_entries": 29
+  },
+  "protected": "No protected ref/main/VPS/LIVE modification."
+}
