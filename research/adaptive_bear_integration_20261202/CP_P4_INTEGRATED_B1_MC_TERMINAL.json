@@ -1,0 +1,39 @@
+{
+  "status": "COMPLETED_SAMPLED_EQUITY_MC_RISK_GATE_FAILED",
+  "native_receipt_commit": "a07723e62c0246916fa05546c2abfc57dbfbd04a",
+  "native_receipt_sha256": "c3fb52a6e82b6f83b34d857077d71b19d496051068b8c7d068b3b389b7cc3ede",
+  "mc_receipt_sha256": "be316cc9325951bd37976e6574af33be084c7a24295730e076cdcc8da2df58a5",
+  "equity_marks": 16776,
+  "method": "moving noncircular contiguous block bootstrap of native sampled log equity returns; 4000 paths per block; seed 20261202 + block size; terminal equity appended if needed; not execution-path resimulation",
+  "blocks": [
+    {
+      "size": 12,
+      "paths": 4000,
+      "p95_dd_pct": 68.30342327800494,
+      "breach60": 859
+    },
+    {
+      "size": 24,
+      "paths": 4000,
+      "p95_dd_pct": 67.14232302265076,
+      "breach60": 763
+    },
+    {
+      "size": 48,
+      "paths": 4000,
+      "p95_dd_pct": 66.70390992466952,
+      "breach60": 614
+    },
+    {
+      "size": 96,
+      "paths": 4000,
+      "p95_dd_pct": 62.90546416669732,
+      "breach60": 364
+    }
+  ],
+  "total_new_completed_native_cases": 17,
+  "total_new_mc_paths": 272000,
+  "risk_gate_pass": false,
+  "decision": "No promotion. B1 balance improves 0.50% vs archived V4 but all MC P95 blocks exceed 60%; integrated B2, fresh off control, separate arms, full adaptive selection, restart persistence and independent OOS incomplete. 4 GiB memory caused parallel early-bear OOM; run remaining native cases serially. No live modification.",
+  "promotion": false
+}
