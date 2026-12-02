@@ -1,0 +1,172 @@
+{
+  "status": "ACTUAL_NATIVE_BOUNDED_TRACE_B2_EXACT_ARCHIVE_PARITY",
+  "prereg": "9b70058bf950f58588df4412d7d9c45e62649735",
+  "runner": "7194f28009053a6a39e0e0871b6c5a08e877768c",
+  "arm": "TRACE_B2",
+  "runtime_artifact": 15606307499,
+  "window": "2020 isolated CP18, physical cutoff2020-12-31T21:59:00Z",
+  "initial": 1000000,
+  "cost": 2,
+  "exit": 0,
+  "receipt_sha256": "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1",
+  "exact_cp18_hash": true,
+  "exact_index_b2_hash": true,
+  "balance": 3021520.1634823494,
+  "dd": 23.481797202699507,
+  "margin": 42.88774893456403,
+  "baskets": 169,
+  "orders": 1199,
+  "fills": 1189,
+  "unresolved": 0,
+  "telemetry_sha256": "6ce4ecd36ccb3865282b5359d8ee4b610b0fa3bae4ed2be5833e48fe2d5b49d7",
+  "audit_sha256": "fc4b349e5591f588fa4c34bfa33719d11263328d8bffb958eb1f0d25dfe65d70",
+  "preflight_totals": {
+    "calls": 2492,
+    "reduced": 419,
+    "blocked": 35
+  },
+  "columns": [
+    "symbol",
+    "binding_mask",
+    "calls",
+    "blocked",
+    "reduced",
+    "requested_units",
+    "approved_units"
+  ],
+  "preflight": [
+    [
+      "XAUUSD",
+      "DESIRED_OR_STEP",
+      968,
+      0,
+      0,
+      1353272,
+      1353272
+    ],
+    [
+      "XAUUSD",
+      "SYMBOL_RISK",
+      321,
+      0,
+      321,
+      539729,
+      179288
+    ],
+    [
+      "XAUUSD",
+      "SYMBOL_RISK+MIN_VOLUME",
+      22,
+      22,
+      0,
+      4923,
+      0
+    ],
+    [
+      "XAUUSD",
+      "PORTFOLIO_RISK",
+      7,
+      0,
+      7,
+      12538,
+      3605
+    ],
+    [
+      "XAUUSD",
+      "PORTFOLIO_RISK+MIN_VOLUME",
+      4,
+      4,
+      0,
+      6023,
+      0
+    ],
+    [
+      "EURUSD",
+      "DESIRED_OR_STEP",
+      953,
+      0,
+      0,
+      1382021000,
+      1382021000
+    ],
+    [
+      "EURUSD",
+      "SYMBOL_RISK",
+      61,
+      0,
+      61,
+      103883000,
+      42859000
+    ],
+    [
+      "EURUSD",
+      "SYMBOL_RISK+MIN_VOLUME",
+      4,
+      4,
+      0,
+      1680000,
+      0
+    ],
+    [
+      "EURUSD",
+      "PORTFOLIO_RISK",
+      18,
+      0,
+      18,
+      32452000,
+      8473000
+    ],
+    [
+      "EURUSD",
+      "PORTFOLIO_RISK+MIN_VOLUME",
+      5,
+      5,
+      0,
+      4751000,
+      0
+    ],
+    [
+      "BTCUSD",
+      "DESIRED_OR_STEP",
+      117,
+      0,
+      0,
+      3086.79,
+      3086.79
+    ],
+    [
+      "BTCUSD",
+      "SYMBOL_RISK",
+      12,
+      0,
+      12,
+      1047.98,
+      962.72
+    ]
+  ],
+  "xau_low_dd": {
+    "band": "DD00_20",
+    "symbol_risk_reduced": 303,
+    "symbol_risk_blocked": 21,
+    "requested_reduced_group": 522294,
+    "approved_reduced_group": 171284
+  },
+  "admission": {
+    "XAUUSD": {
+      "attempts": 577,
+      "visible": 571,
+      "denied": 6
+    },
+    "EURUSD": {
+      "attempts": 493,
+      "visible": 489,
+      "denied": 4
+    },
+    "BTCUSD": {
+      "attempts": 129,
+      "visible": 129,
+      "denied": 0
+    }
+  },
+  "interpretation": "Actual preflight first rejected step in this bounded control: XAU symbol risk 343 calls, portfolio risk 11; no margin mask in this sample. XAU symbol-risk reduced-only group aggregate units approved/requested 0.33218152; below DD20 group 0.32794556. Counts repeated calls, not unique signals/baskets. Only control path, no causal ablation or evidence that increasing cap improves risk-adjusted returns. All instrument units kept separate. Do not adjust gates after seeing these results; follow preregistered ablation order. No new MC; exact same equity series as CP18. Full TRACE/INDEX parity still mandatory."
+}
