@@ -1,0 +1,72 @@
+{
+  "status": "CP33B_ACTUAL_B1_MATCHED_INTENSITY_AND_DRAWDOWN_DIAGNOSTIC",
+  "parent": "f6dbeb25a3201a41348f76549a9a424df5c703bd",
+  "reference_hash": "cd811f1eb142e6afdefad23b64df867cc5489a88a8df618a90aae9e79f0e6135",
+  "candidate_hash": "e0965272e6274c5cdd8063a323cda5f26ca2de0349116ae0bc66b8adee596aca",
+  "matched_intensity_script_sha256": "6ab81151cebec32dd5c6931b3401ea2e9bd5d8746f4fc915bea355be893a6aa6",
+  "matched_intensity_output_sha256": "39bdb37d79937d1ae601f423a93e3ec2e08caa0d17f99123b0b1015519f47421",
+  "drawdown_output_sha256": "08b2be999b1438d6861253c3a023e5de6ff6663879cfcd26c338a704e5b19a7f",
+  "intensity_definition": "Per matched symbol/entry timestamp pair, (CP17 AcceptedChildren/V4 AcceptedChildren)/(CP17 ReferenceBalance/V4 ReferenceBalance). Median across pairs. Not gross notional, causal effect or actual risk budget. Sampled DD bands use strictly earlier equity mark, not exact preflight DD.",
+  "groups": {
+    "XAU_ALL": {
+      "n": 580,
+      "median": 0.7317466695115635,
+      "below_one": 382,
+      "p10": 0.21560032115448086,
+      "p90": 3.7488481422217697
+    },
+    "XAU_TRAIN2020_2021": {
+      "n": 183,
+      "median": 0.3328086032886725,
+      "below_one": 176
+    },
+    "XAU_REUSED2022_2026": {
+      "n": 397,
+      "median": 0.9999966748032777,
+      "below_one": 206
+    },
+    "XAU_DD00_20": {
+      "n": 529,
+      "median": 0.7264964042201111
+    },
+    "XAU_DD20_30": {
+      "n": 46,
+      "median": 0.8837854667582465
+    },
+    "XAU_DD30_PLUS": {
+      "n": 5,
+      "median": 0.32001513026538064
+    },
+    "EUR_ALL": {
+      "n": 238,
+      "median": 3.807681681220385,
+      "below_one": 27
+    },
+    "EUR_TRAIN2020_2021": {
+      "n": 69,
+      "median": 1.4285231330047596
+    },
+    "EUR_REUSED2022_2026": {
+      "n": 169,
+      "median": 4.027102316270497
+    }
+  },
+  "excluded_btc_no_reference_balance": 166,
+  "ambiguous": 0,
+  "drawdown": {
+    "marks": 16746,
+    "max_recorded_dd": 31.63927491814695,
+    "first_recording_max": "2023-09-15T13:00:00Z",
+    "worst_sampled_dd": 31.237310714099305,
+    "marks_dd_ge40": 0,
+    "marks_dd_ge30": 32,
+    "all_ge30_year": 2023
+  },
+  "growth_basket_pf": {
+    "XAU": 1.9785082610240776,
+    "EUR": 1.4380086676212605,
+    "BTC": 1.5091279256162031
+  },
+  "limitations": "No causal ablation, no date-based policy, no independent OOS; 2022–2026 already used elsewhere. Do not interpret normalized virtual children as certified broker units. EUR cap geometry can make per-dollar intensity higher at lower capital. No promotion.",
+  "decision": "Retain preregistered first-factor order; investigate preflight, admission and upstream desired sizing in matched training, do not optimize based on reused validation."
+}
