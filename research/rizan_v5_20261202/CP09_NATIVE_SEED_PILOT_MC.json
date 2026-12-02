@@ -1,0 +1,40 @@
+{
+  "status": "DIAGNOSTIC_MC_COMPLETE_ACTIVE_GATE_REJECTED",
+  "source_commit": "e8dd625447add709fbda5887fa72474351fc8b89",
+  "source_sha256": "fdda8f4d3acbb364f337bf0a6bcf2323f1c3513436420d4c2e2aaa2dfaafe855",
+  "receipt_sha256": "98dd4f568b3ff99856a61058e368ec7fa6396d338f413072bcd488e794c163df",
+  "prior_checkpoint": "4feccda7c505a28b82b72b5cc15bb7c69428ecab",
+  "total_paths": 64000,
+  "seed": 20261202,
+  "blocks_marks": [
+    12,
+    24,
+    48,
+    96
+  ],
+  "results": {
+    "control_b1": {
+      "marks": 341,
+      "baskets": 106,
+      "worst_p95": 52.79133014726438
+    },
+    "control_b2": {
+      "marks": 317,
+      "baskets": 97,
+      "worst_p95": 54.92441177243536
+    },
+    "active_b1": {
+      "marks": 128,
+      "baskets": 14,
+      "worst_p95": 14.822342287188933
+    },
+    "active_b2": {
+      "marks": 124,
+      "baskets": 12,
+      "worst_p95": 10.172161710691949
+    }
+  },
+  "classification": "Sampled equity bootstrap; sparse and six-month development sample, not native market path simulation or robust future risk. Off duplicate excluded.",
+  "decision": "Do not promote despite lower DD. Risk gate suppresses activity, needs seed-aware sizing and broker-minimum handling. Preserve strict safety budgets; do not mechanically relax to target historical profit.",
+  "live_modified": false
+}
