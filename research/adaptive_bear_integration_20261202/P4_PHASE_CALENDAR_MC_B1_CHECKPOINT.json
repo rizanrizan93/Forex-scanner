@@ -1,0 +1,37 @@
+{
+  "status": "EXECUTED_48000_ADDITIONAL_PHASE_STRATIFIED_MC_PATHS",
+  "source_commit": "c1009ea9d2764fcaea9aa3fa6bc9c8d571b03e46",
+  "source_sha256": "5440d26c8318f89b71eec7851bc473ade96019448746a65d3c001f4ddf49389c",
+  "source_native_receipt_sha256": "c3fb52a6e82b6f83b34d857077d71b19d496051068b8c7d068b3b389b7cc3ede",
+  "full_local_receipt_sha256": "70160cbc4e192c3670a811343922d711804e9ca096d6778b125f2ef3f709d6b6",
+  "calendar_days": 5428,
+  "paths": 48000,
+  "blocks_days": [
+    10,
+    20,
+    40,
+    80
+  ],
+  "p95_dd_pct": {
+    "seed": [
+      48.304,
+      42.915,
+      39.736,
+      35.795
+    ],
+    "growth": [
+      70.742,
+      70.544,
+      66.039,
+      62.35
+    ],
+    "phase_preserving_full": [
+      70.304,
+      70.105,
+      65.709,
+      63.213
+    ]
+  },
+  "decision": "Growth phase is primary tail-risk driver; lowering risk only on rare Bear R3 selections does not resolve portfolio MC gate. Diagnostics not native price-path execution; daily marks may omit intraday extremes; historical handoff used as analytical segmentation only. No promotion.",
+  "live_modified": false
+}
