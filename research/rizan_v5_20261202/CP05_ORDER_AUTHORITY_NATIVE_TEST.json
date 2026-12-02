@@ -1,0 +1,26 @@
+{
+  "status": "PASS_ISOLATED_CSHARP_ORDER_AUTHORITY",
+  "source_commit": "1184a23a2f8e1df17b38c26ad506878ef1207194",
+  "test_commit": "8d4ecc3122437feb61da12ac7913588b55daf0b3",
+  "ci_run": 46831613581,
+  "job": 143289813701,
+  "observed_log": "PASS authority assertions=29 concurrent_contenders=128 accepted_reservations=1",
+  "checks": [
+    "No unreconciled view",
+    "Single concurrent reservation",
+    "Risk scaling once and normalized volume",
+    "Stale snapshot and revision rejection",
+    "Unknown submission retained",
+    "Definite rejection/cancel only",
+    "Visible new position and exact revision required",
+    "Duplicate submission and client id blocked",
+    "Latched halt"
+  ],
+  "limitations": [
+    "Process-local lock and single unresolved child only, no distributed ownership or persistence",
+    "Caller must authenticate client-id to broker-position mapping and include all risk/position exposure in snapshot",
+    "Does not yet integrate broker adapter or multiple partial fills",
+    "No financial replay yet"
+  ],
+  "next": "Integrate synchronous simulator pilot reject-only at actual fill gate with off mode no-op; separate full capacity consolidation and scaled execution."
+}
