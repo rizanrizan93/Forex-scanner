@@ -1,0 +1,19 @@
+{
+  "status": "PREDECLARED_SECOND_DIAGNOSTIC_BEFORE_EXECUTION",
+  "parent": "b26b26c31191f00f82faf84cc04d10ee83fc741b",
+  "arm": "EXIT_RELEASE",
+  "profile_changes": {
+    "XauTarget": 3.5,
+    "BtcBuyTarget": 10,
+    "BtcBuyHours": 48
+  },
+  "unchanged": "All risk caps, stops, nominal leverage, no artificial position limit, router on, GrowthBrain off",
+  "initial": 1000000,
+  "year": 2020,
+  "costs": [
+    1,
+    2
+  ],
+  "hypothesis": "Earlier profit target/expiry can free margin and remove blocked subsequent opportunities; no extra risk, but may truncate right tail.",
+  "gates": "Same original paired 2020 gate including 180 baskets/year; require both costs and higher worst-cost ending balance than control. Joint parameter diagnostic not causal attribution of individual edits. No promotion without separate temporal test."
+}
