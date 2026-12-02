@@ -1,0 +1,20 @@
+{
+  "status": "preregistered supplementary diagnostic; independent of original selection gate",
+  "reference": "BALANCED40 predeclared full-history reference, not a selected winner",
+  "initial": 1000000,
+  "year": 2021,
+  "costs": [
+    1,
+    2
+  ],
+  "runtime_artifact": 15583788317,
+  "physical_cutoff_exclusive": "2022-01-01",
+  "warmup": {
+    "XAU": "2018-01-01",
+    "EUR": "2018-01-01",
+    "BTC": "2019-01-01"
+  },
+  "same_gates_as_2020": true,
+  "reason": "Measure reference behavior in a distinct calendar period even if no 2020 profile qualifies; cannot rescue a failed 2020 selection or establish independent OOS because historical data was used in V4/seed development.",
+  "promotion_allowed": false
+}
