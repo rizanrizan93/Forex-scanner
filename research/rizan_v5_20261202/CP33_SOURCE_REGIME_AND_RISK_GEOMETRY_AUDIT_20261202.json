@@ -1,0 +1,78 @@
+{
+  "status": "ACTUAL_CANONICAL_TAPE_PRIOR_DAY_REGIME_DIAGNOSTIC_NO_PNL",
+  "source": "69f7c47a9369137756e57a374021e01dd5946c04",
+  "script_sha256": "65f0f5590ab0059b699403b94a2391fa06cb3c6c24c949ce60734ba2c748746f",
+  "detail_sha256": "3c3f4163dd60db0339b20c2e84d825dd1f1a107e049498039353db14a4de025c",
+  "exit_code": 0,
+  "period": "2020-01-01 to 2026-11-13T03:00:00Z",
+  "rule": "Strict earlier UTC daily close: BULL close>EMA50>EMA200 and ret20>0, BEAR inverse, else MIXED. HIGH if trailing20 log-return SD above strictly earlier 252-day 90th percentile. No parameter tuning or trading selection.",
+  "columns": [
+    "buy",
+    "sell",
+    "high_volatility_count"
+  ],
+  "symbols": {
+    "XAU": {
+      "daily_bars": 4670,
+      "signals": 1403,
+      "BULL": [
+        502,
+        119,
+        78
+      ],
+      "BEAR": [
+        54,
+        130,
+        2
+      ],
+      "MIXED": [
+        336,
+        262,
+        79
+      ]
+    },
+    "EUR": {
+      "daily_bars": 4693,
+      "signals": 288,
+      "BULL": [
+        62,
+        29,
+        1
+      ],
+      "BEAR": [
+        50,
+        25,
+        19
+      ],
+      "MIXED": [
+        94,
+        28,
+        11
+      ]
+    },
+    "BTC": {
+      "daily_bars": 2874,
+      "signals": 255,
+      "BULL": [
+        109,
+        4,
+        7
+      ],
+      "BEAR": [
+        4,
+        19,
+        5
+      ],
+      "MIXED": [
+        85,
+        34,
+        6
+      ]
+    }
+  },
+  "source_audit": {
+    "volume_cap": "Original XAU/EUR submission code already caps a physical batch to symbol VolumeInUnitsMax/ChildUnits before CapQuantity; initial hypothesis of incorrect total-basket cap not established. Do not remove it.",
+    "risk_geometry": "Original FrozenCore.ChildRisk includes exit slip plus two commissions; XAU planned fill and EUR PlannedChildRisk include entry slip. V5 Preflight multiplies nativeRiskUnit by 1.05 and adds spread+2*slip+2*fee. Potential conservative overlapping buffer; exact geometry and cost factor need paired one-factor native tests, not removal on assumption."
+  },
+  "interpretation": "EUR raw bear-regime signals skew long 50/75; XAU and BTC skew short. Descriptive source counts only, not profits, admissions, causal legacy signal selection, or a reason to disable any family. XAU source excludes attached addons. Do not start strategy promotion before CP33 controls."
+}
