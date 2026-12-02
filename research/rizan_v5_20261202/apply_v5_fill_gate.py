@@ -123,3 +123,29 @@ p=d/'Replay.cs'
 edit('false,()=>Data.EurTape(edata));','false,()=>Data.EurTape(edata));etape=CausalFamilyRouter.AttachEur(edata,etape);')
 edit('l.IsXau&&Environment.GetEnvironmentVariable("RESEARCH_V5_ORIGIN_AUDIT")=="1"?(string)b.Origin:"GUARD47"', 'Environment.GetEnvironmentVariable("RESEARCH_V5_ORIGIN_AUDIT")=="1"?(l.IsXau?(string)b.Origin:CausalFamilyRouter.EurOrigin((DateTime)b.AtUtc)):"GUARD47"')
 print("V5_CP28_CHAMPION_PLUS_EUR_PATCH_APPLIED")
+
+# CP29/30 optional read-only shadow evidence for phase/capital policies.
+shutil.copy2(src/'CausalPhaseCapital.cs',d/'CausalPhaseCapital.cs')
+p=d/'AdaptiveGrowthBrain.cs'
+edit('  if(!Enabled)return;\n  var stop=', '  if(!Enabled&&!ProspectivePhaseGate.Enabled&&Environment.GetEnvironmentVariable("RESEARCH_V5_ADAPTIVE_CAPS")!="1")return;\n  var stop=')
+edit(' public static void SelfTest(){',''' static global::Rizan.V5.AllocationEvidence? V5Evidence(string symbol,DateTime at){
+  if(!daily.TryGetValue((symbol,at.Date),out var q))return null;
+  return new(q.Day,q.LastClosed,q.Count,q.Long,q.Short,q.Decay,q.Regime,q.Novelty);
+ }
+ public static (bool Ready,DateTime LastClosed) V5Readiness(DateTime at){
+  var newest=DateTime.MinValue;
+  foreach(var symbol in new[]{"XAUUSD","EURUSD","BTCUSD"}){
+   var e=V5Evidence(symbol,at);
+   if(e!=null&&e.Samples>=32&&e.Long>.05&&e.Short>=0&&!e.Decay&&e.Regime!=3&&e.Novelty<4&&e.LastClosed<at.Date&&e.LastClosed>=at.Date.AddDays(-30)&&e.LastClosed>newest)newest=e.LastClosed;
+  }
+  return (newest!=DateTime.MinValue,newest);
+ }
+ public static double V5Cap(string symbol,DateTime at,double baseline)=>global::Rizan.V5.AdaptiveCapitalBudget.Cap(baseline,at,V5Evidence(symbol,at));
+ public static void SelfTest(){''')
+p=d/'SeedController.cs'
+edit('if(c.HandoffGate!="off"){','if(c.HandoffGate!="off"&&!ProspectivePhaseGate.Enabled){')
+edit('if(gateDays==null||gateDays.Contains(at.Year*10000+at.Month*100+at.Day)){graduated=at;', 'if(ProspectivePhaseGate.Enabled?ProspectivePhaseGate.Allow(at,host.Account.Balance,host.Account.Equity,peak,host.Positions.Count,host.PendingOrders.Count,host.PortfolioReady&&host.NoForeignExposure(),Goal):(gateDays==null||gateDays.Contains(at.Year*10000+at.Month*100+at.Day))){graduated=at;')
+edit('HandoffGate=c?.HandoffGate??"off",','HandoffGate=ProspectivePhaseGate.Enabled?"V5_PROSPECTIVE":c?.HandoffGate??"off",')
+p=d/'Replay.cs'
+edit('AdaptiveGrowthBrain.Finish();if(V5ReplayGate.Enabled)', 'AdaptiveGrowthBrain.Finish();if(ProspectivePhaseGate.Enabled)File.WriteAllText(args[2]+".v5_phase.json",JsonSerializer.Serialize(ProspectivePhaseGate.Audit()));if(V5ReplayGate.Enabled)')
+print("V5_CP29_30_PROSPECTIVE_PHASE_AND_CAPITAL_PATCH_APPLIED")
