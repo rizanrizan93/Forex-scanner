@@ -1,0 +1,38 @@
+{
+  "status": "ACTUAL_DAILY_EVIDENCE_DIAGNOSTIC_NO_GATE_RELAXATION",
+  "scope": "Fixed CP29 B1 daily records from 2013-04-16 through 2014-12-31; 625 calendar observations per symbol. Not new replay.",
+  "required_long_edge": 0.05,
+  "results": [
+    {
+      "symbol": "XAUUSD",
+      "days": 625,
+      "count_ge32": 625,
+      "long_gt_005": 0,
+      "max_long": 0.028858036295856336,
+      "max_count": 120,
+      "short_ge0": 131,
+      "joint_qualified": 0
+    },
+    {
+      "symbol": "EURUSD",
+      "days": 625,
+      "count_ge32": 625,
+      "long_gt_005": 0,
+      "max_long": -0.029689622448899413,
+      "max_count": 86,
+      "short_ge0": 216,
+      "joint_qualified": 0
+    },
+    {
+      "symbol": "BTCUSD",
+      "days": 625,
+      "count_ge32": 0,
+      "long_gt_005": 0,
+      "max_long": 0,
+      "max_count": 0,
+      "short_ge0": 625,
+      "joint_qualified": 0
+    }
+  ],
+  "decision": "Main blocker is insufficient positive mature long edge (not missing wiring after fix). Improve seed-era independent candidate generation and exact shadow outcomes. Do not lower threshold retrospectively."
+}
