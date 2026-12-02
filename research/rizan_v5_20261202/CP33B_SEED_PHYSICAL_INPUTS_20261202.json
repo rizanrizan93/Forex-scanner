@@ -1,0 +1,58 @@
+{
+  "status": "CP33B_PHYSICAL_SEED_PREFIX_INPUTS_PREPARED_NO_FINANCIAL_REPLAY",
+  "source": "4082fd6a752bcde0b15e5375b9fb04d94c9d19a3",
+  "audit": "6e8c2a4d9da0bbba25cbb7943811fbeee2bc2741",
+  "cutoff_exclusive": "2019-01-01T00:00:00Z",
+  "input_audit_sha256": "3f66591a98f2dca12c7d843f3c08e163739d3aca9d60bb341cd37881aef5564f",
+  "prepare_script_sha256": "673ffa00d9e7b86639ecfb60296f8e48218148b19929012d9957cfaa4a9861be",
+  "inputs": {
+    "XAU": {
+      "rows": 2531534,
+      "sha256": "2f253e709abc6d3f520d73836fbb91817f4a7de673ec038d150cdd6244a021a9",
+      "last": "2018-12-31T21:58Z"
+    },
+    "EUR": {
+      "rows": 2659628,
+      "sha256": "550c784a3365e2179bb046da66a1e7f285212fe663d2e6e0cbce232921171ed5",
+      "last": "2018-12-31T21:59Z"
+    },
+    "BTC": {
+      "rows": 0,
+      "sha256": "d38894f807cbf061b74455a38e9dfaad77fb1a84c4e351705ab26277be8b0ee3"
+    },
+    "seed0": {
+      "rows": 1883,
+      "sha256": "181acbb3bc6efefc7eb108c0c0243dfb5f76b8ebce8ad8cab289b0846e0de367"
+    },
+    "seed1": {
+      "rows": 1119,
+      "sha256": "1abb25ffb52a8ee5bc16833c22bc192590d9bddbcd98522865f42d5c66241297"
+    },
+    "gate": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "profile": {
+      "sha256": "9d0cbf121156360cf1ec84b384b0cedd1b462cbf0be0e4f438eef5e5e0ef14f2",
+      "change": "EndYear only"
+    }
+  },
+  "btc_export_actual": {
+    "runtime_artifact": 15612702589,
+    "exit": 0,
+    "signals": 0,
+    "compression": 0,
+    "financial_replay": false
+  },
+  "compatibility": "Original simulator requires last BTC row for cutoff. Guarded patch permits header-only BTC exclusively for physical 2012-2018 Seed diagnostic with no signals and Seed Universe=4, no post-2018 data. New build pending. Retrospective Seed selection remains noncausal; physical truncation alone cannot fix it.",
+  "archive": {
+    "name": "RIZAN_CP33B_PHYSICAL_CAPACITY_SEED_INPUT_EVIDENCE_20261202.zip",
+    "bytes": 11577,
+    "sha256": "e7a571be39c70358b2faffd8fc6a88f9b9667a5638362d317a01f3e24d62a84a",
+    "entries": 9,
+    "manifest_verified": true,
+    "private_feeds_excluded": true
+  },
+  "financial_ablation_executed": 0,
+  "protected": "Research branch only"
+}
