@@ -1,0 +1,231 @@
+{
+  "status": "BEAR_SWING_TRAILING_STANDALONE_NATIVE_TERMINAL_REJECT_PROMOTION",
+  "frozen_v4": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "previous_p01": "bb6e5d36b8996ae22536f491e7058f5253a7c6f0",
+  "screen": {
+    "swing": {
+      "configs": 108,
+      "evaluations": 24714,
+      "proposals": 249,
+      "receipt_sha256": "3c18fbda2e0061e32d59daa877176033b593218cdfa8fc17288d211acc8ac1f4",
+      "source_sha256": "ad2d99e4fc94f3ca0c2a75c37906da44a7f0d56e390c6af0dc51c075f4bdb294",
+      "physical_prefix_exact": true
+    },
+    "trailing": {
+      "configs": 24,
+      "evaluations": 1980,
+      "proposals": 19,
+      "receipt_sha256": "94575a8e10f193038f3b7d9b69195d278546d90ef90e65b2c8f138383cb945ee",
+      "physical_prefix_exact": true
+    }
+  },
+  "runtime": {
+    "swing": {
+      "commit": "e968822f8b25dc83fab33385ddf57c2a887bf5ed",
+      "run": 46774083135,
+      "artifact": 15554665061,
+      "sha256": "8e3cc515e4f6857191983a5e311f5e7cc7c0e473c5c4acc39f9475671beef530",
+      "receipt_sha256": "a986491fc171c56d74902679cd133a8b991112591c74187283e9d5c4b0935175",
+      "prefix_sha256": "ee678359bd524aa390d8382fbff96220b42ae7cf331444686ecdfe44bcb93c45",
+      "audit_sha256": "381b3b7461aef82a6babec653f5eabe5a589150deceb864927fa4776a51023e2"
+    },
+    "trailing": {
+      "commit": "ce0f4c8ef1f7e5e762a68f2198d76b40bfac3c53",
+      "run": 46774633792,
+      "artifact": 15553624455,
+      "sha256": "3f3d66ba3c3398d0dd0bb36752b168c7914ef2ef185aa76f5a45b778bbbad165",
+      "receipt_sha256": "44b94fc04f795d71850abadc947cbbf5f0d342d3ea764015b55e22dbfc739157",
+      "prefix_sha256": "c1a34d99ca07fe2d4af322a8ea3b8ebe8f320b5bc6d533e6fb757c2192f379d3",
+      "audit_sha256": "46891ed628a1ee3f4bc3fae2e55a1d6dfcfb2a1f2f70b209636f521a17315a1b"
+    }
+  },
+  "native_full_cases": 16,
+  "native_prefix_cases": 16,
+  "raw_feed_rows": 14943348,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "active_results": [
+    {
+      "family": "swing",
+      "initial": 5000,
+      "risk": 0.01,
+      "cost": 1,
+      "balance": 5071.941166027977,
+      "dd": 9.523183201134534,
+      "margin": 1.7442238740834102,
+      "entries": 147,
+      "pf": 1.0264884717085436,
+      "mc_p95_rounded": [
+        19.4637,
+        18.6553,
+        17.2046,
+        15.594
+      ]
+    },
+    {
+      "family": "swing",
+      "initial": 5000,
+      "risk": 0.01,
+      "cost": 2,
+      "balance": 4756.315517768596,
+      "dd": 11.91938171723069,
+      "margin": 1.5802387170998733,
+      "entries": 147,
+      "pf": 0.9080717246727601,
+      "mc_p95_rounded": [
+        22.4946,
+        21.8107,
+        20.4693,
+        19.0954
+      ]
+    },
+    {
+      "family": "swing",
+      "initial": 5000,
+      "risk": 0.02,
+      "cost": 1,
+      "balance": 5229.90575162952,
+      "dd": 18.115896474044042,
+      "margin": 3.576651302423675,
+      "entries": 147,
+      "pf": 1.037454344478873,
+      "mc_p95_rounded": [
+        36.6271,
+        35.2566,
+        32.8566,
+        29.5079
+      ]
+    },
+    {
+      "family": "swing",
+      "initial": 5000,
+      "risk": 0.02,
+      "cost": 2,
+      "balance": 4571.018296085676,
+      "dd": 22.619295290469445,
+      "margin": 3.112861489772773,
+      "entries": 147,
+      "pf": 0.9255352363706945,
+      "mc_p95_rounded": [
+        41.3932,
+        40.152,
+        38.5106,
+        36.0194
+      ]
+    },
+    {
+      "family": "trailing",
+      "initial": 5000,
+      "risk": 0.01,
+      "cost": 1,
+      "balance": 5020.398604001657,
+      "dd": 1.6181351346320811,
+      "margin": 0.2526465767706458,
+      "entries": 6,
+      "pf": 1.2672583269386,
+      "mc_p95_rounded": [
+        3.7687,
+        3.4778,
+        3.5407,
+        3.1163
+      ]
+    },
+    {
+      "family": "trailing",
+      "initial": 5000,
+      "risk": 0.01,
+      "cost": 2,
+      "balance": 4995.387086073184,
+      "dd": 1.7854958570817994,
+      "margin": 0.25275621614310323,
+      "entries": 6,
+      "pf": 0.9469094559205563,
+      "mc_p95_rounded": [
+        4.1788,
+        3.8212,
+        3.8914,
+        3.4431
+      ]
+    },
+    {
+      "family": "trailing",
+      "initial": 5000,
+      "risk": 0.02,
+      "cost": 1,
+      "balance": 5096.099292857457,
+      "dd": 4.662614280794947,
+      "margin": 0.5088703947917926,
+      "entries": 6,
+      "pf": 1.4951714174439867,
+      "mc_p95_rounded": [
+        9.8442,
+        8.9415,
+        8.9031,
+        7.8866
+      ]
+    },
+    {
+      "family": "trailing",
+      "initial": 5000,
+      "risk": 0.02,
+      "cost": 2,
+      "balance": 4963.4552511725215,
+      "dd": 4.278944005387633,
+      "margin": 0.5093112584642167,
+      "entries": 6,
+      "pf": 0.8182705616740035,
+      "mc_p95_rounded": [
+        9.3906,
+        8.5947,
+        8.7492,
+        7.8231
+      ]
+    }
+  ],
+  "no_fill_cases": {
+    "initial": 100,
+    "risk": [
+      0.01,
+      0.02
+    ],
+    "cost": [
+      1,
+      2
+    ],
+    "families": [
+      "swing",
+      "trailing"
+    ],
+    "count": 8,
+    "balance": 100,
+    "mc_excluded": true
+  },
+  "mc_paths": 128000,
+  "mc_blocks": [
+    12,
+    24,
+    48,
+    96
+  ],
+  "native_prefix": {
+    "all_exact": true,
+    "active_swing_closed_trades": 137,
+    "active_trailing_closed_trades": 6,
+    "equity_marks": 3644
+  },
+  "archive": {
+    "name": "RIZAN_BEAR_SWING_TRAILING_RESEARCH_20261202.zip",
+    "bytes": 67587660,
+    "entries": 35,
+    "sha256": "9cfc4671ff424b3cf283411de1cf48fc4f7e5eeeaeb439de339267e06e9b6a86",
+    "verified": true,
+    "delivery": "chat sandbox; exact Python sources and runtime zips included; C# source pinned in repository"
+  },
+  "decision": "No promotion. All active arms lose money at double costs, insufficient BTC evidence, $100 min-volume problem. Next independent research M15/M30 execution with H4/D1 bearish context, BTC-specific cost and regime, multi-asset trend exits; V4 remains unchanged.",
+  "limitations": [
+    "Standalone native C# M1 execution, not integrated V4 order authority; one active short per symbol for ownership; approximate financing, spread and slippage.",
+    "Reused historic data; no independent OOS. Daily-equity block MC misses intraminute DD and is weak with only six trailing fills.",
+    "No live broker certification or $10B achievement."
+  ],
+  "live_modified": false,
+  "background_jobs_active": false
+}
