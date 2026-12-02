@@ -1,0 +1,60 @@
+{
+  "status": "terminal arm B1 verified; B2 pending; not promoted",
+  "runtime_artifact": 15582894010,
+  "profile": "BALANCED40",
+  "seed_stress_cap": 0.06,
+  "initial": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "raw_sha256": "587ea59b00d064d33eddca0ea93da59489ca009a168a2b44e3cfa8a8cb523d24",
+  "balance": 25813486.098013096,
+  "max_equity_dd_pct": 28.88896671507833,
+  "margin_pct": 49.01065995890148,
+  "baskets": 2853,
+  "calendar_months": 179,
+  "baskets_per_month": 15.938547486033519,
+  "requests": 5732,
+  "filled_orders": 5716,
+  "max_positions": 10,
+  "ledger_interval_peak": 10,
+  "symbol_peaks": {
+    "XAUUSD": 4,
+    "EURUSD": 4,
+    "BTCUSD": 2
+  },
+  "ledger_residual": 6.332993507385254e-7,
+  "pf": 1.7939325136610211,
+  "handoff": {
+    "at": "2019-06-20T07:15:00Z",
+    "balance": 1077103.8989998214
+  },
+  "mc": {
+    "type": "sampled-equity log-return block bootstrap, not price path execution",
+    "paths": 16000,
+    "block_lengths": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      49.202060468146904,
+      45.460180839405574,
+      41.21663617679205,
+      37.15138911930496
+    ],
+    "breaches60": [
+      13,
+      2,
+      0,
+      0
+    ]
+  },
+  "all_numeric_checks_pass": true,
+  "limits": [
+    "retrospective seed configuration",
+    "synthetic M1 intrabar",
+    "no broker stopout",
+    "not certified historical broker sessions",
+    "no promotion before paired audit and independent causal validation"
+  ]
+}
