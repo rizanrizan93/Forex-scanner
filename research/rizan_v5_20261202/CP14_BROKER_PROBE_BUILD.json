@@ -1,0 +1,43 @@
+{
+  "status": "ACTUAL_CTRADER_SDK_COMPILE_PASS_CERTIFICATION_BLOCKED_ON_DEMO_METADATA",
+  "source": "6ecf1e3f3eaa2d6dd3e4d8652b388497b13a10ab",
+  "sdk": "cTrader.Automate 1.0.21",
+  "target": "net6.0",
+  "build_commit": "fbc965886bd56692cdbe2f2851b2d4284f3e1292",
+  "run": 46839751337,
+  "job": 143317035495,
+  "compile": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "artifact": {
+    "id": 15584625608,
+    "archive_sha256": "f9915d422b4aa48fb6f129fa03420c3442db6e34932aac902ec690813b63f1ba",
+    "algo_sha256": "f0a300498a46a9a15296b5bf9d18ee651fb5ca7053d5b25ebe16f8621fddf4f6",
+    "delivery_name": "RizanV5BrokerProbe.algo",
+    "manifest_verified": true
+  },
+  "safety": [
+    "AccessRights.None",
+    "Refuses LIVE before symbol inspection",
+    "No order methods, credentials, network, persistence or account identifiers",
+    "DEMO read-only one-shot logs; stops automatically"
+  ],
+  "official_sources": [
+    "https://help.ctrader.com/ctrader-algo/references/Account/IAccount/",
+    "https://help.ctrader.com/ctrader-algo/references/MarketData/Symbols/Symbol/",
+    "https://help.ctrader.com/trading-with-ctrader/dynamic-leverage/",
+    "https://help.ctrader.com/trading-with-ctrader/conditions/",
+    "https://help.ctrader.com/ctrader-algo/guides/estimated-margin/",
+    "https://www.fpmarkets.com/en-id/ctrader-fees-and-charges/",
+    "https://www.nuget.org/packages/cTrader.Automate/1.0.21"
+  ],
+  "findings": [
+    "Dynamic leverage tiers are USD-notional based; effective leverage bounded by account leverage.",
+    "Account.StopOutLevel and symbol metadata are accessible. Stop-out type/threshold determined by broker; verify exact account/contract.",
+    "Backtest GetEstimatedMargin does not account for existing exposure; cannot certify broker from simulator.",
+    "Demo estimates are current, not historical or LIVE guarantee."
+  ],
+  "next": "User runs probe only on FP Markets DEMO with XAU/EUR/BTC, sends redacted log. Verify actual account tier, volume, commission, conversion, stopout type/threshold and execution in controlled demo. No actual account accessed or changed.",
+  "live_modified": false
+}
