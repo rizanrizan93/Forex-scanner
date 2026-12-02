@@ -21,7 +21,7 @@ public sealed record RiskConfig(double SoftDD=.20,double DefensiveDD=.30,double 
 }
 public sealed record AccountSnapshot(DateTimeOffset At,double Balance,double Equity,double Margin,double OpenRisk,
  double ReservedMargin,double ReservedRisk,int Positions,int ReservedPositions,bool Reconciled,bool FeedHealthy,bool AllProtected);
-public sealed record RiskRequest(double RequestedRisk,double RequestedMargin,int AdditionalPositions);
+public sealed record RiskRequest(double RequestedRisk,double RequestedMargin,int AdditionalPositions,bool BudgetEnvelope=false);
 public sealed record RiskState(double Peak,double Drawdown,bool Halted,DateTimeOffset? LastAt);
 public sealed record RiskDecision(bool Allowed,double Scale,string Reason,RiskState State);
 public sealed class PortfolioRiskGovernor {
@@ -51,11 +51,12 @@ public sealed class PortfolioRiskGovernor {
   if(capital<=0)return Deny("NO_CAPITAL");
   double currentMargin=a.Margin+a.ReservedMargin;
   double currentRisk=(a.OpenRisk+a.ReservedRisk)*cfg.StressFactor;
-  double riskRoom=capital*cfg.OpenRiskLimit-currentRisk;
-  double marginRoom=Math.Min(capital*cfg.MarginLimit-currentMargin,a.Equity*(1-cfg.MinimumFreeMarginFraction)-currentMargin);
-  if(riskRoom<=0||marginRoom<=0)return Deny("RISK_OR_MARGIN_BUDGET");
   double ddScale=dd<cfg.SoftDD?1:dd<cfg.DefensiveDD?.75:.35;
-  double factor=Math.Min(ddScale,Math.Min(cfg.SingleBasketLimit*capital/(cfg.StressFactor*r.RequestedRisk),
+  double budgetScale=r.BudgetEnvelope?ddScale:1;
+  double riskRoom=capital*cfg.OpenRiskLimit*budgetScale-currentRisk;
+  double marginRoom=Math.Min(capital*cfg.MarginLimit*budgetScale-currentMargin,a.Equity*(1-cfg.MinimumFreeMarginFraction)-currentMargin);
+  if(riskRoom<=0||marginRoom<=0)return Deny("RISK_OR_MARGIN_BUDGET");
+  double factor=Math.Min(r.BudgetEnvelope?1:ddScale,Math.Min(cfg.SingleBasketLimit*capital*budgetScale/(cfg.StressFactor*r.RequestedRisk),
     Math.Min(riskRoom/(cfg.StressFactor*r.RequestedRisk),marginRoom/r.RequestedMargin)));
   if(!double.IsFinite(factor)||factor<=0)return Deny("NO_SIZE");
   return new(true,Math.Min(1,factor),factor<1?"REDUCED":"ALLOW",state);
