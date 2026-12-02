@@ -1,0 +1,44 @@
+{
+  "status": "AUDIT_ONLY_CORRECTION_VERIFIED_BOTH_COSTS",
+  "source": "f3121303a87234cf33ec3edae0a149586bde8945",
+  "ci_run": 46861978272,
+  "artifact": 15593756733,
+  "sha256": "03be1553a9dd87c845a04d13326bb392d1d89d99890fc6aaab49b97cc1266511",
+  "runtime_manifest_verified": true,
+  "window": "2020, $1m isolated, CONTROL paired",
+  "results": [
+    {
+      "cost": 1,
+      "orders": 1253,
+      "equity_marks": 1664,
+      "baskets": 168,
+      "raw_sha256": "8f350f5ac46032927fe3755b160d0dc627e3d1e6a3d015bf79d153e979c6efe9",
+      "xau_origins": {
+        "INCUMBENT": 56,
+        "XAU_H1_DISPLACEMENT": 32,
+        "XAU_H4_SWEEP16_D1": 4,
+        "XAU_H4_TREND24_D1": 12
+      }
+    },
+    {
+      "cost": 2,
+      "orders": 1189,
+      "equity_marks": 1664,
+      "baskets": 169,
+      "raw_sha256": "0b3347c671d4ec25f299411df1698ada6d1c842557e03d05cb9edaad3c9cd2dc",
+      "xau_origins": {
+        "INCUMBENT": 56,
+        "XAU_H1_DISPLACEMENT": 33,
+        "XAU_H4_SWEEP16_D1": 4,
+        "XAU_H4_TREND24_D1": 12
+      }
+    }
+  ],
+  "parity": "Exact OrderLedger, EquityCurve, Summary and Ledger except Origin in both arms. No trading logic changed. Old default GUARD47 misattributed all XAU basket families; CP18 old origin audit cannot assert no added XAU entries. BTC origin explicit and still valid.",
+  "corrected_2020_addon_baskets": [
+    48,
+    49
+  ],
+  "notes": "2020 BTC bull compression positive in both cost arms despite CP17 aggregate historical loss; evidence against blanket disabling from hindsight.",
+  "flag": "RESEARCH_V5_ORIGIN_AUDIT=1; off retains original legacy records."
+}
