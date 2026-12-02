@@ -1,0 +1,10 @@
+{
+  "status": "EXACT_FROZEN_PROFILE_RECOVERED",
+  "parent": "e3d1e785318df0cc6f5c57cb743c14f90a34af19",
+  "source": "research/8962_incumbent_intelligence_20261201/FULL_B1_PROFILE.json",
+  "actual_sha256": "a423771dbf12cec790c864a9e41a66a7636388ec6eed79b09486ba28a4283748",
+  "expected_sha256": "a423771dbf12cec790c864a9e41a66a7636388ec6eed79b09486ba28a4283748",
+  "bytes": 6096,
+  "reconstruction": "Original integrated progress archive profile, replace only Id INTEGRATE_early_normal_8962 with INCUMBENT_SHADOW_OVERLAY_FULL; identical hash to frozen profile and matches repository source ID.",
+  "live_modified": false
+}
