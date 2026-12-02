@@ -42,7 +42,7 @@
   return(h.Length,mean-1.5*sd/Math.Sqrt(h.Length));
  }
  static void BuildBearOne(Data d,IEnumerable<Idea> source,string symbol,DateTime stop){
-  var market=BearHistory(d);var shadows=BuildShadow(d,source.Where(x=>x.Side<0));
+  var market=BearHistory(d);var shadows=BuildShadow(d,source.Where(x=>x.Side<0),symbol);
   var draw=shadows.Where(x=>BearAt(market,x.Entry)?.Draw==true).ToArray();
   var persistent=shadows.Where(x=>BearAt(market,x.Entry)?.Persistent==true).ToArray();
   for(var day=new DateTime(2012,1,1,0,0,0,DateTimeKind.Utc);day<=stop.Date;day=day.AddDays(1)){
