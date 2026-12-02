@@ -1,0 +1,51 @@
+{
+  "status": "ACTUAL_V4_REOPEN_BOUNDED_CONTROL_B2_TERMINAL",
+  "prereg": "1fc6c615bea0dadd3b5bb83467a40b2441b55406",
+  "runner": "1a509f3ad852832ea11c9d4319b20048abd196df",
+  "audit_source": "c2734d439b6a8ef5f986a874b367680f3f323df8",
+  "runner_sha256": "7e6b2a3b3722ab3bc22fde185cf5550d4ee7ef258f5c81b7edab70f914e465c5",
+  "auditor_sha256": "9df7d4559bf0ab731b3af4b5638d2f80b5a67d58aa3cb856ecbaecf20d919369",
+  "runtime_artifact": 15585443711,
+  "period": "2020 physical CP18 inputs, isolated $1m, V5 gate off",
+  "cost": 2,
+  "exit": 0,
+  "receipt_sha256": "6cfe95380e285b0a567079ae40628c6acb849f15d747c9ae834e724dd7cdbf66",
+  "balance": 4027126.7935034144,
+  "dd": 58.7070737471197,
+  "margin": 54.40328484910909,
+  "baskets": 170,
+  "frequency": 14.166666666666666,
+  "orders": 3317,
+  "fills": 3317,
+  "peak_positions": 108,
+  "ledger_residual": 7.916241884231567e-8,
+  "mc": {
+    "marks": 1662,
+    "paths": 16000,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      81.32238755789825,
+      81.29289689392954,
+      79.1840500039526,
+      76.66519182162261
+    ],
+    "breach60": [
+      1759,
+      1728,
+      1655,
+      1525
+    ]
+  },
+  "gates": {
+    "dd": true,
+    "mc": false,
+    "margin": false,
+    "frequency": false
+  },
+  "classification": "New actual native bounded V4-style control on isolated wallet; not full $100, no independent OOS or broker capacity. No candidate or protection change. Need paired B1 CONTROL and DD guard arms before comparison."
+}
