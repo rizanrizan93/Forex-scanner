@@ -1,0 +1,20 @@
+{
+  "status": "PREREGISTERED_V4_MARGIN_BUFFER_ONLY_DIAGNOSTIC",
+  "parent": "0d23ee0a7968e510a0a49f2ea155e496ba18a7bc",
+  "motivation": "Both isolated V4 control and legacy guard exceed 50% observed margin. Legacy guard failed. Test one existing pre-entry margin buffer independently without DD guard.",
+  "arm": {
+    "name": "MARGIN40",
+    "RESEARCH_ENTRY_MARGIN": 0.4,
+    "RESEARCH_ADMISSION_DD_GUARD": 0,
+    "RESEARCH_V5_FILL_GATE": 0
+  },
+  "controls": {
+    "B1": "1a176a9284d77920f7a08c93a8eaa5fa58be7b260d629941642e3d1ef5c2e511",
+    "B2": "6cfe95380e285b0a567079ae40628c6acb849f15d747c9ae834e724dd7cdbf66"
+  },
+  "runtime_artifact": 15585443711,
+  "period": "Same physically truncated CP18 2020 data, isolated $1m, both costs",
+  "invariants": "Existing V4 SharedMarginBudget retained, admission limit=min(native budget,0.4*reference), no artificial position cap, no change to risk budget or signal/exit rules. 40% is entry margin buffer only, observed margin can still rise. Must measure actual max margin; no guarantee.",
+  "gates": "Same V4_REOPEN_DD_GUARD_PREREG hard gates; compare same-cost control, MC 4000/block 12/24/48/96. No promotion on bounded data, no reoptimization using later data. If margin passes but MC/frequency fails, reject as standalone and record only for interaction research. No CP33 locked ablation waiver.",
+  "next_candidate_hypothesis": "Separately preregister an early, monotone, causal risk taper (no permanent 50% halt); test separately before any combination. Not implemented or tested by this prereg."
+}
