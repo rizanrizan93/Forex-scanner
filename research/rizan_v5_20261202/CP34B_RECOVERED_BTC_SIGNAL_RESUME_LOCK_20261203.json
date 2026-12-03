@@ -1,0 +1,68 @@
+{
+  "status": "INCOMPLETE_RESUMABLE_CP34B_RECOVERED_ALPHA_SIGNAL_PARITY",
+  "parent": "a42615c575bd3b554557687509dbb8740fe351f9",
+  "ultimate_target_usd": 1000000000000,
+  "full_native_reference": {
+    "v4_B1": 2889121804.3127027,
+    "v4_B2": 2441364966.2162995,
+    "v4_mc": [
+      68.33519663828672,
+      74.174268991831
+    ],
+    "v5_static08_B1": 1729243897.4872763,
+    "v5_static08_B2": 952783682.1639642,
+    "cp17_incumbent_B1": 804627299.3579174,
+    "cp17_incumbent_B2": 292860841.6488881,
+    "new_full_replay": false
+  },
+  "this_turn": {
+    "native_successes": 9,
+    "parity": 3,
+    "active_2025": 6,
+    "sampled_equity_mc_paths": 96000,
+    "partial_fixed_ledger_cases": 48,
+    "locked_reproduction_cases": 8,
+    "closed_daily_fixed_ledger_mc_paths": 16000,
+    "actual_m1_shadow_arms": 7,
+    "trade_cost_evaluations": 6142,
+    "qualifying_shadow_arms": 1,
+    "csharp_signal_full": 1295,
+    "csharp_signal_prefix": 473
+  },
+  "cp33e_five_window_summary": {
+    "STATIC06": {
+      "geomean_uplift_pct": 16.154803493225703,
+      "risk_pass": 9,
+      "frequency_pass": 0,
+      "max_mc": 61.28258032321021
+    },
+    "STATIC07": {
+      "geomean_uplift_pct": 20.067757660789255,
+      "risk_pass": 8,
+      "frequency_pass": 0,
+      "max_mc": 61.225623198353105
+    },
+    "XAU_ADAPTIVE": {
+      "geomean_uplift_pct": 13.162601176159683,
+      "risk_pass": 10,
+      "frequency_pass": 0,
+      "max_mc": 52.66027493327338
+    },
+    "summary_sha256": "d3afcb54c2428831bcb645bcf6fc470dcb1399298df78166fd73a68001b11149",
+    "classification": "Geometric ratio of annual diagnostic balances vs matching CONTROL, not chained return."
+  },
+  "checkpoints": {
+    "fixed_recovery": "899235da2378101ee18f0e8526c742b74bd6f167",
+    "shadow_qualified": "a35de824585cd2bd062b5185ac613767583aa043",
+    "csharp_source": "cd2428ec1aeff95649133aba6e756e46ad1935d5",
+    "csharp_parity": "72b2697dd53393423a419c6cd04c7c272c6c95ce",
+    "stress_2025": "a42615c575bd3b554557687509dbb8740fe351f9"
+  },
+  "resume_archive": {
+    "name": "RIZAN_CP34B_RECOVERED_BTC_NATIVE_SIGNAL_RESUME_20261203.zip",
+    "bytes": 41306386,
+    "sha256": "ecacca2c4b6d10543e82a0aad399c1dfaa093b68384840f1f4bc321190001ca6",
+    "verified_manifest_entries": 12
+  },
+  "next": "CP34A disabled parity and prereg headroom tests remain open. CP34B: integrate recovered BTC router from exact C# source, generate from completed canonical bars, incumbent-first TryAdd; explicit origin contract for stop1.5 H4/H1 ATR or 2 H1 ATR, target10R and hold72/128h on first and child orders and expiry. Respect original native risk authority, macro/market/occupancy/admission, no fixed PnL injection. Determine and preregister conservative incumbent priority/handoff and cooldown implementation before any financial test. Verify inactive-mode exact economic raw/gate parity, signal tape parity, physically truncated prefix, actual order contract and cash reconciliation; then paired bounded native replay and Monte Carlo, and only qualifying continuous $100 full 2012–2026. Preserve all frozen/main/VPS/LIVE. Missing original Fixed Basket kernel/104 tapes and R66; no claim full reproduction. All local processes terminal, no background jobs."
+}
