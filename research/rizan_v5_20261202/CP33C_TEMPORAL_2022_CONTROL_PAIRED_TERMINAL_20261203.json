@@ -1,0 +1,34 @@
+{
+  "status": "ACTUAL_TEMPORAL_2022_PAIRED_CONTROL_EXACT_FRESH_CP17",
+  "prereg": "e742de86d94c56d5fb0b89c8d193f25295959193",
+  "input_recovery": "131b12e1512968b9e467369520519fcd1cc7f7bc",
+  "runtime_ref": 15585443711,
+  "runtime_active": 15679895239,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 3133685.1997616165,
+      "dd": 20.432103395428793,
+      "margin": 31.665257786997664,
+      "baskets": 133,
+      "mc": 30.803579464641327,
+      "raw_sha256": "dfb60c36e51f49dfb8fa762026abe2eafcd8567ca6cc1d79dbb08ab6b30fa413",
+      "ledger_residual": -1.3969838619232178e-9
+    },
+    {
+      "cost": 2,
+      "balance": 2609758.4102777243,
+      "dd": 20.431335565512697,
+      "margin": 29.070514538865506,
+      "baskets": 133,
+      "mc": 31.531456906216725,
+      "raw_sha256": "2944ae77be471047e994f1246ad858a7dbdf8e915dfcf31ddd1e38974c1831ab",
+      "ledger_residual": -1.6205012798309326e-7
+    }
+  ],
+  "fresh_cp17_byte_equal": true,
+  "gate_core_equal": true,
+  "cp31_committed_summary_exact": true,
+  "new_mc_paths": 32000,
+  "decision": "Active three registered arms unlocked; no promotion. Fresh CP17 original baseline exact, not claim of original CP31 raw parity."
+}
