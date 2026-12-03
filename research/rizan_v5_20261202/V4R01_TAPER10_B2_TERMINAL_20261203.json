@@ -1,0 +1,53 @@
+{
+  "status": "ACTUAL_V4R01_TAPER10_B2_TERMINAL",
+  "prereg": "696620ce2fe760cf0e0ce3e7a274c4d0f3baa3e2",
+  "runtime_artifact": 15667528561,
+  "period": "2020 isolated $1m, V5 off",
+  "cost": 2,
+  "exit": 0,
+  "receipt_sha256": "8aaa7fa57c5775b260345947c75565a1f16e085fd51b96735d3421f33ca15082",
+  "balance": 3039927.629391932,
+  "dd": 45.929331769566424,
+  "margin": 54.40328484910909,
+  "baskets": 166,
+  "orders": 2232,
+  "fills": 2232,
+  "peak_positions": 85,
+  "ledger_residual": 4.842877388000488e-8,
+  "taper": {
+    "checks": 44406,
+    "reduced": 38162,
+    "zero": 0,
+    "min_factor": 0.09130447582168186
+  },
+  "mc": {
+    "paths": 16000,
+    "marks": 1662,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      76.77318810595177,
+      75.75183391343592,
+      72.36337092795254,
+      69.33823384124881
+    ],
+    "breach60": [
+      1252,
+      1141,
+      900,
+      708
+    ]
+  },
+  "gates": {
+    "dd": true,
+    "profit": true,
+    "mc": false,
+    "margin": false,
+    "frequency": false
+  },
+  "decision": "TAPER10 B2 improves control DD/MC but fails hard gates; finish B1 and TAPER15 before comparing."
+}
