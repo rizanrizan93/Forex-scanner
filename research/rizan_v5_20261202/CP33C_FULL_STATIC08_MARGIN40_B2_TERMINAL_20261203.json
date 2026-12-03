@@ -1,0 +1,61 @@
+{
+  "status": "FULL_B2_TERMINAL_B1_PENDING",
+  "prereg": "5899457c6c0b2bb4cad110ae2c81e0cd77871caf",
+  "build": "986b20966b1fd149345fda473306bd707f753d99",
+  "cost": 2,
+  "balance": 952783682.1639642,
+  "baseline": 292860841.6488881,
+  "uplift_pct": 225.3366605106803,
+  "dd": 39.76581907208655,
+  "mc_worst": 61.64539482644534,
+  "margin": 48.648013416673415,
+  "baskets": 2790,
+  "overall_frequency": 15.58659217877095,
+  "growth_baskets": 984,
+  "growth_frequency": 11.855421686746988,
+  "fills": 182074,
+  "max_positions": 1769,
+  "max_gross_notional": 14116784355.34104,
+  "ledger_residual": -0.001201033592224121,
+  "receipt_sha256": "a74edc2b50a7b8a45592c758dcba2d69dc3ee855045e842c6d9d0c9ec70e62b2",
+  "audit_sha256": "f17adfc074784bab544efaccb999d62d2109377e2ca88e265bbf37e526e3b3ec",
+  "seed_prefix": {
+    "OrderLedger": 1725,
+    "EquityCurve": 6169,
+    "Ledger": 1725,
+    "exact": true
+  },
+  "seed_audit_exact": true,
+  "handoff_exact": true,
+  "handoff_utc": "2019-06-20T07:15:00Z",
+  "handoff_balance": 534732.291000322,
+  "new_mc_paths": 16000,
+  "mc": {
+    "12": [
+      61.64539482644534,
+      281
+    ],
+    "24": [
+      59.65402084535325,
+      189
+    ],
+    "48": [
+      57.48500463896094,
+      105
+    ],
+    "96": [
+      55.335571625507676,
+      78
+    ]
+  },
+  "gates": {
+    "dd": true,
+    "mc": false,
+    "margin": true,
+    "overall_frequency": true,
+    "growth_frequency": false,
+    "seed_prefix": true,
+    "target_3b": false
+  },
+  "decision": "No promotion. Paired B1 initiated unchanged as preregistered supplementary diagnostic. No live changes."
+}
