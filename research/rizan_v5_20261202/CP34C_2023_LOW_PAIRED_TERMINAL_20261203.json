@@ -1,0 +1,41 @@
+{
+  "status": "ACTUAL_CP34C_2023_LOW_PAIRED_TERMINAL",
+  "parent": "6828f3cdab0af4f69383f18092e5531df018c9c9",
+  "runtime": 15699054777,
+  "year": 2023,
+  "initial": 1000000,
+  "cap": 0.005,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 2990651.842591863,
+      "dd": 38.35789506820765,
+      "mc": 45.307966279861084,
+      "margin": 18.372443767983142,
+      "baskets": 165,
+      "fills": 1036,
+      "raw": "6be6a5e679045d7002bb909867479d32eac3f10a10c31314eebb118b9f39fbca",
+      "gate": "8a26324adc827789499d865d87430b22c68b58cd1c6ff57c159d5c651aa24860",
+      "trace_fills": 51,
+      "recovered_baskets": 51
+    },
+    {
+      "cost": 2,
+      "balance": 1734730.088956559,
+      "dd": 42.61747693204524,
+      "mc": 49.66148664895716,
+      "margin": 19.646510586169804,
+      "baskets": 170,
+      "fills": 727,
+      "raw": "602299c1dda6168922ec3d34186520ceac99b0c61464fad0b03292b9067e58dc",
+      "gate": "195b7529d77148556b3efd23e933616444a7d0ff9c7cc1f1d250f40d6a25bd6a",
+      "trace_fills": 54,
+      "recovered_baskets": 54
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "all_trace_contracts_match": true,
+  "mc_paths": 32000,
+  "decision": "Risk pass both, highest 2023 frequency of CP34C variants, still below 180 baskets. Cost2 balance regresses against BASE and disabled adaptive. No promotion. Proceed fixed 2025 BASE parity and HALF/LOW pairs; retain all gates and no calendar selection."
+}
