@@ -1,0 +1,28 @@
+{
+  "status": "FULL_REFERENCE_RUNTIME_BUILD_AND_BOUNDED_PARITY_PASS",
+  "prereg": "5899457c6c0b2bb4cad110ae2c81e0cd77871caf",
+  "source": "92e9cf77dd1b5e090f3c63b5f9fab19a2e0c56bb",
+  "workflow": "e864e76d9ed40a633e964d141a553da39b1a378c",
+  "run": 47032384495,
+  "job": 144000145477,
+  "artifact": 15683404227,
+  "artifact_sha256": "95c4a0da5facb336c7aecfdb8dd6c03ee734f0c1b42cceface7098ccf573bdc5",
+  "manifest_verified": 187,
+  "assertions": {
+    "dynamic": 154172,
+    "indexed": 140021
+  },
+  "bounded_native_parity": {
+    "B1": "d899988e01ae7b59c6c0bf223dc60c9907a5bff1a86bd21d3e2f662e660780c6",
+    "B2": "63b33c110e346f2424743616f87a7d5cf3775c5d1fd46d7095160840f791c4de",
+    "raw_exact": true,
+    "gate_exact": true,
+    "both_exit": 0
+  },
+  "scripts": {
+    "bounded_runner": "79effb034e45548f4d238a310fb1c4ad80a4ea010fa1f68bf55c7433e215720a",
+    "full_runner": "4151010c30c6c73e2d0b46c07c3490e6e2e808ece46d021ce6c0c9d042db5ece",
+    "auditor": "667fb52169cd21e761e8612bdf0302790bef5bba9e463b2637f883b3da55143c"
+  },
+  "decision": "Full supplementary $100 STATIC08 MARGIN40 replay eligible as diagnostic, not final candidate; cost2 launched; no terminal yet. All frozen/main/VPS/LIVE untouched."
+}
