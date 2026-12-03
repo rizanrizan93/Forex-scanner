@@ -1,0 +1,19 @@
+{
+  "status": "ACTUAL_CP33_SYMBOL_CAP_BUILD_FIXTURES_PASS_NO_FINANCIAL_EXPERIMENT",
+  "prereg": "587fa983fcfc7698b93a4e53c04c5ef62b41f955",
+  "source": "ee41a17fdec08507726fc7696d76ac3c0496eb4b",
+  "build": "e93917044e17a07c9fd6e2e357cb88726969d596",
+  "run": 47009889597,
+  "job": 143924697502,
+  "artifact": 15673498944,
+  "bytes": 33782522,
+  "zip_sha256": "6ddadcc99121f1b0c9f32b70cd328ef25e04583b2cae568bf56b2be24c6f425c",
+  "manifest_verified": 187,
+  "fixtures": {
+    "assertions": 193966,
+    "exact_control": true,
+    "unchanged_portfolio_and_margin_bounds": true,
+    "monotone_envelope": true
+  },
+  "limits": "Pure native envelope tests, not financial evidence. Active symbol arms blocked until Seed/preflight terminal decisions and paired new control exact raw parity. Fixed authority cap .06, no margin/stress/portfolio/DD or position cap changes."
+}
