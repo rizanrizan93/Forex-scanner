@@ -1,0 +1,48 @@
+{
+  "status": "ACTUAL_DYNAMIC_SYMBOL_EARLY_PAIRED_TERMINAL",
+  "prereg": "61f902bcdec1b8a1805ac79807b28ff288533094",
+  "controls": "d8e9791218b3cd0211ef80789592b0897304fc38",
+  "runtime": 15679895239,
+  "period": "2020 isolated $1m",
+  "results": [
+    {
+      "cost": 1,
+      "balance": 5176127.325921722,
+      "dd": 29.371322940457645,
+      "margin": 29.289689390857696,
+      "baskets": 167,
+      "mc_p95": [
+        38.35739989195684,
+        39.35948679434439,
+        38.85735550991338,
+        38.128334384422814
+      ],
+      "receipt_sha256": "f1232cc97f95e261d9b7e99440365e27865178d827807357e2d49c7731d3fd2e",
+      "audit_sha256": "71016b8e7ea3044544cff80c0afc4b6b8d638fea6d34dd591d49eacafe8ed81e",
+      "cap_calls": 7275,
+      "above04": 6473,
+      "below08": 4704
+    },
+    {
+      "cost": 2,
+      "balance": 3781124.0823133383,
+      "dd": 30.83657095499811,
+      "margin": 29.045996262819667,
+      "baskets": 166,
+      "mc_p95": [
+        40.33614400582886,
+        40.89733437771451,
+        40.43567575610042,
+        40.43484752808399
+      ],
+      "receipt_sha256": "96bb65b9510522d3281c19e30cd89dcf6ba2043fdd89e4936fda147d63e3ab6f",
+      "audit_sha256": "020854e59366f61ad2d1da5648c5c14360061ed3fcb7ac6187e10a4779b2a1c5",
+      "cap_calls": 6029,
+      "above04": 4973,
+      "below08": 4467
+    }
+  ],
+  "new_mc_paths": 32000,
+  "both_exit_zero": true,
+  "decision": "Improves balance over UNCAPPED40 at both costs and reduces risk relative to STATIC08, lower balance than STATIC08. Frequency fails, no promotion. Complete LATE unchanged."
+}
