@@ -1,0 +1,86 @@
+{
+  "status": "ACTUAL_CP34B_BTC2325_ARCHIVED_TRIPLE_REGIME_SHADOW_QUALIFIED_NATIVE_PENDING",
+  "parent": "0291c4dbc365f334b607ae5489d9f7f85d6c4569",
+  "preregs": [
+    "48c90f8f1a34bfe4674a5ba06d23ceeec96e8595",
+    "0291c4dbc365f334b607ae5489d9f7f85d6c4569"
+  ],
+  "m1_rows": 4137300,
+  "h1_reference_ohlc_rows_exact": 68134,
+  "prefix_hours": 26304,
+  "raw_signal_overlap": {
+    "raw_candidates_2019_2025": 830,
+    "exact_same_side": 4,
+    "not_exact_timestamp": 826
+  },
+  "cases": 7,
+  "trade_cost_evaluations": 6142,
+  "qualifying_arms": 1,
+  "qualified": {
+    "name": "TRIPLE_REGIME",
+    "raw_signals": 1295,
+    "prefix_signals": 473,
+    "columns": [
+      "cost",
+      "period",
+      "closed_trades",
+      "mean_R",
+      "profit_factor"
+    ],
+    "rows": [
+      [
+        1,
+        "2019-2021",
+        199,
+        0.25942306287569666,
+        1.4945522117859633
+      ],
+      [
+        1,
+        "2022-2023",
+        136,
+        0.17377431259942033,
+        1.3146703671538498
+      ],
+      [
+        1,
+        "2024-2026-11-13",
+        216,
+        0.1861659645254973,
+        1.327244531495409
+      ],
+      [
+        2,
+        "2019-2021",
+        200,
+        0.1732408847867509,
+        1.3243714129725077
+      ],
+      [
+        2,
+        "2022-2023",
+        136,
+        0.057168800630859065,
+        1.1016712561728992
+      ],
+      [
+        2,
+        "2024-2026-11-13",
+        216,
+        0.08324880325505696,
+        1.1433031098714497
+      ]
+    ]
+  },
+  "artifact": {
+    "name": "RIZAN_CP34B_BTC2325_RECOVERED_ALPHA_EVIDENCE_20261203.zip",
+    "bytes": 14390,
+    "sha256": "3b6c57eaf57109c7354c18acc467b0705eb89836ff34e92e7de2f4b52e1a1075",
+    "verified_entries": 8,
+    "source_pair": "4837d8fa0dd8972796f143204b32c524d328654a4d521b1bf49df8d5ca9a0acb",
+    "source_triple": "3424986fb04f4235c3585d03fa76faf8eb71e590c597fe296fa47862b5ab278d",
+    "output_triple": "40f0a6e84d19dfac1e2f356958554ea60db8ced07f9e95da59d9a31934439e36"
+  },
+  "decision": "Qualifies only for source port and native shared-wallet research. Reused historical periods, validation B2 PF1.10167 close to threshold, no live recommendation, no floating DD or native MC. Preserve all seven results. No fixed ledger PnL injection. Port exact H1/H4 completed bar strategy and original priority/ER gate; test signal parity, then full native execution contracts and admission. Compare actual overlap and cost/financing; no deployment.",
+  "protected": "Frozen V1/V4/R3/CP17/main/VPS/LIVE"
+}
