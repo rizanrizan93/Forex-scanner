@@ -1,0 +1,33 @@
+{
+  "status": "ACTUAL_2023_STATIC07_PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+  "parent": "c2797333952e257d20e636d21214cf163908b80f",
+  "runtime": 15686678053,
+  "initial": 1000000,
+  "year": 2023,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 1523274.1265121994,
+      "dd": 45.25546745542346,
+      "mc": 60.76868278270715,
+      "margin": 21.27717656004704,
+      "baskets": 63,
+      "raw_sha256": "41ecf61f486f92485f47f60dbb36833ba8ed2129024ef86a4170e5f24f87ac24",
+      "gate_sha256": "0451d2c51324dd8105f221a465c5548b14fd48c1cf2cdd7b1ec38db5581634b0"
+    },
+    {
+      "cost": 2,
+      "balance": 1427183.8156883426,
+      "dd": 45.291075577404236,
+      "mc": 61.225623198353105,
+      "margin": 19.41702194869694,
+      "baskets": 62,
+      "raw_sha256": "f3c20e0f679fa2af9138a65df5a377efa343b26501a0c7f94edb6150f83c8af7",
+      "gate_sha256": "b17ce35035abadf900a35f898bc5001cf18fc512063188cd6a9340c502b70108"
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "mc_evaluations": 32000,
+  "decision": "Both fail MC and frequency; no promotion. Next remaining 2023 STATIC06 and XAU adaptive pairs, then 2025. Do not alter predeclared gates or claim live readiness."
+}
