@@ -1,0 +1,25 @@
+{
+  "status": "ACTUAL_CP34B_DISABLED_MODE_PAIRED_NATIVE_PARITY_2023",
+  "parent": "3f1d62b98d2f8c1ce76409d202dc3cbe937cde6a",
+  "runtime": 15695882182,
+  "year": 2023,
+  "base": "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+  "headroom": 0,
+  "recovered": 0,
+  "rows": [
+    {
+      "cost": 1,
+      "raw": "1f0a2f1890039300cfffce79cb8a20857d388b29c3a48e84d72b714a65735104",
+      "gate": "f2e753b0314341553a40109d7249a0ce5dbf80860198718592d717d7d518a672"
+    },
+    {
+      "cost": 2,
+      "raw": "35597dedcf3fb4a8ca3c10f789cbeeef0c6b3513dc6cc15c159f6bba8d22e196",
+      "gate": "2ea993616e56c72c6bf4fefd89f401038939848c817fa4e8cc652fae4e32b573"
+    }
+  ],
+  "all_exit_zero": true,
+  "all_raw_gate_exact": true,
+  "new_mc": 0,
+  "decision": "Combined compiled runtime preserves reference economic receipt and gate exactly in disabled mode for 2023 both costs. Raw recovered tape export validation must pass before active financial replay. No new promotion or LIVE changes."
+}
