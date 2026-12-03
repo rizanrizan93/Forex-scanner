@@ -1,0 +1,26 @@
+{
+  "status": "ACTUAL_CP39_2023_STATIC_RESERVE_NONBINDING_PAIRED",
+  "parent": "c27f0809bcbfe95056fc450c35ed887c30a7fcd8",
+  "runtime": 15734422141,
+  "year": 2023,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 2997831.1124130464,
+      "raw": "738e300d66e9990559a55cc8022ccf7be33bf108eaa8647c62af4dbdf374ea87",
+      "gate": "7f336f430600ed590ec28e2abf649dddcf838cfd6a34bc8cb654bf6351bb78f6",
+      "trace_fills": 52
+    },
+    {
+      "cost": 2,
+      "balance": 1563534.4585272332,
+      "raw": "f98a672f7d35d857262131616243016427921177aeb9b43d7dc4a476ae01f1bf",
+      "gate": "80895edbbe6b5b3d63cd28ee8b150055afc57cfebebd21f144c723a8df300e79",
+      "trace_fills": 38
+    }
+  ],
+  "all_exit_zero": true,
+  "raw_gate_trace_exact_against_CP37_LOW": true,
+  "new_mc_paths": 0,
+  "decision": "The .25 incremental margin reserve has no economic effect in 2023 at STATIC08 LOW. Reuse locked MC50.8977/54.8146 and 162/92 baskets; do not count duplicate MC. All 2023 pairs terminal; 2020 controls started in session."
+}
