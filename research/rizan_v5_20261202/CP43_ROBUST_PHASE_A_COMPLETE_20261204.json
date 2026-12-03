@@ -1,0 +1,119 @@
+{
+  "status": "CP43_COMPLETE_NO_PROMOTION",
+  "parent": "256620e9e0785f90385af7465cca759324e6fb59",
+  "prereg": "622352a7ac3bee754a1a0521bd42f0322278431d",
+  "cp42_terminal": "8ded5d57e6a8e56cf0d379f031e43f4a327fadbe",
+  "source_git_blob": "f33f78ae584fa68e58f7b570599a76cd2658be59",
+  "source_sha256": "548ec73f25d1996c45d0b5a15c3d49657597511a98943bf56da85c95e2145402",
+  "runner_sha256": "28669fd506295e8b007e8d23a1439c9e494cf312555577d2f72fe142beb83f79",
+  "actual": {
+    "full_native_terminals": 4,
+    "physical_prefix_native_terminals": 2,
+    "all_exit0": true,
+    "all_processes_terminal": true,
+    "mc_paths": 64000,
+    "raw_signals": 117724,
+    "shadow_trade_cost_re_evals": 706344,
+    "classification": "Re-evaluation of CP42 raw candidate contracts, not new independent trade outcomes",
+    "eligible_distinct_day_trials": 80424,
+    "chosen": 64,
+    "EUR": {
+      "eligible": 47700,
+      "chosen": 64
+    },
+    "XAU": {
+      "eligible": 32724,
+      "chosen": 0
+    },
+    "choice_hash": "748c3f7ba31cddf80a545e8e9608ffa9bf07d651e05c891a7923824a0876fe6e"
+  },
+  "results": {
+    "ROBUST_NEW_B1": {
+      "balance": 93.39549999996856,
+      "dd": 23.891421889216527,
+      "margin": 26.858568674157475,
+      "pf": 0.902965612993322,
+      "mc": 40.7169883377357,
+      "baskets": 61,
+      "requests": 64,
+      "gate_minlot": 3,
+      "controller_minlot": 0,
+      "last_trade": "2015-11-03T08:14:32Z",
+      "raw": "3c34fe03f4c3ad0e4bec0ea3459e12852360a037f353d4d7a39b76070731a197"
+    },
+    "ROBUST_NEW_B2": {
+      "balance": 86.89850000000975,
+      "dd": 24.48426171335477,
+      "margin": 21.60055046786858,
+      "pf": 0.7583306433019713,
+      "mc": 43.09182234507388,
+      "baskets": 55,
+      "requests": 64,
+      "gate_minlot": 9,
+      "controller_minlot": 0,
+      "last_trade": "2015-11-03T08:14:31Z",
+      "raw": "cb3e338c262a6d5552059fe95aac2185deb9aedbd1d14034efc4b89a8ba01d68"
+    },
+    "ROBUST_BLEND_B1": {
+      "balance": 93.93099999989857,
+      "dd": 40.692124486557745,
+      "margin": 33.79360144460778,
+      "pf": 0.9877176454872112,
+      "mc": 75.56181669691065,
+      "baskets": 452,
+      "requests": 1023,
+      "gate_minlot": 554,
+      "controller_minlot": 289,
+      "raw": "bbe8f3bbea4205bc97d44ba914e0fd83f73fee60e8170485893032fb85d1ce26"
+    },
+    "ROBUST_BLEND_B2": {
+      "balance": 76.68550000003346,
+      "dd": 42.3055675407416,
+      "margin": 33.902355354011135,
+      "pf": 0.8764264399558549,
+      "mc": 67.71462615953519,
+      "baskets": 207,
+      "requests": 964,
+      "gate_minlot": 731,
+      "controller_minlot": 437,
+      "raw": "f8f091edc94d281734bae3ec92cdc584f7fc0d800bdf195976ea3713569701e6"
+    }
+  },
+  "prefix": {
+    "source_choices": 64,
+    "full_prefix_choices_byte_identical": true,
+    "physical_data_cutoff": "2019-12-31T21:59:00Z",
+    "comparison_before": "2019-12-01T00:00:00Z",
+    "native": {
+      "ROBUST_NEW": [
+        61,
+        61,
+        345,
+        121
+      ],
+      "ROBUST_BLEND": [
+        303,
+        303,
+        1214,
+        606
+      ]
+    },
+    "fields": [
+      "orders",
+      "baskets",
+      "equity",
+      "cash"
+    ],
+    "all_exact": true,
+    "sha256": "18369467b868fb7b97a6e94390c6c73973828de0bdee95d01d092a46ea879df4"
+  },
+  "evidence": {
+    "name": "RIZAN_CP43_ROBUST_PHASE_A_EVIDENCE_20261204.zip",
+    "bytes": 1125108,
+    "sha256": "1df446670372b33ba71365318ee8ab5b532b0026fe75b2374fe11217b481c578",
+    "verified_entries": 99,
+    "summary_sha256": "35b0650c2a24c9720cfa641120642ea2f9c05f1415bd27c6a038b1bec0ac0718",
+    "dependencies": "CP42 generator and CP41 runtime, canonical feeds and profiles; private M1 not uploaded"
+  },
+  "decision": "ROBUST_NEW passes DD/MC/margin but negative PF, frequency and bootstrap fail. Last selected signals in 2015, so no practical persistent opportunity flow. ROBUST_BLEND fails MC and growth. No promotion, no relaxation of hard gates. Next recover actual source for known lower-timeframe seed/Bootstrap125 families and investigate economically executable EUR contract under verified minimum volumes; prospective admission on predeclared tests only, preserve frozen incumbent. Out-of-sample and live capacity not certified; sample-equity MC only. Main/Frozen V1/V4/R3/STATIC08/UNCAPPED40/VPS/LIVE untouched."
+}
