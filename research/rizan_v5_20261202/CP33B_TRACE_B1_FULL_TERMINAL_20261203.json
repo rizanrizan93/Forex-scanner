@@ -1,0 +1,77 @@
+{
+  "status": "ACTUAL_FULL_TRACE_B1_NATIVE_TERMINAL_EXACT_CP17_TELEMETRY_RECONCILED",
+  "runtime_artifact": 15606307499,
+  "reference": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "cost": 1,
+  "initial": 100,
+  "continuous": true,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "exit": 0,
+  "receipt_sha256": "e0965272e6274c5cdd8063a323cda5f26ca2de0349116ae0bc66b8adee596aca",
+  "raw_byte_equal": true,
+  "monthly_marks_exact": 179,
+  "gate_exact_core_equal": true,
+  "telemetry_reconciled": true,
+  "gate_sidecar_sha256": "3dd5ffbbb21931f45d9649fcb1c5cf410ab04fcd6d74cad63e7078d77f41d1f7",
+  "audit_sha256": "dc2a915e9e628e15129fd29fc9e265bb77040bb12d41e0a84ff12c18f17a6564",
+  "balance": 804627299.3579174,
+  "dd": 31.63927491814695,
+  "margin": 49.01065995890148,
+  "baskets": 2844,
+  "requests": 146135,
+  "fills": 145996,
+  "peak": 1151,
+  "ledger_residual": -0.0004315376281738281,
+  "mc_worst_reused": 50.86722932423693,
+  "new_mc_paths": 0,
+  "telemetry": {
+    "calls": 284398,
+    "reduced": 1097,
+    "blocked": 260,
+    "columns": [
+      "symbol",
+      "symbol_risk_reduced",
+      "symbol_risk_blocked",
+      "portfolio_risk_reduced",
+      "portfolio_risk_blocked",
+      "symbol_risk_reduced_requested_units",
+      "symbol_risk_reduced_approved_units"
+    ],
+    "rows": [
+      [
+        "XAUUSD",
+        880,
+        195,
+        29,
+        24,
+        1532026,
+        686135
+      ],
+      [
+        "EURUSD",
+        92,
+        20,
+        18,
+        13,
+        164549000,
+        79604000
+      ],
+      [
+        "BTCUSD",
+        73,
+        8,
+        5,
+        0,
+        5251.040000000001,
+        2326.64
+      ]
+    ]
+  },
+  "archive": {
+    "name": "RIZAN_CP33B_TRACE_B1_FULL_EVIDENCE_20261203.zip",
+    "bytes": 10594746,
+    "sha256": "18713c4dc71b8e9e63a2538b488579550615a3e13086771f00426b8dd7b199ca",
+    "verified_entries": 12
+  },
+  "decision": "All six CP33A and four full independent INDEX/TRACE diagnostic controls COMPLETE. Original preregistered CP33B first-factor ablation now unlocked, starting with paired physical Seed CONTROL. No duplicate MC, no candidate promotion or protected changes."
+}
