@@ -1,0 +1,50 @@
+{
+  "status": "ACTUAL_CP33_PHYSICAL_SEED_PAIRED_CONTROL_EXACT_PREFIX",
+  "prereg": "3b00ae92ce3cd6a7c1969a288660b0aeb9ba5799",
+  "runtime": 15672393268,
+  "build": "8796c2bfa0fb696726c65fd197fa401edd90ba65",
+  "cost1_checkpoint": "af12a0ca037dd7ba7785d10cda91d1722048ba52",
+  "period": "2012–2018 physically truncated, $100 continuous, BTC header-only, empty original handoff gate",
+  "cost2": {
+    "exit": 0,
+    "receipt_sha256": "caa18760e9dc03b675a173be0fa9a2dd258bb1ae19746822f689af202e3175c8",
+    "audit_sha256": "a576fc9c20b01bb2ef18a9524368f610d07ea1a168c3c5e1cfebd096d37d8c49",
+    "exact_prefix_counts": {
+      "orders": 1607,
+      "equity": 5742,
+      "baskets": 1607
+    },
+    "balance": 572333.1960002903,
+    "dd": 32.08777692555207,
+    "margin": 48.648013416673415,
+    "baskets": 1607,
+    "baskets_month": 19.13095238095238,
+    "peak_positions": 1,
+    "ledger_residual": 2.3283064365386963e-10,
+    "mc": {
+      "paths": 16000,
+      "blocks": [
+        12,
+        24,
+        48,
+        96
+      ],
+      "p95": [
+        57.93024638757146,
+        54.964516588710175,
+        48.88474644807985,
+        43.647414906695715
+      ],
+      "breach60": [
+        128,
+        69,
+        13,
+        0
+      ]
+    }
+  },
+  "both_numeric_gates_pass": true,
+  "both_exact_economic_prefix": true,
+  "actual_new_mc_paths": 32000,
+  "decision": "Both controls exact, unlock original SEED04 and SEED025 paired factor arms. Do not claim prospective Seed causality or full 2012–2026 qualification; retrospective selection still open."
+}
