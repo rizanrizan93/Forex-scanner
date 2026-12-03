@@ -1,0 +1,99 @@
+{
+  "status": "ACTUAL_V4R03_SIX_BOUNDED_NATIVE_CASES_COMPLETE_NO_STANDALONE_WINNER",
+  "prereg": "b10288171b8b1dc22c17b86d56cce4313d3903de",
+  "runtime": 15673558913,
+  "build": "cab0053c25b5d4279bc911f5e73f2840c42b4b07",
+  "control": "f1b5c74d7f800fc427bd9eff968087b8d412aac0",
+  "period": "2020 physical CP18 isolated $1m",
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "dd",
+    "margin",
+    "mc_worst",
+    "baskets",
+    "receipt_sha256",
+    "audit_sha256"
+  ],
+  "results": [
+    [
+      "CONTROL",
+      1,
+      6976348.153723897,
+      55.1892048747619,
+      54.30191621467144,
+      79.10897540667115,
+      170,
+      "1a176a9284d77920f7a08c93a8eaa5fa58be7b260d629941642e3d1ef5c2e511",
+      "b482e976c56efff3bc52b88f4c64f1ae004ecb45b47326a5787f4e80f80bb70e"
+    ],
+    [
+      "CONTROL",
+      2,
+      4027126.7935034144,
+      58.7070737471197,
+      54.40328484910909,
+      81.32238755789825,
+      170,
+      "6cfe95380e285b0a567079ae40628c6acb849f15d747c9ae834e724dd7cdbf66",
+      "19766f67c8d808da805e6806556990dd3cfdb97fb4590b08b9b2ff38cb019494"
+    ],
+    [
+      "DOWNSIDE04",
+      1,
+      7534680.998483658,
+      53.670817348319154,
+      54.30191621467144,
+      72.21660066807628,
+      171,
+      "fb12e095dde548527f955c757b43465644980bbb1b9c20463f99d9d2d7ab5d94",
+      "6e338983f17da76c9b388091bed15691b1aa9d2666c0eccadfaaaedd8f38333e"
+    ],
+    [
+      "DOWNSIDE04",
+      2,
+      6077195.563126975,
+      55.336099843516706,
+      54.40328484910909,
+      74.47741999989766,
+      170,
+      "8ccfbfeb7d7c2a4f588092ea9a8a599c1f7ee2809df5a1b3361e07e49faf67b1",
+      "a81ebfc5d95f4007d0fcb016e299ac0facaccdff19cd144120163ae2589c3520"
+    ],
+    [
+      "DOWNSIDE06",
+      1,
+      8441533.781108808,
+      53.83568322701158,
+      54.30191621467144,
+      75.89903471216658,
+      170,
+      "f0316b03433ad06efb6bffdca35e59700d2a86278ff99bfe67bd4eca505da91a",
+      "c444f9809a6a3ee6aa9caa49857719997286b1a014d7daf843c94e4db3dd1b56"
+    ],
+    [
+      "DOWNSIDE06",
+      2,
+      5345903.269573672,
+      58.427081945781424,
+      54.40328484910909,
+      78.44662290040714,
+      170,
+      "f3e7fecb5a98ae4ff8e07e2fc6bf3053e164bf36138291160e387ffb33ef9096",
+      "6fc1c1c74c83cdb77f143dbe21e2b989bc25b88e396d985d08b2b36426cbd649"
+    ]
+  ],
+  "new_mc_paths": 64000,
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "no_errors_deposits_open": true,
+  "decision": "Reject both standalone arms: MC/margin/frequency fail. DOWNSIDE04 improves minimum paired return and DD/MC vs V4 and lower tail risk vs DOWNSIDE06, while DOWNSIDE06 has higher B1 balance. Retain as research factors only. No full wallet or independent OOS claim.",
+  "paired_result_sha256": "240eb340283bebd1a1ab3a0ee0ad8c607b8c25752b23e24a631f4bbeab54a0f7",
+  "archive": {
+    "name": "RIZAN_V4R03_DOWNSIDE_PAIRED_EVIDENCE_20261203.zip",
+    "bytes": 6214058,
+    "sha256": "19fd01ead9755651598ba0ed86ec7607bcacfb6d5d555c81c8103dd377b685ea",
+    "verified_entries": 64
+  }
+}
