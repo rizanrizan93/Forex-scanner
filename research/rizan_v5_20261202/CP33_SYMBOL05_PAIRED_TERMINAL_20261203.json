@@ -1,0 +1,29 @@
+{
+  "status": "ACTUAL_CP33_SYMBOL05_PAIRED_TERMINAL",
+  "runtime": 15673498944,
+  "period": "2020 isolated $1m",
+  "results": [
+    {
+      "cost": 1,
+      "balance": 3786227.1314171483,
+      "dd": 25.9921516372481,
+      "margin": 34.352504294280585,
+      "mc_worst": 37.24494733252793,
+      "baskets": 168,
+      "receipt_sha256": "932d84bbb2ead52ec504a60218f226d871abed5e9eab02497e4f620f285b3f82",
+      "audit_sha256": "1080072c93c9e40d1bf6625f946336e829a3554a5f0214f8581203518d59b4b3"
+    },
+    {
+      "cost": 2,
+      "balance": 3376500.479568294,
+      "dd": 27.76249589507507,
+      "margin": 21.13857856104852,
+      "mc_worst": 38.2622936664479,
+      "baskets": 168,
+      "receipt_sha256": "a8c8a5af7ae1bbd3485445fd97ee7bf08494990d65b6ab5a81e894c9a0570afc",
+      "audit_sha256": "1dd4b99a858a831fd1aedaebb765db7644b22766599e93c7a7e0aebe1602c79c"
+    }
+  ],
+  "new_mc_paths": 32000,
+  "decision": "Both cost balance improves, observed DD/MC/margin pass, frequency fails. Complete other cap pairs unchanged; no standalone promotion."
+}
