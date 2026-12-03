@@ -1,0 +1,35 @@
+{
+  "status": "ACTUAL_V4R03_PAIRED_BOUNDED_CONTROL_EXACT_V4_RAW_PARITY",
+  "prereg": "b10288171b8b1dc22c17b86d56cce4313d3903de",
+  "build": "cab0053c25b5d4279bc911f5e73f2840c42b4b07",
+  "runtime": 15673558913,
+  "runner": "974c3639f4d529af9d3a1915b10d6d8353dabbe6",
+  "auditor": "8c7569034c952b28399580c51b801767578ea284",
+  "period": "2020 exact physical CP18 inputs isolated $1m",
+  "results": [
+    {
+      "cost": 1,
+      "balance": 6976348.153723897,
+      "dd": 55.1892048747619,
+      "margin": 54.30191621467144,
+      "baskets": 170,
+      "mc_worst_reused": 79.10897540667115,
+      "receipt_sha256": "1a176a9284d77920f7a08c93a8eaa5fa58be7b260d629941642e3d1ef5c2e511",
+      "audit_sha256": "b482e976c56efff3bc52b88f4c64f1ae004ecb45b47326a5787f4e80f80bb70e"
+    },
+    {
+      "cost": 2,
+      "balance": 4027126.7935034144,
+      "dd": 58.7070737471197,
+      "margin": 54.40328484910909,
+      "baskets": 170,
+      "mc_worst_reused": 81.32238755789825,
+      "receipt_sha256": "6cfe95380e285b0a567079ae40628c6acb849f15d747c9ae834e724dd7cdbf66",
+      "audit_sha256": "19766f67c8d808da805e6806556990dd3cfdb97fb4590b08b9b2ff38cb019494"
+    }
+  ],
+  "both_exit_zero": true,
+  "both_raw_byte_equal": true,
+  "new_mc_paths": 0,
+  "decision": "Both control prerequisites pass. Active registered DOWNSIDE04/06 at each cost unlocked. No promotion."
+}
