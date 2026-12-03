@@ -1,0 +1,68 @@
+{
+  "status": "INCOMPLETE_RESUMABLE_ACTUAL_CP33E_CP34A_CYCLE",
+  "parent": "ed44f0d173d9477f7126ebfbb07875662ddcdf6e",
+  "target_usd": 1000000000000,
+  "completed_this_turn": {
+    "native_success": 9,
+    "active_2023": 4,
+    "reference_2025": 4,
+    "new_runtime_parity_2025": 1,
+    "failed_parallel_2025_attempts": 2,
+    "mc_evaluations": 128000,
+    "new_csharp_fixture_assertions": 52490
+  },
+  "stress_2023": {
+    "all_active_complete": true,
+    "archive": "RIZAN_CP33E_2023_ACTIVE_STRESS_EVIDENCE_20261203.zip",
+    "sha256": "7cf9f9b3f1bf1818666700b4e4488ca8d47ba276a7b96354cea89ccf2cf3b23b",
+    "decision": "XAU adaptive passes paired risk but all active fail frequency; no promotion."
+  },
+  "stress_2025": {
+    "reference_commit": "d080d1e51c089a009d8bfeadf2e5d28d50b97557",
+    "parity_passed": [
+      {
+        "arm": "CONTROL",
+        "cost": 1,
+        "raw_sha256": "2883346bb7dbd1d255075ee2b4e3682c1bf8c09ff804c61e7f5b8ad7d4b69087",
+        "gate_sha256": "f4dfa96b62dc3d9abba3f7341ceb2d346261f313442f1785a93e42ed2e3416bf",
+        "raw_exact": true,
+        "gate_exact": true
+      }
+    ],
+    "pending_parity": [
+      [
+        "CONTROL",
+        2
+      ],
+      [
+        "STATIC08",
+        1
+      ],
+      [
+        "STATIC08",
+        2
+      ]
+    ],
+    "active_cases_pending": 6,
+    "heap": "0xA0000000",
+    "execution": "serial only; two 0x60000000 heap attempts failed before financial receipts"
+  },
+  "cp34a": {
+    "build": "ed44f0d173d9477f7126ebfbb07875662ddcdf6e",
+    "artifact": 15692760788,
+    "new_assertions": 52490,
+    "financial_validation": "NOT_STARTED"
+  },
+  "archive": {
+    "name": "RIZAN_CP33E_CP34A_STRESS_RESUME_20261203.zip",
+    "bytes": 39754416,
+    "sha256": "1477379fea2d10c045c575146cc2fcef54cbf547d5f26657dcb6f981407cb6da",
+    "verified_entries": 86
+  },
+  "bear_r3": {
+    "frozen_ref": "e84da87549ddec0c4df5565d18823cd8519780fa",
+    "source_blob": "38db0a1bb0eae6109c0a91239a178479d4bd1b7f",
+    "status": "source located, not newly integrated"
+  },
+  "next": "Restore previous canonical dataset and this ZIP if needed. Serial bash run_stress_serial.sh 2025 2 CONTROL new, then STATIC08 both costs. Run python stress_parity.py 2025 verify. Execute all six active 2025 cases serial and audit. Then CP34A disabled control parity and active preregistered headroom arms. Preserve freeze/halt and all original gates, no selective promotion. No background processes. Full reference remains $1.729B B1, B2 MC fails, incumbent CP17 unchanged. No main/frozen/VPS/LIVE changes."
+}
