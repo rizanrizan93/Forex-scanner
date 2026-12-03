@@ -1,0 +1,22 @@
+{
+  "status": "PREREGISTERED_CP36_PHASEA_MASK_ABLATION",
+  "parent": "063eb838210ce675bf2a1406e643d43b43622f31",
+  "source": "64f4b0a992ec99d2c441b7e804a39bff5e2e3e34",
+  "input_manifest": "Exact original freeze10512 SHA and row counts; 2019-01-04 FX physical cutoff, 2019-02-01 BTC",
+  "arms": [
+    {
+      "name": "MASKED10512",
+      "rules": "Exact original 10512 archived admission code vectors, restore and verify profile/tapes; explicitly retrospective control, never promote."
+    },
+    {
+      "name": "UNMASK_FIXED",
+      "rules": "Use all raw archived 8400 base modules 1,2,3,4,6,7,8,9 and seven raw regenerated open/cross families 10–16. No 10512 admission mask or per-signal module/risk code. Fixed original 8400 module contract for base; uniform extras SL index2 (1.25ATR), TP index5 (8R), Hold index4 (480min), Risk index2 (4%). Original base tape source generation not yet independently reconstructed; diagnostic only."
+    },
+    {
+      "name": "REGENERATED7",
+      "rules": "Only seven fresh 10512 open/cross source families, same fixed extra contract. No archived base tape or historical admission vector. Physical prefix verify exact metadata before cutoff 2016-01-01. Historical family selection reused; no independent OOS."
+    }
+  ],
+  "execution": "Original SeedOnly $100, no deposits/reset, one wallet 2012–2018, leverage200, same original profile except Base/Id/Modules for new arms, existing native V5 seed cap .06 and guard .38/.2, margin<=50, paired B1/B2. Retain all actual ledgers and MC (sampled equity). No historical calendar switch or use of future closed trade to select individual admission in new arms. No promotion on this ablation. Full Phase A native control may differ from prior ungated 10512 archived result due V5 gate.",
+  "decision": "Measure magnitude attributable to retrospective selection; if raw signal generator parity not exact, stop and report. No protected refs/main/VPS/LIVE modifications."
+}
