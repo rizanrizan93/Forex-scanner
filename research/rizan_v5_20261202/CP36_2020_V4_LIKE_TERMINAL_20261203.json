@@ -1,0 +1,43 @@
+{
+  "status": "ACTUAL_CP36_2020_V4_LIKE_PAIRED_TERMINAL_RISK_FAIL",
+  "parent": "9394752a5ed8afb63c2de9e27b511bc25405b661",
+  "runtime": 15683404227,
+  "initial": 1000000,
+  "year": 2020,
+  "classification": "V4-like growth-only diagnostic with V5 overlay off, not frozen full V4 parity",
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 6976348.153723897,
+      "dd": 55.1892048747619,
+      "mc": 79.10897540667115,
+      "margin": 54.30191621467144,
+      "openRisk": 22.839493384433784,
+      "baskets": 170,
+      "orders": 4724,
+      "raw": "1a176a9284d77920f7a08c93a8eaa5fa58be7b260d629941642e3d1ef5c2e511"
+    },
+    {
+      "cost": 2,
+      "balance": 4027126.7935034144,
+      "dd": 58.7070737471197,
+      "mc": 81.32238755789825,
+      "margin": 54.40328484910909,
+      "openRisk": 23.09547614724921,
+      "baskets": 170,
+      "orders": 3317,
+      "raw": "6cfe95380e285b0a567079ae40628c6acb849f15d747c9ae834e724dd7cdbf66"
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "mc_paths": 32000,
+  "source_recovery": {
+    "run": 47071833216,
+    "artifact": 15700658955,
+    "sha256": "4c8b93e801894bc256a8b0d2cc0a77cb9c5f01c6a5f1262e9b2e7591f8976fe5",
+    "pinned": "64f4b0a992ec99d2c441b7e804a39bff5e2e3e34",
+    "manifest_verified": true
+  },
+  "decision": "V4-like growth increases sizing but fails MC and margin, cannot promote. 2023 paired diagnostics underway in current session. Source transfer recovered; early 10512 historical admission masks and original generator selection require independent causal test. No deployment."
+}
