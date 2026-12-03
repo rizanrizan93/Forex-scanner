@@ -1,0 +1,22 @@
+{
+  "status": "ACTUAL_CP34C_2025_HALF_B1_TERMINAL",
+  "parent": "4d6e246b8c51e9047bf276e2a4a71ff7ffea7d38",
+  "runtime": 15699054777,
+  "year": 2025,
+  "initial": 1000000,
+  "cost": 1,
+  "cap": 0.0125,
+  "balance": 2954537.137834545,
+  "dd": 33.423433477983814,
+  "mc": 49.030837230160955,
+  "margin": 20.190778038302007,
+  "baskets": 214,
+  "raw": "b6050debc6dd01b23670a3fa7ffed50e99d6fb04c770c8af0e69d0acf08fb6da",
+  "gate": "0ad339cbaaa42938eb1007476d4dafdb44d19fafb476981abe6d9c9868e98acf",
+  "mc_paths": 16000,
+  "exit_zero": true,
+  "ledger_reconciled": true,
+  "trace_fills": 60,
+  "all_trace_contracts_match": true,
+  "decision": "Improves active BASE both balance and MC on cost1, but below CP34B OFF ending balance. Frequency and numeric risk pass, not promoted. B2 and LOW pending."
+}
