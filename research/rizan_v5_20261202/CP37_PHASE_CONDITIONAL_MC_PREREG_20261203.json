@@ -1,0 +1,6 @@
+{
+  "status": "PREREGISTERED_CP37_PHASE_CONDITIONAL_MC_DIAGNOSTIC",
+  "parent": "939eb0122f3756e107b90370e07691e706c20007",
+  "basis": "Full A and B cost2 have identical seed prefix, but both full MC P95 exceed60. Determine whether sampled-equity return distribution in seed or growth drives tail risk. No candidate parameter selection.",
+  "protocol": "Use locked A/B full cost2 receipts, split sampled equity at actual same handoff. Within each phase independently bootstrap contiguous log-return increments using identical original blocks12/24/48/96, RNG seed20261202+block, 4000 paths/block. Seed include starting equity100 and exact GraduationBalance (flat); growth starts at GraduationBalance, then marks at/after handoff and terminal equity. No phase concatenation, no replacement of official full MC, no independent market-path interpretation. If seed curve exact, compute once. Preserve official full MC gates, report phases as conditional diagnostics with differing lengths. ACCEL10 full cost2 runs unchanged."
+}
