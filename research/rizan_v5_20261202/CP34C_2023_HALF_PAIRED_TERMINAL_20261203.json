@@ -1,0 +1,41 @@
+{
+  "status": "ACTUAL_CP34C_2023_HALF_PAIRED_TERMINAL",
+  "parent": "731c39d64023337818dbbd9a921c72d48db05716",
+  "runtime": 15699054777,
+  "year": 2023,
+  "initial": 1000000,
+  "cap": 0.0125,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 2418113.460331694,
+      "dd": 39.84896958638767,
+      "mc": 50.47792414826504,
+      "margin": 21.222180071146724,
+      "baskets": 162,
+      "fills": 943,
+      "raw": "d747e980cb777147b846a6fb046c97ef6a641240d45d6aa22e1b9e68e116e83d",
+      "gate": "e343bc2ddd4969f4c0dff0f89abdecce50bb6ec55d6a4a1f154bce914e65d747",
+      "trace_fills": 100,
+      "recovered_baskets": 51
+    },
+    {
+      "cost": 2,
+      "balance": 2020073.748771347,
+      "dd": 39.627592168453454,
+      "mc": 49.82090646403264,
+      "margin": 20.95456826225487,
+      "baskets": 162,
+      "fills": 824,
+      "raw": "bf8e5e81d6759cd347bc1a06f8b34ecb78d4838b4d9e2d2d05e4db86ea11e823",
+      "gate": "965412398a3d1780861a202aceedc7a5f2504b5de271906b6ddad28163aa8360",
+      "trace_fills": 80,
+      "recovered_baskets": 51
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "all_trace_contracts_match": true,
+  "mc_paths": 32000,
+  "decision": "Risk gates pass, frequency 162<180. Both balances below CP34B BASE and disabled XAU adaptive. HALF lowers worst MC relative BASE but not sufficient to promote. LOW pair running during session; no new full replay."
+}
