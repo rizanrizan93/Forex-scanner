@@ -1,0 +1,52 @@
+{
+  "status": "ACTUAL_CP40_ADAPTIVE_FAST10_2023_PAIRED_TERMINAL",
+  "parent": "a0d166349bdb6c12d62719b494e280c9bfe8ba1e",
+  "runtime": 15737983832,
+  "year": 2023,
+  "initial": 1000000,
+  "control_raw_gate_exact": true,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 2760236.8557885494,
+      "dd": 40.65290053410378,
+      "mc": 45.03771024653565,
+      "margin": 19.78951099840373,
+      "baskets": 116,
+      "fills": 963,
+      "raw": "5b903e7536d004d2901cb040cbbab955a1253aa8763502bf59ee74c5c8c7fd0c",
+      "gate": "7ac062453b54abc7198b963e3c6257bbf920749ca2a33c649b0bda6bdc175685",
+      "scales": {
+        "1": 50,
+        "0.95": 50,
+        "0.85": 55,
+        "0.9": 7
+      }
+    },
+    {
+      "cost": 2,
+      "balance": 2639846.423653448,
+      "dd": 39.29158669870573,
+      "mc": 41.87129345313259,
+      "margin": 19.366397264588592,
+      "baskets": 116,
+      "fills": 914,
+      "raw": "6c510b1d03f6890052f8caa025a6d8bfc5dec0e51a2784d7961452efd7d58b76",
+      "gate": "a535abba8eae33780236b23fcbd0e5c7904d037687105524cf1ccfb9f3e96f13",
+      "scales": {
+        "1": 51,
+        "0.95": 49,
+        "0.85": 55,
+        "0.9": 7
+      }
+    }
+  ],
+  "daily_decisions_each": 13143,
+  "actual_admission_checks_each": 162,
+  "all_allowed": true,
+  "strict_prior_close": true,
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "mc_paths": 32000,
+  "decision": "Both numeric risk gates pass and balances near fixed FAST10, frequency fails. Active sizing factor choices observed, strategy-family router remains pinned; no full $100 growth effect. Complete prereg 2020 pair."
+}
