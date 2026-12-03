@@ -1,0 +1,122 @@
+{
+  "status": "ACTUAL_PAIRED_DYNAMIC_SYMBOL_TERMINAL_NO_PROMOTION",
+  "prereg": "61f902bcdec1b8a1805ac79807b28ff288533094",
+  "build": "d50520a7e2b66807bebf51fbc1b242898f5a2c31",
+  "runtime": 15679895239,
+  "controls": "d8e9791218b3cd0211ef80789592b0897304fc38",
+  "period": "2020 reused physical CP18 isolated $1m",
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "dd",
+    "margin",
+    "baskets",
+    "mc_worst",
+    "receipt_sha256",
+    "audit_sha256"
+  ],
+  "rows": [
+    [
+      "CONTROL",
+      1,
+      3581944.436556404,
+      22.56811217979446,
+      43.45964237982372,
+      168,
+      33.225959953975234,
+      "9c71799579a926bca56410cf59fb1c372f798a9c9300874d33cabe63fb7868e9",
+      "fd8088ca3e79b66cc24281e65a1218f2dd0b66afd8c286e28777d9de72a7d15a"
+    ],
+    [
+      "CONTROL",
+      2,
+      3021520.1634823494,
+      23.481797202699507,
+      42.88774893456403,
+      169,
+      35.22699849949471,
+      "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1",
+      "bd9c5056cf814b68bb88e5058e5a143dc1b13dd07ed120deb6edfb8ade5613aa"
+    ],
+    [
+      "STATIC08",
+      1,
+      5311797.265570348,
+      34.61688543184473,
+      30.315890634075476,
+      165,
+      48.33860139818306,
+      "980ad0e4f3379a43a90bf8d49d7f623af5233011fd20d9c5418464718f4b4eaa",
+      "c342009586b4efd3ae63c797cb1bacb2a9d757d6cada35149d8eb355fa89a7ea"
+    ],
+    [
+      "STATIC08",
+      2,
+      4473498.54083646,
+      34.36273584342684,
+      28.95143635275366,
+      164,
+      47.70717054821963,
+      "6951f03f687a35a497493574c01cf556b4502126a7a5012be2f24a435099e9c7",
+      "b091c82dec00d9f7c96c6dd64261ed5bf4dadb8a5684941140bbd4e1bd7a7907"
+    ],
+    [
+      "DYN_EARLY",
+      1,
+      5176127.325921722,
+      29.371322940457645,
+      29.289689390857696,
+      167,
+      39.35948679434439,
+      "f1232cc97f95e261d9b7e99440365e27865178d827807357e2d49c7731d3fd2e",
+      "71016b8e7ea3044544cff80c0afc4b6b8d638fea6d34dd591d49eacafe8ed81e"
+    ],
+    [
+      "DYN_EARLY",
+      2,
+      3781124.0823133383,
+      30.83657095499811,
+      29.045996262819667,
+      166,
+      40.89733437771451,
+      "96bb65b9510522d3281c19e30cd89dcf6ba2043fdd89e4936fda147d63e3ab6f",
+      "020854e59366f61ad2d1da5648c5c14360061ed3fcb7ac6187e10a4779b2a1c5"
+    ],
+    [
+      "DYN_LATE",
+      1,
+      4901981.097186883,
+      31.630243978363833,
+      30.315890634075476,
+      167,
+      42.85469677292887,
+      "13e1f2460994ae1b16d22099fe0edc0f7422be5f078506f855d02bb9dd5daa9f",
+      "fb1bffa90a5cb6bcff6800b8aca155e7397debd0863d2a3320ead7ddb9671cbb"
+    ],
+    [
+      "DYN_LATE",
+      2,
+      3968800.01251278,
+      32.19445156342676,
+      28.95143635275366,
+      166,
+      44.45513433967196,
+      "af7c836ca10fc9d85b109d87f282639b13eaaca72ea1431c0c1808e176ad0ad2",
+      "f77a95d9fba1fb89e2a6b83a7072e04be0ce0aef6df1a80bdf7641625fe9b5fa"
+    ]
+  ],
+  "new_mc_paths": 64000,
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "zero_errors_deposits_open_unresolved": true,
+  "decision": "Dynamic EARLY/LATE improve both-cost balances over UNCAPPED40 and lower both-cost DD/MC versus STATIC08. STATIC08 still has higher both-cost balance. All active arms fail frequency>=15/month, no promotion. Preserve components for separately preregistered interaction and frequency development; original UNCAPPED40 remains incumbent. Remaining CP33B factors not waived. No full continuous candidate or independent OOS.",
+  "paired_result_sha256": "b076ea3ee6906e6dcb3179e417869c2a021618faa1ea22ef72825fccf9763a21",
+  "archive": {
+    "name": "RIZAN_CP33C_DYNAMIC_SYMBOL_PAIRED_EVIDENCE_20261203.zip",
+    "bytes": 7548144,
+    "sha256": "9e521f820065633ab62db7f5ebde91852c99b7823ac428dad0d7bf494935da69",
+    "verified_entries": 87
+  },
+  "limits": "Sampled equity MC not market path; reused 2020 training; no real broker capacity or prospective Seed certification. All processes terminal. No frozen/main/VPS/LIVE changes."
+}
