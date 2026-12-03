@@ -1,0 +1,69 @@
+{
+  "status": "ACTUAL_2025_ALL_FOUR_REFERENCE_TERMINALS_FROZEN",
+  "parent": "c20f9a7de61818ad719573c65ebe5b1dbaa9db2b",
+  "year": 2025,
+  "initial": 1000000,
+  "runtime": 15683404227,
+  "heap": "0xA0000000",
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "dd",
+    "mc",
+    "margin",
+    "baskets",
+    "raw_sha256",
+    "gate_sha256"
+  ],
+  "rows": [
+    [
+      "CONTROL",
+      1,
+      2702253.749196095,
+      28.64952233752403,
+      37.02790536912115,
+      20.334594671673262,
+      158,
+      "2883346bb7dbd1d255075ee2b4e3682c1bf8c09ff804c61e7f5b8ad7d4b69087",
+      "f4dfa96b62dc3d9abba3f7341ceb2d346261f313442f1785a93e42ed2e3416bf"
+    ],
+    [
+      "CONTROL",
+      2,
+      2279246.212599757,
+      30.091007308511646,
+      39.27883636820202,
+      20.51721210247366,
+      158,
+      "1e2c459329c288f1aca322c809b0455d5cf6c3944ab9c880807aa5d82881868f",
+      "5e416d2636201052783ff2b5c780f7c8043c146acc57810b3648c8fefe2fd93f"
+    ],
+    [
+      "STATIC08",
+      1,
+      3828436.1961077387,
+      34.59162601425004,
+      54.88291524220266,
+      34.22477334894121,
+      145,
+      "5075964e94eb4015c5ffc47378b14fc71aae0ce7c11e81ab26c3cb5c0e195d41",
+      "0ba783bc66ef83ec4ddec1a4ab5a3870d6de5066ed652d96ba654301034eb375"
+    ],
+    [
+      "STATIC08",
+      2,
+      3349472.136120884,
+      36.062157471340626,
+      56.75770707936801,
+      30.732835186520173,
+      144,
+      "a65b891090bbdae4a263b96d6d012bf45cc71db88e63a3c094599856a7ea479f",
+      "f57edd8c9e8bb730ad91cb2943b823e5e5ad9df4b8c627e8f1fa43d1be8d4b29"
+    ]
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "mc_evaluations": 64000,
+  "decision": "Both controls and STATIC08 pass risk, fail annual frequency. Reference hashes frozen from fresh actual 2025 replays; do not claim historical archived parity. Next new runtime four exact raw+gate parity, then active arms. All original gates remain. No live changes."
+}
