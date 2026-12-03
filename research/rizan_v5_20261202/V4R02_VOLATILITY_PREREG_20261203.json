@@ -1,0 +1,21 @@
+{
+  "status": "PREREGISTERED_V4R02_PROACTIVE_VOLATILITY_ONE_FACTOR",
+  "parent": "b2803d19b5019401a5063d4454aaafbc64d18242",
+  "source_reference": "cf614945f66a515cdf964b294b068dad2a2ce08c/research/8962_autonomous_intelligence_20261201/AdaptiveGrowthBrain.cs",
+  "reason": "DD-only V4R01 lowers DD but does not avoid large low-DD basket losses. Original AdaptiveGrowthBrain V1/V2 already failed MC on bounded replay; reuse only causal completed-day normalized ATR concept, not whole failed policy or preselected outcomes.",
+  "factor": "For each symbol, compute EMA true range (alpha=2/15) divided by completed UTC day close, compare against median of prior 120 completed valid daily ATR ratios excluding current completed day (min 60). Decision available at UTC midnight AFTER completed day. Use most recent feature with available<=decision and age<=7 days. Unknown/warmup/stale feature => zero active budget. No future/current partial day values, no date switch. Multiply native shared risk budget at growth quantity preflight by symbol-specific factor <=1; existing open/pending risk counted unchanged, no increase of other symbol budget. This scales total budget for request, not isolated basket loss guarantee.",
+  "arms": {
+    "CONTROL": {
+      "factor": 1
+    },
+    "VOL_HALF": {
+      "factor": "clamp(sqrt(1/max(1,ratio)), .40, 1)"
+    },
+    "VOL_FULL": {
+      "factor": "clamp(1/max(1,ratio), .25, 1)"
+    }
+  },
+  "isolation": "V5 gate off, V4R01 taper off, legacy DD guard off, MARGIN40 off. Exact same 2020 physical CP18 feeds, isolated $1m, both costs. Preserve original order, stop, exit and margin rules. No artificial position cap. No combinations until one-factor comparisons recorded.",
+  "validation": "Pure C# fixture monotonicity/bounds, exact CONTROL, invalid/stale fail closed, append future daily bars leaves earlier feature results identical; actual physical input feature-prefix audit required. Both CONTROL raw exact reopened V4 hashes before active arms; each candidate actual native replay paired cost1/2 and 16000 MC each from sampled equity, no new MC for exact controls. Numeric gates unchanged; no winner if none pass. Training history reused; all full $100 causal/broker/price-path requirements remain.",
+  "protected": "Research branch only, frozen/main/VPS/LIVE untouched. CP33 full TRACE parity still mandatory for original locked ablations."
+}
