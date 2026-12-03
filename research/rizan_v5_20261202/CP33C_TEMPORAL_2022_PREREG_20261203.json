@@ -1,0 +1,52 @@
+{
+  "status": "PREREGISTERED_CP33C_TEMPORAL_FIXED_REFERENCE_2022",
+  "parent": "b80d939e2f2441a5f65129c20effa86448300dce",
+  "purpose": "Third distinct historical window, fixed reference evaluation; retain all three challengers despite EARLY 2021 B2 regression to avoid selective reporting. No fitting using 2022. Not a selected winner or independent OOS.",
+  "runtime_reference": 15585443711,
+  "runtime_candidate": 15679895239,
+  "inputs": {
+    "year": 2022,
+    "initial": 1000000,
+    "seed": null,
+    "addon": null,
+    "warmup": {
+      "XAU": "2018-01-01",
+      "EUR": "2018-01-01",
+      "BTC": "2019-01-01"
+    },
+    "cutoff_exclusive": "2023-01-01",
+    "sha256": {
+      "XAU": "3544c84e11607fc46cb4381759c12734daf3e6d3925b4e7521f5b0f55767b5c3",
+      "EUR": "8ddebfc163d3159079cea94e76c9325571763703000840ef8659ecc78ba35a9e",
+      "BTC": "d5de9365a896baabf27b3a7c982092d0ab8a16b1855fef530cc82ec398969141",
+      "profile": "6e73c583ce4f9470f76dc9a17584a23f6239a2674a7d4e1e8b6c60b756e2ea46"
+    }
+  },
+  "control_rule": "Both independent original CP17 and new dynamic CONTROL fresh raw byte equality; match CP31 committed historical reference aggregate balance/DD/margin/baskets. Old CP31 raw hash difference already documented in 2021; no assertion of original archive byte parity; fresh MC for identical control equity paths once. If either independent raw parity or CP31 summary parity fails, stop all active arms.",
+  "prior_reference_summary": {
+    "B1": [
+      3133685.1997616165,
+      20.432103395428793,
+      31.665257786997664,
+      133
+    ],
+    "B2": [
+      2609758.4102777243,
+      20.431335565512697,
+      29.070514538865506,
+      133
+    ]
+  },
+  "arms": [
+    "CONTROL",
+    "STATIC08",
+    "DYN_EARLY",
+    "DYN_LATE"
+  ],
+  "costs": [
+    1,
+    2
+  ],
+  "gates": "Same hard governor and cap, DD/MC<60, margin<=50, >=180 baskets, no deposits/errors/open/unresolved; paired control improvement. Fresh sampled equity MC 4000 per block 12/24/48/96, not market paths. No full continuous wallet result or promotion, reused historical years.",
+  "protected": "Research branch only, all frozen/main/VPS/LIVE untouched."
+}
