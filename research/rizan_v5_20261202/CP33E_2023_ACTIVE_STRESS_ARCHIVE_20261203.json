@@ -1,0 +1,34 @@
+{
+  "status": "ACTUAL_2023_ACTIVE_STRESS_EVIDENCE_ARCHIVED",
+  "parent": "b75f6384128003c727b3a7fe9e850dc4f1aa3fd8",
+  "archive": {
+    "name": "RIZAN_CP33E_2023_ACTIVE_STRESS_EVIDENCE_20261203.zip",
+    "bytes": 2761395,
+    "sha256": "7cf9f9b3f1bf1818666700b4e4488ca8d47ba276a7b96354cea89ccf2cf3b23b",
+    "manifest_entries": 68,
+    "all_verified": true
+  },
+  "symbol_accounting": {
+    "STATIC06_B1": {
+      "XAU": 969854.23,
+      "EUR": 405404,
+      "BTC": 627511.77
+    },
+    "STATIC06_B2": {
+      "XAU": -226443.58,
+      "EUR": 370381.05,
+      "BTC": 112572.59
+    },
+    "XAU_ADAPTIVE_B1": {
+      "XAU": 677047.27,
+      "EUR": 235787.4,
+      "BTC": 548084.37
+    },
+    "XAU_ADAPTIVE_B2": {
+      "XAU": 589618.61,
+      "EUR": 148040.12,
+      "BTC": 419292.53
+    }
+  },
+  "decision": "Archived all six 2023 active receipts and audits. Descriptive symbol attribution only. XAU adaptive only active candidate passing both risk arms in 2023; no frequency pass. 2025 parallel reference attempts failed with .NET Out of memory at 0x60000000 heap, no receipt, preserved failure logs. Serial retry at 0xA0000000 underway at checkpoint; do not claim result or background completion."
+}
