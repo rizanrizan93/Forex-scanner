@@ -1,0 +1,17 @@
+{
+  "status": "ACTUAL_V4R03_DOWNSIDE04_PAIRED_TERMINAL",
+  "runtime": 15673558913,
+  "period": "2020 isolated $1m",
+  "cost1": {
+    "receipt_sha256": "fb12e095dde548527f955c757b43465644980bbb1b9c20463f99d9d2d7ab5d94",
+    "balance": 7534680.998483658,
+    "dd": 53.670817348319154,
+    "margin": 54.30191621467144,
+    "baskets": 171,
+    "mc_worst": 72.21660066807628,
+    "ledger_residual": 3.5390257835388184e-7
+  },
+  "cost2_checkpoint": "0c812e53a235cf509e4d62fb9bca8a4849386f57",
+  "new_mc_paths": 32000,
+  "decision": "Both cost balances and DD/MC improve relative to V4 control, but MC/margin/frequency fail. Retain component only; complete DOWNSIDE06 paired. No promotion or full replay claim."
+}
