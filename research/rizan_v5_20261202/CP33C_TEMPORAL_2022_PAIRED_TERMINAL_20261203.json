@@ -1,0 +1,112 @@
+{
+  "status": "ACTUAL_CP33C_TEMPORAL_2022_PAIRED_TERMINAL_NO_PROMOTION",
+  "prereg": "e742de86d94c56d5fb0b89c8d193f25295959193",
+  "control": "f073cb6149a7f6ae89498faaafa3c2ae5f182142",
+  "runtime": 15679895239,
+  "period": "2022 physical cutoff 2023-01-01, isolated $1m",
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "dd",
+    "margin",
+    "mc_worst",
+    "baskets",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      "CONTROL",
+      1,
+      3133685.1997616165,
+      20.432103395428793,
+      31.665257786997664,
+      30.803579464641327,
+      133,
+      "dfb60c36e51f49dfb8fa762026abe2eafcd8567ca6cc1d79dbb08ab6b30fa413"
+    ],
+    [
+      "CONTROL",
+      2,
+      2609758.4102777243,
+      20.431335565512697,
+      29.070514538865506,
+      31.531456906216725,
+      133,
+      "2944ae77be471047e994f1246ad858a7dbdf8e915dfcf31ddd1e38974c1831ab"
+    ],
+    [
+      "STATIC08",
+      1,
+      5706331.096727981,
+      30.232249647383156,
+      51.91027056065021,
+      46.59437567856487,
+      131,
+      "0230b9583420f60413d743d2285e21d908adb910c22ac0fc1d9f60dbe5d82c8b"
+    ],
+    [
+      "STATIC08",
+      2,
+      4593931.925815225,
+      30.73820739601787,
+      47.84605764512985,
+      48.18853188596079,
+      131,
+      "b3d957672a1bd4448c7f709b68f3abddec9f557edd8a61611402ea59f33e737a"
+    ],
+    [
+      "DYN_EARLY",
+      1,
+      4264929.194835866,
+      25.73616925322566,
+      47.68412410416954,
+      40.31987572510394,
+      132,
+      "5bba384b4e91b386b6664bda19dd6650ec266437d1508944f3c2d0f0f0c5b3d8"
+    ],
+    [
+      "DYN_EARLY",
+      2,
+      3332173.17347647,
+      26.4767112981185,
+      45.05786731663582,
+      43.215750357259,
+      132,
+      "fdcec7d0903455bca0a0c677530d8a314f3541022abaedbc0c9fcd1c2a6791cd"
+    ],
+    [
+      "DYN_LATE",
+      1,
+      5276960.311756888,
+      28.413897137831217,
+      51.44851575652773,
+      44.07028869109348,
+      131,
+      "bdefba0f8bbf4fe066e52e60bb48891ec0aefbdee233c573fbc6895841073c41"
+    ],
+    [
+      "DYN_LATE",
+      2,
+      3997220.2827005014,
+      28.623038080206182,
+      47.84605764512985,
+      45.74947982419572,
+      131,
+      "8a3d6c6cabe8f0a1a0b2c339cd65c50b83d1e248a9101ee1e689ec16c599d00e"
+    ]
+  ],
+  "native_terminal_cases": 10,
+  "new_mc_paths": 128000,
+  "ledger_reconciled": true,
+  "all_exit_zero": true,
+  "zero_errors_deposits_open_unresolved": true,
+  "paired_result_sha256": "df61b6dcf3750da8aa3e443a98a6c377c7d98c6b36eb6c70db21413d08f77869",
+  "archive": {
+    "name": "RIZAN_CP33C_TEMPORAL_2022_EVIDENCE_20261203.zip",
+    "bytes": 4822395,
+    "sha256": "f7a48f2e17ebbc5966ef4f98ea6bb3fb7fd1b55971aa6ade81118eeb7f1daa28",
+    "verified_entries": 125
+  },
+  "decision": "STATIC08 and LATE improve balance both costs but exceed margin50 at cost1; all fail growth frequency. EARLY both-cost 2022 risk gates pass but earlier 2021 cost2 underperformed. Conditional full STATIC08 reference prereg3652873 blocked; do not run. Next separately preregistered MARGIN40 interaction, no promotion."
+}
