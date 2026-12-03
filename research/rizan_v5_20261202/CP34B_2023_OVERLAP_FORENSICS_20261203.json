@@ -1,0 +1,96 @@
+{
+  "status": "ACTUAL_CP34B_2023_MATCHED_ORIGIN_OVERLAP_FORENSIC_AUDIT",
+  "parent": "caeaf068120091261afdf9f8164191524f4ddd8f",
+  "classification": "Descriptive matched Entry and Origin accounting of actual native receipts, not causal counterfactual.",
+  "columns": [
+    "cost",
+    "symbol",
+    "baseline_baskets",
+    "new_non_recovered_baskets",
+    "matched",
+    "missing",
+    "missing_overlap_recovered",
+    "baseline_pnl",
+    "new_non_recovered_pnl",
+    "old_pnl_missing_overlap"
+  ],
+  "rows": [
+    [
+      1,
+      "XAUUSD",
+      63,
+      58,
+      57,
+      6,
+      5,
+      677047.2652816367,
+      588523.1074579777,
+      420836.24736841704
+    ],
+    [
+      1,
+      "EURUSD",
+      35,
+      33,
+      33,
+      2,
+      2,
+      235787.40339465495,
+      160894.05252623186,
+      -26482.825842110018
+    ],
+    [
+      1,
+      "BTCUSD",
+      20,
+      16,
+      16,
+      4,
+      4,
+      548084.3653181577,
+      528345.8735615215,
+      62978.80456139752
+    ],
+    [
+      2,
+      "XAUUSD",
+      63,
+      58,
+      57,
+      6,
+      5,
+      589618.6094553956,
+      156009.5228711823,
+      393638.08405264036
+    ],
+    [
+      2,
+      "EURUSD",
+      35,
+      33,
+      33,
+      2,
+      2,
+      148040.12207900942,
+      113708.1932105834,
+      -26540.9622368412
+    ],
+    [
+      2,
+      "BTCUSD",
+      20,
+      16,
+      16,
+      4,
+      4,
+      419292.5261762216,
+      334326.3651914696,
+      52158.78660056106
+    ]
+  ],
+  "recovered_pnl": [
+    795298.8166667594,
+    423066.0918736929
+  ],
+  "decision": "Additional alpha positive in both cost arms, but can change incumbent occupancy, sizing and compounding. Do not use historical missed PnL/timestamp information as future rule. After locked 2025 pair, preregister causal recovered admission and incumbent-priority reserve variants using current observations only. No gate waiver or promotion."
+}
