@@ -1,0 +1,23 @@
+{
+  "status": "ACTUAL_CP34C_2025_LOW_B1_TERMINAL",
+  "parent": "d7b46f0476ce49043fc575fa25c1da9d92986b5f",
+  "runtime": 15699054777,
+  "year": 2025,
+  "initial": 1000000,
+  "cost": 1,
+  "cap": 0.005,
+  "balance": 3512055.956412765,
+  "dd": 32.538021387954515,
+  "mc": 46.03323852026027,
+  "margin": 20.23986022225422,
+  "baskets": 214,
+  "fills": 1079,
+  "raw": "1a0ef9545c9ba836efd3183fa209662e7162a15be8eb336298040548df6db172",
+  "gate": "09577e038ee3ec6c5e6e90021e73dc78d5799e0e441f8aeef729695b32d1335e",
+  "trace_fills": 61,
+  "mc_paths": 16000,
+  "exit_zero": true,
+  "ledger_reconciled": true,
+  "all_trace_contracts_match": true,
+  "decision": "Both balance and risk/frequency improve relative to CP34B OFF and active BASE on 2025 B1 (DD not necessarily lower than OFF). Paired cost2 required; no promotion."
+}
