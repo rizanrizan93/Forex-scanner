@@ -1,0 +1,34 @@
+{
+  "status": "ACTUAL_CP33_PREFLIGHT_PAIRED_CONTROL_EXACT_CP18_PARITY",
+  "prereg": "3b00ae92ce3cd6a7c1969a288660b0aeb9ba5799",
+  "seed_terminal": "cf86b072017cffcb8f14978230f200e2cbd2ea74",
+  "runtime": 15612702589,
+  "auditor": "5e20805ad7de429ee9ac64c471bda20d7330b5f7",
+  "period": "2020 isolated $1m, exact CP18 physical inputs",
+  "results": [
+    {
+      "cost": 1,
+      "balance": 3581944.436556404,
+      "dd": 22.56811217979446,
+      "margin": 43.45964237982372,
+      "baskets": 168,
+      "mc_worst_reused": 33.225959953975234,
+      "receipt_sha256": "9c71799579a926bca56410cf59fb1c372f798a9c9300874d33cabe63fb7868e9",
+      "audit_sha256": "d841f2d6c097efe80a882c7fd0e5db1f830f2649d8e345626b5e1744af8fa3c4"
+    },
+    {
+      "cost": 2,
+      "balance": 3021520.1634823494,
+      "dd": 23.481797202699507,
+      "margin": 42.88774893456403,
+      "baskets": 169,
+      "mc_worst_reused": 35.22699849949471,
+      "receipt_sha256": "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1",
+      "audit_sha256": "732de41ed0393fc70e2130556d33d72776452ff996cbce8a96a5e80953d3a61d"
+    }
+  ],
+  "both_exit_zero": true,
+  "both_raw_byte_equal": true,
+  "new_mc_paths": 0,
+  "decision": "All full diagnostic and first-factor Seed prerequisites complete, both preflight controls exact. Unlock PREFLIGHT_COST1/PREFLIGHT_BASE_ONLY pairs. No promotion."
+}
