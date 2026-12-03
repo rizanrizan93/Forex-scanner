@@ -1,0 +1,26 @@
+{
+  "status": "ACTUAL_INTRADAY_ALPHA_96_CONFIGURATION_SCREEN_REJECT_ALL",
+  "prereg": "e1db3ee1e635078e6f95988b88f84f217c15dfc6",
+  "source": "8c921e12f8397a408c2aac005ff236bd5ea355fe",
+  "script_sha256": "14086128d7adf558ffc51600b4c14aa5b04fcef5958617f7fc4efcafa271ac5a",
+  "output_sha256": "3fa2e3864a37f9af883f3ac183321b4e4176bfdbbb5a63dc750e16ad7376a386",
+  "exit": 0,
+  "configs": 96,
+  "trade_cost_evaluations": 502752,
+  "paired_train_positive_mean": 0,
+  "train_pass": 0,
+  "validation_pass": 0,
+  "later_pass": 0,
+  "best_train_min_mean_R": {
+    "XAUUSD": -0.1690881395529531,
+    "EURUSD": -0.19676253661361828,
+    "BTCUSD": -0.3921674589209751
+  },
+  "archive": {
+    "name": "RIZAN_CP33D_INTRADAY_ALPHA_SCREEN_EVIDENCE_20261203.zip",
+    "bytes": 28405,
+    "sha256": "4c1da01ce177f919b53fa816b90aa3fed7a5693200c59a7725bc8cfde845c9d1",
+    "verified_entries": 4
+  },
+  "decision": "Reject all 96 M15/M30 single-position shadows; no native port or promotion. Negative both-cost training expectancy even for best min-paired configurations. This does not prove all lower-timeframe SMC strategies fail. Actual M1 price screen, costs approximated, stop-first and gap loss conservative, no wallet/collision or independent OOS. No MC or native replay claim from this screen."
+}
