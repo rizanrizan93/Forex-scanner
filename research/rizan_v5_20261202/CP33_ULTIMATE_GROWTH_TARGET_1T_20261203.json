@@ -1,0 +1,78 @@
+{
+  "status": "USER_MANDATE_UPDATE_ONLY_NO_NEW_FINANCIAL_REPLAY",
+  "date": "2026-12-03",
+  "parent_observed": "b40493dc3abce8b75a219a8f3d62105e86e124be",
+  "target_usd": 1000000000000,
+  "intermediate_milestones_usd": [
+    3000000000,
+    10000000000,
+    100000000000,
+    1000000000000
+  ],
+  "target_interpretation": "Research aspiration, not forecast, guaranteed attainable outcome or deployment criterion. Do not force target through retrospective selection, leverage or infeasible capacity. Maintain separate broker-certified executable candidate.",
+  "incumbent": {
+    "name": "UNCAPPED40_CP17",
+    "cost1_usd": 804627299.36,
+    "cost2_usd": 292860841.65,
+    "cost1_dd_pct": 31.64,
+    "cost2_dd_pct": 35.58,
+    "cost1_mc_p95_pct": 50.87,
+    "cost2_mc_p95_pct": 55.72,
+    "peak_positions_cost1": 1151,
+    "peak_positions_cost2": 1097
+  },
+  "constraints": {
+    "initial_usd": 100,
+    "continuous_wallet": true,
+    "deposits": 0,
+    "nominal_leverage_max": 200,
+    "period": "2012-01-01 to canonical 2026-11-13T03:00Z",
+    "floating_dd_pct_lt": 60,
+    "mc_p95_pct_lt": 60,
+    "margin_pct_max": 50,
+    "baskets_per_month_min_full_and_growth": 15,
+    "cost_multipliers": [
+      1,
+      2
+    ],
+    "artificial_position_cap": false,
+    "verified_broker_limits_required": true,
+    "assets": [
+      "XAUUSD",
+      "EURUSD",
+      "BTCUSD"
+    ]
+  },
+  "diagnostic_gap": {
+    "target_vs_incumbent_multiple": 1242.8114243642979,
+    "required_total_wallet_multiple": 10000000000,
+    "approx_years": 14.87,
+    "required_annual_compound_return_pct": 370.42994232014667,
+    "additional_relative_annual_growth_pct": 61.4719877095921,
+    "not_a_prediction": true
+  },
+  "resume": {
+    "first": "Check for fresh CP33C full STATIC08_MARGIN40 B2/B1 terminals before launching duplicate runs. If absent, restore canonical hash-pinned inputs and runtime artifact 15683404227 and run existing pinned full runner/auditor for each cost with exact seed prefix checks; do not rerun completed bounded cases.",
+    "second": "CP33B remaining independent risk/authority/admission/compounding/entry-exit factors with preregistered paired temporal tests; reject failing frequency or hard limits. CP33D 96 intraday shadows already rejected. Seek new causal opportunity families instead of tuning those rejected configurations on same windows.",
+    "third": "CP34 prospective seed and reversible phase transitions; CP35 multi-regime selection and exact frozen R3 research integration; CP36 physical prefix, rolling walk-forward, independent OOS, native paired full wallet, market-path stress and sampled-equity MC clearly distinguished; 2027–2037 scenario stress. Retain no artificial position cap and no hindsight calendar handoff.",
+    "fourth": "Separate production lane: actual FP Markets DEMO metadata, risk tier and order rate/volume, stopout, realistic slippage/liquidity, partial fill/ACK/restart reconciliation, capacity curve and shadow/demo forward test before any LIVE deployment. No $1T execution claim from nominal research replay."
+  },
+  "checkpoint_policy": "Each completed or interrupted stage records code/config hashes, input manifests, command, actual exit and terminal receipt or partial status, explicit blockers and next action. Never mark research complete based on interim progress. Do not imply background execution. Never overwrite earlier evidence.",
+  "protected": [
+    "main",
+    "Frozen V4",
+    "Frozen V1",
+    "Frozen R3",
+    "CP17 benchmark evidence",
+    "VPS",
+    "cBots LIVE"
+  ],
+  "this_session": {
+    "read_only_verified_git_records": true,
+    "new_native_replay": false,
+    "new_monte_carlo": false,
+    "blockers": [
+      "No canonical private M1 data, runtime, or dotnet SDK in this session container; no verified terminal full STATIC08_MARGIN40 receipt at observed HEAD; cannot access ongoing local replay process from other chat."
+    ]
+  }
+}
