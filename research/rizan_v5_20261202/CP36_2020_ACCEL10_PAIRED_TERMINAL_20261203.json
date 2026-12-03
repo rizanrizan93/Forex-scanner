@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_CP36_2020_ACCEL10_PAIRED_TERMINAL",
+  "parent": "fed17ea558557713fe140062b3f9a8897b8c3628",
+  "runtime": 15703360237,
+  "year": 2020,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 5325360.547476312,
+      "dd": 31.773124275794153,
+      "mc": 43.94360614410037,
+      "margin": 35.67483855686092,
+      "baskets": 167,
+      "orders": 1959,
+      "fills": 1946,
+      "raw": "7157765134a0606bb227baa2cdaa34a5030b24000ae422d7c78a5e233c9bf44a"
+    },
+    {
+      "cost": 2,
+      "balance": 4605378.005387584,
+      "dd": 31.826351883542582,
+      "mc": 44.7526175448243,
+      "margin": 35.43540450432023,
+      "baskets": 167,
+      "orders": 1775,
+      "fills": 1763,
+      "raw": "d9d9bb98f6ca04cbf408576da7d5ad57966ecf58ec87495911f2ca65bac22182"
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "no_unresolved_admission": true,
+  "mc_paths": 32000,
+  "decision": "Both risk pass and balance uplift vs XAU adaptive; frequency 167<180. B2 exceeds V4-like diagnostic balance. PORTFOLIO10 next, then ACCEL10_FAST; 2023 separate paired stress required. No promotion or new full-wallet result."
+}
