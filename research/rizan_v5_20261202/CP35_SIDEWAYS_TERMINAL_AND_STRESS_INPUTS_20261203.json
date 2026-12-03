@@ -1,0 +1,54 @@
+{
+  "status": "ACTUAL_CP35_SIDEWAYS_SCREEN_REJECT_ALL_AND_STRESS_INPUTS_READY",
+  "parent": "1d853b578512d2aa6d2400cecbb513a1f35dbda2",
+  "prereg": "f94e959ed84303db4db71241b21de0c1de36439b",
+  "screen": {
+    "configs": 96,
+    "trade_cost_evaluations": 35484,
+    "train_pass": 0,
+    "validation_pass": 0,
+    "all_pass": 0,
+    "prefix_checks": 12,
+    "prefix_signals": 1348,
+    "source_sha256": "538f3e09fa6b3a21dc5d5d253feb065462bed6582f1853a905a2387f336e1876",
+    "output_sha256": "d2cd90fcc8e8a915f2e5f7c1fa1bfde403b2ff2bfacbaa28a9e8e23f1114a49d",
+    "archive": {
+      "name": "RIZAN_CP35_SIDEWAYS_SWEEP_EVIDENCE_20261203.zip",
+      "bytes": 28638,
+      "sha256": "440234f3697bc5f85ed0360fecc80e59ffd808b6b00111fd398b6ecd33a8761b"
+    }
+  },
+  "stress_inputs": {
+    "2023": {
+      "XAU": [
+        2077403,
+        "347c7dc6e530431198f5eaa3d129be4485a583b3a968f90ced7d3518d31e2d8b"
+      ],
+      "EUR": [
+        2182177,
+        "361074b80a02ef7886aa883fc4bb8d6dab88f46652d6c6dcf96789d8c486dcff"
+      ],
+      "BTC": [
+        2629440,
+        "8f421d5705f5ba7a27e18a8757552ef0ba0680bd6fc6c16bd3ae08463c2b6a3c"
+      ],
+      "profile": "2a1a1fec2da6628e2ab35427062635c5ebbb85773468308e9078b924751523a1"
+    },
+    "2025": {
+      "XAU": [
+        2786946,
+        "6ead15883efe315049f322d97703db226ce6cf8017cdad24c54cde24633ce5c9"
+      ],
+      "EUR": [
+        2926580,
+        "6dd7d239cc3d10b1d0dc0b38a0c4c0a372701a57b5923344b1f8d1668865b462"
+      ],
+      "BTC": [
+        3682080,
+        "733624f2c50d3d8b88107840750409fb599d71fb4e020a4134827905aa738dca"
+      ],
+      "profile": "9d16b5d26bbf9c90b92401ff45e1f98e6f04c6579a90a709f671fefe30b5ad91"
+    }
+  },
+  "stress_protocol": "Physical prefix from canonical CSVs, FX warmup 2018-01-01, BTC 2019-01-01, end exclusive Jan1 next year. Same compact JSON serialization as 2022; Year/EndYear set to test year, Seed/Addon null. Both costs, $1m isolated. Independently regenerate pinned prior-runtime CONTROL/STATIC08 reference, compare new-runtime raw bytes and gate JSON. Unlike 2020–22, no earlier pinned historical receipt hashes for 2023/25, so do not claim historical byte parity beyond fresh independent runtime pair. Freeze reference hashes before active arms. All arms and risk/frequency gates unchanged, no promotion. No stress financial result at this checkpoint."
+}
