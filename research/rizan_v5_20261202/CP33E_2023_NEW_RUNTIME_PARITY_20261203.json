@@ -1,0 +1,43 @@
+{
+  "status": "ACTUAL_2023_ALL_FOUR_NEW_RUNTIME_PARITIES_PASS",
+  "parent": "fdba1bd1167f6c242d136b00093471752d7bb9a4",
+  "runtime": 15686678053,
+  "reference": 15683404227,
+  "rows": [
+    [
+      "CONTROL",
+      1,
+      "03002b9d6219b9280de6a3dec72a0089b598c4e6c6cb7d756daa0f18a85a7549",
+      "45de519851951cc51634131bc44d7d7ad2fc265946205b025348ae51c635ddaf"
+    ],
+    [
+      "CONTROL",
+      2,
+      "fa48584987ade3eef64a8d7b8e27f6ef5cbd89713173eb1c0cd2decd8329f4af",
+      "5eebaa3b2587f77d9f54980e5da0eba6d633a9ba8fc114cec3ea4d53a055caed"
+    ],
+    [
+      "STATIC08",
+      1,
+      "856b9940b934d780cf6ccc0b4b8da7616fc6c639fd32e1016e93a82e40ed1c40",
+      "01fa1dff623a19bee83a1eb3889b348e7258ac90769639bf8706d24d2ac2c112"
+    ],
+    [
+      "STATIC08",
+      2,
+      "58eefc09c80dfd683e5ad5353321ccb5ba346a457cd3dee2b46781149d6757fb",
+      "0f62a74de03068b76306315eff574114eb87e0d64c7fbf44808c99425ea77807"
+    ]
+  ],
+  "columns": [
+    "arm",
+    "cost",
+    "raw_sha256",
+    "gate_sha256"
+  ],
+  "all_exit_zero": true,
+  "all_raw_byte_equal": true,
+  "all_gate_json_equal": true,
+  "mc_new": 0,
+  "decision": "Activate all preregistered 2023 candidate pairs; scheduling prioritizes STATIC07, not selection based on stress outcome. No promotion or live modification."
+}
