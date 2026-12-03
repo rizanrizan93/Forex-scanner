@@ -1,0 +1,46 @@
+{
+  "status": "ACTUAL_CP34B_2023_RECOVERED_BTC_SHARED_WALLET_PAIRED_TERMINAL",
+  "parent": "cc4df93be8898cc3e800ac2221892163b5392268",
+  "runtime": 15695882182,
+  "initial": 1000000,
+  "year": 2023,
+  "base": "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+  "headroom": 0,
+  "recovered": 1,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 3073061.8502125754,
+      "dd": 37.647743682695285,
+      "mc": 51.716661344693705,
+      "margin": 21.29611263318061,
+      "baskets": 158,
+      "fills": 1182,
+      "raw": "8f0eccaa521c7dcb220ac61822af083dba589cede3ddc6d8382f8db3f978b2e6",
+      "gate": "70d53310b6924d9f334bb87a521501aeed66de75b40314b5a2a09789b9ef780e",
+      "ledger_residual": -8.42846930027008e-8,
+      "recovered_baskets": 51,
+      "recovered_pnl": 795298.8166667593
+    },
+    {
+      "cost": 2,
+      "balance": 2027110.1731470283,
+      "dd": 38.13286835476006,
+      "mc": 53.80801607135639,
+      "margin": 21.36350920150247,
+      "baskets": 157,
+      "fills": 935,
+      "raw": "fd20593d320eb602f1feedd8af4053e8a58bb8fe86416761b428721e0725bf2e",
+      "gate": "778547125d315866523c45370d4bb3dafd3ecbd00ab6ddac7a1832ac2c834f2b",
+      "ledger_residual": -1.0035000741481781e-7,
+      "recovered_baskets": 50,
+      "recovered_pnl": 423066.0918736929
+    }
+  ],
+  "mc_evaluations": 32000,
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "all_risk_pass": true,
+  "frequency_pass": false,
+  "decision": "Actual shared-wallet native alpha integration. Both risk pass, annual frequency fails, B2 underperforms XAU adaptive disabled control. Origin ledger attribution descriptive, not independent causal effect; order ledger does not retain stop/TP snapshots, require explicit execution contract trace before promotion. Combined headroom active pair started in current session. No full continuous $100 replay, no promotion or LIVE changes."
+}
