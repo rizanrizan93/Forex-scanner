@@ -1,0 +1,11 @@
+{
+  "status": "PREREGISTERED_CP44_LEGACY_ALPHA_RECOVERY",
+  "parent": "09c4d4ae9ea199221a1d5b3701240ea981d6f558",
+  "source": "CP36 exact pinned source artifact 15700658955 sha256 4c8b93e801894bc256a8b0d2cc0a77cb9c5f01c6a5f1262e9b2e7591f8976fe5",
+  "arms": {
+    "LEGACY_UNMASK": "Rebuild unmasked 8400 families 1,2,3,4,6,7,8,9 fixed original contracts plus regenerated seven families 10–16 SL2 TP5 Hold4 Risk2; use no retrospective 10512 codes. Archived base tape generation not verified; historical diagnostic only. Extend new seven source families across full data without calendar handoff; archived 8400 tape ends in 2018.",
+    "SOURCE_ONLY": "Same seven regenerated families and fixed contracts, no archived base. Full 2012–2026."
+  },
+  "execution": "CP41 canonical data and pinned CP40 native, STATIC08 margin40 growth, original seed controls, 5000 plus D1_756 causal handoff, continuous $100, cost1/2. Full ledger and sampled equity MC; compare against CP36 unmask hashes on pre-2019 tape where possible, physical source prefix. Objective prioritize positive profit under both costs and preserve DD/MC<60 margin<=50 frequency>=15 monthly; no promotion based on archived data or hindsight. No independent OOS claim.",
+  "protected": "No main, frozen, VPS or LIVE changes. No guarantee of target profit."
+}
