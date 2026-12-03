@@ -1,0 +1,35 @@
+{
+  "status": "ACTUAL_CP33_PREFLIGHT_COST1_PAIRED_TERMINAL",
+  "runtime": 15612702589,
+  "period": "2020 isolated $1m",
+  "results": [
+    {
+      "cost": 1,
+      "balance": 3584585.43794504,
+      "dd": 22.572908842984894,
+      "margin": 43.23078379305308,
+      "mc_worst": 33.16919084253628,
+      "baskets": 168,
+      "receipt_sha256": "9672d649e186fd8ec0f27b6ba120ae7f08540e6a89fdea27b4852db1c8a7f00c",
+      "preflightCalls": 2602,
+      "preflightReduced": 371,
+      "preflightBlocked": 35,
+      "denied": 15
+    },
+    {
+      "cost": 2,
+      "balance": 3031524.309136424,
+      "dd": 23.654287343021547,
+      "margin": 40.70057630406726,
+      "mc_worst": 35.32996757388614,
+      "baskets": 169,
+      "receipt_sha256": "d9d9d31ab6f6d7139278d1ef5def586a3729a0700201c5f7b905fe9ecfd50879",
+      "preflightCalls": 2473,
+      "preflightReduced": 398,
+      "preflightBlocked": 39,
+      "denied": 13
+    }
+  ],
+  "new_mc_paths": 32000,
+  "decision": "Small balance improvement, same frequency below15, no standalone qualification. Exact post-fill checks remain enabled. Complete BASE_ONLY pair."
+}
