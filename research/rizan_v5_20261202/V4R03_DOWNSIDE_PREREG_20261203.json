@@ -1,0 +1,23 @@
+{
+  "status": "PREREGISTERED_V4R03_MATURED_DOWNSIDE_ALLOCATION_ONE_FACTOR",
+  "parent": "d5e742ceb4f5f929e8a7d81db104fa2c9709ca0f",
+  "purpose": "Proactive dynamic symbol risk allocation using actual matured basket outcomes, not fixed calendar or future candles. VOL_HALF and VOL_FULL show component tradeoffs but no standalone winner.",
+  "factor": "For each symbol retain most recent 12 accepted settled non-SEED/non-ADDON baskets strictly available before decision (availability=max(basket Exit, actual native record clock)). Use clipped r=PnL/positive BalanceAfter in [-.5,.5] consistently for all symbols. This is realized P&L relative to settlement wallet, NOT exact entry return/R-multiple or independent symbol attribution in shared wallet. Downside RMS sqrt(mean(min(r,0)^2)); factor=min(1,max(.25,target/max(target,downside))). Warmup <12 settled baskets => neutral 1; invalid symbol/time fails closed for active. No budget increase or reallocation to other symbols. Apply to native shared risk budget at quantity preflight using requesting symbol; other open and pending risks remain counted. Existing native signal/exit/stop/margin/ledger unchanged.",
+  "arms": {
+    "CONTROL": {
+      "factor": 1
+    },
+    "DOWNSIDE04": {
+      "target": 0.04,
+      "lookback": 12
+    },
+    "DOWNSIDE06": {
+      "target": 0.06,
+      "lookback": 12
+    }
+  },
+  "isolation": "V5 gate off, V4R01 taper off, V4R02 volatility off, legacy DD guard off, MARGIN40 off. Same physically truncated CP18 2020 inputs, isolated $1m, no Seed/addon, both costs. New runtime both CONTROL raw exact archived V4 hashes first; active arms require prefix feature fixtures and strict actual record clock. No interactions until one-factor evidence.",
+  "fixtures": "Exact control, no future/same timestamp evidence, recording-order validation, isolated symbols, 12 basket warmup, bounded nonincreasing factor, invalid input rejection, future append does not alter earlier decisions. Actual native receipt audit and trace counters, no financial prefix claim until full test.",
+  "validation": "Actual four active bounded Native C# cases plus paired control, common 16000 sampled-equity MC each active case, reuse existing MC for exact control. Preserve all numeric gates; no promotion on reused 2020. Need full continuous $100 cost1/2, causal physical financial prefix, independent prospective data, real tick/broker stress, margin and frequency before qualification. No CP33 full TRACE prerequisite waiver.",
+  "protected": "Only research branch; frozen V4/V1/R3/CP17/main/VPS/LIVE untouched."
+}
