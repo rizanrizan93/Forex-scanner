@@ -1,0 +1,21 @@
+{
+  "status": "PREREGISTERED_CP33_PORTFOLIO_ENVELOPE_ONE_FACTOR",
+  "parent": "b5c89a22c35478a81d8643b0b4a8686646ab7252",
+  "prior_terminal_decisions": {
+    "seed": "cf86b072017cffcb8f14978230f200e2cbd2ea74",
+    "preflight": "1141407978489a509c768a5bb311920a0b5976e6",
+    "symbol": "a7ea79f4d0ba9575ff3c750a7035bedc6679b840"
+  },
+  "prerequisites": "Six full controls and four independent diagnostic parity controls verified; prior terminal decisions recorded in GitHub. Do not duplicate completed prior experiments. New paired 2020 exact raw CONTROL before active arms.",
+  "arms": {
+    "CONTROL": 0.1,
+    "PORTFOLIO09": 0.09,
+    "PORTFOLIO08": 0.08,
+    "PORTFOLIO06": 0.06
+  },
+  "factor": "Lower GrowthSlotConfig.PortfolioStressCap only; hard authority OpenRiskLimit .10 unchanged, same symbol cap .04, authority basket .06, stress1.5, margin .50, original DD scales and freeze/halt, preflight BASE, Seed06. No loosening of .10 hard cap, no artificial position cap. This is an envelope-only change; actual admission rechecks envelope, unchanged hard postfill .10. Do not combine with SYMBOL08 yet.",
+  "reason": "Test whether reducing overlapping portfolio exposure improves risk-adjusted compounding and frees recovery capacity. Symbol risk previously dominated; no expectation that lower cap necessarily increases profit. Paired control required.",
+  "window": "Physical CP18 2020 isolated $1m, costs1/2, no Seed/addon; reused historical training, not independent OOS.",
+  "gates": "Both cost profit, DD<60, MC worst P95<60, margin<=50, >=180 baskets in 12 months, no errors/deposits/open/unresolved, reconciled ledger and improved minimum paired log return. 4000 MC samples/block 12/24/48/96. No promotion if frequency fails. Full continuous $100, independent prospective tests and real broker/market path stress required.",
+  "protected": "Research branch only. Frozen V4/V1/R3/CP17/main/VPS/LIVE unchanged."
+}
