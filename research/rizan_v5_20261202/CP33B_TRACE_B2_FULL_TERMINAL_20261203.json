@@ -1,0 +1,77 @@
+{
+  "status": "ACTUAL_FULL_TRACE_B2_NATIVE_TERMINAL_EXACT_CP17_AND_TELEMETRY_RECONCILED",
+  "runtime_artifact": 15606307499,
+  "reference": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "initial": 100,
+  "continuous": true,
+  "cost": 2,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "exit": 0,
+  "receipt_sha256": "33cb20933c55a22e6a5bd94a6ee455369e56081f8bbba5c2d6719b26b12f8bff",
+  "raw_byte_equal": true,
+  "monthly_marks_exact": 179,
+  "gate_exact_core_equal": true,
+  "telemetry_sha256": "ac44e8a392b71c8a16fa08c29b2dac30ba1cf8040a22993451b3584a134c49be",
+  "audit_sha256": "95e46594d6cbb712611ef078ec1d9a6a291cf389852ebbe762a9f0b22d08636a",
+  "balance": 292860841.6488881,
+  "dd": 35.57996389017945,
+  "margin": 49.621448610433724,
+  "baskets": 2814,
+  "requests": 68369,
+  "fills": 68215,
+  "peak": 1097,
+  "ledger_residual": 0.00014859437942504883,
+  "mc_worst_reused": 55.72240045927755,
+  "new_mc_paths": 0,
+  "telemetry": {
+    "calls": 132359,
+    "reduced": 1757,
+    "blocked": 260,
+    "reconciled": true,
+    "columns": [
+      "symbol",
+      "symbol_risk_reduced",
+      "symbol_risk_blocked",
+      "portfolio_risk_reduced",
+      "portfolio_risk_blocked",
+      "symbol_risk_reduced_requested_units",
+      "symbol_risk_reduced_approved_units"
+    ],
+    "rows": [
+      [
+        "XAUUSD",
+        1317,
+        190,
+        28,
+        20,
+        2276370,
+        938335
+      ],
+      [
+        "EURUSD",
+        167,
+        29,
+        26,
+        12,
+        296268000,
+        118885000
+      ],
+      [
+        "BTCUSD",
+        208,
+        8,
+        11,
+        1,
+        17382.5,
+        4970.610000000001
+      ]
+    ]
+  },
+  "archive": {
+    "name": "RIZAN_CP33B_TRACE_B2_FULL_EVIDENCE_20261203.zip",
+    "bytes": 7694309,
+    "sha256": "4fd0e73860feacfabed9c1c2790e14fa620ba9cbeb8659d6c5e4bbcb8ea3f46f",
+    "verified_entries": 11
+  },
+  "decision": "Full INDEX B1/B2 and TRACE B2 now pass; TRACE B1 required. Actual preflight call masks, not unique signal counts or causal effect of cap alteration. No new MC for identical series. No promotion."
+}
