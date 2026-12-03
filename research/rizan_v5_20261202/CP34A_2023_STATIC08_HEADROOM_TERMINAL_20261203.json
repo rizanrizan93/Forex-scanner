@@ -1,0 +1,38 @@
+{
+  "status": "ACTUAL_CP34A_2023_STATIC08_HEADROOM_PAIRED_TERMINAL",
+  "parent": "15b7bf36274e43fd7aafdd87f62bf971a198442c",
+  "runtime": 15692760788,
+  "parity": "054ee2a0136d4f9b6bab7734950c6e37c93e50e8",
+  "year": 2023,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 1631831.9152725448,
+      "dd": 44.99992936718139,
+      "mc": 64.79063524631779,
+      "margin": 23.869130798399528,
+      "baskets": 86,
+      "fills": 715,
+      "raw": "10dde633a177cb9b3d3910eae949e46676d06dbc30d2bf06d6b849e97d135a5a",
+      "gate": "3897616a01d19cd4a12f10bc75416d15818f89ffe4903fd38e351eced8dde973",
+      "ledger_residual": -4.21423465013504e-8
+    },
+    {
+      "cost": 2,
+      "balance": 1527708.4073451767,
+      "dd": 44.999941981295656,
+      "mc": 64.38325368869087,
+      "margin": 22.337110523295,
+      "baskets": 85,
+      "fills": 664,
+      "raw": "7fde3fa3c9eb434d3ff5150e1be70b94e259825b6060a0f5a54a8513ff17e094",
+      "gate": "9a899efb46f3e2bec2546fb1863961b261365fc549c56db69acb8555b081cd35",
+      "ledger_residual": 1.3969838619232178e-9
+    }
+  ],
+  "mc_evaluations": 32000,
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "decision": "Both fail MC P95 and frequency. Headroom preserves some additional activity but does not certify risk or future resilience. No promotion. XAU adaptive off-mode pair next, then active. No full replay or LIVE changes."
+}
