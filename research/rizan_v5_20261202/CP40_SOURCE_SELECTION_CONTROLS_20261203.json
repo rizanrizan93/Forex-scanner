@@ -1,0 +1,49 @@
+{
+  "status": "ACTUAL_CP40_SOURCE_SELECTION_AND_DISABLED_PARITY_PREFIX_PHYSICAL_PENDING",
+  "parent": "9e4cc105af375657e87c7885a9b90dc02b242587",
+  "runtime": 15737983832,
+  "source_runtime": 15737679066,
+  "controls": [
+    {
+      "cost": 1,
+      "raw": "856b9940b934d780cf6ccc0b4b8da7616fc6c639fd32e1016e93a82e40ed1c40",
+      "gate": "01fa1dff623a19bee83a1eb3889b348e7258ac90769639bf8706d24d2ac2c112"
+    },
+    {
+      "cost": 2,
+      "raw": "58eefc09c80dfd683e5ad5353321ccb5ba346a457cd3dee2b46781149d6757fb",
+      "gate": "0f62a74de03068b76306315eff574114eb87e0d64c7fbf44808c99425ea77807"
+    }
+  ],
+  "both_exit_zero": true,
+  "both_raw_gate_exact": true,
+  "source_selection": {
+    "raw": 3734,
+    "chosen": 1407,
+    "eur": 775,
+    "xau": 632,
+    "observed_module_ids": 76,
+    "preregistered_registry_ids": 84,
+    "logical_reader_cutoff_prefix": [
+      {
+        "year": 2016,
+        "raw": 723,
+        "chosen": 325,
+        "exact": true
+      },
+      {
+        "year": 2020,
+        "raw": 1837,
+        "chosen": 739,
+        "exact": true
+      }
+    ],
+    "hashes": {
+      "profile": "3f352eaf2ddf5cb7b62698a9c0dadbab1c403d6a552dd60c3f61c00eb8f84b70",
+      "eur": "012fd35386cedd212589ea4135ce29aca8f82e1ef6f5020e7939914a9a89202d",
+      "xau": "736f2bbd1eb3ee6723eebb57926b80e57bae5c2618cfea5ba90fc624ed4e5826",
+      "choices": "7b3f5fd2a3c02c02358ab5c646b17b13d78edeac01cee9ccf95deba2432a037d"
+    }
+  },
+  "decision": "Generated tape has no retrospective admission mask. Registry includes every prereg family/contract/risk combination even if never selected. Physical separate-file 2020 prefix executing in current turn; no native full outcome yet."
+}
