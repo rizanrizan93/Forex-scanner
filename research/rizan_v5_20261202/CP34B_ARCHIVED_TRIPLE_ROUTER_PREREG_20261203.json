@@ -1,0 +1,14 @@
+{
+  "status": "PREREGISTERED_CP34B_ARCHIVED_TRIPLE_ROUTER_SHADOW",
+  "parent": "76fa1ac7fc51d841102f46bf0427e2d3f6761a99",
+  "source_archive": "c82e2d7688461669dc6ff2932ab3b1022e3ce7e33d2a2a8ea52aa417f8ffc01f",
+  "basis": "Original archived triples.py already defines regime gate and compression family; use exact pre-existing settings rather than tuning on observed CP34B validation. Previous pair remains nonqualifying. Reused historical periods are not independent OOS.",
+  "arms": [
+    "PAIR_REGIME",
+    "TRIPLE_ALL",
+    "TRIPLE_REGIME",
+    "COMPRESSION_ONLY"
+  ],
+  "rules": "Same canonical M1, exact existing pair signals and stop/target/holding. Third COMPRESS: original H1 range over prior24 <1.5*completed H4 ATR, close breaks prior high/low +/- .02*H4 ATR, aligned H4 EMA20/80 and body direction, stop1.5 H1 ATR,target10R, max72h. First signal priority SWEEP then EMA then COMPRESS. Archived regime gate suppress SWEEP if H4 ER20>=.5; suppress EMA if ER20<.2; compression unchanged. Six-hour cooldown and cost model identical CP34B. No fixed-ledger balance or historical selection. Both costs, same train/validation/later PF and sample gates, report all. Prefix exact after physically truncating data. No new native or financial deployment claim.",
+  "decision": "Only qualifying arms can proceed to causal C# port and native shared-wallet research; retain all failed outcomes."
+}
