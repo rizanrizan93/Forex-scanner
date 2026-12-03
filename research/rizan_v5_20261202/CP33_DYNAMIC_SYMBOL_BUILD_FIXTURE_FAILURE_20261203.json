@@ -1,0 +1,11 @@
+{
+  "status": "DYNAMIC_SYMBOL_BUILD_FIXTURE_FAILURE_FIXED_NO_FINANCIAL_RUN",
+  "prereg": "61f902bcdec1b8a1805ac79807b28ff288533094",
+  "source_initial": "a22f266f70d88203a21ec85aa48f10b77267a774",
+  "neutral_control_fix": "e50991e2e26b9da904fc421522d96f56b5c28f8e",
+  "failed_run": 47020913111,
+  "failed_job": 143962074341,
+  "reason": "CS0136 fixture variable cfg collides with enclosing variable; no native financial receipt.",
+  "fixture_only_fix": "208e663d17b8b2d707b5b1310ab4b80e45f62332",
+  "decision": "Build again; no change to registered active cap formulas, hard limits, or actual trading code in fixture-name correction. Do not run financial arms before paired controls."
+}
