@@ -1,0 +1,7 @@
+{
+  "status": "PREREGISTERED_CP38_COMPLETED_SHADOW_ALPHA_ADMISSION",
+  "parent": "2dbe1744a0f41d492cdf98d19d38d8eaf3890fc1",
+  "basis": "Fixed LOW interaction improves 2023 but regresses 2020–22 despite frequency. Test causal per-family selection while full CP37B runs unchanged.",
+  "source": "Verified 1295 raw TRIPLE_REGIME source signals, same canonical BTC M1, original CP34B approximate unit-risk entry/exit costs. Independent shadow of every eligible raw signal, overlapping allowed for evidence only, no actual portfolio capital. Use only cost2 outcomes with closing minute strictly before new signal. Two fixed arms: ROLL24_MIN12 and ROLL48_MIN24, per origin, rolling most recent closed 24/48, minimum12/24, mean R>0 and PF>=1.15 (if zero losses require positive sum). No prior outcomes before eligibility, no date switch. Actual selected unit-risk signal sequence uses original one-basket occupancy and six-hour cooldown, costs1/2, compare unfiltered TRIPLE_REGIME. Report fixed prior split PF/sample gates unchanged, selection density, later returns, physical 2022 prefix (recompute completed-hour signals and shadow paths after data truncation; compare admission pre-cutoff), no tune after outcomes. No native/MC financial proof, no portfolio wallet, no promotion.",
+  "decision": "Only candidate passing all prior split gates can proceed to separate native design. CP37B full replay not changed."
+}
