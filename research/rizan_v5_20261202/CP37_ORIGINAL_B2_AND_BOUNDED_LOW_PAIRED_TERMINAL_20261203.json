@@ -1,0 +1,69 @@
+{
+  "status": "ACTUAL_CP37_ORIGINAL_FULL_B2_EXACT_AND_BOUNDED_LOW_PAIRED_TERMINAL",
+  "parent": "8a045c1a44748d8562d775d4335918e717468212",
+  "original": {
+    "cost": 2,
+    "runtime": 15683404227,
+    "balance": 952783682.1639642,
+    "dd": 39.76581907208655,
+    "margin": 48.648013416673415,
+    "baskets": 2790,
+    "growth_baskets": 984,
+    "mc_worst": 61.64539482644534,
+    "raw": "a74edc2b50a7b8a45592c758dcba2d69dc3ee855045e842c6d9d0c9ec70e62b2",
+    "gate": "a2578a1f317e64df021d817c8c0a11058f4c1a26d3620bfb22b4aa9c1a9c069a",
+    "raw_exact": true,
+    "seed_prefix_rows": [
+      1725,
+      6169,
+      1725
+    ],
+    "ledger_residual": -0.001201033592224121,
+    "new_mc_paths": 0
+  },
+  "bounded": {
+    "runtime": 15722202286,
+    "year": 2023,
+    "initial": 1000000,
+    "rows": [
+      {
+        "cost": 1,
+        "balance": 2997831.1124130464,
+        "dd": 45.41326336901346,
+        "mc": 50.89771367010406,
+        "margin": 23.403919179222633,
+        "baskets": 162,
+        "fills": 1211,
+        "raw": "738e300d66e9990559a55cc8022ccf7be33bf108eaa8647c62af4dbdf374ea87",
+        "gate": "7f336f430600ed590ec28e2abf649dddcf838cfd6a34bc8cb654bf6351bb78f6",
+        "ledger_residual": 1.816079020500183e-8,
+        "trace_fills": 52
+      },
+      {
+        "cost": 2,
+        "balance": 1563534.4585272332,
+        "dd": 45.01610343293382,
+        "mc": 54.8145927896383,
+        "margin": 22.15445703131105,
+        "baskets": 92,
+        "fills": 578,
+        "raw": "f98a672f7d35d857262131616243016427921177aeb9b43d7dc4a476ae01f1bf",
+        "gate": "80895edbbe6b5b3d63cd28ee8b150055afc57cfebebd21f144c723a8df300e79",
+        "ledger_residual": -1.3737007975578308e-8,
+        "trace_fills": 38
+      }
+    ],
+    "control_mc_worst": [
+      64.29410179392465,
+      64.08071059708645
+    ],
+    "mc_paths": 32000,
+    "all_exit_zero": true,
+    "all_trace_contracts_match": true,
+    "incumbent_tape_exact": true,
+    "legacy_compression_timestamp_collisions": 5,
+    "compression_enabled": false,
+    "decision": "Both bounded balances and MC improve, numerical risk pass, frequency fails. Legacy compression disabled by canonical profile, so collisions not active in this diagnostic."
+  },
+  "decision": "Original full B2 actual raw parity proves baseline reproducible. Combined A B2 full parity remains required before active full B2. No deployment or new full challenger claim."
+}
