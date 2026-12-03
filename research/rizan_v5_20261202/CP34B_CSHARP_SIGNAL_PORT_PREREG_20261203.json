@@ -1,0 +1,6 @@
+{
+  "status": "PREREGISTERED_CP34B_CSHARP_SIGNAL_PORT_NO_FINANCIAL_REPLAY",
+  "parent": "a35de824585cd2bd062b5185ac613767583aa043",
+  "policy": "Reconstruct archived TRIPLE_REGIME as independent causal C# signal kernel (H1 completed OHLC, complete H4 only, original EMA20/80, Wilder ATR14, RSI and ER20, original lookbacks and priorities; suppress SWEEP ER>=.5 and EMA ER<.2). Do not feed frozen PnL or realized outcomes. No calendar switch.",
+  "validation": "Pin exact Python evidence. Compare full canonical H1 68,955 bars with C# emitted signals; exact available timestamp, side, origin family, max hold, targetR; stop distance tolerance relative 1e-10. Independently recompute 2022 physical prefix, compare all pre-cutoff signals (exclude signal available exactly at cutoff when next candle absent only if consistently documented). C# build and fixture test distinct from portfolio replay. No private inputs pushed. Only if actual parity passes, then integrate as new candidate origin, exact family-specific stop/target/holding, priority conflict, occupancy and costs, native shared-wallet controls both costs and MC. No changes to protected refs."
+}
