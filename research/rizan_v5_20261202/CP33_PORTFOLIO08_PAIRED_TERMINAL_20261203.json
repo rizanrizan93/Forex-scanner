@@ -1,0 +1,41 @@
+{
+  "status": "ACTUAL_PORTFOLIO08_PAIRED_TERMINAL",
+  "prereg": "136ab4423c33102e331a72f87fcd0db0508d3911",
+  "runtime": 15677703291,
+  "period": "2020 isolated $1m",
+  "results": [
+    {
+      "cost": 1,
+      "balance": 3466270.4126495714,
+      "dd": 22.96502175532874,
+      "margin": 18.208212851319995,
+      "baskets": 165,
+      "mc_p95": [
+        29.653417900565877,
+        30.26463439938144,
+        31.49625322522874,
+        32.02695542609937
+      ],
+      "receipt_sha256": "deaa2d1cd0d17bc29b057e9323f5118dcf4318101749054c23a4f11e44ff487b",
+      "audit_sha256": "5c35838b8c747830d8fc426e8fb5d7d089168fd3e1d093359a48dc39c97d3d79"
+    },
+    {
+      "cost": 2,
+      "balance": 3020774.276533969,
+      "dd": 23.08757873428699,
+      "margin": 17.84585197401335,
+      "baskets": 166,
+      "mc_p95": [
+        30.87970395178375,
+        31.762204544958966,
+        33.09826851839724,
+        33.35651048385351
+      ],
+      "receipt_sha256": "44617779ea004276bbfdd4c15c64d485ce170b8d6a8fae99426b65edfdd99b59",
+      "audit_sha256": "335b673abedae31029aced09d27a75d22c322aad7093de27be63389191eff8e4"
+    }
+  ],
+  "both_exit_zero": true,
+  "new_mc_paths": 32000,
+  "decision": "Reject standalone: frequency fail and no improvement in min paired log-return; observed margin substantially improved on isolated 2020. Retain component evidence for potential interaction. Finish PORTFOLIO06 unchanged."
+}
