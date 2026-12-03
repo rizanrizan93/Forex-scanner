@@ -1,0 +1,111 @@
+{
+  "status": "CP40_FULL_PROSPECTIVE_ADAPTIVE_TERMINAL_NO_PROMOTION",
+  "parent": "230d3c1baeb3f561624c8416aea1030b0a5807f8",
+  "prereg": "6ada0b310cde48da138224a445763aa4a933ce50",
+  "actual": {
+    "native_terminals": 15,
+    "distinct_new_full_financial_cases": 2,
+    "distinct_new_isolated_growth_cases": 4,
+    "unique_sampled_equity_mc_paths": 96000,
+    "all_terminal": true
+  },
+  "seed_source": {
+    "raw": 3734,
+    "chosen": 1407,
+    "registry": 84,
+    "physical_prefix_chosen": 739,
+    "exact": true
+  },
+  "full": {
+    "initial": 100,
+    "cutoff": "2026-11-13T03:00:00Z",
+    "B1": {
+      "balance": 94.62884999990492,
+      "dd": 39.3750983484472,
+      "mc": 76.8538063930731,
+      "margin": 34.0316256757582,
+      "baskets": 434,
+      "below_minimum_denials": 509,
+      "requests": 959
+    },
+    "B2": {
+      "balance": 78.4505000000361,
+      "dd": 43.13857322739761,
+      "mc": 68.17629688865058,
+      "margin": 31.202075411910414,
+      "baskets": 211,
+      "below_minimum_denials": 675,
+      "requests": 911
+    },
+    "fixed_adaptive_exact_both": true,
+    "no_handoff": true,
+    "actual_growth_admissions": 0
+  },
+  "prefix": {
+    "comparison_cutoff": "2019-12-01T00:00:00Z",
+    "physical_data_cutoff": "2019-12-31T21:59:00Z",
+    "orders": 146,
+    "baskets": 146,
+    "equity_marks": 871,
+    "daily_decisions": 8673,
+    "all_exact": true
+  },
+  "growth": {
+    "2020": [
+      {
+        "cost": 1,
+        "fixed": 5215636.699983977,
+        "adaptive": 5336411.173595138,
+        "dd": 30.466358804908573,
+        "mc": 40.74734880871229,
+        "margin": 29.488030577552827,
+        "baskets": 167,
+        "admission_checks": 245,
+        "raw": "b80e858849eb495642a356296ebf62ee7e4cb333dbb808bfd4e846747fb3457a",
+        "gate": "20ee7a42eaa3813c857cd2ae4fd6be8f4de5eee84b098b247f0ecda20bff0f93"
+      },
+      {
+        "cost": 2,
+        "fixed": 4061141.4433943196,
+        "adaptive": 4137428.513846946,
+        "dd": 30.656238806940078,
+        "mc": 41.92273402981776,
+        "margin": 29.04570923544651,
+        "baskets": 166,
+        "admission_checks": 245,
+        "raw": "01cd2a58fe055398fabe83b2c87afc749608bfc7da7e94617fbb6c6e67324e51",
+        "gate": "1c637d7ca4424564d0da796a14cfdef278c90f7e336a9c61d472c75cf839c141"
+      }
+    ],
+    "2023": [
+      {
+        "cost": 1,
+        "fixed": 2777424.292831335,
+        "adaptive": 2760236.8557885494,
+        "mc": 45.03771024653565,
+        "baskets": 116,
+        "admission_checks": 162
+      },
+      {
+        "cost": 2,
+        "fixed": 2628914.4334953837,
+        "adaptive": 2639846.423653448,
+        "mc": 41.87129345313259,
+        "baskets": 116,
+        "admission_checks": 162
+      }
+    ],
+    "classification": "Isolated $1m annual tests only",
+    "all_risk_pass": true,
+    "all_frequency_fail": true,
+    "all_controls_raw_gate_exact": true
+  },
+  "archive": {
+    "name": "RIZAN_CP40_FAST10_PROSPECTIVE_ADAPTIVE_EVIDENCE_20261203.zip",
+    "bytes": 110812193,
+    "sha256": "36ae0fa8ac3eb845740f692ecb9762e35c6359f67bac821b76c085ea8163355e",
+    "verified_entries": 261,
+    "summary_sha256": "c014e2690214b6162a888efb49ccd95f762577629ca9fe3827a7ab79cbb27810"
+  },
+  "decision": "No promotion. Prioritize prospective affordable Phase A broader strategy library and pre-entry executable lot feasibility. Preserve original STATIC08 benchmark and FAST10 growth candidate. Existing historical family selection and reused windows not independent OOS. Adaptive growth selects sizing configurations and eligibility, incumbent module router retained; does not establish global optimum. No full growth economics from $100. No new target balance claim. All local jobs terminal; no main/frozen/VPS/LIVE changes."
+}
