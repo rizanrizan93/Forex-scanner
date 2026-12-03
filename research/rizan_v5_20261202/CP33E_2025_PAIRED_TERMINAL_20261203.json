@@ -1,0 +1,92 @@
+{
+  "status": "ACTUAL_CP33E_2025_PAIRED_TERMINAL_NO_PROMOTION",
+  "parent": "72b2697dd53393423a419c6cd04c7c272c6c95ce",
+  "year": 2025,
+  "initial_usd": 1000000,
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "floating_dd",
+    "margin",
+    "mc_p95_worst",
+    "baskets",
+    "raw_sha256"
+  ],
+  "rows": [
+    [
+      "STATIC06_MARGIN40",
+      1,
+      3721295.1476711924,
+      34.113731586763244,
+      28.67337307697693,
+      43.724970946218775,
+      160,
+      "d59649ae1ad318e3b64df8f1867d4c76216b13bab595ff3c9542c4ed9561865f"
+    ],
+    [
+      "STATIC06_MARGIN40",
+      2,
+      3096822.1902792915,
+      35.64359463699949,
+      27.97597181001771,
+      46.915709464117825,
+      158,
+      "b3c838504bba85f3f9360897f6c108492ee103371334a0c870c68717f2a553b6"
+    ],
+    [
+      "STATIC07_MARGIN40",
+      1,
+      4463267.869613346,
+      35.3361513319521,
+      30.93316032263518,
+      48.05883822458147,
+      160,
+      "ed1a366b14001b0fa383dfd4dacb5cf8372f21d61dd47262fc82d7f231194d4a"
+    ],
+    [
+      "STATIC07_MARGIN40",
+      2,
+      3556016.6646776763,
+      36.46394869746717,
+      31.82084032939013,
+      49.69228769941561,
+      160,
+      "8dc00b6358b7979827c586023d5e471d8c3b178001ccf29453195b44ec4781f5"
+    ],
+    [
+      "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+      1,
+      3244723.8513270705,
+      31.919093515353065,
+      20.457864622555167,
+      47.20753382232895,
+      157,
+      "d9c059221a1caafd74a3f2090ee56959c985a8987896b5675ee0f5cda0b7b2da"
+    ],
+    [
+      "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+      2,
+      2795673.4777536914,
+      33.19189215711805,
+      19.55207217390713,
+      48.27374971117463,
+      158,
+      "d1a66f9a4d507b7e0ed3fb7c2783c33d898883f039989220d4d295951cf0d310"
+    ]
+  ],
+  "all_exit_zero": true,
+  "all_ledger_reconciled": true,
+  "all_active_risk_pass": true,
+  "all_frequency_fail": true,
+  "mc_paths": 96000,
+  "reference": "d080d1e51c089a009d8bfeadf2e5d28d50b97557",
+  "parity": "14ad71be921695ddabc19158eac5ee88cbc0d24f",
+  "archive": {
+    "name": "RIZAN_CP33E_2025_PAIRED_STRESS_TERMINAL_20261203.zip",
+    "bytes": 7914207,
+    "sha256": "f84791b6883a8a413bcb81a1b79ac9269f90a3aeff33951c1ec5d9eedc0d87a1",
+    "manifest_entries": 143
+  },
+  "decision": "All preregistered 2020–22, 2023 and 2025 stress windows now complete. STATIC07 strongest ending balance both costs in 2025 but 2023 MC fails. XAU adaptive risk passes all active 5 windows but all frequency fail and earlier cost regressions persist. No full new continuous wallet or promotion. Next CP34A guard parity and active runs; CP34B recovered BTC source port now exact signal parity, execution integration pending. No LIVE changes."
+}
