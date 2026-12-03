@@ -1,0 +1,42 @@
+{
+  "status": "ACTUAL_PORTFOLIO09_PAIRED_TERMINAL",
+  "prereg": "136ab4423c33102e331a72f87fcd0db0508d3911",
+  "control": "12f6f5cd6493ffcbebcb3a3293d59b1a9f6b69e1",
+  "runtime": 15677703291,
+  "period": "2020 isolated $1m",
+  "results": [
+    {
+      "cost": 1,
+      "balance": 3538068.878280268,
+      "dd": 22.51249465484997,
+      "margin": 35.984227550289226,
+      "baskets": 165,
+      "mc_p95": [
+        29.916648101214875,
+        30.47920309072969,
+        31.96699498869311,
+        32.48594873458547
+      ],
+      "receipt_sha256": "72cb4ee3522afbb76312517baba3e59df3d604dc548e47e93d75d26e884cbbc8",
+      "audit_sha256": "e8776e935bdb42db0d263ee7724e28c1ff4fae19ad82f2053b8a6621d0441d9a"
+    },
+    {
+      "cost": 2,
+      "balance": 2985191.0659403848,
+      "dd": 23.6427988269044,
+      "margin": 29.43249622082797,
+      "baskets": 166,
+      "mc_p95": [
+        31.685547101782042,
+        32.5943348028349,
+        34.329955922633516,
+        34.857416039773796
+      ],
+      "receipt_sha256": "e233b84c4c56fd71fb9290d79c56c730ca44f33aa0bc6584b4730b491ce4bd22",
+      "audit_sha256": "52ef91ea56e2db4909a23dfbd1ce386f16644f017a450cda05012ac3d7d5c27e"
+    }
+  ],
+  "both_exit_zero": true,
+  "new_mc_paths": 32000,
+  "decision": "Reject standalone: lower matched balances, frequency fail. Both margin and MC pass. Finish 8% and 6% arms unchanged."
+}
