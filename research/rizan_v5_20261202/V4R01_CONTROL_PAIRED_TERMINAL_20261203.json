@@ -1,0 +1,33 @@
+{
+  "status": "ACTUAL_PAIRED_V4R01_CONTROL_EXACT_V4_PARITY",
+  "prereg": "696620ce2fe760cf0e0ce3e7a274c4d0f3baa3e2",
+  "build": "12e8d0fe9b041bd56085f2b39653a384161a8df9",
+  "runtime_artifact": 15667528561,
+  "runner": "eb6f7b1d86401798f3ca47b708abffc931868a4b",
+  "auditor": "0fec33408a6e060ca601b1c3620163abf34ed79b",
+  "period": "2020 isolated $1m, exact CP18 physical inputs",
+  "results": [
+    {
+      "cost": 1,
+      "balance": 6976348.153723897,
+      "dd": 55.1892048747619,
+      "margin": 54.30191621467144,
+      "baskets": 170,
+      "mc_worst_reused": 79.10897540667115,
+      "receipt_sha256": "1a176a9284d77920f7a08c93a8eaa5fa58be7b260d629941642e3d1ef5c2e511"
+    },
+    {
+      "cost": 2,
+      "balance": 4027126.7935034144,
+      "dd": 58.7070737471197,
+      "margin": 54.40328484910909,
+      "baskets": 170,
+      "mc_worst_reused": 81.32238755789825,
+      "receipt_sha256": "6cfe95380e285b0a567079ae40628c6acb849f15d747c9ae834e724dd7cdbf66"
+    }
+  ],
+  "both_exit_zero": true,
+  "both_raw_byte_equal": true,
+  "no_new_mc_paths": 0,
+  "decision": "Both bounded CONTROL arms match raw V4 reference; proceed with registered TAPER05/10/15 each cost, then evaluate all numeric gates. Does not change CP33 full parity prerequisite; no final candidate."
+}
