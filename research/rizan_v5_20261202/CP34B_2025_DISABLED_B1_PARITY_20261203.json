@@ -1,0 +1,16 @@
+{
+  "status": "ACTUAL_CP34B_2025_DISABLED_CONTROL_B1_PARITY_PASS",
+  "parent": "9908a1445b10d85ea312baff4c75b415cbfd1570",
+  "runtime": 15695882182,
+  "year": 2025,
+  "cost": 1,
+  "initial": 1000000,
+  "base": "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+  "balance": 3244723.8513270705,
+  "raw": "d9c059221a1caafd74a3f2090ee56959c985a8987896b5675ee0f5cda0b7b2da",
+  "gate": "3db7bd60c006d8e00fbe222ddfae24abe656eaea5a41c6f8e3be1021f2a0d730",
+  "exit_zero": true,
+  "raw_gate_exact": true,
+  "new_mc": 0,
+  "decision": "B2 control pending, no active 2025 until paired parity and signal export checks. Trace overlay build is separate, must validate it does not change economics."
+}
