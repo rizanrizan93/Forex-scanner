@@ -1,0 +1,37 @@
+{
+  "status": "ACTUAL_2023_STATIC06_PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+  "parent": "b6187fd39bfc02b473635e9599f710de9a7e6df7",
+  "runtime": 15686678053,
+  "initial": 1000000,
+  "year": 2023,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 3002769.9976156726,
+      "dd": 45.09765528188437,
+      "mc": 52.58226961992265,
+      "margin": 21.293329949405695,
+      "baskets": 118,
+      "fills": 983,
+      "raw_sha256": "1b11aef97d02c78b00962c9d9c722559a8fb3033aca62fd968c19207b496023b",
+      "gate_sha256": "b806bc53faddc7a7a73a46bcfe5fe4d76f6c348ae7d6daa413efa92877364b90",
+      "ledger_residual": -2.60770320892334e-8
+    },
+    {
+      "cost": 2,
+      "balance": 1256510.0645136966,
+      "dd": 45.459552900796446,
+      "mc": 61.28258032321021,
+      "margin": 21.353741598104627,
+      "baskets": 70,
+      "fills": 507,
+      "raw_sha256": "443cdae6cdc7b7fb5b1dc57f67d92eb906fc48a433992990d3fe73d3a29ef9c2",
+      "gate_sha256": "11694630633bfc27e6fbf97f95c7576ea71e69862902a5ee10b804fb88017c44",
+      "ledger_residual": -7.683411240577698e-9
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "mc_evaluations": 32000,
+  "decision": "Cost1 improves CONTROL balance but cost2 MC fails, both frequency fail. Do not promote. Parallel pair completed; next XAU adaptive paired stress 2023. No full continuous result or live change."
+}
