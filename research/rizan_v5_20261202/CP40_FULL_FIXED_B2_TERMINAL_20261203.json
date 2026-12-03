@@ -1,0 +1,44 @@
+{
+  "status": "ACTUAL_CP40_FULL_FIXED_B2_PROSPECTIVE_SEED_TERMINAL_NO_GRADUATION",
+  "parent": "d23dda091b344950b663fc7f20d02d8fc60c0cc8",
+  "runtime": 15737983832,
+  "cost": 2,
+  "initial": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "physical_source_prefix": {
+    "chosen": 739,
+    "all_exact": true,
+    "gate_days": 96,
+    "gate_exact": true,
+    "inputs": {
+      "eur": "b2096ed7a1b738f0827afda57663af7cd460498ed50ffc2f3e26356f5931f151",
+      "btc": "b8122b167ddc431d635bf15a1594072e2ac8826f1afe665528cd12758882f512",
+      "xau": "3b5c365f59f9f7e79cbf709eb91de078c02a2b11da4b182840d21aecbe75e13c"
+    }
+  },
+  "balance": 78.4505000000361,
+  "dd": 43.13857322739761,
+  "margin": 31.202075411910414,
+  "baskets": 211,
+  "fills": 211,
+  "mc_worst": 68.17629688865058,
+  "mc": [
+    68.17629688865058,
+    64.20480950020254,
+    60.6425456730401,
+    57.127617696746846
+  ],
+  "mc_paths": 16000,
+  "raw": "30c551a5c8fae42c003d465f2f4143cd8e752f67337eeb0d64803a024f3cb78b",
+  "gate": "732f637c0ee2fec8f908623e975e819beae47f0b47c8da2c9ee19495b92722f3",
+  "ledger_residual": 6.536993168992922e-13,
+  "seed": {
+    "requests": 911,
+    "unaffordable": 415,
+    "entries": 211,
+    "graduated": null,
+    "growth_enabled": false,
+    "signal_times": 1398
+  },
+  "decision": "Full chronological native execution completed, prospective seed fails MC and frequency and never reaches $5000 handoff. Do not infer any FAST10 growth economic effect. Adaptive B2 launched during turn. Historical family selection still reused, not independent OOS. No promotion."
+}
