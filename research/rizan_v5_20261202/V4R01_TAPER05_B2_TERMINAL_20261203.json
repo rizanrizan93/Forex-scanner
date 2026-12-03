@@ -1,0 +1,55 @@
+{
+  "status": "ACTUAL_V4R01_TAPER05_B2_TERMINAL",
+  "prereg": "696620ce2fe760cf0e0ce3e7a274c4d0f3baa3e2",
+  "control_parity": "c567e8b19b7e9bdf6abf314740405478a57a1161",
+  "runtime_artifact": 15667528561,
+  "period": "2020 physical CP18 isolated $1m, V5 gate off",
+  "cost": 2,
+  "exit": 0,
+  "receipt_sha256": "9a7f0891145d0562c01937244117f049480352b37b0599ae96901b1538eeed33",
+  "balance": 2641485.718086909,
+  "dd": 44.321189832972394,
+  "margin": 54.40328484910909,
+  "baskets": 167,
+  "orders": 1995,
+  "fills": 1995,
+  "peak_positions": 68,
+  "ledger_residual": -8.847564458847046e-9,
+  "admission": {
+    "checks": 39599,
+    "reduced": 37538,
+    "zero": 0,
+    "min_factor": 0.11150497921636071,
+    "halted": false
+  },
+  "mc": {
+    "marks": 1662,
+    "paths": 16000,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      75.87428798539074,
+      74.32111069120299,
+      70.17645998278672,
+      66.77709236102602
+    ],
+    "breach60": [
+      1162,
+      1015,
+      742,
+      518
+    ]
+  },
+  "gates": {
+    "profit": true,
+    "dd": true,
+    "mc": false,
+    "margin": false,
+    "frequency": false
+  },
+  "decision": "Fails standalone B2 numerical gates; complete all preregistered paired arms without retuning. Observed DD and MC improve vs matched V4 control, but not sufficient. No promotion or full wallet claim."
+}
