@@ -1,0 +1,39 @@
+{
+  "status": "ACTUAL_H1_H4_TREND_SHADOW_SCREEN_REJECT_ALL",
+  "parent": "5e2e29b6604b8330357f8a8dda04c50677bb2af0",
+  "prereg": "ec63c9d83efe3d0389439a93b8ea4588ef2137ff",
+  "source": "cd3d12bbb71b4fa98ac1fbaae64281d81858cd7b",
+  "executed_source_sha256": "9b8f8e325a5fb7754f06ed6e03fcb707a495d48e4c09df69b6cb6ab0449d9bc2",
+  "output_sha256": "8d800f960c8aa3b026e71dc31d960c3a7abdff271f8bec72cf57875b8fd5ffb7",
+  "configs": 96,
+  "trade_cost_evaluations": 141762,
+  "train_pass": 11,
+  "validation_pass": 0,
+  "all_pass": 0,
+  "train_pass_by_symbol": {
+    "BTCUSD": 9,
+    "XAUUSD": 2,
+    "EURUSD": 0
+  },
+  "physical_signal_prefix_checks": 12,
+  "exact_prefix_signal_count": 7553,
+  "best_train_only": {
+    "symbol": "BTCUSD",
+    "tf": 240,
+    "lookback": 24,
+    "stop_atr": 1.5,
+    "target_R": 3,
+    "holding_hours": 72,
+    "validation_cost2_rounded": {
+      "n": 92,
+      "mean_R": 0.015,
+      "pf": 1.024
+    }
+  },
+  "archive": {
+    "name": "RIZAN_CP33F_H1_H4_TREND_EVIDENCE_20261203.zip",
+    "bytes": 30055,
+    "sha256": "e0e6cbe6198af1e37c0ef940ecf9df1776ca41be012cf1deb435ecea2880e083"
+  },
+  "decision": "No qualified entry family. Reject all, do not select by validation outcomes. Actual M1 shadow only; no native, MC, portfolio or full wallet claim. Costs approximate, no swap/capacity/latency. Prefix checks demonstrate signal causality for fixed parameters, not unbiased model selection."
+}
