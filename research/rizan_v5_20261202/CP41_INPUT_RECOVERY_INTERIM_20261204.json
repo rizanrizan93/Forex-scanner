@@ -1,0 +1,27 @@
+{
+  "status": "ACTUAL_ARCHIVE_AND_RUNTIME_RECOVERY_PASS_CANONICAL_REBUILD_INCOMPLETE",
+  "parent": "7ff040e6f49b4f9644393c27dd12d536d87784c4",
+  "source_archives_verified": 5,
+  "source_lock": "CP33E_CANONICAL_INPUT_RECOVERY_20261203.json",
+  "runtime_artifacts": [
+    {
+      "id": 15737983832,
+      "sha256": "4a52ec5f38de4d5f9cde71c7e059425d0bc047a939012d365cd0d7c3054972cc"
+    },
+    {
+      "id": 15737679066,
+      "sha256": "44b0837884d1fa724a9231b3c9a0a388a4780d8954e8105de0c4dd405fe16139"
+    }
+  ],
+  "internal_sha256_manifests": "All three verified",
+  "btc_compressed_sha256": "cb2742468de731d3ac785e0ad2bd96d3f419bbbc8cbef1ec7eaefb083b7fd6b4",
+  "tests": [
+    "native early sizing PASS",
+    "adaptive growth future-closed exclusion PASS",
+    "D1_756 causal fixture PASS"
+  ],
+  "recovery": "Original november_prepare.py with only network extension acquisition replaced by archived BTC extension. First whole restore timed out during XAU CSV serialization; partial CSV not a valid canonical input. Need complete canonical rebuild and exact three feed SHA parity before any new financial replay.",
+  "financial_runs": 0,
+  "mc_paths": 0,
+  "protected": "No main/frozen/VPS/LIVE changes"
+}
