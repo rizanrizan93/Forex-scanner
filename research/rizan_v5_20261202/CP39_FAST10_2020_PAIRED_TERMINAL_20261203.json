@@ -1,0 +1,35 @@
+{
+  "status": "ACTUAL_CP39_FAST10_2020_PAIRED_TERMINAL",
+  "parent": "c3d7f38d5696af7dff214357f8a8c4e98af0ef5b",
+  "runtime": 15734422141,
+  "year": 2020,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 5215636.699983977,
+      "dd": 30.652946760876592,
+      "mc": 40.69853042755278,
+      "margin": 30.315890634075476,
+      "baskets": 167,
+      "fills": 1815,
+      "raw": "94d49b0bd95f4fec2e3a0f4754dd6f54787ad964843cd53ef23c44012b994fc6",
+      "gate": "c1d7d0874a193152b6bf132f9230ffabf6ac59faa207428733c158917e5c8935"
+    },
+    {
+      "cost": 2,
+      "balance": 4061141.4433943196,
+      "dd": 31.298351736127174,
+      "mc": 42.26333187795077,
+      "margin": 28.95143635275366,
+      "baskets": 167,
+      "fills": 1556,
+      "raw": "9826eed0589e402ed62920fc2d8d502a8dc9eb7b753eb36dc630ae0fda428fd2",
+      "gate": "1faa5295cdb211c2a006beacf02b84e7a7aba5031657146bd46c3eb8927221a5"
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "mc_paths": 32000,
+  "decision": "FAST10 outperforms FAST15 both costs, retains about98% and91% of original STATIC08 2020 balance, numerical risk pass frequency fail. Reserve arms still running. No full promotion."
+}
