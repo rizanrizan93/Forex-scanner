@@ -1,0 +1,46 @@
+{
+  "status": "ACTUAL_CP37_BOUNDED_2020_LOW_PAIRED_TERMINAL",
+  "parent": "6be3e2decdf9a82caee97dad5e723ed97e31bb79",
+  "runtime": 15722202286,
+  "year": 2020,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 4693223.716902159,
+      "dd": 34.73113920185025,
+      "mc": 49.49716301705077,
+      "margin": 32.76039114213117,
+      "baskets": 212,
+      "fills": 1966,
+      "raw": "bf1125ba493054e67b45dfa52693c6c60e876ceb772a0d33a8e0a1c634487d45",
+      "gate": "2c19f0fa5d2df9575364ca2a7126ba0efaaa6bc38fbbf6a75846e6a7dab6f038",
+      "trace_fills": 77
+    },
+    {
+      "cost": 2,
+      "balance": 3811459.9566146308,
+      "dd": 35.228068939474674,
+      "mc": 50.24896171787587,
+      "margin": 30.10229108963361,
+      "baskets": 212,
+      "fills": 1668,
+      "raw": "3544b3bf54cc92a4e4366eb4e204c458552ef0c91919cfcc3732b67df66aaba6",
+      "gate": "057eed555f7de8e3e20ecf14e7576684b5572bd7cb7d56a595dac5c7e3adedf7",
+      "trace_fills": 58
+    }
+  ],
+  "base_balance": [
+    5311797.265570348,
+    4473498.54083646
+  ],
+  "base_baskets": [
+    165,
+    164
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "all_trace_contracts_match": true,
+  "mc_paths": 32000,
+  "decision": "Risk/frequency pass both; ending balance below STATIC08 both costs. 2023 improvement not universal. Continue fixed windows, no promotion."
+}
