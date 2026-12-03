@@ -1,0 +1,38 @@
+{
+  "status": "CP42_PREREGISTERED_NOT_EXECUTED",
+  "parent": "145a868778aaa1bc8021f30ca69e4f631f8ff5f5",
+  "purpose": "Broaden prospective Phase A for $100, no retrospective admission. Diagnostic before further optimization.",
+  "inputs": "CP41 canonical 14,943,348 M1 and runtime 15737983832, preserved CP40 tape/control; exact SHA verify.",
+  "families": {
+    "20": "M15 16-bar breakout with EMA20/80 directional trend",
+    "21": "M15 EMA20 pullback/reclaim aligned EMA20/80 trend",
+    "22": "M15 prior 12-bar liquidity sweep reversal with close back in range",
+    "23": "M15 range mean reversion, EMA20/80 distance <=ATR and touch 20-bar 1.5 sigma band",
+    "24": "M15 8-bar breakout following compressed ATR relative to rolling 96-bar median"
+  },
+  "features": "Completed M15 bars only, 14-bar mean true range, EMA20/80, require full 15 M1 rows and continuous 15-minute signal-to-entry, UTC 07:00–16:59 weekdays; current bid open only for execution feasibility. No price outcome from entry bar used by selector. Anchor sweep extreme else prior close minus side*.35 ATR. Reject invalid anchor at open.",
+  "contracts": [
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      2
+    ],
+    [
+      1,
+      3,
+      3
+    ]
+  ],
+  "selection": "Compute each shadow trade at 1x and 2x, pessimistic intrabar stop first, both closed and available strictly before entry; rolling last32 per symbol/family/contract, min16, score=sum(min(R1,R2))/(n+16), threshold .025. Risk index 0/1/2/3 by score .075/.225/.40; conservative fixed $100 feasibility test against chosen risk and 6% native Seed cap including cost2 entry cost and min lots EUR1000/XAU1, hypothetical native 200x margin <=40%; actual authority unchanged. Pick highest score per symbol/time, deterministic family/contract tie. Shadow approximation not native execution. No lower risk gates or future admissions.",
+  "arms": [
+    "AFFORDABLE_NEW only five source families",
+    "AUGMENTED union with CP40, CP40 wins exact timestamp collision by symbol; no retrospective selection"
+  ],
+  "validation": "Native C# CP40 STATIC08 fixed Growth unchanged (research only) 2012–2026 paired cost1/2 continuous $100; sampled equity MC 16k paths per unique result, prefix rebuild before 2020 and compare decisions; no promotion unless actual gates and causal validation; full and Growth freq>=15 monthly, DD/MC<60, margin<=50. Use only historic reused data, not independent OOS.",
+  "protection": "Frozen V1/V4/R3/STATIC08/UNCAPPED40/main/VPS/LIVE unchanged. New research-only tapes and profile, not production. No claim of executable broker capacity."
+}
