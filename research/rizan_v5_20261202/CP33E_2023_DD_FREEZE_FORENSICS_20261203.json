@@ -1,0 +1,92 @@
+{
+  "status": "ACTUAL_2023_DD_FREEZE_FORENSIC_AUDIT",
+  "parent": "c9cf80ed52c99562a9a447a70c9ee0e2609f9f1d",
+  "source": {
+    "commit": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+    "growth_envelope_blob": "e2409105cedec8dbdda6b994243990a9ae57b25d",
+    "risk_governor_blob": "4699d2f894f251d2c485d5dc979e90288ac946fc",
+    "freeze_dd": 0.45,
+    "halt_dd": 0.5
+  },
+  "columns": [
+    "arm",
+    "cost",
+    "max_floating_dd_pct",
+    "first_sampled_dd_ge45_utc",
+    "last_accepted_entry_utc"
+  ],
+  "rows": [
+    [
+      "CONTROL",
+      1,
+      38.51140104038987,
+      null,
+      "2023-12-22T16:15:00Z"
+    ],
+    [
+      "CONTROL",
+      2,
+      38.587049143376625,
+      null,
+      "2023-12-22T16:15:00Z"
+    ],
+    [
+      "STATIC06",
+      1,
+      45.09765528188437,
+      null,
+      "2023-12-22T16:15:00Z"
+    ],
+    [
+      "STATIC06",
+      2,
+      45.459552900796446,
+      "2023-09-14T13:00:00Z",
+      "2023-09-13T10:15:00Z"
+    ],
+    [
+      "STATIC07",
+      1,
+      45.25546745542346,
+      "2023-09-01T13:00:00Z",
+      "2023-08-30T13:00:00Z"
+    ],
+    [
+      "STATIC07",
+      2,
+      45.291075577404236,
+      "2023-08-28T09:00:00Z",
+      "2023-08-29T07:45:00Z"
+    ],
+    [
+      "STATIC08",
+      1,
+      45.50711194962302,
+      "2023-08-24T10:00:00Z",
+      "2023-08-25T13:00:00Z"
+    ],
+    [
+      "STATIC08",
+      2,
+      45.37428129503905,
+      "2023-08-25T15:00:00Z",
+      "2023-08-25T13:00:00Z"
+    ],
+    [
+      "XAU_ADAPTIVE",
+      1,
+      41.23414979823539,
+      null,
+      "2023-12-22T16:15:00Z"
+    ],
+    [
+      "XAU_ADAPTIVE",
+      2,
+      39.48361599303812,
+      null,
+      "2023-12-22T16:15:00Z"
+    ]
+  ],
+  "method": "Actual native receipts: first sampled mark satisfying 1-equity/peak>=0.45, not the DD field which may contain running maximum. Last entry among accepted baskets. Full recorded DD can cross 45 between sampled marks. Source confirms freeze at current DD45 and latch halt at50; no causal counterfactual or event-level denial trace.",
+  "decision": "Preserve original freeze/halt. Avoid triggering freeze via earlier bounded allocation and regime-aware exposure; test under both costs and new fixed chronological windows. Do not loosen hard safety or optimize date-specific thresholds."
+}
