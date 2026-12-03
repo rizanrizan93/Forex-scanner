@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_2025_CONTROL_PAIRED_REFERENCE_TERMINAL",
+  "parent": "b1fbffc5c60bf8878ae5902c28716f3902f5357d",
+  "year": 2025,
+  "initial": 1000000,
+  "runtime": 15683404227,
+  "heap": "0xA0000000",
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 2702253.749196095,
+      "dd": 28.64952233752403,
+      "mc": 37.02790536912115,
+      "margin": 20.334594671673262,
+      "baskets": 158,
+      "fills": 855,
+      "raw_sha256": "2883346bb7dbd1d255075ee2b4e3682c1bf8c09ff804c61e7f5b8ad7d4b69087",
+      "gate_sha256": "f4dfa96b62dc3d9abba3f7341ceb2d346261f313442f1785a93e42ed2e3416bf"
+    },
+    {
+      "cost": 2,
+      "balance": 2279246.212599757,
+      "dd": 30.091007308511646,
+      "mc": 39.27883636820202,
+      "margin": 20.51721210247366,
+      "baskets": 158,
+      "fills": 790,
+      "raw_sha256": "1e2c459329c288f1aca322c809b0455d5cf6c3944ab9c880807aa5d82881868f",
+      "gate_sha256": "5e416d2636201052783ff2b5c780f7c8043c146acc57810b3648c8fefe2fd93f"
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "mc_evaluations": 32000,
+  "decision": "Both risk pass frequency fail. Fresh control reference; do not claim new-runtime parity or candidate. STATIC08 pair next. No live modifications."
+}
