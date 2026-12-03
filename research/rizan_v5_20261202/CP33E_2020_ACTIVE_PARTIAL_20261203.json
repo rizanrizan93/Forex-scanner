@@ -1,0 +1,40 @@
+{
+  "status": "THREE_ACTUAL_2020_ACTIVE_ARMS_TERMINAL_PARTIAL",
+  "parent": "abc09910d6925b90ff24977e6250718c1de12484",
+  "year": 2020,
+  "initial_usd": 1000000,
+  "rows": [
+    {
+      "arm": "STATIC06_MARGIN40",
+      "cost": 1,
+      "balance": 3831712.946351236,
+      "dd": 31.452703873521827,
+      "mc": 42.460661816352804,
+      "margin": 23.05635385164788,
+      "baskets": 168,
+      "receipt_sha256": "78c0fd631c9d7885917cc0580405e29648da97d48c922b3b94f433f52f064c0d"
+    },
+    {
+      "arm": "STATIC06_MARGIN40",
+      "cost": 2,
+      "balance": 3303830.601032024,
+      "dd": 31.334692935099962,
+      "mc": 44.048084102457004,
+      "margin": 23.996990600314273,
+      "baskets": 168,
+      "receipt_sha256": "929b21d21fcd1d28facff3d9ff0cab166116e330656d873bbc63fa521b161fbb"
+    },
+    {
+      "arm": "STATIC07_MARGIN40",
+      "cost": 1,
+      "balance": 4388840.7760844445,
+      "dd": 32.71242051464003,
+      "mc": 44.20276826549639,
+      "margin": 27.190759264166225,
+      "baskets": 168,
+      "receipt_sha256": "348d81dfd6771191c29685ea9399794c02dcb2e63786f4f701f60a98b4419e1e"
+    }
+  ],
+  "mc_evaluations": 48000,
+  "notes": "STATIC06 aggregate metrics and MC exactly match earlier SYMBOL06, conservative count as repeated economic result, not independent evidence. All ledger reconciled and frequency fails. Remaining STATIC07 B2 and XAU adaptive B1/B2 not terminal at time of checkpoint. No promotion. Canonical input archive created locally with SHA256 7cdeca844f59b5b3df5ea79eef4fcb434f81c5d659f25879f3863ae52de73854; private input archive not pushed."
+}
