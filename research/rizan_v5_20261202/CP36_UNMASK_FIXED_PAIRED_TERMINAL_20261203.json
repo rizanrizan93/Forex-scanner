@@ -1,0 +1,33 @@
+{
+  "status": "ACTUAL_CP36_UNMASK_FIXED_PAIRED_NATIVE_TERMINAL",
+  "parent": "07211f0acba452df0ada898cb291496abee922d6",
+  "runtime": 15683404227,
+  "initial": 100,
+  "period": "2012–2018",
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 13060.845499993964,
+      "dd": 41.38373888268162,
+      "mc": 66.79581576227967,
+      "margin": 36.83480309630085,
+      "baskets": 1762,
+      "orders": 1862,
+      "raw": "29bd0c78e214675897bccdda4a831bd925319878b508a90a87fbf87c2a080915"
+    },
+    {
+      "cost": 2,
+      "balance": 2432.481500002173,
+      "dd": 43.22275328156386,
+      "mc": 69.81676027412155,
+      "margin": 32.83885890486005,
+      "baskets": 1670,
+      "orders": 1834,
+      "raw": "df98e7f927aa78f761e9204f3875926b774a39b611c04a88a32e30ec7601e9be"
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "mc_paths": 32000,
+  "interpretation": "Removes retrospective per-signal selection and changes per-family contracts as preregistered. Large balance drop is joint mask/contract effect, not isolated causal effect of selection alone. Base original tape itself remains not independently regenerated. Both MC fail, frequency passes. REGENERATED7 separate source-only pair running during current session. No promotion."
+}
