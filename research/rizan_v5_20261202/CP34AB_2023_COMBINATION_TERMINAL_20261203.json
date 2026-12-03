@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_CP34B_CP34A_COMBINATION_2023_NONBINDING",
+  "parent": "834e3d491ab3784d2fe7222c7ebb4a3654ac9e11",
+  "runtime": 15695882182,
+  "year": 2023,
+  "initial": 1000000,
+  "base": "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+  "headroom": 1,
+  "recovered": 1,
+  "rows": [
+    {
+      "cost": 1,
+      "raw": "8f0eccaa521c7dcb220ac61822af083dba589cede3ddc6d8382f8db3f978b2e6",
+      "gate": "70d53310b6924d9f334bb87a521501aeed66de75b40314b5a2a09789b9ef780e",
+      "balance": 3073061.8502125754,
+      "recovered_baskets": 51,
+      "max_holding_hours": 115.5,
+      "min_observed_recovered_exit_to_next_entry_hours": 11.95,
+      "holding_violations": 0
+    },
+    {
+      "cost": 2,
+      "raw": "fd20593d320eb602f1feedd8af4053e8a58bb8fe86416761b428721e0725bf2e",
+      "gate": "778547125d315866523c45370d4bb3dafd3ecbd00ab6ddac7a1832ac2c834f2b",
+      "balance": 2027110.1731470283,
+      "recovered_baskets": 50,
+      "max_holding_hours": 115.5,
+      "min_observed_recovered_exit_to_next_entry_hours": 14.330555555555556,
+      "holding_violations": 0
+    }
+  ],
+  "all_exit_zero": true,
+  "all_raw_gate_equal_to_recovered_without_headroom": true,
+  "new_mc_evaluations": 0,
+  "decision": "Headroom nonbinding for both CP34B 2023 costs. Reuse MC of exact matched receipts. Holding/cooldown checked on origin basket ledger, stop/TP not present in order ledger; require explicit per-fill trace before promotion. 2025 serial disabled control B1 started. No full replay, no promotion, no deployment."
+}
