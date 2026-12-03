@@ -1,0 +1,47 @@
+{
+  "status": "ACTUAL_CP36_2020_FOUR_DISABLED_MODE_PARITIES",
+  "parent": "90a73c4c3646a07825d82961c41bf921bc5ef0e2",
+  "runtime": 15703360237,
+  "year": 2020,
+  "rows": [
+    [
+      "STATIC08",
+      1,
+      "1d2d030789cbe350fbbcffb38d2e2b393e82e4c6f9bdc85f60102b7a4db1be79",
+      "095c5c15246382142982dc8a51453b3701683d08ec1970cd00c126565e0b2559"
+    ],
+    [
+      "STATIC08",
+      2,
+      "71f3c716a79e7c08936b2f3e005d47aa86f1c4e94a0b2a2ce8eb1a7dd30dde72",
+      "6e8702786f90d380a9df502b69ce3ce566be1ea8813f4208fcca656352284e32"
+    ],
+    [
+      "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+      1,
+      "bf996380f26ffd6d8743ca062d5f52aa9d7bf7ac0312570eb7b88a9909cc5741",
+      "69c8fd3452502db930625a02cc0f936d123c821c8f4284236cb425c519b319ba"
+    ],
+    [
+      "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+      2,
+      "eacc3be71ac7cde1862f8119982828507b334ee922d8b293b214f84deae5330a",
+      "30c0c26ffa6ae56d4f5c0ca78dd8d3f3782360cae65193890304e560690dfb11"
+    ]
+  ],
+  "columns": [
+    "arm",
+    "cost",
+    "raw_sha",
+    "gate_sha"
+  ],
+  "all_exit_zero": true,
+  "all_raw_gate_exact": true,
+  "cache": {
+    "xau": "6897ee4c7a5de2ea64cf1b94ebf1823bc002046d995acd0015cf8a891dfb0495",
+    "eur": "320a329a424c7629cb9317587ded94ae16e0c773919c688b6b3df773e1f889d3",
+    "matching_copies": 10
+  },
+  "new_mc": 0,
+  "decision": "ACCEL10 pair then PORTFOLIO10 and ACCEL10_FAST on 2020. Exact proof for reused tape. 2023 controls required separately. No promotion or deployment."
+}
