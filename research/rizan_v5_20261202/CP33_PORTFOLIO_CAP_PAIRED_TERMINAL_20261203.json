@@ -1,0 +1,122 @@
+{
+  "status": "ACTUAL_PAIRED_PORTFOLIO_CAP_TERMINAL_NO_PROMOTION",
+  "prereg": "136ab4423c33102e331a72f87fcd0db0508d3911",
+  "build": "fa5cb6e5591617e30649eebd2ed874ea281ccada",
+  "runtime": 15677703291,
+  "control": "12f6f5cd6493ffcbebcb3a3293d59b1a9f6b69e1",
+  "period": "2020 reused physical CP18 isolated $1m",
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "dd",
+    "margin",
+    "baskets",
+    "mc_worst",
+    "receipt_sha256",
+    "audit_sha256"
+  ],
+  "rows": [
+    [
+      "CONTROL",
+      1,
+      3581944.436556404,
+      22.56811217979446,
+      43.45964237982372,
+      168,
+      33.225959953975234,
+      "9c71799579a926bca56410cf59fb1c372f798a9c9300874d33cabe63fb7868e9",
+      "75c0408c9965375094269000c87431ab25de3a8e5daa45c933756094e009473e"
+    ],
+    [
+      "CONTROL",
+      2,
+      3021520.1634823494,
+      23.481797202699507,
+      42.88774893456403,
+      169,
+      35.22699849949471,
+      "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1",
+      "9ac177db7343c408b47affdaf7e1de422e985a4c1ca752093ff896c222e9b12e"
+    ],
+    [
+      "PORTFOLIO06",
+      1,
+      3610529.987141477,
+      21.558180710760837,
+      17.512183843397324,
+      160,
+      29.858892963827756,
+      "a4fa73b268079665812d95f64c7d2e96f2872bf306e1bac51dc46386e97135a7",
+      "2e21ea4c447ff089e7d0648e6ffdb53efee9246ef7137a719db85b43a9ad9bf4"
+    ],
+    [
+      "PORTFOLIO06",
+      2,
+      3023092.152794435,
+      21.81190123000504,
+      17.845207170505205,
+      161,
+      31.376835034205815,
+      "78c62575a96970e8c74807ffb10412c4411d8614cc70947fb5dbf239765bfda1",
+      "36d4fd6a5ceb9e9e94b560c547a5fc8747e88e9fcbced23438ba50734dc84bda"
+    ],
+    [
+      "PORTFOLIO08",
+      1,
+      3466270.4126495714,
+      22.96502175532874,
+      18.208212851319995,
+      165,
+      32.02695542609937,
+      "deaa2d1cd0d17bc29b057e9323f5118dcf4318101749054c23a4f11e44ff487b",
+      "5c35838b8c747830d8fc426e8fb5d7d089168fd3e1d093359a48dc39c97d3d79"
+    ],
+    [
+      "PORTFOLIO08",
+      2,
+      3020774.276533969,
+      23.08757873428699,
+      17.84585197401335,
+      166,
+      33.35651048385351,
+      "44617779ea004276bbfdd4c15c64d485ce170b8d6a8fae99426b65edfdd99b59",
+      "335b673abedae31029aced09d27a75d22c322aad7093de27be63389191eff8e4"
+    ],
+    [
+      "PORTFOLIO09",
+      1,
+      3538068.878280268,
+      22.51249465484997,
+      35.984227550289226,
+      165,
+      32.48594873458547,
+      "72cb4ee3522afbb76312517baba3e59df3d604dc548e47e93d75d26e884cbbc8",
+      "e8776e935bdb42db0d263ee7724e28c1ff4fae19ad82f2053b8a6621d0441d9a"
+    ],
+    [
+      "PORTFOLIO09",
+      2,
+      2985191.0659403848,
+      23.6427988269044,
+      29.43249622082797,
+      166,
+      34.857416039773796,
+      "e233b84c4c56fd71fb9290d79c56c730ca44f33aa0bc6584b4730b491ce4bd22",
+      "52ef91ea56e2db4909a23dfbd1ce386f16644f017a450cda05012ac3d7d5c27e"
+    ]
+  ],
+  "new_mc_paths": 96000,
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "zero_errors_deposits_open_unresolved": true,
+  "decision": "All alternatives fail frequency. PORTFOLIO06 marginally improves both matched balances and reduces DD/MC/margin but loses 8 baskets per cost. Retain as risk-factor evidence; no promotion. Original UNCAPPED40 remains incumbent. Hard .10 portfolio governor, authority .06, .04 symbol cap, 1.5 stress, .50 margin and all DD rules unchanged. No standalone final winner.",
+  "archive": {
+    "name": "RIZAN_CP33B_PORTFOLIO_CAP_PAIRED_EVIDENCE_20261203.zip",
+    "bytes": 7426634,
+    "sha256": "f5c6533bb85f0863f740b56051b9f5900d2a53afa4ed07cf564e8d3e6d048029",
+    "verified_entries": 86
+  },
+  "paired_result_sha256": "edb241c9e79b536e77307f8333c5820607f5edcad172c5b1e8f94e98017dc3cb",
+  "limitations": "Isolated reused training, sampled-equity MC, not full $100, independent OOS or broker certification. Prior seed/preflight/symbol decisions verified in GitHub, their raw archives not re-materialized. No protected changes."
+}
