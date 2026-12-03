@@ -1,0 +1,40 @@
+{
+  "status": "NATIVE_CSHARP_BUILD_AND_FIXTURES_PASS_NO_FINANCIAL_REPLAY",
+  "parent": "00ccc8ce81fd195bb0fe803e291195cca0f03d84",
+  "source": "2d025247b6241fed70eba0b5a73c3945a51efe57",
+  "workflow": "35403fcc03f3289510f446b58e54b823fb62ab2f",
+  "run": 47038042588,
+  "job": 144019107645,
+  "artifact": {
+    "id": 15686678053,
+    "name": "research-cp33e-exposure-runtime",
+    "bytes": 33784579,
+    "github_digest": "sha256:d6b0b7e096d33ea76c682cce5f1b55b0d0292a37767176ecdd126b4bd77b535f",
+    "expires_utc": "2026-12-10T04:49:57Z",
+    "note": "GitHub-reported digest, no independent local artifact verification"
+  },
+  "assertions": {
+    "new_exposure": 200031,
+    "prior_dynamic": 154172,
+    "prior_indexed_authority": 140021
+  },
+  "native_selftests": [
+    "early-risk",
+    "adaptive-growth",
+    "v3",
+    "v4 broker capacity",
+    "v4 speed bitwise"
+  ],
+  "classification": "Pure C# policy fixtures and simulator build; no market data, no historical fills, no new balance or MC. Source anchors checked against pinned baseline. New post-cost cumulative symbol stress check is stronger than original single-order cap; changes to admission path require actual financial parity controls.",
+  "target_usd": 1000000000000,
+  "next": "Restore CP07 canonical private M1 and prior bounded diagnostics, verify hashes before executing; verify runtime manifest and paired CONTROL/STATIC08 exact raw parity, test preregistered STATIC06_MARGIN40 STATIC07_MARGIN40 XAU_ONLY_ADAPTIVE_CAP_MARGIN40 both costs. Do not promote before full risk, frequency, causal and broker gates. No deployment or ongoing replay.",
+  "protected": [
+    "main",
+    "Frozen V1",
+    "Frozen V4",
+    "R3",
+    "CP17",
+    "VPS",
+    "LIVE"
+  ]
+}
