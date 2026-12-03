@@ -1,0 +1,43 @@
+{
+  "status": "PREREGISTERED_CP33C_TEMPORAL_FIXED_REFERENCE_2021",
+  "parent": "8c1af325f6a7220191910eae7cfa789b56768e0b",
+  "purpose": "Test transfer of 2020 fixed symbol-budget research factors into a distinct historical year before interaction or further fitting. Not a selected winner, not independent OOS; all prior 2020 candidates fail frequency and remain unpromoted.",
+  "runtime": {
+    "artifact": 15679895239,
+    "sha256": "ce096c504c734bd3ad06901817062ec79d9159847cc227751ade44a66cda0387"
+  },
+  "inputs": {
+    "cutoff_exclusive": "2022-01-01",
+    "warmup": {
+      "XAU": "2018-01-01",
+      "EUR": "2018-01-01",
+      "BTC": "2019-01-01"
+    },
+    "sha256": {
+      "XAU": "5d4904d01157f3e002fb201f277a5cf7351bab825262a6781094719341930735",
+      "EUR": "93e766d1bb5d18929eb793f3a8af85c6c5df6563403acb421dabcec199380826",
+      "BTC": "c6f8eed8dd0f9ad1b7d8f6cbbdd7a1fddd3d66f283d1f93ecb77179702e8948c",
+      "profile": "98cfaee1d024020c2eb12c0754f25fdbd0f8533023d0adfc10a08bb48ca86a89"
+    },
+    "initial": 1000000,
+    "year": 2021,
+    "seed": null,
+    "addon": null
+  },
+  "controls": {
+    "B1": "a9090bcc08d1fefc3018c04e70d789faf49900f7097efd734afe897953dc1451",
+    "B2": "cfa8412a0979ad070d6ef8eb5a6151857b01bc3afcbf6a723924abd8674de036"
+  },
+  "arms": [
+    "CONTROL",
+    "STATIC08",
+    "DYN_EARLY",
+    "DYN_LATE"
+  ],
+  "costs": [
+    1,
+    2
+  ],
+  "rules": "Same runtime and unchanged CP33C curves, hard governor, portfolio/margin/authority, original preflight and Seed06. Both fresh control raw SHA must match archived CP31 2021 reference before active arms. Native terminal ledger audit; 4000 sampled equity paths each block 12,24,48,96 for active arms. Existing control MC reused only if receipt identical. Compare paired return, DD, MC, margin and frequency. All original numerical gates, no posthoc threshold changes. If no candidate passes, retain incumbent; report component evidence only. No new continuous $100 claim or promotion. Distinct historical window, previously researched, not independent OOS.",
+  "protected": "Research branch only; Frozen V4/V1/R3/CP17/main/VPS/LIVE untouched."
+}
