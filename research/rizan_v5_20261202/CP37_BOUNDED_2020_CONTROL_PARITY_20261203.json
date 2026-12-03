@@ -1,0 +1,23 @@
+{
+  "status": "ACTUAL_CP37_BOUNDED_2020_STATIC08_CONTROL_PARITY",
+  "parent": "c8a3abe6e4f19cb8709c621117ba6758cec060f9",
+  "runtime": 15722202286,
+  "year": 2020,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "raw": "1d2d030789cbe350fbbcffb38d2e2b393e82e4c6f9bdc85f60102b7a4db1be79",
+      "gate": "095c5c15246382142982dc8a51453b3701683d08ec1970cd00c126565e0b2559"
+    },
+    {
+      "cost": 2,
+      "raw": "71f3c716a79e7c08936b2f3e005d47aa86f1c4e94a0b2a2ce8eb1a7dd30dde72",
+      "gate": "6e8702786f90d380a9df502b69ce3ce566be1ea8813f4208fcca656352284e32"
+    }
+  ],
+  "all_exit_zero": true,
+  "all_raw_gate_exact": true,
+  "new_MC_paths": 0,
+  "decision": "Paired LOW active 2020 diagnostic permitted, no promotion."
+}
