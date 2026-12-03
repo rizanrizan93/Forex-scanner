@@ -1,0 +1,46 @@
+{
+  "status": "ACTUAL_CP36_PHASEA_EXACT_SOURCE_RESTORE_AND_PHYSICAL_PREFIX",
+  "parent": "1bab956a7bd0b34cb824fd250190b199b2b2cc4f",
+  "source_artifact": 15700658955,
+  "source_sha256": "4c8b93e801894bc256a8b0d2cc0a77cb9c5f01c6a5f1262e9b2e7591f8976fe5",
+  "physical_input_rows": [
+    2534350,
+    2662626,
+    44640
+  ],
+  "all_three_input_hashes_exact": true,
+  "environment": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "masked": {
+    "eur_rows": 2043,
+    "xau_rows": 1168,
+    "eur_sha256": "6237dae063f6d60aad9e178c66bc22e5d7caf70f361cce89cf8b4632c49c7160",
+    "xau_sha256": "4a13b7b772354515d625965c9be90bb240074d8cfe18be73c6e92beaaae6b0d3",
+    "profile_sha256": "404e38a88b0a9c40001d24d65ae4121856fc21766afc70e98b57df990fd02021",
+    "exact": true
+  },
+  "unmask_fixed": {
+    "eur_rows": 2244,
+    "xau_rows": 1753,
+    "eur_sha256": "dce297e5e0e2161141581663e2e6cc29177487611a5bffe2060ae2d4fdf3dda6",
+    "xau_sha256": "9fa44914d15dfdf287bd3862c8025b915c73edf7f8f019dcfed97a433d1f27e2",
+    "profile_sha256": "f9f2b32cd5941a2661acb93c277bb73dbae72722dc48cd9eaff3df39e033d06a"
+  },
+  "regenerated7": {
+    "eur_rows": 679,
+    "xau_rows": 806,
+    "eur_sha256": "74f62b75aaeaf6d2f1910a1c855ffcde53ab3c08ef289cae07f10eacbfceeee4",
+    "xau_sha256": "65ff56b90f64b5c7b4bf72a53787f711a4e684313ea9bc58676e83a6075b59ae",
+    "profile_sha256": "f4f852e82276d9ca310831eaa83d6a4d910217d58e611a0e18aae0a301837548"
+  },
+  "physical_prefix": {
+    "cutoff": "2016-01-01",
+    "families": 7,
+    "rows": 723,
+    "all_exact": true,
+    "all_seven_raw_signal_hashes_match_original_lock": true
+  },
+  "decision": "Actual raw signal source regeneration, no financial result claimed yet. Masked control pair running within current turn. Unmask fixed retains original archived base tape with unresolved original generator. REGENERATED7 uses newly produced source-only signals, historical family selection reused. No promotion."
+}
