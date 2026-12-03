@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_CP36_2023_ACCEL10_PAIRED_TERMINAL",
+  "parent": "b69ec0e2d6848e2ad7dff9fb322ee97999ba9066",
+  "runtime": 15703360237,
+  "year": 2023,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 2306025.7976521873,
+      "dd": 42.71284814632675,
+      "mc": 48.34668520496442,
+      "margin": 23.511142447773494,
+      "baskets": 118,
+      "orders": 949,
+      "accepted": 940,
+      "raw": "bd3268ced30c049fcac42e64815af8c122c1f230b82d81ed8ed6d3a8f8051e50"
+    },
+    {
+      "cost": 2,
+      "balance": 2556001.6615768946,
+      "dd": 40.50352908883072,
+      "mc": 45.844452506780385,
+      "margin": 20.318541255207553,
+      "baskets": 116,
+      "orders": 943,
+      "accepted": 934,
+      "raw": "362d68d26e57e175a210eb952b55ef7e82ea7127ced91cdd7f14e95b17f09627"
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "no_unresolved": true,
+  "mc_paths": 32000,
+  "decision": "Risk gates pass; frequency fails. B1 below XAU adaptive, B2 above; no uniform outperformance or promotion."
+}
