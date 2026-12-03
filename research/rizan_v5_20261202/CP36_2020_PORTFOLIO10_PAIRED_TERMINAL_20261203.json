@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_CP36_2020_PORTFOLIO10_PAIRED_TERMINAL",
+  "parent": "015ca325df33504564362fb8fa0f6013ed25b743",
+  "runtime": 15703360237,
+  "year": 2020,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 6432978.644754244,
+      "dd": 37.36340376141749,
+      "mc": 52.887687685995175,
+      "margin": 35.67483855686092,
+      "baskets": 166,
+      "orders": 2389,
+      "fills": 2373,
+      "raw": "602bb0f66387d653e08bd75033a0d349eec358b76f3da71546f2e09db56f2e4f"
+    },
+    {
+      "cost": 2,
+      "balance": 4891784.423561047,
+      "dd": 39.854101446488166,
+      "mc": 52.2076582725866,
+      "margin": 36.986685868669305,
+      "baskets": 164,
+      "orders": 2020,
+      "fills": 2001,
+      "raw": "985156d29cdf4c3372e77ff11ca01fe9c3e1f28dfb1d6cc71262a1513a1a45d7"
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "no_unresolved": true,
+  "mc_paths": 32000,
+  "decision": "Both risk pass, both exceed ACCEL10 and prior XAU adaptive ending balances; frequency fails, static may be fragile in 2023. ACCEL10_FAST pair next. No promotion or extrapolation to full balance."
+}
