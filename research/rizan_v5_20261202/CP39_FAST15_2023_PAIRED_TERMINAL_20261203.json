@@ -1,0 +1,37 @@
+{
+  "status": "ACTUAL_CP39_FAST15_2023_PAIRED_TERMINAL",
+  "parent": "4efda9acceb10df190d14006f011e3f3e190cfd9",
+  "runtime": 15734422141,
+  "year": 2023,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 2411870.577450376,
+      "dd": 42.60327670700016,
+      "mc": 48.624405892776196,
+      "margin": 19.26781560132176,
+      "baskets": 118,
+      "fills": 928,
+      "raw": "e29d413f7cde6be344e49e245c749cc906fa9c627b626b3cf4b50d7e89102421",
+      "gate": "75ed74fa93a65c0d67e80c7bb9d352e41bc38cdcffd177a0878d56bf8ecd05df",
+      "ledger_residual": -5.029141902923584e-8
+    },
+    {
+      "cost": 2,
+      "balance": 2167457.3740923833,
+      "dd": 42.64626957649611,
+      "mc": 48.662583657056615,
+      "margin": 19.105251141962825,
+      "baskets": 118,
+      "fills": 821,
+      "raw": "b1224c53f7e447d8617cb2cb1c7a3a2bb613c48f8a7981241dfc6d20ef29f5b1",
+      "gate": "78332b54ea72667b2af4dfe8a0b0b7264148ed095a64f6cff1d39d2f296f416f",
+      "ledger_residual": -5.587935447692871e-8
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "mc_paths": 32000,
+  "decision": "FAST15 improves STATIC08 stress balances both costs, doubles basket count and converts MC failures to pass. Frequency still fails. Next FAST10 and reserve arms. No full continuous result, no promotion."
+}
