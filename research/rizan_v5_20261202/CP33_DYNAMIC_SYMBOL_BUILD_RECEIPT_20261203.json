@@ -1,0 +1,19 @@
+{
+  "status": "ACTUAL_DYNAMIC_SYMBOL_BUILD_FIXTURES_PASS",
+  "prereg": "61f902bcdec1b8a1805ac79807b28ff288533094",
+  "source": "208e663d17b8b2d707b5b1310ab4b80e45f62332",
+  "workflow": "dc5ea99f5625e645b62b231bd09e27f80c3a1dc6",
+  "failed_build_record": "e2a3dd8c2efcbf428112c97403c7d777d7d307e2",
+  "run": 47021090045,
+  "job": 143962670070,
+  "artifact": 15679895239,
+  "bytes": 33783658,
+  "zip_sha256": "ce096c504c734bd3ad06901817062ec79d9159847cc227751ade44a66cda0387",
+  "manifest_verified": 187,
+  "fixture_assertions": 154172,
+  "generator": "a7c5b5a988aff251e9a21f08b436bb202e502cdf",
+  "generator_sha256": "363ffc148e6cf121be43afee519bf76298daeae2d9b147e27526ad2e05472bbb",
+  "runner_sha256": "fe7aa1decd562f12faee188602625587d495ecfcae4a6e9b4b471718b35e2ec2",
+  "auditor_sha256": "ec3e9aceeae732c80d20e8dcfb7e786f3b89d049d0a848b41a72bac3c64f477d",
+  "decision": "Build and fixtures passed. Require actual both CONTROL and STATIC08 archived raw hashes before active arms. No financial outcome yet."
+}
