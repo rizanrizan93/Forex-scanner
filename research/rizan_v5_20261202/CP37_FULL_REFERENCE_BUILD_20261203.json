@@ -1,0 +1,30 @@
+{
+  "status": "CP37_FULL_REFERENCE_COMBINED_BUILD_PASS_FINANCIAL_PARITY_PENDING",
+  "parent": "5ddbc99e1565026a3f8a9d385b7deecf78eb3de7",
+  "prereg": "1781910b66ed5e7372db00bec83239d01ef298c7",
+  "freeze": {
+    "branch": "freeze/v5-static08-margin40-1729243897-20261203",
+    "commit": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b"
+  },
+  "source": "409b065bdf144d5a58cbd1192672e399be2ea95a",
+  "run": 47112621289,
+  "job": 144275088816,
+  "artifact": {
+    "id": 15722202286,
+    "sha256": "74335b7347e3ce15ae278d9952daf18786b0af810fb44eedcda650021c2a30a1",
+    "bytes": 33797685,
+    "locally_verified": true
+  },
+  "fixtures": {
+    "cp33": 154172,
+    "cp33_index": 140021,
+    "cp33e": 200031,
+    "cp34a": 52490,
+    "cp36": 337379,
+    "cp34c": 15015,
+    "cp34b": "PASS",
+    "classification": "Repeated existing fixture checks; not new financial evidence."
+  },
+  "canonical_manifest": "All eight canonical hashes verified locally; original STATIC08 full B2 replay actually executing, no terminal yet.",
+  "decision": "Combined runtime built, not yet qualified for active full reference. Both costs require original exact raw parity in corresponding combined A. No deployment."
+}
