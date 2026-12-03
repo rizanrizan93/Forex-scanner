@@ -1,0 +1,46 @@
+{
+  "status": "ACTUAL_CP33_PHYSICAL_SEED_CONTROL_B1_TERMINAL_EXACT_ECONOMIC_PREFIX",
+  "prereg": "3b00ae92ce3cd6a7c1969a288660b0aeb9ba5799",
+  "build": "8796c2bfa0fb696726c65fd197fa401edd90ba65",
+  "runtime_artifact": 15672393268,
+  "period": "2012–2018 physical prefix, no BTC data or future gate dates, $100 continuous",
+  "cost": 1,
+  "exit": 0,
+  "receipt_sha256": "1ff992f4220b0f8585c12b63a4ed442f289d59e6ecb46d6790404b640cde2386",
+  "audit_sha256": "058725a296cf2f48104b09f4646b7ead65ee83e218e1e7531883077c9e74d503",
+  "exact_prefix_counts": {
+    "orders": 1638,
+    "equity": 5822,
+    "baskets": 1638
+  },
+  "balance": 1087345.5639998484,
+  "dd": 28.88896671507833,
+  "margin": 49.01065995890148,
+  "baskets": 1638,
+  "baskets_month": 19.5,
+  "peak_positions": 1,
+  "ledger_residual": -9.313225746154785e-10,
+  "mc": {
+    "paths": 16000,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      51.90888660782961,
+      47.32441496045275,
+      42.630088476532016,
+      37.85168050791362
+    ],
+    "breach60": [
+      31,
+      4,
+      0,
+      0
+    ]
+  },
+  "numeric_gates_pass": true,
+  "decision": "Control B1 passes exact economic prefix with fresh bounded MC. B2 required before Seed04/Seed025. Physical prefix does not cure retrospective Seed tape selection; not independently causal or promotable."
+}
