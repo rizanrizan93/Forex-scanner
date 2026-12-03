@@ -1,0 +1,23 @@
+{
+  "status": "ACTUAL_V4R03_DOWNSIDE04_B2_TERMINAL",
+  "runtime": 15673558913,
+  "cost": 2,
+  "receipt_sha256": "8ccfbfeb7d7c2a4f588092ea9a8a599c1f7ee2809df5a1b3361e07e49faf67b1",
+  "audit_sha256": "a81ebfc5d95f4007d0fcb016e299ac0facaccdff19cd144120163ae2589c3520",
+  "balance": 6077195.563126975,
+  "dd": 55.336099843516706,
+  "margin": 54.40328484910909,
+  "baskets": 170,
+  "orders": 3579,
+  "fills": 3579,
+  "peak_positions": 177,
+  "ledger_residual": 2.738088369369507e-7,
+  "mc_p95": [
+    74.36335815433405,
+    74.47741999989766,
+    73.80383518842932,
+    70.75216135201114
+  ],
+  "new_mc_paths": 16000,
+  "decision": "B2 improves balance and tail risk vs V4 control but MC/margin/frequency fail. Complete B1 and DOWNSIDE06 both costs. No promotion."
+}
