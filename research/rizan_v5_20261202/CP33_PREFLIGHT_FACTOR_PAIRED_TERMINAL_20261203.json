@@ -1,0 +1,103 @@
+{
+  "status": "ACTUAL_CP33_PREFLIGHT_SIX_NATIVE_CASES_COMPLETE_NO_WINNER",
+  "prereg": "3b00ae92ce3cd6a7c1969a288660b0aeb9ba5799",
+  "runtime": 15612702589,
+  "seed_terminal": "cf86b072017cffcb8f14978230f200e2cbd2ea74",
+  "period": "2020 physical CP18 isolated $1m",
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "dd",
+    "margin",
+    "mc_worst",
+    "baskets",
+    "receipt_sha256",
+    "audit_sha256"
+  ],
+  "results": [
+    [
+      "CONTROL",
+      1,
+      3581944.436556404,
+      22.56811217979446,
+      43.45964237982372,
+      33.225959953975234,
+      168,
+      "9c71799579a926bca56410cf59fb1c372f798a9c9300874d33cabe63fb7868e9",
+      "d841f2d6c097efe80a882c7fd0e5db1f830f2649d8e345626b5e1744af8fa3c4"
+    ],
+    [
+      "CONTROL",
+      2,
+      3021520.1634823494,
+      23.481797202699507,
+      42.88774893456403,
+      35.22699849949471,
+      169,
+      "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1",
+      "732de41ed0393fc70e2130556d33d72776452ff996cbce8a96a5e80953d3a61d"
+    ],
+    [
+      "PREFLIGHT_COST1",
+      1,
+      3584585.43794504,
+      22.572908842984894,
+      43.23078379305308,
+      33.16919084253628,
+      168,
+      "9672d649e186fd8ec0f27b6ba120ae7f08540e6a89fdea27b4852db1c8a7f00c",
+      "6ad7a3423d266deacdbfba53814586149e53c7cd2069caad3a576f8901861552"
+    ],
+    [
+      "PREFLIGHT_COST1",
+      2,
+      3031524.309136424,
+      23.654287343021547,
+      40.70057630406726,
+      35.32996757388614,
+      169,
+      "d9d9d31ab6f6d7139278d1ef5def586a3729a0700201c5f7b905fe9ecfd50879",
+      "7dcb61a74b3095a71e56ac6da0f2190d2520c1143f98fd89aa7682c16cd1c2c6"
+    ],
+    [
+      "PREFLIGHT_BASE_ONLY",
+      1,
+      3595586.3655547486,
+      22.58420623536763,
+      42.58355451952163,
+      33.09565210160593,
+      168,
+      "92989b25718b90bb4e85c3978f5888f3b3c34242d8cbeca0ca93df9e04d920",
+      "6584e505dd39c5b0ddb7bb640e6d63179bf15ba64e5d6dc889535b599ae77a8f"
+    ],
+    [
+      "PREFLIGHT_BASE_ONLY",
+      2,
+      3068187.67027336,
+      23.48004829591584,
+      38.40159758838525,
+      35.073833314273216,
+      168,
+      "cc6d8b7adbc34b354fe084a58451f1eeed4e96900f76b85c6b963e15517e932c",
+      "112a29282bd66d050642b0acca4b16ee916b169c7a05b639394f5fa6351ea0af"
+    ]
+  ],
+  "actual_new_mc_paths": 64000,
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "zero_unresolved_errors_deposits_open": true,
+  "min_paired_log_return": {
+    "CONTROL": 1.1057600701324235,
+    "COST1": 1.1090655653450727,
+    "BASE_ONLY": 1.1210870518667035
+  },
+  "decision": "Both alternatives modestly improve paired min return, but fail Growth frequency>=15. Reject standalone; no validation promotion. Keep original preflight buffer as incumbent; unlock registered independent symbol-cap experiments.",
+  "paired_result_sha256": "769f5031689175c2e53ff2cc4d0656c295c719e7d50aa945863d6801293ad613",
+  "archive": {
+    "name": "RIZAN_CP33B_PREFLIGHT_PAIRED_EVIDENCE_20261203.zip",
+    "bytes": 5556543,
+    "sha256": "d2bde09c0eb34a932774c6eec9028fb898372583bf1f0b229ff811bd463add88",
+    "verified_entries": 65
+  }
+}
