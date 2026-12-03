@@ -1,0 +1,24 @@
+{
+  "status": "PREREGISTERED_CP36_GROWTH_MECHANISM_RECOVERY",
+  "parent": "2f17ffce564b024f198676fa80c8012ed30e7634",
+  "basis": "Archived V4 B1 handoff 1.229m vs CP17 1.077m, log gap ~90% after handoff; frozen Phase A has retrospective admissions. Need test V4 growth mechanics directly, not simply retune recovered BTC.",
+  "diagnostic": {
+    "arms": [
+      "V4_NO_V5_GATE",
+      "V5_CONTROL",
+      "V5_STATIC08"
+    ],
+    "windows": [
+      2020,
+      2023
+    ],
+    "costs": [
+      1,
+      2
+    ],
+    "initial": 1000000,
+    "runtime": 15683404227,
+    "scope": "V4-like diagnostic growth-only same profile and data, V5 gate off, native incumbent shared risk/margin checks remain. Not full V4 reproduction or deployment. Compare existing V5 references and new actual replay with actual ledger and MC."
+  },
+  "next": "Recover exact original Phase A source and selected raw signals, separately construct prospective admission using only completed observations and no historical masks. Investigate binding portfolio vs symbol cap, no loosening of margin50 or observed/MC DD60 hard gates. No full candidate from yearly compounding. Do not change protected refs/main/VPS/LIVE."
+}
