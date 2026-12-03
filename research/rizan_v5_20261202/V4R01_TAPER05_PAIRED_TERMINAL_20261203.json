@@ -1,0 +1,30 @@
+{
+  "status": "ACTUAL_V4R01_TAPER05_PAIRED_TERMINAL",
+  "prereg": "696620ce2fe760cf0e0ce3e7a274c4d0f3baa3e2",
+  "control_parity": "c567e8b19b7e9bdf6abf314740405478a57a1161",
+  "runtime_artifact": 15667528561,
+  "period": "2020 isolated $1m both costs, V5 off",
+  "results": [
+    {
+      "cost": 1,
+      "balance": 4193296.1305302065,
+      "dd": 43.817890018228006,
+      "margin": 54.30191621467144,
+      "baskets": 169,
+      "mc_worst": 73.54764229090117,
+      "receipt_sha256": "59fd25bd942a22b8cfdbdf8e1b7eec760a2906d2bf137b3d77b5a77be3cea064"
+    },
+    {
+      "cost": 2,
+      "balance": 2641485.718086909,
+      "dd": 44.321189832972394,
+      "margin": 54.40328484910909,
+      "baskets": 167,
+      "mc_worst": 75.87428798539074,
+      "receipt_sha256": "9a7f0891145d0562c01937244117f049480352b37b0599ae96901b1538eeed33"
+    }
+  ],
+  "new_mc_paths": 32000,
+  "both_terminal": true,
+  "decision": "Both arms improve observed DD and sampled-equity MC but fail MC<60, margin<=50 and 15 baskets/month. Reject standalone promotion; complete TAPER10/TAPER15 unchanged. No generalization or live claim."
+}
