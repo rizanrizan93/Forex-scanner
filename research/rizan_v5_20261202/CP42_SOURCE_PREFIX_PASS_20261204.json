@@ -1,0 +1,46 @@
+{
+  "status": "ACTUAL_CP42_SOURCE_AND_PHYSICAL_PREFIX_PASS_NATIVE_PENDING",
+  "parent": "7075e69ff133a460154c30046b77d1aa739895a5",
+  "canonical_sha256_all_exact": true,
+  "runtime_manifest_verified": true,
+  "source_sha256": "48aa493e4bf8e13fb3934d211d1fdbb1d212787ff1b7d93de7e7b3b522d783d6",
+  "runner_sha256": "7ee2d3fe6f8698e29456157ed11380cd4fa04498ba7b373b80162229e70a1b9a",
+  "actual": {
+    "raw": 117724,
+    "shadow_trade_cost_evals": 706344,
+    "chosen": 16607,
+    "EUR": {
+      "raw": 60418,
+      "chosen": 12198,
+      "ranked": 19960,
+      "afford_denials": 283
+    },
+    "XAU": {
+      "raw": 57306,
+      "chosen": 4409,
+      "ranked": 14840,
+      "afford_denials": 8181
+    },
+    "prefix": {
+      "comparison_before": "2019-12-01T00:00:00Z",
+      "separate_files": true,
+      "choices_exact": 8524,
+      "all_fields_exact": true,
+      "full_prefix_rows": 8524
+    }
+  },
+  "choices_sha256": "57b1256529b4609562cccd65b8cd5f3c0769d15638df8e97b2b67cb61ea69dba",
+  "prefix_choices_sha256": "9f52e2aee6914373d2450374c3cc9ef1f022fe256cd5a19ea778469b4e2ef20a",
+  "tapes": {
+    "AFFORDABLE_NEW": {
+      "EUR": "c4905413acbd5c8402d5bce1f74d99c933403b40864bb18597b8a9b35c71f741",
+      "XAU": "388a6325e7b12ab9796a8c9ce213231ec668018a94de9ce4b3de01d24fb86cef"
+    },
+    "AUGMENTED": {
+      "EUR": "d3d429d183ee5cfc6ab307c7bec4bd06177b480230b41e4f012faeced7df6d44",
+      "XAU": "e2dfb8c467c42075be8b579ed3c75e6871f60203fc29acc2229d68d053e7b342"
+    }
+  },
+  "details": "Compression previous ATR <0.8 times rolling median; sweep anchor buffered by 0.1 ATR; 3 registered contracts using native SL/TP/hold indices; each settlement available only at close minute +1, both costs. 100 USD estimated feasibility screen, not actual dynamic wallet knowledge; native risk gate unchanged. Full source reads restored pickles, prefix reads physical CSV. New family choices at repeated times per symbol resolved deterministically. No portfolio financial result yet.",
+  "decision": "Proceed four full native paired replays and two bounded prefix; no promotion. Frozen refs/main/VPS/LIVE unchanged."
+}
