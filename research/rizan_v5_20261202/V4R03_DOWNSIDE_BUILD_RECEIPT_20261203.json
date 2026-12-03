@@ -1,0 +1,21 @@
+{
+  "status": "ACTUAL_V4R03_NATIVE_BUILD_FIXTURES_PASS_FINANCIAL_PENDING",
+  "prereg": "b10288171b8b1dc22c17b86d56cce4313d3903de",
+  "source": "0c103db03ea234414e241203f1f9b40ea3a1cf41",
+  "build": "cb06cdaedbb20e5b8736aae064ddb524f72cb5fe",
+  "run": 47008478709,
+  "job": 143919845059,
+  "artifact": 15673558913,
+  "bytes": 33784932,
+  "zip_sha256": "04a0719607bd4d21c6866a06488db5776fb9a19905057655dcd739f02b9c1c04",
+  "manifest_verified": 187,
+  "fixtures": {
+    "assertions": 15010,
+    "strict_settlement_time": true,
+    "append_future_parity": true,
+    "monotone_target": true,
+    "warmup_symbol_isolation": true,
+    "legacy": "PASS"
+  },
+  "limits": "Fixtures only. Both actual bounded CONTROL hashes required before active DOWNSIDE04/06. No live/frozen changes."
+}
