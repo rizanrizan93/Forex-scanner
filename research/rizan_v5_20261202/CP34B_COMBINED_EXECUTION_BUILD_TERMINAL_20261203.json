@@ -1,0 +1,23 @@
+{
+  "status": "ACTUAL_CP34B_COMBINED_NATIVE_BUILD_AND_LOCAL_FIXTURE_PASS",
+  "parent": "d43ef2faf3c578d6baa56a9e7e37ca07968f2434",
+  "execution_prereg": "15b7bf36274e43fd7aafdd87f62bf971a198442c",
+  "overlay": "dd5f55e8b42fe980f2f0444c1f9211d79b988f17",
+  "workflow": "d43ef2faf3c578d6baa56a9e7e37ca07968f2434",
+  "run": 47059332606,
+  "job": 144090562820,
+  "artifact": {
+    "id": 15695882182,
+    "bytes": 33795015,
+    "sha256": "1377aa06e58b208d5fa61e8f3c4ffffff73dd1e91cce827c855b3c1ade1e524c",
+    "local_zip_sha_match": true,
+    "manifest_verified_entries": 187,
+    "expires_utc": "2026-12-10T07:37:19Z"
+  },
+  "fixtures": {
+    "cp33e": 200031,
+    "cp34a": 52490,
+    "cp34b": "PASS recovered execution contract, legacy fallback, cooldown and M1 aggregation fixtures; verified locally as well"
+  },
+  "decision": "Build and fixtures only. CP34B opt-in isolated growth wallet, no production integration. Before financial test verify disabled mode raw/gate parity and enabled signal tape parity. First benchmark XAU_ONLY_ADAPTIVE_CAP_MARGIN40 (risk passed all ten stress arms) without headroom, compare CP34B addition and separate CP34A+CP34B combination. 2023,2025 both costs as previously preregistered. No promotion or LIVE changes."
+}
