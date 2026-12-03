@@ -1,0 +1,66 @@
+{
+  "status": "ACTUAL_CP40_FULL_PAIRED_MATRIX_AND_PHYSICAL_NATIVE_PREFIX_TERMINAL",
+  "parent": "87e25211ef155457971ac7c7574d50fc385a060e",
+  "runtime": 15737983832,
+  "initial": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "fixed": {
+    "B1": {
+      "balance": 94.62884999990492,
+      "dd": 39.3750983484472,
+      "margin": 34.0316256757582,
+      "baskets": 434,
+      "mc": 76.8538063930731,
+      "raw": "ecfab709763dbbc2cfaf6f95c72d5ca92d8224c3965e270eeb814b95145b1258",
+      "gate": "16ae988ee83f01db4cbc08124d56c801ccc93fbb8d991092bb4b6c43d9e02a53"
+    },
+    "B2": {
+      "balance": 78.4505000000361,
+      "dd": 43.13857322739761,
+      "margin": 31.202075411910414,
+      "baskets": 211,
+      "mc": 68.17629688865058,
+      "raw": "30c551a5c8fae42c003d465f2f4143cd8e752f67337eeb0d64803a024f3cb78b",
+      "gate": "732f637c0ee2fec8f908623e975e819beae47f0b47c8da2c9ee19495b92722f3"
+    }
+  },
+  "adaptive_both_raw_gate_exact": true,
+  "all_full_exit_zero": true,
+  "all_full_no_handoff": true,
+  "daily": {
+    "rows": 16293,
+    "both_costs_exact": true,
+    "sha256": "7fcabfcd86d7f531774664af4e08f052b07af2c50a79b5132349b081ad82632b",
+    "all_prior_close_strict": true,
+    "admissions": 0
+  },
+  "physical_prefix": {
+    "actual_cutoff": "2019-12-31T21:59:00Z",
+    "comparison_cutoff": "2019-12-01T00:00:00Z",
+    "all_exact": true,
+    "records": [
+      [
+        "OrderLedger",
+        146,
+        "2299e61a60044b2870991442e38b9fa6174d81a55d50f9d9d1c4d01701ddf3b4"
+      ],
+      [
+        "Ledger",
+        146,
+        "beb8e2a3d62c7325ba6bbec466c02fec47f88e08e6a7bfb505cfe2a1a9e4c9fc"
+      ],
+      [
+        "EquityCurve",
+        871,
+        "9f092d3337c80924c539c1162d780cdd5ab8bec6ab4803827d77d6e699e570eb"
+      ],
+      [
+        "growth_daily",
+        8673,
+        "6b28d4da53b5158e810a08653d00b0d66e7753aa77a706391e553eecbc0b34d2"
+      ]
+    ]
+  },
+  "mc_paths_unique": 32000,
+  "decision": "Full CP40 pair fails bootstrap, MC and frequency; FAST10 not activated in full replay. Physical causal proof on tested seed prefix and daily decisions only. Isolated growth followup predeclared and controls running. No promotion, no protected refs or LIVE changes."
+}
