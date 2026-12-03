@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_STATIC08_MARGIN40_2020_PAIRED_ECONOMIC_PARITY",
+  "prereg": "2bb434dfc5c731e0717ccc404a5b0f1d046f9295",
+  "runtime": 15679895239,
+  "period": "2020 isolated $1m",
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 5311797.265570348,
+      "dd": 34.61688543184473,
+      "margin": 30.315890634075476,
+      "baskets": 165,
+      "mc": 48.33860139818306,
+      "raw_sha": "1d2d030789cbe350fbbcffb38d2e2b393e82e4c6f9bdc85f60102b7a4db1be79"
+    },
+    {
+      "cost": 2,
+      "balance": 4473498.54083646,
+      "dd": 34.36273584342684,
+      "margin": 28.95143635275366,
+      "baskets": 164,
+      "mc": 47.70717054821963,
+      "raw_sha": "71f3c716a79e7c08936b2f3e005d47aa86f1c4e94a0b2a2ce8eb1a7dd30dde72"
+    }
+  ],
+  "exact_economic_arrays": [
+    "OrderLedger",
+    "EquityCurve",
+    "Ledger",
+    "Summary"
+  ],
+  "only_top_level_difference": "ResearchAdmissionAudit",
+  "mc_evaluations_repeated": 32000,
+  "new_distinct_equity_series": 0,
+  "decision": "Economic neutral on 2020, not evidence for universal effect. Complete 2021/22 unchanged; no promotion."
+}
