@@ -1,0 +1,49 @@
+{
+  "status": "ACTUAL_CP40_FIXED_PAIRED_FULL_SEED_FAILURE_ADAPTIVE_B2_IDENTICAL",
+  "parent": "a48a6b40e09675f7330828e0e7171b758dc83342",
+  "runtime": 15737983832,
+  "initial": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "fixed": [
+    {
+      "cost": 1,
+      "balance": 94.62884999990492,
+      "dd": 39.3750983484472,
+      "margin": 34.0316256757582,
+      "baskets": 434,
+      "requests": 959,
+      "unaffordable": 280,
+      "mc": 76.8538063930731,
+      "raw": "ecfab709763dbbc2cfaf6b95c72d5ca92d8224c3965e270eeb814b95145b1258",
+      "gate": "16ae988ee83f01db4cbc08124d56c801ccc93fbb8d991092bb4b6c43d9e02a53",
+      "ledger_residual": 9.947598300641403e-13
+    },
+    {
+      "cost": 2,
+      "balance": 78.4505000000361,
+      "dd": 43.13857322739761,
+      "margin": 31.202075411910414,
+      "baskets": 211,
+      "requests": 911,
+      "unaffordable": 415,
+      "mc": 68.17629688865058,
+      "raw": "30c551a5c8fae42c003d465f2f4143cd8e752f67337eeb0d64803a024f3cb78b",
+      "gate": "732f637c0ee2fec8f908623e975e819beae47f0b47c8da2c9ee19495b92722f3",
+      "ledger_residual": 6.536993168992922e-13
+    }
+  ],
+  "mc_paths": 32000,
+  "both_no_handoff": true,
+  "adaptive_B2": {
+    "raw_gate_exact_fixed": true,
+    "daily_decisions": 16293,
+    "all_last_closed_strictly_before_day": true,
+    "configs": {
+      "0": 9394,
+      "4": 6899
+    },
+    "admissions": 0,
+    "new_mc": 0
+  },
+  "decision": "Both full seed diagnostics fail. Actual FAST10 growth not exercised. Finish adaptive B1 and native physical prefix; add separate prereg bounded growth tests. No claim full causal optimization achieved."
+}
