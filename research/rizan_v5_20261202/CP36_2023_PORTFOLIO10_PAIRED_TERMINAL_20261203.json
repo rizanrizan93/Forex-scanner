@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_CP36_2023_PORTFOLIO10_PAIRED_TERMINAL",
+  "parent": "6d6985bd3973c67a7a75507cbb6d12af70173a2f",
+  "runtime": 15703360237,
+  "year": 2023,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 1812110.229269775,
+      "dd": 45.39174394687458,
+      "mc": 64.84612428137208,
+      "margin": 27.914714227590967,
+      "baskets": 50,
+      "orders": 657,
+      "accepted": 651,
+      "raw": "3eb0d29f5e3ed6d906db83d3e96055d77a41fd1f55092f9f6eed69ce9eadc033"
+    },
+    {
+      "cost": 2,
+      "balance": 1650788.095449508,
+      "dd": 45.5643115078668,
+      "mc": 65.40418624234155,
+      "margin": 26.844840954128323,
+      "baskets": 50,
+      "orders": 591,
+      "accepted": 582,
+      "raw": "ff400807ef2ffd1ae3eb388149f720c4a02331f598284589776f5fc29892e06d"
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "no_unresolved": true,
+  "mc_paths": 32000,
+  "decision": "Both MC and frequency fail; reject static PORTFOLIO10 as universal policy."
+}
