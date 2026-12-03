@@ -1,0 +1,17 @@
+{
+  "status": "PREREGISTERED_CP36_PORTFOLIO_FIRST_COMPOUNDING",
+  "parent": "2a8a3d6eb9e472f00062d040929eebdc9b2750c7",
+  "basis": "V4-like diagnostic observed open risk 19–23%, MC fails. V5 symbol cap limits stressed symbol risk even if other symbols have no exposure. Do not restore V4 leverage/size or lift hard portfolio cap.",
+  "arms": [
+    "PORTFOLIO10",
+    "ACCEL10",
+    "ACCEL10_FAST"
+  ],
+  "policy": {
+    "PORTFOLIO10": "symbol stressed cap .10",
+    "ACCEL10": "cap .10 if marked DD<=.05, linear to .04 at DD .25, floor .04",
+    "ACCEL10_FAST": "cap .10 if marked DD<=.05, linear to .04 at DD .15, floor .04"
+  },
+  "scope": "All symbols same formula; actual existing risk remains in GrowthEnvelope; portfolio stress cap .10, stress1.5, existing authority .06 basket limit, DD scales .20/.30, freeze .45, halt .50, entry margin .40, post-cost symbol check unchanged. Isolated diagnostic $1m only; no recovered BTC or CP34A changes. No calendar or realized future input. Build fixtures bound/monotonic/current-mark, exact STATIC08 and XAU adaptive disabled parity, paired costs in fixed 2020 and 2023. Compare to locked CP33E references, all original risk/frequency gates; no promotion solely on isolated year results.",
+  "decision": "Candidate not tested yet. No broker capacity/full continuous or LIVE claim."
+}
