@@ -1,0 +1,100 @@
+{
+  "status": "ACTUAL_STATIC08_MARGIN40_SIX_NATIVE_TERMINALS_NO_PROMOTION",
+  "prereg": "2bb434dfc5c731e0717ccc404a5b0f1d046f9295",
+  "runtime": 15679895239,
+  "columns": [
+    "year",
+    "cost",
+    "balance",
+    "dd",
+    "margin",
+    "mc_worst",
+    "baskets",
+    "receipt_sha256",
+    "economic_parity_to_static08"
+  ],
+  "rows": [
+    [
+      2020,
+      1,
+      5311797.265570348,
+      34.61688543184473,
+      30.315890634075476,
+      48.33860139818306,
+      165,
+      "1d2d030789cbe350fbbcffb38d2e2b393e82e4c6f9bdc85f60102b7a4db1be79",
+      true
+    ],
+    [
+      2020,
+      2,
+      4473498.54083646,
+      34.36273584342684,
+      28.95143635275366,
+      47.70717054821963,
+      164,
+      "71f3c716a79e7c08936b2f3e005d47aa86f1c4e94a0b2a2ce8eb1a7dd30dde72",
+      true
+    ],
+    [
+      2021,
+      1,
+      2379836.1545596896,
+      26.31995886206958,
+      38.181605379667694,
+      52.21872370889411,
+      140,
+      "c9efc690f8ba6f80fbfb581bb4fd4757b8a159027ddca4883202618bfe61f9a3",
+      true
+    ],
+    [
+      2021,
+      2,
+      2039914.6171568667,
+      29.051101252477817,
+      38.59654575846393,
+      54.09993262218433,
+      138,
+      "74a97877be2a64b2e1299a93873db01ceb8a2df73d12b614bb3b05d0a6d18f53",
+      true
+    ],
+    [
+      2022,
+      1,
+      5623476.946398813,
+      30.21959684046836,
+      41.43735574280006,
+      47.005390919238074,
+      131,
+      "d899988e01ae7b59c6c0bf223dc60c9907a5bff1a86bd21d3e2f662e660780c6",
+      false
+    ],
+    [
+      2022,
+      2,
+      4825349.253006656,
+      30.563971098028865,
+      41.0003217741484,
+      48.43780390732096,
+      131,
+      "63b33c110e346f2424743616f87a7d5cf3775c5d1fd46d7095160840f791c4de",
+      false
+    ]
+  ],
+  "mc_evaluations": 96000,
+  "distinct_new_equity_mc_evaluations": 32000,
+  "duplicated_economic_equity_mc_evaluations": 64000,
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "zero_errors_deposits_open_unresolved": true,
+  "paired_result_sha256": "2428b4626d99c723adebb14be4c22c7b218f80253564376916716ca96a7ab301",
+  "runner_sha256": "b8178a11d38952c431b7112ffb2ea9566a9cf97cdc1cf609c644b1980e92ae2a",
+  "auditor_sha256": "ec7bfb239fe98a1f56795c843d9f40fce79c882a6c292d2f86dc5e3a05b2a6a0",
+  "archive": {
+    "name": "RIZAN_CP33C_STATIC08_MARGIN40_EVIDENCE_20261203.zip",
+    "bytes": 4273061,
+    "sha256": "dde486f05172cdce9bf1ac1e3d135ee498f0f40075dc52091cde5f0da04e572f",
+    "verified_entries": 79
+  },
+  "decision": "Native entry-margin .40 changes only ResearchAdmissionAudit in 2020/21, but reduces actual 2022 margin to 41.4374/41.0003 while keeping both-cost return above UNCAPPED40. All six pass DD/MC/margin, all six fail 180 baskets. Retain STATIC08_MARGIN40 as non-promotional supplemental full diagnostic candidate; separate prereg/build and exact 2022 parity required. Original STATIC08-alone full prereg blocked, not waived. No independent OOS or actual full $100 result yet."
+}
