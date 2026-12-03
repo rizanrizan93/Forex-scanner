@@ -1,0 +1,49 @@
+{
+  "status": "CP41_COMPLETE_NO_PROMOTION",
+  "parent": "23034d09a3216909a344290952629ad084a60241",
+  "prereg": "7ff040e6f49b4f9644393c27dd12d536d87784c4",
+  "input_recovery": "8452a19cf5ed61c663510df571e10a3166ef2b00",
+  "actual": {
+    "full_native_terminals": 6,
+    "physical_prefix_native_terminals": 2,
+    "all_exit_zero": true,
+    "distinct_full_economics": 2,
+    "mc_paths_executed": 32000,
+    "all_processes_terminal": true
+  },
+  "physical_prefix": {
+    "source_decisions": 739,
+    "source_exact": true,
+    "d1_days": 96,
+    "d1_exact": true,
+    "inputs": {
+      "eur": "b2096ed7a1b738f0827afda57663af7cd460498ed50ffc2f3e26356f5931f151",
+      "xau": "3b5c365f59f9f7e79cbf709eb91de078c02a2b11da4b182840d21aecbe75e13c",
+      "btc": "b8122b167ddc431d635bf15a1594072e2ac8826f1afe665528cd12758882f512"
+    },
+    "actual_cutoff": "2019-12-31T21:59:00Z",
+    "compare_before": "2019-12-01T00:00:00Z",
+    "STATIC08_and_UNCAPPED40_each": {
+      "order_ledger": 242,
+      "basket_ledger": 242,
+      "equity_marks": 1141,
+      "cash_records": 484,
+      "all_exact": true
+    },
+    "audit_sha256": "9e36ce44f320f6aaab32cfb17ebe3ce70ae9c0a212ae18abfdd5f16a5a878016"
+  },
+  "evidence": {
+    "archive": "RIZAN_CP41_PROSPECTIVE_PAIRED_EVIDENCE_20261204.zip",
+    "bytes": 102610153,
+    "sha256": "db8f2e70fa4bf6a93f27d7954adadb834cd3ab36123eea7551e0e37ae6a91f1d",
+    "verified_entries": 118,
+    "summary_sha256": "92f5b83705a238db03a91ee7bc1379f25817266484c0e45a6e3c2032451383de",
+    "contents": "both native runtime ZIPs, raw full and prefix receipts, gate audits, exact profile and seed binaries, source choices and daily bars, MC, actual scripts and portable wrapper, original integrated profile. Portable wrapper syntax-checked only. Private M1 excluded."
+  },
+  "canonical_archive": {
+    "name": "RIZAN_CP41_CANONICAL_M1_20261204.tar.zst",
+    "sha256": "dee906478bd3d54165efbba50f89f2448f58465d010035f07c8e73b74fb56d21",
+    "classification": "Separate private input bundle; not uploaded to GitHub."
+  },
+  "decision": "Requested paired test complete. Reject prospective CP40 seed as insufficient; no activation of growth modes. Preserve STATIC08 and UNCAPPED40 historical benchmarks. Next research CP42: preregister broader affordable Phase A candidate library and chronological risk/lot feasibility selection. No arbitrary increase in leverage, no hindsight admission, no independent OOS or broker guarantee. Preserve Frozen V1/V4/R3/STATIC08/CP17, main/VPS/LIVE."
+}
