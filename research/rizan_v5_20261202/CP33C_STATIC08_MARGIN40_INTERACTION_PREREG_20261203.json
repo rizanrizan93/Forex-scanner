@@ -1,0 +1,27 @@
+{
+  "status": "PREREGISTERED_STATIC08_MARGIN40_INTERACTION_FIXED_REFERENCE",
+  "parent": "3652873efca8749c8a081383b1b63ff916197667",
+  "reason": "STATIC08 2022 B1 observed margin51.91027% fails full reference gate. Existing MARGIN40 previously tested on V4, not fitted to 2022. Test interaction on fixed STATIC08 with native entry margin fraction .40, not loosening hard governor. This is new post-observation research, not independent OOS or rescue of prior 2022 screen.",
+  "baseline": {
+    "runtime": 15679895239,
+    "mode": "STATIC08",
+    "cap": 0.08,
+    "margin_fraction": 1
+  },
+  "arm": {
+    "runtime": 15679895239,
+    "mode": "STATIC08",
+    "RESEARCH_ENTRY_MARGIN": 0.4
+  },
+  "controls": "Exact existing STATIC08 raw receipt hashes at both costs in 2020,2021,2022; verify before active interaction. All 2022 original arms must be terminal first. No new runtime change, no need duplicate control replay, controls reused as exact matched inputs, not new MC.",
+  "periods": [
+    2020,
+    2021,
+    2022
+  ],
+  "costs": [
+    1,
+    2
+  ],
+  "gates": "Every active case must finish actual native, ledger reconciled, zero errors/deposits/open/unresolved. Keep Seed06, authority .06, hard portfolio .10, hard margin .50, stress1.5, DD scale/halt, entry/exit/price/tape all unchanged; entry margin .40 only. Evaluate both-cost balance against UNCAPPED40 and STATIC08, observed DD/MC<60 and margin<=50, >=180 baskets in each year; no promotion if any hard gate fails. Six new actual native cases and 16000 sampled-equity MC each. No fitting thresholds. Original conditional full STATIC08 reference canceled if 2022 margin fails; any new full reference separately preregistered. No full $100 claim or independent OOS. Frozen/main/VPS/LIVE unchanged."
+}
