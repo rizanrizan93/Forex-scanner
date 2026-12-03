@@ -1,0 +1,125 @@
+{
+  "status": "FULL_PAIRED_TERMINAL_NO_PROMOTION",
+  "prereg": "5899457c6c0b2bb4cad110ae2c81e0cd77871caf",
+  "build": "986b20966b1fd149345fda473306bd707f753d99",
+  "B2_terminal": "fd4091f7963dd3c38d6b442794ab71bfb62fc1d3",
+  "cutoff": "2026-11-13T03:00:00Z",
+  "continuous_initial": 100,
+  "leverage": 200,
+  "no_deposits": true,
+  "B1": {
+    "balance": 1729243897.4872763,
+    "baseline": 804627299.3579174,
+    "uplift_pct": 114.91240713149944,
+    "dd": 34.629118214181595,
+    "mc_worst": 55.97757893254456,
+    "margin": 49.01065995890148,
+    "baskets": 2831,
+    "overall_frequency": 15.815642458100559,
+    "growth_baskets": 992,
+    "growth_frequency": 11.951807228915662,
+    "fills": 315257,
+    "max_positions": 1911,
+    "max_gross_notional": 14679471403.989475,
+    "ledger_residual": -0.0005543231964111328,
+    "receipt_sha256": "33e0d5136244c6042a16ca43d178be822839c4eaa4ae1899429cb6b2dffe70ea",
+    "audit_sha256": "0afebed9a335ef8a9c1faf3a970e146309fa662366e73cb2db34ae5b384efe2f",
+    "seed_prefix": {
+      "OrderLedger": 1757,
+      "EquityCurve": 6247,
+      "Ledger": 1757,
+      "exact": true
+    },
+    "seed_audit_exact": true,
+    "handoff_exact": true,
+    "handoff_balance": 1077103.8989998214,
+    "mc": {
+      "12": [
+        55.97757893254456,
+        77
+      ],
+      "24": [
+        52.93053701453939,
+        41
+      ],
+      "48": [
+        50.70189268556052,
+        19
+      ],
+      "96": [
+        48.03294473870534,
+        6
+      ]
+    },
+    "gates": {
+      "dd": true,
+      "mc": true,
+      "margin": true,
+      "overall_frequency": true,
+      "growth_frequency": false,
+      "target_3b": false
+    }
+  },
+  "B2": {
+    "balance": 952783682.1639642,
+    "baseline": 292860841.6488881,
+    "uplift_pct": 225.3366605106803,
+    "dd": 39.76581907208655,
+    "mc_worst": 61.64539482644534,
+    "margin": 48.648013416673415,
+    "baskets": 2790,
+    "overall_frequency": 15.58659217877095,
+    "growth_baskets": 984,
+    "growth_frequency": 11.855421686746988,
+    "fills": 182074,
+    "max_positions": 1769,
+    "max_gross_notional": 14116784355.34104,
+    "ledger_residual": -0.001201033592224121,
+    "receipt_sha256": "a74edc2b50a7b8a45592c758dcba2d69dc3ee855045e842c6d9d0c9ec70e62b2",
+    "audit_sha256": "f17adfc074784bab544efaccb999d62d2109377e2ca88e265bbf37e526e3b3ec",
+    "seed_prefix": {
+      "OrderLedger": 1725,
+      "EquityCurve": 6169,
+      "Ledger": 1725,
+      "exact": true
+    },
+    "seed_audit_exact": true,
+    "handoff_exact": true,
+    "handoff_balance": 534732.291000322,
+    "mc": {
+      "12": [
+        61.64539482644534,
+        281
+      ],
+      "24": [
+        59.65402084535325,
+        189
+      ],
+      "48": [
+        57.48500463896094,
+        105
+      ],
+      "96": [
+        55.335571625507676,
+        78
+      ]
+    },
+    "gates": {
+      "dd": true,
+      "mc": false,
+      "margin": true,
+      "overall_frequency": true,
+      "growth_frequency": false,
+      "target_3b": false
+    }
+  },
+  "paired_sha256": "d6b76e45def171ea53def493466ecad2fdb7f958640444f99c33a20ca38b8fd2",
+  "new_mc_paths": 32000,
+  "archive": {
+    "name": "RIZAN_CP33C_FULL_STATIC08_MARGIN40_EVIDENCE_20261203.zip",
+    "bytes": 29403345,
+    "sha256": "71d083b74cf25b35d769f90abcfc7a54ffa1d31b9942cde545a7ded3f2180b48",
+    "verified_entries": 59
+  },
+  "decision": "No promotion; retain CP17 incumbent. STATIC08 MARGIN40 candidate research-only; $3B not reached. B2 MC and both growth frequencies fail; no independent OOS, no broker/stopout/real tick certification. Both Seed audits and handoff exact to corresponding CP17, not proof of prospective Seed. All processes terminal; no main/frozen/VPS/LIVE changes."
+}
