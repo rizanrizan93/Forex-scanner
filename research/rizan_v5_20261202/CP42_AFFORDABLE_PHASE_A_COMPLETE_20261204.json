@@ -1,0 +1,132 @@
+{
+  "status": "CP42_COMPLETE_NO_PROMOTION",
+  "parent": "409a13353927f3ea43eae40095ad18d99cff4236",
+  "prereg": "7075e69ff133a460154c30046b77d1aa739895a5",
+  "source_prefix": "daead69bf7b7b8006755850c267671cd63713dd9",
+  "source_git_blob": "26683f06a2ab2c0c5636e8aafffbd972681c8039",
+  "actual": {
+    "full_native_terminals": 4,
+    "prefix_native_terminals": 2,
+    "all_exit0": true,
+    "all_cp42_terminal": true,
+    "mc_paths": 64000,
+    "raw_signals": 117724,
+    "shadow_trade_cost_evals": 706344,
+    "chosen": 16607
+  },
+  "results": {
+    "AFFORDABLE_NEW_B1": {
+      "balance": 59.5999999999771,
+      "dd": 45.52177072528244,
+      "margin": 33.571177172036236,
+      "pf": 0.4807097823221209,
+      "mc": 60.0317311000681,
+      "baskets": 86,
+      "requests": 2870,
+      "controller_minlot": 12094,
+      "gate_minlot": 322,
+      "gate_dd_freeze": 2462,
+      "last_exit": "2012-07-24T07:28:09Z",
+      "raw": "1587bff8f67497a33980fdcccae566463703029c1182b39d976250a34478e3f2"
+    },
+    "AFFORDABLE_NEW_B2": {
+      "balance": 60.343000000017966,
+      "dd": 45.31102017879843,
+      "margin": 33.165855617622405,
+      "pf": 0.594939941166986,
+      "mc": 60.10597203279965,
+      "baskets": 115,
+      "requests": 2615,
+      "controller_minlot": 12355,
+      "gate_minlot": 749,
+      "gate_dd_freeze": 1750,
+      "last_exit": "2013-03-01T07:00:16Z",
+      "raw": "80c795dd5f985b5d45717a331b8d3fb88dc832df45f455896a651b51ed6fddef"
+    },
+    "AUGMENTED_B1": {
+      "balance": 59.5999999999771,
+      "dd": 45.52177072528244,
+      "margin": 33.571177172036236,
+      "pf": 0.4807097823221209,
+      "mc": 60.06931729167895,
+      "baskets": 86,
+      "requests": 2941,
+      "controller_minlot": 13215,
+      "gate_minlot": 326,
+      "gate_dd_freeze": 2529,
+      "last_exit": "2012-07-24T07:28:09Z",
+      "raw": "b2c67fc34399999417f45cb846277e1aab1dab4d29b3c2f0ea2fb13c0c9053c8"
+    },
+    "AUGMENTED_B2": {
+      "balance": 60.67300000001781,
+      "dd": 45.01194052844988,
+      "margin": 33.165855617622405,
+      "pf": 0.5967950295276874,
+      "mc": 60.37031529210615,
+      "baskets": 114,
+      "requests": 2684,
+      "controller_minlot": 13459,
+      "gate_minlot": 734,
+      "gate_dd_freeze": 1834,
+      "last_exit": "2013-02-19T08:22:10Z",
+      "raw": "542b4a5aaf943b8b177439ba960fc7053048492c22a2061a6658ade0c5bc6cfe"
+    }
+  },
+  "prefix": {
+    "before": "2019-12-01T00:00:00Z",
+    "source": 8524,
+    "all_exact": true,
+    "native": {
+      "AFFORDABLE_NEW": [
+        86,
+        86,
+        2350,
+        172
+      ],
+      "AUGMENTED": [
+        86,
+        86,
+        2564,
+        172
+      ]
+    },
+    "fields": [
+      "orders",
+      "baskets",
+      "equity",
+      "cash"
+    ],
+    "sha256": "15f64d06ccd3cd7acc9b671d5840f5385cb5322582ef763787fddbd0ba1f67f0"
+  },
+  "conditional_fill_audit": {
+    "sha256": "89050e3c849c2e9b211cef8d6b84f817bb61752574f1b1d0bbc3d5fbd281432a",
+    "NEW_B1": {
+      "mean_shadow_R": -0.4330977300344372,
+      "mean_native_R": -0.4472653211602767,
+      "sign_agreement": 86,
+      "total": 86
+    },
+    "NEW_B2": {
+      "mean_shadow_R": -0.3645379637178184,
+      "mean_native_R": -0.33330315913729586,
+      "sign_agreement": 114,
+      "total": 115
+    },
+    "AUG_B2": {
+      "mean_shadow_R": -0.3589342694796248,
+      "mean_native_R": -0.32942710342537085,
+      "sign_agreement": 113,
+      "total": 114
+    }
+  },
+  "archive": {
+    "name": "RIZAN_CP42_AFFORDABLE_PHASE_A_EVIDENCE_20261204.zip",
+    "bytes": 2565985,
+    "sha256": "aafbfabfcd146c06595a2d70f07481049a90b447edf78388610acb81af91959d",
+    "verified_entries": 102,
+    "summary_sha256": "d0d82f1eb62c2e8951cb04069f8d9208c64eefbec638443081f845de96d44dc8",
+    "dependency": "CP41 runtime and canonical feeds; private data not bundled"
+  },
+  "limitations": "Four different sampled equity series (AUGMENTED B1 and NEW B1 trade economics identical, extra equity observations produce different MC; not independent market paths). Conditional fill audit descriptive, cannot prove causal factor. Fixed reference affordability not current account awareness. CP42 raw source exact Git blob; no new production C# source. All fail MC/frequency/seed, zero growth.",
+  "decision": "No promotion. CP43 distinct-day robust selection preregistered separately. Preserve all protected branches, main, VPS and LIVE."
+}
