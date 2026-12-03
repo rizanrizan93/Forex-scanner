@@ -1,0 +1,37 @@
+{
+  "status": "ACTUAL_CP39_FAST10_2023_PAIRED_TERMINAL",
+  "parent": "75f23f5b80f42c751fd0f26fe8f318ea0c159d8a",
+  "runtime": 15734422141,
+  "year": 2023,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 2777424.292831335,
+      "dd": 40.74038250235268,
+      "mc": 45.163310759100476,
+      "margin": 19.26781560132176,
+      "baskets": 116,
+      "fills": 969,
+      "raw": "c764fd66069bf6e2ee8dd56c911f34dbb19360c774a71ec7c51968e0b4d66ae9",
+      "gate": "740ceb895610e95885d3ba1177a6a20ed5a635f2b9542019e0614c43491b256b",
+      "ledger_residual": -3.166496753692627e-8
+    },
+    {
+      "cost": 2,
+      "balance": 2628914.4334953837,
+      "dd": 39.36203717355421,
+      "mc": 41.84391444290082,
+      "margin": 19.105251141962825,
+      "baskets": 116,
+      "fills": 913,
+      "raw": "be21d0f768c883022b9d73f1817e2dcf7aa123e4b2994ef94a54277ebe7c1e10",
+      "gate": "5e0ed11bcd67df5649aa44cd9774a0c1391ad5d2b264fb371d1679eaa6ba9708",
+      "ledger_residual": 2.514570951461792e-8
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "mc_paths": 32000,
+  "decision": "FAST10 improves both balances and MC over FAST15 and STATIC08 in stress 2023. Frequency fails; retain all prereg arms, no adaptive selection based on one year. FAST15_RESERVE running in current session."
+}
