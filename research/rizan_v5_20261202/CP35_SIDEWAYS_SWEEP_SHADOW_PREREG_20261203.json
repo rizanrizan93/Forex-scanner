@@ -1,0 +1,38 @@
+{
+  "status": "PREREGISTERED_CP35_SIDEWAYS_SWEEP_SHADOW",
+  "parent": "585e3ebad649d49b1e6d9a4639974a7f7c2e29e0",
+  "reason": "Previous M15/M30 trend-aligned sweep/reclaim and H1/H4 trend breakout fail temporal validation. Distinct higher timeframe neutral-regime liquidity sweep/reclaim, not date-targeted optimization.",
+  "symbols": [
+    "XAUUSD",
+    "EURUSD",
+    "BTCUSD"
+  ],
+  "timeframes": [
+    60,
+    240
+  ],
+  "lookback": [
+    12,
+    24
+  ],
+  "stop_atr": [
+    1.5,
+    2.5
+  ],
+  "target_R": [
+    2,
+    3
+  ],
+  "holding_hours": [
+    24,
+    72
+  ],
+  "costs": [
+    1,
+    2
+  ],
+  "configs": 96,
+  "signal": "Same complete-bar causal aggregation and HTF EMA20/80 with HTF ATR14; neutral regime abs(EMA20-EMA80)<=0.5*HTF ATR. BUY if signal low sweeps prior channel low, close reclaims it, bullish body. SELL analogous, bearish body. Exclude any simultaneous dual signal. Preserve exact next-minute entry and canonical XAU macro direction flags. Same stop-first, gaps, costs, calendar and nonoverlap as CP33F.",
+  "validation": "Train 2019–2021, validation 2022–2023, later 2024–2026-11-13. Require both costs positive expectancy PF>=1.15 train and >=1.10 validation/later, min 108/72/72 closed trades, no cross-split trade credit. Physical signal prefix at 2022-01-01. All 96 reported; rank by worst-cost training mean R only; if none pass, reject all. Reused data not independent OOS. No native portfolio, MC, execution or full-wallet claims.",
+  "protected": "Frozen V1/V4/R3/CP17/main/VPS/LIVE"
+}
