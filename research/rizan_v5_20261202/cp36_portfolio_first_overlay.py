@@ -10,16 +10,16 @@ FIXTURE=r'''
 int cp36Checks=checks;
 foreach(string cp36Mode in new[]{"PORTFOLIO10","ACCEL10","ACCEL10_FAST"}){
  double prev=.10;
- foreach(string symbol in new[]{"XAUUSD","EURUSD","BTCUSD"}){
+ foreach(string cp36Symbol in new[]{"XAUUSD","EURUSD","BTCUSD"}){
   prev=.10;
   for(int i=0;i<10000;i++){
    double dd=i/10000d,e=10000*(1-dd);
-   double cap=CP33EExposure.Cap(cp36Mode,symbol,10000,dd,e);
+   double cap=CP33EExposure.Cap(cp36Mode,cp36Symbol,10000,dd,e);
    Check(cap>=.04&&cap<=.10&&cap<=prev+1e-12,"CP36 bounded monotone");
-   Check(Math.Abs(cap-CP33EExposure.Cap(cp36Mode,symbol,10000,0,e))<1e-12,"CP36 mark parity");
+   Check(Math.Abs(cap-CP33EExposure.Cap(cp36Mode,cp36Symbol,10000,0,e))<1e-12,"CP36 mark parity");
    prev=cap;
   }
-  Check(CP33EExposure.Cap(cp36Mode,symbol,10000,0,double.NaN)==0,"CP36 invalid");
+  Check(CP33EExposure.Cap(cp36Mode,cp36Symbol,10000,0,double.NaN)==0,"CP36 invalid");
  }
  Check(CP33EExposure.Cap(cp36Mode,"XAUUSD",10000,0,10000)==.10,"CP36 full budget at peak");
 }
@@ -33,13 +33,13 @@ for(int i=0;i<20000;i++){
  var req=new GrowthCapacityInput("XAUUSD",100,1,100,1,10,.1,.2,sr,25);
  foreach(string arm in new[]{"PORTFOLIO10","ACCEL10","ACCEL10_FAST"}){
   double cap=CP33EExposure.Cap(arm,"XAUUSD",rs.Peak,rs.Drawdown,a.Equity);
-  var cfg=cp36Cfg with{SymbolStressCap=cap};double u=GrowthEnvelope.Size(cfg,a,rs,req);
+  var cp36LocalCfg=cp36Cfg with{SymbolStressCap=cap};double u=GrowthEnvelope.Size(cp36LocalCfg,a,rs,req);
   Check(u>=0&&u<=GrowthEnvelope.Size(cp36Cfg,a,rs,req),"CP36 no portfolio loosening");
   if(u>0){
    double scale=GrowthEnvelope.Scale(rs.Drawdown),capital=Math.Min(a.Balance,a.Equity-u*req.EntryCostPerUnit);
-   Check((a.OpenRisk+a.ReservedRisk+u*req.RiskPerUnit)*cfg.Stress<=capital*.10*scale+1e-8,"CP36 portfolio unchanged");
+   Check((a.OpenRisk+a.ReservedRisk+u*req.RiskPerUnit)*cp36LocalCfg.Stress<=capital*.10*scale+1e-8,"CP36 portfolio unchanged");
    Check(a.Margin+a.ReservedMargin+u*req.MarginPerUnit<=capital*.50*scale+1e-8,"CP36 margin unchanged");
-   Check((req.SymbolOpenRisk+u*req.RiskPerUnit)*cfg.Stress<=capital*cap*scale+1e-8,"CP36 symbol unchanged");
+   Check((req.SymbolOpenRisk+u*req.RiskPerUnit)*cp36LocalCfg.Stress<=capital*cap*scale+1e-8,"CP36 cp36Symbol unchanged");
   }
  }
 }
