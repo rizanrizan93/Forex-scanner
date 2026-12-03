@@ -1,0 +1,20 @@
+{
+  "status": "ACTUAL_2021_CONTROL_B2_ARCHIVE_RAW_HASH_MISMATCH_ACTIVE_ARMS_BLOCKED",
+  "prereg": "ab6f6a4b82cab1da095c36b5a48e58e88a3c96a3",
+  "runtime": 15679895239,
+  "exit": 0,
+  "audit_exit": 1,
+  "actual_sha": "bb54f3766c5886ac950449a87b14fdcb29b3bbc0e7b6acd9312340aa82035d7a",
+  "expected_cp31_sha": "cfa8412a0979ad070d6ef8eb5a6151857b01bc3afcbf6a723924abd8674de036",
+  "balance": 1758103.5277506397,
+  "dd": 20.381479988240486,
+  "margin": 26.71663604517718,
+  "baskets": 144,
+  "orders": 969,
+  "cutoff": "2021-12-31T21:59:00Z",
+  "input_hashes_all_exact": true,
+  "summary_exact_cp31": true,
+  "old_cp31_raw_unavailable": "Named CP23_CP32 ZIP absent locally; library listing/search did not locate it. Cannot establish why compressed raw differs or claim original CP31 receipt parity.",
+  "amendment": "Before any active factor run, independently run pinned original CP17 runtime artifact15585443711, gate enabled UNCAPPED40, same physical 2021 inputs and environment, both costs. New runtime CONTROL must match original CP17 fresh receipt byte-for-byte, and both fresh control financial summaries must equal archived CP31 2021 balance/DD/margin/baskets. Recalculate common MC from fresh original control series; do not reuse CP31 MC merely on aggregate summary. Preserve initial raw mismatch and original prereg; this is explicit additional reference protocol due to unavailable CP31 raw and different build, not a claim of archived byte parity. All active arm definitions and numeric promotion gates unchanged. If exact independent parity fails, no active arms. No strategy, risk, or frozen changes.",
+  "protected": "Research only."
+}
