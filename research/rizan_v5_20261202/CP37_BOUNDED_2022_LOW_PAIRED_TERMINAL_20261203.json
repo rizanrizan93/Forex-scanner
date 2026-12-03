@@ -1,0 +1,47 @@
+{
+  "status": "ACTUAL_CP37_BOUNDED_2022_LOW_PAIRED_TERMINAL",
+  "parent": "b88aa0689a0633cd9b94b7401b1c911248db26db",
+  "runtime": 15726111056,
+  "year": 2022,
+  "initial": 1000000,
+  "base_balance": [
+    5623476.946398813,
+    4825349.253006656
+  ],
+  "base_baskets": [
+    131,
+    131
+  ],
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 5311247.986991712,
+      "dd": 30.56123338423513,
+      "mc": 46.386152046429224,
+      "margin": 41.43687292028122,
+      "baskets": 187,
+      "fills": 2223,
+      "raw": "d91eb4c9d046f833d7de7257a8f33cd10eb10cc22b568b220b489b5ec8aae95b",
+      "gate": "d919151d66b86efe03f054657f18c741f6597cdd74915f38e7710cdc798b1e79",
+      "trace_fills": 93
+    },
+    {
+      "cost": 2,
+      "balance": 4059296.870942455,
+      "dd": 31.37000167329595,
+      "mc": 49.059379098012165,
+      "margin": 41.3162881654241,
+      "baskets": 187,
+      "fills": 1940,
+      "raw": "fa344bb7edbc678919932f92e324cb618aa9745ba0f812d669a40ce6f9ef7a2d",
+      "gate": "907a31b5dc5866761ec99292f0688052f29d2c245d1add3c7bcc18693ecbf017",
+      "trace_fills": 70
+    }
+  ],
+  "all_exit_zero": true,
+  "control_raw_gate_parity": true,
+  "ledger_reconciled": true,
+  "trace_contracts_match": true,
+  "mc_paths": 32000,
+  "decision": "Risk/frequency pass both; both balances below STATIC08. All 2020–23 paired LOW interaction diagnostics complete. 2023 improves both, 2020–22 regresses both. Full B2 running, no promotion."
+}
