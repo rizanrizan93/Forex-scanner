@@ -1,0 +1,35 @@
+{
+  "status": "PREREGISTERED_NOT_EXECUTED",
+  "parent": "35b1d2c0d2c3f27486644d546622ba3e7b932397",
+  "purpose": "User requested paired prospective bootstrap STATIC08 and UNCAPPED40 against CP40 FAST10, before broader Phase A redesign.",
+  "controls": {
+    "initial_usd": 100,
+    "cutoff": "2026-11-13T03:00:00Z",
+    "start": "2012-01-01",
+    "continuous_wallet": true,
+    "nominal_leverage": 200,
+    "cost_multipliers": [
+      1,
+      2
+    ],
+    "seed": "Exact CP40 prospective seven-family/three-contract/four-risk registry84, same generated seed tape and D1 gate; no historical masks; equity>=5000 plus causal D1_756 eligibility as implemented; same Seed protection/authority and no artificial position count cap.",
+    "inputs": "Restore exact canonical M1 archive SHA256 7cdeca844f59b5b3df5ea79eef4fcb434f81c5d659f25879f3863ae52de73854 and CP40 evidence archive SHA256 36ae0fa8ac3eb845740f692ecb9762e35c6359f67bac821b76c085ea8163355e. Verify all manifests; no synthetic substitute."
+  },
+  "arms": [
+    "UNCAPPED40 prospective fixed growth configuration B1/B2",
+    "STATIC08+MARGIN40 prospective fixed growth configuration B1/B2",
+    "CP40 FAST10 fixed B1/B2 archived controls; reproduce when inputs restored"
+  ],
+  "method": "Use common CP40 native runtime or isolated opt-in overlay after checking mode guards; preserve original growth-specific configuration, hold all seed behavior constant; disabled-mode parity against original frozen references plus CP40 seed parity before comparison. Confirm seed order, basket, equity and handoff parity across arms, measure actual growth admissions. If none reaches handoff, report bootstrap failure and no growth comparison. If any seed divergence, investigate before attribution. No retrospective optimization. Adaptive selector comparison separate.",
+  "validation": {
+    "floating_dd": "<60%",
+    "mc_p95": "<60% both costs",
+    "margin": "<=50%",
+    "basket_frequency": ">=15/month total and growth separately",
+    "mc": "16000 sampled-equity paths per distinct economic outcome, duplicate series not new independent evidence; market-path MC separate",
+    "prefix": "physical data prefixes and strict settled-before-decision choices; no independent OOS claim from reused history",
+    "audit": "ledger, order counts, minimum lot denials, handoff, actual growth admissions; stop if input mismatch"
+  },
+  "blocker": "Current chat runtime /mnt/data empty, dotnet unavailable, canonical archive not found in Library search; new financial runs and build not performed. Recover pinned self-contained runtime and exact source inputs first.",
+  "protection": "No promotion, no change to main/frozen V1/V4/R3/STATIC08/CP17/VPS/LIVE. This is protocol only, not a financial result."
+}
