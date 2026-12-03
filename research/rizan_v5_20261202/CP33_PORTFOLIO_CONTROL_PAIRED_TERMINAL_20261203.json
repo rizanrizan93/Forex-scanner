@@ -1,0 +1,37 @@
+{
+  "status": "ACTUAL_PAIRED_PORTFOLIO_CONTROL_EXACT_CP18_RAW_PARITY",
+  "prereg": "136ab4423c33102e331a72f87fcd0db0508d3911",
+  "build": "fa5cb6e5591617e30649eebd2ed874ea281ccada",
+  "runtime": 15677703291,
+  "runner": "2e8a6be4e0373ffb736967f7f99115bb241bacd6",
+  "auditor": "4dda50e7ebe3014d6f1bad4f47bd3b3403cf481e",
+  "runner_sha256": "8db08bd4486f7ba64350ef48576c00a6cdf4da72682ffc501b9b8c735ae822a1",
+  "auditor_sha256": "4733336eb8232752e0b79d4c1681a654977c5b23929e72efc5b78826ea101092",
+  "period": "Physical 2020 isolated $1m, CP17 UNCAPPED40",
+  "results": [
+    {
+      "cost": 1,
+      "balance": 3581944.436556404,
+      "dd": 22.56811217979446,
+      "margin": 43.45964237982372,
+      "baskets": 168,
+      "mc_worst_reused": 33.225959953975234,
+      "receipt_sha256": "9c71799579a926bca56410cf59fb1c372f798a9c9300874d33cabe63fb7868e9",
+      "ledger_residual": 2.1886080503463745e-8
+    },
+    {
+      "cost": 2,
+      "balance": 3021520.1634823494,
+      "dd": 23.481797202699507,
+      "margin": 42.88774893456403,
+      "baskets": 169,
+      "mc_worst_reused": 35.22699849949471,
+      "receipt_sha256": "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1",
+      "ledger_residual": 0
+    }
+  ],
+  "both_exit_zero": true,
+  "both_raw_byte_equal": true,
+  "new_mc_paths": 0,
+  "decision": "Unlock 6 preregistered portfolio active arms. Prior seed/preflight/symbol decision records verified in GitHub, their raw archives not re-materialized in this turn; all 10 full parity receipts locally hash-verified. Preserve original caps and no promotion."
+}
