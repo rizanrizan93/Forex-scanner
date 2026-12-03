@@ -1,0 +1,50 @@
+{
+  "status": "ACTUAL_DYNAMIC_SYMBOL_FOUR_STATIC_CONTROL_PARITY_PASS",
+  "prereg": "61f902bcdec1b8a1805ac79807b28ff288533094",
+  "build": "d50520a7e2b66807bebf51fbc1b242898f5a2c31",
+  "runtime": 15679895239,
+  "period": "Physical 2020 isolated $1m",
+  "rows": [
+    [
+      "CONTROL",
+      1,
+      3581944.436556404,
+      "9c71799579a926bca56410cf59fb1c372f798a9c9300874d33cabe63fb7868e9",
+      "fd8088ca3e79b66cc24281e65a1218f2dd0b66afd8c286e28777d9de72a7d15a"
+    ],
+    [
+      "CONTROL",
+      2,
+      3021520.1634823494,
+      "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1",
+      "bd9c5056cf814b68bb88e5058e5a143dc1b13dd07ed120deb6edfb8ade5613aa"
+    ],
+    [
+      "STATIC08",
+      1,
+      5311797.265570348,
+      "980ad0e4f3379a43a90bf8d49d7f623af5233011fd20d9c5418464718f4b4eaa",
+      "c342009586b4efd3ae63c797cb1bacb2a9d757d6cada35149d8eb355fa89a7ea"
+    ],
+    [
+      "STATIC08",
+      2,
+      4473498.54083646,
+      "6951f03f687a35a497493574c01cf556b4502126a7a5012be2f24a435099e9c7",
+      "b091c82dec00d9f7c96c6dd64261ed5bf4dadb8a5684941140bbd4e1bd7a7907"
+    ]
+  ],
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "receipt_sha256",
+    "audit_sha256"
+  ],
+  "all_exit_zero": true,
+  "control_raw_byte_equal": true,
+  "static08_committed_hash_equal": true,
+  "static08_prior_raw_local": false,
+  "new_mc_paths": 0,
+  "decision": "All four control receipts match references, static08 verified against pinned committed raw hashes, no claim of comparing to unavailable prior local raw file. Activate preregistered DYN_EARLY/LATE pairs. No new MC for identical equity."
+}
