@@ -1,0 +1,29 @@
+{
+  "status": "ACTUAL_CP34B_INTEGRATED_NATIVE_SIGNAL_TAPE_PARITY_PASS",
+  "parent": "184e5c1c82e929ef4a42c2946dcea0526ec2a6d5",
+  "runtime": 15695882182,
+  "rows": [
+    {
+      "year": 2021,
+      "raw": 473,
+      "added": 340,
+      "collision": 2,
+      "calendar": 131,
+      "unavailable": 0,
+      "max_relative_stop_error": 0,
+      "raw_export_sha256": "65363a988210ed94ac0c1f936078654f87ab75f6586ea672b94ce3a1a6a44ac7"
+    },
+    {
+      "year": 2023,
+      "raw": 759,
+      "added": 544,
+      "collision": 4,
+      "calendar": 211,
+      "unavailable": 0,
+      "max_relative_stop_error": 0,
+      "raw_export_sha256": "d06b0e70dd02ec56c0642c1090ea6c93281cf43ec12907372e087e0279c6ca9e"
+    }
+  ],
+  "all_metadata_exact": true,
+  "classification": "Actual integrated C# engine BTC export from physically bounded M1, compared with frozen Python signal metadata. Added count includes warm-up history and is not accepted baskets. Both cost financial active arms started in session only after these checks. No promotion."
+}
