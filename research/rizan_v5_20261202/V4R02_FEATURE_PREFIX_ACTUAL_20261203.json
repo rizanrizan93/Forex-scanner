@@ -1,0 +1,37 @@
+{
+  "status": "ACTUAL_NATIVE_V4R02_PHYSICAL_FEATURE_PREFIX_PASS",
+  "prereg": "bc93a5f9f3aa80a8db744cd472214f952986dbeb",
+  "build": "04edcfabcc393e4eabfcc823825841df3e909698",
+  "runtime_artifact": 15670236708,
+  "cutoff_exclusive": "2020-07-01T00:00:00Z",
+  "native_export_exit": [
+    0,
+    0
+  ],
+  "rows": {
+    "XAU": 882315,
+    "EUR": 930565,
+    "BTC": 787680
+  },
+  "input_hashes": {
+    "XAU": "bab4e8f9183dee59290f07de34ff3a4c12b973166867c96d5207e762d0f7865a",
+    "EUR": "79e1edce157bfdf104117836ed7c16a029277eff7fd8d3e487f79d3640f26497",
+    "BTC": "c1af7fdf6ec49eacd2339de3fc4a7ae63fc002b88854c462e3ae1c70883186fe"
+  },
+  "full_counts": [
+    874,
+    878,
+    670
+  ],
+  "prefix_exact_counts": [
+    717,
+    720,
+    486
+  ],
+  "last_available": "2020-06-30T00:00:00Z",
+  "full_feature_sha256": "1c91b5f162f5bd2ef7d888ef749c65770b162c4ecd281ace995e136e313f2ab7",
+  "prefix_feature_sha256": "c9192f076634237feea9ee98f14a8892e26a2c54b1d417b6b15c072a0f019529",
+  "audit_sha256": "614f272eaa28afaddac57c08176eb407708c6e681bb1b2989a5119ed2b0773e3",
+  "runner_sha256": "2c1f7cccee80253d9b509b21b086a7d8350e796b1a25f4460e246c107b52414d",
+  "classification": "Actual strict physical input prefix at one date; all features available before cutoff exactly identical. Terminal partial day excluded. Not financial order prefix or independent OOS, no new PnL/MC. Paired CONTROL parity required before active arms."
+}
