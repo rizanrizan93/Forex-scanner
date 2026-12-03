@@ -1,0 +1,39 @@
+{
+  "status": "ACTUAL_CP34C_2025_LOW_PAIRED_TERMINAL",
+  "parent": "9f41d849938397162627d8a0e5d0f3828924af1e",
+  "runtime": 15699054777,
+  "year": 2025,
+  "initial": 1000000,
+  "cap": 0.005,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 3512055.956412765,
+      "dd": 32.538021387954515,
+      "mc": 46.03323852026027,
+      "margin": 20.23986022225422,
+      "baskets": 214,
+      "fills": 1079,
+      "raw": "1a0ef9545c9ba836efd3183fa209662e7162a15be8eb336298040548df6db172",
+      "gate": "09577e038ee3ec6c5e6e90021e73dc78d5799e0e441f8aeef729695b32d1335e",
+      "trace_fills": 61
+    },
+    {
+      "cost": 2,
+      "balance": 2823681.0614160607,
+      "dd": 33.17870469572536,
+      "mc": 49.30306168326163,
+      "margin": 19.329225158416758,
+      "baskets": 214,
+      "fills": 978,
+      "raw": "c37245c27df974533ff5e59c0365121eef6bc27a05f0f635d670486f735d6599",
+      "gate": "d21126039ac1eb6378d45922f82ddb359e13f80b8d2719e044ccb058f0aae304",
+      "trace_fills": 59
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "all_trace_contracts_match": true,
+  "mc_paths": 32000,
+  "decision": "LOW beats CP34B OFF and BASE balances at both costs in 2025, all risk/frequency pass. 2023 frequency and cost2 growth regress; no promotion, no date-based selector. Continue predeclared other temporal windows and causal incumbent priority/selector before full continuous replay."
+}
