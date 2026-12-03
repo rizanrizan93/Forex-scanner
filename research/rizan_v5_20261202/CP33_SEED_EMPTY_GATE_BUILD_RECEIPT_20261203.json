@@ -1,0 +1,18 @@
+{
+  "status": "ACTUAL_CP33_SEED_EMPTY_GATE_COMPAT_BUILD_PASS",
+  "parent": "2b8c726c1906996a69aec302473c59977de72a12",
+  "source": "16aca2fee2ca6d5af453b564ac68b1127519a440",
+  "build": "34f6d307e9cb192d9c52f6b3a5a18173918a0461",
+  "run": 47008281974,
+  "job": 143919175173,
+  "artifact": 15672393268,
+  "bytes": 33782943,
+  "zip_sha256": "d3fb9fff95669bf2f5747bb98594bd52fdfb486c28a1099da0525bc8c7f933ec",
+  "manifest_verified": 187,
+  "fixtures": {
+    "first_factor_assertions": 60004,
+    "physical_cutoff_assertions": 20002,
+    "legacy": "PASS"
+  },
+  "limits": "Build and fixtures only. Narrow empty handoff constructor compatibility; actual control economic prefix equality required. No new financial result yet."
+}
