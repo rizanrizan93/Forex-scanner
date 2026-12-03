@@ -1,0 +1,113 @@
+{
+  "status": "ACTUAL_CP33C_TEMPORAL_2021_PAIRED_TERMINAL_NO_PROMOTION",
+  "prereg": "ab6f6a4b82cab1da095c36b5a48e58e88a3c96a3",
+  "parity_amendment": "82f06062951023e2c06fa9bdc6bbd726a9402afb",
+  "control": "3330382f9a850e5cca6f0d52657b8b7ee9567910",
+  "runtime": 15679895239,
+  "period": "2021 physical cutoff 2022-01-01, isolated $1m, no Seed/addon; previously researched historical data",
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "dd",
+    "margin",
+    "mc_worst",
+    "baskets",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      "CONTROL",
+      1,
+      1981279.7127854524,
+      20.51080465812549,
+      26.475815013103176,
+      33.4280585011041,
+      145,
+      "a7367ec4a77878e8f4caa8462bb931f9ab1fa6b16a5d3af8a1849d655c59d95e"
+    ],
+    [
+      "CONTROL",
+      2,
+      1758103.5277506397,
+      20.381479988240486,
+      26.71663604517718,
+      35.37574441861303,
+      144,
+      "bb54f3766c5886ac950449a87b14fdcb29b3bbc0e7b6acd9312340aa82035d7a"
+    ],
+    [
+      "STATIC08",
+      1,
+      2379836.1545596896,
+      26.31995886206958,
+      38.181605379667694,
+      52.21872370889411,
+      140,
+      "3e27d2d50d9df73d957d0c485a0703c8becb58f93fda75acfe13b40b32124bde"
+    ],
+    [
+      "STATIC08",
+      2,
+      2039914.6171568667,
+      29.051101252477817,
+      38.59654575846393,
+      54.09993262218433,
+      138,
+      "d134ec4b8d54260664b08df007274732b7614408b8ec2e2c350f610d1f86d0b1"
+    ],
+    [
+      "DYN_EARLY",
+      1,
+      2023730.6633285282,
+      24.22521314758744,
+      31.80849669441885,
+      48.44793992287584,
+      143,
+      "dccca4ab1c906c37dba70bda43c47dee163ae8ce15bd223fe4394aecff7b3bde"
+    ],
+    [
+      "DYN_EARLY",
+      2,
+      1650247.064366931,
+      25.713186478437322,
+      27.544764328747522,
+      52.10560543548208,
+      142,
+      "17a313f31b468426d2ca5c498b48e52b7f0e0d77f509ee8df69334c8edf0887d"
+    ],
+    [
+      "DYN_LATE",
+      1,
+      2188903.9387619793,
+      25.982026094169335,
+      33.8356816026676,
+      50.55262843225369,
+      143,
+      "66115bebc7201e570e54b8b4725f648686edb9b031339d1c1a6c396ab21a46a0"
+    ],
+    [
+      "DYN_LATE",
+      2,
+      1959270.32324881,
+      27.69935646833717,
+      35.81656878476776,
+      52.56853948722241,
+      142,
+      "244276fb5c436f642e696998e45425ce770609255fad195607179c5125a80330"
+    ]
+  ],
+  "native_terminal_cases": 10,
+  "unique_equity_mc_evaluations": 128000,
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "zero_errors_deposits_open_unresolved": true,
+  "paired_result_sha256": "edd8ebfefeefaac1fee95574c6f27b6b3fbdfac8385d8f9e1df2484931cfea5c",
+  "archive": {
+    "name": "RIZAN_CP33C_TEMPORAL_2021_EVIDENCE_20261203.zip",
+    "bytes": 7434457,
+    "sha256": "65854b987874022edba37f9fd2a89fb61ffad6cabb6e59f267ef52221d1e86d5",
+    "verified_entries": 124
+  },
+  "decision": "STATIC08 improves both costs in 2020 and 2021; DYN_LATE improves both costs but less, EARLY B2 underperforms. All fail growth frequency, no promotion. Historical 2021 fixed reference is not independent OOS. New parity against fresh pinned CP17 exact, not original CP31 raw; old archive unavailable. Same CP31 summary and freshly calculated MC. Next separate 2022 temporal fixed reference; preserve hard gates."
+}
