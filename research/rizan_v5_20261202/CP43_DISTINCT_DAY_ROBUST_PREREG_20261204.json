@@ -1,0 +1,12 @@
+{
+  "status": "CP43_PREREGISTERED_BEFORE_OUTCOMES",
+  "parent": "409a13353927f3ea43eae40095ad18d99cff4236",
+  "motivation": "CP42 native/shadow sign agreement nearly exact conditional on filled trades, negative realized shadow edge; rolling32 overlapping trials did not transfer. Preserve CP42 failed evidence.",
+  "families": "Reuse exact CP42 five families and 3 contracts, no price-signal or exit changes.",
+  "selection": "First cost2-affordable candidate per UTC day per symbol/family/contract, fixed risk index0 (2%) and same conservative $100 feasibility estimate, with native sizing and 6% cap unchanged. Shadow both costs; hold events until available strictly before decision. First eligible candidate/day is registered even if not admitted. Maintain last96 distinct-day settled outcomes, min32; score = mean(long) - standard deviation(long)/sqrt(n) (heuristic not independent statistical confidence interval); require score>0.025 AND mean(last32)>0.025. Tie deterministic by family/contract/side. No date targeting, no future data. One candidate per symbol/time. This is a predeclared robustness challenger, not parameter search.",
+  "arms": [
+    "ROBUST_NEW only new robust signals",
+    "ROBUST_BLEND union CP40 with new robust; CP40 priority at exact symbol/time collision"
+  ],
+  "validation": "Exact canonical M1, pinned CP40 native, unchanged STATIC08 Growth, both costs 1x/2x $100 continuous, native and MC; source physical prefix using separate files, native prefix if time allows; actual gate/frequency metrics. Reused historical data not independent OOS. No promotion unless actual hard gates; all protected refs unchanged."
+}
