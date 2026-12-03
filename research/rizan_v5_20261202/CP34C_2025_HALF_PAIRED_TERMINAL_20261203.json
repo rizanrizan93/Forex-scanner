@@ -1,0 +1,39 @@
+{
+  "status": "ACTUAL_CP34C_2025_HALF_PAIRED_TERMINAL",
+  "parent": "8d37c8a62a0d2116e4b19ba5065a8f0b1fc6527b",
+  "runtime": 15699054777,
+  "year": 2025,
+  "initial": 1000000,
+  "cap": 0.0125,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 2954537.137834545,
+      "dd": 33.423433477983814,
+      "mc": 49.030837230160955,
+      "margin": 20.190778038302007,
+      "baskets": 214,
+      "fills": 985,
+      "raw": "b6050debc6dd01b23670a3fa7ffed50e99d6fb04c770c8af0e69d0acf08fb6da",
+      "gate": "0ad339cbaaa42938eb1007476d4dafdb44d19fafb476981abe6d9c9868e98acf",
+      "trace_fills": 60
+    },
+    {
+      "cost": 2,
+      "balance": 2256681.688695868,
+      "dd": 34.11440953578991,
+      "mc": 52.72085436075082,
+      "margin": 21.021342788498306,
+      "baskets": 212,
+      "fills": 875,
+      "raw": "756e92e041934adf28001b0410fcc59991e3c665f434600c84339b6f67dd315e",
+      "gate": "a1c5c2199f1fe39364717fc7bdb06a82407715e4857d396a3ffe0ace79b1220a",
+      "trace_fills": 59
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "all_trace_contracts_match": true,
+  "mc_paths": 32000,
+  "decision": "Both numeric risk and frequency pass; improves CP34B active BASE both costs but still below CP34B OFF both costs. 2023 frequency fails; no promotion. LOW pair pending."
+}
