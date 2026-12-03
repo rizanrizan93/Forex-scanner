@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_CP36_2020_ALL_THREE_ACTIVE_PAIRED_TERMINALS",
+  "parent": "e17ccedb78ef4850134b20119adccb8e8a578501",
+  "runtime": 15703360237,
+  "year": 2020,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 5363178.708456775,
+      "dd": 28.95627740241604,
+      "mc": 39.367512929720746,
+      "margin": 35.760021484781426,
+      "baskets": 168,
+      "orders": 1926,
+      "fills": 1915,
+      "raw": "2f3b7991174fec58166cc81516c9a364821c45a955875109f59805a9a9f5722d"
+    },
+    {
+      "cost": 2,
+      "balance": 3731738.1419505696,
+      "dd": 31.013957709723133,
+      "mc": 40.37992453392035,
+      "margin": 35.46153011223167,
+      "baskets": 166,
+      "orders": 1520,
+      "fills": 1502,
+      "raw": "e0d536ef00dcb31a1922f9eabb24792c8872a47f4ae13e3f02ba51253"
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "no_unresolved": true,
+  "mc_paths": 32000,
+  "decision": "ACCEL10_FAST risk pass and uplift against XAU adaptive but both frequency fail. All six 2020 active terminal. 2023 STATIC08 parity pair launched during session, no selection based on 2020 only. No promotion."
+}
