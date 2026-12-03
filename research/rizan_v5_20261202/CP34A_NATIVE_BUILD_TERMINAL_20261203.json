@@ -1,0 +1,22 @@
+{
+  "status": "ACTUAL_CP34A_NATIVE_BUILD_FIXTURE_PASS_NO_FINANCIAL_REPLAY",
+  "parent": "d080d1e51c089a009d8bfeadf2e5d28d50b97557",
+  "prereg": "9ae626a3368641d0f9eda8610238ecb5fdc23e35",
+  "source": "5c9fd2e677399092b4795ee3b73f675f4872a864",
+  "workflow": "c20f9a7de61818ad719573c65ebe5b1dbaa9db2b",
+  "run": 47049692871,
+  "job": 144058197371,
+  "artifact": {
+    "id": 15692760788,
+    "bytes": 33785227,
+    "sha256": "bab90a9b92e0deaaa0a33ec44bbf4c2184f81e9112837891ba7f2f105f6dcbe4",
+    "local_archive_hash_exact": true,
+    "manifest_verified_entries": 187,
+    "expires_utc": "2026-12-10T06:24:12Z"
+  },
+  "assertions": {
+    "new_headroom": 52490,
+    "previous_cp33e": 200031
+  },
+  "decision": "Actual isolated C# compile and fixtures pass. Headroom flag disabled by default; original gates preserved, no evidence yet of financial parity or improved return. Complete CP33E 2025 four new-runtime parity and active arms, then CP34A disabled-mode parity and preregistered active arms. No LIVE changes."
+}
