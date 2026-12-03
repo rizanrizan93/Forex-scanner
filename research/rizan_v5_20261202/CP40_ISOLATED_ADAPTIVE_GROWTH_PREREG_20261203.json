@@ -1,0 +1,19 @@
+{
+  "status": "PREREGISTERED_CP40_ISOLATED_ADAPTIVE_GROWTH_FOLLOWUP",
+  "parent": "c3dd6f7cdf2d92a8d4a3c6e4afd6aab4d424a634",
+  "basis": "Full prospective seed does not graduate at either cost, so actual growth brain admissions zero. Evaluate FAST10 + pinned adaptive brain on same physically bounded $1m CP39 growth windows to measure actual growth execution separately, not a substitute for full $100 result.",
+  "windows": [
+    2020,
+    2023
+  ],
+  "costs": [
+    1,
+    2
+  ],
+  "arms": [
+    "FAST10_OFF",
+    "FAST10_ADAPTIVE"
+  ],
+  "policy": "No seed. Exact prior CP39 FAST10 reference raw/gate parity in CP40 runtime first. Existing CP40 FAST10, all original native signal/router, risk and margin rules. RESEARCH_GROWTH_BRAIN=1 nonretention, all other inputs fixed. Log prior closed evidence strict before decision day and actual admissions/scales, no calendar selection, no new parameter tuning. Actual 16000 MC each distinct economics; compare both costs, no annual chaining or promotion. Existing macro feed off, single-position shadow approximate evidence.",
+  "limits": "Does not address prospective Phase A. Reused periods, no independent OOS. Preserve all frozen refs and LIVE."
+}
