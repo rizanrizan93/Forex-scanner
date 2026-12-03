@@ -1,0 +1,54 @@
+{
+  "status": "ACTUAL_CP37_FULL_D2_ACCEL10_FAST_TERMINAL_MC_PASS_FREQUENCY_FAIL",
+  "parent": "2ffe12e371c0f0fa8f051a34e798b2011a856370",
+  "runtime": 15722202286,
+  "cost": 2,
+  "initial": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "balance": 686364913.584987,
+  "baseline": 952783682.1639642,
+  "uplift_pct": -27.96214645216071,
+  "dd": 39.46220272313049,
+  "margin": 48.648013416673415,
+  "baskets": 2808,
+  "fills": 121037,
+  "growth_baskets": 1002,
+  "overall_frequency": 15.687150837988828,
+  "growth_frequency": 12.072289156626505,
+  "mc_worst": 59.597402083353124,
+  "new_mc_paths": 16000,
+  "mc": {
+    "12": [
+      59.597402083353124,
+      184
+    ],
+    "24": [
+      57.39380081147504,
+      124
+    ],
+    "48": [
+      54.81331741270863,
+      56
+    ],
+    "96": [
+      52.053045374300744,
+      27
+    ]
+  },
+  "max_positions": 1769,
+  "max_gross_notional": 14116784355.34104,
+  "raw": "755a905bca3faf9937634bab375036c3c3d158c33bd71f3eac5926f2f988210f",
+  "gate": "e217f15716dda16e84a7e328bf29e4ebbc9ba6bd54c7157d5462f744ea232f22",
+  "ledger_residual": -0.0007134675979614258,
+  "seed_prefix_exact": true,
+  "handoff": "2019-06-20T07:15:00Z",
+  "all_exit_zero": true,
+  "gates": {
+    "dd": true,
+    "margin": true,
+    "overall_frequency": true,
+    "growth_frequency": false,
+    "mc": true
+  },
+  "decision": "D2 is only tested challenger passing all numerical risk gates in full B2, but growth frequency fails and balance regresses. All three stress challengers fail at least one mandatory gate. Do not promote; defer cost1 challengers rather than spend serial full runs on already disqualified variants. Original prereg paired matrix is incomplete, explicitly report this research resource decision. No new candidate full cost1 claim or LIVE changes."
+}
