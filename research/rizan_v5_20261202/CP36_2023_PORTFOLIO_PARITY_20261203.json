@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_CP36_2023_FOUR_CONTROL_PARITY_PASS",
+  "runtime": 15703360237,
+  "parent": "9f41780beb4056088c3fadc2053388cff5bb3491",
+  "year": 2023,
+  "controls": [
+    {
+      "mode": "STATIC08",
+      "cost": 1,
+      "raw_sha256": "856b9940b934d780cf6ccc0b4b8da7616fc6c639fd32e1016e93a82e40ed1c40",
+      "gate_sha256": "01fa1dff623a19bee83a1eb3889b348e7258ac90769639bf8706d24d2ac2c112"
+    },
+    {
+      "mode": "STATIC08",
+      "cost": 2,
+      "raw_sha256": "58eefc09c80dfd683e5ad5353321ccb5ba346a457cd3dee2b46781149d6757fb",
+      "gate_sha256": "0f62a74de03068b76306315eff574114eb87e0d64c7fbf44808c99425ea77807"
+    },
+    {
+      "mode": "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+      "cost": 1,
+      "raw_sha256": "1f0a2f1890039300cfffce79cb8a20857d388b29c3a48e84d72b714a65735104",
+      "gate_sha256": "f2e753b0314341553a40109d7249a0ce5dbf80860198718592d717d7d518a672"
+    },
+    {
+      "mode": "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+      "cost": 2,
+      "raw_sha256": "35597dedcf3fb4a8ca3c10f789cbeeef0c6b3513dc6cc15c159f6bba8d22e196",
+      "gate_sha256": "2ea993616e56c72c6bf4fefd89f401038939848c817fa4e8cc652fae4e32b573"
+    }
+  ],
+  "all_exit_zero": true,
+  "all_exact": true,
+  "new_MC_paths": 0,
+  "decision": "Predeclared active 2023 pairs permitted; no full replay or promotion."
+}
