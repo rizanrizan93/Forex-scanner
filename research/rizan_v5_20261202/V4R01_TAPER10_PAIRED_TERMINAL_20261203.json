@@ -1,0 +1,29 @@
+{
+  "status": "ACTUAL_V4R01_TAPER10_PAIRED_TERMINAL",
+  "prereg": "696620ce2fe760cf0e0ce3e7a274c4d0f3baa3e2",
+  "runtime_artifact": 15667528561,
+  "period": "2020 isolated $1m, both costs, V5 off",
+  "results": [
+    {
+      "cost": 1,
+      "balance": 4158645.7098259158,
+      "dd": 45.40965802674685,
+      "margin": 54.30191621467144,
+      "baskets": 171,
+      "mc_worst": 74.91763498303,
+      "receipt_sha256": "c83e629a94b231b189aaa2d71f0f4bf614fa0e6bc7ac7f808574162bb2dafce0"
+    },
+    {
+      "cost": 2,
+      "balance": 3039927.629391932,
+      "dd": 45.929331769566424,
+      "margin": 54.40328484910909,
+      "baskets": 166,
+      "mc_worst": 76.77318810595177,
+      "receipt_sha256": "8aaa7fa57c5775b260345947c75565a1f16e085fd51b96735d3421f33ca15082"
+    }
+  ],
+  "new_mc_paths": 32000,
+  "both_terminal": true,
+  "decision": "Reject standalone TAPER10. Both MC, margin and frequency fail. Complete TAPER15 unchanged. No full wallet or live claim."
+}
