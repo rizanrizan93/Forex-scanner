@@ -1,0 +1,35 @@
+{
+  "status": "STATIC08_DEMO_PORT_READINESS_BLOCKED_PROBE_AVAILABLE",
+  "parent": "b4890d1f303814b474d1b14912216061a9e92cf6",
+  "benchmark": {
+    "branch": "freeze/v5-static08-margin40-1729243897-20261203",
+    "commit": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+    "balance_B1": 1729243897.4872763,
+    "balance_B2": 952783682.1639642,
+    "mc_B2": 61.64539482644534,
+    "peak_positions_B1": 1911,
+    "max_gross_notional_B1": 14679471403.989475
+  },
+  "probe": {
+    "source": "6ecf1e3f3eaa2d6dd3e4d8652b388497b13a10ab",
+    "build": "fbc965886bd56692cdbe2f2851b2d4284f3e1292",
+    "artifact": 15584625608,
+    "algo_sha256": "f0a300498a46a9a15296b5bf9d18ee651fb5ca7053d5b25ebe16f8621fddf4f6",
+    "locally_reverified": true,
+    "classification": "DEMO only read-only metadata; refuses live; not a trading bot."
+  },
+  "blockers": [
+    "No complete prospective Phase A matching retrospective 10512 benchmark, no historical admission tape in production",
+    "Native V5ReplayGate is synchronous simulation, not verified real broker atomic reservation, async partial/unknown fills/reconnect, authoritative positions/pending orders",
+    "Broker min/step/max lot, tiers, stopout, commissions and capacity not certified for this account; no actual demo probe logs yet",
+    "Virtual ledger consolidation is not full economic parity for thousands of child fills; no arbitrary artificial cap or silently changed strategy",
+    "No paired MC/frequency qualification, independent OOS or real-tick execution"
+  ],
+  "demo_sequence": [
+    "Run read-only probe on isolated FP Markets DEMO, inspect redacted log",
+    "Port exact growth signal and sizing contracts with prospective seed, separate identity/labels/credentials from LIVE, hard demo-only and trade default OFF",
+    "Compile real cTrader SDK, dry-run order intent/ledger parity, verify reconnect and reject/partial-fill behavior",
+    "Controlled DEMO executions using actual broker constraints, no production recommendation before validation"
+  ],
+  "decision": "No trading .algo for STATIC08 released; do not substitute probe or simulator for it. No LIVE deployment, no VPS changes. Continue research branch."
+}
