@@ -1,0 +1,6 @@
+{
+  "status": "PREREGISTERED_CP37_BOUNDED_STATIC08_LOW_INTERACTION",
+  "parent": "a2b3749c43560f670861455df904a038b287ee85",
+  "scope": "Separate bounded diagnostic, not a substitute for full A parity and not a full challenger result. Stress 2023 isolated $1m, both costs; base STATIC08 margin40 with combined runtime OFF full mode, compare exact prior static08 raw/gate. Active STATIC08 + CP34B LOW .005, existing CP34C diagnostic tape merge order, trace active. Verify collisions between recovered raw tape and legacy compression tape; if collision, report as distinct from full CP37 late merge. All original risk/frequency gates retained. No post-result tuning. Run single bounded process alongside original full baseline only if memory permits; stop bounded attempt on OOM, do not change original full run. Audit ledger, 16k MC each active, seed not applicable.",
+  "decision": "This supplementary interaction diagnostic tests user-selected STATIC08 rather than prior XAU adaptive base. Full B/C/D still require exact corresponding full A control."
+}
