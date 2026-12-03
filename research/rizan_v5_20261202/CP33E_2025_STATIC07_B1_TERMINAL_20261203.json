@@ -1,0 +1,20 @@
+{
+  "status": "ACTUAL_2025_STATIC07_B1_NATIVE_TERMINAL",
+  "parent": "14ad71be921695ddabc19158eac5ee88cbc0d24f",
+  "runtime": 15686678053,
+  "year": 2025,
+  "initial": 1000000,
+  "cost": 1,
+  "balance": 4463267.869613346,
+  "dd": 35.3361513319521,
+  "mc": 48.05883822458147,
+  "margin": 30.93316032263518,
+  "baskets": 160,
+  "fills": 1330,
+  "ledger_residual": -3.725290298461914e-9,
+  "raw_sha256": "ed1a366b14001b0fa383dfd4dacb5cf8372f21d61dd47262fc82d7f231194d4a",
+  "gate_sha256": "d6e0aa8ed460c4a7535056d1130008d6a2ae7e97cd53e8ddf7c84a52ec45f0cf",
+  "mc_evaluations": 16000,
+  "exit_code": 0,
+  "decision": "B1 beats STATIC08 B1 in 2025, risk pass frequency fail. Do not promote on one cost. B2 and remaining prereg arms required. No full-wallet claim or live changes."
+}
