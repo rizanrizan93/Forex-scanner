@@ -1,0 +1,38 @@
+{
+  "status": "ACTUAL_CP39_FAST15_RESERVE_2023_PAIRED_TERMINAL",
+  "parent": "b89afb4a6505b195337a0c774a36052659e19f09",
+  "runtime": 15734422141,
+  "year": 2023,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 3310932.8850547876,
+      "dd": 38.79037730170346,
+      "mc": 45.334752435871394,
+      "margin": 19.75426353489261,
+      "baskets": 164,
+      "fills": 1140,
+      "raw": "ab8fb2d0e24c15d645fe0326e424f6117ea6e58bcf1ca91c8dfdf5b83085d106",
+      "gate": "0af46f03e8d316f62f256fff098fae9d78e20bacc0beb8e5d0b0ec862367783f",
+      "trace_fills": 51
+    },
+    {
+      "cost": 2,
+      "balance": 2148408.0089895176,
+      "dd": 44.3975664309252,
+      "mc": 48.80007453654594,
+      "margin": 21.31312178834177,
+      "baskets": 167,
+      "fills": 852,
+      "raw": "60baec6b8ef7300837f0194e4e460cd152465220ca1d601e004c970c8025461d",
+      "gate": "a03ef751f356f81e40725a2069edf57c26dc50023301e945ba08f65c9127d19d",
+      "trace_fills": 54
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "trace_contracts_match": true,
+  "mc_paths": 32000,
+  "decision": "Both risk gates pass; 164/167 baskets still below 180. B1 improves FAST15, B2 slightly below FAST15 but materially above STATIC08; combined alpha and reserve effect not isolated. STATIC_RESERVE running during session. No full or LIVE claim."
+}
