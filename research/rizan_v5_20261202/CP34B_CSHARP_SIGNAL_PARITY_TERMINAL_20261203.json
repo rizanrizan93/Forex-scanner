@@ -1,0 +1,49 @@
+{
+  "status": "ACTUAL_CP34B_CSHARP_SIGNAL_BUILD_FULL_AND_PHYSICAL_PREFIX_EXACT",
+  "parent": "85b369bda0d8463f00887c2984f444139e4bd3e1",
+  "prereg": "2be0b9c356135e1d57367752f3da160912d8b706",
+  "source": "cd2428ec1aeff95649133aba6e756e46ad1935d5",
+  "workflow": "85b369bda0d8463f00887c2984f444139e4bd3e1",
+  "run": 47056625694,
+  "job": 144081501381,
+  "artifact": {
+    "id": 15695790294,
+    "bytes": 33469377,
+    "sha256": "e7b42581e5cc8e8e098188c2fdcdb7fee8eb5c9176c9bebe8400625afb9a3a46",
+    "local_zip_hash_exact": true,
+    "manifest_verified": true,
+    "expires_utc": "2026-12-10T07:17:20Z"
+  },
+  "rows": [
+    {
+      "label": "full",
+      "h1_bars": 68955,
+      "signals": 1295,
+      "h1_sha256": "30331283a3a7182937929b840a00b35b42ecbdb9c278475a2e45a377720a2c61",
+      "python_and_csharp_csv_sha256": "abff15ebf1ecf7790895a43d52aa9f975adeb0e1b5102cb574299c45602abc8b",
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "max_relative_stop_error": 0
+    },
+    {
+      "label": "prefix",
+      "h1_bars": 26304,
+      "signals": 473,
+      "h1_sha256": "fdaa57767da9e63cf78c3019ef764d19acfc8366f250a10d81eb0ffe06a7e925",
+      "python_and_csharp_csv_sha256": "4108e8d019cf1c81843343004f1564fbd8eb816366818c76436a3de4d0bc1daf",
+      "missing": 0,
+      "extra": 0,
+      "different": 0,
+      "max_relative_stop_error": 0
+    }
+  ],
+  "actual_physical_prefix_exact": true,
+  "synthetic_fixture": {
+    "full": 70,
+    "prefix": 40,
+    "altered_future_exact": true,
+    "gap_rejected": true
+  },
+  "decision": "C# signal parity passed, no historical shared-wallet financial execution. Native execution integration pending. BtcSignal currently contains Atr/Reference/Origin only; family-specific stop, target, holding and cooldown require explicit metadata and entry/child-order contract persistence, not merely tape injection. Preserve existing native gates, broker constraints, original incumbent and protected refs."
+}
