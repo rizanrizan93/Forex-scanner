@@ -1,0 +1,23 @@
+{
+  "status": "ACTUAL_CP37_BOUNDED_STATIC08_BOTH_COST_CONTROL_PARITY",
+  "parent": "a10e78c342ba824393230f7689de5116e266a8cd",
+  "runtime": 15722202286,
+  "year": 2023,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "raw": "856b9940b934d780cf6ccc0b4b8da7616fc6c639fd32e1016e93a82e40ed1c40",
+      "gate": "01fa1dff623a19bee83a1eb3889b348e7258ac90769639bf8706d24d2ac2c112"
+    },
+    {
+      "cost": 2,
+      "raw": "58eefc09c80dfd683e5ad5353321ccb5ba346a457cd3dee2b46781149d6757fb",
+      "gate": "0f62a74de03068b76306315eff574114eb87e0d64c7fbf44808c99425ea77807"
+    }
+  ],
+  "all_exit_zero": true,
+  "all_raw_and_gate_exact": true,
+  "new_MC_paths": 0,
+  "decision": "Bounded CP37 STATIC08 LOW interaction permitted. Full candidate A parity still required. No full active challenger result."
+}
