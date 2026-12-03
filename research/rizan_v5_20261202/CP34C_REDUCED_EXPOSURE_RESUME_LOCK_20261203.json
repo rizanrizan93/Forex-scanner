@@ -1,0 +1,76 @@
+{
+  "status": "INCOMPLETE_RESUMABLE_CP34C_EXPOSURE_ABLATION_TERMINAL",
+  "parent": "bca1209ea5aafbd0dd1fe5757096170941ab09c5",
+  "ultimate_target_usd": 1000000000000,
+  "actual_this_turn": {
+    "native_successes": 14,
+    "distinct_active_financial_cases": 8,
+    "exact_equivalent_controls_or_combination": 6,
+    "unique_case_sampled_equity_mc_paths": 128000,
+    "duplicate_mc_paths": 16000,
+    "new_observed_recovered_fill_contracts": 524,
+    "all_trace_contracts_match": true,
+    "new_csharp_fixture_assertions": 15015
+  },
+  "checkpoints": {
+    "prereg": "ef7f5d56424d1423489cd2d302a312e757dfa989",
+    "build": "f64e2ff173896073bf72ef070ffdb90fbddcb02d",
+    "base_2023": "731c39d64023337818dbbd9a921c72d48db05716",
+    "half_2023": "6828f3cdab0af4f69383f18092e5531df018c9c9",
+    "low_2023": "993d41e1f9542183c432fb7c5c0ff71f1b500d10",
+    "base_2025": "4d6e246b8c51e9047bf276e2a4a71ff7ffea7d38",
+    "half_2025": "d7b46f0476ce49043fc575fa25c1da9d92986b5f",
+    "low_2025": "bca1209ea5aafbd0dd1fe5757096170941ab09c5"
+  },
+  "results": {
+    "LOW_2023": {
+      "balance": [
+        2990651.842591863,
+        1734730.088956559
+      ],
+      "baskets": [
+        165,
+        170
+      ],
+      "mc": [
+        45.307966279861084,
+        49.66148664895716
+      ],
+      "decision": "frequency fails both; cost2 below OFF"
+    },
+    "LOW_2025": {
+      "balance": [
+        3512055.956412765,
+        2823681.0614160607
+      ],
+      "baskets": [
+        214,
+        214
+      ],
+      "mc": [
+        46.03323852026027,
+        49.30306168326163
+      ],
+      "dd": [
+        32.538021387954515,
+        33.17870469572536
+      ],
+      "margin": [
+        20.23986022225422,
+        19.329225158416758
+      ],
+      "decision": "both balances above OFF and BASE, risk/frequency pass"
+    },
+    "HALF": "2023 frequency fails, 2025 risk/frequency pass but below OFF both costs",
+    "CP34AB_2025": "headroom exact nonbinding both costs"
+  },
+  "archive": {
+    "name": "RIZAN_CP34C_REDUCED_EXPOSURE_EVIDENCE_20261203.zip",
+    "bytes": 59270828,
+    "sha256": "3c5a2fce9f6302baaabfd0ab91acbaf13244f614b04a4f2985cd900107f16a6f",
+    "verified_manifest_entries": 207,
+    "summary_sha256": "3ab760e68419bb3ff4e69d8eff4b358b0253d4643c4e3e9c7ebab8be3f4f8882"
+  },
+  "decision": "No promotion. LOW useful candidate but not universally dominant. No new full continuous $100 replay, target $1T not achieved. CP17 remains incumbent; nonpromotional best V5 full $1.729B and frozen V4 $2.889B. Continue predeclared other fixed windows 2020–22/2024/2026 using physical inputs, same base parity and both costs, then preregister causal prospective completed-signal selector or incumbent-capacity reserve; do not select per calendar year or use missing historical PnL. Full native only after all original gates, causal prefix/seed audit, independent OOS and broker capacity. All local processes terminal. No protected refs/main/VPS/LIVE changes.",
+  "limitations": "Isolated $1m per year, synthetic M1, sampled-equity block bootstrap, reused historical windows. One initial build fail corrected with preserved early-risk multiplier. Cache reuse exact parity but no controlled runtime speedup estimate."
+}
