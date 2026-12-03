@@ -1,0 +1,97 @@
+{
+  "status": "CP36_ACTUAL_TERMINAL_NO_PROMOTION",
+  "parent": "dca233c31f02a7e21a3070cc15fb88ce9fbeef9f",
+  "target_usd": 1000000000000,
+  "actual": {
+    "native_completed": 30,
+    "exact_control_parity": 8,
+    "distinct_financial_diagnostics": 22,
+    "sampled_equity_mc_paths": 352000,
+    "new_fixture_assertions": 337379,
+    "all_terminal": true
+  },
+  "phase_a": {
+    "initial": 100,
+    "period": "2012–2018",
+    "masked": [
+      992591.8174998311,
+      689942.3510003262
+    ],
+    "unmask_fixed": [
+      13060.845499993964,
+      2432.481500002173
+    ],
+    "regenerated7": [
+      129.3789999999564,
+      89.16000000004436
+    ],
+    "classification": "Masked retrospective; unmask changes selection and contract jointly; no causal attribution to mask alone. Seven raw source families reconstructed; remaining original base generators incomplete."
+  },
+  "portfolio": {
+    "initial_each_window": 1000000,
+    "years": [
+      2020,
+      2023
+    ],
+    "ACCEL10": {
+      "balance_2020": [
+        5325360.547476312,
+        4605378.005387584
+      ],
+      "balance_2023": [
+        2306025.7976521873,
+        2556001.6615768946
+      ],
+      "worst_mc": 48.34668520496442,
+      "risk_pass": 4,
+      "frequency_pass": 0
+    },
+    "ACCEL10_FAST": {
+      "balance_2020": [
+        5363178.708456775,
+        3731738.1419505696
+      ],
+      "balance_2023": [
+        2564950.612729952,
+        2134129.939035455
+      ],
+      "worst_mc": 46.1132619998817,
+      "risk_pass": 4,
+      "frequency_pass": 0
+    },
+    "PORTFOLIO10": {
+      "balance_2020": [
+        6432978.644754244,
+        4891784.423561047
+      ],
+      "balance_2023": [
+        1812110.229269775,
+        1650788.095449508
+      ],
+      "worst_mc": 65.40418624234155,
+      "risk_pass": 2,
+      "frequency_pass": 0
+    }
+  },
+  "checkpoints": {
+    "phasea": "75cb48d0773a518d832bb47ea7fae7503a916cd0",
+    "phasea_regenerated_and_build": "90a73c4c3646a07825d82961c41bf921bc5ef0e2",
+    "parity_2020": "fed17ea558557713fe140062b3f9a8897b8c3628",
+    "accel10_2020": "015ca325df33504564362fb8fa0f6013ed25b743",
+    "portfolio10_2020": "e17ccedb78ef4850134b20119adccb8e8a578501",
+    "fast_2020_corrected": "9f41780beb4056088c3fadc2053388cff5bb3491",
+    "parity_2023": "b69ec0e2d6848e2ad7dff9fb322ee97999ba9066",
+    "accel10_2023": "6d6985bd3973c67a7a75507cbb6d12af70173a2f",
+    "portfolio10_2023": "a5e609e40e4f760b63fb7f6b22748fa7e091b365",
+    "fast_2023": "dca233c31f02a7e21a3070cc15fb88ce9fbeef9f"
+  },
+  "archive": {
+    "name": "RIZAN_CP36_GROWTH_RECOVERY_EVIDENCE_20261203.zip",
+    "bytes": 52773130,
+    "sha256": "76e043f510d746f5183618c4cf1fe859c2bee35d177398fc890dbd01e16a259c",
+    "verified_entries": 321,
+    "summary_sha256": "e6e7beaab239973872001f43788f4a645e3c411af8de7418c50370d299a2b4db"
+  },
+  "decision": "No promotion, no new continuous 2012–2026 replay. Reject PORTFOLIO10 universal static policy. Retain ACCEL10 and FAST for preregistered further regime tests. Prioritize affordable, causal Phase A source recovery and prospective admission; then preregister combination with CP34C LOW only after independent controls. No calendar switches or multiplying annual isolated balances. Frozen V1/V4/R3/CP17/main/VPS/LIVE untouched.",
+  "limitations": "Historical reused annual diagnostics; sampled-equity bootstrap, not independent market simulations. Two fixture build failures corrected, one FAST2020 checkpoint transcription corrected. No independent OOS, broker-certified capacity or full $100 continuous result."
+}
