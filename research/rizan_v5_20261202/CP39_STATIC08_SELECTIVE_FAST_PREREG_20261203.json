@@ -1,0 +1,25 @@
+{
+  "status": "PREREGISTERED_CP39_STATIC08_SELECTIVE_FAST_AND_ALPHA_RESERVE",
+  "parent": "d553c2381a6e1dba693a0d833e89c05ed216ac0f",
+  "basis": "Full CP37 B2 LOW raises growth freq16.17 but worsens MC62.64 and balance; FAST passes MC59.60 but regresses balance/frequency. Preserve STATIC08 cap .08 at ordinary equity marks; selective de-risk only at elevated current marked DD.",
+  "arms": [
+    {
+      "mode": "STATIC08_FAST10",
+      "cap": "0.08 until DD0.10; linearly declines to 0.04 at DD0.20; then 0.04"
+    },
+    {
+      "mode": "STATIC08_FAST15",
+      "cap": "0.08 until DD0.15; linearly declines to 0.04 at DD0.25; then 0.04"
+    },
+    {
+      "mode": "STATIC08_FAST15+LOW_RESERVE",
+      "cap": "FAST15; recovered risk/margin LOW .005; new recovered order incremental margin no more than max(0,.25*min(balance,equity)-current total margin), in addition to original batch constraints"
+    },
+    {
+      "mode": "STATIC08+LOW_RESERVE",
+      "cap": "Original .08; same LOW reserve; only recovered initial and child order affected"
+    }
+  ],
+  "scope": "Bounded research only, existing isolated diagnostic wallet and margin40, 2023 and 2020 both costs. STATIC08 disabled control raw/gate exact before active. Preserve existing STATIC08 authority, portfolio, single basket, postcost, DD/freeze/halt, margin and original order mechanics; do not add CP33E post-cost symbol check to new FAST modes so compare same STATIC08 architecture. No claim reserve guarantees future XAU capacity; it only limits incremental recovered margin at entry. Require recovered LOW and no CP34A headroom for reserve. No retrospective calendar selection or future PnL. Audit actual raw, ledger, trace, 16k sampled MC each distinct run, compare risk/frequency/balance, all reported. Only qualifying candidates considered for full continuous paired tests; no promotion. Original full seed retrospective and capacity blocker remain.",
+  "demo": "Separate nontrading FP Markets DEMO broker probe CP14 only; no live order deployment, no claim static08 .algo built."
+}
