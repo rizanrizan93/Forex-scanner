@@ -1,0 +1,45 @@
+{
+  "status": "ACTUAL_2020_FOUR_PINNED_REFERENCE_NATIVE_TERMINALS_RAW_PARITY_PASS",
+  "parent": "bbbe7436aceba78e3718395d84a484dfa02060e7",
+  "runtime_artifact": 15683404227,
+  "initial_usd": 1000000,
+  "year": 2020,
+  "columns": [
+    "arm",
+    "cost",
+    "ending_balance",
+    "floating_dd_pct",
+    "raw_sha256"
+  ],
+  "rows": [
+    [
+      "CONTROL",
+      1,
+      3581944.436556404,
+      22.56811217979446,
+      "9c71799579a926bca56410cf59fb1c372f798a9c9300874d33cabe63fb7868e9"
+    ],
+    [
+      "CONTROL",
+      2,
+      3021520.1634823494,
+      23.481797202699507,
+      "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1"
+    ],
+    [
+      "STATIC08_MARGIN40",
+      1,
+      5311797.265570348,
+      34.61688543184473,
+      "1d2d030789cbe350fbbcffb38d2e2b393e82e4c6f9bdc85f60102b7a4db1be79"
+    ],
+    [
+      "STATIC08_MARGIN40",
+      2,
+      4473498.54083646,
+      34.36273584342684,
+      "71f3c716a79e7c08936b2f3e005d47aa86f1c4e94a0b2a2ce8eb1a7dd30dde72"
+    ]
+  ],
+  "decision": "All four fresh reference native replays exit0 and exact prior committed compressed receipt SHA256. No new independent equity paths or candidate result. Next compare CP33E raw and gate JSON against these regenerated controls; active arms remain locked until all four match. Historical reused isolated year, not $100 continuous replay. No LIVE changes."
+}
