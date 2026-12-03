@@ -1,0 +1,33 @@
+{
+  "status": "ACTUAL_CP38_CAUSAL_COMPLETED_SHADOW_NOT_NATIVE_NO_QUALIFIER",
+  "parent": "4daf978ca9e7585960cbabb5d0631d104a50f093",
+  "raw_parity": 1295,
+  "independent_closed_cost2": 922,
+  "prefix": [
+    473,
+    473
+  ],
+  "trade_cost_evaluations": 2262,
+  "includes_repeated_unfiltered": 1103,
+  "source_sha256": "8c24a45d5968e08f3a734c9ce82b6381fa6d45cba922a893d5373fbfe260e3c3",
+  "result_sha256": "ef8bcb7a6275d99cd23d0d11388c8e8f0430045314475957501106b2e9f40253",
+  "cost2_pf": {
+    "UNFILTERED": [
+      1.3243714129725077,
+      1.1016712561728992,
+      1.1433031098714497
+    ],
+    "ROLL24_MIN12": [
+      1.091550271056617,
+      0.5204838639052982,
+      0.780802369345444
+    ],
+    "ROLL48_MIN24": [
+      0.8817220076832514,
+      0.7108442057407074,
+      1.1902680816704116
+    ]
+  },
+  "qualifying_adaptive_arms": 0,
+  "decision": "Reject both rolling selectors. Shadow not shared wallet, not native/MC, reused historical periods. Full CP37 B2 continues unchanged. No deployment."
+}
