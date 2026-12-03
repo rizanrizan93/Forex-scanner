@@ -1,0 +1,26 @@
+{
+  "status": "ACTUAL_CP39_2020_STATIC_RESERVE_NONBINDING_PAIRED",
+  "parent": "96901e9e2bc0410a695bb8d78f659719b4feb0d4",
+  "runtime": 15734422141,
+  "year": 2020,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 4693223.716902159,
+      "raw": "bf1125ba493054e67b45dfa52693c6c60e876ceb772a0d33a8e0a1c634487d45",
+      "gate": "2c19f0fa5d2df9575364ca2a7126ba0efaaa6bc38fbbf6a75846e6a7dab6f038",
+      "trace_fills": 77
+    },
+    {
+      "cost": 2,
+      "balance": 3811459.9566146308,
+      "raw": "3544b3bf54cc92a4e4366eb4e204c458552ef0c91919cfcc3732b67df66aaba6",
+      "gate": "057eed555f7de8e3e20ecf14e7576684b5572bd7cb7d56a595dac5c7e3adedf7",
+      "trace_fills": 58
+    }
+  ],
+  "all_exit_zero": true,
+  "raw_gate_trace_exact_against_CP37_LOW": true,
+  "new_mc_paths": 0,
+  "decision": "Reserve .25 has no economic effect in either STATIC08 LOW 2020 or 2023 paired cases. Reuse prior audited MC49.4972/50.2490 and baskets212/212; do not repeat MC. All CP39 preregistered bounded cases terminal. No full continuous challenger or promotion."
+}
