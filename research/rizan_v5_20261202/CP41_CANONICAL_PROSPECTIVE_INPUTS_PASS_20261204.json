@@ -1,0 +1,54 @@
+{
+  "status": "ACTUAL_CP41_CANONICAL_AND_PROSPECTIVE_INPUT_RECOVERY_PASS",
+  "parent": "0e6108c43875714119c2de2c19b72cd6d2c36434",
+  "canonical": {
+    "XAU": {
+      "rows": 5271503,
+      "sha256": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7"
+    },
+    "EUR": {
+      "rows": 5534545,
+      "sha256": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5"
+    },
+    "BTC": {
+      "rows": 4137300,
+      "sha256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    }
+  },
+  "recovery": "Original November preparation, archived BTC extension, pandas 2.2.3/numpy 2.3.5. Prepare frames as pickle, serialize 400000-row chunks with three forked workers, timestamps UTC ISO space +00:00, concatenate ordered chunks. All three full SHA exact. No partial data used.",
+  "source": {
+    "runtime": 15737679066,
+    "raw": 3734,
+    "chosen": 1407,
+    "logical_prefix": [
+      {
+        "year": 2016,
+        "raw": 723,
+        "chosen": 325,
+        "exact": true
+      },
+      {
+        "year": 2020,
+        "raw": 1837,
+        "chosen": 739,
+        "exact": true
+      }
+    ],
+    "choices": "7b3f5fd2a3c02c02358ab5c646b17b13d78edeac01cee9ccf95deba2432a037d",
+    "eur": "012fd35386cedd212589ea4135ce29aca8f82e1ef6f5020e7939914a9a89202d",
+    "xau": "736f2bbd1eb3ee6723eebb57926b80e57bae5c2618cfea5ba90fc624ed4e5826",
+    "profile": "3f352eaf2ddf5cb7b62698a9c0dadbab1c403d6a552dd60c3f61c00eb8f84b70",
+    "encoding": "40-byte little-endian <qiiiidd: minute UTC since Unix epoch, zero index, symbol, side, ((family*100+contract*10+risk)*256+1), ATR, anchor. Module registry ascending family10..16, contract0..2, risk0..3; base40040; replace ID of integrated progress profile with INCUMBENT_SHADOW_OVERLAY_FULL; JSON indent2 and LF."
+  },
+  "D1": {
+    "completed_days": 4669,
+    "allowed_days": 815,
+    "physical_daily_prefix_tests": 12,
+    "sha256": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156",
+    "aggregation": "all observed UTC days before incomplete 2026-11-13, high max and close last, no minimum bar count"
+  },
+  "macro": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "native_runtime": 15737983832,
+  "financial_runs_completed": 0,
+  "decision": "Four prospective full arms initiated serially in current turn. This checkpoint is input recovery only, not financial result. All frozen refs/main/VPS/LIVE unchanged."
+}
