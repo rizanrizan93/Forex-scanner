@@ -1,0 +1,35 @@
+{
+  "status": "ACTUAL_CP34B_2025_ACTIVE_B1_TERMINAL_FREQUENCY_RISK_PASS_RETURN_FAIL",
+  "parent": "4ed9ca10e33beb45f49be2ec65b97b5a68a3dff3",
+  "trace_runtime": 15696118105,
+  "year": 2025,
+  "initial": 1000000,
+  "cost": 1,
+  "headroom": 0,
+  "recovered": 1,
+  "balance": 2454702.2847330086,
+  "dd": 33.09425999242051,
+  "mc": 53.78091380619801,
+  "margin": 21.269589568752078,
+  "baskets": 208,
+  "fills": 846,
+  "ledger_residual": -4.936009645462036e-8,
+  "raw": "5c01daa8bce3c9197adf70fe295393d01e216c5274887d3100291fc3333f8f41",
+  "gate": "1d54171db3d6db730b9f127286c75f8547f275adcb9d2b2bd866efcd64ee57b0",
+  "mc_paths": 16000,
+  "trace": {
+    "fills": 60,
+    "baskets": 60,
+    "by_origin": {
+      "CP34B_SWEEP20": 39,
+      "CP34B_EMA20": 18,
+      "CP34B_COMPRESS24": 3
+    },
+    "max_relative_signal_stop_error": 0,
+    "max_relative_actual_stop_error": 1.0880185641326534e-14,
+    "max_relative_actual_target_error": 6.661338147750939e-16,
+    "all_match_closed_ledger": true,
+    "expiry_within_contract": true
+  },
+  "decision": "Actual 2025 B1 passes all numerical risk and annual frequency gates, but loses to disabled XAU adaptive ($3244723.85) in ending balance. B2 active required before paired decision. No promotion or full continuous result."
+}
