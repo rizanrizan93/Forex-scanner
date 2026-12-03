@@ -1,0 +1,19 @@
+{
+  "status": "ACTUAL_CP33_PORTFOLIO_BUILD_FIXTURES_PASS",
+  "prereg": "136ab4423c33102e331a72f87fcd0db0508d3911",
+  "source": "28488f055d50190c3aaa4d6ea7d24bcf07c8c407",
+  "build": "adef036bce249d9db28a2c399b8e87e7c8302585",
+  "run": 47019327108,
+  "job": 143956757695,
+  "artifact": 15677703291,
+  "bytes": 33782529,
+  "zip_sha256": "4890714352809489e1173001ff632b76e33cc6520ccc29d44051d88ff7778198",
+  "manifest_verified": 187,
+  "fixtures": {
+    "assertions": 178884,
+    "monotone_envelope": true,
+    "margin_and_portfolio_checks": true,
+    "exact_control_instance": true
+  },
+  "limitations": "Build and deterministic fixtures only; paired CONTROL financial raw parity required before active 6/8/9% envelope. No candidate promotion or LIVE change."
+}
