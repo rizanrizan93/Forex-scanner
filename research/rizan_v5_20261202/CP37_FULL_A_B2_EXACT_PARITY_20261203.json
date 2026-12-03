@@ -1,0 +1,32 @@
+{
+  "status": "ACTUAL_CP37_FULL_A_B2_EXACT_PARITY",
+  "parent": "15f9a29b004cf493295f86f6efd87e00c081955c",
+  "original_runtime": 15683404227,
+  "combined_runtime": 15722202286,
+  "cost": 2,
+  "initial": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "balance": 952783682.1639642,
+  "dd": 39.76581907208655,
+  "margin": 48.648013416673415,
+  "mc_worst": 61.64539482644534,
+  "baskets": 2790,
+  "growth_baskets": 984,
+  "fills": 182074,
+  "raw": "a74edc2b50a7b8a45592c758dcba2d69dc3ee855045e842c6d9d0c9ec70e62b2",
+  "gate": "a2578a1f317e64df021d817c8c0a11058f4c1a26d3620bfb22b4aa9c1a9c069a",
+  "original_raw_gate_exact": true,
+  "combined_raw_gate_exact": true,
+  "seed_prefix_exact": true,
+  "prefix_rows": [
+    1725,
+    6169,
+    1725
+  ],
+  "cache_hashes": {
+    "xau": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+    "eur": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7"
+  },
+  "new_mc_paths": 0,
+  "decision": "Both full original and combined A B2 economic receipts exact. Corrected B-only causal runtime built separately; bounded disabled parity and physically truncated pre-handoff financial test required before B full. Corrected binary full A not yet rerun; do not claim it. B1 combined parity pending. No promotion."
+}
