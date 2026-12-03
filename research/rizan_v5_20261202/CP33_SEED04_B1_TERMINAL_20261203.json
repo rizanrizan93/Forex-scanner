@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_CP33_SEED04_B1_PHYSICAL_TERMINAL",
+  "runtime": 15672393268,
+  "prereg": "3b00ae92ce3cd6a7c1969a288660b0aeb9ba5799",
+  "control": "af12a0ca037dd7ba7785d10cda91d1722048ba52",
+  "period": "2012–2018 physical prefix $100 continuous",
+  "cost": 1,
+  "seed_cap": 0.04,
+  "exit": 0,
+  "receipt_sha256": "4d5170b7ecb3062c58267706515c8475326d205fa642633a76e25223666dd537",
+  "audit_sha256": "58a69afc9d83c8173791d3cb9439e543c62843bfe39a1ba11b7a4a88d6eed386",
+  "balance": 892420.739499859,
+  "dd": 26.5588375318493,
+  "margin": 39.7620845430127,
+  "baskets": 1630,
+  "baskets_month": 19.404761904761905,
+  "peak_positions": 1,
+  "ledger_residual": -2.3283064365386963e-10,
+  "mc": {
+    "paths": 16000,
+    "p95": [
+      42.7012641601461,
+      39.59136078286489,
+      35.938244521905496,
+      32.364506987075075
+    ],
+    "breach60": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  "numeric_pass": true,
+  "decision": "Risk improvement with lower balance than control B1. B2 pair required; not independent OOS, no prospective selection certification or promotion."
+}
