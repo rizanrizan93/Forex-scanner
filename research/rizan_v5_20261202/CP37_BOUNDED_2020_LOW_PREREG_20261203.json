@@ -1,0 +1,6 @@
+{
+  "status": "PREREGISTERED_CP37_BOUNDED_2020_STATIC08_LOW_REPLICATION",
+  "parent": "fea6a8caacb2981befcbc36ae81d25d328fca323",
+  "scope": "Same supplementary isolated STATIC08 LOW interaction as 2023, pre-existing physically bounded 2020 inputs and same both-cost controls. No parameter changes. Test paired 2020 (earlier training window) and report all results. Full A B2 remains executing separately; no full challenger launch before A parity. Baseline raw/gate exact in combined runtime first. Recovered alpha origin/cost accounting, MC 16k each active. No promotion or chained annual balances.",
+  "reason": "STATIC08 LOW improves stress 2023; verify it does not sacrifice high-growth 2020. Existing CP36/CP33E 2020 controls remain unchanged."
+}
