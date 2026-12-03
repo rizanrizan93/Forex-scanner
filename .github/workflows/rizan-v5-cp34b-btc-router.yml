@@ -1,0 +1,38 @@
+name: RIZAN CP34B recovered BTC signal kernel
+on:
+  push:
+    branches: ['research/rizan-v5-autonomous-20261202']
+    paths:
+      - '.github/workflows/rizan-v5-cp34b-btc-router.yml'
+      - 'research/rizan_v5_20261202/CP34BRecoveredBtcRouter.cs'
+permissions:
+  contents: read
+jobs:
+  isolated-signal-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Compile isolated causal signal kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          dotnet new console -n CP34BRouter -o "$work" --framework net8.0 --no-restore
+          cp research/rizan_v5_20261202/CP34BRecoveredBtcRouter.cs "$work/Program.cs"
+          dotnet publish "$work/CP34BRouter.csproj" -c Release -r linux-x64 --self-contained true -o "$RUNNER_TEMP/cp34b"
+          cd "$RUNNER_TEMP/cp34b"
+          ./CP34BRouter --selftest
+          sha256sum * > "$RUNNER_TEMP/CP34B_SHA256SUMS"
+          mv "$RUNNER_TEMP/CP34B_SHA256SUMS" SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-cp34b-btc-router
+          path: ${{ runner.temp }}/cp34b
+          retention-days: 7
+          if-no-files-found: error
