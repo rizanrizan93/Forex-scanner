@@ -1,0 +1,77 @@
+{
+  "status": "ACTUAL_CP37_PHASE_CONDITIONAL_MC_DIAGNOSTIC_TERMINAL",
+  "parent": "f392a108ac06f9d5573525b23d524ad869fc47e4",
+  "handoff": "2019-06-20T07:15:00Z",
+  "capital": 534732.291000322,
+  "common_seed_curve_exact": true,
+  "paths": 48000,
+  "phases": {
+    "COMMON_SEED": {
+      "increments": 6170,
+      "mc_worst": 59.02765466836498,
+      "mc": {
+        "12": [
+          59.02765466836498,
+          155
+        ],
+        "24": [
+          55.386289954780956,
+          67
+        ],
+        "48": [
+          49.5094729186389,
+          16
+        ],
+        "96": [
+          44.04209496810424,
+          1
+        ]
+      }
+    },
+    "A_GROWTH": {
+      "increments": 10070,
+      "mc_worst": 58.164301826015254,
+      "mc": {
+        "12": [
+          58.038551302437924,
+          132
+        ],
+        "24": [
+          57.72169424404279,
+          128
+        ],
+        "48": [
+          58.164301826015254,
+          142
+        ],
+        "96": [
+          57.00330935713108,
+          106
+        ]
+      }
+    },
+    "B_GROWTH": {
+      "increments": 20890,
+      "mc_worst": 59.67817610183276,
+      "mc": {
+        "12": [
+          59.51585857130952,
+          183
+        ],
+        "24": [
+          58.97358132466489,
+          175
+        ],
+        "48": [
+          59.174346490569526,
+          175
+        ],
+        "96": [
+          59.67817610183276,
+          185
+        ]
+      }
+    }
+  },
+  "decision": "Phase-conditional MC below60 separately, official full A61.645/B62.644 remain fail. Seed tail close to gate; growth tail also high. Do not substitute phase MC for full gates. Equity observation density differs between A/B; not independent market trajectories. C2 actual replay underway unchanged."
+}
