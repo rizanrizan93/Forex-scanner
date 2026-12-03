@@ -1,0 +1,46 @@
+{
+  "status": "PREREGISTERED_INTRADAY_ALPHA_SHADOW_SCREEN_NOT_NATIVE_PORTFOLIO",
+  "parent": "82f06062951023e2c06fa9bdc6bbd726a9402afb",
+  "purpose": "Explore additional entries in lower-timeframe families, not an indiscriminate macro bypass or a replacement for actual Native C# replay. Earlier CP31 EUR challenger reduced both-cost full balance, so require paired temporal screening before native integration.",
+  "universe": [
+    "XAUUSD",
+    "EURUSD",
+    "BTCUSD"
+  ],
+  "inputs": "Canonical M1 files SHA256 in CANONICAL_SHA256SUMS. From 2019-01-01 through existing 2026-11-13 cutoff; no synthetic fill of missing candles. Only complete contiguous M15/M30 signal bars and completed H1 trend bars. H1 EMA20/80, min80 completed H1 bars; trend sign EMA20-EMA80; asof time <= signal decision. ATR14 Wilder on complete signal bars; prior extrema exclude current. Exact next M1 row must exist. No future candle or date switch. XAU original canonical directional flags required for side at actual entry (not point-in-time certified); weekday UTC 04–17; EUR weekday 07–15; BTC weekday UTC with entry 04–17; no weekend hold in any symbol. Fixed time windows apply every year.",
+  "grid": {
+    "tf_minutes": [
+      15,
+      30
+    ],
+    "families": [
+      "SWEEP",
+      "RECLAIM"
+    ],
+    "lookback": [
+      8,
+      16
+    ],
+    "stop_atr": [
+      1,
+      1.5
+    ],
+    "target_R": [
+      1.5,
+      2
+    ],
+    "hold_minutes": [
+      180
+    ],
+    "count": 96
+  },
+  "signals": "SWEEP: trend-aligned long if current low < lowest previous lookback low and close>that low and close>open; short symmetric high/close/open. RECLAIM: trend-aligned long current close crosses above signal EMA20 from prior close <= prior EMA20 AND at least one prior lookback bar touched or closed below own EMA20; current close>open; symmetric short. One signal per timestamp/side per family. All exact completed candles. No trade if direction/ATR/session/data invalid.",
+  "execution": "One position per symbol per configuration, independent shadow only, no compounding/wallet. M1 bid OHLC approximate, next bar open buy plus spread*cost and entry slip; sell open minus slip. XAU actual spread, slip .10, fee .12; EUR .00012 spread, .00001 slip, .00006 fee; BTC spread .001*open, slip .0001*entry open, fee .001*entry open; cost scales all. Short exit uses ask via spread. Stop distance max(ATR*stop factor,.5 XAU; .0002 EUR; .001*entry BTC). Fixed TP multiple stop distance. Stop-first if both touched; adverse open gap stop at open, favorable gap cap at TP; exit slip and fee deducted, normalized by stop+exit slip+fee. Deadline min(entry+180m, UTC 19:59 same day); never cross midnight or weekend. Skip new signal at same minute as prior exit. Reject if trade traverses missing M1 minute (report ambiguity, not profit); if missing minute, conservative adverse outcome <=-1R at first gap, with observed adverse gap if possible. No imputed favorable fills. Keep all outcomes in counts. No use baseline future position occupancy to select, only retrospective overlap audit.",
+  "periods": {
+    "train": "2019–2021",
+    "validation": "2022–2023",
+    "later_diagnostic": "2024–2026-11-13"
+  },
+  "selection": "For each configuration and cost require train >=60 completed trades and mean R>0, PF>=1.15, validation >=40 trades and mean R>0 PF>=1.10, later diagnostic >=40 and mean R>0 PF>=1.10. At least 36 annualized standalone trades in validation each cost. No tuning after validation, rank train minimum paired mean R only. Later data is previously researched, not independent OOS. Report all configurations and multiplicity caveat. If none pass reject screen. Native C# port, control parity, shared-wallet collision, full $100 replay, MC, prefix, actual broker qualification required before any promotion. No financial candidate claim from shadow screen.",
+  "protected": "Research branch only; original UNCAPPED40 and frozen/main/VPS/LIVE untouched."
+}
