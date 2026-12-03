@@ -1,0 +1,41 @@
+{
+  "status": "PREREGISTERED_CP40_FAST10_PROSPECTIVE_ADAPTIVE_FULL_REPLAY",
+  "parent": "177665130b02aae9881f30efc9db2a2bf2466839",
+  "purpose": "Full continuous $100 replay 2012–2026 with no historical admission mask. Preserve FAST10, allow engine to choose family and configuration on completed evidence.",
+  "seed": {
+    "source": "Pinned original seven RawFamilies open/cross generators from research/8962_equity_capacity_v4_20261201/PhaseASeedSource; historical library selected in prior research, not blind OOS.",
+    "contracts": [
+      {
+        "sl": 1,
+        "tp": 4,
+        "hold": 3,
+        "stopAtr": 0.75,
+        "targetR": 5,
+        "minutes": 240
+      },
+      {
+        "sl": 2,
+        "tp": 4,
+        "hold": 3,
+        "stopAtr": 1.25,
+        "targetR": 5,
+        "minutes": 240
+      },
+      {
+        "sl": 2,
+        "tp": 5,
+        "hold": 4,
+        "stopAtr": 1.25,
+        "targetR": 8,
+        "minutes": 480
+      }
+    ],
+    "selection": "For each family and contract shadow at both costs; only settlements with Available < signal timestamp. Last12, min6, score=sum(min(R1,R2))/(n+12), score>=.025; choose max score then fixed contract index, highest scoring signal per symbol/time, risk index0/1/2/3 by prior thresholds .075/.225/.40. Shadow uses current open at decision; current high/low/close only after decision. No historical masks or per-signal fixed retrospective codes. Generate all through data cutoff, physical input prefix through 2016-01-01 and 2020-01-01; compare selected tape rows exact pre-cutoff. Export seed binary and profile module IDs deterministic; handoff equity5000 + regenerated completed D1_756 gate, never fixed date. Keep original seed cap and protection."
+  },
+  "growth": {
+    "fixed": "STATIC08_FAST10, existing native strategy routers",
+    "adaptive": "Same FAST10 plus existing pinned AdaptiveGrowthBrain (nonretention), daily market regime and strictly prior paired closed shadow history chooses bounded sizing factor 1/.975/.95/.90/.85, risk pause/recovery as original. Actual growth module signal origins from pinned XAU/EUR/BTC core and router; do not invent new bear module; engine chooses available opportunities not guaranteed optimal.",
+    "limitations": "Adaptive brain shadow single-position approx not queue replay. New recovered BTC optional excluded from this prereg to isolate selection. Evaluate full vs fixed, both costs, exact seed equality; no claim independent OOS."
+  },
+  "validation": "Canonical inputs SHA. New build OFF bounded 2023 exact STATIC08 both costs. Native full fixed/adaptive cost1/2, continuous $100, leverage200, margin<=50, DD/MC<60, min15 basket/mo total and growth, ledger/order reconciliation; sampled-equity 16k MC each distinct economics. Verify actual handoff and growth activation, if never graduates do not claim growth engine tested. Physical prefix on seed, D1 gate, daily adaptive decisions and native financial prefix as possible. Report any unexecuted stages. Frozen/main/VPS/LIVE untouched."
+}
