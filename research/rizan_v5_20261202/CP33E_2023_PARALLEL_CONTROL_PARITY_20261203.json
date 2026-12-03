@@ -1,0 +1,33 @@
+{
+  "status": "ACTUAL_2023_CONTROL_NEW_RUNTIME_PAIRED_PARITY",
+  "parent": "445ec4a03ffc5da4e17e34046a06ba94a1b8929b",
+  "runtime_artifact": 15686678053,
+  "execution": {
+    "effective_cpu": 4,
+    "memory_limit_bytes": 4294967296,
+    "concurrent_native": 2,
+    "per_process_gc_heap_limit": "0x60000000",
+    "observed_pair_completion_upper_seconds": 83.49,
+    "original_input_directory_read_only": true,
+    "workaround": "separate writable workspace with read-only input/runtime links; native arguments unchanged"
+  },
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 2079462.3863998814,
+      "raw_sha256": "03002b9d6219b9280de6a3dec72a0089b598c4e6c6cb7d756daa0f18a85a7549",
+      "gate_sha256": "45de519851951cc51634131bc44d7d7ad2fc265946205b025348ae51c635ddaf"
+    },
+    {
+      "cost": 2,
+      "balance": 1927585.8728776358,
+      "raw_sha256": "fa48584987ade3eef64a8d7b8e27f6ef5cbd89713173eb1c0cd2decd8329f4af",
+      "gate_sha256": "5eebaa3b2587f77d9f54980e5da0eba6d633a9ba8fc114cec3ea4d53a055caed"
+    }
+  ],
+  "all_exit_zero": true,
+  "all_raw_byte_equal": true,
+  "all_gate_json_equal": true,
+  "new_mc_paths": 0,
+  "note": "Identical equity receipts, no MC duplication. STATIC08 pair not terminal at this checkpoint. Do not claim measured speedup without serial benchmark. No deployment."
+}
