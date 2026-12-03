@@ -1,0 +1,101 @@
+{
+  "status": "ACTUAL_V4R02_SIX_BOUNDED_NATIVE_CASES_COMPLETE",
+  "prereg": "bc93a5f9f3aa80a8db744cd472214f952986dbeb",
+  "build": "04edcfabcc393e4eabfcc823825841df3e909698",
+  "prefix": "8080f1d675a473cc39459db01f29078755d8e6d2",
+  "control": "9f1dad6fafd2ee5a9cd6cb12bffa4e55a7b41a3a",
+  "runtime_artifact": 15670236708,
+  "period": "2020 exact physical CP18 inputs, isolated $1m",
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "dd",
+    "margin",
+    "mc_worst",
+    "baskets",
+    "receipt_sha256",
+    "audit_sha256"
+  ],
+  "results": [
+    [
+      "CONTROL",
+      1,
+      6976348.153723897,
+      55.1892048747619,
+      54.30191621467144,
+      79.10897540667115,
+      170,
+      "1a176a9284d77920f7a08c93a8eaa5fa58be7b260d629941642e3d1ef5c2e511",
+      "c998dd8298d9470f332dbb1bd0b4cf4971796bd96987794642af0f05e34c44bf"
+    ],
+    [
+      "CONTROL",
+      2,
+      4027126.7935034144,
+      58.7070737471197,
+      54.40328484910909,
+      81.32238755789825,
+      170,
+      "6cfe95380e285b0a567079ae40628c6acb849f15d747c9ae834e724dd7cdbf66",
+      "f228f09e896acb1da270b12f8b1da169aea3f82b113523964b0002154ccfe8e2"
+    ],
+    [
+      "VOL_HALF",
+      1,
+      7043883.400073779,
+      53.74029812519021,
+      54.30191621467144,
+      76.50114227765802,
+      171,
+      "8917df2637c217db81120248aa4a24cf0ca3ab93f258425277287ab0cd999dd1",
+      "5eaea91b3b759d96bfe4a69461b077719305aa30c887c241d1c85bc740145d35"
+    ],
+    [
+      "VOL_HALF",
+      2,
+      4918839.410234619,
+      57.1132806111227,
+      54.40328484910909,
+      78.55549299522444,
+      170,
+      "9e25f4422edfce4be9883b4e298642fd700334b15fdada9fe11a2fbad708fbf1",
+      "dec729d6e7f165a528ccccafc8d320a0a0cee478330c9f7bc5a2263061e5bd65"
+    ],
+    [
+      "VOL_FULL",
+      1,
+      6487587.245815968,
+      53.926773873755764,
+      54.30191621467144,
+      73.49351440071811,
+      171,
+      "0df298f273a6a8e8dd311999aa1d7b89ec509e2df32e9a3260bf23aa5910b7b9",
+      "2f5b6cbc2526bfb063b5968cf2f5ecb2942fd53b0391169a04d0f311d3c1334d"
+    ],
+    [
+      "VOL_FULL",
+      2,
+      4459758.452203722,
+      55.35731230970124,
+      54.40328484910909,
+      76.21562838060689,
+      170,
+      "7d83d84ae6e93dad9f9ac926d02b92d81216157f3f176347e903f45273e42df3",
+      "3f19fe1d90886971546597120b8d23f8d0d56701e45a9f7a29d6842703f6dea7"
+    ]
+  ],
+  "new_mc_paths": 64000,
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "no_errors_deposits_open": true,
+  "decision": "Reject both standalone volatility arms, MC/margin/frequency fail. VOL_HALF improves balance both costs vs V4 control with modest DD/MC reduction; VOL_FULL reduces MC more with lower B1 and improved B2 balance vs control. Preserve both as isolated research factors. No claim of generalization, promotion, or final wallet. Continue V4R03 matured-basket adaptive allocation independently; no CP33 prerequisite waiver.",
+  "paired_result_sha256": "8097a6d293a0d984b388229f6eb4e9f26fb97d44cedbce9ecb863e89e329067f",
+  "archive": {
+    "name": "RIZAN_V4R02_VOLATILITY_PAIRED_EVIDENCE_20261203.zip",
+    "bytes": 6335421,
+    "sha256": "2f2ad28e0eef138261fbdcc091660353c1c28726da0347023c40c93896e98465",
+    "verified_entries": 46
+  },
+  "limits": "2020 reused historical isolated wallet, feature prefix at one cutoff is not financial order prefix or independent OOS. Sampled equity MC not full market path. No broker/live certification."
+}
