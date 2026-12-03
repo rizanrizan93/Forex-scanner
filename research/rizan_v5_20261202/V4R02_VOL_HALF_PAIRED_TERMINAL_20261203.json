@@ -1,0 +1,29 @@
+{
+  "status": "ACTUAL_V4R02_VOL_HALF_PAIRED_TERMINAL",
+  "prereg": "bc93a5f9f3aa80a8db744cd472214f952986dbeb",
+  "runtime_artifact": 15670236708,
+  "period": "2020 isolated $1m both costs",
+  "results": [
+    {
+      "cost": 1,
+      "balance": 7043883.400073779,
+      "dd": 53.74029812519021,
+      "margin": 54.30191621467144,
+      "baskets": 171,
+      "mc_worst": 76.50114227765802,
+      "receipt_sha256": "8917df2637c217db81120248aa4a24cf0ca3ab93f258425277287ab0cd999dd1"
+    },
+    {
+      "cost": 2,
+      "balance": 4918839.410234619,
+      "dd": 57.1132806111227,
+      "margin": 54.40328484910909,
+      "baskets": 170,
+      "mc_worst": 78.55549299522444,
+      "receipt_sha256": "9e25f4422edfce4be9883b4e298642fd700334b15fdada9fe11a2fbad708fbf1"
+    }
+  ],
+  "new_mc_paths": 32000,
+  "both_terminal": true,
+  "decision": "Both balance and observed DD/MC improve vs matched V4 control. MC, margin, and frequency still fail. Retain as experimental factor only, complete VOL_FULL unchanged before interaction decision; no generalization or promotion."
+}
