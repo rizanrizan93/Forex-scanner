@@ -1,0 +1,31 @@
+{
+  "status": "ACTUAL_CP34C_2025_BASE_PAIRED_PARITY_AND_VERIFIED_TAPE_REUSE",
+  "parent": "993d41e1f9542183c432fb7c5c0ff71f1b500d10",
+  "runtime": 15699054777,
+  "year": 2025,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "raw": "5c01daa8bce3c9197adf70fe295393d01e216c5274887d3100291fc3333f8f41",
+      "gate": "1d54171db3d6db730b9f127286c75f8547f275adcb9d2b2bd866efcd64ee57b0",
+      "cache": "fresh"
+    },
+    {
+      "cost": 2,
+      "raw": "0dac73bcfd78b71656a3a804da0b7f77d76e9015a94efe75644da0d8765efc11",
+      "gate": "5f85b1d578bd77c2a7963bff54f46219ea16ecab1d716f8db2bc9c675ca3bc8c",
+      "cache": "verified-reuse"
+    }
+  ],
+  "all_exit_zero": true,
+  "raw_and_gate_exact": true,
+  "cache": {
+    "identical_prior_copies_per_tape": 6,
+    "xau_sha256": "1fa4346b0c85db04bddf38a0b15c567c997c3ccacd299a45d9162ed7d4513d19",
+    "eur_sha256": "eb403b49925b8f07c9bfd939eedf902fa213ac08c0758a982be2106b0e60c277",
+    "scope": "same physical 2025 input, unchanged XAU/EUR tape generation, no realized PnL or future outcomes in cache. Recovered BTC signals still built from M1. BASE B2 exact raw+gate despite reuse; verify cache hash and input manifest each active case. No measured speedup claimed from different costs."
+  },
+  "new_mc_paths": 0,
+  "decision": "2025 HALF and LOW enabled after both parity checks. No new full replay; no promotion."
+}
