@@ -1,0 +1,141 @@
+{
+  "status": "ACTUAL_TERMINAL_PAIRED_NO_PROMOTION",
+  "prereg": "587fa983fcfc7698b93a4e53c04c5ef62b41f955",
+  "runtime": 15673498944,
+  "period": "2020 reused physical CP18 isolated $1m, not full $100 continuous or OOS",
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "dd",
+    "margin",
+    "baskets",
+    "mc_worst",
+    "receipt_sha256",
+    "audit_sha256"
+  ],
+  "rows": [
+    [
+      "CONTROL",
+      1,
+      3581944.436556404,
+      22.56811217979446,
+      43.45964237982372,
+      168,
+      33.225959953975234,
+      "9c71799579a926bca56410cf59fb1c372f798a9c9300874d33cabe63fb7868e9",
+      "aca261fe6b9d9ef3d2afe28416497fa4a4bd3280e6ee3bd206f8b13b41bd8c92"
+    ],
+    [
+      "CONTROL",
+      2,
+      3021520.1634823494,
+      23.481797202699507,
+      42.88774893456403,
+      169,
+      35.22699849949471,
+      "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1",
+      "85f76a359cd743987fe31394656244bb07a1551fd49c6b1ad7981900c3859be1"
+    ],
+    [
+      "SYMBOL05",
+      1,
+      3786227.1314171483,
+      25.9921516372481,
+      34.352504294280585,
+      168,
+      37.24494733252793,
+      "932d84bbb2ead52ec504a60218f226d871abed5e9eab02497e4f620f285b3f82",
+      "1080072c93c9e40d1bf6625f946336e829a3554a5f0214f8581203518d59b4b3"
+    ],
+    [
+      "SYMBOL05",
+      2,
+      3376500.479568294,
+      27.76249589507507,
+      21.13857856104852,
+      168,
+      38.2622936664479,
+      "a8c8a5af7ae1bbd3485445fd97ee7bf08494990d65b6ab5a81e894c9a0570afc",
+      "1dd4b99a858a831fd1aedaebb765db7644b22766599e93c7a7e0aebe1602c79c"
+    ],
+    [
+      "SYMBOL06",
+      1,
+      3831712.946351236,
+      31.452703873521827,
+      23.05635385164788,
+      168,
+      42.460661816352804,
+      "52fe6ed9ec305f0a967a9be6c040cf6d596d405c973d629672197512ad267a9b",
+      "280f69d49a13d285d93a6d213f55772eb804d3010736028eaca20c67e06565fe"
+    ],
+    [
+      "SYMBOL06",
+      2,
+      3303830.601032024,
+      31.334692935099962,
+      23.996990600314273,
+      168,
+      44.048084102457004,
+      "67015b7e441d6dc123e549a23e37a85c0894e7787e3bca19bb9900ac6ed6b646",
+      "c2341d0cf2fe84867d6969c86dc224ac9db0c23baacc802ec8bfb983c2e39a8f"
+    ],
+    [
+      "SYMBOL08",
+      1,
+      5311797.265570348,
+      34.61688543184473,
+      30.315890634075476,
+      165,
+      48.33860139818306,
+      "980ad0e4f3379a43a90bf8d49d7f623af5233011fd20d9c5418464718f4b4eaa",
+      "717f0f95b77f3b7d943a6768fe1324aa49f02556fbe622724db54cedc282d01b"
+    ],
+    [
+      "SYMBOL08",
+      2,
+      4473498.54083646,
+      34.36273584342684,
+      28.95143635275366,
+      164,
+      47.70717054821963,
+      "6951f03f687a35a497493574c01cf556b4502126a7a5012be2f24a435099e9c7",
+      "0f76fd1308c24482b7992ac0c1cff4492d32c1feb0bce32d151813badbca413a"
+    ]
+  ],
+  "new_mc_paths": 96000,
+  "comparisons": [
+    {
+      "arm": "SYMBOL05",
+      "delta_pct": [
+        5.703122940040273,
+        11.748401363531658
+      ]
+    },
+    {
+      "arm": "SYMBOL06",
+      "delta_pct": [
+        6.972986717654206,
+        9.343324627173999
+      ]
+    },
+    {
+      "arm": "SYMBOL08",
+      "delta_pct": [
+        48.293681257573695,
+        48.054565211991914
+      ]
+    }
+  ],
+  "control_min_log_return": 1.1057600701324235,
+  "symbol08_min_log_return": 1.498170773826062,
+  "decision": "No arm passes frequency>=15/month at both costs. Keep original UNCAPPED40 incumbent; SYMBOL08 component evidence only. All original authority .06, portfolio .10, margin .50, stress1.5 and DD rules unchanged. No extrapolation to full wallet. Next portfolio cap independent factor, no loosening hard .10 limit.",
+  "paired_result_sha256": "399301973c39e71bee7d49177af558ae4d578c298f32f3661ad27c91b86ce934",
+  "archive": {
+    "name": "RIZAN_CP33B_SYMBOL_CAP_PAIRED_EVIDENCE_20261203.zip",
+    "sha256": "eb1f85277529f16c9a224982af33582ec49533b42edfa52690576ca6f3e17b06",
+    "bytes": 7469303,
+    "verified_entries": 86
+  }
+}
