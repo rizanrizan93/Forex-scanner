@@ -1,0 +1,81 @@
+{
+  "status": "ACTUAL_CP37_FULL_B2_STATIC08_LOW_TERMINAL_NO_PROMOTION",
+  "parent": "3b66cad92f43c62ce95e6492112c8187cd3f6fc3",
+  "runtime": 15726111056,
+  "cost": 2,
+  "initial": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "balance": 939582482.4648532,
+  "baseline": 952783682.1639642,
+  "uplift_pct": -1.3855400702422194,
+  "dd": 40.230797080879206,
+  "margin": 48.648013416673415,
+  "baskets": 3181,
+  "fills": 164899,
+  "growth_baskets": 1342,
+  "overall_frequency": 17.77094972067039,
+  "growth_frequency": 16.16867469879518,
+  "mc_worst": 62.64424725767811,
+  "new_mc_paths": 16000,
+  "mc": {
+    "12": [
+      62.64424725767811,
+      319
+    ],
+    "24": [
+      61.45453485832044,
+      265
+    ],
+    "48": [
+      58.5336711019781,
+      147
+    ],
+    "96": [
+      56.79244543793246,
+      97
+    ]
+  },
+  "max_positions": 1816,
+  "max_gross_notional": 14429083776.148561,
+  "raw": "bb4ea26a95602bccfb125f8f2a9b492dbfc8b2de8c6a2a1e4eb87d7d7adabb9f",
+  "gate": "f6424a6e126d2f03640a25cac3133b37705b7703f9440b3462173b0f4f1866cf",
+  "ledger_residual": -0.000983119010925293,
+  "seed_prefix_exact": true,
+  "handoff": "2019-06-20T07:15:00Z",
+  "activation": "2019-06-20T07:16:00Z",
+  "added": 876,
+  "collisions": 9,
+  "skipped": 37,
+  "trace": {
+    "fills": 3757,
+    "contract_exact": true,
+    "pre_handoff_fills": 0,
+    "late_closes": 0,
+    "origin": {
+      "SWEEP20": {
+        "fills": 2120,
+        "baskets": 256,
+        "pnl": -1035325.8248777724
+      },
+      "COMPRESS24": {
+        "fills": 558,
+        "baskets": 75,
+        "pnl": 2054237.8581197215
+      },
+      "EMA20": {
+        "fills": 1079,
+        "baskets": 86,
+        "pnl": 28608601.83354957
+      }
+    }
+  },
+  "all_exit_zero": true,
+  "gates": {
+    "dd": true,
+    "margin": true,
+    "overall_frequency": true,
+    "growth_frequency": true,
+    "mc": false
+  },
+  "decision": "Full B2 actually completes and meets frequency, but balance slightly lower and MC worsens. No promotion; no live changes. Corrected binary physical prefix exact and bounded disabled parity, full A parity on earlier combined binary. Next predeclared C/D cost2 on earlier combined A-verified runtime. B1 A parity required before any cost1 active full test."
+}
