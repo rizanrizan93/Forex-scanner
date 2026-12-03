@@ -1,0 +1,54 @@
+{
+  "status": "ACTUAL_CP37_FULL_C2_ACCEL10_TERMINAL_NO_PROMOTION",
+  "parent": "7f2e7b844c5c7e85a5514318a7553d2506e50abe",
+  "runtime": 15722202286,
+  "cost": 2,
+  "initial": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "balance": 776212035.2248183,
+  "baseline": 952783682.1639642,
+  "uplift_pct": -18.532186292077956,
+  "dd": 39.12176130841704,
+  "margin": 48.648013416673415,
+  "baskets": 2805,
+  "fills": 145241,
+  "growth_baskets": 998,
+  "overall_frequency": 15.670391061452515,
+  "growth_frequency": 12.024096385542169,
+  "mc_worst": 61.97437116398952,
+  "new_mc_paths": 16000,
+  "mc": {
+    "12": [
+      61.97437116398952,
+      294
+    ],
+    "24": [
+      59.74940940228476,
+      189
+    ],
+    "48": [
+      56.89062299034905,
+      109
+    ],
+    "96": [
+      54.887960396331316,
+      54
+    ]
+  },
+  "max_positions": 1769,
+  "max_gross_notional": 14116784355.34104,
+  "raw": "1b3d12073c5112b92256f24bdadc98d62341fa6d8bc9d60dfeb8d84b5f672253",
+  "gate": "1a21124a64a34e5325a136ce13ac86c04226a8eb8bb66064aa068c2548773c4f",
+  "ledger_residual": -0.0005822181701660156,
+  "seed_prefix_exact": true,
+  "handoff": "2019-06-20T07:15:00Z",
+  "all_exit_zero": true,
+  "gates": {
+    "dd": true,
+    "margin": true,
+    "overall_frequency": true,
+    "growth_frequency": false,
+    "mc": false
+  },
+  "decision": "Full C2 ACCEL10 underperforms original STATIC08 B2 and fails MC and growth frequency. Retain negative result. Next D2 ACCEL10_FAST on same A-verified runtime; B1 A parity before cost1 active cases. No promotion."
+}
