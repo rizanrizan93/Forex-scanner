@@ -1,0 +1,40 @@
+{
+  "status": "INCOMPLETE_RESUMABLE_ACTUAL_CP34AB_NATIVE_INTEGRATION",
+  "parent": "751e9a03c12562296b82f42d58c1d6324f681a3d",
+  "target_usd": 1000000000000,
+  "actual_this_turn": {
+    "native_successes": 19,
+    "distinct_active_financial_cases": 6,
+    "mc_evaluations": 96000,
+    "identical_repeats_or_controls": 13,
+    "integrated_signal_exports": 3,
+    "observed_recovered_fill_contracts": 362,
+    "all_fill_trace_audits_pass": true
+  },
+  "checkpoints": {
+    "cp34a_static_2023": "24ee9f3dec19282699c086e052635267be89a864",
+    "cp34a_adaptive_2023": "3f1d62b98d2f8c1ce76409d202dc3cbe937cde6a",
+    "cp34b_build": "d8a7a857f4e73de439e83d7428a9111028fd6dad",
+    "cp34b_signal_tape": "cc4df93be8898cc3e800ac2221892163b5392268",
+    "cp34b_2023": "834e3d491ab3784d2fe7222c7ebb4a3654ac9e11",
+    "cp34ab_2023": "18efe9be9468b433dceadc5807f1abdc88a73037",
+    "cp34b_2025": "751e9a03c12562296b82f42d58c1d6324f681a3d",
+    "overlap": "4ed9ca10e33beb45f49be2ec65b97b5a68a3dff3",
+    "trace": "caeaf068120091261afdf9f8164191524f4ddd8f"
+  },
+  "archive": {
+    "name": "RIZAN_CP34AB_NATIVE_INTEGRATION_EVIDENCE_20261203.zip",
+    "bytes": 86197601,
+    "sha256": "5bdd1b784ea44491ae9315f56cfec7b7d472a10b69bce71c3e1718b9bdda4ab8",
+    "verified_manifest_entries": 223
+  },
+  "results": {
+    "cp34a_static_2023": "Improved activity 57 to 86/85, MC fails",
+    "cp34a_adaptive_2023": "Exact nonbinding both costs",
+    "cp34b_2023": "Risk pass, 158/157 baskets frequency fail, B1 uplift B2 regression",
+    "cp34ab_2023": "Exact nonbinding headroom both costs",
+    "cp34b_2025": "208 baskets each and all numerical risk gates pass, both balances regress relative to disabled XAU adaptive"
+  },
+  "decision": "No promotion. No new full continuous $100 replay. CP17 remains incumbent; best V5 nonpromotional full B1 $1.729B and Frozen V4 $2.889B historical normal-cost record. Recovered BTC alpha integration is actual native, but additional entries are not consistently incremental profitable under shared-wallet admission. Before further fitting, preregister separate reduced recovered exposure/priority reservation experiments (e.g. 0.5% and 1.25% caps within existing 2.5% added-origin cap) and causal completed-signal evidence selection; do not use calendar or historical realized missing PnL. Finish CP34A/CP34B remaining fixed windows and separate 2025 combination only with exact controls; no duplicate MC for exact receipts. All jobs terminal. No main/frozen/VPS/LIVE modification.",
+  "limitations": "Synthetic M1, historical reused windows, isolated $1m initial per year, sampled-equity Monte Carlo not market path simulation, no broker-certified capacity or independent OOS. Full strategy selection and V4 growth recovery remain open."
+}
