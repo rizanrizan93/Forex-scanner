@@ -1,0 +1,23 @@
+{
+  "status": "ACTUAL_2022_FOUR_RAW_AND_GATE_PARITIES",
+  "parent": "d411680414f5f422ef0d9ac405606f0b35ecde67",
+  "year": 2022,
+  "initial": 1000000,
+  "native_cases": 8,
+  "raw_sha256": [
+    "dfb60c36e51f49dfb8fa762026abe2eafcd8567ca6cc1d79dbb08ab6b30fa413",
+    "2944ae77be471047e994f1246ad858a7dbdf8e915dfcf31ddd1e38974c1831ab",
+    "d899988e01ae7b59c6c0bf223dc60c9907a5bff1a86bd21d3e2f662e660780c6",
+    "63b33c110e346f2424743616f87a7d5cf3775c5d1fd46d7095160840f791c4de"
+  ],
+  "gate_sha256": [
+    "607f223d32d167c033e483b13de2da16b6a87691784ba802e86ee3480136a9ae",
+    "50edd52fd89ff958cae6a6a6650ca0fa2528860764365a7ad2ff73a8aa03ed39",
+    "14fa89e2322b4ba2b02f803b014fe87d545b093e3a1da90de65bbb6a5c701912",
+    "f25e859f4d8dd33978f4d420506e72017ceeda3d21f307c978a4500360941f98"
+  ],
+  "all_exit_zero": true,
+  "all_raw_byte_equal": true,
+  "all_gate_json_equal": true,
+  "decision": "All 2022 active arms authorized for bounded tests; no new MC for identical control series or full claim."
+}
