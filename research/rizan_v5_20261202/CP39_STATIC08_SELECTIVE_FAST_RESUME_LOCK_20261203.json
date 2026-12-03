@@ -1,0 +1,90 @@
+{
+  "status": "CP39_BOUNDED_MATRIX_TERMINAL_NO_PROMOTION_DEMO_READINESS_PENDING",
+  "parent": "d96041a79501f7f0b7912b4b1b927bd846d46d70",
+  "benchmark": {
+    "branch": "freeze/v5-static08-margin40-1729243897-20261203",
+    "commit": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+    "full_B1": 1729243897.4872763,
+    "full_B2": 952783682.1639642
+  },
+  "actual": {
+    "native_completed": 20,
+    "exact_controls": 4,
+    "exact_economic_duplicates": 4,
+    "distinct_new_financial_cases": 12,
+    "sampled_equity_mc_paths": 192000,
+    "new_fixture_assertions": 82200,
+    "new_trace_fills": 237,
+    "duplicate_trace_fills": 225,
+    "preinput_failures": 2,
+    "all_terminal": true
+  },
+  "summary": {
+    "FAST10": {
+      "balance_2020": [
+        5215636.699983977,
+        4061141.4433943196
+      ],
+      "balance_2023": [
+        2777424.292831335,
+        2628914.4334953837
+      ],
+      "geo_uplift_pct": 27.62616307283412,
+      "worst_mc": 45.163310759100476,
+      "risk_pass": 4,
+      "frequency_pass": 0
+    },
+    "FAST15": {
+      "balance_2020": [
+        4769556.920927035,
+        3942619.434576999
+      ],
+      "balance_2023": [
+        2411870.577450376,
+        2167457.3740923833
+      ],
+      "geo_uplift_pct": 13.956222769098826,
+      "worst_mc": 48.662583657056615,
+      "risk_pass": 4,
+      "frequency_pass": 0
+    },
+    "FAST15_RESERVE": {
+      "balance_2020": [
+        3837659.176321129,
+        2905229.577871262
+      ],
+      "balance_2023": [
+        3310932.8850547876,
+        2148408.0089895176
+      ],
+      "geo_uplift_pct": 8.000230045775103,
+      "worst_mc": 48.80007453654594,
+      "risk_pass": 4,
+      "frequency_pass": 2
+    },
+    "STATIC_RESERVE": {
+      "exact_CP37_LOW_all_four": true,
+      "geo_uplift_pct": 9.512953080820164,
+      "worst_mc": 54.8145927896383,
+      "risk_pass": 4,
+      "frequency_pass": 2
+    },
+    "classification": "Geometric ratios across four isolated matched annual diagnostics, not chained equity, no full replay projection."
+  },
+  "archive": {
+    "name": "RIZAN_CP39_STATIC08_SELECTIVE_FAST_EVIDENCE_20261203.zip",
+    "bytes": 56870823,
+    "sha256": "cef01227233417772dc36128ab43218dba40d95b4a6643a526a1142d37cbc371",
+    "verified_entries": 271,
+    "summary_sha256": "b95e2a83ab821581747282e16cfa6903c6a12e88e4e9d9c573fe658a8c4a4801"
+  },
+  "demo": {
+    "checkpoint": "c27f0809bcbfe95056fc450c35ed887c30a7fcd8",
+    "probe": "RizanV5BrokerProbe.algo",
+    "sha256": "f0a300498a46a9a15296b5bf9d18ee651fb5ca7053d5b25ebe16f8621fddf4f6",
+    "trade_methods": false,
+    "static08_trading_algo_ready": false,
+    "broker_logs_pending": true
+  },
+  "decision": "Retain original STATIC08 immutable benchmark. FAST10 materially improves two-window risk/return tradeoff, not frequency. FAST15+LOW reserve improves stress but regresses growth; reserve alone nonbinding in all tested controls. Next prereg separate FAST10+LOW and causal alpha admission using incumbent occupancy/realized contemporaneous evidence, not per-year selection; add binding reserve diagnostic only if evidence supports it. Test remaining windows and only qualifying continuous $100 both costs. No full new result, no independent OOS, no live deployment. Existing full seed retrospective and broker execution/capacity unresolved. All processes terminal, main/frozen/VPS/LIVE unchanged."
+}
