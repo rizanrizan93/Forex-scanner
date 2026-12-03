@@ -1,0 +1,21 @@
+{
+  "status": "PREREGISTERED_FULL_STATIC08_MARGIN40_SUPPLEMENTAL_REFERENCE",
+  "parent": "9f32c77acd0cb46a5618c9b7596e35eed961d787",
+  "replaces_not_waives": "Standalone STATIC08 conditional full reference3652873 blocked by 2022 B1 observed margin51.91%. New interaction independently tested in six native cases; all pass DD/MC/margin, both-cost return improves vs UNCAPPED40 in three historical windows; frequency fails. This new full test is diagnostic, never a promotion waiver.",
+  "arm": {
+    "dynamic_mode": "STATIC08",
+    "native_entry_margin": 0.4,
+    "symbol_stress": 0.08,
+    "seed": 0.06,
+    "authority_basket": 0.06,
+    "portfolio": 0.1,
+    "hard_margin": 0.5,
+    "stress": 1.5,
+    "positions": "no artificial cap",
+    "initial": 100,
+    "leverage": 200
+  },
+  "build": "Pinned CP17 runtime with prior exact full parity indexed OrderAuthority and unchanged CP33 dynamic symbol source; add narrow opt-in RESEARCH_CP33_FULL_STATIC08_MARGIN40=1 allowing non-diagnostic wallet only for mode STATIC08, Period.StartYear 2012, SeedSettings.LastYear2026, seed config nonnull, EntryMargin .40; CONTROL unchanged. No changes to entry/exit/seed/stop rules. New fixture build and runtime hash verification. Reproduce actual 2022 STATIC08_MARGIN40 raw byte parity both costs against terminal receipts d899988e.../63b33c11..., plus gate core, then full run. Prior exact INDEX full CP17 controls retained. No claim new combined full neutral parity unless actually tested.",
+  "full": "Canonical SHA inputs, profile and seed tape, one full native run at a time. Cost1/2. Exact pre-handoff order/equity/basket ledger parity with corresponding CP17 receipt; if divergent, report blocker and no qualification. Both full balance and realized path, floating DD, max margin, MC sampled equity 16k each, accepted frequency full and 2020+, hard constraints, actual broker limitations. No calendar adaptation or future data. All terminal receipts stored. Never assert actual $3B until native receipt. Candidate still needs prospective Seed/phase, physical financial prefix, independent OOS, real ticks/stopout/broker capacity, Growth>=15 and both-cost risk gate. No automatic deployment.",
+  "protected": "Research branch only, frozen V4/V1/R3/CP17/main/VPS/LIVE unchanged."
+}
