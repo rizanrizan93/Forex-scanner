@@ -1,0 +1,31 @@
+{
+  "status": "ACTUAL_CP39_BUILD_AND_2023_DISABLED_CONTROL_PARITY",
+  "parent": "2af66a0c5d3d39d84304e86995436ece98acdcfd",
+  "prereg": "728d3ac473a68adff35999cfd42edf448d857885",
+  "source": "a567e3561a46ba9b309b82e33275caeb9a50800f",
+  "run": 47129524202,
+  "job": 144335081476,
+  "artifact": {
+    "id": 15734422141,
+    "bytes": 33798480,
+    "sha256": "b7c62226068c1d38c06299c4aeffbbd3154485881c9ecbab00368b82b0cf2080",
+    "manifest_entries": 187,
+    "verified": true
+  },
+  "new_fixture_assertions": 82200,
+  "controls": [
+    {
+      "cost": 1,
+      "raw": "856b9940b934d780cf6ccc0b4b8da7616fc6c639fd32e1016e93a82e40ed1c40",
+      "gate": "01fa1dff623a19bee83a1eb3889b348e7258ac90769639bf8706d24d2ac2c112"
+    },
+    {
+      "cost": 2,
+      "raw": "58eefc09c80dfd683e5ad5353321ccb5ba346a457cd3dee2b46781149d6757fb",
+      "gate": "0f62a74de03068b76306315eff574114eb87e0d64c7fbf44808c99425ea77807"
+    }
+  ],
+  "all_raw_gate_exact": true,
+  "all_exit_zero": true,
+  "decision": "2023 active pairs permitted. No changes to production/frozen refs, no actual live deployment. FP Markets DEMO read-only CP14 probe artifact reverified, not STATIC08 trading cBot."
+}
