@@ -1,0 +1,43 @@
+{
+  "status": "PREREGISTERED_CP37_STATIC08_PRESERVATION_FULL_REFERENCE",
+  "parent": "fbf54e77a1a119985e4c2384065f5579a5e13abe",
+  "immutable_reference": {
+    "branch": "freeze/v5-static08-margin40-1729243897-20261203",
+    "commit": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+    "runtime": 15683404227,
+    "sha256": "95c4a0da5facb336c7aecfdb8dd6c03ee734f0c1b42cceface7098ccf573bdc5",
+    "balance": [
+      1729243897.4872763,
+      952783682.1639642
+    ],
+    "raw": [
+      "33e0d5136244c6042a16ca43d178be822839c4eaa4ae1899429cb6b2dffe70ea",
+      "a74edc2b50a7b8a45592c758dcba2d69dc3ee855045e842c6d9d0c9ec70e62b2"
+    ]
+  },
+  "arms": [
+    {
+      "id": "A",
+      "mode": "STATIC08",
+      "recovered": 0
+    },
+    {
+      "id": "B",
+      "mode": "STATIC08",
+      "recovered": 1,
+      "cap": "LOW"
+    },
+    {
+      "id": "C",
+      "mode": "ACCEL10",
+      "recovered": 0
+    },
+    {
+      "id": "D",
+      "mode": "ACCEL10_FAST",
+      "recovered": 0
+    }
+  ],
+  "policy": "Full continuous reference diagnostics only, retrospective 10512 seed held identical, no promotion. Profile/seed/tape inputs fixed SHA, $100 wallet, costs1/2, leverage200, margin<=50, all original native risk/admission constraints, no artificial position cap. Narrow opt-in permits only enumerated combinations in full profile 2012–2026; diagnostic defaults unchanged. B combines STATIC08 with recovered BTC LOW .005, preserve prior incumbent including BTC compression timestamp priority (late merge at selectedBtc after original MergeCompression). C/D substitute existing CP36 effective cap for STATIC08; no simultaneous arbitrary additional tuning. A must match full baseline raw and gate exact in combined runtime before active cases (B2 first to avoid duplicate work; B1 parity before B1 active). B/C/D are research-only diagnostic references despite prior annual frequency fail; not promoted. Check exact seed order/basket/equity prefix and handoff vs same cost reference, native accounting, full/growth freq, MC sampled-equity 4 blocks x4000. No use of date/regime from future, no fixed-ledger injection; no claim independent OOS/broker capacity. If time or memory restricts execution, save terminal receipts and resumable code, no fabricated completion. Sequential full replays.",
+  "protected": "main, frozen V1/V4/R3/CP17 and new STATIC08 freeze; VPS/LIVE unchanged"
+}
