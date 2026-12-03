@@ -1,0 +1,109 @@
+{
+  "status": "INCOMPLETE_RESUMABLE_ACTUAL_TERMINAL_RESEARCH_CYCLE",
+  "parent": "67b1e43ef711bc0ef1f261b75aea41d99b66240a",
+  "ultimate_target_usd": 1000000000000,
+  "incumbent": {
+    "name": "UNCAPPED40",
+    "full_b1": 804627299.3579174,
+    "full_b2": 292860841.6488881
+  },
+  "nonpromotional_full_reference": {
+    "name": "STATIC08_MARGIN40",
+    "full_b1": 1729243897.4872763,
+    "full_b2": 952783682.1639642,
+    "b2_mc": 61.64539482644534
+  },
+  "completed_this_cycle": {
+    "canonical_m1_rows": 14943348,
+    "native_2020_2022": 42,
+    "active_cases": 18,
+    "parity_cases": 24,
+    "reference_2023": 4,
+    "total_native": 46,
+    "mc_evaluations": 352000,
+    "conservative_repeated_mc_evaluations": 32000,
+    "shadow_configurations": 192,
+    "shadow_trade_cost_evaluations": 177246,
+    "shadow_validation_pass": 0,
+    "physical_signal_prefix_checks": 24,
+    "exact_signals": 8901
+  },
+  "stress_2023_reference": {
+    "columns": [
+      "arm",
+      "cost",
+      "balance",
+      "dd",
+      "mc",
+      "margin",
+      "baskets",
+      "raw_sha256",
+      "gate_sha256"
+    ],
+    "rows": [
+      [
+        "CONTROL",
+        1,
+        2079462.3863998814,
+        38.51140104038987,
+        47.936641952374046,
+        15.653852940417545,
+        118,
+        "03002b9d6219b9280de6a3dec72a0089b598c4e6c6cb7d756daa0f18a85a7549",
+        "45de519851951cc51634131bc44d7d7ad2fc265946205b025348ae51c635ddaf"
+      ],
+      [
+        "CONTROL",
+        2,
+        1927585.8728776358,
+        38.587049143376625,
+        47.324671109915336,
+        13.157020476579978,
+        118,
+        "fa48584987ade3eef64a8d7b8e27f6ef5cbd89713173eb1c0cd2decd8329f4af",
+        "5eebaa3b2587f77d9f54980e5da0eba6d633a9ba8fc114cec3ea4d53a055caed"
+      ],
+      [
+        "STATIC08",
+        1,
+        1616783.9941448811,
+        45.50711194962302,
+        64.29410179392465,
+        23.869130798399528,
+        57,
+        "856b9940b934d780cf6ccc0b4b8da7616fc6c639fd32e1016e93a82e40ed1c40",
+        "01fa1dff623a19bee83a1eb3889b348e7258ac90769639bf8706d24d2ac2c112"
+      ],
+      [
+        "STATIC08",
+        2,
+        1517310.5761899601,
+        45.37428129503905,
+        64.08071059708645,
+        22.337110523295,
+        57,
+        "58eefc09c80dfd683e5ad5353321ccb5ba346a457cd3dee2b46781149d6757fb",
+        "0f62a74de03068b76306315eff574114eb87e0d64c7fbf44808c99425ea77807"
+      ]
+    ],
+    "all_exit_zero": true,
+    "ledger_reconciled": true,
+    "decision": "STATIC08 both MC>60 and frequency fail, underperforms CONTROL. Fresh ref hash locked, no claim new-runtime parity or independent OOS."
+  },
+  "artifacts": {
+    "resume": {
+      "name": "RIZAN_CP33E_CP35_RESEARCH_RESUME_20261203.zip",
+      "bytes": 101764345,
+      "sha256": "97316499ea8f0b82b4a6737def4edc2db9d4220dfa20324a5d131dc385c9e186",
+      "manifest_entries": 66
+    },
+    "canonical": {
+      "name": "RIZAN_CP33E_CANONICAL_M1_INPUTS_20261203.tar.zst",
+      "bytes": 168308424,
+      "sha256": "7cdeca844f59b5b3df5ea79eef4fcb434f81c5d659f25879f3863ae52de73854"
+    },
+    "executed_cp33f_source_git_blob": "586bc533c1725cf515177af2d53321fc59c30236",
+    "source_correction_commit": "9af07872d340944cf9d3858550b910ffe6e13689"
+  },
+  "next": "Restore resume archive and canonical input archive, verify hashes. Complete 2023 new runtime CONTROL/STATIC08 both costs and exact raw/gate parity, then all three active arms both costs; 2025 independently generate paired references and same gates. No date-based selection. Prioritize causal entry-family selection, CP34 prospective Seed/phase, exact frozen Bear R3 source and genuine regime alternatives; CP36 stress and broker execution capacity. No full new candidate without qualification, no risk waiver. All local native/screen processes terminal; no background jobs. No frozen/main/VPS/LIVE changes."
+}
