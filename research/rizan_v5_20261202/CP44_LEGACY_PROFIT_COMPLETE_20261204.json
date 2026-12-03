@@ -1,0 +1,108 @@
+{
+  "status": "CP44_COMPLETE_PROFIT_DIAGNOSTIC_NO_PROMOTION",
+  "parent": "357efa7f875d6fdac4429650ad28125a1118806e",
+  "prereg": "b1704d8c84744f200eb75db1f2353c90336ceea3",
+  "source_git_blob": "8022ed2912b5ddb4f5e3a73238a30c8cf79d465b",
+  "source_sha256": "c52dac1ef8c7285d7ace196e3ee85f650ca5a1b9be1ec5972140d66e39463368",
+  "runtime": 15737983832,
+  "source_artifact": 15700658955,
+  "initial": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "actual": {
+    "full_native_terminals": 4,
+    "physical_prefix_native_terminals": 2,
+    "all_exit_zero": true,
+    "mc_paths": 64000,
+    "all_processes_terminal": true
+  },
+  "inputs": {
+    "seven_raw_early_hashes_exact": true,
+    "all_four_CP36_unmask_source_only_tape_prefix_hashes_exact": true,
+    "full_legacy_rows": 6246,
+    "full_source_only_rows": 3734,
+    "archived_base_rows": 2512,
+    "guard_start": 0.45,
+    "guard_factor": 0.35,
+    "classification": "Archived 8400 base signal origin not fully verified; no 10512 admission mask used. Source family and fixed contracts historically selected."
+  },
+  "results": {
+    "LEGACY_UNMASK_B1": {
+      "balance": 11969.455499993806,
+      "dd": 45.31310446183419,
+      "margin": 36.83480309630085,
+      "pf": 1.1336154091141788,
+      "baskets": 1301,
+      "mc": 67.64510887236558,
+      "peak": 21776.86149999617,
+      "graduation": "2019-06-20T08:15:00Z",
+      "growth_preflight": 1802,
+      "growth_preflight_blocked": 1802,
+      "growth_baskets": 0,
+      "raw": "0fd7dbbacb589a7fdbc9d2c28a8f71e358619e72f74a112f27f8b9a8ab0dbc5e"
+    },
+    "LEGACY_UNMASK_B2": {
+      "balance": 2327.226000002234,
+      "dd": 45.30630547418492,
+      "margin": 32.83885890486005,
+      "pf": 1.1368242312935548,
+      "baskets": 1111,
+      "mc": 70.71388465434624,
+      "peak": 4255.0170000013395,
+      "graduation": null,
+      "growth_baskets": 0,
+      "raw": "83856c193c668bef32f9a8f1aeffdfc2e8780baa46ef3ef11f86a323eab5102f"
+    },
+    "SOURCE_ONLY_B1": {
+      "balance": 114.26399999994322,
+      "dd": 45.53241794518715,
+      "margin": 23.775186163605035,
+      "pf": 1.0313902924243024,
+      "baskets": 300,
+      "mc": 73.44696007742425,
+      "raw": "c67dfacd82a065b2547592fcbb1a934e2d1c2fae8581cd4c0e5a46e1eb087520"
+    },
+    "SOURCE_ONLY_B2": {
+      "balance": 63.969500000051326,
+      "dd": 45.547213497086126,
+      "margin": 29.185267342853994,
+      "pf": 0.8968700804306261,
+      "baskets": 290,
+      "mc": 80.30929033833992,
+      "raw": "1d42da5ed6a0daa8c837c418d78d959cd55ac21dfa9988f908c965aa0696505e"
+    }
+  },
+  "physical_prefix": {
+    "before": "2019-12-01T00:00:00Z",
+    "source_only_rows": 1799,
+    "legacy_rows": 4311,
+    "all_tape_exact": true,
+    "legacy_native": [
+      1301,
+      1301,
+      5611,
+      2601
+    ],
+    "source_native": [
+      300,
+      300,
+      1604,
+      600
+    ],
+    "fields": [
+      "orders",
+      "baskets",
+      "equity",
+      "cash"
+    ],
+    "all_exact": true,
+    "sha256": "a655700304e44505eae390cf1ce2e0c048af1f7a4ab2130f4aa3242d676fa665"
+  },
+  "evidence": {
+    "archive": "RIZAN_CP44_LEGACY_PROFIT_EVIDENCE_20261204.zip",
+    "sha256": "5217722a8907ec9a678b58105fbe04d54b78111f180c0e511bdcd99a46e90d81",
+    "bytes": 2374841,
+    "verified_entries": 99,
+    "summary_sha256": "37acb82790532a17c18e39641ef1eb6248f17e9df2856427b1f291401d0d9780"
+  },
+  "decision": "Profit restored in legacy diagnostic both costs but MC, frequency, fully causal source and growth activation fail. No promotion. Next isolate source regeneration for 8400 families and preemptive DD sizing/transition repair without relaxing hard risk limits. No independent OOS or market-path MC. Frozen/main/VPS/LIVE unchanged."
+}
