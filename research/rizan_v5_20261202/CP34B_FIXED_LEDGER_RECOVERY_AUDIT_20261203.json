@@ -1,0 +1,111 @@
+{
+  "status": "ACTUAL_PARTIAL_FIXED_LEDGER_RECOVERY_AND_CONCENTRATION_AUDIT_NOT_NATIVE",
+  "parent": "a3e638d5fc05fe5331b9da48ad1008fda09d55c8",
+  "original_freeze": "6247015a8ec7e22e001100fb491d6548db1aa8ab",
+  "archive": {
+    "name": "RIZAN_BTC2325_REPLAY_REPRODUCIBLE_2019_2026.zip",
+    "sha256": "c82e2d7688461669dc6ff2932ab3b1022e3ce7e33d2a2a8ea52aa417f8ffc01f",
+    "bytes": 1292487,
+    "library_file_id": "file_0000000074e88207849dbc66a06b831a"
+  },
+  "cases": 48,
+  "exact_locked_cases_within_one_dollar": 8,
+  "assumed_seed": 1864411.39,
+  "locked_balances": [
+    [
+      "R21_PARTIAL_GUARD70",
+      92131490701401.2,
+      29072818628539.54
+    ],
+    [
+      "R28_PARTIAL_GUARD70",
+      64014445030256.18,
+      20430305428574.07
+    ],
+    [
+      "R9_DEFENSIVE_GUARD55",
+      211718305103.63,
+      179674826955.34
+    ],
+    [
+      "R9_DEFENSIVE_GUARD40",
+      15942925901.64,
+      15065577483.14
+    ]
+  ],
+  "cp17_amount_sensitivity": {
+    "seeds": [
+      1077103.8989998214,
+      534732.291000322
+    ],
+    "columns": [
+      "profile",
+      "cost1_balance",
+      "cost2_balance",
+      "cost1_closed_MC_P95",
+      "cost2_closed_MC_P95"
+    ],
+    "rows": [
+      [
+        "R21_PARTIAL_GUARD70",
+        53262867971667.984,
+        10964657289521.252,
+        70.53153275272203,
+        76.72387901943276
+      ],
+      [
+        "R28_PARTIAL_GUARD70",
+        36803154475741.36,
+        5014193209626.836,
+        68.95113792338276,
+        77.09457807043805
+      ],
+      [
+        "R9_DEFENSIVE_GUARD55",
+        132170563035.84262,
+        56893175878.5202,
+        47.64831001699278,
+        54.71082959410839
+      ],
+      [
+        "R9_DEFENSIVE_GUARD40",
+        9558423882.37588,
+        4713245032.311212,
+        36.47326728762861,
+        42.98615462171403
+      ]
+    ],
+    "mc_evaluations": 16000,
+    "blocks_calendar_days": [
+      20,
+      60
+    ],
+    "note": "Same frozen ledger from 2019, handoff AMOUNTS only, not timestamp-aligned or continuous from $100."
+  },
+  "concentration": {
+    "max_abs_core_realized_pnl_fraction_locked": {
+      "R21_B1": 2.4357,
+      "R28_B1": 3.1309
+    },
+    "noncausal_clipping_B1_R21": {
+      "cap20": 63746889264.81,
+      "cap10": 993900892.67
+    },
+    "noncausal_clipping_B1_R28": {
+      "cap20": 57929570915.14,
+      "cap10": 1155889230.54
+    },
+    "note": "Clipping based on realized future outcome is descriptive only and must never be used in execution."
+  },
+  "evidence": {
+    "name": "RIZAN_FIXED_LEDGER_RECOVERY_AUDIT_20261203.zip",
+    "bytes": 12914,
+    "sha256": "25abbe801364c5d63d321f2452148da1637683b622e90021e8d1ef8f5239cf5a",
+    "manifest_entries": 4,
+    "source_sha256": "4ab04e05a33f53378435b92e9d5bf489fa06e95b9d5fa6b4ed4119f09ca9eaa5",
+    "mc_source_sha256": "2a52fac7ec4fcd4658745f32147e4be54b67804999a8508c14a06b49ef6fbafd",
+    "audit_sha256": "adc9954dab261c37e720763461435c7fa097c23def37c03e494c6e7bad7125da",
+    "mc_sha256": "9942926e08e405385680f9e3aaa664fb065965c4113deb5d393ce63c18bd7bc1"
+  },
+  "decision": "Prioritize recovery of actual R9 defensive entry/exit/sizing source, not PnL injection; retain R21/R28 as high-growth but closed-MC-failing references. Missing full original 104 tapes/kernel, R66 source and full archive. No native replay or floating DD for fixed-ledger audit. No promotion or deployment; keep all existing hard gates."
+}
