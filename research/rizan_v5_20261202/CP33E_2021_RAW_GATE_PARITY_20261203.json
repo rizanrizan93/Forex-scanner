@@ -1,0 +1,24 @@
+{
+  "status": "ACTUAL_2021_FOUR_RAW_AND_GATE_PARITIES",
+  "parent": "ec63c9d83efe3d0389439a93b8ea4588ef2137ff",
+  "year": 2021,
+  "initial": 1000000,
+  "native_cases": 8,
+  "raw_sha256": [
+    "a7367ec4a77878e8f4caa8462bb931f9ab1fa6b16a5d3af8a1849d655c59d95e",
+    "bb54f3766c5886ac950449a87b14fdcb29b3bbc0e7b6acd9312340aa82035d7a",
+    "c9efc690f8ba6f80fbfb581bb4fd4757b8a159027ddca4883202618bfe61f9a3",
+    "74a97877be2a64b2e1299a93873db01ceb8a2df73d12b614bb3b05d0a6d18f53"
+  ],
+  "gate_sha256": [
+    "e16ad8102223f128a11f885c97c7dccb32de31c7cd5c65a03690333d6feb872c",
+    "05bc8fc2a87a4b9844bf2f8bd52f10b71bdde49c397e76252b3d1ee72b6376ce",
+    "c9a0974577dcc19010fa8b01d719a9240a6613002775887b31de37108a8a284f",
+    "fcb23831eccb4094a4a74fc2980ae079b291451c95a658cd40ed3f7a1f76ec86"
+  ],
+  "all_exit_zero": true,
+  "all_raw_byte_equal": true,
+  "all_gate_json_equal": true,
+  "reference_2022_B1_control": "dfb60c36e51f49dfb8fa762026abe2eafcd8567ca6cc1d79dbb08ab6b30fa413",
+  "decision": "2021 active arms allowed. 2022 B1 reference alone is not parity authorization. No new MC for identical controls. No full or live claim."
+}
