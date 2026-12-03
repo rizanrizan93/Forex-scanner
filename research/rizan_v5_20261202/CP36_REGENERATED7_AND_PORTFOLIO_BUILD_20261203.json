@@ -1,0 +1,58 @@
+{
+  "status": "ACTUAL_CP36_REGENERATED7_PAIRED_NATIVE_TERMINAL_AND_PORTFOLIO_BUILD",
+  "parent": "4b2f66f8292fe4842235908440b8d24ea569f8ee",
+  "seed": {
+    "runtime": 15683404227,
+    "initial": 100,
+    "period": "2012–2018",
+    "rows": [
+      {
+        "cost": 1,
+        "balance": 129.3789999999564,
+        "dd": 38.327370837089916,
+        "mc": 69.47649336868106,
+        "margin": 23.775186163605035,
+        "baskets": 198,
+        "orders": 527,
+        "raw": "c99ba70d9c041c375a96b60b384ca7439e5c4e7e96ea993c8ebeece3ec36de45"
+      },
+      {
+        "cost": 2,
+        "balance": 89.16000000004436,
+        "dd": 36.02272385185562,
+        "mc": 72.66695834214943,
+        "margin": 29.185267342853994,
+        "baskets": 237,
+        "orders": 892,
+        "raw": "2901af0a6e94cc98590da2b93449fed655e1492b4224dbf2c7e39559355a2c03"
+      }
+    ],
+    "all_exit_zero": true,
+    "ledger_reconciled": true,
+    "mc_paths": 32000,
+    "decision": "Both fail MC and frequency. Raw seven families regenerated from exact source, fixed contracts; historical family selection reused. Minimum lot and fixed contract interactions need audit. No claim that mask alone explains all differences."
+  },
+  "build": {
+    "prereg": "741c9613914935d54f64f12dca01b448de8147d0",
+    "source": "f5e39ae50fef31e4b242c18e0cf0592995a17b42",
+    "workflow": "063eb838210ce675bf2a1406e643d43b43622f31",
+    "failed_runs": [
+      {
+        "id": 47072597526,
+        "cause": "fixture local symbol/cfg variable collisions"
+      },
+      {
+        "id": 47072919509,
+        "cause": "exact floating point floor comparison; corrected tolerance"
+      }
+    ],
+    "successful_run": 47073161907,
+    "job": 144137484180,
+    "artifact": 15703360237,
+    "zip_sha256": "f6d9431e6477a5e30c3e7ac01337f2739ddb8289f09c7d67a9083248e2d31f8e",
+    "manifest_entries": 187,
+    "locally_verified": true,
+    "new_fixture_assertions": 337379
+  },
+  "decision": "Phase A three pairs terminal, no promotion. Portfolio-first 2020 parity then active arms; no new full 2012–2026 result."
+}
