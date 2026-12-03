@@ -1,0 +1,45 @@
+name: RIZAN CP36 pinned Phase A source recovery
+on:
+  push:
+    branches: ['research/rizan-v5-autonomous-20261202']
+    paths: ['.github/workflows/rizan-v5-cp36-phasea-source.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '64f4b0a992ec99d2c441b7e804a39bff5e2e3e34'
+          persist-credentials: false
+      - name: Verify and extract pinned archived source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object research/standalone_alpha_search_20261130/NATIVE_PHASE_A_SOURCE_TRANSFER.md)" = 7c079a8dab273a503d7a6ef32afa46124a31cc98
+          test "$(git hash-object research/standalone_alpha_search_20261130/NATIVE_PHASE_A_TAPES_AND_AUDIT.md)" = ffec2ef203094b176943008c8a977348484828be
+          python - <<'PY'
+          import os,re,base64,hashlib,shutil
+          from pathlib import Path
+          dst=Path(os.environ['RUNNER_TEMP'])/'phasea'
+          dst.mkdir()
+          for p in ['NATIVE_PHASE_A_SOURCE_TRANSFER.md','NATIVE_PHASE_A_TAPES_AND_AUDIT.md']:
+              body=(Path('research/standalone_alpha_search_20261130')/p).read_text()
+              for m in re.finditer(r'^FILE (\S+) ([a-f0-9]{64})\n([\s\S]*?)\nEND$',body,re.M):
+                  raw=base64.b64decode(m[3])
+                  assert hashlib.sha256(raw).hexdigest()==m[2],m[1]
+                  f=dst/m[1]; f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(raw)
+          shutil.copytree('research/phase10m_10512_permanent_freeze',dst/'freeze10512')
+          print('VERIFIED_PHASE_A_FILES',len(list(x for x in dst.rglob('*') if x.is_file())))
+          PY
+          cd "$RUNNER_TEMP/phasea"
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/phasea_manifest"
+          mv "$RUNNER_TEMP/phasea_manifest" SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-cp36-phasea-pinned-source
+          path: ${{ runner.temp }}/phasea
+          retention-days: 7
+          if-no-files-found: error
