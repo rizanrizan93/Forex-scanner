@@ -1,0 +1,61 @@
+{
+  "status": "CP37_COST2_MATRIX_TERMINAL_NO_PROMOTION_PAIRED_MATRIX_INCOMPLETE",
+  "parent": "230245137cebcbf912dd4c2711cfc5ed236c517a",
+  "immutable_reference": {
+    "branch": "freeze/v5-static08-margin40-1729243897-20261203",
+    "commit": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+    "B1": 1729243897.4872763,
+    "B2": 952783682.1639642,
+    "verified_unchanged": true
+  },
+  "actual_this_turn": {
+    "new_full_challenger_terminals": 3,
+    "full_MC_paths": 48000,
+    "conditional_phase_MC_paths": 64000,
+    "recovered_fill_contracts_verified": 3757
+  },
+  "matrix_cost2": {
+    "A": {
+      "balance": 952783682.1639642,
+      "dd": 39.76581907208655,
+      "mc": 61.64539482644534,
+      "growth_frequency": 11.855421686746988
+    },
+    "B": {
+      "balance": 939582482.4648532,
+      "dd": 40.230797080879206,
+      "mc": 62.64424725767811,
+      "growth_frequency": 16.16867469879518
+    },
+    "C": {
+      "balance": 776212035.2248183,
+      "dd": 39.12176130841704,
+      "mc": 61.97437116398952,
+      "growth_frequency": 12.024096385542169
+    },
+    "D": {
+      "balance": 686364913.584987,
+      "dd": 39.46220272313049,
+      "mc": 59.597402083353124,
+      "growth_frequency": 12.072289156626505
+    }
+  },
+  "all_four_seed_prefix_exact": true,
+  "all_four_margin": 48.648013416673415,
+  "checkpoints": {
+    "full_A": "316f3eae43aed06bb803510befffa60d6fc9fb03",
+    "full_B": "939eb0122f3756e107b90370e07691e706c20007",
+    "full_C": "2ffe12e371c0f0fa8f051a34e798b2011a856370",
+    "full_D": "230245137cebcbf912dd4c2711cfc5ed236c517a",
+    "phase_diagnostic": "7f2e7b844c5c7e85a5514318a7553d2506e50abe"
+  },
+  "archive": {
+    "name": "RIZAN_CP37_STATIC08_FULL_REFERENCE_EVIDENCE_20261203.zip",
+    "bytes": 183700591,
+    "sha256": "4a459bf4ee11a6f833fb27a7754e99e791adba4a41ffd1a4477c9d4622563b38",
+    "verified_entries": 322,
+    "summary_sha256": "68a8657b1985bfce80b826627641e3881bcdf0f6ff3d81ae906f5926e4548f7a"
+  },
+  "decision": "Retain STATIC08 immutable research growth benchmark, not promotion. All challengers fail at least one mandatory cost2 gate. Defer full cost1 A parity and B/C/D active arms as explicit resource decision because cost1 cannot repair failed mandatory cost2 gate; not full paired completion. No new cost1 result, no claim target $1T achieved. Next research: prereg separate causal risk/frequency integration using FAST tail behavior and selective additional alpha while preserving STATIC08, test bounded windows first. CP38 rolling selectors failed. Retrospective seed and broker capacity still unresolved. All local native processes terminal. No protected refs/main/VPS/LIVE changes.",
+  "limitations": "Full M1 synthetic historical replay, sampled-equity bootstrap not independent market paths; seed is retrospective. Full B corrected runtime bounded off parity and physical pre-handoff prefix pass, earlier combined full A parity exact. No corrected full A rerun; cost1 challenger missing. Conditional C path count metadata corrected to 16000, total conditional 64000; no numerical outcome change."
+}
