@@ -1,0 +1,44 @@
+{
+  "status": "ACTUAL_CP33C_TEMPORAL_2021_INDEPENDENT_PAIRED_CONTROL_PARITY",
+  "prereg": "ab6f6a4b82cab1da095c36b5a48e58e88a3c96a3",
+  "amendment": "82f06062951023e2c06fa9bdc6bbd726a9402afb",
+  "reference_runtime": 15585443711,
+  "active_runtime": 15679895239,
+  "input_rows": {
+    "XAU": 1414083,
+    "EUR": 1486794,
+    "BTC": 1578240
+  },
+  "results": [
+    {
+      "cost": 1,
+      "raw_sha256": "a7367ec4a77878e8f4caa8462bb931f9ab1fa6b16a5d3af8a1849d655c59d95e",
+      "balance": 1981279.7127854524,
+      "dd": 20.51080465812549,
+      "margin": 26.475815013103176,
+      "baskets": 145,
+      "mc_worst": 33.4280585011041,
+      "ledger_residual": 3.096647560596466e-8
+    },
+    {
+      "cost": 2,
+      "raw_sha256": "bb54f3766c5886ac950449a87b14fdcb29b3bbc0e7b6acd9312340aa82035d7a",
+      "balance": 1758103.5277506397,
+      "dd": 20.381479988240486,
+      "margin": 26.71663604517718,
+      "baskets": 144,
+      "mc_worst": 35.37574441861303,
+      "ledger_residual": -3.026798367500305e-8
+    }
+  ],
+  "both_native_exit_zero": true,
+  "both_fresh_raw_byte_equal": true,
+  "gate_core_equal": true,
+  "cp31_summary_exact": true,
+  "cp31_raw_hash_equal": false,
+  "cp31_old_raw_unavailable": true,
+  "new_mc_paths": 32000,
+  "runner_sha256": "53f7e0d1349aa40729af8c59c8fd623a7189d2befcbe158fee2fee2f58b118df",
+  "auditor_sha256": "3c6bfa50ce87848aaf1aa5f003438bc70e3c1fa94bc3132392bfe7817cff9684",
+  "decision": "Amended independent control gate passes. CP31 archive parity NOT claimed. Fresh MC both costs exactly reproduces recorded CP31 worst P95. Activate unchanged STATIC08/DYN_EARLY/DYN_LATE. Frequency and all original hard gates remain unchanged."
+}
