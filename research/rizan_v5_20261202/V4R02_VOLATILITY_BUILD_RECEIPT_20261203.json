@@ -1,0 +1,21 @@
+{
+  "status": "ACTUAL_V4R02_NATIVE_BUILD_FIXTURES_PASS_FINANCIAL_PENDING",
+  "prereg": "bc93a5f9f3aa80a8db744cd472214f952986dbeb",
+  "source": "b9996d69188c6b7cf0cf5b6f1333e1838042c9fa",
+  "build_commit": "10fed9bf13a9b8bd07ebb689c47e9e442de84883",
+  "workflow_run": 47001327880,
+  "job": 143894474314,
+  "artifact": 15670236708,
+  "zip_sha256": "485887d4e540eb735019ddd6902eb04257ce530a9d62266b021e5bf66b75028a",
+  "bytes": 33787189,
+  "manifest_verified": 187,
+  "fixtures": {
+    "assertions": 120453,
+    "feature_prefixes": 440,
+    "monotone_bounded": true,
+    "control_exact": true,
+    "stale_missing_fail_closed": true,
+    "legacy_native_selftests": "PASS"
+  },
+  "limits": "Feature fixtures only, not financial outcome. Actual native physical feature prefix export and paired CONTROL raw parity required before active VOL_HALF/VOL_FULL. No promotion or protected changes."
+}
