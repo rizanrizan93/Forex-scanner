@@ -1,0 +1,27 @@
+{
+  "status": "ACTUAL_CP34A_2023_XAU_ADAPTIVE_HEADROOM_NONBINDING",
+  "parent": "d8a7a857f4e73de439e83d7428a9111028fd6dad",
+  "runtime": 15692760788,
+  "year": 2023,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 2460919.033994416,
+      "raw": "1f0a2f1890039300cfffce79cb8a20857d388b29c3a48e84d72b714a65735104",
+      "gate": "f2e753b0314341553a40109d7249a0ce5dbf80860198718592d717d7d518a672"
+    },
+    {
+      "cost": 2,
+      "balance": 2156951.257710592,
+      "raw": "35597dedcf3fb4a8ca3c10f789cbeeef0c6b3513dc6cc15c159f6bba8d22e196",
+      "gate": "2ea993616e56c72c6bf4fefd89f401038939848c817fa4e8cc652fae4e32b573"
+    }
+  ],
+  "actual_runs": 4,
+  "all_exit_zero": true,
+  "off_matches_cp33e": true,
+  "on_matches_off": true,
+  "new_mc_paths": 0,
+  "decision": "CP34A guard nonbinding on XAU adaptive 2023. Reuse previous MC (46.50367/43.31842), DD 41.23415/39.48362, 118 baskets both. CP34A STATIC08 headroom 2023 separate result still fails MC and frequency. No promotion. Combined runtime disabled mode being independently checked."
+}
