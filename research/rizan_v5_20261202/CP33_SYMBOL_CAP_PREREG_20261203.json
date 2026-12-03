@@ -1,0 +1,21 @@
+{
+  "status": "PREREGISTERED_CP33_SYMBOL_STRESS_CAP_ONLY_AFTER_FIRST_FACTORS",
+  "parent": "f1b5c74d7f800fc427bd9eff968087b8d412aac0",
+  "prerequisites": [
+    "Six full control parity and four independent full diagnostic parity complete",
+    "Complete all preregistered Seed and preflight factor cases, terminal decisions recorded",
+    "New symbol runtime exact paired 2020 CONTROL hashes before active arms"
+  ],
+  "motivation": "Full TRACE shows symbol risk binding for XAU 1075/1507 calls compared with portfolio risk 53/48 at costs1/2. Test whether higher symbol allocation restores V4 compounding without lowering other protections. Counts are calls not baskets or causal attribution.",
+  "arms": {
+    "CONTROL": 0.04,
+    "SYMBOL05": 0.05,
+    "SYMBOL06": 0.06,
+    "SYMBOL08": 0.08
+  },
+  "isolated_factor": "Only existing GrowthSlotConfig.SymbolStressCap changes for all symbols; same parameter naturally controls symbol open-risk envelope and individual post-fill stress threshold. Keep fixed authority SingleBasketLimit .06 (do not increase it for .08), portfolio stress cap .10, stress1.5, margin cap .50, original DD scales and freeze/halt, preflight BASE formula, seed cap .06, position limit null, exact admission and normalized volume, original stops, exits and ledger. No simultaneous preflight or seed changes, no risk bypass.",
+  "inputs": "Physical CP18 2020 identical train inputs, no Seed, isolated $1m both costs. Existing 2020 reused history, not independent OOS or continuous $100.",
+  "gates": "Both-cost profit, observed DD<60, common MC worst P95<60, margin<=50, >=180 accepted baskets across 12 months, zero errors/deposits/open/unresolved, ledger. Improve minimum paired log return vs matching control. 4000/block 12/24/48/96 sampled equity. No re-fitting on validation. No promotion on training alone; full continuous $100 2012–2026 and all causal, price path, broker capacity gates remain.",
+  "decision": "If no numeric winner report no winner. May retain component evidence for separately preregistered interactions; do not change hard gates or skip failed arms.",
+  "protected": "Research branch only; main, Frozen V4/V1/R3/CP17, VPS and LIVE unchanged."
+}
