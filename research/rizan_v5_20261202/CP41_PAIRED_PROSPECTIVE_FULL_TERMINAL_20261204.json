@@ -1,0 +1,71 @@
+{
+  "status": "ACTUAL_SIX_FULL_NATIVE_TERMINALS_NO_PROMOTION",
+  "parent": "8452a19cf5ed61c663510df571e10a3166ef2b00",
+  "runtime": 15737983832,
+  "initial": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "arms": [
+    "STATIC08",
+    "UNCAPPED40",
+    "FAST10"
+  ],
+  "cost1": {
+    "balance": 94.62884999990492,
+    "dd": 39.3750983484472,
+    "margin": 34.0316256757582,
+    "pf": 0.9895554968081696,
+    "baskets": 434,
+    "requests": 959,
+    "minimum_volume_denials": 509,
+    "seed_unaffordable": 280,
+    "peak_equity": 155.69649999999325,
+    "mc": [
+      76.8538063930731,
+      73.58347606577695,
+      70.19688181110078,
+      66.4612047703642
+    ],
+    "raw_STATIC08_FAST10": "ecfab709763dbbc2cfaf6b95c72d5ca92d8224c3965e270eeb814b95145b1258",
+    "raw_UNCAPPED40": "ab995f9f66b0f7a9327b0e07834226bd8cca687792721d00a98611b1fb670e62",
+    "FAST10_gate": "16ae988ee83f01db4cbc08124d56c801ccc93fbb8d991092bb4b6c43d9e02a53",
+    "ledger_residual": 9.9298347322474e-13
+  },
+  "cost2": {
+    "balance": 78.4505000000361,
+    "dd": 43.13857322739761,
+    "margin": 31.202075411910414,
+    "pf": 0.8974516988675845,
+    "baskets": 211,
+    "requests": 911,
+    "minimum_volume_denials": 675,
+    "seed_unaffordable": 415,
+    "peak_equity": 128.65400000000588,
+    "mc": [
+      68.17629688865058,
+      64.20480950020254,
+      60.6425456730401,
+      57.127617696746846
+    ],
+    "raw_STATIC08_FAST10": "30c551a5c8fae42c003d465f2f4143cd8e752f67337eeb0d64803a024f3cb78b",
+    "raw_UNCAPPED40": "9db9fede3967d90f7aa31078f6b19af54c89262b7a5629e53e62d8510d3feaeb",
+    "FAST10_gate": "732f637c0ee2fec8f908623e975e819beae47f0b47c8da2c9ee19495b92722f3",
+    "ledger_residual": 6.465938895416912e-13
+  },
+  "actual": {
+    "all_exit0": true,
+    "full_native_terminals": 6,
+    "distinct_economic_outcomes": 2,
+    "mc_paths_newly_executed": 32000,
+    "duplicate_series_not_counted": true,
+    "all_economic_records_exact_by_cost": true,
+    "STATIC08_FAST10_raw_byte_identical": true,
+    "UNCAPPED40_different_raw_key": "ResearchAdmissionAudit.EntryMarginFraction 1 vs 0.40; no financial divergence",
+    "growth_baskets": 0,
+    "growth_preflight_calls": 0,
+    "no_handoff": true,
+    "errors": 0,
+    "additional_deposits": 0
+  },
+  "prior_hash_discrepancy": "CP40 prior B1 raw lock spells ...cfaf6f95... but two fresh full arms produce ...cfaf6b95... (one character different), both exact fresh byte parity and FAST10 gate exact prior. Do not claim exact prior B1 raw hash; prior B2 raw/gate exact.",
+  "decision": "All fail MC and frequency, no growth module activated. No promotion; broader prospective Phase A next. Independent OOS and broker certification still open. Physical native prefix recheck in progress current turn. No main/frozen/VPS/LIVE edits."
+}
