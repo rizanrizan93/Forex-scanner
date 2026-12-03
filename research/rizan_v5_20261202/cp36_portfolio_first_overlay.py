@@ -23,8 +23,8 @@ foreach(string cp36Mode in new[]{"PORTFOLIO10","ACCEL10","ACCEL10_FAST"}){
  }
  Check(CP33EExposure.Cap(cp36Mode,"XAUUSD",10000,0,10000)==.10,"CP36 full budget at peak");
 }
-Check(CP33EExposure.Cap("ACCEL10","XAUUSD",10000,.25,7500)==.04,"CP36 floor");
-Check(CP33EExposure.Cap("ACCEL10_FAST","XAUUSD",10000,.15,8500)==.04,"CP36 fast floor");
+Check(Math.Abs(CP33EExposure.Cap("ACCEL10","XAUUSD",10000,.25,7500)-.04)<1e-12,"CP36 floor");
+Check(Math.Abs(CP33EExposure.Cap("ACCEL10_FAST","XAUUSD",10000,.15,8500)-.04)<1e-12,"CP36 fast floor");
 var cp36Rng=new Random(36122026);
 var cp36Cfg=new GrowthSlotConfig(SymbolStressCap:.10,UncappedPositions:true);
 for(int i=0;i<20000;i++){
