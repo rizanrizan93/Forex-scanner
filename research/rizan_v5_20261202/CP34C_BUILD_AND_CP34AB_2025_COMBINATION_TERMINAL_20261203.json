@@ -1,0 +1,48 @@
+{
+  "status": "ACTUAL_CP34AB_2025_COMBINATION_NONBINDING_AND_CP34C_BUILD_PASS",
+  "parent": "8034b7b7f78ebcc6f83075e274c0fa65184c75bc",
+  "combination": {
+    "runtime": 15696118105,
+    "year": 2025,
+    "initial": 1000000,
+    "rows": [
+      {
+        "cost": 1,
+        "raw": "5c01daa8bce3c9197adf70fe295393d01e216c5274887d3100291fc3333f8f41",
+        "gate": "1d54171db3d6db730b9f127286c75f8547f275adcb9d2b2bd866efcd64ee57b0",
+        "traces": 60
+      },
+      {
+        "cost": 2,
+        "raw": "0dac73bcfd78b71656a3a804da0b7f77d76e9015a94efe75644da0d8765efc11",
+        "gate": "5f85b1d578bd77c2a7963bff54f46219ea16ecab1d716f8db2bc9c675ca3bc8c",
+        "traces": 59
+      }
+    ],
+    "all_exit_zero": true,
+    "raw_and_gate_exact": true,
+    "trace_audits_pass": true,
+    "unique_mc_paths": 0,
+    "duplicated_mc_paths": 16000,
+    "note": "First B1 audit recomputed 16000 identical paths before parity check; not independent new evidence."
+  },
+  "cp34c": {
+    "prereg": "ef7f5d56424d1423489cd2d302a312e757dfa989",
+    "source": "8034b7b7f78ebcc6f83075e274c0fa65184c75bc",
+    "workflow": "3388f873d9355171f98ccdb9e118e04d8d5093c3",
+    "failed_build_run": 47066846249,
+    "failure": "Fail-closed BtcEngine anchor differed due V8 early-risk multiplier; fixed source preserving multiplier",
+    "successful_run": 47067082579,
+    "job": 144116751499,
+    "artifact": {
+      "id": 15699054777,
+      "bytes": 33796677,
+      "sha256": "b840cc3ff42a8b522022c38aebbb7116577585f7856872090a6e7a112ba0d100",
+      "manifest_entries": 187,
+      "locally_verified": true
+    },
+    "new_fixture_assertions": 15015,
+    "local_selftest_pass": true
+  },
+  "decision": "Combined guard is nonbinding in 2025 at original recovered cap. CP34C build passes, BASE 2023 paired parity in progress during turn. No new full-wallet result, no promotion, protected main/frozen/VPS/LIVE unchanged."
+}
