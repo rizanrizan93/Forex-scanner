@@ -1,0 +1,37 @@
+{
+  "status": "ACTUAL_2023_XAU_ADAPTIVE_PAIRED_TERMINAL_RISK_PASS_FREQUENCY_FAIL",
+  "parent": "e419c0243597196463f6dd3694512e0e815a3d1b",
+  "runtime": 15686678053,
+  "initial": 1000000,
+  "year": 2023,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 2460919.033994416,
+      "dd": 41.23414979823539,
+      "mc": 46.50367020197323,
+      "margin": 17.150602608490313,
+      "baskets": 118,
+      "fills": 867,
+      "raw_sha256": "1f0a2f1890039300cfffce79cb8a20857d388b29c3a48e84d72b714a65735104",
+      "gate_sha256": "f2e753b0314341553a40109d7249a0ce5dbf80860198718592d717d7d518a672",
+      "ledger_residual": 3.3527612686157227e-8
+    },
+    {
+      "cost": 2,
+      "balance": 2156951.257710592,
+      "dd": 39.48361599303812,
+      "mc": 43.31842357252868,
+      "margin": 17.23192371494649,
+      "baskets": 118,
+      "fills": 813,
+      "raw_sha256": "35597dedcf3fb4a8ca3c10f789cbeeef0c6b3513dc6cc15c159f6bba8d22e196",
+      "gate_sha256": "2ea993616e56c72c6bf4fefd89f401038939848c817fa4e8cc652fae4e32b573",
+      "ledger_residual": 3.4458935260772705e-8
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "mc_evaluations": 32000,
+  "decision": "2023 all six active cases complete. Adaptive XAU improves CONTROL both costs and lowers MC, yet fails annual 180 basket gate and prior 2020/21 B2 underperformance persists. No promotion. Proceed 2025 independent fresh reference pair and exact parity. No live modification."
+}
