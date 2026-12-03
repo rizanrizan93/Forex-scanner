@@ -1,0 +1,63 @@
+{
+  "status": "ACTUAL_CP37_2021_LOW_PAIRED_AND_CAUSAL_ACTIVATION_BUILD",
+  "parent": "a140f624fdd5ba52a85345051b13a0ced83fb392",
+  "bounded": {
+    "year": 2021,
+    "runtime": 15722202286,
+    "initial": 1000000,
+    "base_balance": [
+      2379836.1545596896,
+      2039914.6171568667
+    ],
+    "base_baskets": [
+      140,
+      138
+    ],
+    "rows": [
+      {
+        "cost": 1,
+        "balance": 2139193.802724067,
+        "dd": 26.958305966349855,
+        "mc": 55.96917431133739,
+        "margin": 38.29897936983098,
+        "baskets": 193,
+        "fills": 1818,
+        "raw": "d21645471f01936e63f11873086fc3f9448969518c1ea3f9c10086f5763bc9be",
+        "gate": "dbf0402d87bc03843ff9e2667d8e28b834757378436eca03948ce395c2ccb759",
+        "trace_fills": 57
+      },
+      {
+        "cost": 2,
+        "balance": 1856623.7785549408,
+        "dd": 30.12595074632299,
+        "mc": 57.34672923234761,
+        "margin": 39.48077231832944,
+        "baskets": 192,
+        "fills": 1614,
+        "raw": "d1c4c0579c10855a3446c0c38a6b0c4d3dab1a3a27c9a9af8211af4fd3b12352",
+        "gate": "b089e1471f75c2672ee6d4ef6238af9a426fc2031ceab062393b1333d8151932",
+        "trace_fills": 57
+      }
+    ],
+    "control_raw_gate_parity": true,
+    "all_exit_zero": true,
+    "ledger_reconciled": true,
+    "trace_contracts_match": true,
+    "mc_paths": 32000,
+    "decision": "Both frequency/risk pass, ending balance below STATIC08."
+  },
+  "causal_build": {
+    "prereg": "2226b06292df81d44b920392c9bd2325e93a705a",
+    "source": "b40dbd11df1ffdf7ad836fee6348309921c2cc07",
+    "workflow": "a140f624fdd5ba52a85345051b13a0ced83fb392",
+    "run": 47115965367,
+    "job": 144286920113,
+    "artifact": 15726111056,
+    "bytes": 33797998,
+    "sha256": "5ec3d94ebbc9ac471e22d4dff1852df5b43269c1d710e04829b2472e9eeee6fe",
+    "local_manifest_verified": true,
+    "repeated_existing_fixtures_pass": true,
+    "new_activation_financial_proof": false
+  },
+  "decision": "A B2 near terminal. Corrected B will require bounded disabled parity and physical pre-handoff financial prefix; no full active challenger result yet."
+}
