@@ -1,0 +1,105 @@
+{
+  "status": "ACTUAL_CP33E_2022_PAIRED_TERMINAL_NO_PROMOTION",
+  "parent": "f94e959ed84303db4db71241b21de0c1de36439b",
+  "year": 2022,
+  "initial": 1000000,
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "dd",
+    "margin",
+    "mc",
+    "baskets",
+    "raw_sha256"
+  ],
+  "rows": [
+    [
+      "STATIC06_MARGIN40",
+      1,
+      3910366.8592473245,
+      27.132692497681226,
+      41.22189374680379,
+      42.71435811175313,
+      133,
+      "8c07e9126636de6d5710739b9780b077107be67b0573e45b2f5a8e4bf30b7a06"
+    ],
+    [
+      "STATIC06_MARGIN40",
+      2,
+      3375819.800532311,
+      27.575065585953023,
+      38.784438999450686,
+      43.74827744839301,
+      132,
+      "8e69dda3ba57d6fb276586d0725d5b0edecf71b9bf5de4f52ef418bc783e8113"
+    ],
+    [
+      "STATIC07_MARGIN40",
+      1,
+      4549497.730131352,
+      29.12399103080883,
+      41.437791881281626,
+      45.29916474092119,
+      132,
+      "3776036b649aa50fb8a7d1c540ebafa2babc0f22e0edafaf96ea24d19c5e7a80"
+    ],
+    [
+      "STATIC07_MARGIN40",
+      2,
+      3540874.307624723,
+      29.995196652410566,
+      40.99733441034128,
+      46.965024206553466,
+      132,
+      "775d685adf5818debc2066b3a9b0ab84f40fb3b1c7c1ed435e69022db12633c0"
+    ],
+    [
+      "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+      1,
+      4046404.9291330627,
+      26.764362465571633,
+      31.614709916731872,
+      41.6630785636607,
+      132,
+      "b52ea855fb862bd4b8f7741165cd4113a222ca4b1251692eaf40a07999175b60"
+    ],
+    [
+      "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+      2,
+      3416139.1620172346,
+      26.372283901962295,
+      29.348278615096067,
+      42.38395410674119,
+      133,
+      "d8fbe429d4a38e2a520cb694b678b1208a9a7c9b1deac1ee0e7c40d4be917947"
+    ]
+  ],
+  "native_cases": 14,
+  "active": 6,
+  "parity": 8,
+  "mc_evaluations": 96000,
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "archive": {
+    "name": "RIZAN_CP33E_2022_TERMINAL_EVIDENCE_20261203.zip",
+    "bytes": 7780051,
+    "sha256": "31da4ada376c516190f31cd3cf406b1696cf80bbed8bc68f67585d50a341813b",
+    "manifest_entries": 164
+  },
+  "cross_window_2020_2022": {
+    "STATIC06": {
+      "geomean_ratio": 1.1679544757169864,
+      "max_mc": 46.285676582712185
+    },
+    "STATIC07": {
+      "geomean_ratio": 1.2827595088697172,
+      "max_mc": 48.75871580245855
+    },
+    "XAU_ADAPTIVE": {
+      "geomean_ratio": 1.0993895158720033,
+      "max_mc": 52.66027493327338
+    }
+  },
+  "decision": "All 18 active cases 2020–22 fail annual frequency; all pass risk. STATIC07 intermediate candidate strongest paired both-cost uplift consistently; not promoted. Full replay not yet authorized by frequency qualification. 2023/2025 stress windows remain open. No changes to protected refs or LIVE."
+}
