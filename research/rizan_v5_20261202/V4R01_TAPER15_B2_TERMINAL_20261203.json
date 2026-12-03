@@ -1,0 +1,53 @@
+{
+  "status": "ACTUAL_V4R01_TAPER15_B2_TERMINAL",
+  "prereg": "696620ce2fe760cf0e0ce3e7a274c4d0f3baa3e2",
+  "runtime_artifact": 15667528561,
+  "period": "2020 isolated $1m, V5 off",
+  "cost": 2,
+  "exit": 0,
+  "receipt_sha256": "31fe84fe5656d2f0f859342eea8832935475044800143a35f316d2f6aec5b2d8",
+  "balance": 3075688.1653370103,
+  "dd": 48.09645193214508,
+  "margin": 54.40328484910909,
+  "baskets": 167,
+  "orders": 2356,
+  "fills": 2356,
+  "peak_positions": 91,
+  "ledger_residual": 6.332993507385254e-8,
+  "taper": {
+    "checks": 46689,
+    "reduced": 38039,
+    "zero": 0,
+    "min_factor": 0.13934375556696763
+  },
+  "mc": {
+    "paths": 16000,
+    "marks": 1662,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      77.81841982603228,
+      77.17522294386774,
+      74.45239744162573,
+      71.50615890082712
+    ],
+    "breach60": [
+      1347,
+      1253,
+      1036,
+      888
+    ]
+  },
+  "gates": {
+    "dd": true,
+    "profit": true,
+    "mc": false,
+    "margin": false,
+    "frequency": false
+  },
+  "decision": "Reject standalone B2; complete B1 unchanged."
+}
