@@ -1,0 +1,122 @@
+{
+  "status": "ACTUAL_V4R01_EIGHT_BOUNDED_NATIVE_CONTROLS_AND_TAPERS_COMPLETE",
+  "prereg": "696620ce2fe760cf0e0ce3e7a274c4d0f3baa3e2",
+  "build": "12e8d0fe9b041bd56085f2b39653a384161a8df9",
+  "runtime_artifact": 15667528561,
+  "control_parity": "c567e8b19b7e9bdf6abf314740405478a57a1161",
+  "period": "2020 exact physical CP18 feeds, isolated $1m, V5 gate off",
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "dd",
+    "margin",
+    "mc_worst",
+    "baskets",
+    "receipt_sha256",
+    "audit_sha256"
+  ],
+  "results": [
+    [
+      "CONTROL",
+      1,
+      6976348.153723897,
+      55.1892048747619,
+      54.30191621467144,
+      79.10897540667115,
+      170,
+      "1a176a9284d77920f7a08c93a8eaa5fa58be7b260d629941642e3d1ef5c2e511",
+      "f1b8eed398d63336c3c381b098b86dd9044af9dbe270737634adb24d626ab891"
+    ],
+    [
+      "CONTROL",
+      2,
+      4027126.7935034144,
+      58.7070737471197,
+      54.40328484910909,
+      81.32238755789825,
+      170,
+      "6cfe95380e285b0a567079ae40628c6acb849f15d747c9ae834e724dd7cdbf66",
+      "95fb89f1a86989e05c7c2059b9093ae02f8d8cc06c59543f6d0c400bbc5927d3"
+    ],
+    [
+      "TAPER05",
+      1,
+      4193296.1305302065,
+      43.817890018228006,
+      54.30191621467144,
+      73.54764229090117,
+      169,
+      "59fd25bd942a22b8cfdbdf8e1b7eec760a2906d2bf137b3d77b5a77be3cea064",
+      "784918994d9e232b2bb196366617396efcee01cdd0bb67a364bb2245805b48df"
+    ],
+    [
+      "TAPER05",
+      2,
+      2641485.718086909,
+      44.321189832972394,
+      54.40328484910909,
+      75.87428798539074,
+      167,
+      "9a7f0891145d0562c01937244117f049480352b37b0599ae96901b1538eeed33",
+      "034fca4c443f14cb2c9e01a993a87a50a1aec2f4fe9b26553a9bbd1db0d881d6"
+    ],
+    [
+      "TAPER10",
+      1,
+      4158645.7098259158,
+      45.40965802674685,
+      54.30191621467144,
+      74.91763498303,
+      171,
+      "c83e629a94b231b189aaa2d71f0f4bf614fa0e6bc7ac7f808574162bb2dafce0",
+      "90c47fd0bf80f13da78ce8751e47f6363ad72674abbdb715c83547441c68f2c3"
+    ],
+    [
+      "TAPER10",
+      2,
+      3039927.629391932,
+      45.929331769566424,
+      54.40328484910909,
+      76.77318810595177,
+      166,
+      "8aaa7fa57c5775b260345947c75565a1f16e085fd51b96735d3421f33ca15082",
+      "56bfa4132dcf63bfe89ea6957b475d64ec620a82e160dfe6bf87d46e97c9f5ad"
+    ],
+    [
+      "TAPER15",
+      1,
+      4296221.647438914,
+      47.703065361582674,
+      54.30191621467144,
+      76.68917042466188,
+      171,
+      "3e0fe5c6f12b0df6a4f05e86c0e878e60a48375087ea000ca76a4e49a41dba77",
+      "86383660612af784e4e9c2037e6c65c90edd8ab2d830fbb188c42278d793bf08"
+    ],
+    [
+      "TAPER15",
+      2,
+      3075688.1653370103,
+      48.09645193214508,
+      54.40328484910909,
+      77.81841982603228,
+      167,
+      "31fe84fe5656d2f0f859342eea8832935475044800143a35f316d2f6aec5b2d8",
+      "e49ae0f2c2a5b8a1ea69985569ef133298ca3c299f3701a56176ccfeccd15a94"
+    ]
+  ],
+  "new_mc_paths": 96000,
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "no_errors_deposits_open": true,
+  "decision": "Reject all three standalone taper candidates: both-cost MC/margin/frequency fail. All improve observed DD/MC vs V4 2020 control. TAPER05 lowest risk; TAPER15 highest retained balance among taper arms. No promotion, no further fitting based on later validation, retain only component evidence for separately preregistered interactions. V4R02 prospective volatility factor separate prereg bc93a5f9f3aa80a8db744cd472214f952986dbeb, prior brain failures respected. CP33 full TRACE prerequisites unchanged.",
+  "paired_result_sha256": "37cc604d00a9d317412be1473962f7c71946669ae85956740ebb84c86b9c71a3",
+  "archive": {
+    "name": "RIZAN_V4R01_TAPER_PAIRED_EVIDENCE_20261203.zip",
+    "bytes": 7837545,
+    "sha256": "f77916cb4c5c71bfb3b6e78dee3919da8f98b446195de0106b3a8226c5c165ad",
+    "verified_entries": 43
+  },
+  "limitations": "Isolated initial wallet, reused 2020; no independent OOS, real ticks, broker capacity or prospective full Seed. Sampled equity MC is not market path. Drawdown reduction not guaranteed."
+}
