@@ -1,0 +1,44 @@
+{
+  "status": "ACTUAL_CP33E_2020_NEW_RUNTIME_FOUR_EXACT_RAW_AND_GATE_PARITIES",
+  "parent": "c2f3fa6ffaf970b3b077aa8a9a73512cb920f578",
+  "new_artifact": 15686678053,
+  "reference_artifact": 15683404227,
+  "year": 2020,
+  "initial": 1000000,
+  "columns": [
+    "arm",
+    "cost",
+    "raw_sha256",
+    "gate_sha256"
+  ],
+  "rows": [
+    [
+      "CONTROL",
+      1,
+      "9c71799579a926bca56410cf59fb1c372f798a9c9300874d33cabe63fb7868e9",
+      "37561c79afbea8135b4a2c081e2414e21fe95619a9d21e49c60c53f6e36f4194"
+    ],
+    [
+      "CONTROL",
+      2,
+      "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1",
+      "b00c051929637eddb2cb985106c8d8aac542d9df99d4b99dd9a6abf64831dc44"
+    ],
+    [
+      "STATIC08",
+      1,
+      "1d2d030789cbe350fbbcffb38d2e2b393e82e4c6f9bdc85f60102b7a4db1be79",
+      "095c5c15246382142982dc8a51453b3701683d08ec1970cd00c126565e0b2559"
+    ],
+    [
+      "STATIC08",
+      2,
+      "71f3c716a79e7c08936b2f3e005d47aa86f1c4e94a0b2a2ce8eb1a7dd30dde72",
+      "6e8702786f90d380a9df502b69ce3ce566be1ea8813f4208fcca656352284e32"
+    ]
+  ],
+  "all_exit_zero": true,
+  "all_raw_byte_equal": true,
+  "all_gate_json_equal": true,
+  "decision": "All active CP33E arms authorized for bounded 2020 research only; no promotion. No new MC for identical prior equity paths. Candidate runs must complete and independently audit; 2021/2022 control parity still separate."
+}
