@@ -1,0 +1,7 @@
+{
+  "status": "PREREGISTERED_CP37_B_CAUSAL_HANDOFF_ACTIVATION_CORRECTION",
+  "parent": "015d48e53bd6cb8767cbd2b22acf13443c91ea3e",
+  "finding": "Pinned Replay.Run builds union of all signal times and skips to next event when flat. Eagerly merging recovered timestamps pre-handoff can change seed observations and graduation even though BTC entry is growth-gated. No full B result observed yet.",
+  "correction": "For full STATIC08_LOW only: keep recovered dictionary separate until actual seed.GrowthEnabled is observed at beginning of a subsequent chronological loop iteration; merge only timestamps >= current data time and < cutoff, original incumbent+compression wins. Rebuild remaining sorted distinct event schedule from current time; no known handoff date used. Growth-only bounded diagnostic unchanged. A/C/D no activation. Record activation UTC, skipped pre-handoff raw count and collisions. Fixture pure selection, full A original runtime parity, new build disabled bounded raw/gate exact and B physical pre-handoff financial prefix exact before full B. New full B must match A exact seed audit and order/curve/basket prefix, or fail. If new binary A full parity not rerun, label limitation; never claim it.",
+  "decision": "Technical correction to uphold prereg seed invariant, no strategy fitting. Original A currently executing and will be completed. B not yet launched. Protected refs unchanged."
+}
