@@ -1,0 +1,22 @@
+{
+  "status": "ACTUAL_V4R01_BOUNDED_CONTROL_B2_EXACT_V4_PARITY",
+  "prereg": "696620ce2fe760cf0e0ce3e7a274c4d0f3baa3e2",
+  "build": "12e8d0fe9b041bd56085f2b39653a384161a8df9",
+  "runner": "eb6f7b1d86401798f3ca47b708abffc931868a4b",
+  "auditor": "0fec33408a6e060ca601b1c3620163abf34ed79b",
+  "runner_sha256": "807f360c8ec551b20db8f6bd1d62fbd7812645ed6b12ea75cd68b3cd38e9e8d1",
+  "auditor_sha256": "35df6cfc7f65e09fd16097f4545edaf46344e24eb388b20dc7784ac8dd0bf352",
+  "runtime_artifact": 15667528561,
+  "period": "2020 physical CP18 input isolated $1m",
+  "cost": 2,
+  "exit": 0,
+  "receipt_sha256": "6cfe95380e285b0a567079ae40628c6acb849f15d747c9ae834e724dd7cdbf66",
+  "raw_byte_equal": true,
+  "balance": 4027126.7935034144,
+  "dd": 58.7070737471197,
+  "margin": 54.40328484910909,
+  "baskets": 170,
+  "mc_worst_reused": 81.32238755789825,
+  "new_mc_paths": 0,
+  "decision": "CONTROL B2 exact; CONTROL B1 still required before active taper. Identical equity series, not new MC. No promotion."
+}
