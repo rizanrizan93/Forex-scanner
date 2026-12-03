@@ -1,0 +1,6 @@
+{
+  "status": "PREREGISTERED_CP37_BOUNDED_2021_2022_REPLICATION",
+  "parent": "e8d3dbb9c06d9a50c1926d075e53cea2328c6150",
+  "scope": "Same fixed STATIC08 LOW .005 supplementary diagnostic, 2021/2022 pre-existing physically bounded inputs, both costs, no parameter or signal changes, exact static08 raw/gate control parity in CP37 runtime first. Audit ledgers and MC 16k each active, compare growth/risk/frequency. No tuning on outcomes. Full A B2 continues, full challenger B2 only after terminal parity.",
+  "reason": "2023 LOW uplift but 2020 cost2 growth regression: evaluate whether LOW universally helps or merely improves frequency. All historical windows reused, not independent OOS. No promotion."
+}
