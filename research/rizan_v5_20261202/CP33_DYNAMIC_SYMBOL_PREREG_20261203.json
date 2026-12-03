@@ -1,0 +1,39 @@
+{
+  "status": "PREREGISTERED_CP33_DYNAMIC_SYMBOL_CAP_DD_FACTOR",
+  "parent": "9fbdda33908f83b79fc91d4a992da814d06f145d",
+  "scope": "Separate adaptive budget component study, not waiver of remaining CP33 stress/DD/margin/authority/entry/exit one-factor work. User prioritized UNCAPPED40 growth recovery. No full candidate promotion.",
+  "controls": {
+    "CONTROL": {
+      "cap": 0.04,
+      "raw_sha": [
+        "9c71799579a926bca56410cf59fb1c372f798a9c9300874d33cabe63fb7868e9",
+        "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1"
+      ]
+    },
+    "STATIC08": {
+      "cap": 0.08,
+      "raw_sha": [
+        "980ad0e4f3379a43a90bf8d49d7f623af5233011fd20d9c5418464718f4b4eaa",
+        "6951f03f687a35a497493574c01cf556b4502126a7a5012be2f24a435099e9c7"
+      ]
+    }
+  },
+  "arms": {
+    "DYN_EARLY": {
+      "max": 0.08,
+      "min": 0.04,
+      "full_until_dd": 0.05,
+      "min_at_dd": 0.2
+    },
+    "DYN_LATE": {
+      "max": 0.08,
+      "min": 0.04,
+      "full_until_dd": 0.1,
+      "min_at_dd": 0.3
+    }
+  },
+  "factor": "Causal observed dd=max(authority Drawdown, max(0,1-marked equity/authority Peak)). Linear cap between two thresholds, monotone nonincreasing and bounded [.04,.08]. Same effective cap on GrowthSize preflight and admission recheck plus growth individual post-fill stress threshold at current mark, fixed governor SingleBasketLimit .06. Existing portfolio .10 margin .50 stress1.5 and DD scale/freeze/halt unchanged. No future marks, new exit or time/calendar regime rule. Invalid adaptive snapshot returns zero size/reject. No artificial position cap.",
+  "isolation": "Exact physical CP18 2020 isolated $1m, both costs, no Seed/addon. Do not combine portfolio06 or V4R until separately preregistered interaction. Static08 exact raw parity at both costs before active dynamic arms. The previous static08 receipts are pinned in GitHub; their local raw archives unavailable, compare actual new receipt SHA to exact committed hashes. CONTROL raw byte parity locally.",
+  "tests": "C# pure function bounds, monotone cap, recovery, invalid mark, exact static, unchanged margin/portfolio and authority. Native paired controls first; each dynamic arm both costs. 16000 sampled-equity MC per active case, reuse matching archived MC for identical control. Report both-cost profit/DD/MC/margin/frequency and min log return vs UNCAPPED40; compare risk and return to STATIC08. No relaxed hard gates. Reused training, not independent OOS. Full continuous $100 and all causal/market path/broker gates still required.",
+  "protected": "Research branch only, frozen/main/VPS/LIVE unchanged."
+}
