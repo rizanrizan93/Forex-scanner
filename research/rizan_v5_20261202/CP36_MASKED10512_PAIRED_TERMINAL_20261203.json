@@ -1,0 +1,34 @@
+{
+  "status": "ACTUAL_CP36_MASKED10512_PAIRED_NATIVE_TERMINAL",
+  "parent": "f5e39ae50fef31e4b242c18e0cf0592995a17b42",
+  "source_restore": "75cb48d0773a518d832bb47ea7fae7503a916cd0",
+  "runtime": 15683404227,
+  "initial": 100,
+  "period": "2012–2018",
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 992591.8174998311,
+      "dd": 28.897543365614315,
+      "mc": 47.50996012162427,
+      "margin": 48.81297167280127,
+      "baskets": 1708,
+      "orders": 1717,
+      "raw": "afd5216cc751899e6579970edb4e31a3db388a554ba8c6e30951f1f5d5a26196"
+    },
+    {
+      "cost": 2,
+      "balance": 689942.3510003262,
+      "dd": 31.14916366104903,
+      "mc": 49.67602747940128,
+      "margin": 46.43925870660226,
+      "baskets": 1701,
+      "orders": 1701,
+      "raw": "6bf18fba40e1ae5ecf6fd60fcf306ee4c8ace2926fd137253e4786a1f69d40ad"
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "mc_paths": 32000,
+  "decision": "Both numerical risk gates pass, >20 baskets/month. Historical 10512 masks and per-signal codes retrospective; not prospective trading proof. V5 seed sizing differs from original ungated archived 10512. UNMASK_FIXED paired native runs launched during current turn. No live changes."
+}
