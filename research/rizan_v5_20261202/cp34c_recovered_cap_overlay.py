@@ -28,6 +28,6 @@ p=root/'native_replay/ResearchBtc.cs'
 edit(p,'if(CP34BExecution.Enabled){','CP34BExecution.ValidateCap();\n  if(CP34BExecution.Enabled){')
 p=root/'source/BtcEngine.cs'
 edit(p,'risk=EntryFamilies.IsAdded(s.Origin)?Math.Min(risk,.025):risk;', 'risk=EntryFamilies.IsAdded(s.Origin)?Math.Min(risk,.025):risk;risk=CP34BExecution.Limit(s.Origin,risk);')
-edit(p,'double BatchRiskFraction=>EntryFamilies.IsAdded(state.EntryOrigin)?Math.Min(RP.C.BtcBatchRisk,.025):RP.C.BtcBatchRisk;', 'double BatchRiskFraction=>CP34BExecution.Limit(state.EntryOrigin,EntryFamilies.IsAdded(state.EntryOrigin)?Math.Min(RP.C.BtcBatchRisk,.025):RP.C.BtcBatchRisk);')
-edit(p,'double BatchMarginFraction=>EntryFamilies.IsAdded(state.EntryOrigin)?Math.Min(RP.C.BtcBatchMargin,.025):RP.C.BtcBatchMargin;', 'double BatchMarginFraction=>CP34BExecution.Limit(state.EntryOrigin,EntryFamilies.IsAdded(state.EntryOrigin)?Math.Min(RP.C.BtcBatchMargin,.025):RP.C.BtcBatchMargin);')
+edit(p,'double BatchRiskFraction=>(EntryFamilies.IsAdded(state.EntryOrigin)?Math.Min(RP.C.BtcBatchRisk,.025):RP.C.BtcBatchRisk)*_earlyRiskFactor;', 'double BatchRiskFraction=>CP34BExecution.Limit(state.EntryOrigin,EntryFamilies.IsAdded(state.EntryOrigin)?Math.Min(RP.C.BtcBatchRisk,.025):RP.C.BtcBatchRisk)*_earlyRiskFactor;')
+edit(p,'double BatchMarginFraction=>(EntryFamilies.IsAdded(state.EntryOrigin)?Math.Min(RP.C.BtcBatchMargin,.025):RP.C.BtcBatchMargin)*_earlyRiskFactor;', 'double BatchMarginFraction=>CP34BExecution.Limit(state.EntryOrigin,EntryFamilies.IsAdded(state.EntryOrigin)?Math.Min(RP.C.BtcBatchMargin,.025):RP.C.BtcBatchMargin)*_earlyRiskFactor;')
 print("CP34C_RECOVERED_CAP_OVERLAY_APPLIED")
