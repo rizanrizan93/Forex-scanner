@@ -1,0 +1,21 @@
+{
+  "status": "PREREGISTERED_CP34C_RECOVERED_EXPOSURE_ABLATION",
+  "parent": "baf7d9a5e838c9dbbac8cb7642b6fe86130a569f",
+  "basis": "CP34B increases accepted basket count but shared wallet balance regresses in 2025. Existing added-origin risk and margin cap is 2.5%. Preserve all signals, stops, targets, expiry, cooldown and admission.",
+  "arms": [
+    {
+      "name": "BASE",
+      "cap": 0.025
+    },
+    {
+      "name": "HALF",
+      "cap": 0.0125
+    },
+    {
+      "name": "LOW",
+      "cap": 0.005
+    }
+  ],
+  "policy": "Only CP34B recovered origin: min of existing requested initial risk, batch risk and batch margin fraction with selected cap. Incumbent and other added origins unchanged. Flag fails closed for unregistered settings. Require opt-in isolated growth wallet; no cap change if recovered flag off. No new position limits or calendar switches. XAU adaptive base, CP34A off for cap attribution; 2025 combined CP34AB at BASE separately. No parameter fitting to later windows. Run BASE parity against pinned trace active reference; exact receipt and gate. Then paired both costs 2023 and 2025, extend fixed 2020–22/2024/2026 as budget permits. Report all even failure, use actual M1 native ledger and MC; numerical risk DD/MC<60 margin<=50, 180 annual basket gate, paired growth vs disabled adaptive. No promotion based on isolated reuse windows, no full new $100 replay before qualifying, no independent OOS or broker capacity claim.",
+  "protected": "Frozen V1/V4/R3/CP17/main/VPS/LIVE"
+}
