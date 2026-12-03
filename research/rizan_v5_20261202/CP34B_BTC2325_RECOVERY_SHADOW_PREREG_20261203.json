@@ -1,0 +1,21 @@
+{
+  "status": "PREREGISTERED_CP34B_BTC2325_RECOVERY_SHADOW_NOT_EXECUTED",
+  "parent": "4586f300e7bfdf8e1e4ec7978ee25e2136cc1f88",
+  "source": {
+    "archive": "RIZAN_BTC2325_REPLAY_REPRODUCIBLE_2019_2026.zip",
+    "sha256": "c82e2d7688461669dc6ff2932ab3b1022e3ce7e33d2a2a8ea52aa417f8ffc01f",
+    "families": [
+      "H4_SWEEP20_RECLAIM_BUY_SELL",
+      "H1_EMA_RECLAIM_H4_TREND_BUY_SELL"
+    ]
+  },
+  "overlap": {
+    "period": "2019-2025",
+    "raw_frozen_pair_candidates": 830,
+    "exact_native_same_side": 4,
+    "no_exact_native_timestamp": 826,
+    "note": "Exact timestamp comparison against 2025 bounded reference BTC signal and compression tapes including warmup. Not incremental entry count or proof of profitability."
+  },
+  "test": "Recompute canonical Bitstamp M1 to completed H1 and H4; preserve original frozen indicator and signal formula, entry at next H1 open, SWEEP20 .05 ATR sweep/reclaim neutral RSI<70/>30, stop1.5 H4 ATR, target10R, max72h; EMA20 H4 trend reclaim H1 body>.25ATR, ER20>.15, stop2 H1 ATR, target10R,max128h. Three fixed arms SWEEP_ONLY,EMA_ONLY,SWEEP_PRIORITY_PAIR. Weekday entries, Friday22 flat, six-hour cooldown, M1 stop-first, 5bp spread fixed, 1bp slippage per leg, 5bp commission per side and 3bp/day carry, cost1/2 applied to slip/commission/carry. No frozen baseline DD guard or realized PnL injection, unit-size normalized R only. All closed trades separate train2019-2021, validation2022-2023, later2024-Nov2026. Each cost positive mean R, PF>=1.15/1.10/1.10, count>=108/72/72; exclude trades crossing split boundaries and terminal unresolved. Recompute features on physically truncated M1 prefix before 2022, exact pre-cutoff signal equivalence. Reused periods, no independent OOS. All arms reported, no tune or promotion. If passes, native causal source port, overlap/portfolio admission and paired replay remain required. If fails, report specific bottlenecks, do not abandon old code lineage.",
+  "protected": "Frozen V1/V4/R3/CP17/main/VPS/LIVE"
+}
