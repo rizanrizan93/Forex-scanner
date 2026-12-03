@@ -1,0 +1,38 @@
+{
+  "status": "ACTUAL_CP39_FAST15_RESERVE_2020_PAIRED_TERMINAL",
+  "parent": "6202fc3fe26283669a0be8673dcc85d6e13afe7a",
+  "runtime": 15734422141,
+  "year": 2020,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 3837659.176321129,
+      "dd": 32.14530634878248,
+      "mc": 45.768540445498246,
+      "margin": 30.270237358078578,
+      "baskets": 214,
+      "fills": 1679,
+      "raw": "053c8fe7ec08b80878b661b932bbcc2cb697e1af539cede75babe5ee0e25cd14",
+      "gate": "a690f2d3daca3ea6b5b65e6ff7e931a36b0c3b4f7fb5d78d7ae8b69b8810ca58",
+      "trace_fills": 76
+    },
+    {
+      "cost": 2,
+      "balance": 2905229.577871262,
+      "dd": 32.94123999017328,
+      "mc": 47.976957333777385,
+      "margin": 29.962908691192276,
+      "baskets": 213,
+      "fills": 1374,
+      "raw": "258a421a81cc2768e191b629fcf34b6af8d8f82e8e97f1d5ade85b16d927e8d9",
+      "gate": "c1399dbefc76871a9e32a449dee0430c573dcd5bcfd5d68e94189960fc2655f2",
+      "trace_fills": 56
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "trace_contracts_match": true,
+  "mc_paths": 32000,
+  "decision": "2020 both risk/frequency pass but ending balance materially lower than original STATIC08 and FAST15. No universal promotion. STATIC_RESERVE final pair running in current session."
+}
