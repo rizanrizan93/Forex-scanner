@@ -1,0 +1,91 @@
+{
+  "status": "ACTUAL_CP33E_2021_PAIRED_TERMINAL_NO_PROMOTION",
+  "parent": "cd3d12bbb71b4fa98ac1fbaae64281d81858cd7b",
+  "year": 2021,
+  "initial_usd": 1000000,
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "floating_dd",
+    "margin",
+    "mc_p95_worst",
+    "baskets",
+    "raw_sha256"
+  ],
+  "rows": [
+    [
+      "STATIC06_MARGIN40",
+      1,
+      2368184.585254358,
+      25.029116636850034,
+      40.27686928015291,
+      43.304359268606426,
+      142,
+      "7c33bc133aea60aa775b1a635e22970474ce57621d847e75c199e91d91f01caf"
+    ],
+    [
+      "STATIC06_MARGIN40",
+      2,
+      1977528.2484336519,
+      25.721903097368365,
+      33.4745744444485,
+      46.285676582712185,
+      141,
+      "1fbb165552a3875d69aff6433ebca78a4d818fd76e53bb5a0ada014b52810c02"
+    ],
+    [
+      "STATIC07_MARGIN40",
+      1,
+      2507650.295668453,
+      27.179502190260457,
+      40.788109258439654,
+      47.8210437864449,
+      143,
+      "5a429bfe9313df8b211e78a10b493564602132c91cc8c907aa8afb6e3e4a82ff"
+    ],
+    [
+      "STATIC07_MARGIN40",
+      2,
+      2222261.3605230954,
+      27.706100806363303,
+      32.87712962617417,
+      48.75871580245855,
+      141,
+      "defe11293a0c59a0f3bbab905b0ecc25e253a4bf265f9a39265b4b193d76fd74"
+    ],
+    [
+      "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+      1,
+      2026567.6843072902,
+      24.748233287363806,
+      26.408054626315216,
+      48.96257058629363,
+      145,
+      "0891cd80280666ce7fbbdb79cb33e57fca8b9bfbbafc2005c87e965f5debc3c7"
+    ],
+    [
+      "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+      2,
+      1704344.8788112865,
+      26.515235977338165,
+      22.1272965510577,
+      52.66027493327338,
+      144,
+      "9bfd8fd3a3943e06c83eded426ef743c91d7d16cd779ef55d20dfebeae9827c5"
+    ]
+  ],
+  "native_runs": 14,
+  "active_runs": 6,
+  "parity_runs": 8,
+  "mc_evaluations": 96000,
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "archive": {
+    "name": "RIZAN_CP33E_2021_TERMINAL_EVIDENCE_20261203.zip",
+    "bytes": 11120980,
+    "sha256": "46819ee11c09b5cecadc806b63517dc0471a9c9ad550ede49a0e16a334da8658",
+    "verified_entries": 165
+  },
+  "decision": "STATIC07 outperforms STATIC08_MARGIN40 both costs in 2021 with lower MC, but loses to STATIC08 in 2020; every arm fails 180 baskets. XAU-only adaptive underperforms CONTROL cost2 in both years. No promotion; continue fixed 2022, then 2023/2025 stress and independent entry research. No full continuous result or deployment."
+}
