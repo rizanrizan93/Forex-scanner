@@ -1,0 +1,23 @@
+{
+  "status": "ACTUAL_CP34C_2023_BASE_PAIRED_EXACT_PARITY",
+  "parent": "f64e2ff173896073bf72ef070ffdb90fbddcb02d",
+  "runtime": 15699054777,
+  "year": 2023,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "raw": "8f0eccaa521c7dcb220ac61822af083dba589cede3ddc6d8382f8db3f978b2e6",
+      "gate": "70d53310b6924d9f334bb87a521501aeed66de75b40314b5a2a09789b9ef780e"
+    },
+    {
+      "cost": 2,
+      "raw": "fd20593d320eb602f1feedd8af4053e8a58bb8fe86416761b428721e0725bf2e",
+      "gate": "778547125d315866523c45370d4bb3dafd3ecbd00ab6ddac7a1832ac2c834f2b"
+    }
+  ],
+  "all_exit_zero": true,
+  "raw_and_gate_exact": true,
+  "new_mc_paths": 0,
+  "decision": "2023 BASE equivalent to frozen CP34B active. HALF/LOW permitted; verify both BASE receipts and gate hashes again before every active launch. 2025 BASE parity remains required. No promotion."
+}
