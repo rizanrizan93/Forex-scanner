@@ -1,0 +1,35 @@
+{
+  "status": "ACTUAL_CP39_FAST15_2020_PAIRED_TERMINAL",
+  "parent": "c1b73e35bf6dae23163fd67c15ca11aae40f610a",
+  "runtime": 15734422141,
+  "year": 2020,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 4769556.920927035,
+      "dd": 31.920370230686913,
+      "mc": 43.75398003625329,
+      "margin": 32.16016693419052,
+      "baskets": 167,
+      "fills": 1798,
+      "raw": "fe8be5855206b3f3324b4322e4170a1d7c5f58a204c500a5526ee10dab7eade7",
+      "gate": "e5e8e9a18fd8b29fb370e00487c9569d09d1721ac5ef55635c335df74bd5b42e"
+    },
+    {
+      "cost": 2,
+      "balance": 3942619.434576999,
+      "dd": 32.15465665897313,
+      "mc": 44.41090416714461,
+      "margin": 29.35406297005149,
+      "baskets": 166,
+      "fills": 1569,
+      "raw": "54be421cd4aa52081246689b7cc3ba6714dc92369626210b1bb4c8164390805b",
+      "gate": "67dffd6d7abbc36ef240c1d349b53f7fc04952f35a9c672cf27047491c7ca95e"
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "mc_paths": 32000,
+  "decision": "Both risk pass, frequency fails. 2020 both balances lower than STATIC08, so selective FAST15 is not universal growth improvement. Complete other prereg cases, no promotion."
+}
