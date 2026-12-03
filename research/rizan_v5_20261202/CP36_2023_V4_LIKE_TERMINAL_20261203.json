@@ -1,0 +1,35 @@
+{
+  "status": "ACTUAL_CP36_2023_V4_LIKE_PAIRED_TERMINAL_RISK_FAIL",
+  "parent": "8a9622592a50583b3e30e4c470922cdc2c927222",
+  "runtime": 15683404227,
+  "initial": 1000000,
+  "year": 2023,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 8256917.731987372,
+      "dd": 57.779612443754566,
+      "mc": 66.6081795209627,
+      "margin": 48.82350536688564,
+      "openRisk": 19.661021107951868,
+      "baskets": 120,
+      "orders": 3571,
+      "raw": "b849f5c624988c70e095f5e499bde599c7248081d6a432e0fe27fe4c4866762e"
+    },
+    {
+      "cost": 2,
+      "balance": 6179663.352135419,
+      "dd": 59.50730304937224,
+      "mc": 68.10614928899143,
+      "margin": 48.98222894175393,
+      "openRisk": 19.74657518800851,
+      "baskets": 118,
+      "orders": 3025,
+      "raw": "27085d29be3cbc10a41d4677e696e20335bbc8c30a09f79ef27569734fda0b18"
+    }
+  ],
+  "all_exit_zero": true,
+  "ledger_reconciled": true,
+  "mc_paths": 32000,
+  "decision": "Native V4-like growth produces much larger isolated balance than V5 but fails MC and frequency. Do not deploy or extrapolate. Investigate portfolio risk distribution and source recovery; preserve hard risk gates."
+}
