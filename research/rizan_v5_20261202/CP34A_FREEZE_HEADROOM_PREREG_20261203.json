@@ -1,0 +1,15 @@
+{
+  "status": "PREREGISTERED_CP34A_FREEZE_HEADROOM_DIAGNOSTIC_NOT_EXECUTED",
+  "parent": "4b55b9a2aa76be2be93e788f125610282324cc38",
+  "basis": "Original GrowthEnvelope and PortfolioRiskGovernor freeze new orders at current marked DD 45%; 2023 native receipts show several static arms cease trading after threshold. No changing freeze or halt.",
+  "arms": [
+    "CONTROL_CP17",
+    "STATIC08_MARGIN40",
+    "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+    "STATIC08_HEADROOM",
+    "XAU_ADAPTIVE_HEADROOM"
+  ],
+  "policy": "For new headroom arms only, retain all original caps, authority, scale, entry-margin40 and post-cost checks. At current observed peak P and marked equity E, require E - incremental conservative execution cost - 1.5*(existing open risk + reserved risk + proposed risk) >= 0.55*P. Apply same condition to monotone sizing and independently at actual pre-submit post-cost check. Positive new sizing requires finite valid snapshot, no relaxed threshold, no added future information. The 0.55 is the complement of existing freeze DD45, not fitted from losses. May reduce growth and does not guarantee actual drawdown due gaps/slippage; no reopening by resetting peak.",
+  "validation": "Complete locked CP33E 2025 controls/parity and active arms before any selection. Build separate opt-in isolated headroom runtime; pure fixture monotone sizing, threshold boundary, invalid/stale marks, unchanged control raw/gate exact parity, physical prefix. Compare fixed 2020–2023 and 2025 both costs; 2024 and 2026 separate fixed windows if possible; all historical reused, not independent OOS. Native actual ledger and sampled-equity MC each arm, hard DD/MC <60%, margin<=50%, annual >=180 baskets, no deposits, no artificial max positions. No promotion or full $100 candidate solely from isolated results. No changes to frozen, main, VPS or LIVE.",
+  "next": "Implement only in research overlay after exact source review; no financial execution claimed at this checkpoint."
+}
