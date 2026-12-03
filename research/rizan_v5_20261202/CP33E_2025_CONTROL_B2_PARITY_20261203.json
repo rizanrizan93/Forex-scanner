@@ -1,0 +1,16 @@
+{
+  "status": "ACTUAL_2025_CONTROL_B2_NATIVE_RAW_GATE_PARITY_PASS",
+  "parent": "0c3b3cb49ee7ecbacda04e639b920acfee0adf2e",
+  "runtime": 15686678053,
+  "year": 2025,
+  "initial": 1000000,
+  "exit_code": 0,
+  "balance": 2279246.212599757,
+  "raw_sha256": "1e2c459329c288f1aca322c809b0455d5cf6c3944ab9c880807aa5d82881868f",
+  "gate_sha256": "5e416d2636201052783ff2b5c780f7c8043c146acc57810b3648c8fefe2fd93f",
+  "raw_exact": true,
+  "gate_json_exact": true,
+  "new_mc_paths": 0,
+  "parity_count": 2,
+  "decision": "CONTROL B1/B2 complete; STATIC08 B1/B2 remain. No candidate promotion, no changes to LIVE or protected branches."
+}
