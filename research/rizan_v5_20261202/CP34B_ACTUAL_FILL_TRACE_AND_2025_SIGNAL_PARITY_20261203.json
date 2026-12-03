@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_CP34B_2023_B1_FILL_TRACE_CONTRACT_AND_FINANCIAL_PARITY",
+  "parent": "c15333a113859d83d047943ef0e4d1d8264b67d8",
+  "trace_runtime": 15696118105,
+  "year": 2023,
+  "cost": 1,
+  "headroom": 1,
+  "recovered": 1,
+  "exit_code": 0,
+  "raw": "8f0eccaa521c7dcb220ac61822af083dba589cede3ddc6d8382f8db3f978b2e6",
+  "gate": "70d53310b6924d9f334bb87a521501aeed66de75b40314b5a2a09789b9ef780e",
+  "trace": {
+    "fills": 243,
+    "baskets": 51,
+    "by_origin": {
+      "CP34B_SWEEP20": 93,
+      "CP34B_COMPRESS24": 90,
+      "CP34B_EMA20": 60
+    },
+    "max_relative_signal_stop_error": 0,
+    "max_relative_actual_stop_error": 1.3988810110276972e-14,
+    "max_relative_actual_target_error": 1.5543122344752192e-15,
+    "all_match_closed_ledger": true,
+    "expiry_within_contract": true
+  },
+  "signal_export_2025": {
+    "raw": 1122,
+    "added": 799,
+    "collision": 8,
+    "calendar": 315,
+    "unavailable": 0,
+    "max_relative_stop_error": 0,
+    "raw_export_sha256": "90c3e523454f1be886c259e450fdb37f9a718ac634a10438119eacff415e856c"
+  },
+  "decision": "Trace build actual B1 economics exactly identical to previous combined runtime, and all 243 recovered initial/child fills contract validated. New 2025 B1 trace-on active historical run launched only after both disabled reference parity and integrated raw signal export pass. No new MC for repeated 2023 economics. No promotion."
+}
