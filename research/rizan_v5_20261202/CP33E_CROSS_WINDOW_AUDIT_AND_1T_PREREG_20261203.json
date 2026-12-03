@@ -1,0 +1,368 @@
+{
+  "status": "ACTUAL_ARCHIVAL_CROSS_WINDOW_DIAGNOSTIC_NOT_NEW_NATIVE",
+  "parent": "72789d6746e4260594c487339acce5c8bccf6474",
+  "target_usd": 1000000000000,
+  "source_files": [
+    {
+      "path": "research/rizan_v5_20261202/CP33_DYNAMIC_SYMBOL_PAIRED_TERMINAL_20261203.json",
+      "blob": "c39da481e59e8e15db0f94d4fdd75fda5ee8a80d"
+    },
+    {
+      "path": "research/rizan_v5_20261202/CP33C_TEMPORAL_2021_PAIRED_TERMINAL_20261203.json",
+      "blob": "f138aa9839dcf1799ad46657b6e029b5a0286f7a"
+    },
+    {
+      "path": "research/rizan_v5_20261202/CP33C_TEMPORAL_2022_PAIRED_TERMINAL_20261203.json",
+      "blob": "4c3187901c97b5613f8042da46d93773f225fca6"
+    },
+    {
+      "path": "research/rizan_v5_20261202/CP33C_STATIC08_MARGIN40_PAIRED_TERMINAL_20261203.json",
+      "blob": "7ae4b2684add1de9d9815d01873c9b2c9ef8f456"
+    },
+    {
+      "path": "research/rizan_v5_20261202/CP33_SYMBOL_CAP_PAIRED_TERMINAL_20261203.json",
+      "blob": "a4e9d9b9e1195f7b85e76cec809b0520cbba608c"
+    }
+  ],
+  "method": "Matched annual isolated $1m per-year cost-arm ratios vs same-year CONTROL; geometric mean is descriptive, not chained replay. 2020–22 reused historical windows. No new MC or fills.",
+  "results": [
+    {
+      "arm": "CONTROL",
+      "n": 6,
+      "geomean_return_ratio": 1,
+      "worst_return_ratio": 1,
+      "worst_mc": 35.37574441861303,
+      "worst_dd": 23.481797202699507,
+      "worst_margin": 43.45964237982372,
+      "min_baskets": 133,
+      "positive_vs_control": 0,
+      "risk_pass": 6,
+      "frequency_pass": 0,
+      "cost_pairs": [
+        {
+          "year": 2020,
+          "cost": 1,
+          "ratio": 1,
+          "receipt": "9c71799579a926bca56410cf59fb1c372f798a9c9300874d33cabe63fb7868e9"
+        },
+        {
+          "year": 2020,
+          "cost": 2,
+          "ratio": 1,
+          "receipt": "41cae10d0eaf404a378c809ec3f8113e5e8bf5aa38e3f3b15a115c307ccf80a1"
+        },
+        {
+          "year": 2021,
+          "cost": 1,
+          "ratio": 1,
+          "receipt": "a7367ec4a77878e8f4caa8462bb931f9ab1fa6b16a5d3af8a1849d655c59d95e"
+        },
+        {
+          "year": 2021,
+          "cost": 2,
+          "ratio": 1,
+          "receipt": "bb54f3766c5886ac950449a87b14fdcb29b3bbc0e7b6acd9312340aa82035d7a"
+        },
+        {
+          "year": 2022,
+          "cost": 1,
+          "ratio": 1,
+          "receipt": "dfb60c36e51f49dfb8fa762026abe2eafcd8567ca6cc1d79dbb08ab6b30fa413"
+        },
+        {
+          "year": 2022,
+          "cost": 2,
+          "ratio": 1,
+          "receipt": "2944ae77be471047e994f1246ad858a7dbdf8e915dfcf31ddd1e38974c1831ab"
+        }
+      ]
+    },
+    {
+      "arm": "STATIC08",
+      "n": 6,
+      "geomean_return_ratio": 1.463074760207005,
+      "worst_return_ratio": 1.1602926590829283,
+      "worst_mc": 54.09993262218433,
+      "worst_dd": 34.61688543184473,
+      "worst_margin": 51.91027056065021,
+      "min_baskets": 131,
+      "positive_vs_control": 6,
+      "risk_pass": 5,
+      "frequency_pass": 0,
+      "cost_pairs": [
+        {
+          "year": 2020,
+          "cost": 1,
+          "ratio": 1.482936812575737,
+          "receipt": "980ad0e4f3379a43a90bf8d49d7f623af5233011fd20d9c5418464718f4b4eaa"
+        },
+        {
+          "year": 2020,
+          "cost": 2,
+          "ratio": 1.4805456521199192,
+          "receipt": "6951f03f687a35a497493574c01cf556b4502126a7a5012be2f24a435099e9c7"
+        },
+        {
+          "year": 2021,
+          "cost": 1,
+          "ratio": 1.2011611178382846,
+          "receipt": "3e27d2d50d9df73d957d0c485a0703c8becb58f93fda75acfe13b40b32124bde"
+        },
+        {
+          "year": 2021,
+          "cost": 2,
+          "ratio": 1.1602926590829283,
+          "receipt": "d134ec4b8d54260664b08df007274732b7614408b8ec2e2c350f610d1f86d0b1"
+        },
+        {
+          "year": 2022,
+          "cost": 1,
+          "ratio": 1.8209650085982054,
+          "receipt": "0230b9583420f60413d743d2285e21d908adb910c22ac0fc1d9f60dbe5d82c8b"
+        },
+        {
+          "year": 2022,
+          "cost": 2,
+          "ratio": 1.7602901125726613,
+          "receipt": "b3d957672a1bd4448c7f709b68f3abddec9f557edd8a61611402ea59f33e737a"
+        }
+      ]
+    },
+    {
+      "arm": "DYN_EARLY",
+      "n": 6,
+      "geomean_return_ratio": 1.2017923904076986,
+      "worst_return_ratio": 0.9386518133424697,
+      "worst_mc": 52.10560543548208,
+      "worst_dd": 30.83657095499811,
+      "worst_margin": 47.68412410416954,
+      "min_baskets": 132,
+      "positive_vs_control": 5,
+      "risk_pass": 6,
+      "frequency_pass": 0,
+      "cost_pairs": [
+        {
+          "year": 2020,
+          "cost": 1,
+          "ratio": 1.445060753342653,
+          "receipt": "f1232cc97f95e261d9b7e99440365e27865178d827807357e2d49c7731d3fd2e"
+        },
+        {
+          "year": 2020,
+          "cost": 2,
+          "ratio": 1.2513979314159311,
+          "receipt": "96bb65b9510522d3281c19e30cd89dcf6ba2043fdd89e4936fda147d63e3ab6f"
+        },
+        {
+          "year": 2021,
+          "cost": 1,
+          "ratio": 1.0214260259513759,
+          "receipt": "dccca4ab1c906c37dba70bda43c47dee163ae8ce15bd223fe4394aecff7b3bde"
+        },
+        {
+          "year": 2021,
+          "cost": 2,
+          "ratio": 0.9386518133424697,
+          "receipt": "17a313f31b468426d2ca5c498b48e52b7f0e0d77f509ee8df69334c8edf0887d"
+        },
+        {
+          "year": 2022,
+          "cost": 1,
+          "ratio": 1.360994778658783,
+          "receipt": "5bba384b4e91b386b6664bda19dd6650ec266437d1508944f3c2d0f0f0c5b3d8"
+        },
+        {
+          "year": 2022,
+          "cost": 2,
+          "ratio": 1.2768128882557632,
+          "receipt": "fdcec7d0903455bca0a0c677530d8a314f3541022abaedbc0c9fcd1c2a6791cd"
+        }
+      ]
+    },
+    {
+      "arm": "DYN_LATE",
+      "n": 6,
+      "geomean_return_ratio": 1.3368538410127797,
+      "worst_return_ratio": 1.1047929904277025,
+      "worst_mc": 52.56853948722241,
+      "worst_dd": 32.19445156342676,
+      "worst_margin": 51.44851575652773,
+      "min_baskets": 131,
+      "positive_vs_control": 6,
+      "risk_pass": 5,
+      "frequency_pass": 0,
+      "cost_pairs": [
+        {
+          "year": 2020,
+          "cost": 1,
+          "ratio": 1.3685251639189386,
+          "receipt": "13e1f2460994ae1b16d22099fe0edc0f7422be5f078506f855d02bb9dd5daa9f"
+        },
+        {
+          "year": 2020,
+          "cost": 2,
+          "ratio": 1.3135110135881654,
+          "receipt": "af7c836ca10fc9d85b109d87f282639b13eaaca72ea1431c0c1808e176ad0ad2"
+        },
+        {
+          "year": 2021,
+          "cost": 1,
+          "ratio": 1.1047929904277025,
+          "receipt": "66115bebc7201e570e54b8b4725f648686edb9b031339d1c1a6c396ab21a46a0"
+        },
+        {
+          "year": 2021,
+          "cost": 2,
+          "ratio": 1.114422610684109,
+          "receipt": "244276fb5c436f642e696998e45425ce770609255fad195607179c5125a80330"
+        },
+        {
+          "year": 2022,
+          "cost": 1,
+          "ratio": 1.683947166153867,
+          "receipt": "bdefba0f8bbf4fe066e52e60bb48891ec0aefbdee233c573fbc6895841073c41"
+        },
+        {
+          "year": 2022,
+          "cost": 2,
+          "ratio": 1.531643797739549,
+          "receipt": "8a3d6c6cabe8f0a1a0b2c339cd65c50b83d1e248a9101ee1e689ec16c599d00e"
+        }
+      ]
+    },
+    {
+      "arm": "STATIC08_MARGIN40",
+      "n": 6,
+      "geomean_return_ratio": 1.4715167495068324,
+      "worst_return_ratio": 1.1602926590829283,
+      "worst_mc": 54.09993262218433,
+      "worst_dd": 34.61688543184473,
+      "worst_margin": 41.43735574280006,
+      "min_baskets": 131,
+      "positive_vs_control": 6,
+      "risk_pass": 6,
+      "frequency_pass": 0,
+      "cost_pairs": [
+        {
+          "year": 2020,
+          "cost": 1,
+          "ratio": 1.482936812575737,
+          "receipt": "1d2d030789cbe350fbbcffb38d2e2b393e82e4c6f9bdc85f60102b7a4db1be79"
+        },
+        {
+          "year": 2020,
+          "cost": 2,
+          "ratio": 1.4805456521199192,
+          "receipt": "71f3c716a79e7c08936b2f3e005d47aa86f1c4e94a0b2a2ce8eb1a7dd30dde72"
+        },
+        {
+          "year": 2021,
+          "cost": 1,
+          "ratio": 1.2011611178382846,
+          "receipt": "c9efc690f8ba6f80fbfb581bb4fd4757b8a159027ddca4883202618bfe61f9a3"
+        },
+        {
+          "year": 2021,
+          "cost": 2,
+          "ratio": 1.1602926590829283,
+          "receipt": "74a97877be2a64b2e1299a93873db01ceb8a2df73d12b614bb3b05d0a6d18f53"
+        },
+        {
+          "year": 2022,
+          "cost": 1,
+          "ratio": 1.7945251637996689,
+          "receipt": "d899988e01ae7b59c6c0bf223dc60c9907a5bff1a86bd21d3e2f662e660780c6"
+        },
+        {
+          "year": 2022,
+          "cost": 2,
+          "ratio": 1.8489639631022987,
+          "receipt": "63b33c110e346f2424743616f87a7d5cf3775c5d1fd46d7095160840f791c4de"
+        }
+      ]
+    },
+    {
+      "arm": "SYMBOL05",
+      "n": 2,
+      "geomean_return_ratio": 1.086837384693881,
+      "worst_return_ratio": 1.0570312294004027,
+      "worst_mc": 38.2622936664479,
+      "worst_dd": 27.76249589507507,
+      "worst_margin": 34.352504294280585,
+      "min_baskets": 168,
+      "positive_vs_control": 2,
+      "risk_pass": 2,
+      "frequency_pass": 0,
+      "cost_pairs": [
+        {
+          "year": 2020,
+          "cost": 1,
+          "ratio": 1.0570312294004027,
+          "receipt": "932d84bbb2ead52ec504a60218f226d871abed5e9eab02497e4f620f285b3f82"
+        },
+        {
+          "year": 2020,
+          "cost": 2,
+          "ratio": 1.1174840136353166,
+          "receipt": "a8c8a5af7ae1bbd3485445fd97ee7bf08494990d65b6ab5a81e894c9a0570afc"
+        }
+      ]
+    },
+    {
+      "arm": "SYMBOL06",
+      "n": 2,
+      "geomean_return_ratio": 1.0815166209081966,
+      "worst_return_ratio": 1.069729867176542,
+      "worst_mc": 44.048084102457004,
+      "worst_dd": 31.452703873521827,
+      "worst_margin": 23.996990600314273,
+      "min_baskets": 168,
+      "positive_vs_control": 2,
+      "risk_pass": 2,
+      "frequency_pass": 0,
+      "cost_pairs": [
+        {
+          "year": 2020,
+          "cost": 1,
+          "ratio": 1.069729867176542,
+          "receipt": "52fe6ed9ec305f0a967a9be6c040cf6d596d405c973d629672197512ad267a9b"
+        },
+        {
+          "year": 2020,
+          "cost": 2,
+          "ratio": 1.09343324627174,
+          "receipt": "67015b7e441d6dc123e549a23e37a85c0894e7787e3bca19bb9900ac6ed6b646"
+        }
+      ]
+    }
+  ],
+  "full_reference": {
+    "candidate": "STATIC08_MARGIN40",
+    "B1": 1729243897.4872763,
+    "B2": 952783682.1639642,
+    "B2_mc": 61.64539482644534,
+    "growth_baskets": [
+      992,
+      984
+    ],
+    "growth_months": 83,
+    "remaining_baskets": [
+      253,
+      261
+    ],
+    "target_multiple_B1": 578.2874246097248
+  },
+  "next_preregistered": {
+    "status": "NOT_EXECUTED",
+    "arms": [
+      "CONTROL_CP17",
+      "STATIC08_MARGIN40",
+      "STATIC06_MARGIN40",
+      "STATIC07_MARGIN40",
+      "XAU_ONLY_ADAPTIVE_CAP_MARGIN40"
+    ],
+    "protocol": "Use unchanged risk governor and original seed/handoff for ablation only. Intermediate caps .06 and .07 are independent fixed factors; adaptive candidate cap .08 at observed marked equity DD <=5%, linear to .04 at DD >=25%, only XAU; EUR/BTC .04. Use max observed authority DD and marked equity DD, no future prices. Apply consistently preflight, admission and post-fill. MARGIN40 native entry margin .40, hard margin .50. Verify exact control raw parity, source/inputs/runtime SHA; paired cost 1x/2x isolated 2020, 2021, 2022 and stress windows 2023/2025; do not label reused periods OOS. Every candidate must meet DD<60, MC P95<60, margin<=50, >=180 baskets for 12 months and no deposit, ledger reconciliation. Do not promote on local results; full paired continuous $100 and causal seed, physical prefix, broker capacity and independent OOS remain required. If no candidate passes frequency, keep all nonpromotional and develop separate causal entry families rather than waiving gates.",
+    "protected": "Frozen V1/V4/R3/CP17/main/VPS/LIVE",
+    "blocker": "Canonical private market archive not found in current container, Library search, or Google Drive search; no dotnet installed locally. No new historical execution or compilation."
+  }
+}
