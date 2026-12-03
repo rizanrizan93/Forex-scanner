@@ -1,0 +1,24 @@
+{
+  "status": "ACTUAL_CP39_2020_DISABLED_CONTROL_PAIRED_PARITY",
+  "parent": "4349501ceba925ae048442a36e1a56570a6311d5",
+  "runtime": 15734422141,
+  "year": 2020,
+  "rows": [
+    {
+      "cost": 1,
+      "raw": "1d2d030789cbe350fbbcffb38d2e2b393e82e4c6f9bdc85f60102b7a4db1be79",
+      "gate": "095c5c15246382142982dc8a51453b3701683d08ec1970cd00c126565e0b2559"
+    },
+    {
+      "cost": 2,
+      "raw": "71f3c716a79e7c08936b2f3e005d47aa86f1c4e94a0b2a2ce8eb1a7dd30dde72",
+      "gate": "6e8702786f90d380a9df502b69ce3ce566be1ea8813f4208fcca656352284e32"
+    }
+  ],
+  "all_exit_zero": true,
+  "all_raw_gate_exact": true,
+  "preinput_failures": 2,
+  "correction": "Archive initially not readable (BadZipFile before native launch); full archive SHA verified exact, extracted input lock after successful read; local two cache copies match original pinned hashes. No input or strategy modification.",
+  "new_mc_paths": 0,
+  "decision": "Active paired 2020 cases permitted, no promotion."
+}
