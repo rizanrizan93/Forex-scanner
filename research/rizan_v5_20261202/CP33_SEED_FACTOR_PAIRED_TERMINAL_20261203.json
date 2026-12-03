@@ -1,0 +1,99 @@
+{
+  "status": "ACTUAL_CP33_SEED_FACTOR_SIX_NATIVE_TERMINALS_COMPLETE_NO_WINNER",
+  "runtime": 15672393268,
+  "period": "2012–2018 physical prefix $100 continuous",
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "dd",
+    "margin",
+    "mc_worst",
+    "baskets",
+    "receipt_sha256",
+    "audit_sha256"
+  ],
+  "results": [
+    [
+      "CONTROL",
+      1,
+      1087345.5639998484,
+      28.88896671507833,
+      49.01065995890148,
+      51.90888660782961,
+      1638,
+      "1ff992f4220b0f8585c12b63a4ed442f289d59e6ecb46d6790404b640cde2386",
+      "058725a296cf2f48104b09f4646b7ead65ee83e218e1e7531883077c9e74d503"
+    ],
+    [
+      "CONTROL",
+      2,
+      572333.1960002903,
+      32.08777692555207,
+      48.648013416673415,
+      57.93024638757146,
+      1607,
+      "caa18760e9dc03b675a173be0fa9a2dd258bb1ae19746822f689af202e3175c8",
+      "a576fc9c20b01bb2ef18a9524368f610d07ea1a168c3c5e1cfebd096d37d8c49"
+    ],
+    [
+      "SEED04",
+      1,
+      892420.739499859,
+      26.5588375318493,
+      39.7620845430127,
+      42.7012641601461,
+      1630,
+      "4d5170b7ecb3062c58267706515c8475326d205fa642633a76e25223666dd537",
+      "58a69afc9d83c8173791d3cb9439e543c62843bfe39a1ba11b7a4a88d6eed386"
+    ],
+    [
+      "SEED04",
+      2,
+      69978.94250008438,
+      42.001020674711896,
+      32.730285492197716,
+      56.63287553498214,
+      1577,
+      "162b70dfbc2cd4b8a0ff4655b170f618c4a3ce400e41d4df333a17e00d056e85",
+      "d4cc03731ad3242dd184728c58a6f1ed97f4a404f0822fadd1e4d2cdb1a03ae4"
+    ],
+    [
+      "SEED025",
+      1,
+      61078.47949996072,
+      28.93266725160738,
+      27.687156685682115,
+      46.82210485933725,
+      1545,
+      "18c9eaafeb3a32f65d8fbb6dc672b4fc89cc430a663cb6a341cedbc35bb1d484",
+      "9600114d4488ee6f413a8ad330c2f7910d0841b1cc8b0b35d5b9e2f493271f90"
+    ],
+    [
+      "SEED025",
+      2,
+      7734.651000009004,
+      38.188519488256944,
+      22.556072207052924,
+      45.681255313318864,
+      1517,
+      "4746cf6d5ea141029bb3e79ecbccffac2a4f87055482b34b3e2a7cc1ee9e0f8c",
+      "3711e740b5c20f2dfd3589f0cb34407635216e3e21cbad9e8e48039f88af003a"
+    ]
+  ],
+  "actual_new_mc_paths": 96000,
+  "all_numeric_gates_pass": true,
+  "min_log_return": {
+    "CONTROL": 8.652306425270483,
+    "SEED04": 6.550779468360197,
+    "SEED025": 4.348295456416024
+  },
+  "decision": "Reject both alternatives: preregistered minimum paired log return improvement fails. Keep Seed06 CP17 incumbent. Retrospective tape selection unresolved, no independent OOS or promotion. Preflight buffer paired controls/arms next.",
+  "paired_result_sha256": "ab0e5aab6d5122398cd387028c67312cb33430f83775989e868acb1a68c30c2b",
+  "archive": {
+    "name": "RIZAN_CP33B_SEED_PAIRED_EVIDENCE_20261203.zip",
+    "bytes": 1916611,
+    "sha256": "cd040172b7307c738ff1be6ff15e5737d3d1afd6eb3ae3758bc9616f93ff9f97",
+    "verified_entries": 70
+  }
+}
