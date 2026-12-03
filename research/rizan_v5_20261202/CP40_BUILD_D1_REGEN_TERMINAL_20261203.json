@@ -1,0 +1,34 @@
+{
+  "status": "ACTUAL_CP40_BUILD_AND_D1_CAUSAL_REGENERATION",
+  "parent": "c7997d8e7956bdb7bf692e3913f4f54781b45512",
+  "prereg": "6ada0b310cde48da138224a445763aa4a933ce50",
+  "source": "242fd76255cd7b276fa53700f2322273523bd5e2",
+  "run": 47136615710,
+  "job": 144360330553,
+  "artifacts": [
+    {
+      "id": 15737983832,
+      "bytes": 33798538,
+      "sha256": "4a52ec5f38de4d5f9cde71c7e059425d0bc047a939012d365cd0d7c3054972cc",
+      "kind": "native"
+    },
+    {
+      "id": 15737679066,
+      "bytes": 66962335,
+      "sha256": "44b0837884d1fa724a9231b3c9a0a388a4780d8954e8105de0c4dd405fe16139",
+      "kind": "seed and D1 source"
+    }
+  ],
+  "all_manifest_verified": true,
+  "all_canonical_sha_exact": true,
+  "repeated_fixtures_pass": true,
+  "gate": {
+    "complete_days": 4669,
+    "allowed_days": 815,
+    "sha256": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156",
+    "original_exact": true,
+    "physical_prefix_checks": 12,
+    "classification": "Regenerated from completed UTC D1 bars; original lookback selected historically, not independent OOS."
+  },
+  "decision": "Build only; fresh seed source and disabled controls running in current turn. No full financial result yet. Preserve frozen refs and LIVE."
+}
