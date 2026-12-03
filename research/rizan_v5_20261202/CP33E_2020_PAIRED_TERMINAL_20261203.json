@@ -1,0 +1,97 @@
+{
+  "status": "ACTUAL_CP33E_2020_PAIRED_TERMINAL_NO_PROMOTION",
+  "parent": "a610553f7d0e8a7df14a7b3987e1ef569c8c1f0b",
+  "target_usd": 1000000000000,
+  "initial_usd": 1000000,
+  "year": 2020,
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "floating_dd",
+    "margin",
+    "mc_p95_worst",
+    "baskets",
+    "raw_sha256"
+  ],
+  "rows": [
+    [
+      "STATIC06_MARGIN40",
+      1,
+      3831712.946351236,
+      31.452703873521827,
+      23.05635385164788,
+      42.460661816352804,
+      168,
+      "78c0fd631c9d7885917cc0580405e29648da97d48c922b3b94f433f52f064c0d"
+    ],
+    [
+      "STATIC06_MARGIN40",
+      2,
+      3303830.601032024,
+      31.334692935099962,
+      23.996990600314273,
+      44.048084102457004,
+      168,
+      "929b21d21fcd1d28facff3d9ff0cab166116e330656d873bbc63fa521b161fbb"
+    ],
+    [
+      "STATIC07_MARGIN40",
+      1,
+      4388840.7760844445,
+      32.71242051464003,
+      27.190759264166225,
+      44.20276826549639,
+      168,
+      "348d81dfd6771191c29685ea9399794c02dcb2e63786f4f701f60a98b4419e1e"
+    ],
+    [
+      "STATIC07_MARGIN40",
+      2,
+      3486388.757527641,
+      33.445152330116215,
+      26.69940418121264,
+      45.16094545169928,
+      168,
+      "358e7dae11cbcc9758eadfc7304ab4e9c3064ad608659b23c4abba83beed768b"
+    ],
+    [
+      "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+      1,
+      3905640.1550706024,
+      30.965936864874642,
+      40.459615818342456,
+      41.66754617705779,
+      166,
+      "bf996380f26ffd6d8743ca062d5f52aa9d7bf7ac0312570eb7b88a9909cc5741"
+    ],
+    [
+      "XAU_ONLY_ADAPTIVE_CAP_MARGIN40",
+      2,
+      2919336.000117164,
+      31.678504446988043,
+      40.43239656978943,
+      44.27380994130841,
+      167,
+      "eacc3be71ac7cde1862f8119982828507b334ee922d8b293b214f84deae5330a"
+    ]
+  ],
+  "native_runs": 14,
+  "reference_and_new_control_parity_runs": 8,
+  "active_runs": 6,
+  "mc_paths_evaluated": 96000,
+  "mc_paths_conservative_new": 64000,
+  "note": "STATIC06 pair exactly matches earlier SYMBOL06 financial aggregates and MC, count as repeated economics. Sampled-equity bootstrap not market-path. All six exit0, reconcile ledger, no deposits/errors/open/unresolved; all fail 180 baskets. XAU adaptive cost2 underperforms CONTROL. No full continuous $100 replay, promotion or live deployment.",
+  "archive": {
+    "name": "RIZAN_CP33E_2020_TERMINAL_EVIDENCE_20261203.zip",
+    "bytes": 13559178,
+    "sha256": "d39338f307298a0401cd4faac1bf9a5ec6d305cdc1821f3792c8102f549e89af",
+    "manifest_entries": 163
+  },
+  "canonical_inputs": {
+    "name": "RIZAN_CP33E_CANONICAL_M1_INPUTS_20261203.tar.zst",
+    "bytes": 168308424,
+    "sha256": "7cdeca844f59b5b3df5ea79eef4fcb434f81c5d659f25879f3863ae52de73854"
+  },
+  "next": "Continue fixed temporal 2021/2022 preregistered pairs; use exact independently regenerated references and same gates. Candidate frequency failure precludes promotion. Separate entry-family research needed before new full financial qualification. No changes to main, frozen V1/V4/R3/CP17, VPS or LIVE."
+}
