@@ -1,0 +1,40 @@
+{
+  "status": "PREREGISTERED_NEW_ENTRY_FAMILY_SHADOW_NOT_NATIVE",
+  "parent": "2b493e010bca7c9bdbb623d7c856b0d40827f40a",
+  "reason": "All CP33E 2020 exposure candidates fail growth frequency. Prior M15/M30 sweep/reclaim screen 96 configs rejected all. Independent higher-timeframe trend continuation range-expansion family, longer holding avoids same-day forced exits.",
+  "symbols": [
+    "XAUUSD",
+    "EURUSD",
+    "BTCUSD"
+  ],
+  "timeframes": [
+    60,
+    240
+  ],
+  "families": [
+    "BREAKOUT"
+  ],
+  "lookback": [
+    12,
+    24
+  ],
+  "stop_atr": [
+    1.5,
+    2.5
+  ],
+  "target_R": [
+    2,
+    3
+  ],
+  "holding_hours": [
+    24,
+    72
+  ],
+  "costs": [
+    1,
+    2
+  ],
+  "total_configs": 96,
+  "protocol": "Complete bars only, trend from last fully completed 4h bars for 1h signals or 12h bars for 4h signals; EMA20/80, prior channel excluding signal bar, positive ATR14. Closed signal known at next minute open, no same-bar fill before close; require exact next minute and weekday entry for FX, preserve canonical XAU direction flag; BTC all days. M1 stop-first, adverse gap at first observed open, max holding clock, spread/slippage/commission approximations exactly documented; single position per instrument and configuration, no portfolio or wallet claims. Train 2019-2021, validation 2022-2023, later 2024-2026-11-13. Require both costs positive expectancy and PF>=1.15 train, >=1.10 validation/later; min 108 train, 72 validation and 72 later trades, measured after non-overlap. Rank only by worst cost train mean R. No selective omission. All dates historically reused, not untouched independent OOS. Candidate only if all pass, then overlap audit and native port; no promotion from shadow.",
+  "protected": "Frozen V1/V4/R3/CP17/main/VPS/LIVE"
+}
