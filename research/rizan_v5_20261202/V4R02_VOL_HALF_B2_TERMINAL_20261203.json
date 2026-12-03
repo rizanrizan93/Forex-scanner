@@ -1,0 +1,54 @@
+{
+  "status": "ACTUAL_V4R02_VOL_HALF_B2_TERMINAL",
+  "prereg": "bc93a5f9f3aa80a8db744cd472214f952986dbeb",
+  "control": "9f1dad6fafd2ee5a9cd6cb12bffa4e55a7b41a3a",
+  "runtime_artifact": 15670236708,
+  "period": "2020 isolated $1m, V5/taper/legacy guard/margin factor off",
+  "cost": 2,
+  "exit": 0,
+  "receipt_sha256": "9e25f4422edfce4be9883b4e298642fd700334b15fdada9fe11a2fbad708fbf1",
+  "balance": 4918839.410234619,
+  "dd": 57.1132806111227,
+  "margin": 54.40328484910909,
+  "baskets": 170,
+  "orders": 3496,
+  "fills": 3496,
+  "peak_positions": 159,
+  "ledger_residual": 1.862645149230957e-9,
+  "vol": {
+    "checks": 69782,
+    "reduced": 20634,
+    "zero": 0,
+    "min_factor": 0.49760221925620585
+  },
+  "mc": {
+    "paths": 16000,
+    "marks": 1662,
+    "blocks": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "p95": [
+      78.4317683545003,
+      78.55549299522444,
+      77.77164143837513,
+      74.22724063446807
+    ],
+    "breach60": [
+      1406,
+      1422,
+      1351,
+      1251
+    ]
+  },
+  "gates": {
+    "profit": true,
+    "dd": true,
+    "mc": false,
+    "margin": false,
+    "frequency": false
+  },
+  "decision": "B2 balance improves over V4 control, MC/DD modestly lower, no standalone qualification; complete B1 and VOL_FULL both costs unchanged."
+}
