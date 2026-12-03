@@ -1,0 +1,39 @@
+{
+  "status": "ACTUAL_CP37B_CORRECTED_PRE_HANDOFF_PHYSICAL_FINANCIAL_PREFIX_PASS",
+  "parent": "316f3eae43aed06bb803510befffa60d6fc9fb03",
+  "runtime": 15726111056,
+  "cost": 2,
+  "physical_cutoff": "2019-06-01T00:00:00Z",
+  "comparison_cutoff": "2019-05-01T00:00:00Z",
+  "actual_cutoff": "2019-05-31T20:59:00Z",
+  "raw": "6a664fd4161be9819601589699b6ff53450f99cbd65d701cfbade274f0ede928",
+  "prefix": [
+    [
+      "OrderLedger",
+      1690,
+      "ca60b820cd27feb6501f89c618d4ba56a0b51833fb300ae0ad9e6cfd1716faca"
+    ],
+    [
+      "EquityCurve",
+      6045,
+      "5753e66c56e436a91b669ad0d44247b479e8be779709841fd36d682528a09641"
+    ],
+    [
+      "Ledger",
+      1690,
+      "93e7b5e325f96fc46bc5699c1f402d6e23ea26247a58a4021b2a6ec429b944ef"
+    ]
+  ],
+  "all_exact": true,
+  "no_graduation": true,
+  "no_recovered_activation": true,
+  "no_recovered_fills": true,
+  "corrected_runtime_disabled_2022": {
+    "B1_raw": "d899988e01ae7b59c6c0bf223dc60c9907a5bff1a86bd21d3e2f662e660780c6",
+    "B2_raw": "63b33c110e346f2424743616f87a7d5cf3775c5d1fd46d7095160840f791c4de",
+    "B1_gate": "14fa89e2322b4ba2b02f803b014fe87d545b093e3a1da90de65bbb6a5c701912",
+    "B2_gate": "f25e859f4d8dd33978f4d420506e72017ceeda3d21f307c978a4500360941f98",
+    "all_exact": true
+  },
+  "decision": "Full B2 corrected research replay permitted under predeclared correction; must compare complete seed prefix exactly to A B2. Corrected binary full A not rerun; only bounded disabled parity and actual physical prefix tested. Separate pure activation fixture not added, actual prefix used. No new full challenger result yet."
+}
