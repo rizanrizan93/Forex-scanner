@@ -1,0 +1,14 @@
+{
+  "status": "ACTUAL_2022_INPUT_PHYSICAL_HASH_RECOVERY_PASS",
+  "prereg": "e742de86d94c56d5fb0b89c8d193f25295959193",
+  "input_rows": {
+    "XAU": 1768651,
+    "EUR": 1859599,
+    "BTC": 2103840
+  },
+  "all_price_hashes_exact": true,
+  "profile_sha256": "6e73c583ce4f9470f76dc9a17584a23f6239a2674a7d4e1e8b6c60b756e2ea46",
+  "initial_format_mismatch": "Indented JSON SHA b8d1da2ada6eca762b8d8e04b52610068ab8f463b6cb42423a2658014e6191e2; runner failed preflight, no native process or receipt. Exact archive recovered by json.dumps default with no trailing newline. Same parsed config.",
+  "cutoff_exclusive": "2023-01-01",
+  "decision": "Run fresh CP17 and dynamic CONTROL both costs before all active arms. No strategy changes or financial claim."
+}
