@@ -8,7 +8,7 @@
     {
       "cost": 1,
       "balance": 5363178.708456775,
-      "dd": 28.95627740241604,
+      "dd": 28.95627740246604,
       "mc": 39.367512929720746,
       "margin": 35.760021484781426,
       "baskets": 168,
@@ -25,12 +25,13 @@
       "baskets": 166,
       "orders": 1520,
       "fills": 1502,
-      "raw": "e0d536ef00dcb31a1922f9eabb24792c8872a47f4ae13e3f02ba51253"
+      "raw": "e0d536ef00dcb31a0922f9e32909f9abb24792c8872a47f4ae13e3f02ba51253"
     }
   ],
   "all_exit_zero": true,
   "ledger_reconciled": true,
   "no_unresolved": true,
   "mc_paths": 32000,
-  "decision": "ACCEL10_FAST risk pass and uplift against XAU adaptive but both frequency fail. All six 2020 active terminal. 2023 STATIC08 parity pair launched during session, no selection based on 2020 only. No promotion."
+  "decision": "ACCEL10_FAST risk pass and uplift against XAU adaptive but both frequency fail. All six 2020 active terminal. 2023 STATIC08 parity pair launched during session, no selection based on 2020 only. No promotion.",
+  "correction": "Correct two transcription errors against local audit.json; no replay, strategy or economic change."
 }
