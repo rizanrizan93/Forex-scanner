@@ -1,0 +1,35 @@
+{
+  "status": "ACTUAL_CP34B_2025_DISABLED_MODE_PAIRED_NATIVE_PARITY_AND_TRACE_BUILD",
+  "parent": "69d7036a9bd7986d291f3f3778f83fc764198fc1",
+  "runtime": 15695882182,
+  "year": 2025,
+  "initial": 1000000,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 3244723.8513270705,
+      "raw": "d9c059221a1caafd74a3f2090ee56959c985a8987896b5675ee0f5cda0b7b2da",
+      "gate": "3db7bd60c006d8e00fbe222ddfae24abe656eaea5a41c6f8e3be1021f2a0d730"
+    },
+    {
+      "cost": 2,
+      "balance": 2795673.4777536914,
+      "raw": "d1a66f9a4d507b7e0ed3fb7c2783c33d898883f039989220d4d295951cf0d310",
+      "gate": "05fa500c0bc8a0450e6a159e8a1cf50fcd58360170cc5f442a29f9fe71718bf1"
+    }
+  ],
+  "all_exit_zero": true,
+  "all_raw_gate_exact": true,
+  "trace_build": {
+    "source": "4e08910c190b87eb3b796d0b1c0e07b3777dcded",
+    "workflow": "9908a1445b10d85ea312baff4c75b415cbfd1570",
+    "run": 47060579448,
+    "job": 144094754721,
+    "artifact": 15696118105,
+    "sha256": "97fe3c7b8dcd5c8ab8aaeefb00b756bd25035995361a03e605bb7a4ee6a4fd98",
+    "local_zip_match": true,
+    "manifest_entries": 187
+  },
+  "new_mc": 0,
+  "decision": "Both original combined runtime controls pass. Export enabled 2025 signal tape and verify frozen Python metadata. Trace-enabled active 2023 reproduction must match earlier economics and trace before using trace runtime for 2025. No promotion or LIVE changes."
+}
