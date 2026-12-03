@@ -1,0 +1,24 @@
+{
+  "status": "ACTUAL_CP33_SEED04_PAIRED_TERMINAL",
+  "cost1_checkpoint": "9552540026551b69fb454be8853dde04665c0234",
+  "runtime": 15672393268,
+  "cost2": {
+    "receipt_sha256": "162b70dfbc2cd4b8a0ff4655b170f618c4a3ce400e41d4df333a17e00d056e85",
+    "audit_sha256": "d4cc03731ad3242dd184728c58a6f1ed97f4a404f0822fadd1e4d2cdb1a03ae4",
+    "balance": 69978.94250008438,
+    "dd": 42.001020674711896,
+    "margin": 32.730285492197716,
+    "baskets": 1577,
+    "frequency": 18.773809523809526,
+    "mc_p95": [
+      56.63287553498214,
+      53.717128657443666,
+      49.73852378506719,
+      46.47880295522762
+    ],
+    "mc_worst": 56.63287553498214
+  },
+  "new_mc_paths": 32000,
+  "both_numeric_gates_pass": true,
+  "decision": "Both costs lower balance vs matched CONTROL, min paired log-return does not improve, reject for promotion. Retain only descriptive risk results. Complete SEED025 unchanged."
+}
