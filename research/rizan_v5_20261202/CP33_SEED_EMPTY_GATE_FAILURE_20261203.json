@@ -1,0 +1,12 @@
+{
+  "status": "ACTUAL_CP33_SEED_CONTROL_B1_EMPTY_HANDOFF_CONSTRUCTOR_FAILURE",
+  "parent": "0b9d38c1b5b3e4967d4ee8b71fe9776ea9eed69d",
+  "runtime": 15619307411,
+  "exit": 134,
+  "log_sha256": "2036e22e208b00737fe838ccaf1513adbf73c3c8d1338f85ae5ace9173dc27d0",
+  "reason": "Native SeedController rejects an empty D1_756 set. Physical 2012-2018 gate file legitimately contains no eligibility dates. No financial receipt or PnL.",
+  "fix": "16aca2fee2ca6d5af453b564ac68b1127519a440",
+  "build": "34f6d307e9cb192d9c52f6b3a5a18173918a0461",
+  "rule": "Allow empty set only for opt-in registered 2012–2018 prefix Universe4 D1_756. Preserve empty gateDays set and original Contains() handoff condition. No fabricated future dates, no disabled handoff filter. Verify exact actual order/equity/basket prefix before any active Seed arm.",
+  "inputs": "All eight registered input hashes and runtime manifest verified. Retrospective tape selection remains not causal."
+}
