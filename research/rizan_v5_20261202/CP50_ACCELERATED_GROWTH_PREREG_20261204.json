@@ -1,0 +1,15 @@
+{
+  "status": "CP50_PREREGISTERED_HYPER_COMPOUNDING_INTEGRATION",
+  "parent": "9bf9e2ab43fdae968e9e18816c17f956dd057ba1",
+  "objective": "Maximum terminal profit, target $10B or higher, frequency reported only. Focus on actual growth configuration, not further threshold calibration.",
+  "arm": "SOURCE14_CP49_ACCEL10_FAST",
+  "method": "Exact CP49 SOURCE14_EARLY250 seed profile and tapes, unchanged handoff and native hard gates. Existing CP37 ACCEL10_FAST full mode with entry margin .40 (existing accelerated risk envelope). Stress B2 then B1. CP40 FAST10 full mode explicitly restricted to base40040 D1_756; do not spoof base or bypass checks. Compare with exact CP49 UNCAPPED40 reference. If budget allows evaluate CP48 SOURCE14_EARLY2500 with same growth mode normal. Native complete receipt only, MC16k per distinct series. Fixed historically informed family selection, no claim fully prospective or independent OOS. No novel adaptive allocator claimed in this arm.",
+  "limits": {
+    "initial": 100,
+    "leverage": 200,
+    "dd_lt_pct": 60,
+    "mc_p95_lt_pct": 60,
+    "margin_lte_pct": 50
+  },
+  "protected": "No LIVE, main, VPS or frozen modifications."
+}
