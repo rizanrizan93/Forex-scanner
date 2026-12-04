@@ -1,0 +1,35 @@
+{
+  "status": "CP57_RAW44_SELECTOR_PHYSICAL_PREFIX_PASS",
+  "parent": "d6c9875b970702a0da6161c6b4b120519dbde6b3",
+  "actual": {
+    "raw_source_rows": 9343,
+    "original_contracts": 44,
+    "paired_shadow_evaluations": 29122,
+    "cost_simulations": 58244,
+    "selected_full": 1758,
+    "selected_prefix_2019": 1094,
+    "physical_selector_prefix_exact": true,
+    "EUR": {
+      "raw": 5193,
+      "paired_shadow": 16922,
+      "selected": 1052,
+      "prefix": 681
+    },
+    "XAU": {
+      "raw": 4150,
+      "paired_shadow": 12200,
+      "selected": 706,
+      "prefix": 413
+    }
+  },
+  "artifact_hashes": {
+    "selector": "b9d8b5f664bf82c209b33751a13230fb3ecb5392d9e85a36c61c348e7ffe13b1",
+    "audit": "2f3066ac2363241028043294bcc8bf42a4c19b06082cc9eabe7fc12420b76658",
+    "profile": "2263044686a13b5225ac2b46dc82555dc7d7c311a938067fedf976f7dd466578",
+    "eur": "5accf2b0d589506a993fd17fa3492386d0b58175f0d6af8361c5211566b8dbfd",
+    "xau": "8144ca7456452e51dfbe8731dc8d183e42503c1b7d19e9ec3f0b41dfa60a803c",
+    "choices": "99df2148a9b96bd011f6b0fb88220806419dfea81a401db57c55746238da79e3"
+  },
+  "method": "No archived admissions, all recovered raw source events evaluated at their original contracts. Last32 strictly earlier mature outcomes, >=12 and positive half-SE shrink geometric score, frozen cold-start base or lowest risk, one variant per symbol/time. Original $5000 D1_756 gate/guard retained. Shadow uses approximated stop-first M1 and spread stress; no independent OOS or fully prospective initial family/parameter selection. Physical prefix verifies selector chronology using inherited audited raw family source plus exact recovered family1. Native financial results not yet terminal.",
+  "protected": "No protected changes."
+}
