@@ -1,0 +1,45 @@
+{
+  "status": "ACTUAL_CP45_INTERIM_RECOVERY25_REJECTED_CONTROL_B1_EXACT",
+  "parent": "ad3208268330ec95cd98ba8add9beb46867779e2",
+  "prereg": "f7db684a848361eed16c3e7180c235dda8f449ca",
+  "canonical_archive_sha256": "dee906478bd3d54165efbba50f89f2448f58465d010035f07c8e73b74fb56d21",
+  "canonical_three_hashes_verified": true,
+  "runtime_sha256": "4a52ec5f38de4d5f9cde71c7e059425d0bc047a939012d365cd0d7c3054972cc",
+  "runtime_manifest_verified": true,
+  "actual": {
+    "recovery25_full_native_exit0": 4,
+    "recovery25_mc_paths": 32000,
+    "control_b1_full_native_exit0": 2,
+    "control_b1_raw_byte_identical_to_CP41": true
+  },
+  "recovery25": {
+    "profile_sha256": "ddcbffd7841ac6b5d0e19fdbb4103323244bef540699d6573b45a0566c5e3842",
+    "B1": {
+      "balance": 90.8094999999914,
+      "dd": 30.881323164518204,
+      "margin": 17.8511483094127,
+      "mc": 52.08421197377169,
+      "pf": 0.8969657561505202,
+      "baskets": 70
+    },
+    "B2": {
+      "balance": 82.03550000000497,
+      "dd": 28.09519187498102,
+      "margin": 14.958309256904942,
+      "mc": 49.041495327351214,
+      "pf": 0.5965889314306295,
+      "baskets": 33
+    },
+    "growth_baskets": 0,
+    "decision": "reject loss despite passing MC risk"
+  },
+  "control_b1": {
+    "balance": 94.62884999990492,
+    "dd": 39.3750983484472,
+    "mc": 76.8538063930731,
+    "STATIC08_raw": "ecfab709763dbbc2cfaf6b95c72d5ca92d8224c3965e270eeb814b95145b1258",
+    "UNCAPPED40_raw": "ab995f9f66b0f7a9327b0e07834226bd8cca687792721d00a98611b1fb670e62"
+  },
+  "failed_attempt": "First control STATIC08 B1 killed at 90s tool timeout, partial log through Sep2021; restarted fresh and completed exit0. Not counted as full.",
+  "decision": "No deployment, continue control B2 then CP45B profit preservation during current turn only. No protected refs or LIVE changes."
+}
