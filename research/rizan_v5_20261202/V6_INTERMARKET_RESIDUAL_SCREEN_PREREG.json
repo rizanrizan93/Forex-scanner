@@ -1,0 +1,8 @@
+{
+  "status": "V6_TRACK_E_INTERMARKET_RESIDUAL_SCREEN_PREREG",
+  "parent": "8c3b7c2e650eebfc8b7fcb7540992aacfa13f843",
+  "objective": "Explore new cross-asset alpha for small equity and early regimes; not another SOURCE15 parameter tweak.",
+  "universe": "XAUUSD/EURUSD synchronized complete closed H1 bars; no BTC until actual feed starts in 2019. Use past rolling beta of 4/12/24 observed H1 returns, history 240 aligned completed bars; past residual standardization; thresholds 1.5/2/2.5; follow or fade, H4 context represented by H1 EMA20/80 normalized ATR and range threshold, three contexts ALL/TREND_ALIGNED/RANGE; two exit contracts .75 ATR 3R240 or 1.25 ATR5R480. Both symbols, 216 configurations. Enter only at next known M1 timestamp after candle close, no interpolation, session 07–17UTC, weekdays. Both costs stop-first M1 shadow; all costs modeled; no portfolio dollars or native claim.",
+  "selection": "Fixed candidate universe, annual expanding chronological selector chooses candidate by trailing 128 strictly settled observations, min32, worst paired mean minus standard error, one preselected candidate per symbol per decision timestamp. Prior results only, not end-period ranking; report per-regime results and prefix consistency. No claim independent OOS. Screen-only; promote to native only with evidence.",
+  "resources": "Bounded separate source process, native serial. No protected changes."
+}
