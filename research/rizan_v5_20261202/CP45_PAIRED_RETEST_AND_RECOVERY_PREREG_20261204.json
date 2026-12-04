@@ -1,0 +1,8 @@
+{
+  "status": "PREREGISTERED_CP45",
+  "parent": "4f4d1349b1d009004c6f81003062f783ec7d6cc0",
+  "objective": "Retest exact CP41 prospective STATIC08 and UNCAPPED40 paired B1/B2; test CP44 unmasked legacy with preventive seed sizing before hard 45% freeze and lower causal capital threshold, prioritize terminal profit both costs; no LIVE deployment.",
+  "controls": "Exact CP41 source tape/profile and runtime 15737983832, canonical 14,943,348 bars, continuous $100, 200x, 2012–2026-11-13T03:00Z; original four modes paired, margin <=50, no position count cap. Full MC 16000 per distinct series.",
+  "challenger": "Same CP44 LEGACY_UNMASK tape and unchanged hard risk gate; GuardStart .25, GuardFactor .35, HandoffEquity 2500, keep D1_756 completed-bar condition, EntrySizingBuffer .05, original module risks, no archived admission masks. STATIC08 and UNCAPPED40 B1/B2. Legacy source still not fully verified; research diagnostic only. GuardFactor chosen before replay, not loosen hard freeze. No claims of independent OOS or market-path MC. Reject if DD/MC>=60, margin>50, or frequency<15/month. Do not reset high-water marks.",
+  "protection": "No change to main/Frozen V1/V4/R3/STATIC08/UNCAPPED40/VPS/LIVE. No deployment."
+}
