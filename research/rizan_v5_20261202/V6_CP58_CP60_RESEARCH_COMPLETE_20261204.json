@@ -1,0 +1,139 @@
+{
+  "status": "V6_CP58_CP60_COMPLETE_NO_PROMOTION",
+  "parent": "c84d58187abbc6676eda9240a1833d3884145172",
+  "mandate": {
+    "initial": 100,
+    "target_min": 10000000000,
+    "target_max": "uncapped subject to real capacity",
+    "leverage": 200,
+    "dd_lt": 60,
+    "mc_lt": 60,
+    "margin_lte": 50,
+    "min_basket_month": 15
+  },
+  "actual": {
+    "new_valid_full_native_challengers": 3,
+    "new_phase_a_counterfactuals": 2,
+    "control_parity_full": 1,
+    "physical_native_prefix": 1,
+    "invalid_readiness_terminal": 1,
+    "failfast_readiness": 1,
+    "export_only_runs": 2,
+    "new_sampled_equity_mc": 80000,
+    "new_daily_regime_mc": 64000,
+    "all_local_replays_terminal": true
+  },
+  "results": {
+    "CP58_B1": {
+      "balance": 4310171.4995614225,
+      "dd": 42.943679127234304,
+      "margin": 44.62364335603184,
+      "mc": 54.23680538473159,
+      "baskets": 1912,
+      "raw": "c319645dcba08b48567c161ad548c1dfd3b810cd73e991f9ef165125903bae0d"
+    },
+    "CP58_B2": {
+      "balance": 1138.1236000009828,
+      "dd": 45.0272660265473,
+      "margin": 28.77844847115255,
+      "mc": 68.70974060692534,
+      "baskets": 1515,
+      "raw": "28dfd83cb934d6533712e05390ba2ddd40c83e99a795e85c29b21feffede0652"
+    },
+    "CP59_B1": {
+      "period": "2012–2018 diagnostic only",
+      "balance": 12922.09149999405,
+      "dd": 41.20318156093479,
+      "margin": 36.83480309630085,
+      "mc": 66.92159955282234,
+      "baskets": 1765,
+      "raw": "9cb580134030fa86e98a8a63d9f5620346e1ba4edc1c394e5d0dc5cc0801318c"
+    },
+    "CP59_B2": {
+      "period": "2012–2018 diagnostic only",
+      "balance": 2411.961000002176,
+      "dd": 42.94952246178454,
+      "margin": 32.83885890486005,
+      "mc": 70.23661405977091,
+      "baskets": 1673,
+      "raw": "f1a1e4760989551176d7eb591d0a89aef4e4be78218d7f55b0d6f87cb6aa5d8f"
+    },
+    "CP60_B1": {
+      "balance": 11871.813449993264,
+      "dd": 45.01060202249769,
+      "margin": 36.83480309630085,
+      "mc": 67.23288482913854,
+      "baskets": 2009,
+      "growth": 0,
+      "raw": "c597cefd808bb1aa98da5e9bcb472b51fbe864a06326dca73e4e66dd8a25d4e3",
+      "gate": "840013a147296f07e55b8c331fa8307a85ad5fc013d0eecd98795e2fcdf0a782",
+      "observations": 2830,
+      "ready": 1244,
+      "ready_dd_below20": 3,
+      "max_distinct_evidence": 2,
+      "gate_blocks": 11165,
+      "decision": "no handoff; reject, B2 not run after B1 failed"
+    }
+  },
+  "causal": {
+    "CP56_parity": "exact CP57 B1 raw bytes and all economic records",
+    "native_prefix": {
+      "exact": true,
+      "orders": 1906,
+      "baskets": 904,
+      "equity_marks": 4768,
+      "cash_ledger": 32542,
+      "cutoff": "2019-12-01",
+      "raw": "409b638bc8d6da8ba4cc9c875287730aae3654ce9284ce7995c0ed7590806043"
+    },
+    "external_evidence": {
+      "full_sha": "7fcabfcd86d7f531774664af4e08f052b07af2c50a79b5132349b081ad82632b",
+      "prefix_sha": "ce35380192026689582820eb5d903fb8dd2a9ac4d32f600e1735689cb5e0c6ec",
+      "full_rows": 16293,
+      "compared": 8673,
+      "exact": true,
+      "build_run": 47326141528,
+      "artifact_id": 15835628607,
+      "runtime_sha": "449c62c183ecef5163749f63dc397568518c76c8c47aa401fea811b0c7f65622",
+      "runner_sha": "a427e06753c7ac0c8d0ce4f32eeb73bcbb70e929a456f6d14295ecbda0da8fa5"
+    }
+  },
+  "additional_risk": {
+    "SOURCE15_regime_MC_B1": 56.20168371593324,
+    "SOURCE15_regime_MC_B2": 60.83755753641957,
+    "B2_P95_rank_CI": [
+      60.390743656603014,
+      61.38499572051553
+    ],
+    "CP59_regime_MC_B1": 66.94848617890393,
+    "CP59_regime_MC_B2": 70.20354463274829
+  },
+  "intermarket": {
+    "configs": 216,
+    "shadow_cost_evaluations": 268260,
+    "selected": 2726,
+    "EUR_R_normal": -31.95413989239861,
+    "EUR_R_stress": -91.06345849955541,
+    "XAU_R_normal": 161.0825620681541,
+    "XAU_R_stress": 114.53710866713863,
+    "XAU_early_stress_R": -27.45782980490085,
+    "physical_prefix": true,
+    "classification": "overlapping shadow R, not portfolio P&L"
+  },
+  "alignment": {
+    "matched": 3196,
+    "native_orders": 3438,
+    "ambiguous_excluded": 242,
+    "XAU_B2_corr": 0.9743081085054256,
+    "XAU_B2_same_exit_minute": 0.8691275167785235,
+    "sha": "dbca8ea70fa1c2c5caf4c5151a14ef467b394f3f2caf70d42fdbd923ad91ac83"
+  },
+  "archive": {
+    "name": "RIZAN_V6_CP58_CP60_RESEARCH_EVIDENCE_20261204.zip",
+    "bytes": 25067934,
+    "sha256": "2abce167a6697284806f9ea09bf4a2d82f009589c3422ad79d92c9b057178436",
+    "entries": 182,
+    "summary_sha256": "b0fba2ebe82ee41aae1ef216b71a1bddca1b2fe36b8760278e207db941a89c58"
+  },
+  "decision": "No candidate meets all V6 gates. SOURCE15 diagnostic reference only; stress regime MC and frequency fail. CP58 rejects contract adaptation, CP59 shows one-way handoff opportunity cost but MC fails, CP60 shows readiness gating freezes Seed after loss; stop further static threshold grids. Next develop true concurrent causal portfolio allocation with risk-budget competition and native-calibrated evidence, not another one-way gate. Historical family selection remains; no independent OOS, actual ticks, broker certification or cBot parity. Raw archive and local source scripts attached separately, GitHub contains compact checkpoint and integration sources. No changes to production."
+}
