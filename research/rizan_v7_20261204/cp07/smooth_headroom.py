@@ -12,9 +12,10 @@ def edit(a,b):
 edit(' long cp06HeadroomReduced,cp06HeadroomBlocked,cp06HeadroomPostRejected;',''' readonly bool cp07Smooth=Environment.GetEnvironmentVariable("RESEARCH_V7_CP07_SMOOTH_HEADROOM")=="1";
  long cp07SmoothCalls;
  long cp06HeadroomReduced,cp06HeadroomBlocked,cp06HeadroomPostRejected;''')
-edit('  double maximum=available/(cost+1.5*risk);','''  // Maximum 20% of remaining modeled loss capacity per new order.
+edit('  double maximum=available/(cost+1.5*risk);','''  // Once equity reaches $1000, consume at most 20% of remaining loss capacity per order.
+  // Preserve original CP06 sizing below $1000; do not intensify min-lot starvation.
   // Never widen CP06's headroom. Negative room remains a denial.
-  if(cp07Smooth&&available>0){available*=.20;cp07SmoothCalls++;}
+  if(cp07Smooth&&a.Equity>=1000&&available>0){available*=.20;cp07SmoothCalls++;}
   double maximum=available/(cost+1.5*risk);''')
 edit('  growthConfig.Validate();','''  growthConfig.Validate();
   if(cp07Smooth&&!cp06SharedHeadroom)throw new ArgumentException("CP07_SMOOTH_REQUIRES_HEADROOM");''')
