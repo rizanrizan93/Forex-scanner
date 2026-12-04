@@ -1,0 +1,105 @@
+{
+  "status": "CP45_TERMINAL_PROFIT_DIAGNOSTIC_NO_PROMOTION",
+  "parent": "95bd8b948a8b22a05ad67416db9d768c19b56cdd",
+  "prereg": [
+    "f7db684a848361eed16c3e7180c235dda8f449ca",
+    "ad3208268330ec95cd98ba8add9beb46867779e2"
+  ],
+  "actual": {
+    "complete_native_receipts": 11,
+    "exit0": 10,
+    "complete_receipt_with_wrapper_exception": 1,
+    "all_processes_terminal": true,
+    "mc_paths_executed": 112000,
+    "distinct_equity_series": 7,
+    "original_prospective_control_exact": 4
+  },
+  "control": {
+    "STATIC08_and_UNCAPPED40": {
+      "B1": {
+        "balance": 94.62884999990492,
+        "dd": 39.3750983484472,
+        "mc": 76.8538063930731,
+        "baskets": 434
+      },
+      "B2": {
+        "balance": 78.4505000000361,
+        "dd": 43.13857322739761,
+        "mc": 68.17629688865058,
+        "baskets": 211
+      },
+      "all_raw_sha_exact_cp41": true
+    }
+  },
+  "recovery25": {
+    "B1": {
+      "balance": 90.8094999999914,
+      "dd": 30.881323164518204,
+      "mc": 52.08421197377169,
+      "baskets": 70
+    },
+    "B2": {
+      "balance": 82.03550000000497,
+      "dd": 28.09519187498102,
+      "mc": 49.041495327351214,
+      "baskets": 33
+    },
+    "both_growth_modes_same_economics": true,
+    "reject": true
+  },
+  "profit38": {
+    "profile_sha256": "935fde2a0f9c9d3a22ab9582c1b62848a0fc3f6a0c1a65fbfe75cbedff42e575",
+    "guard_start": 0.38,
+    "guard_factor": 0.2,
+    "handoff_equity": 1000,
+    "gate": "D1_756",
+    "STATIC08_B1": {
+      "balance": 11808.196663151235,
+      "dd": 45.77640738931406,
+      "mc": 66.55093708303905,
+      "baskets": 1875,
+      "growth_baskets": 24,
+      "margin": 36.83480309630085,
+      "raw": "55b6b02f2bb54989bef224ebedb33d3a6f9912904a0222e8877a04d3ded8efc0"
+    },
+    "UNCAPPED40_B1": {
+      "balance": 13261764.094385495,
+      "dd": 44.105150781274254,
+      "mc": 59.07295314431953,
+      "pf": 1.7961170047256563,
+      "margin": 36.83480309630085,
+      "baskets": 2942,
+      "growth_baskets": 1091,
+      "graduation": "2019-06-20T08:15:00Z",
+      "graduation_balance": 12254.988899993554,
+      "peak": 13927150.745034462,
+      "raw": "b7ab60116c19299b2afbe6fa0b041a4432ea7ad02d1c847e2052f5fef29c010c",
+      "ledger_residual": 9.872019290924072e-8,
+      "wrapper_exit2_native_exit_not_captured": true
+    },
+    "UNCAPPED40_B2": {
+      "balance": 2335.8310000021993,
+      "dd": 45.10407361471261,
+      "mc": 69.23643689964852,
+      "pf": 1.1413330247709808,
+      "margin": 32.83885890486005,
+      "baskets": 1703,
+      "growth_baskets": 0,
+      "graduation": "2019-06-20T08:15:00Z",
+      "graduation_balance": 2335.8310000021993,
+      "preflight_blocked": 1791,
+      "raw": "e0e926e7fd093c10c12b4f6498f8ab965e5cfcbce899d57551ef2b006b4a5ba4",
+      "exit0": true
+    }
+  },
+  "limitations": "Initial B1 control timeout restarted; STATIC08 legacy B2 intentionally skipped after B1 MC failure. Editing active wrapper to skip next arm caused shell syntax error after UNCAPPED40 B1 native terminal receipt produced; native exit status not captured. Audit preserves complete receipt and ledger, repeat with immutable wrapper before qualification. No new native physical prefix or independent OOS; original legacy 8400 source incomplete. Sampled-equity MC not price-path stress. Growth frequency fails. No broker certification.",
+  "archive": {
+    "name": "RIZAN_CP45_PAIRED_PROFIT_EVIDENCE_20261204.zip",
+    "bytes": 8141097,
+    "sha256": "93953d10f267f94864f18758f9cabb343153583e7429698976eeb6f9a13d1620",
+    "verified_entries": 151,
+    "summary_sha256": "ba644d753a7fc410d5121df8ebd91711aaae4cd39383280c6457c8c689a6054a",
+    "runner_sha256": "183a9db62761fc18f8d51b2b4583259eefb0f0dd466493e4cd7653e13c6cfcfc"
+  },
+  "decision": "No deployment. Preserve CP45B UNCAPPED40 profit lead as research diagnostic. Next isolate risk-headroom transition before 45% freeze with cost2 survival, recover exact 8400 raw generators, clean replay and new physical prefix. No main/frozen/VPS/LIVE changes."
+}
