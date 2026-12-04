@@ -1,0 +1,40 @@
+{
+  "status": "CP48_PREREGISTERED_SOURCE14",
+  "parent": "a1f00d4d7c259a2c369381a134bcd04152d342d5",
+  "objective": "Profit-first, frequency no longer gate. Add three newly identified legacy formula families to SOURCE11, no archived membership used.",
+  "source": {
+    "module2": [
+      60,
+      1,
+      8,
+      0,
+      0,
+      "sweep",
+      "trend"
+    ],
+    "module3": [
+      120,
+      1,
+      32,
+      0.85,
+      0.35,
+      "break",
+      "trend"
+    ],
+    "module4": [
+      30,
+      -1,
+      32,
+      0.85,
+      0.35,
+      "retest",
+      "trend"
+    ]
+  },
+  "rule": "Use all generated records and original 1.25 ATR, 8R, 480m contract, native original module risk indices. Exclude unresolved module1. Exact original formula reconstructed from bull_bear_expansion, all extra rows retained. Separate physical prefix for new signals. Unchanged handoff $2500, guard .38/.20, UNCAPPED40, continuous $100, cost1/2. Both MC 16k, no retrospective trade admission. Historically informed fixed families, not fully prospective family selection or independent OOS. No promotion; no margin/risk relaxation or LIVE edits.",
+  "limits": {
+    "dd_lt_pct": 60,
+    "mc_p95_lt_pct": 60,
+    "margin_lte_pct": 50
+  }
+}
