@@ -1,0 +1,65 @@
+{
+  "status": "CP51_PAIRED_TERMINAL_RISK_PASS_TRADEOFF_NO_PROMOTION",
+  "parent": "c9d3a5b15d65ccd790a937646fe737b4d1e9e268",
+  "prereg": "eb66b7d255b251c11cf2d088f36c371ac25789b7",
+  "source_build": "efd2d64ed51c4ed6d68463bb09abf236d29fe74d",
+  "runtime_artifact": 15814309995,
+  "runtime_sha256": "0c67395f39ea526b63275f0f82e1d4afcc3b95fa65958d6b4ec6a3343311836e",
+  "runner_sha256": "412f95ed6960853f64725987aa74ae6556b80e4f1f5b36424cc9702e8cd119a2",
+  "actual": {
+    "full_native": 2,
+    "exit0": 2,
+    "mc_paths": 32000,
+    "all_processes_terminal": true
+  },
+  "results": {
+    "B1": {
+      "balance": 100423.6939213053,
+      "dd": 36.96087694379675,
+      "margin": 48.578856490946734,
+      "mc": 48.69997507220428,
+      "pf": 2.016541011091998,
+      "baskets": 1024,
+      "growth_baskets": 909,
+      "accelerated_checks": 3713,
+      "raw": "ed0b72d72a14b6c34eacbd364693f535b290244b23ccf9df08cd319fba92e3e0",
+      "gate": "b3c2a889adc3bf494f50ef954f32571c75d89af79e0e1b2a0e74599d72ab970a",
+      "cold_start": {
+        "cutoff": "2021-10-06T13:00:00Z",
+        "orders": 659,
+        "baskets": 370,
+        "equity": 4711,
+        "cash": 109381,
+        "exact": true
+      }
+    },
+    "B2": {
+      "balance": 59888.673366044815,
+      "dd": 36.359222167770625,
+      "margin": 46.40034243829813,
+      "mc": 51.62899148530381,
+      "pf": 1.869898896865629,
+      "baskets": 1086,
+      "growth_baskets": 861,
+      "accelerated_checks": 3170,
+      "raw": "464ef9fadee0fe5eb9da59da8de6f8040c02f64ed87ae8278aff1d64365165aa",
+      "gate": "6f48e4ffb7ea93452ad2cc97337f48e803dd680e3ea7361a5aea21b950b63be7",
+      "cold_start": {
+        "cutoff": "2022-02-04T09:00:00Z",
+        "orders": 788,
+        "baskets": 474,
+        "equity": 5156,
+        "cash": 108460,
+        "exact": true
+      }
+    }
+  },
+  "archive": {
+    "name": "RIZAN_CP51_ADAPTIVE_ALLOCATOR_EVIDENCE_20261204.zip",
+    "bytes": 8069132,
+    "sha256": "54d803bd445375971716d8231cd5c82462080262da6c32aedc4bdfd305937df7",
+    "entries": 27,
+    "summary_sha256": "99379065b2c12d7efd4fcd04b8d48087d6f22ee29b111a03e47011d597ba21b2"
+  },
+  "decision": "Both numerical risk gates pass. Stress +15.80%, normal -22.34% versus CP49, no dominance. Preserve CP49 and CP48 profit references. CP50 three native terminals rejected. CP51 actual new compiled policy only; allocation and margin changes bundled, ablate before attribution. Cold-start matched full-run prefix not physically truncated test, historical selection/OOS and capacity unresolved. No promotion or LIVE/main/VPS/frozen changes. Target $10B unmet."
+}
