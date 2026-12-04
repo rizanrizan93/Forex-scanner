@@ -1,0 +1,23 @@
+{
+  "status": "CP52_MARGIN_ONLY_B1_TERMINAL_RISK_PASS",
+  "parent": "b4a785f58034c00f328786cf11f1630e37006f5e",
+  "prereg": "6712ddd327474621935e1c4ba30a3a89b316dc0d",
+  "runtime_sha256": "fdc3cb846b797799f848b42059a458d97e037acf529582a196836db4d6039698",
+  "profile_sha256": "4327c55db5363e18cf2a13ec4aefed905b6ff5b5271d971cf1d657cd0f0271bd",
+  "arm": "MARGIN_ONLY_EARLY2500_B1",
+  "result": {
+    "balance": 4573769.964793422,
+    "dd": 37.112572103683746,
+    "margin": 44.58079011033536,
+    "mc_p95": 55.905803639935726,
+    "pf": 1.7647558684817062,
+    "baskets": 1992,
+    "growth_baskets": 1373,
+    "exit_code": 0,
+    "mc_paths": 16000,
+    "ledger_residual": -3.259629011154175e-8,
+    "raw_sha256": "0c678bf697186bcc1d79486c82d90e116ab2cfda152aa709057a6385709a1ec8",
+    "gate_sha256": "f1ab18116d3738cdc5d793d0e6b28ae6cc19ccc25258c2b9fc25efc327d6dea7"
+  },
+  "decision": "Margin buffer only preserves 99.80% of CP48 ending equity and solves observed B1 margin breach; all numerical B1 risk gates pass. No paired B2, independent OOS or native prefix. Do not promote; CP53 FAST10 B1 actual test in current turn. CAP_ONLY stress arm not yet run. No LIVE/frozen/main/VPS changes."
+}
