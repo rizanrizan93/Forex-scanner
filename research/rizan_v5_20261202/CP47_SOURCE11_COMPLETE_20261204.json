@@ -1,0 +1,105 @@
+{
+  "status": "CP47_SOURCE11_COMPLETE_NO_PROMOTION",
+  "parent": "aa2904563d4571266d5a9f0bf8e15f7b8de70563",
+  "prereg": "de8bf65a09dd6c662d41e8d81f58076cfcf73f3f",
+  "actual": {
+    "canonical_three_hashes_verified": true,
+    "runtime_manifest_verified": true,
+    "source_rows": 8155,
+    "full_native_terminals": 2,
+    "exit0": 2,
+    "mc_paths": 32000
+  },
+  "source": {
+    "EUR_rows": 4545,
+    "XAU_rows": 3610,
+    "modules_6_7_8_9_new_physical_prefix": true,
+    "module_10_16_exact_CP44_source_only_subset": true,
+    "excluded": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "builder_sha256": "3bf0a2e45b02a92d1f96465f0c487db532c02dd78a772cb5ffc8ac991d11411a",
+    "runner_sha256": "fc1deef7dd4bc031ab4934067fc8744647117ef5b0ffc02ac323d6e911f53d21",
+    "EUR_sha256": "62f9aa5bcb7c7d7c7dc881ac288c2f96a85ea4124c2cd0e64c21e4dc3d05ad9b",
+    "XAU_sha256": "fb68d38bb513304a4552e4175062464107fb255a3d230f6e4433a7d8608e51d4"
+  },
+  "results": {
+    "B1": {
+      "balance": 1157.6913999993326,
+      "dd": 45.05908197635076,
+      "margin": 36.58050436041232,
+      "mc": 71.66935433831462,
+      "pf": 1.1541251216765906,
+      "baskets": 1448,
+      "growth_baskets": 0,
+      "peak": 2107.1569999995377,
+      "raw": "379a04fc0f5e4e011dc0a47b8e88064d70b3b6e58a8715a184baf687462163e9"
+    },
+    "B2": {
+      "balance": 158.0670000000616,
+      "dd": 38.16655485293015,
+      "margin": 19.921131809644447,
+      "mc": 64.25090878077131,
+      "pf": 1.1409218761756899,
+      "baskets": 264,
+      "growth_baskets": 0,
+      "peak": 255.6335000000433,
+      "raw": "a44a9ce2af903b62acb60d2184fd489cc939934130b6bcaa60b8616698d93188"
+    }
+  },
+  "source_identity": {
+    "module2": {
+      "key": [
+        60,
+        1,
+        8,
+        0,
+        0,
+        "sweep",
+        "trend"
+      ],
+      "matched": 256,
+      "generated": 257
+    },
+    "module3": {
+      "key": [
+        120,
+        1,
+        32,
+        0.85,
+        0.35,
+        "break",
+        "trend"
+      ],
+      "matched": 35,
+      "generated": 38
+    },
+    "module4": {
+      "key": [
+        30,
+        -1,
+        32,
+        0.85,
+        0.35,
+        "retest",
+        "trend"
+      ],
+      "matched": 45,
+      "generated": 51
+    },
+    "module1": "252 H1 and 20 M30 archived ATR/anchor records exact; full trigger composition unresolved",
+    "audit_sha256": "bf967ea62ba26994ca4e991995add8e537661dc8007f03738f1e3a1e616d16ce"
+  },
+  "archive": {
+    "name": "RIZAN_CP47_SOURCE11_EVIDENCE_20261204.zip",
+    "bytes": 777511,
+    "sha256": "20efa3f9b3e36b9801edd99823718125859d4b6a38ddb42552472498b5e10626",
+    "entries": 44,
+    "summary_sha256": "f28c4c4cfd5b3d2f15d2f857023bfc1668546c4a1ef4c98e4ab89aa43a1178a2"
+  },
+  "limitations": "Both profit but fail MC, no handoff. Historical family and parameter selection, not independent OOS or fully prospective family selection. No new native prefix; new source prefix verified for four modules. Input CSV read optimized fixed UTC parse rather than pandas per-row timezone parsing; exact prefix confirms. Frequency gate suspended. No main/frozen/VPS/LIVE changes.",
+  "decision": "Preserve source evidence; next SOURCE14 use all raw regenerated 2/3/4 rows (not historical membership); module1 excluded."
+}
