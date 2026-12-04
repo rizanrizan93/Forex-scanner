@@ -1,0 +1,26 @@
+{
+  "status": "ACTUAL_CP49_B2_TERMINAL_RISK_PASS",
+  "parent": "04aaa338a0e398140483c00aca13a02040cd22bf",
+  "arm": "SOURCE14_EARLY250",
+  "profile_sha256": "ce875397de25d4a2ebd35ec22efcdef562c66ca953d03c41b303a110d90a43cf",
+  "runner_sha256": "73d983cf60ab1285db98cf5992ddd2d85de599deacb053c5109578908c4739dc",
+  "canonical_sha_verified": true,
+  "seed_tapes_exact_cp48": true,
+  "result": {
+    "balance": 51718.57900764546,
+    "dd": 36.07515778318252,
+    "margin": 46.40034243829813,
+    "pf": 1.6691647635996014,
+    "baskets": 1149,
+    "growth_baskets": 924,
+    "mc_p95": 49.801178237554375,
+    "mc_paths": 16000,
+    "handoff": "2013-10-09T14:05:20Z",
+    "handoff_balance": 292.2375000000612,
+    "raw_sha256": "11da0a1488a36930c3ae9528dc48f4009d213851de572b557e8fa897d3db011a",
+    "gate_sha256": "c51f378a93fc3aefed403c8771486eee2213b6878fa9158976359ee11598f3c8",
+    "ledger_residual": -3.2741809263825417e-10,
+    "exit_code": 0
+  },
+  "limitations": "Fixed historically selected family/contract library and historically informed handoff, not fully prospective selection or OOS; sampled-equity bootstrap; no native prefix rerun. Frequency suspended. B1 pending current turn. No changes to LIVE/main/frozen/VPS."
+}
