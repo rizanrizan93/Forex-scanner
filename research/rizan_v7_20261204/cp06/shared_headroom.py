@@ -37,10 +37,10 @@ edit('   var proposal=new OrderProposal(id,spec,new CapacityRequest((decimal)vol
     if(growth&&cp06Desired<volume-1e-8)return Deny("CP06_HEADROOM_CHANGED");
    }
    var proposal=new OrderProposal(id,spec,new CapacityRequest((decimal)cp06Desired,riskUnit,''')
-edit('   if(postCapital<=0||a.Margin+(double)result.Plan.IncrementalMargin>postCapital*.5||','''   if(cp06SharedHeadroom&&(seed||growth)&&a.Equity-cost-1.5*(v.Account.OpenRisk+v.Account.ReservedRisk+(double)result.Plan.Risk)<.57*Math.Max(authority.RiskState.Peak,a.Equity)){
+edit('   if(!authority.MarkSubmitted(id,now))','''   if(cp06SharedHeadroom&&(seed||growth)&&a.Equity-cost-1.5*(v.Account.OpenRisk+v.Account.ReservedRisk+(double)result.Plan.Risk)<.57*Math.Max(authority.RiskState.Peak,a.Equity)){
     cp06HeadroomPostRejected++;authority.ConfirmRejected(id,false);return Deny("CP06_HEADROOM_POST_COST");
    }
-   if(postCapital<=0||a.Margin+(double)result.Plan.IncrementalMargin>postCapital*.5||''')
+   if(!authority.MarkSubmitted(id,now))''')
 edit('preflightBlocked,denied,','preflightBlocked,cp06SharedHeadroom,cp06HeadroomReduced,cp06HeadroomBlocked,cp06HeadroomPostRejected,denied,')
 p.write_text(s)
 print("CP06_SHARED_HEADROOM_APPLIED_DEFAULT_OFF")
