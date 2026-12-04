@@ -1,0 +1,125 @@
+{
+  "status": "CP57_MAXIMUM_GROWTH_RECOVERY_COMPLETE",
+  "parent": "b558e622b5af4b3b54594022336700b31b193d9e",
+  "prereg": "bec28d629d227b16046dcaef723eaa08cdf7958e",
+  "source_checkpoint": "d6c9875b970702a0da6161c6b4b120519dbde6b3",
+  "selector_checkpoint": "509ed71aa3d1a2b58ecca42b9b068a6f64733acb",
+  "actual": {
+    "full_native_terminals": 4,
+    "exit0": 4,
+    "mc_unique_paths": 64000,
+    "all_processes_terminal": true,
+    "source_families_mapped": 15,
+    "original_contracts_mapped": 44,
+    "archive_records_matched": 6036,
+    "raw_source_rows": 9343,
+    "family1_sell_exact": 272,
+    "family1_full": 456,
+    "physical_source_and_selector_prefix_pass": true,
+    "paired_shadows": 29122,
+    "selected": 1758
+  },
+  "SOURCE15": {
+    "profile_sha256": "e2845de519dbbd8a15749f51792f7acb46f0bf11c18ef8393ebfba5c31de1262",
+    "B1": {
+      "balance": 4810805.801869881,
+      "dd": 42.657431472397676,
+      "mc": 54.39558566026423,
+      "margin": 44.216920991177886,
+      "pf": 1.7576849517577449,
+      "baskets": 1923,
+      "growth": 1409,
+      "year2018": 1919.0431394734112,
+      "handoff": "2014-10-03T15:00:00Z",
+      "handoff_balance": 2703.462999999618,
+      "raw": "712d2747c8b50ce66a826f9adf93575d5baf6cfedc58c4cd8f63b834e6a1f45c",
+      "gate": "014d88ed60fc82ef3a89c1b343cf212ca27a3050ddf9d3cda57a827e93fdb959",
+      "annual": [
+        371.2945,
+        1333.264,
+        2256.8518421048598,
+        1739.4233421048668,
+        1781.7211578943622,
+        1806.8248684207172,
+        1919.0431394734112,
+        4684.505961634192,
+        16853.62203771785,
+        34861.71637234386,
+        110844.90796292844,
+        243356.8115795224,
+        822848.7960218713,
+        2178987.8061297038,
+        4810805.801869881
+      ]
+    },
+    "B2": {
+      "balance": 876923.8751946398,
+      "dd": 39.24795137813982,
+      "mc": 59.44084368636163,
+      "margin": 44.09966527418826,
+      "pf": 1.6363339873264116,
+      "baskets": 1956,
+      "growth": 1367,
+      "year2018": 1725.5169947379152,
+      "handoff": "2015-04-29T16:00:00Z",
+      "handoff_balance": 2548.892000000583,
+      "raw": "aef1fce28030635f15381796ae27cf4e4905bcddd9cc78fa6cc67b641093efdd",
+      "gate": "0702cb3433c1d9eeb5ab6966c3860961c5bdc8d33846ae8bbdbef89cb7400d7a",
+      "annual": [
+        187.949,
+        590.5425,
+        887.857500000418,
+        1842.006131579664,
+        1743.5510526324233,
+        1696.7908947378005,
+        1725.5169947379152,
+        2762.9486713519236,
+        8148.942408807321,
+        14635.7023521365,
+        39653.889319573245,
+        66186.90171826765,
+        181443.30392621184,
+        440114.9775376519,
+        876923.8751946398
+      ]
+    }
+  },
+  "V3_RAW44": {
+    "B1": {
+      "balance": 261.5994999998705,
+      "dd": 45.06751081434605,
+      "mc": 70.16942282881263,
+      "margin": 30.59249836345887,
+      "baskets": 395,
+      "growth": 0,
+      "raw": "bd9c4aac06856a40b986c5cf34c12f2ebb1c421df6a83d0243d974e90f72b6bb",
+      "gate": "06573fb2811945e40f60cf7f2609c8066d8335324dce77e5d4f3a5c77870f4d5"
+    },
+    "B2": {
+      "balance": 245.2475000001238,
+      "dd": 45.224242288860225,
+      "mc": 68.1271154446317,
+      "margin": 23.762442183160793,
+      "baskets": 340,
+      "growth": 0,
+      "raw": "b24bec347daca66ea6fa8fbcdf904243ad727813c9e2c40f3aceac2bc34ba086",
+      "gate": "2f0c32402625238e03970466f9df51658e08ecbeacb6378cbd5eb5f512f01c52"
+    }
+  },
+  "mask_diagnostic": {
+    "admitted_n": 3002,
+    "admitted_stress_R": 0.05387415759676911,
+    "other_n": 7232,
+    "other_stress_R": -0.030919108636361745,
+    "sha256": "e62c177bd2f4053eb297af73d42fbf3039d45b9b1a962bb26bd50936b9511656",
+    "classification": "Overlapping standalone shadows; association not proof of intentional lookahead; no diagnostic feeds admission."
+  },
+  "archive": {
+    "name": "RIZAN_CP57_MAXIMUM_GROWTH_RECOVERY_EVIDENCE_20261204.zip",
+    "bytes": 11608855,
+    "sha256": "8922ef29fe17e8764896cb7b30c2655cb1e268ad5d4694c895c38d647b279db9",
+    "entries": 132,
+    "summary_sha256": "064442615e644c2766f794e15c9895cca8d6d75b717cb236753f060355569188"
+  },
+  "decision": "SOURCE15 is new paired numerical risk-qualified research reference; +5.18% normal vs CP52, much stronger stress than CP49/51. B2 MC only 0.559pp below60. Reject RAW44. All archive contract identities mapped but raw supersets not exact source reconstruction for every family; two-sided 7201 not exact. No independent OOS, no new native physical prefix, sampled-equity MC, not real tick/broker capacity proof. No LIVE promotion. $2–4m at2018 and $10B target unmet. Preserve frozen benchmarks. Next prioritize native-fill-aware contract adaptation, affordability and forward-shadow economic parity, rather than reject entire signal families or calendar handoff. All four native receipts audited, no deposits, initial100, cutoff 2026-11-13T03Z. Frequency recorded only. No protected refs/main/VPS/LIVE changes."
+}
