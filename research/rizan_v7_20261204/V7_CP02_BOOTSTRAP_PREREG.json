@@ -1,0 +1,13 @@
+{
+  "status": "V7_CP02_BOOTSTRAP_HYPOTHESIS_PREREG",
+  "parent": "13b6f3d7a3d106cf72f9771a593a214f34eb3f27",
+  "scope": "Unmasked exact V4 legacy family pool (base8400 + raw 10512 opening/cross 7) fixed contracts, not full prospective raw family provenance. Retrospective mask forbidden. No change to original V4 frozen assets.",
+  "hypothesis": "Cold-start positive-LCB admission previously starved seed. Retain original fixed risk contracts by default and pause only families with negative upper confidence bound on strictly matured two-cost shadow log growth. No historical per-family manual exclusions.",
+  "arms": {
+    "UCB05": "Last48 paired shadows, min16, admit unless mean+0.5SE<0",
+    "UCB10": "Last48 paired shadows, min16, admit unless mean+1SE<0"
+  },
+  "shadow": "Stop-first M1 approximation; actual historical XAU spread, fixed EUR spread proxy, doubled commissions/slip in cost2, existing original SL/TP/hold. Take min(log1x,log2x) for paired outcomes. Available at later exit minute+1 strictly less than decision. Include unselected shadows, no future settlement used. Group by family and symbol.",
+  "native": "Physical 2012–2018, initial100, same fixed contracts and guard, original continuous single wallet; compare existing UNMASK_FIXED both cost receipts; no handoff and no artificial new position cap; report risks, MC, actual filled baskets; use 2015 physical source cutoff comparison; if no native capacity, label screening only.",
+  "decision": "Do not promote without native and causal raw source proof; no independent OOS; no use of frozen admissions or historical contribution ranking."
+}
