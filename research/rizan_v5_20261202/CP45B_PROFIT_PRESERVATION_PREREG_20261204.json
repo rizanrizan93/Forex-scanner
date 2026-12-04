@@ -1,0 +1,7 @@
+{
+  "status": "CP45B_PREREGISTERED_BEFORE_ITS_OUTCOMES",
+  "parent": "f7db684a848361eed16c3e7180c235dda8f449ca",
+  "reason": "First CP45 recovery B1 result $90.8095 indicates early guard .25 too restrictive for minimum lot; do not continue optimization toward low DD at expense of profit. Restore previously documented CP36 .38/.20 guard, test $1000 handoff with completed D1_756 gate retained. No high-water reset, no hard risk changes. Historically informed diagnostic, not independent OOS.",
+  "profile": "Same CP44 legacy unmask profile and tape (8400 source not independently validated); change only GuardStart=.38, GuardFactor=.20, HandoffEquity=1000. STATIC08 and UNCAPPED40, both cost arms where execution budget permits. CP41 controls unchanged.",
+  "validation": "Terminal native receipt only; MC16k per unique series; disclose all failures, no promotion without risk/frequency and causal validation. No LIVE changes."
+}
