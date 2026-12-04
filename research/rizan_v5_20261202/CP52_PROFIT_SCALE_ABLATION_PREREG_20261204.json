@@ -1,0 +1,16 @@
+{
+  "status": "CP52_PREREGISTERED_PROFIT_SCALE_AND_ABLATION",
+  "parent": "be6365c1cdb10d04649223cfd67d12a6dbbdbf1b",
+  "objective": "Maximum terminal profit, aspirational $10B+, frequency only report. Preserve SOURCE14 regenerated signal library, no archived admissions. Do not sacrifice risk or causal integrity.",
+  "arms": {
+    "SCALE_CP48": "Exact SOURCE14_EARLY2500 profile and tape CP48, existing CP51 adaptive allocator and its .44 above1000 margin buffer; B1 first. B2 only if useful (unchanged seed cannot reach handoff at cost2, expectation based on prior CP48, not new result).",
+    "ABLATION": "CP51 native build with opt-in independent switches for cap policy and margin buffer, same existing code and baseline; isolate cap-only or margin-only on SOURCE14_EARLY250 and/or EARLY2500 according to available time; no change to hard portfolio stress, DD freeze/halt or minimum broker lot. Preregister each actual arm before financial result."
+  },
+  "controls": "Native C# runtime manifest and canonical feeds verified, continuous $100, leverage200, cutoff 2026-11-13T03:00Z; MC16k per unique complete series, exact ledger. Historical library and handoff selected with reused data; no independent OOS/full prospective selection claim. No deployment.",
+  "limits": {
+    "dd_lt_pct": 60,
+    "mc_p95_lt_pct": 60,
+    "margin_lte_pct": 50
+  },
+  "protected": "main, frozen, VPS, LIVE unchanged"
+}
