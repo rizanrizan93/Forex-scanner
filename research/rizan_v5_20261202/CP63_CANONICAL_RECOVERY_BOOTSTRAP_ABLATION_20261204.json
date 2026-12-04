@@ -1,0 +1,267 @@
+{
+  "checkpoint": "CP63",
+  "date": "2026-12-04",
+  "parent": "692689b28d30d28a9f5b15217d8b50888a45f940",
+  "source_commit": "c4e4296b15f18e03bd5c172550bc98777821b0ae",
+  "status": "TERMINAL_REJECTED_ALL_NEW_ARMS; CANONICAL_RECOVERY_VERIFIED",
+  "production_changes": false,
+  "initial": 100,
+  "interval": "2012-01-01 through 2018-12-31; physical prefix, BTC empty",
+  "leverage": 200,
+  "completed_native_replays": 12,
+  "canonical_replays": 10,
+  "noncanonical_october_diagnostics": 2,
+  "failed_or_aborted_attempts": 6,
+  "mc_paths": 192000,
+  "mc_method": "4000 moving-block resamples per block length 12/24/48/96 of sampled log equity returns per terminal receipt; deterministic seed 20261204+block+cost*1000; maximum p95 across blocks. Not market-path/regime-aware MC.",
+  "mc_final_pass_seconds": 6.221,
+  "raw_receipt_checks": "all terminal ledger net P&L reconciled, no extra deposits, no open positions or errors",
+  "canonical": {
+    "archive": "RIZAN_V6_CANONICAL_INPUTS_RESTORED_20261204.tar.zst",
+    "bytes": 183751071,
+    "sha256": "094ccdbb5331869b844dc8ac5eeae72e9682c376fe26a14e7f1dcb18d2e84892",
+    "cutoff": "2026-11-13",
+    "files": {
+      "xau": {
+        "rows": 5271503,
+        "sha256": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7"
+      },
+      "eur": {
+        "rows": 5534545,
+        "sha256": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5"
+      },
+      "btc": {
+        "rows": 4137300,
+        "sha256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "profile_sha256": "a423771dbf12cec790c864a9e41a66a7636388ec6eed79b09486ba28a4283748"
+    },
+    "verified_against_CP33": true,
+    "private_prices_not_committed": true
+  },
+  "runtime": {
+    "artifact_id": 15672393268,
+    "build_commit": "34f6d307e9cb192d9c52f6b3a5a18173918a0461",
+    "archive_sha256": "d3fb9fff95669bf2f5747bb98594bd52fdfb486c28a1099da0525bc8c7f933ec",
+    "verified_manifest_files": 187
+  },
+  "legacy_source_artifact": 15700658955,
+  "legacy_source_archive_sha256": "4c8b93e801894bc256a8b0d2cc0a77cb9c5f01c6a5f1262e9b2e7591f8976fe5",
+  "executed_source_sha256": "100552ddde9f54a36b51e5529fcf73e12ff778a8944b5be5c1efeb0661d38235",
+  "results": [
+    {
+      "id": "canonicallegacy_B1",
+      "end": 129.379,
+      "dd": 38.3274,
+      "margin": 23.7752,
+      "baskets": 198,
+      "baskets_per_month": 2.357142857142857,
+      "mc_p95": 69.0119,
+      "minlot_denials": 724,
+      "receipt_sha256": "aea828c2dd623c474145418b09be4a493782bdf3162e9e591e8df75a4310ee36",
+      "qualified": false
+    },
+    {
+      "id": "canonicallegacy_B2",
+      "end": 89.16,
+      "dd": 36.0227,
+      "margin": 29.1853,
+      "baskets": 237,
+      "baskets_per_month": 2.8214285714285716,
+      "mc_p95": 73.2155,
+      "minlot_denials": 247,
+      "receipt_sha256": "41d1871ffab5461985bfcb95d500383697dbf50a38ecd4e5f1275c49eddc21d3",
+      "qualified": false
+    },
+    {
+      "id": "hybrid_B1",
+      "end": 64.8635,
+      "dd": 38.3769,
+      "margin": 27.1541,
+      "baskets": 94,
+      "baskets_per_month": 1.119047619047619,
+      "mc_p95": 61.9593,
+      "minlot_denials": 7323,
+      "receipt_sha256": "41520c23172791ad8058ef414929f5c62eaa7d38f3f81f9c1348a7fe30601f3e",
+      "qualified": false
+    },
+    {
+      "id": "hybrid_B2",
+      "end": 64.7795,
+      "dd": 38.3287,
+      "margin": 17.0555,
+      "baskets": 63,
+      "baskets_per_month": 0.75,
+      "mc_p95": 58.9454,
+      "minlot_denials": 7782,
+      "receipt_sha256": "eff8cd1b2344adffa40f1f3ff52a2b75e7b5e1840440798e92cf988b7c99c9ee",
+      "qualified": false
+    },
+    {
+      "id": "minlot_B1",
+      "end": 1000.3625,
+      "dd": 40.7142,
+      "margin": 34.4851,
+      "baskets": 1312,
+      "baskets_per_month": 15.619047619047619,
+      "mc_p95": 66.8726,
+      "minlot_denials": 157,
+      "receipt_sha256": "8c033be07541f72edbe9fd3a03a98c9a302d676d09954a6c131c043d996a1b41",
+      "qualified": false
+    },
+    {
+      "id": "minlot_B2",
+      "end": 1903.3765,
+      "dd": 42.0844,
+      "margin": 32.6444,
+      "baskets": 1699,
+      "baskets_per_month": 20.226190476190474,
+      "mc_p95": 71.5547,
+      "minlot_denials": 153,
+      "receipt_sha256": "d00e787fa4219dcfd7349287bed2b13f828474fdeb2ad5367b9d89bab5c0f56f",
+      "qualified": false
+    },
+    {
+      "id": "prefixraw_B1",
+      "end": 76.8245,
+      "dd": 38.3708,
+      "margin": 31.5238,
+      "baskets": 152,
+      "baskets_per_month": 1.8095238095238095,
+      "mc_p95": 72.1813,
+      "minlot_denials": 814,
+      "receipt_sha256": "95e1166ccfa3a91fef28dddc9bbd84f1e8295e14f98e87cf434b3a3a82babeab",
+      "qualified": false
+    },
+    {
+      "id": "prefixraw_B2",
+      "end": 86.8725,
+      "dd": 34.1247,
+      "margin": 28.2088,
+      "baskets": 195,
+      "baskets_per_month": 2.3214285714285716,
+      "mc_p95": 68.0427,
+      "minlot_denials": 249,
+      "receipt_sha256": "6492ab828760b08b7dc9efd721ff1fd02b3c5045651d174aa86ab88d510e7cfc",
+      "qualified": false
+    },
+    {
+      "id": "unmask_B1",
+      "end": 13060.8455,
+      "dd": 41.3837,
+      "margin": 36.8348,
+      "baskets": 1762,
+      "baskets_per_month": 20.976190476190474,
+      "mc_p95": 66.1349,
+      "minlot_denials": 153,
+      "receipt_sha256": "2f3c6e7bf1b7f492b538f0364a0e0f9482984a697b2c5c8222a5f6003bc1fea5",
+      "qualified": false
+    },
+    {
+      "id": "unmask_B2",
+      "end": 2432.4815,
+      "dd": 43.2228,
+      "margin": 32.8389,
+      "baskets": 1670,
+      "baskets_per_month": 19.88095238095238,
+      "mc_p95": 69.66,
+      "minlot_denials": 250,
+      "receipt_sha256": "e5bc7b7e5cacf9ff93fa9ad13f610fafc0b43b5483512ff8b4db696e9e3049b8",
+      "qualified": false
+    },
+    {
+      "id": "v1long_B1",
+      "end": 63.285,
+      "dd": 38.2414,
+      "margin": 45.9986,
+      "baskets": 156,
+      "baskets_per_month": 1.8571428571428572,
+      "mc_p95": 66.5165,
+      "minlot_denials": 2457,
+      "receipt_sha256": "04fcfdf4c4dfd5043e8fd43c08f809f8523bd7050fd23905cac55b839adfcf1f",
+      "qualified": false
+    },
+    {
+      "id": "v1long_B2",
+      "end": 62.566,
+      "dd": 38.1469,
+      "margin": 31.4884,
+      "baskets": 108,
+      "baskets_per_month": 1.2857142857142858,
+      "mc_p95": 58.9261,
+      "minlot_denials": 2667,
+      "receipt_sha256": "1c7565d29d9e17e4565cce2d4b22f244efd28ea0dbcc560ff135c2f3def80fb9",
+      "qualified": false
+    }
+  ],
+  "unmask_normal_annual": [
+    371.2945,
+    1333.264,
+    3160.116,
+    10508.1555,
+    13266.916,
+    13101.4995,
+    13060.8455
+  ],
+  "minlot_normal_annual": [
+    95.8,
+    110.703,
+    254.472,
+    611.5545,
+    1016.2315,
+    1014.6145,
+    1000.3625
+  ],
+  "minlot_stress_annual": [
+    217.2435,
+    461.558,
+    569.04,
+    1274.545,
+    1987.92,
+    1949.0095,
+    1903.3765
+  ],
+  "ablation": {
+    "source_rows": 3997,
+    "modified_risk_tiers": 708,
+    "modules": 35,
+    "module_risk_ceiling": 0.05,
+    "native_cap": 0.06,
+    "normal_runtime_seconds": 62,
+    "stress_runtime_seconds": 93,
+    "normal_unmask_runtime_seconds": 98,
+    "stress_unmask_runtime_seconds": 90,
+    "classification": "fixed 100 dollar affordability reference at current bar; no dynamic equity sizing; no extra admission mask; base membership historically selected. Both final arms fail MC. Minimum-lot escalation worsens both ending balances."
+  },
+  "attribution": {
+    "unmask_B1_EURUSD_net": 10183.611,
+    "unmask_B1_XAUUSD_net": 2777.2345,
+    "unmask_B1_ambiguous_or_unmatched_orders": 119,
+    "unmask_B1_first_sampled_125_utc": "2012-08-16T15:00:00Z",
+    "unmask_B1_first_sampled_250_utc": "2012-11-21T08:00:00Z",
+    "unmask_B1_first_sampled_500_utc": "2013-06-18T14:00:00Z",
+    "unmask_B1_first_sampled_1000_utc": "2013-10-10T12:00:00Z",
+    "unmask_B1_first_sampled_5000_utc": "2015-03-20T07:00:00Z",
+    "unmask_B1_first_sampled_10000_utc": "2015-04-29T16:00:00Z",
+    "classification": "retrospective path-dependent accounting only; no causal admission decision"
+  },
+  "evidence": {
+    "archive": "RIZAN_V6_CP63_EVIDENCE_20261204.zip",
+    "sha256": "ea43f1e59bb71cc25a5044f8850777d3f5fb5dcea20b7da87738947cfe549991",
+    "bytes": 36187042,
+    "verified_zip_entries": 195,
+    "contains": "raw receipts, logs, profiles, seed tapes, source scripts, runtime ZIP, source artifact, full annual/monthly ledgers and MC audit, attribution, SHA256SUMS, REPRODUCE.md",
+    "storage": "separate downloadable private evidence, not pushed as binary to repository"
+  },
+  "limitations": [
+    "No 2012-2026 terminal replay in CP63; target not achieved",
+    "Historical base8400 membership and family selection not proven prospective",
+    "Legacy and V1 approximate source prefix consistency before 2015 only; no whole-engine prefix/future perturbation proof",
+    "Modeled M1 execution, not real ticks, no official cTrader or broker capacity parity",
+    "No independent OOS or concurrent allocator integration",
+    "CP60 runtime empty BTC prefix initialization failed; four minimum-lot config attempts failed because unsupported risk index 4 (initial ID diagnosis superseded); one unmask timed out; all excluded from completed count",
+    "SeedOnly controller preserved; not complete V6"
+  ],
+  "next_experiment": "Recover original base8400 signal universe with causal provenance; use chronological prior-only family performance attribution and size at actual live-equivalent equity, not fixed-100 risk uplift. Avoid admitting legacy masks. Replay same physical prefixes with 1x/2x and preregistered walk-forward, then full continuous native 2012-2026 with concurrent allocator and full risk/MC checks. Do not treat CP63 as new best candidate.",
+  "reproduction": "Extract evidence in isolated scratch; extract canonical archive under canonical/; sha256sum -c canonical/CANONICAL_SHA256SUMS from canonical/; unzip CP33_prefix_runtime.zip into runtime_prefix, chmod +x runtime_prefix/NovemberReplay; python make_prefix.py; preserve archived runs; bash run_canonical.sh 1 UNMASK_FIXED.json unmask; bash run_canonical.sh 2 UNMASK_FIXED.json unmask; bash run_canonical.sh 1 MINLOT_ADAPT.json minlot; bash run_canonical.sh 2 MINLOT_ADAPT.json minlot; python audit_all.py; python attribution.py. See REPRODUCE.md for all arms."
+}
