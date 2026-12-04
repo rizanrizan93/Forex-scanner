@@ -1,0 +1,22 @@
+{
+  "status": "ACTUAL_CP46_FAMILY9_SOURCE_RECOVERY_PASS",
+  "parent": "876155df0657f946aca85af231f0a2b3add9cc81",
+  "source": "Original documented session_alpha_20261130.py in NATIVE_PHASE_A_SOURCE_TRANSFER.md; original agg in r1_seed_research.py. Fixed EUR M15 Asia bullish retest, range abs(H4 strength)<0.9; exact completed bars; no outcome-dependent filter.",
+  "canonical_inputs_verified": true,
+  "original_runtime_sha256_verified": true,
+  "rows": {
+    "archived": 196,
+    "regenerated_2012_2018": 196,
+    "regenerated_full": 493
+  },
+  "hashes": {
+    "archive_and_early": "216dbebbdec3c8d4e8bd5163f0a6dc8ea14b736f97f7b12ac155515b69e78ded",
+    "full": "b44456b72f10bb8cb0c69363c6409c88a65eca8a4a13c5673324d3c2ed2807d8",
+    "physical_prefix_input": "550c784a3365e2179bb046da66a1e7f285212fe663d2e6e0cbce232921171ed5",
+    "source": "8fdc57b767562e4ae510a406462518d31c79ff6261c3dd57977f0b45466eff49",
+    "audit": "f34586770ce974462b69d4c912f39d71a2350390806e8280db5a1eef539ee3f8"
+  },
+  "physical_prefix_exact": true,
+  "scope": "One of eight archived base modules (196 of 2512 rows) now source reconstructed; remaining seven unresolved. Full 493-row source NOT used in predeclared CP46 financial tests; they use unchanged CP45B tape. No independent OOS, no new financial result claimed here.",
+  "protected": "No changes to main, frozen, VPS or LIVE."
+}
