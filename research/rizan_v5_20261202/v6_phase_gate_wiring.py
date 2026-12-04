@@ -10,7 +10,15 @@ for n in ('CausalPhaseCapital.cs','V6PhaseGate.cs'):
 def edit(p,a,b):
  s=p.read_text();assert s.count(a)==1,(p.name,a,s.count(a));p.write_text(s.replace(a,b))
 p=d/'AdaptiveGrowthBrain.cs'
-edit(p,'  if(!Enabled)return;\n  var stop=', '  V6PhaseGate.Reset();\n  if(!Enabled&&!V6PhaseGate.Enabled)return;\n  var stop=')
+# Locate the early-return within Build, not an indentation-sensitive whole line.
+s=p.read_text()
+start=s.index(' public static void Build(');end=s.index(' public static void Observe(',start)
+build=s[start:end]
+import re
+pattern=r'if\s*\(\s*!Enabled\s*\)\s*return\s*;'
+assert len(re.findall(pattern,build))==1,('CP60_BUILD_EARLY_RETURN',build[:1000])
+build=re.sub(pattern,'V6PhaseGate.Reset();\n  if(!Enabled&&!V6PhaseGate.Enabled)return;',build,count=1)
+p.write_text(s[:start]+build+s[end:])
 edit(p,' public static void SelfTest(){',''' public static (bool Ready,DateTime LastClosed) V6Readiness(DateTime at){
   var newest=DateTime.MinValue;
   foreach(var symbol in new[]{"XAUUSD","EURUSD","BTCUSD"}){
