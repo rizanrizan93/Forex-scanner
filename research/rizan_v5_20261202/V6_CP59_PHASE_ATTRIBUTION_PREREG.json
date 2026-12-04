@@ -1,0 +1,20 @@
+{
+  "status": "V6_CP59_PHASE_ATTRIBUTION_PREREG",
+  "parent": "ff4d40647e3c368e5de3687f21316d802668420a",
+  "hypothesis": "One-way handoff deactivates profitable Seed in regime where Growth loses capital. Isolate opportunity cost, not optimize handoff timestamp or calendar trigger.",
+  "arms": {
+    "SEED_ONLY_PHASE_A": {
+      "profile": "Exact CP57 SOURCE15 with SeedOnly=true, EndYear=2018; all risk/module settings unchanged; same raw tape, no retrospective admission; no reset within interval",
+      "purpose": "Counterfactual diagnostic only, never stitched into final strategy by calendar. Compare terminal 2018 balance with actual CP57 annual balance; same native runtime CP56 after full parity",
+      "costs": [
+        1,
+        2
+      ]
+    },
+    "NATIVE_PHYSICAL_PREFIX": {
+      "profile": "Exact full SOURCE15 unchanged, physical prefix all price feeds to 2020-01-01 exclusive, seed tape prefix corresponding to cutoff. Compare economic records before 2019-12-01 against full CP57 control. Use if runtime accepts shortened feeds; report failure."
+    }
+  },
+  "constraints": "No deployment, no new live changes, no capital/position/risk relaxation. Seed-only is not full strategy or target claim. Full-data-informed family choices still not independent OOS.",
+  "execution": "Serial native due 4GiB RAM. Complete currently running CP58 before diagnostics; if resources end preserve exact scripts and terminal status."
+}
