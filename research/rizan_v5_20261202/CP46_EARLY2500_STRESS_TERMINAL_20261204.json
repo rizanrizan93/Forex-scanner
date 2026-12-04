@@ -1,0 +1,51 @@
+{
+  "status": "ACTUAL_CP46_EARLY2500_B2_STRESS_TERMINAL_AND_SOURCE_RECOVERY",
+  "parent": "7ed318b0400172fab1e3954da70ddce8029baa10",
+  "prereg": "876155df0657f946aca85af231f0a2b3add9cc81",
+  "arm": "EARLY2500",
+  "cost": 2,
+  "profile_sha256": "f1913adee594c9491b690e2428cab58978f57687831456970b5be15ea09c56a3",
+  "wrapper_sha256": "db2ca2483d11f28deca7ba6e57f4b9969c145a5c73c91a55c7b002e5dad41fb2",
+  "result": {
+    "initial": 100,
+    "balance": 962017.2045651546,
+    "dd": 39.059558204640545,
+    "mc_p95": 59.746845882713586,
+    "margin": 48.656777612516244,
+    "pf": 1.6351388920051761,
+    "baskets": 1958,
+    "growth_baskets": 1371,
+    "seed_entries": 587,
+    "handoff": "2015-04-29T16:00:00Z",
+    "handoff_balance": 2612.8395000005844,
+    "peak": 1035226.461757412,
+    "raw": "92cd9cb525f9d8b3db7a39fa8e3a551e492ec854d9382437c84386b1ccffb3c6",
+    "gate": "922c62423cda91a77e1981981c4d065c02daf63ce4dc2e2cf48d08db77409460",
+    "ledger_residual": 5.820766091346741e-9,
+    "exit_code": 0,
+    "mc_paths": 16000
+  },
+  "source_recovery": {
+    "family7": {
+      "archive_rows": 530,
+      "full_rows": 1192,
+      "physical_prefix_exact": true,
+      "early_sha256": "037c4192a9818bc609344c4d2ef312050644be349cbe547f9f121632e60a40a3",
+      "full_sha256": "46f00f735155c85290c9410f34868ade23fda961132c1e845bb45e9b689b9511"
+    },
+    "family6": {
+      "archive_rows": 548,
+      "matched": 548,
+      "regenerated": 552,
+      "exact": false
+    },
+    "family8": {
+      "archive_rows": 630,
+      "matched": 630,
+      "regenerated": 646,
+      "exact": false
+    },
+    "m10_audit_sha256": "f81edf520195cc69fc9a4b8398d8b6e50b0ea950c2ee5569716673d2f0c4fcef"
+  },
+  "decision": "B2 risk gates pass, frequency fails, no promotion. Prioritize B1 pair for EARLY2500 rather than EARLY1000. Source recovery not used in current financial runs; legacy source remains incomplete. No LIVE/main/frozen/VPS changes."
+}
