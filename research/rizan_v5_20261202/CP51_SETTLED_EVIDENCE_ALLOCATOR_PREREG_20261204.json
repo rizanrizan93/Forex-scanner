@@ -1,0 +1,11 @@
+{
+  "status": "CP51_PREREGISTERED_SETTLED_EVIDENCE_ALLOCATOR",
+  "parent": "fbf597e53ab71ec6ee280da3e0f922b2e6d6077c",
+  "objective": "Implement genuinely new adaptive compounding rather than another handoff threshold. Target $10B+, maximize paired cost profit without weakening limits.",
+  "policy": {
+    "cold_start": "Exact UNCAPPED40 baseline until equity>=1000 and at least 24 settled growth baskets for symbol. Observations only actual mature native basket settlement, strictly available before current decision. Per-symbol last32 observed log contributions log(BalanceAfter/(BalanceAfter-Pnl)), clipped [-.25,.25]; not independently normalized trade R.",
+    "selection": "If mean minus standard error >0 and last8 mean>0, symbol stress cap .06; .08 if short mean>=full mean. Otherwise .04. Scale extra cap to zero at current DD>=20%. Preserve .04 floor, no disable symbol based on terminal data. No peak reset or hard risk relax. Growth effective entry margin <=44% when equity>=1000; original hard .50 cap remains. No position caps.",
+    "tests": "C# selftests for cold start, strict prior/equal exclusion, independence, negative sample, monotone DD, bounds, invalid values. Use original CP40 build workflow pinned parents; native source-only CP49 profile/tapes unchanged. If build finishes within turn, run both costs and MC. Historical family selection still not independent OOS."
+  },
+  "protected": "Research branch only, no LIVE or VPS or frozen/main change."
+}
