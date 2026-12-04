@@ -1,0 +1,59 @@
+{
+  "status": "CP50_COMPLETE_REJECT_ACCEL10_FAST",
+  "parent": "55a5073218509a5bfc89166f4f83f7d381c41d28",
+  "target_usd": 10000000000,
+  "actual": {
+    "full_native_terminals": 3,
+    "exit0": 3,
+    "mc_paths": 48000,
+    "all_processes_terminal": true
+  },
+  "canonical_feed_hashes_exact": true,
+  "runtime_manifest_verified": true,
+  "runner_sha256": "3889337ac055eecd89bf9fb74287234db7946eb834503d5fe06e86c7712a4394",
+  "results": {
+    "EARLY250_B1": {
+      "balance": 3896.54864218065,
+      "dd": 28.092889436912188,
+      "margin": 39.53767199927597,
+      "mc": 42.72266709572959,
+      "pf": 1.83773069221865,
+      "baskets": 609,
+      "growth_baskets": 494,
+      "raw": "ecb306a60465d6ac44daded61e337e4d569e27a0dce9542b5591921ed202b7ca"
+    },
+    "EARLY250_B2": {
+      "balance": 754.4351589869275,
+      "dd": 30.531911271691463,
+      "margin": 41.20577804871973,
+      "mc": 56.40247689882235,
+      "pf": 1.3538742595917734,
+      "baskets": 633,
+      "growth_baskets": 408,
+      "raw": "0fbd8572e3081d220b2b6d701152787abd9dd880fb3126bed5ccc58e59166b5e",
+      "growth_attribution": {
+        "EURUSD": -78.59739473671327,
+        "BTCUSD": 540.7950537235489,
+        "XAUUSD": 0
+      }
+    },
+    "EARLY2500_B1": {
+      "balance": 114074.22202708371,
+      "dd": 39.101609872416226,
+      "margin": 42.27646753124471,
+      "mc": 65.00971953026213,
+      "pf": 1.685732131113626,
+      "baskets": 1572,
+      "growth_baskets": 953,
+      "raw": "89661eac4fe18ef217c6ed5d24a5b49a4c5e796d16a2c7e00f88c1ca5b30b91b"
+    }
+  },
+  "archive": {
+    "name": "RIZAN_CP50_ACCELERATED_GROWTH_EVIDENCE_20261204.zip",
+    "bytes": 9653757,
+    "sha256": "4e508c10fcdd61dc7576526d32b96b29c521c2e47e741f934fe8dcb4738716ca",
+    "entries": 41,
+    "summary_sha256": "384edc1114c71bb212902a3335734af91aa0f22178c5b232dfcfdc5d61b59c9a"
+  },
+  "decision": "Reject ACCEL10_FAST for both SOURCE14 bootstrap profiles. No $10B result. FAST10 itself guarded to CP40 specific bootstrap; never bypassed. No source changes in native runs; no independent OOS/new native prefix. No protected refs or LIVE changes. Next implement actual maturity-aware capital allocator preserving incumbent behavior at low equity."
+}
