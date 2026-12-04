@@ -1,0 +1,18 @@
+{
+  "status": "PREREGISTERED_CP47_PROFIT_FIRST_SOURCE_ONLY",
+  "parent": "665f0c4e58b72aed1295057a4f50ade0a46517da",
+  "mandate": "User explicitly suspends minimum 15 baskets/month qualification. Record frequency but do not reject solely on frequency. Primary objective maximize terminal equity; rank robustness by worst paired cost terminal equity among risk-qualified candidates, disclose B1 leader separately. No profit guarantee.",
+  "hard_limits": {
+    "initial_usd": 100,
+    "continuous_wallet": true,
+    "leverage": 200,
+    "dd_lt_pct": 60,
+    "mc_p95_lt_pct": 60,
+    "margin_lte_pct": 50,
+    "lookahead": false,
+    "independent_oos_required_for_promotion": true
+  },
+  "arm": "SOURCE11_EARLY2500",
+  "method": "Use CP44 freshly generated families10-16, and regenerate 6,7,8,9 from original M10/M15 closed-bar source. Families6 and8 not exact recovery (4 and16 extra pre2019 rows), include ALL newly generated raw rows, never filter against archived admissions. Families7 and9 original source exact. Exclude unresolved legacy families1-4. Use CP46 guard .38/.20, capital-only handoff2500 and UNCAPPED40, unchanged native hard gates. Fixed family parameters historically informed; this tests causal source generation/chronological execution, NOT fully prospective family selection or independent OOS. Verify physically truncated before2019 full matching for new modules; reuse CP44 audited source10-16. Paired B1/B2 full native 2012–2026-11-13, MC16k per distinct terminal. No promotion until true prospective selection, new native prefix and OOS completed. No main/frozen/VPS/LIVE changes.",
+  "reference": "CP45B $13.26m B1 stress failure; CP46 $4.829m/$962k paired, B1 margin breach; historical comparison only."
+}
