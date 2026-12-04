@@ -1,0 +1,24 @@
+{
+  "status": "V6_CP60_ACTUAL_PHASE_WIRING_BUILD_PASS",
+  "parent": "1d9fc01581ab4460f878d496a0a72476ba409f2d",
+  "failed_build": {
+    "run": 47322005369,
+    "job": 145003574671,
+    "reason": "Build-method anchor mismatch"
+  },
+  "new_build": {
+    "run": 47324405070,
+    "conclusion": "success",
+    "artifact_id": 15836337369,
+    "archive_sha256": "6a7d61339f6bb887dc04962ee8922332982909c2f2414f68627d35c9fb6b731e",
+    "manifest_verified": true,
+    "local_selftests": [
+      "PASS V6_PHASE_GATE cold start, strictly mature evidence, distinct evidence days",
+      "PASS CP51 settled-evidence allocator strict maturity, independence, cold-start, bounds, negative-edge"
+    ]
+  },
+  "old_readiness_flag": "Inactive on pinned CP56 binary; aborted duplicate, no terminal result.",
+  "runner_sha256": "0ca287632a83b3fd8478eed72cb174c2255e58b4a8218737d3686b7a749fdeb5",
+  "profile_sha256": "e2845de519dbbd8a15749f51792f7acb46f0bf11c18ef8393ebfba5c31de1262",
+  "limits": "Build and selftests only; financial result pending; one-way handoff only, not reversible allocator. Same CP57 exact raw tapes and no risk relaxation. No production changes."
+}
