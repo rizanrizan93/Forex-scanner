@@ -1,0 +1,236 @@
+{
+  "status": "RESEARCH_ONLY_NOT_QUALIFIED",
+  "promotion": false,
+  "target_met": false,
+  "initial": 100,
+  "leverage": 200,
+  "target": 10000000000,
+  "parent": "5bcc19f3617dcf74d68482bf92a46d88b05b6050",
+  "parent_frozen_v4": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "cutoff": "2026-11-13T03:00:00Z",
+  "native_terminal_replays": 12,
+  "native_bootstrap_replays": 6,
+  "native_full_period_replays": 6,
+  "mc_sampled_equity_paths": 192000,
+  "mc_method": "4000 paths each moving block length 12/24/48/96 per receipt; maximum p95",
+  "generation": {
+    "raw": 3997,
+    "shadow_evaluations": 23982,
+    "prefix_raw": 1424,
+    "prefix_evaluations": 8544,
+    "physical_source_prefix_exact": true,
+    "family_admitted": 2957,
+    "family_risk_reductions": 1135
+  },
+  "results": [
+    {
+      "arm": "FAMILY_RISK",
+      "cost": 1,
+      "period": "2012-2018",
+      "balance": 22624.943499986173,
+      "dd": 41.985212334946134,
+      "mc_p95": 58.781542843267914,
+      "margin": 27.33509364930072,
+      "baskets_month": 17.523809523809526,
+      "growth_baskets": 0,
+      "receipt_sha256": "34d329273b31e7834497de23c46a3fd0eaadd23a04c9c1bff3d90cd48b96a305",
+      "risk_authority": true
+    },
+    {
+      "arm": "FAMILY_RISK",
+      "cost": 2,
+      "period": "2012-2018",
+      "balance": 4716.985000005315,
+      "dd": 45.085334250821944,
+      "mc_p95": 60.985627318255325,
+      "margin": 24.42636434927198,
+      "baskets_month": 16.642857142857142,
+      "growth_baskets": 0,
+      "receipt_sha256": "db1288b65f3cbb43235a3b451b797e354eb1a8f212abc4ef719e08846e33f3db",
+      "risk_authority": true
+    },
+    {
+      "arm": "SOFT_CONTEXT",
+      "cost": 1,
+      "period": "2012-2018",
+      "balance": 23887.438499983487,
+      "dd": 42.90427529275087,
+      "mc_p95": 58.8213221494636,
+      "margin": 27.366217499334756,
+      "baskets_month": 17.607142857142858,
+      "growth_baskets": 0,
+      "receipt_sha256": "7da0edfad7abf650b7e8998ef203802457bfe6caaf159ce6a4db7ac60a9109e1",
+      "risk_authority": true
+    },
+    {
+      "arm": "SOFT_CONTEXT",
+      "cost": 2,
+      "period": "2012-2018",
+      "balance": 1891.831500001948,
+      "dd": 45.01079680692862,
+      "mc_p95": 61.11903696399552,
+      "margin": 23.557105753285995,
+      "baskets_month": 15.202380952380953,
+      "growth_baskets": 0,
+      "receipt_sha256": "15f99e73acf85dd8e9e28dd03a98f7bcab81f682b314429ecf1702ee843a99e2",
+      "risk_authority": true
+    },
+    {
+      "arm": "CONCURRENT_SEED",
+      "cost": 1,
+      "period": "2012-2018",
+      "balance": 21337.017999987973,
+      "dd": 42.81786869272304,
+      "mc_p95": 59.40599126453422,
+      "margin": 31.465192447466727,
+      "baskets_month": 18.142857142857142,
+      "growth_baskets": 0,
+      "receipt_sha256": "763515ef166f689cc1697de5827033993a2826c7affb8e637d77868938af1bfd",
+      "risk_authority": true
+    },
+    {
+      "arm": "CONCURRENT_SEED",
+      "cost": 2,
+      "period": "2012-2018",
+      "balance": 4409.367500005079,
+      "dd": 45.13868001024124,
+      "mc_p95": 61.26492781135252,
+      "margin": 27.012898760063823,
+      "baskets_month": 17.285714285714285,
+      "growth_baskets": 0,
+      "receipt_sha256": "9fdb7f7d98045077863a5186cba656e6842176fd1995000293c67187f51d4301",
+      "risk_authority": true
+    },
+    {
+      "arm": "ORDER_CAP_PARITY",
+      "cost": 1,
+      "period": "2012-2026",
+      "balance": 3139.2378421047238,
+      "dd": 45.2781804150128,
+      "mc_p95": 61.66369465713402,
+      "margin": 40.156560117244474,
+      "baskets_month": 3.564245810055866,
+      "growth_baskets": 91,
+      "receipt_sha256": "62c038aa3d138263c4ffa0284bce352213a339c81477eb6cda9981a5680528fb",
+      "risk_authority": true
+    },
+    {
+      "arm": "ORDER_CAP_PARITY",
+      "cost": 2,
+      "period": "2012-2026",
+      "balance": 2955.979157895797,
+      "dd": 45.31342275698205,
+      "mc_p95": 62.01792749210936,
+      "margin": 28.563284991980865,
+      "baskets_month": 3.4972067039106145,
+      "growth_baskets": 73,
+      "receipt_sha256": "158cb85f66c48e9aa5787bd54311d951b6ef3f9a057edc7e6d675157c5feae7a",
+      "risk_authority": true
+    },
+    {
+      "arm": "FAMILY_RISK_STATIC08",
+      "cost": 1,
+      "period": "2012-2026",
+      "balance": 20960.0672157753,
+      "dd": 45.54563143689919,
+      "mc_p95": 58.64179986531032,
+      "margin": 27.33509364930072,
+      "baskets_month": 8.379888268156424,
+      "growth_baskets": 28,
+      "receipt_sha256": "afe13570afe709370d7f520830ad9a4c482de11a6335d502cd21aa14313d97bd",
+      "risk_authority": true
+    },
+    {
+      "arm": "FAMILY_RISK_STATIC08",
+      "cost": 2,
+      "period": "2012-2026",
+      "balance": 4716.985000005315,
+      "dd": 45.085334250821944,
+      "mc_p95": 60.39634411359515,
+      "margin": 24.42636434927198,
+      "baskets_month": 7.810055865921788,
+      "growth_baskets": 0,
+      "receipt_sha256": "b0168d46096814ddbbc0166cafd27ee723aa030eb008527723c0f714713e211d",
+      "risk_authority": true
+    },
+    {
+      "arm": "SHARED_HEADROOM",
+      "cost": 1,
+      "period": "2012-2026",
+      "balance": 21940.56879417943,
+      "dd": 42.99828300631136,
+      "mc_p95": 58.56351334495593,
+      "margin": 27.33509364930072,
+      "baskets_month": 8.46927374301676,
+      "growth_baskets": 44,
+      "receipt_sha256": "f316150f1e4ada85e4636931079e172fb3cde1ba08449fec760bda6abf0a71a6",
+      "risk_authority": true
+    },
+    {
+      "arm": "SHARED_HEADROOM",
+      "cost": 2,
+      "period": "2012-2026",
+      "balance": 4899.289000004796,
+      "dd": 42.96296938752507,
+      "mc_p95": 59.13762850131033,
+      "margin": 24.42636434927198,
+      "baskets_month": 7.4581005586592175,
+      "growth_baskets": 0,
+      "receipt_sha256": "5d3ea88759edbf7442d5b16abf61cfe6f52b6b750008fd1b4f2d1e2890672c5c",
+      "risk_authority": true
+    }
+  ],
+  "source_bundle": {
+    "commit": "4ac441ab4979d01453b97838671c2757b49a02f6",
+    "path": "research/rizan_v7_20261204/cp06/CP06_SOURCE_BUNDLE.jsonl",
+    "blob": "af969dede0bdded09fcd469845f8b79dd3fdd3ea"
+  },
+  "runtime_builds": [
+    {
+      "arm": "order_parity",
+      "commit": "fd7d583c9cce08fea9d1ecb12b5350e84969071c",
+      "run": 47405747481,
+      "artifact": 15879752574,
+      "sha256": "4e3abf2fc92f784b928e898b2744578cc8ffda0fda9d5ae66c00d1b6fa7299c8"
+    },
+    {
+      "arm": "concurrent_seed",
+      "commit": "53500502f9fd3c8bb2687a02d3d31a6f72bff941",
+      "run": 47406679355,
+      "artifact": 15879463338,
+      "sha256": "6b35423510856fda3ee40aff9dfe289e360a6313d212a481795ca49a30272e10"
+    },
+    {
+      "arm": "shared_headroom",
+      "commit": "d2fd6667418cf182491026ba56250adbcab7329f",
+      "run": 47408216914,
+      "artifact": 15880675932,
+      "sha256": "e7067484f496f79c7ce46d739dfe8ad237858313eb7262fc47dc4fefef68ac3e"
+    }
+  ],
+  "evidence": {
+    "filename": "RIZAN_V7_CP06_EVIDENCE_20261205.zip",
+    "bytes": 105433340,
+    "sha256": "3ddc4032a647a6ca06fd8eff1a45683b6a41fb7ac9581812afbb444c060de5f0",
+    "entries": 128,
+    "archive_uploaded_to_github": false,
+    "full_terminal_inside_archive": "v7cp06/V7_CP06_TERMINAL_20261205.json",
+    "reproduction": "v7cp06/REPRODUCE.md"
+  },
+  "decisions": {
+    "family_risk": "retain seed challenger only",
+    "soft_context": "reject",
+    "concurrent_seed": "reject performance, native pilot peak 2",
+    "order_parity": "reject alpha, zero RESIZE_REQUIRED but lower balance",
+    "shared_headroom": "both numeric risk gates pass, frequency and target fail; 1x preflight blocked 1748, 2x never graduates; research only"
+  },
+  "limitations": [
+    "historically selected family membership; source prefix equality only, no new native financial prefix or future perturbation audit",
+    "M1 synthetic native replay, sampled equity MC not market-path/regime MC",
+    "no independent OOS or broker capacity certification",
+    "full concurrent seed+growth allocator not integrated",
+    "two failed CI builds corrected; only completed native replays counted",
+    "no production changes or real trades"
+  ],
+  "continuation": "Preserve Frozen V4, STATIC08, UNCAPPED40. Replace one-way lifecycle with actual-equity-aware marginal opportunity allocation. Reserve recovery capacity before DD clusters without relaxing hard limits. Do not rerun rejected arms unchanged."
+}
