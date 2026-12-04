@@ -1,0 +1,7 @@
+{
+  "status": "V6_CP60_CAUSAL_READINESS_PHASE_PREREG",
+  "parent": "bf09d93a1d7c6c08a0c81fccd190910621af96f9",
+  "motivation": "CP59 directly showed Seed-only 2018 $12922 vs CP57 $1919, but MC fails. Test actual existing CausalPhasePolicy readiness on fully regenerated SOURCE15, rather than calendar gate or threshold grid. CP29 old prospective policy readiness was insufficient during 2013–14; this test evaluates whether delaying handoff until evidence supports Growth improves full continuous results.",
+  "policy": "Exact CP57 SOURCE15 profile, unchanged HandoffEquity2500, HandoffGate off, CP52 MARGIN_ONLY. Enable RESEARCH_V5_PHASE_GATE=1 (existing native CausalPhasePolicy and AdaptiveGrowthBrain.V5Readiness). Requires >=32 matured shadow observations, positive long edge >.05 and short>=0, no decay, non-stress regime, low novelty, mature evidence before current UTC day, three distinct readiness days, DD<20%, capital and flat portfolio. No calendar switch, no new thresholds. Policy only governs graduation; not reversible after actual graduation in current adapter. No claim global adaptive optimality.",
+  "execution": "CP56 verified control runtime, exact feeds/tapes, B1 full then B2 if B1 competitive or useful. MC16k per completed series. 15 filled baskets/month reinstated. No new broker/cBot parity or independent OOS claim. All protected systems unchanged."
+}
