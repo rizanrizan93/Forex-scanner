@@ -1,0 +1,12 @@
+{
+  "status": "PREREGISTERED_CP46_BEFORE_OUTCOMES",
+  "parent": "451f10f455b7bdf2dc534c41c39a0f840d7816d0",
+  "objective": "Maximize profit subject to unchanged hard risk limits; isolate whether late D1 handoff causes CP45B stress freeze. Clean repeat CP45B B1 before candidate qualification.",
+  "arms": {
+    "EARLY2500": "CP45B exact legacy profile except HandoffEquity=2500,HandoffGate=off; cash/equity handoff only at flat native settlement, no calendar trigger. Test cost2 first; B1 if positive/active.",
+    "EARLY1000": "CP45B exact profile except HandoffGate=off; same capital 1000. Stress first. No D1 lookback or retrospective calendar gate.",
+    "CONTROL": "Exact CP45B UNCAPPED40 B1 clean immutable wrapper; reproduce terminal and ledger if resources allow."
+  },
+  "controls": "Pinned native runtime CP40, exact CP41 canonical files, CP45B unmasked legacy tape unchanged, guard .38/.20, 100 continuous, nominal200, both costs, UNCAPPED40 4% symbol cap, margin<=50%, no hard freeze/halt changes or high-water reset. MC 16k paths per distinct series. Earlier capital-only handoff is causal in execution but legacy families/tape still not fully verified; no OOS or deployment claim. Compare stress first before further full B1; stop on actual failure rather than chase low DD.",
+  "protected": "All frozen/main/VPS/LIVE unchanged."
+}
