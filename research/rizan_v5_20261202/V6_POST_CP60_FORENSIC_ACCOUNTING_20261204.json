@@ -1,0 +1,176 @@
+{
+  "classification": "NEW deterministic accounting diagnostic of pinned archived summaries; no market replay, no new MC, no causal treatment effect",
+  "source_commit": "702261e3142abaf43e617d09df64487ac08cf8d4",
+  "source_files": [
+    {
+      "path": "research/rizan_v5_20261202/CP57_MAXIMUM_GROWTH_RECOVERY_COMPLETE_20261204.json",
+      "git_blob": "93c3f5ed889515f1841024d5a5ae8dea256d7a5a"
+    },
+    {
+      "path": "research/rizan_v5_20261202/V6_CP58_CP60_RESEARCH_COMPLETE_20261204.json",
+      "git_blob": "38cf4c795d7d5ee5571293324aef787dc3d1dcdd"
+    }
+  ],
+  "months": 179,
+  "annual": [
+    {
+      "year": 2012,
+      "opening": 100,
+      "closing": 371.2945,
+      "return_pct": 271.2945,
+      "stress_closing": 187.949
+    },
+    {
+      "year": 2013,
+      "opening": 371.2945,
+      "closing": 1333.264,
+      "return_pct": 259.08530829301264,
+      "stress_closing": 590.5425
+    },
+    {
+      "year": 2014,
+      "opening": 1333.264,
+      "closing": 2256.8518421048598,
+      "return_pct": 69.27269033776207,
+      "stress_closing": 887.857500000418
+    },
+    {
+      "year": 2015,
+      "opening": 2256.8518421048598,
+      "closing": 1739.4233421048668,
+      "return_pct": -22.927003463258433,
+      "stress_closing": 1842.006131579664
+    },
+    {
+      "year": 2016,
+      "opening": 1739.4233421048668,
+      "closing": 1781.7211578943622,
+      "return_pct": 2.431714854321254,
+      "stress_closing": 1743.5510526324233
+    },
+    {
+      "year": 2017,
+      "opening": 1781.7211578943622,
+      "closing": 1806.8248684207172,
+      "return_pct": 1.408958434103269,
+      "stress_closing": 1696.7908947378005
+    },
+    {
+      "year": 2018,
+      "opening": 1806.8248684207172,
+      "closing": 1919.0431394734112,
+      "return_pct": 6.210799564142611,
+      "stress_closing": 1725.5169947379152
+    },
+    {
+      "year": 2019,
+      "opening": 1919.0431394734112,
+      "closing": 4684.505961634192,
+      "return_pct": 144.10633952291602,
+      "stress_closing": 2762.9486713519236
+    },
+    {
+      "year": 2020,
+      "opening": 4684.505961634192,
+      "closing": 16853.62203771785,
+      "return_pct": 259.77373442894407,
+      "stress_closing": 8148.942408807321
+    },
+    {
+      "year": 2021,
+      "opening": 16853.62203771785,
+      "closing": 34861.71637234386,
+      "return_pct": 106.84999517803644,
+      "stress_closing": 14635.7023521365
+    },
+    {
+      "year": 2022,
+      "opening": 34861.71637234386,
+      "closing": 110844.90796292844,
+      "return_pct": 217.95596860188672,
+      "stress_closing": 39653.889319573245
+    },
+    {
+      "year": 2023,
+      "opening": 110844.90796292844,
+      "closing": 243356.8115795224,
+      "return_pct": 119.54712765056553,
+      "stress_closing": 66186.90171826765
+    },
+    {
+      "year": 2024,
+      "opening": 243356.8115795224,
+      "closing": 822848.7960218713,
+      "return_pct": 238.12441520790827,
+      "stress_closing": 181443.30392621184
+    },
+    {
+      "year": 2025,
+      "opening": 822848.7960218713,
+      "closing": 2178987.8061297038,
+      "return_pct": 164.81023204557093,
+      "stress_closing": 440114.9775376519
+    },
+    {
+      "year": 2026,
+      "opening": 2178987.8061297038,
+      "closing": 4810805.801869881,
+      "return_pct": 120.78167616801795,
+      "stress_closing": 876923.8751946398
+    }
+  ],
+  "full": {
+    "SOURCE15_B1": {
+      "ending": 4810805.801869881,
+      "mean_baskets_per_calendar_month": 10.743016759776536,
+      "filled_basket_deficit": 762,
+      "target_gap_multiple": 2078.653849655117
+    },
+    "SOURCE15_B2": {
+      "ending": 876923.8751946398,
+      "mean_baskets_per_calendar_month": 10.927374301675977,
+      "filled_basket_deficit": 729,
+      "target_gap_multiple": 11403.498391214887
+    },
+    "CP58_B1": {
+      "ending": 4310171.4995614225,
+      "mean_baskets_per_calendar_month": 10.681564245810057,
+      "filled_basket_deficit": 773,
+      "target_gap_multiple": 2320.0932958276812
+    },
+    "CP58_B2": {
+      "ending": 1138.1236000009828,
+      "mean_baskets_per_calendar_month": 8.46368715083799,
+      "filled_basket_deficit": 1170,
+      "target_gap_multiple": 8786391.917355342
+    },
+    "CP60_B1": {
+      "ending": 11871.813449993264,
+      "mean_baskets_per_calendar_month": 11.223463687150838,
+      "filled_basket_deficit": 676,
+      "target_gap_multiple": 842331.2952247977
+    }
+  },
+  "capital": {
+    "source15_end2018": 1919.0431394734112,
+    "source15_post2018_multiple": 2506.8773613864537,
+    "source15_handoff_to_2018_ratio": 0.7098462747497126,
+    "source15_2015_to_2018_return_pct": -14.968138197161862,
+    "seed_only_end2018": 12922.09149999405,
+    "seed_only_vs_source15_end2018_multiple": 6.733611785058618,
+    "seed_only_mc_excess_pp": 6.921599552822343,
+    "seed_only_stress_mc_excess_pp": 10.236614059770915,
+    "seed_only_phase_a_baskets_per_month": 21.011904761904763,
+    "cp60_ready_fraction": 0.43957597173144874,
+    "cp60_ready_low_dd_fraction_of_ready": 0.002411575562700965,
+    "cp60_vs_source15_retention": 0.0024677390730215893,
+    "source15_stress_retention": 0.18228211890278212,
+    "cp58_stress_retention": 0.0002640552934185546,
+    "cp58_stress_vs_source15_stress": 0.0012978590641614905,
+    "source15_stress_regime_mc_excess_pp": 0.8375575364195669,
+    "source15_stress_regime_mc_lower_ci_excess_pp": 0.39074365660301424
+  },
+  "decision": "Do not promote. CP59 shows a path-dependent early capital opportunity, but risk failure forbids direct reuse. CP60 readiness scarcity is measured; need concurrent seed/growth intent allocation and shared native risk reservation, not one-way exclusive graduation. Do not treat arithmetic factor as forecast or replay. Preserve source selection bias labels. Reuse paired native control and physical prefix already archived, require new paired native experiments and block MC after integration.",
+  "blockers": "No canonical private M1 or raw archive available in current container; GitHub contains compact manifests, previous runtime artifact 15835628607 but not canonical data in that build. Local dotnet absent, direct git network DNS blocked. No new native job initiated. No protected refs or production modifications.",
+  "reproduction": "Fetch exact two source JSON files at pinned source_commit. Compute annual change as closing/opening - 1, calendar frequency=baskets/179, Phase A frequency=baskets/84, target gap=1e10/balance; ratios are explicit in keys. No replay reproduction implied."
+}
