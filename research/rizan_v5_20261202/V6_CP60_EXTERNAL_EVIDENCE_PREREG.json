@@ -1,0 +1,20 @@
+{
+  "status": "CP60_EXTERNAL_EVIDENCE_INTEGRATION_PREREG",
+  "reason": "Internal readiness integrations produced 2830 empty observations, then fail-fast exit134. Export-only CP56 successfully built daily evidence.",
+  "evidence_sha256": "7fcabfcd86d7f531774664af4e08f052b07af2c50a79b5132349b081ad82632b",
+  "rows": 16293,
+  "paired_shadows": {
+    "XAUUSD": 3704,
+    "EURUSD": 502,
+    "BTCUSD": 289
+  },
+  "prefix": {
+    "rows": 8766,
+    "compared": 8673,
+    "exact": true,
+    "sha256": "ce35380192026689582820eb5d903fb8dd2a9ac4d32f600e1735689cb5e0c6ec",
+    "comparison_cutoff": "2019-12-01"
+  },
+  "method": "Exact same CP60 policy and thresholds; load immutable daily evidence exported by native existing GrowthBrain, validate hash, uniqueness and strictly prior maturity, reject missing daily records, no ordinary GrowthBrain risk scaling. Exact SOURCE15 seed and runtime hard risk controls. B1 first, B2 if competitive. No calendar trigger. No new outcome-informed policy changes.",
+  "protected": "research branch only; no production changes"
+}
