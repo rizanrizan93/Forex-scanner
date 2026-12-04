@@ -1,0 +1,17 @@
+{
+  "status": "CP53_PREREGISTERED_FAST10_SOURCE14_EXPLICIT_COMPATIBILITY",
+  "parent": "6712ddd327474621935e1c4ba30a3a89b316dc0d",
+  "objective": "Test original FAST10 selective risk allocation, not ACCEL10_FAST. Legitimately extend opt-in runtime compatibility to exact source14 profiles, no spoofing of base40040 or CP40_PROSPECTIVE.",
+  "allowed": {
+    "source_base": 40049,
+    "handoff_gate": "off",
+    "profile_sha256": [
+      "4327c55db5363e18cf2a13ec4aefed905b6ff5b5271d971cf1d657cd0f0271bd",
+      "ce875397de25d4a2ebd35ec22efcdef562c66ca953d03c41b303a110d90a43cf"
+    ],
+    "eur_sha256": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+    "xau_sha256": "7444a1c8736a6194e3eb4d0fb3c40e3889d1f2e5cbe8f65b26afb1ce10fa605b"
+  },
+  "execution": "Existing FAST10 .08 cap fading .10-.20 drawdown; entry margin .40 as original contract. Same hard authority, portfolio 10% stress budget, broker lot and DD gates. CP51 allocator off. B1 SOURCE14_EARLY2500 primary, B2 SOURCE14_EARLY250 stress diagnostic if time. Different profiles are NOT a paired strategy. Continuous $100, no deposits, nominal 200x, native full, MC16k unique. No independent OOS/full prospective family selection claim. No deployment.",
+  "protected": "Research branch only; immutable benchmark and LIVE untouched."
+}
