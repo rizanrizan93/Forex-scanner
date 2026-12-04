@@ -1,0 +1,20 @@
+{
+  "status": "CP47_INCOMPLETE_SOURCE_BUILD_TIMEOUT_NO_NATIVE_RESULT",
+  "prereg": "de8bf65a09dd6c662d41e8d81f58076cfcf73f3f",
+  "parent": "49839e36042d97ab047c066d6906a7eb28657ee8",
+  "mandate": "Profit-first. 15 baskets/month suspended as qualification gate, frequency still reported. DD and MC P95 <60%, margin<=50%, causal information and no lookahead, $100 continuous 1:200 retained.",
+  "actual": {
+    "canonical_three_sha_exact": true,
+    "runtime_manifest_exact": true,
+    "cp46_archive_manifest_exact": true,
+    "source_builder_created": true,
+    "build_attempts": 2,
+    "complete_source_tapes": 0,
+    "new_native_runs": 0,
+    "new_mc_paths": 0
+  },
+  "source_builder_sha256": "86744348d213afcb26c1d257e21846c4fc130dcb9f2f6163c2986c13ad2f07cc",
+  "profile_sha256": "3a4dd1c0c54025f5ad9ca9a36aeaff37f122c71cda805b96fd5f206988fec579",
+  "blocker": "Both full and per-symbol CSV source regeneration commands timed out before audit or completed tapes. No process remains. Next process input in validated partitions, retain exact indicator states and prefix checks. No new profit claim.",
+  "protected": "No LIVE, VPS, main or frozen changes."
+}
