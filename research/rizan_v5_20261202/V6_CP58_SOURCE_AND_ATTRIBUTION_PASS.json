@@ -1,0 +1,39 @@
+{
+  "status": "V6_CP58_SOURCE_AND_BASELINE_AUDIT_PASS",
+  "prereg": "4fe66cdafc3300826ed6a66c80c43913ff1b1360",
+  "source_commit": "6a05287efe6654145f7aa18a4063653fb8afcac2",
+  "dataset": {
+    "EUR": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+    "XAU": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+    "BTC": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+  },
+  "runtime": "CP56 1701141315d3363d687d761de3d26cabd91fac545d1c5806d248f327d78700fb manifest verified",
+  "source": {
+    "rows": 9343,
+    "shadow_cost_evaluations": 76930,
+    "contract_switches": 1539,
+    "prefix_switches": 581,
+    "physical_selector_prefix_exact": true,
+    "all_raw_rows_preserved": true,
+    "builder_sha256": "79fbde6e89906b56b8a488e385f7a9fb24f197c93bd80920e43e30bf6c9ffd5b",
+    "audit_sha256": "590772fe1b06cec83808b6667f8cd3fe772fd760b52ea700126a11c76e08cc3a",
+    "profile_sha256": "7254254c5d3271d23dd0e6e149cf1d337e8e497273f69fb54e86ea5c6e151f34",
+    "eur_sha256": "e98e9a2423b59766d5700b0cef30a543cf159c721cb5b1968af43edd3a1e1f10",
+    "xau_sha256": "5b488e84fdb1b9a155dbb57bfcb148558f319da48e632f3554b150b54d451b1d"
+  },
+  "audit": {
+    "raw_cp57_four_hashes_verified": true,
+    "unique_archived_receipt_hashes_verified": 45,
+    "duplicate_aliases": 6,
+    "unverified_audit_locations": 5,
+    "cp57_b1_seed_pnl": 2603.463,
+    "cp57_b1_growth_pre2019": -784.4198605262351,
+    "cp57_b2_seed_pnl": 2448.892,
+    "cp57_b2_growth_pre2019": -823.375005263,
+    "old_cp17_handoff_to_cp57_ratio": 398.41636412259885,
+    "cp57_b1_frequency": 10.743016759776536,
+    "cp57_b2_frequency": 10.927374301675977,
+    "frequency_gate_reactivated": true
+  },
+  "limitations": "Registry raw hash identities are not distinct economic experiments. Old V4, STATIC08, CP17 and FAST10 examined through locked GitHub terminal documents, not raw reexecution during this V6 session. Source prefix is not native physical prefix; no OOS claim. No financial challenger result yet. No production changes."
+}
