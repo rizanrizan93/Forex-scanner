@@ -1,0 +1,30 @@
+name: Reversible regime policy tests (research only)
+on:
+  pull_request:
+    branches: ['research/reversible-regime-router-20261130']
+    paths: ['.github/workflows/reversible-regime-router-tests.yml','research/reversible_regime_router_20261130/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Compile and execute isolated policy tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet run --configuration Release --project research/reversible_regime_router_20261130/RouterTests.csproj | tee router-test.log
+          grep -q 'ALL_ROUTER_TESTS_PASSED; NO FINANCIAL REPLAY' router-test.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reversible-router-test-log
+          path: router-test.log
+          retention-days: 7
