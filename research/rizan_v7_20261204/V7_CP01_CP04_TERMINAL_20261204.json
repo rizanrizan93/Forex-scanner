@@ -1,0 +1,208 @@
+{
+  "status": "RESEARCH_ONLY_NOT_QUALIFIED",
+  "target": 10000000000,
+  "target_met": false,
+  "frozen_parent": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "donor_ancestor": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "build": "13b6f3d7a3d106cf72f9771a593a214f34eb3f27",
+  "workflow_run": 47346907872,
+  "runtime_artifact": 15847927964,
+  "runtime_sha256": "b466bd9769205f069b058235a9bcb4d29e0b762e0ca20398a1baa67154e8d99e",
+  "canonical_sha256": "094ccdbb5331869b844dc8ac5eeae72e9682c376fe26a14e7f1dcb18d2e84892",
+  "m1_rows": 14943348,
+  "new_terminal_native_replays": 10,
+  "new_sampled_equity_mc_paths": 160000,
+  "prior_unmask_mc_reevaluation_paths": 32000,
+  "new_proxy_shadow_cost_evaluations": 199862,
+  "prefix_proxy_reevaluations": 77936,
+  "results": [
+    {
+      "arm": "UCB05_B1",
+      "balance": 6225.478499996262,
+      "dd": 42.73358269480853,
+      "mc": 69.6429906970969,
+      "margin": 32.080211424425514,
+      "baskets": 1255,
+      "baskets_per_month": 14.94047619047619,
+      "receipt_sha256": "e71548d8ad4fd59dda55abf078da2900ff5747c0ebfa65324e28669dc849ea99",
+      "cutoff": "2018-12-31T21:59:00Z",
+      "approved": false
+    },
+    {
+      "arm": "UCB05_B2",
+      "balance": 1689.9810000016214,
+      "dd": 43.78204238824119,
+      "mc": 67.0403085471438,
+      "margin": 25.02913380266875,
+      "baskets": 1122,
+      "baskets_per_month": 13.357142857142858,
+      "receipt_sha256": "187e42de4b8025df752777a7ed832e03a16216e4adc63ccef9f26a1a5a696714",
+      "cutoff": "2018-12-31T21:59:00Z",
+      "approved": false
+    },
+    {
+      "arm": "UCB10_B1",
+      "balance": 18709.516499992704,
+      "dd": 41.51649177755431,
+      "mc": 61.47969469390131,
+      "margin": 40.156560117244474,
+      "baskets": 1439,
+      "baskets_per_month": 17.13095238095238,
+      "receipt_sha256": "6536abe7e421ff6b255912369e237df77f12769f8ba05854c3b36cfddcdd30b3",
+      "cutoff": "2018-12-31T21:59:00Z",
+      "approved": false
+    },
+    {
+      "arm": "UCB10_B2",
+      "balance": 4514.52050000319,
+      "dd": 42.40910729791364,
+      "mc": 63.65395998456451,
+      "margin": 28.563284991980865,
+      "baskets": 1405,
+      "baskets_per_month": 16.726190476190474,
+      "receipt_sha256": "50067ca5adf0595049ec6071249b765d876d9bd2ac459a5212650cb1a5bac6a8",
+      "cutoff": "2018-12-31T21:59:00Z",
+      "approved": false
+    },
+    {
+      "arm": "UCB10_REC30_B1",
+      "balance": 16606.35699999274,
+      "dd": 39.951402860737396,
+      "mc": 61.85726011890317,
+      "margin": 40.156560117244474,
+      "baskets": 1439,
+      "baskets_per_month": 17.13095238095238,
+      "receipt_sha256": "57b7003db83ef9a11e783ac224f829619798e7e45ff0924f6ccf68da3c262c1a",
+      "cutoff": "2018-12-31T21:59:00Z",
+      "approved": false
+    },
+    {
+      "arm": "UCB10_REC30_B2",
+      "balance": 2365.810500002191,
+      "dd": 43.09886327985532,
+      "mc": 65.67278018835626,
+      "margin": 25.94972978948384,
+      "baskets": 1396,
+      "baskets_per_month": 16.61904761904762,
+      "receipt_sha256": "b1970b2b0ec9199aa5e7ac3a6bd6a7c568b5b0c6daed3cffdb893daf4ce696ae",
+      "cutoff": "2018-12-31T21:59:00Z",
+      "approved": false
+    },
+    {
+      "arm": "FORMULA288_B1",
+      "balance": 75.20349999998142,
+      "dd": 38.023009535125865,
+      "mc": 58.46651932591668,
+      "margin": 24.176642718645308,
+      "baskets": 89,
+      "baskets_per_month": 1.0595238095238095,
+      "receipt_sha256": "46dffe746508b7a1b8c5c160936abd011199018e0ff4333c8c736fb8493b4746",
+      "cutoff": "2018-12-31T21:59:00Z",
+      "approved": false
+    },
+    {
+      "arm": "FORMULA288_B2",
+      "balance": 74.24000000000994,
+      "dd": 38.39898769887391,
+      "mc": 54.3369360591259,
+      "margin": 13.676543928185014,
+      "baskets": 70,
+      "baskets_per_month": 0.8333333333333334,
+      "receipt_sha256": "b119fa97bea7fec837df0fa0b09470184ab22b1090531b604be2df7e48fcabca",
+      "cutoff": "2018-12-31T21:59:00Z",
+      "approved": false
+    },
+    {
+      "arm": "V7_FAST10_B1",
+      "balance": 1417715841.3326643,
+      "dd": 31.148116676239106,
+      "mc": 54.74874188641727,
+      "margin": 49.01065995890148,
+      "baskets": 2838,
+      "baskets_per_month": 15.854748603351956,
+      "receipt_sha256": "a4930abbb0b9688aaddb2dcccd03f12fa5c045c106e1bdf54ec68d3c0a258abe",
+      "cutoff": "2026-11-13T03:00:00Z",
+      "approved": false
+    },
+    {
+      "arm": "V7_FAST10_B2",
+      "balance": 639300915.6644856,
+      "dd": 38.65228125838459,
+      "mc": 60.30051745620272,
+      "margin": 48.648013416673415,
+      "baskets": 2805,
+      "baskets_per_month": 15.670391061452515,
+      "receipt_sha256": "37fedb82a4058e20eb5dadf7274581b7510e09bc5783eacf04e65278cfd455fd",
+      "cutoff": "2026-11-13T03:00:00Z",
+      "approved": false
+    }
+  ],
+  "common_seed_unmask_control": {
+    "B1": {
+      "balance": 13060.845499993964,
+      "mc": 66.7868250739888
+    },
+    "B2": {
+      "balance": 2432.481500002173,
+      "mc": 70.11179411028941
+    }
+  },
+  "full_annual_end_B1": [
+    2371.9069999998687,
+    27574.8489999946,
+    214121.08949997835,
+    579729.1599999527,
+    833773.4639999184,
+    975214.2139998944,
+    1087345.5639998484,
+    2077318.6994995712,
+    9175985.739564965,
+    15013453.734335234,
+    54844178.44676079,
+    174408051.97353825,
+    402604368.7667906,
+    752189796.4919758,
+    1417715841.3326643
+  ],
+  "full_annual_end_B2": [
+    778.3055000001145,
+    5568.666000001715,
+    28003.002000006854,
+    233614.4430000591,
+    421831.7780001476,
+    513843.5960002073,
+    572333.1960002903,
+    871397.1285602403,
+    2578799.630654659,
+    3873443.8519008416,
+    12345569.6427942,
+    24543393.40031202,
+    94370103.32004076,
+    242518187.4070869,
+    639300915.6644856
+  ],
+  "decisions": {
+    "UCB10": "Retain research branch: +43.2489% B1 and +85.5932% B2 relative to unmask; MC fails both; first two B1 years slower.",
+    "UCB05": "reject",
+    "UCB10_REC30": "reject",
+    "FORMULA288": "reject; initial capital loss, min-lot starvation and insufficient baskets",
+    "FAST10": "Both full terminal; B1 risk/frequency numeric pass, B2 MC fails; terminal balances below historical STATIC08 both costs. Retain diagnostics only."
+  },
+  "limitations": [
+    "No combined UCB10+FAST10 replay; no balance stitching.",
+    "Frozen full 10512 seed uses retrospective admission. UCB source membership historically selected. FORMULA288 raw full universe attempted but failed.",
+    "Original V4 current-session control interrupted in Oct 2022 for RAM allocation, not terminal; prior verified V4/STATIC08 comparisons only. Same V7-runtime STATIC08 control not executed.",
+    "Prefix parity for source decisions only; not whole-engine physical prefix or future-perturbation proof.",
+    "Synthetic M1 native simulation, sampled equity block MC, not true tick, market-path MC, independent OOS or broker capacity proof.",
+    "Original SeedOnly bootstrap retains one-basket execution; final concurrent allocator not integrated.",
+    "No main, frozen or production modification; no LIVE trades or running local replay processes."
+  ],
+  "evidence": {
+    "filename": "RIZAN_V7_CP01_CP04_EVIDENCE_20261204.zip",
+    "sha256": "74a4083e2ff08a72d075a1e1778fbff8e9a590af180a1e20ec18c0a75199ae7c",
+    "bytes": 128709725,
+    "verified_files": 136,
+    "registry_sha256": "c3418b864a5bf973a055fdb8571f3da9862293f24329bc5f71a8f28195b4b586",
+    "distribution": "separate downloadable evidence archive; not uploaded to GitHub; canonical prices separate"
+  }
+}
