@@ -1,0 +1,6 @@
+{
+  "status": "V6_CP59_PREREG_CORRECTION_BEFORE_EXECUTION",
+  "parent": "dab9fc0484274e0f97ecdfbe34f2311fe8709d8b",
+  "reason": "Original SeedController.Manage can set graduated when Goal reached even with SeedOnly=true, suppressing subsequent Seed. This would invalidate opportunity-cost ablation.",
+  "change": "Seed-only diagnostic must set SeedOnly=true and unreachable diagnostic handoff goal 1e100; this is not an equity cap, not a final policy, and does not alter sizing or realized profit. Year2018 terminal diagnostic only. No outcome observed yet. All other settings and same native runtime unchanged."
+}
