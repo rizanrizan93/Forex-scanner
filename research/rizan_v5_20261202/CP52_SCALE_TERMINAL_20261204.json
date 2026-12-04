@@ -1,0 +1,35 @@
+{
+  "status": "CP52_SCALE_ACTUAL_TERMINAL_AND_ABLATION_BUILD_PASS",
+  "parent": "6712ddd327474621935e1c4ba30a3a89b316dc0d",
+  "prereg": "d03723140ba65f90190a1afa95f11cfccd29b395",
+  "runtime_cp51_sha256": "0c67395f39ea526b63275f0f82e1d4afcc3b95fa65958d6b4ec6a3343311836e",
+  "canonical_inputs_verified": true,
+  "profile": "CP48 SOURCE14_EARLY2500 exact",
+  "runner_sha256": "8a82deac32a9032bfa379603d3207c5ef0fc524b2253491246386db9559f7542",
+  "result": {
+    "balance": 2538141.3332327106,
+    "dd": 39.25679927196496,
+    "margin": 45.10488761606724,
+    "pf": 1.6480204856160496,
+    "baskets": 1911,
+    "growth_baskets": 1292,
+    "mc_p95": 59.86937767131417,
+    "mc_paths": 16000,
+    "exit_code": 0,
+    "ledger_residual": 6.984919309616089e-9,
+    "raw_sha256": "2f4fd0494f8586c4a8d6dc51731865bff77f79438d51521f9fda80d3deaea81d",
+    "gate_sha256": "d13f67957c2b9a29124e2e34eb0881dfb84460ce504005fe9d14062c681706a0",
+    "resize_required": 131,
+    "baseline_resize_required": 0
+  },
+  "build": {
+    "run": 47283832820,
+    "artifact": 15816995535,
+    "conclusion": "success",
+    "runtime_sha256": "fdc3cb846b797799f848b42059a458d97e037acf529582a196836db4d6039698",
+    "manifest_verified": true,
+    "selftest_pass": true,
+    "runner_sha256": "9f7b7f8652d2591e485d4f451c9daa4a40867131860cb6727da0013798316b2f"
+  },
+  "decision": "Normal-cost numerical risk pass but profit regresses from CP48. Not promoted. Ablation margin-only currently executing; stress control pending. No independent OOS or native physical prefix. No LIVE/frozen/main/VPS changes."
+}
