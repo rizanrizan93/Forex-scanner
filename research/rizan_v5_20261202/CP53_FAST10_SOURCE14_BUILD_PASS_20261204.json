@@ -1,0 +1,15 @@
+{
+  "status": "CP53_HASH_GATED_FAST10_BUILD_PASS",
+  "prereg": "3c885c537db83fc7ce2eb18658d3afd4c4bd604d",
+  "source": "b7e3a92a429e7a7fdbe98eeef89657270656e7c8",
+  "workflow_commit": "18d9689afaff08d25db71ca5694f9d2034b54a82",
+  "build_run": 47284333880,
+  "artifact": 15816916171,
+  "conclusion": "success",
+  "runtime_sha256": "7a0477a11857787138d2e6cec0a21d0a984b2dfb83718a1d74629a56662f84a7",
+  "manifest_verified": true,
+  "local_cp51_selftest_pass": true,
+  "runner_sha256": "6d4a389d3cec0d5c44a387feed0152adb9d205291863f583b393e9b85327bb95",
+  "financial_result": "none yet",
+  "compatibility": "Exact SOURCE14 hashes allowlisted via explicit new research flag; original CP40 guard preserved. No financial or independent OOS claim."
+}
