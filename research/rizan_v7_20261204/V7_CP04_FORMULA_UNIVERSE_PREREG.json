@@ -1,0 +1,23 @@
+{
+  "status": "V7_CP04_FULL_10512_FORMULA_UNIVERSE_PREREG",
+  "parent": "35bf65dd3ffbb0250877333ed0b55fe09801e7de",
+  "source": "Exact signal_generators.py from frozen 10512 commit 64f4b0a992ec99d2c441b7e804a39bff5e2e3e34; open and intermarket formulas, all keys, both symbols, no selected family membership or admission vectors",
+  "warmup": "2011-11-01 onward, actual trading only >=2012-01-01, use only shadows settled before decision",
+  "contracts": [
+    {
+      "Sl": 2,
+      "Tp": 4,
+      "Hold": 3,
+      "Risk": 0
+    },
+    {
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 2
+    }
+  ],
+  "selector": "Per-variant last48 matured worst-cost log contributions, at least8 samples; group (symbol,kind,family,side) last48 matured UTC-day means with >=12 days; shrink individual mean by 12 group pseudo-observations, score mean minus .5 standard error on individual. Admit only positive score; one best per symbol/time (deduplicate conflicting alternatives, not final position cap), tie by stable registry id. Group evidence uses completed availability days only and cannot access current day's outcomes. Prior-only shadow learning includes unselected candidates. No historical family selection, no mask, no calendar regime switching. Fixed source library itself previously researched, not independent OOS.",
+  "execution": "Actual M1 shadow paired costs 1x/2x, same stop-first approximation as CP02, warmup pre-2012 allowed. Generate physical 2015 prefix and compare exact admissions. Native Phase A 2012–2018 $100 continuous both costs; same native runtime cap/guard, actual min lot. No promotion without full validation. Record all variants and shadow evaluations, not claim native each shadow.",
+  "limits": "Hard authority unchanged; no broker certification, no independent OOS or real tick. New library may starve or fail, explicitly report."
+}
