@@ -1,0 +1,6 @@
+{
+  "status": "V6_REGIME_DAILY_MC_PREREG",
+  "parent": "501dbb67099d0d48b6e34645f13cd402821bca1b",
+  "objective": "Robustness diagnostic beyond irregular equity-mark blocks; preserve intraday path and portfolio-level synchronized equity aggregation.",
+  "method": "Use raw actual CP57 SOURCE15 B1/B2 and CP59 PhaseA B1/B2 equity marks. Aggregate each calendar day to relative log close, high, low, internal max drawdown, retaining exact observed intraday extrema and chronology. Missing days zero. Resample contiguous 20/60 calendar-day blocks; independent uniform starts and conditional starts using XAU closed D1 EMA20/80 normalized ATR (bull/range/bear; volatility stress if ATR>1.7 trailing prior median60). Conditional block start regime matches observed next-day regime after prior sampled historical block, initial state actual first day; no selection based on future P&L. 4000 paths per arm/block/mode; deterministic seeds 20261204+block+100*mode. Report p95 and approximate sampling CI via binomial rank interval. Not real-price reexecution or guarantee, observed equity marks may understate actual intrabar risk. No new risk relaxation or LIVE changes."
+}
