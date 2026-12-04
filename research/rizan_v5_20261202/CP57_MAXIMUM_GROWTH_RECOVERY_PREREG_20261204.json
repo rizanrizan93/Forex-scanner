@@ -1,0 +1,45 @@
+{
+  "status": "CP57_MAXIMUM_GROWTH_RECOVERY_PREREGISTERED",
+  "parent": "7f9c3abcbc4b1a48744609ffd5c5470e53232602",
+  "objective": "Restore old Phase A family library rather than repeat CP54/55. $2–4m+ at end2018 and $10B+ continuous aspiration, frequency reported only.",
+  "source": {
+    "archive": "RIZAN_8962_INTEGRATED_FULL_B1_PROGRESS_20261201.zip",
+    "archive_sha256": "b233160ce7bea908f1187a077265a22cb10426235343f4a292f49efa843819f8",
+    "profile_sha256": "ac27519ab24e19c303c2c7ffd17a1e66de310852e83e1d7e292d120ab9c00a0f",
+    "original_EUR": "4afa823b6d468025bb4354d77a42956f45cafc4491067580b6762e5c2f389688",
+    "original_XAU": "a4841e5758b729962539dd466b0ead9af6c9761f7fb160834496e536f16997ac",
+    "recovered_family1": {
+      "H1": [
+        16,
+        0.85,
+        0.5,
+        "EMA20/80 H1 OR H4 aligned"
+      ],
+      "M30": [
+        8,
+        0.65,
+        0.65,
+        "H4 aligned"
+      ],
+      "stable_timestamp_union_then_sell_only": true,
+      "archived_sell_exact_rows": 272,
+      "full_rows": 456,
+      "prefix_sha256": "783ed6416fed383e7ee19b6beca1798fb8a3a075e27fe56479cfc1650674b796",
+      "full_sha256": "112e604c784d200870eabb79b9b17c6251c91666dd7dff8118d38a12d3f3de24",
+      "two_sided_7201_not_exact": true,
+      "physical_prefix_exact": true
+    }
+  },
+  "arms": {
+    "SOURCE15": "Exact CP52 SOURCE14_EARLY2500 plus all 456 freshly regenerated family1 SELL records; original base8400 family1 contract Sl2 Tp5 Hold4 Risk3. Same handoff, guard, CP52 MARGIN_ONLY. B1 full continuous, B2 if feasible.",
+    "V3_RAW44": "Original 44 module contracts; map to 15 raw families by identity and freeze group counts (never archived trade admission). Rebuild prospective variant selection using rolling last32 matured paired cost shadow outcomes; score risk-scaled geometric growth mean minus half SE, shrink n/(n+8); >=12 maturity and positive score; cold start default fixed original base contract or lowest-risk option if no base. One variant per symbol/time; rank by score, deterministic ties. Handoff original $5000 + D1_756 causal closed-day gate, original guard. Test Phase A separately or full continuous, no date-based forced handoff. No independent OOS claim."
+  },
+  "limits": {
+    "initial": 100,
+    "leverage": 200,
+    "dd_lt_pct": 60,
+    "mc_p95_lt_pct": 60,
+    "margin_lte_pct": 50
+  },
+  "validation": "Physical prefix for source1 and selector, canonical input hash, full terminal native, sampled-equity MC16k per distinct full series. Original archive only identity/contract registry, no archived admission copied to new candidate. No promotion unless paired/OOS etc. main/frozen/VPS/LIVE unchanged."
+}
