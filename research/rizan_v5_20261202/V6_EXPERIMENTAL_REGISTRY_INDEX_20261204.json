@@ -1,0 +1,432 @@
+{
+  "classification": "V6 compact verified local raw-receipt index, not independent experiments. Full registry and precise annual data in evidence archive; use original locks for source/config/runtime.",
+  "source_parent": "567f03e8ad9c698211acfa46064935c839ea4bcb",
+  "full_registry_sha256": "86298b007fb3f2ac75e6ce207cad74fcb51e423e029e9c6e259f8f8c230f2dc3",
+  "count": 45,
+  "columns": [
+    "id",
+    "raw_sha256",
+    "balance_usd_rounded",
+    "floating_dd_pct",
+    "mc_p95_pct",
+    "margin_pct",
+    "baskets"
+  ],
+  "records": [
+    [
+      "CP41 FAST10 B1",
+      "ecfab709763dbbc2cfaf6f95c72d5ca92d8224c3965e270eeb814b95145b1258",
+      94.6288,
+      39.3751,
+      76.8538,
+      34.0316,
+      434
+    ],
+    [
+      "CP41 FAST10 B2",
+      "30c551a5c8fae42c003d465f2f4143cd8e752f67337eeb0d64803a024f3cb78b",
+      78.4505,
+      43.1386,
+      68.1763,
+      31.2021,
+      211
+    ],
+    [
+      "CP41 UNCAPPED40 B1",
+      "ab995f9f66b0f7a9327b0e07834226bd8cca687792721d00a98611b1fb670e62",
+      94.6288,
+      39.3751,
+      76.8538,
+      34.0316,
+      434
+    ],
+    [
+      "CP41 UNCAPPED40 B2",
+      "9db9fede3967d90f7aa31078f6b19af54c89262b7a5629e53e62d8510d3feaeb",
+      78.4505,
+      43.1386,
+      68.1763,
+      31.2021,
+      211
+    ],
+    [
+      "CP42 AFFORDABLE_NEW B1",
+      "1587bff8f67497a33980fdcccae566463703029c1182b39d976250a34478e3f2",
+      59.6,
+      45.5218,
+      60.0317,
+      33.5712,
+      86
+    ],
+    [
+      "CP42 AFFORDABLE_NEW B2",
+      "80c795dd5f985b5d45717a331b8d3fb88dc832df45f455896a651b51ed6fddef",
+      60.343,
+      45.311,
+      60.106,
+      33.1659,
+      115
+    ],
+    [
+      "CP42 AUGMENTED B1",
+      "b2c67fc34399999417f45cb846277e1aab1dab4d29b3c2f0ea2fb13c0c9053c8",
+      59.6,
+      45.5218,
+      60.0693,
+      33.5712,
+      86
+    ],
+    [
+      "CP42 AUGMENTED B2",
+      "542b4a5aaf943b8b177439ba960fc7053048492c22a2061a6658ade0c5bc6cfe",
+      60.673,
+      45.0119,
+      60.3703,
+      33.1659,
+      114
+    ],
+    [
+      "CP43 ROBUST_BLEND B1",
+      "bbe8f3bbea4205bc97d44ba914e0fd83f73fee60e8170485893032fb85d1ce26",
+      93.931,
+      40.6921,
+      75.5618,
+      33.7936,
+      452
+    ],
+    [
+      "CP43 ROBUST_BLEND B2",
+      "f8f091edc94d281734bae3ec92cdc584f7fc0d800bdf195976ea3713569701e6",
+      76.6855,
+      42.3056,
+      67.7146,
+      33.9024,
+      207
+    ],
+    [
+      "CP43 ROBUST_NEW B1",
+      "3c34fe03f4c3ad0e4bec0ea3459e12852360a037f353d4d7a39b76070731a197",
+      93.3955,
+      23.8914,
+      40.717,
+      26.8586,
+      61
+    ],
+    [
+      "CP43 ROBUST_NEW B2",
+      "cb3e338c262a6d5552059fe95aac2185deb9aedbd1d14034efc4b89a8ba01d68",
+      86.8985,
+      24.4843,
+      43.0918,
+      21.6006,
+      55
+    ],
+    [
+      "CP44 LEGACY_UNMASK B1",
+      "0fd7dbbacb589a7fdbc9d2c28a8f71e358619e72f74a112f27f8b9a8ab0dbc5e",
+      11969.4555,
+      45.3131,
+      67.6451,
+      36.8348,
+      1301
+    ],
+    [
+      "CP44 LEGACY_UNMASK B2",
+      "83856c193c668bef32f9a8f1aeffdfc2e8780baa46ef3ef11f86a323eab5102f",
+      2327.226,
+      45.3063,
+      70.7139,
+      32.8389,
+      1111
+    ],
+    [
+      "CP44 SOURCE_ONLY B1",
+      "c67dfacd82a065b2547592fcbb1a934e2d1c2fae8581cd4c0e5a46e1eb087520",
+      114.264,
+      45.5324,
+      73.447,
+      23.7752,
+      300
+    ],
+    [
+      "CP44 SOURCE_ONLY B2",
+      "1d42da5ed6a0daa8c837c418d78d959cd55ac21dfa9988f908c965aa0696505e",
+      63.9695,
+      45.5472,
+      80.3093,
+      29.1853,
+      290
+    ],
+    [
+      "CP45 profit STATIC08 B1",
+      "55b6b02f2bb54989bef224ebedb33d3a6f9912904a0222e8877a04d3ded8efc0",
+      11808.1967,
+      45.7764,
+      66.5509,
+      36.8348,
+      1875
+    ],
+    [
+      "CP45 profit UNCAPPED40 B1",
+      "b7ab60116c19299b2afbe6fa0b041a4432ea7ad02d1c847e2052f5fef29c010c",
+      13261764.0944,
+      44.1052,
+      59.073,
+      36.8348,
+      2942
+    ],
+    [
+      "CP45 profit UNCAPPED40 B2",
+      "e0e926e7fd093c10c12b4f6498f8ab965e5cfcbce899d57551ef2b006b4a5ba4",
+      2335.831,
+      45.1041,
+      69.2364,
+      32.8389,
+      1703
+    ],
+    [
+      "CP45 recovery STATIC08 B1",
+      "6f18d6eeb4c566e3429188b59ac79ffc202f175da0696172c66ba35e5c406aa4",
+      90.8095,
+      30.8813,
+      52.0842,
+      17.8511,
+      70
+    ],
+    [
+      "CP45 recovery STATIC08 B2",
+      "d9ea1a52a7b66c87a6706b9ee99d3deb822f68ebeacbd4575acf652d83601d4f",
+      82.0355,
+      28.0952,
+      49.0415,
+      14.9583,
+      33
+    ],
+    [
+      "CP45 recovery UNCAPPED40 B1",
+      "68f83b2bd708223846d675308746df0dffd67c170f13aa4ea43438ab7263ea66",
+      90.8095,
+      30.8813,
+      52.0842,
+      17.8511,
+      70
+    ],
+    [
+      "CP45 recovery UNCAPPED40 B2",
+      "96b2fc29495397146788f98ad2d6e0ba034dfd9e894160bded18ca19c8b63868",
+      82.0355,
+      28.0952,
+      49.0415,
+      14.9583,
+      33
+    ],
+    [
+      "CP46 EARLY2500 B1",
+      "8f37ca3c4deb7c3efb7232274b95615b0d0bfb12ec5b2ebd651d956be295ba56",
+      4829459.4405,
+      42.6574,
+      54.4629,
+      50.7595,
+      1923
+    ],
+    [
+      "CP46 EARLY2500 B2",
+      "92cd9cb525f9d8b3db7a39fa8e3a551e492ec854d9382437c84386b1ccffb3c6",
+      962017.2046,
+      39.0596,
+      59.7468,
+      48.6568,
+      1958
+    ],
+    [
+      "CP47 SOURCE11 B1",
+      "379a04fc0f5e4e011dc0a47b8e88064d70b3b6e58a8715a184baf687462163e9",
+      1157.6914,
+      45.0591,
+      71.6694,
+      36.5805,
+      1448
+    ],
+    [
+      "CP47 SOURCE11 B2",
+      "a44a9ce2af903b62acb60d2184fd489cc939934130b6bcaa60b8616698d93188",
+      158.067,
+      38.1666,
+      64.2509,
+      19.9211,
+      264
+    ],
+    [
+      "CP48 SOURCE14 B1",
+      "f3a923724f178acf85e02bece4275b34de9751fa34be992f2ef4208b7261c5cb",
+      4582861.1182,
+      37.1261,
+      55.8978,
+      50.684,
+      1992
+    ],
+    [
+      "CP48 SOURCE14 B2",
+      "9f382e7a48590d67760df74a5f566aadccfe3cecf9c7c80f72cf3c3524842beb",
+      249.7515,
+      40.1634,
+      66.8506,
+      25.8957,
+      451
+    ],
+    [
+      "CP49 SOURCE14 EARLY250 B1",
+      "b5cc36ac851916c3445ead7b8c07adebf78806f9ed75562f67ec94d98b780bc2",
+      129308.4412,
+      36.4892,
+      45.9661,
+      48.5789,
+      1090
+    ],
+    [
+      "CP49 SOURCE14 EARLY250 B2",
+      "11da0a1488a36930c3ae9528dc48f4009d213851de572b557e8fa897d3db011a",
+      51718.579,
+      36.0752,
+      49.8012,
+      46.4003,
+      1149
+    ],
+    [
+      "CP50 ACCEL EARLY2500 B1",
+      "89661eac4fe18ef217c6ed5d24a5b49a4c5e796d16a2c7e00f88c1ca5b30b91b",
+      114074.222,
+      39.1016,
+      65.0097,
+      42.2765,
+      1572
+    ],
+    [
+      "CP50 ACCEL EARLY250 B1",
+      "ecb306a60465d6ac44daded61e337e4d569e27a0dce9542b5591921ed202b7ca",
+      3896.5486,
+      28.0929,
+      42.7227,
+      39.5377,
+      609
+    ],
+    [
+      "CP50 ACCEL EARLY250 B2",
+      "0fbd8572e3081d220b2b6d701152787abd9dd880fb3126bed5ccc58e59166b5e",
+      754.4352,
+      30.5319,
+      56.4025,
+      41.2058,
+      633
+    ],
+    [
+      "CP51 allocator B1",
+      "ed0b72d72a14b6c34eacbd364693f535b290244b23ccf9df08cd319fba92e3e0",
+      100423.6939,
+      36.9609,
+      48.7,
+      48.5789,
+      1024
+    ],
+    [
+      "CP51 allocator B2",
+      "464ef9fadee0fe5eb9da59da8de6f8040c02f64ed87ae8278aff1d64365165aa",
+      59888.6734,
+      36.3592,
+      51.629,
+      46.4003,
+      1086
+    ],
+    [
+      "CP52 margin only B1",
+      "0c678bf697186bcc1d79486c82d90e116ab2cfda152aa709057a6385709a1ec8",
+      4573769.9648,
+      37.1126,
+      55.9058,
+      44.5808,
+      1992
+    ],
+    [
+      "CP52 scale B1",
+      "2f4fd0494f8586c4a8d6dc51731865bff77f79438d51521f9fda80d3deaea81d",
+      2538141.3332,
+      39.2568,
+      59.8694,
+      45.1049,
+      1911
+    ],
+    [
+      "CP53 FAST10 B1",
+      "efb4ed1442ea690b74b9d9905e8ec697eb792db691fd11d6afb435e3cc67a84d",
+      123483.5762,
+      39.6705,
+      61.8188,
+      40.7144,
+      1497
+    ],
+    [
+      "CP54 idle alpha B1",
+      "cf93258a569cf3ac4f69e6e8cfa50fb614745a9895d53b1ad3e74a3841626ddd",
+      3875254.8031,
+      37.8701,
+      59.3736,
+      44.3495,
+      2215
+    ],
+    [
+      "CP55 bear seed B2",
+      "379a12f2d8337bcc6c838ff81d1688fc89c7fb098c424c24601495bca2ed2e7b",
+      226.5615,
+      40.2766,
+      75.4841,
+      31.4027,
+      816
+    ],
+    [
+      "CP57 SOURCE15 B1",
+      "712d2747c8b50ce66a826f9adf93575d5baf6cfedc58c4cd8f63b834e6a1f45c",
+      4810805.8019,
+      42.6574,
+      54.3956,
+      44.2169,
+      1923
+    ],
+    [
+      "CP57 SOURCE15 B2",
+      "aef1fce28030635f15381796ae27cf4e4905bcddd9cc78fa6cc67b641093efdd",
+      876923.8752,
+      39.248,
+      59.4408,
+      44.0997,
+      1956
+    ],
+    [
+      "CP57 RAW44 B1",
+      "bd9c4aac06856a40b986c5cf34c12f2ebb1c421df6a83d0243d974e90f72b6bb",
+      261.5995,
+      45.0675,
+      70.1694,
+      30.5925,
+      395
+    ],
+    [
+      "CP57 RAW44 B2",
+      "b24bec347daca66ea6fa8fbcdf904243ad727813c9e2c40f3aceac2bc34ba086",
+      245.2475,
+      45.2242,
+      68.1271,
+      23.7624,
+      340
+    ]
+  ],
+  "period_months": 179,
+  "frequency_gate": 15,
+  "older_checkpoint_refs": [
+    "CP17_UNCAPPED40_PAIRED_TERMINAL.json",
+    "CP33C_FULL_STATIC08_MARGIN40_PAIRED_TERMINAL_20261203.json",
+    "CP33A_FRESH_V4_B1_TERMINAL_20261202.json",
+    "CP33A_FRESH_V4_B2_TERMINAL_20261202.json",
+    "CP40_FAST10_PROSPECTIVE_ADAPTIVE_RESUME_LOCK_20261203.json"
+  ],
+  "limits": "Six duplicate raw aliases removed; five archive audit entries missing local same-folder raw receipt. Corresponding prior controls exist, not new unique runs. All balances are research synthetic M1, not broker certification."
+}
