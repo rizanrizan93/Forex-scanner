@@ -1,0 +1,53 @@
+{
+  "status": "CP54_IDLE_ALPHA_B1_COMPLETE_REJECT",
+  "parent": "958540158f9bf4ab9c120e53750f179765baabc6",
+  "prereg": "b8c5f34a05a62ed04306a7102b3644e6f29e46cd",
+  "actual": {
+    "full_native_terminals": 1,
+    "exit_code": 0,
+    "mc_paths": 16000,
+    "canonical_hashes_verified": true,
+    "profile_sha256": "be130efb5080ccd1229193e90df32c59eb04080c01cd83711dacbedbb8d6883c"
+  },
+  "B1": {
+    "balance": 3875254.803112851,
+    "dd": 37.870077721144156,
+    "mc_p95": 59.373622323866684,
+    "margin": 44.34947357409853,
+    "pf": 1.6776174741431886,
+    "baskets": 2215,
+    "growth_baskets": 1596,
+    "addon": {
+      "baskets": 250,
+      "pnl": -288853.0608000466,
+      "win": 50,
+      "loss": 200,
+      "requests": 408,
+      "postfill_closes": 39
+    },
+    "handoff": "2015-04-30T15:00:00Z",
+    "handoff_balance": 2572.3354999995763,
+    "raw_sha256": "cf93258a569cf3ac4f69e6e8cfa50fb614745a9895d53b1ad3e74a3841626ddd",
+    "gate_sha256": "81509b1d3fe0284cd66282602d94ea3aefaac079f06a3a2358045a6db6667ef9",
+    "ledger_residual": -3.073364496231079e-8,
+    "annual": [
+      331.4414999999931,
+      827.3654999998937,
+      1309.4299999996304,
+      1887.3563947363066,
+      1765.9582631573685,
+      1790.5708157889865,
+      1828.5023578943178,
+      3322.9082939017794,
+      11769.793135191125,
+      37016.54404867115,
+      99245.69698338471,
+      217717.9422704157,
+      683289.5547477708,
+      1821318.0824358356,
+      3875254.803112851
+    ]
+  },
+  "pre_handoff_monthly_balance_request_exact": 40,
+  "decision": "Reject profit regression versus CP52 MARGIN_ONLY; no B2 due unchanged seed and B1 regression; no fully prospective/OOS or native physical-prefix claim. CP55 separate bearish Seed candidate running serial after failed low heap parallel attempt. No LIVE/frozen/main/VPS changes."
+}
