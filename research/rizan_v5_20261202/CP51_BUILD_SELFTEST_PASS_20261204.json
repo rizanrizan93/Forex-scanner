@@ -1,0 +1,17 @@
+{
+  "status": "CP51_BUILD_AND_SELFTEST_PASS",
+  "parent": "efd2d64ed51c4ed6d68463bb09abf236d29fe74d",
+  "prereg": "eb66b7d255b251c11cf2d088f36c371ac25789b7",
+  "build": {
+    "run_id": 47280354490,
+    "job_id": 144864173769,
+    "artifact_id": 15814309995,
+    "sha256": "0c67395f39ea526b63275f0f82e1d4afcc3b95fa65958d6b4ec6a3343311836e",
+    "all_manifest_hashes_verified": true,
+    "ci_conclusion": "success",
+    "local_selftest": "PASS CP51 settled-evidence allocator strict maturity, independence, cold-start, bounds, negative-edge"
+  },
+  "runner_sha256": "412f95ed6960853f64725987aa74ae6556b80e4f1f5b36424cc9702e8cd119a2",
+  "status_financial": "not yet terminal, no financial claim",
+  "protected": "no LIVE, main, frozen, VPS changes"
+}
