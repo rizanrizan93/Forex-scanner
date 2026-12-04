@@ -1,0 +1,30 @@
+{
+  "status": "CP54_SOURCE_AND_PHYSICAL_PREFIX_PASS",
+  "parent": "b8c5f34a05a62ed04306a7102b3644e6f29e46cd",
+  "actual": {
+    "canonical_feed_hashes_exact": true,
+    "runtime52_manifest_exact": true,
+    "raw_rows": 9290,
+    "eligible_rows": 830,
+    "winners": 826,
+    "prefix_winners": 442,
+    "physical_prefix_selector_exact": true,
+    "source14_raw_inherited": 8887,
+    "new_bear_rows": 403
+  },
+  "source_audit_sha256": "94e2828902f2604af3af9e88d79286e8e3cdc1277925622021199fe5a5949d2d",
+  "builder_sha256": "ecfa9f6dcad6d2a6999df62c5e26e3040cc42dd9a9d6dbdfaa9bd62d54245879",
+  "runner_sha256": "4d3ddb781e5c52980ba141f11c98495e2dcce8f4f13091886755375d75257777",
+  "profile_sha256": "be130efb5080ccd1229193e90df32c59eb04080c01cd83711dacbedbb8d6883c",
+  "addon_tapes": {
+    "EUR": {
+      "rows": 464,
+      "sha256": "b87974d17b4549f8f88d6bb0ac17b54399ca90044ecdf201fefb4a8f157c030c"
+    },
+    "XAU": {
+      "rows": 362,
+      "sha256": "a822bd8231f8d4dd45ee1a625674433a8f9e468b4bf5958a8190298bd540842a"
+    }
+  },
+  "limitations": "CP48 source14 raw prefix inherited, not regenerated again; new bear formulas and paired shadow selector tested against physically separate EUR/XAU files before2019. Fixed historically informed family library; no independent OOS or native prefix result yet. No financial result claimed in this source checkpoint. No changes to main/frozen/VPS/LIVE."
+}
