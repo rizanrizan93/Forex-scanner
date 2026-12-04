@@ -1,0 +1,14 @@
+{
+  "status": "V7_CP03_SEED_RECOVERY_GUARD_PREREG",
+  "parent": "76ea7ef64307a6e61e26df5205f9246000578d2c",
+  "observed_prior": "UCB10 both costs profitable and improved versus unmask, but MC p95 61.48/63.65 and no independent OOS",
+  "hypothesis": "Existing discontinuous guard .38 trigger/.2 factor may enter deep DD then starve recovery. Test earlier milder guard .30/.5 on same UCB10 fixed family tape; no increase in initial risk tier, no risk limit relaxation. At DD>=.38 new guard .5 is greater than old .2, explicitly a different research setting, not a claim of always lower risk.",
+  "arm": {
+    "id": "UCB10_REC30",
+    "base": 40702,
+    "GuardStart": 0.3,
+    "GuardFactor": 0.5
+  },
+  "same": "Same source tape SHA, same continuous $100 2012–2018, native prefix runtime, same min lot, nominal seed cap .06, unchanged hard authority/margin, both costs, same common MC. No extra future observations, no mask. No full candidate promotion until entire validation.",
+  "decision": "Evaluate paired and reject if fails numerical gates; no optimization after seeing result under same arm name. Research on reused period; no independent OOS."
+}
