@@ -1,0 +1,34 @@
+{
+  "status": "CP53_FAST10_SOURCE14_TERMINAL_REJECT",
+  "parent": "063d639728181cf9238bc214a658c23f059bc029",
+  "prereg": "3c885c537db83fc7ce2eb18658d3afd4c4bd604d",
+  "build": "b4a785f58034c00f328786cf11f1630e37006f5e",
+  "runtime_sha256": "7a0477a11857787138d2e6cec0a21d0a984b2dfb83718a1d74629a56662f84a7",
+  "actual": {
+    "native_terminal": 1,
+    "exit_code": 0,
+    "mc_paths": 16000,
+    "exact_source14_compatibility_log_pass": true,
+    "all_local_replays_terminal": true
+  },
+  "B1": {
+    "balance": 123483.57615920228,
+    "dd": 39.67053573141916,
+    "margin": 40.71438843654821,
+    "mc": 61.81879307013022,
+    "pf": 1.6953690735685818,
+    "baskets": 1497,
+    "growth_baskets": 878,
+    "raw_sha256": "efb4ed1442ea690b74b9d9905e8ec697eb792db691fd11d6afb435e3cc67a84d",
+    "gate_sha256": "16217f1810be7177660524ed376bfd7b6b13986237a196b628fa10cf7d9df3a8",
+    "ledger_residual": -1.0040821507573128e-9
+  },
+  "archive": {
+    "name": "RIZAN_CP53_FAST10_SOURCE14_EVIDENCE_20261204.zip",
+    "bytes": 3672416,
+    "sha256": "9cda0eab0eb0ef65845e21a71b2d3614a063c0123467d03ca81b7e1a37229b83",
+    "entries": 18,
+    "summary_sha256": "47306138dc48eff0d712a5c77433329afc8724bf1caeecd996ffb3791974283c"
+  },
+  "decision": "FAST10 original selective cap policy loses versus CP52 margin-only and MC fails. No B2 run because B1 already fails. Preserve CP52 margin-only B1 $4.574m, CP49/51 paired risk-qualified diagnostics, and immutable benchmark. Next focus new entry/exit alpha and efficient authoritative preflight; no repeated static cap grid. No new fully prospective validation, independent OOS, broker certification or LIVE deployment. Target $10B unmet."
+}
