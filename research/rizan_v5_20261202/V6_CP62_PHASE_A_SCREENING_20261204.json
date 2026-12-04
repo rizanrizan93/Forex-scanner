@@ -1,0 +1,77 @@
+{
+  "status": "CP62_REJECTED_BOTH_TIMEFRAMES",
+  "parent": "bc9308b61246b31b82f2506818d0f13a4e38af2e",
+  "classification": "Executed historical M1 screening, serial shared-wallet approximation only; not C# replay, no independent OOS, no MC or broker certification.",
+  "source_archive": {
+    "name": "RIZAN_REPLAY_SETTLEMENT_2016_2026_20261017.zip",
+    "sha256": "8aede88d0be49ac8f134ad983d00ae67313fca35edd676f903b7d6b6016a3ecb",
+    "phase_a_rows": {
+      "EUR": 2659628,
+      "XAU": 2531534
+    },
+    "period": "2012–2018 plus warmup",
+    "canonical_CP41_not_restored": true
+  },
+  "actual": {
+    "distinct_paired_configurations": 128,
+    "paired_shadow_records": 197836,
+    "cost_evaluations": 395672,
+    "serial_wallet_cases": 24,
+    "positive_stress_shadow_configs": 0,
+    "profitable_wallet_cases": 0,
+    "censored_pairs": 0,
+    "runtime_seconds_final_runs": 40.56198072433472
+  },
+  "m15": {
+    "signals": 34083,
+    "shadow_pairs": 136332,
+    "best_stress_mean_R": -0.20170825644711127,
+    "best_normal_wallet": 65.2697500000007,
+    "best_stress_wallet": 55.39242500000902,
+    "best_paired_min_wallet": 55.39242500000902
+  },
+  "h1": {
+    "signals": 15376,
+    "shadow_pairs": 61504,
+    "best_stress_mean_R": -0.07718132513638516,
+    "best_normal_wallet": 89.31624999999434,
+    "best_stress_wallet": 74.49527500001774,
+    "best_paired_min_wallet": 74.49527500001774,
+    "best_paired_case": {
+      "risk": 0.05,
+      "normal": 79.4372749999846,
+      "stress": 74.49527500001774,
+      "normal_halt": true,
+      "stress_halt": true
+    },
+    "risk_02_case": {
+      "normal": 89.31624999999434,
+      "stress": 71.22382500000839,
+      "normal_min_volume_denials": 571,
+      "stress_min_volume_denials": 625
+    }
+  },
+  "evidence": {
+    "name": "RIZAN_V6_CP62_PHASE_A_SCREENING.zip",
+    "sha256": "d9929f82161b2eceb084f0b711f8d685b61a212224fddf05d14fd792bcbca396",
+    "bytes": 16248,
+    "contents": "Executed M15 and H1 scripts, receipts, logs, per-file SHA256 manifest. Archive delivered in chat separately, not pushed to GitHub.",
+    "scripts": {
+      "m15": "48f4248f48b7d0b055f1d88b73f41583c22ca517614fd895b0e682fe7af5ffb1",
+      "h1": "77fc7de8cbabf1cbef5702f08cfa69981ba0bc7d34f9d079d88fb9b30683762b"
+    },
+    "receipts": {
+      "m15": "f8280d66e3c9f7bd30a91911757d93a4a55b753768705004b8c1739eace98ab4",
+      "h1": "05d06ae8ec229cf10926414d282a990fd9037cbee07fd9f998f74857b48304b7"
+    }
+  },
+  "limitations": [
+    "One basket at a time is screening-only, not final portfolio constraint. Adverse excursion proxy is not floating-equity drawdown; entry margin only, not actual max margin.",
+    "EUR spread fixed 1 pip proxy, XAU spread archive; no broker capacity or exact cost parity, no swap model; possible overnight gap exposure.",
+    "Matured shadow samples overlap, not independent; no physical prefix test performed; no BTC.",
+    "Two initial compile failures and one JSON serialization failure fixed before recorded successful runs; duplicate executions excluded from counts.",
+    "Full source and raw screening receipts in separate chat archive; only summary and hashes pushed."
+  ],
+  "decision": "Reject both timeframes. Do not scale risk to overcome negative expectancy. Longer H1 horizon reduced observed negative stress expectancy relative to M15; not a valid profitable edge. Prioritize recovering proven legacy seed families and prospective affordable risk-normalized entry selection; restore canonical CP41 and native runtime for final integration. All hard constraints unchanged, no main/frozen/LIVE/VPS changes.",
+  "reproduction": "Extract CP62 chat archive; verify SHA256.json; python screen.py <original archive> receipt.json; python screen_h1.py <original archive> receipt_h1.json. Requires pandas, numpy, numba. Runtime not deterministic, economics should match."
+}
