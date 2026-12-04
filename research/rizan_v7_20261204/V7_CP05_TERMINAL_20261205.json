@@ -1,0 +1,1462 @@
+{
+  "status": "V7_CP05_TERMINAL_RESEARCH_REJECTED_NO_PROMOTION",
+  "initial_head": "113d22366e30f0fa100434556a2847c64b7e4414",
+  "parent_v4": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "source_commit": "616a295e0464ad6d06b9cfa657fd81ea58e33772",
+  "source_bundle_commit": "3cef7deaf238be991f8b09230f71b79e1c112dfd",
+  "cutoff": "2026-11-13T03:00:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "native_terminal_replays": 12,
+  "native_performance_replays": 11,
+  "native_prefix_replays": 1,
+  "native_full_period_replays": 3,
+  "failed_native_attempts": 2,
+  "mc_sampled_equity_paths": 176000,
+  "shadow_evaluation_attempts": 23982,
+  "source_prefix_evaluation_attempts": 8544,
+  "raw_legacy_signals": 3997,
+  "selected_per_arm": 2957,
+  "alternative_selected": 250,
+  "canonical_rows": 14943348,
+  "canonical_manifest": {
+    "canonical/xau_2012_2026.csv": {
+      "bytes": 407682982,
+      "sha256": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7"
+    },
+    "canonical/eur_2012_2026.csv": {
+      "bytes": 318406782,
+      "sha256": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5"
+    },
+    "canonical/BTCUSD_M1.csv": {
+      "bytes": 245702202,
+      "sha256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    },
+    "recovered_profile/RUN_COMMAND.txt": {
+      "bytes": 634,
+      "sha256": "ee50f4820ee3149b7a895d08e5e0197346d12d418d17b06c23963afceb50d3c0"
+    },
+    "recovered_profile/native.log": {
+      "bytes": 14664,
+      "sha256": "e63ca6b6f48ddf29773b2f9db8e78693bb1d5a3f6d46d93e3dfa1565426d645b"
+    },
+    "recovered_profile/profile.json": {
+      "bytes": 6094,
+      "sha256": "ac27519ab24e19c303c2c7ffd17a1e66de310852e83e1d7e292d120ab9c00a0f"
+    },
+    "recovered_profile/progress.json": {
+      "bytes": 18747,
+      "sha256": "35ab8b12da94a1334e853432db9428285076d761233710a5b799de2bc1eb975e"
+    },
+    "recovered_profile/V4_FROZEN_PROFILE.json": {
+      "bytes": 6096,
+      "sha256": "a423771dbf12cec790c864a9e41a66a7636388ec6eed79b09486ba28a4283748"
+    },
+    "recovered_profile/seed/gate_D1_756.txt": {
+      "bytes": 7335,
+      "sha256": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+    },
+    "recovered_profile/seed/base10512_symbol0.bin": {
+      "bytes": 156480,
+      "sha256": "4afa823b6d468025bb4354d77a42956f45cafc4491067580b6762e5c2f389688"
+    },
+    "recovered_profile/seed/base10512_symbol1.bin": {
+      "bytes": 84960,
+      "sha256": "a4841e5758b729962539dd466b0ead9af6c9761f7fb160834496e536f16997ac"
+    }
+  },
+  "new_canonical_archive": {
+    "name": "RIZAN_V7_CP05_CANONICAL_RESTORED_20261205.tar.zst",
+    "bytes": 183754948,
+    "sha256": "b6046c0e202ba216dd0846fa45e6b11f2441f32072137c9305c6d2f523b837b5",
+    "original_archive_byte_parity": false,
+    "all_three_price_file_byte_parity": true
+  },
+  "runtime_archives": {
+    "V7_RUNTIME.zip": "b466bd9769205f069b058235a9bcb4d29e0b762e0ca20398a1baa67154e8d99e",
+    "CP33_PHYSICAL_RUNTIME.zip": "d3fb9fff95669bf2f5747bb98594bd52fdfb486c28a1099da0525bc8c7f933ec",
+    "V7_LEGACY_SOURCE.zip": "4c8b93e801894bc256a8b0d2cc0a77cb9c5f01c6a5f1262e9b2e7591f8976fe5"
+  },
+  "profile_hashes": {
+    "paired_profiles.json": "9c5569302c7d94af508818d999bc9cb65053f8d10a8795061098ad828c8ab17d",
+    "integrated_profile.json": "e6f705e105dbe9c229a01361a4cc021697efe8aae77e16ffbe16760cb320ebd4",
+    "equity_handoff_profile.json": "7b154de074544468fde9a92016c83be83954bcd07b1ef25061e02b43a13cc112",
+    "prefix2015_profile.json": "b2eb047d69901409a7d34b9813f3bf299d0bcdae26987bf2123d10fa5ff5f15e"
+  },
+  "results": {
+    "full_b1/CP05_UCB_STATIC08_CONTINUOUS_B_cost1.json.gz": {
+      "name": "CP05_UCB_STATIC08_CONTINUOUS_B",
+      "cost": 1,
+      "cutoff": "2026-11-13T03:00:00Z",
+      "balance": 17381.709999986102,
+      "dd": 45.26303531141463,
+      "mc_p95": 68.75695318742284,
+      "mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 67.88578221571696,
+          "median": 49.33293926078417,
+          "p99": 76.45244165852947
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 68.75695318742284,
+          "median": 50.10644560791843,
+          "p99": 77.03827648561126
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 67.35207771290479,
+          "median": 49.1455831984522,
+          "p99": 75.47848020611345
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 64.63299181459098,
+          "median": 47.57752267048785,
+          "p99": 72.81323351510353
+        }
+      },
+      "margin": 40.156560117244474,
+      "baskets": 1423,
+      "baskets_month": 7.949720670391062,
+      "PF": 1.0959528920581771,
+      "unaffordable": 146,
+      "postfill_closes": 3,
+      "asset_pnl": {
+        "XAUUSD": 1437.611000009062,
+        "EURUSD": 15844.098999976994
+      },
+      "origins": {
+        "SEED": 1423
+      },
+      "annual": {
+        "2012": 196.315499999989,
+        "2013": 813.4854999999116,
+        "2014": 4640.797499999557,
+        "2015": 15645.870499997498,
+        "2016": 24024.39999999222,
+        "2017": 21647.80949998896,
+        "2018": 17381.709999986102,
+        "2019": 17381.709999986102,
+        "2020": 17381.709999986102,
+        "2021": 17381.709999986102,
+        "2022": 17381.709999986102,
+        "2023": 17381.709999986102,
+        "2024": 17381.709999986102,
+        "2025": 17381.709999986102,
+        "2026": 17381.709999986102
+      },
+      "milestones": {
+        "125": {
+          "At": "2012-04-03T18:14:40Z",
+          "Balance": 126.59049999999823,
+          "Equity": 126.59049999999823,
+          "MaxFloatingDDPct": 24.645964936487086
+        },
+        "250": {
+          "At": "2013-05-22T14:10:31Z",
+          "Balance": 258.99699999997716,
+          "Equity": 258.99699999997716,
+          "MaxFloatingDDPct": 28.23065206243039
+        },
+        "500": {
+          "At": "2013-09-24T14:30:00Z",
+          "Balance": 539.0129999999654,
+          "Equity": 539.0129999999654,
+          "MaxFloatingDDPct": 28.23065206243039
+        },
+        "1000": {
+          "At": "2014-03-26T15:51:02Z",
+          "Balance": 1067.2224999998266,
+          "Equity": 1067.2224999998266,
+          "MaxFloatingDDPct": 28.23065206243039
+        },
+        "10000": {
+          "At": "2015-04-22T19:06:00Z",
+          "Balance": 11855.193999999468,
+          "Equity": 11855.193999999468,
+          "MaxFloatingDDPct": 30.879153105080725
+        }
+      },
+      "max_dd_recovery_days": null,
+      "longest_underwater_days": 3877.9900462962964,
+      "unrecovered": true,
+      "sampled_points": 7130,
+      "receipt_sha256": "a54b2f79030df8fcab1248e1ecc55f5f1a98bba5e0ee33a46d6120cea9793801",
+      "classification": "M1 synthetic native replay; sampled-equity block bootstrap, not market-path MC; no prospective family membership certification",
+      "risk_authority": true,
+      "growth_baskets": 0,
+      "growth_baskets_month": 0,
+      "graduation_utc": "2019-06-21T04:00:00Z",
+      "graduation_balance": 17381.709999986102
+    },
+    "b2/CP05_UCB_ORIGINAL_GUARD_B_cost2.json.gz": {
+      "name": "CP05_UCB_ORIGINAL_GUARD_B",
+      "cost": 2,
+      "cutoff": "2018-12-31T21:59:00Z",
+      "balance": 46222.89800007858,
+      "dd": 60.19097710992857,
+      "mc_p95": 74.06373665355476,
+      "mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 73.71385875664895,
+          "median": 55.317593287764524,
+          "p99": 80.97737219255457
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 74.06373665355476,
+          "median": 55.28791699706697,
+          "p99": 81.31327802827376
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 70.33893461027995,
+          "median": 53.02506575557862,
+          "p99": 77.80815984590637
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 68.46527809860946,
+          "median": 50.84083083743931,
+          "p99": 75.4261391602066
+        }
+      },
+      "margin": 36.324194494931284,
+      "baskets": 1527,
+      "baskets_month": 18.178571428571427,
+      "PF": 1.0844947529785163,
+      "unaffordable": 103,
+      "postfill_closes": 9,
+      "asset_pnl": {
+        "XAUUSD": 7289.265000039749,
+        "EURUSD": 38833.6330000386
+      },
+      "origins": {
+        "SEED": 1527
+      },
+      "annual": {
+        "2012": 561.1785000000862,
+        "2013": 2272.409000000675,
+        "2014": 12030.225000002456,
+        "2015": 59037.33300002328,
+        "2016": 61721.77350005432,
+        "2017": 57059.258500065705,
+        "2018": 46222.89800007858
+      },
+      "milestones": {
+        "125": {
+          "At": "2012-05-29T17:29:29Z",
+          "Balance": 132.81600000000725,
+          "Equity": 132.81600000000725,
+          "MaxFloatingDDPct": 33.05292938818453
+        },
+        "250": {
+          "At": "2012-08-21T13:32:15Z",
+          "Balance": 262.3180000000283,
+          "Equity": 262.3180000000283,
+          "MaxFloatingDDPct": 33.05292938818453
+        },
+        "500": {
+          "At": "2012-12-20T13:52:14Z",
+          "Balance": 553.6645000000804,
+          "Equity": 553.6645000000804,
+          "MaxFloatingDDPct": 33.05292938818453
+        },
+        "1000": {
+          "At": "2013-07-05T13:41:36Z",
+          "Balance": 1103.014500000234,
+          "Equity": 1103.014500000234,
+          "MaxFloatingDDPct": 34.18851717067306
+        },
+        "10000": {
+          "At": "2014-12-19T20:00:00Z",
+          "Balance": 10147.903000002323,
+          "Equity": 10147.903000002323,
+          "MaxFloatingDDPct": 36.99351531653286
+        },
+        "100000": {
+          "At": "2016-03-18T16:15:00Z",
+          "Balance": 101441.75650003096,
+          "Equity": 101441.75650003096,
+          "MaxFloatingDDPct": 36.99351531653286
+        }
+      },
+      "max_dd_recovery_days": null,
+      "longest_underwater_days": 1005.0108796296296,
+      "unrecovered": true,
+      "sampled_points": 5941,
+      "receipt_sha256": "ac332d653d1f9aae62fa066b01904489b3402c94a9806aa15b4d660d26824460",
+      "classification": "M1 synthetic native replay; sampled-equity block bootstrap, not market-path MC; no prospective family membership certification",
+      "risk_authority": false,
+      "growth_baskets": 0,
+      "growth_baskets_month": null,
+      "graduation_utc": null,
+      "graduation_balance": 0
+    },
+    "b2/CP05_PAIRED_STOP_EFFICIENCY_B_cost2.json.gz": {
+      "name": "CP05_PAIRED_STOP_EFFICIENCY_B",
+      "cost": 2,
+      "cutoff": "2018-12-31T21:59:00Z",
+      "balance": 41206.30150006879,
+      "dd": 60.198876455091664,
+      "mc_p95": 74.55852812793154,
+      "mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 74.37895031172837,
+          "median": 56.208536171480915,
+          "p99": 82.64862725472527
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 74.55852812793154,
+          "median": 56.316523804479395,
+          "p99": 82.16527947081933
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 72.46788300519059,
+          "median": 54.67704738294955,
+          "p99": 79.77273028643371
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 70.79740574124504,
+          "median": 53.17858429741841,
+          "p99": 78.7304297194226
+        }
+      },
+      "margin": 48.43848189505864,
+      "baskets": 1536,
+      "baskets_month": 18.285714285714285,
+      "PF": 1.085130994367286,
+      "unaffordable": 103,
+      "postfill_closes": 7,
+      "asset_pnl": {
+        "XAUUSD": 13855.420500035312,
+        "EURUSD": 27250.881000033485
+      },
+      "origins": {
+        "SEED": 1536
+      },
+      "annual": {
+        "2012": 519.6130000000833,
+        "2013": 2285.162500000669,
+        "2014": 12433.394000002449,
+        "2015": 50319.37500002298,
+        "2016": 53885.387000048526,
+        "2017": 48661.722500058444,
+        "2018": 41206.30150006879
+      },
+      "milestones": {
+        "125": {
+          "At": "2012-05-29T17:29:29Z",
+          "Balance": 132.7515000000072,
+          "Equity": 132.7515000000072,
+          "MaxFloatingDDPct": 33.11375692561235
+        },
+        "250": {
+          "At": "2012-08-21T13:32:15Z",
+          "Balance": 263.3835000000269,
+          "Equity": 263.3835000000269,
+          "MaxFloatingDDPct": 33.11375692561235
+        },
+        "500": {
+          "At": "2012-12-20T13:52:14Z",
+          "Balance": 510.621000000078,
+          "Equity": 510.621000000078,
+          "MaxFloatingDDPct": 33.11375692561235
+        },
+        "1000": {
+          "At": "2013-07-05T13:41:36Z",
+          "Balance": 1098.1705000002244,
+          "Equity": 1098.1705000002244,
+          "MaxFloatingDDPct": 33.11375692561235
+        },
+        "10000": {
+          "At": "2014-12-19T20:00:00Z",
+          "Balance": 10489.15900000231,
+          "Equity": 10489.15900000231,
+          "MaxFloatingDDPct": 36.91996170226705
+        }
+      },
+      "max_dd_recovery_days": null,
+      "longest_underwater_days": 1005.0108796296296,
+      "unrecovered": true,
+      "sampled_points": 5874,
+      "receipt_sha256": "17bfbcc8ec6b36d5bc314df973bad8be5f6110adf02629fa639e93390631cd9b",
+      "classification": "M1 synthetic native replay; sampled-equity block bootstrap, not market-path MC; no prospective family membership certification",
+      "risk_authority": false,
+      "growth_baskets": 0,
+      "growth_baskets_month": null,
+      "graduation_utc": null,
+      "graduation_balance": 0
+    },
+    "equity_b1/CP05_UCB_STATIC08_EQUITY_HANDOFF_B_cost1.json.gz": {
+      "name": "CP05_UCB_STATIC08_EQUITY_HANDOFF_B",
+      "cost": 1,
+      "cutoff": "2026-11-13T03:00:00Z",
+      "balance": 15313.1164452552,
+      "dd": 40.74860277120823,
+      "mc_p95": 61.12495904665906,
+      "mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 61.12495904665906,
+          "median": 44.05958355515518,
+          "p99": 70.34953934461097
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 60.057639697338324,
+          "median": 43.540209884977145,
+          "p99": 67.78661262729305
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 58.152823970636504,
+          "median": 41.852372752673816,
+          "p99": 66.97503321128266
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 55.55173458413986,
+          "median": 40.32360894602034,
+          "p99": 62.70582739205528
+        }
+      },
+      "margin": 40.156560117244474,
+      "baskets": 916,
+      "baskets_month": 5.11731843575419,
+      "PF": 1.3693102554298062,
+      "unaffordable": 146,
+      "postfill_closes": 1,
+      "asset_pnl": {
+        "XAUUSD": 7961.936334211804,
+        "EURUSD": 2133.995973683136,
+        "BTCUSD": 5117.18413736061
+      },
+      "origins": {
+        "SEED": 547,
+        "GUARD47": 265,
+        "BTC_H4_BREAK40_ALL": 69,
+        "BTC_H4_BULL_COMPRESS32": 28,
+        "INCUMBENT": 7
+      },
+      "annual": {
+        "2012": 196.315499999989,
+        "2013": 813.4854999999116,
+        "2014": 4640.797499999557,
+        "2015": 4714.287605262731,
+        "2016": 6228.351447368226,
+        "2017": 5810.301473684385,
+        "2018": 5239.316410526846,
+        "2019": 5073.329046736952,
+        "2020": 6310.414227042387,
+        "2021": 7720.868646623143,
+        "2022": 10625.011921687059,
+        "2023": 11998.269438640715,
+        "2024": 11682.470761128583,
+        "2025": 11761.615855527745,
+        "2026": 15313.1164452552
+      },
+      "milestones": {
+        "125": {
+          "At": "2012-04-03T18:14:40Z",
+          "Balance": 126.59049999999823,
+          "Equity": 126.59049999999823,
+          "MaxFloatingDDPct": 24.645964936487086
+        },
+        "250": {
+          "At": "2013-05-22T14:10:31Z",
+          "Balance": 258.99699999997716,
+          "Equity": 258.99699999997716,
+          "MaxFloatingDDPct": 28.23065206243039
+        },
+        "500": {
+          "At": "2013-09-24T14:30:00Z",
+          "Balance": 539.0129999999654,
+          "Equity": 539.0129999999654,
+          "MaxFloatingDDPct": 28.23065206243039
+        },
+        "1000": {
+          "At": "2014-03-26T15:51:02Z",
+          "Balance": 1067.2224999998266,
+          "Equity": 1067.2224999998266,
+          "MaxFloatingDDPct": 28.23065206243039
+        },
+        "10000": {
+          "At": "2022-11-08T18:00:00Z",
+          "Balance": 10005.542171621795,
+          "Equity": 10005.542171621795,
+          "MaxFloatingDDPct": 40.74860277120823
+        }
+      },
+      "max_dd_recovery_days": 1623.8928472222221,
+      "longest_underwater_days": 1623.892835648148,
+      "unrecovered": true,
+      "sampled_points": 8769,
+      "receipt_sha256": "e2f1548d32b3ea03c8c51419e6a224133e010966fe2ae409d124487c81945ff8",
+      "classification": "M1 synthetic native replay; sampled-equity block bootstrap, not market-path MC; no prospective family membership certification",
+      "risk_authority": true,
+      "growth_baskets": 369,
+      "growth_baskets_month": 2.617021276595745,
+      "graduation_utc": "2015-03-06T16:50:29Z",
+      "graduation_balance": 5599.167499999528
+    },
+    "b1/CP05_PAIRED_STOP_EFFICIENCY_B_cost1.json.gz": {
+      "name": "CP05_PAIRED_STOP_EFFICIENCY_B",
+      "cost": 1,
+      "cutoff": "2018-12-31T21:59:00Z",
+      "balance": 476869.1349998808,
+      "dd": 38.523541401961005,
+      "mc_p95": 61.7662935781144,
+      "mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 60.995526221387145,
+          "median": 44.6574395178254,
+          "p99": 67.9318287659217
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 61.7662935781144,
+          "median": 45.32110834493358,
+          "p99": 68.97808504619421
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 58.038342839317195,
+          "median": 42.78721699454685,
+          "p99": 65.6490764545708
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 53.28882207667069,
+          "median": 40.33252017842399,
+          "p99": 58.841894170569276
+        }
+      },
+      "margin": 48.96950030525761,
+      "baskets": 1560,
+      "baskets_month": 18.571428571428573,
+      "PF": 1.2600463690619133,
+      "unaffordable": 94,
+      "postfill_closes": 5,
+      "asset_pnl": {
+        "XAUUSD": 185921.23800009215,
+        "EURUSD": 290847.8969997882
+      },
+      "origins": {
+        "SEED": 1560
+      },
+      "annual": {
+        "2012": 873.2929999999722,
+        "2013": 5433.931499999551,
+        "2014": 45642.87599999643,
+        "2015": 243091.18399997978,
+        "2016": 451413.35999994463,
+        "2017": 511203.0849999237,
+        "2018": 476869.1349998808
+      },
+      "milestones": {
+        "125": {
+          "At": "2012-05-29T17:29:29Z",
+          "Balance": 131.16749999999212,
+          "Equity": 131.16749999999212,
+          "MaxFloatingDDPct": 33.165099324014406
+        },
+        "250": {
+          "At": "2012-08-03T10:29:19Z",
+          "Balance": 287.33949999997947,
+          "Equity": 287.33949999997947,
+          "MaxFloatingDDPct": 33.165099324014406
+        },
+        "500": {
+          "At": "2012-11-19T20:00:00Z",
+          "Balance": 519.1939999999618,
+          "Equity": 519.1939999999618,
+          "MaxFloatingDDPct": 33.165099324014406
+        },
+        "1000": {
+          "At": "2013-02-11T18:00:00Z",
+          "Balance": 1094.869499999946,
+          "Equity": 1094.869499999946,
+          "MaxFloatingDDPct": 33.165099324014406
+        },
+        "10000": {
+          "At": "2014-05-30T17:00:00Z",
+          "Balance": 10224.195999998656,
+          "Equity": 10224.195999998656,
+          "MaxFloatingDDPct": 33.77154224466016
+        },
+        "100000": {
+          "At": "2015-04-21T14:45:33Z",
+          "Balance": 101542.07649999503,
+          "Equity": 101542.07649999503,
+          "MaxFloatingDDPct": 38.523541401961005
+        }
+      },
+      "max_dd_recovery_days": 44.08402777777778,
+      "longest_underwater_days": 228.12836805555557,
+      "unrecovered": true,
+      "sampled_points": 5953,
+      "receipt_sha256": "361c3a96bc1961fea6765f557295f5663f3070f46533c62ccdfce0839590c507",
+      "classification": "M1 synthetic native replay; sampled-equity block bootstrap, not market-path MC; no prospective family membership certification",
+      "risk_authority": false,
+      "growth_baskets": 0,
+      "growth_baskets_month": null,
+      "graduation_utc": null,
+      "graduation_balance": 0
+    },
+    "b1/CP05_UCB_ORIGINAL_GUARD_B_cost1.json.gz": {
+      "name": "CP05_UCB_ORIGINAL_GUARD_B",
+      "cost": 1,
+      "cutoff": "2018-12-31T21:59:00Z",
+      "balance": 491230.5484998836,
+      "dd": 38.51813529782046,
+      "mc_p95": 60.72260472374042,
+      "mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 59.539483614404645,
+          "median": 44.26380629404764,
+          "p99": 67.5948686433789
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 60.72260472374042,
+          "median": 44.33834316042659,
+          "p99": 68.62907977325403
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 57.41452850525353,
+          "median": 41.8457516076748,
+          "p99": 64.22471061705825
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 51.700433122819966,
+          "median": 39.061932734573396,
+          "p99": 58.04081356463112
+        }
+      },
+      "margin": 40.35374150718133,
+      "baskets": 1551,
+      "baskets_month": 18.464285714285715,
+      "PF": 1.2649600706999742,
+      "unaffordable": 94,
+      "postfill_closes": 5,
+      "asset_pnl": {
+        "XAUUSD": 198215.5265000909,
+        "EURUSD": 292915.0219997925
+      },
+      "origins": {
+        "SEED": 1551
+      },
+      "annual": {
+        "2012": 965.2049999999786,
+        "2013": 5750.148499999539,
+        "2014": 45273.6859999966,
+        "2015": 252921.10549997864,
+        "2016": 466802.5644999454,
+        "2017": 520258.74849992455,
+        "2018": 491230.5484998836
+      },
+      "milestones": {
+        "125": {
+          "At": "2012-05-29T17:29:29Z",
+          "Balance": 132.58399999999278,
+          "Equity": 132.58399999999278,
+          "MaxFloatingDDPct": 31.79815778935283
+        },
+        "250": {
+          "At": "2012-08-03T10:29:19Z",
+          "Balance": 291.01749999998333,
+          "Equity": 291.01749999998333,
+          "MaxFloatingDDPct": 31.79815778935283
+        },
+        "500": {
+          "At": "2012-11-19T20:00:00Z",
+          "Balance": 531.3349999999649,
+          "Equity": 531.3349999999649,
+          "MaxFloatingDDPct": 31.79815778935283
+        },
+        "1000": {
+          "At": "2013-01-03T10:07:34Z",
+          "Balance": 1048.0639999999787,
+          "Equity": 1048.0639999999787,
+          "MaxFloatingDDPct": 31.79815778935283
+        },
+        "10000": {
+          "At": "2014-05-30T17:00:00Z",
+          "Balance": 10244.478499998575,
+          "Equity": 10244.478499998575,
+          "MaxFloatingDDPct": 34.58287846815229
+        },
+        "100000": {
+          "At": "2015-04-21T15:13:31Z",
+          "Balance": 104056.18849999481,
+          "Equity": 104056.18849999481,
+          "MaxFloatingDDPct": 38.51813529782046
+        }
+      },
+      "max_dd_recovery_days": 44.08402777777778,
+      "longest_underwater_days": 228.12836805555557,
+      "unrecovered": true,
+      "sampled_points": 6037,
+      "receipt_sha256": "082fc6abffc59b4f9159b9c19995d1a7223317621d62a22e34643d2985f79cd9",
+      "classification": "M1 synthetic native replay; sampled-equity block bootstrap, not market-path MC; no prospective family membership certification",
+      "risk_authority": false,
+      "growth_baskets": 0,
+      "growth_baskets_month": null,
+      "graduation_utc": null,
+      "graduation_balance": 0
+    },
+    "authority_b2/CP05_UCB_ORIGINAL_GUARD_B_cost2.json.gz": {
+      "name": "CP05_UCB_ORIGINAL_GUARD_B",
+      "cost": 2,
+      "cutoff": "2018-12-31T21:59:00Z",
+      "balance": 4290.694000004615,
+      "dd": 45.02382043912516,
+      "mc_p95": 65.96020012078807,
+      "mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 65.8183017424718,
+          "median": 46.78350721112264,
+          "p99": 73.89622917739145
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 65.96020012078807,
+          "median": 47.26197964813893,
+          "p99": 73.17229336368901
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 65.11338763410279,
+          "median": 46.26410108357392,
+          "p99": 73.25144811603613
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 62.9241997885248,
+          "median": 45.43503253637134,
+          "p99": 71.45909787446482
+        }
+      },
+      "margin": 28.563284991980865,
+      "baskets": 1201,
+      "baskets_month": 14.297619047619047,
+      "PF": 1.1281467390054478,
+      "unaffordable": 200,
+      "postfill_closes": 2,
+      "asset_pnl": {
+        "XAUUSD": 1334.2300000023865,
+        "EURUSD": 2856.4640000022137
+      },
+      "origins": {
+        "SEED": 1201
+      },
+      "annual": {
+        "2012": 187.9490000000232,
+        "2013": 551.7520000001421,
+        "2014": 1620.6185000003754,
+        "2015": 4249.753500001757,
+        "2016": 5261.312500003579,
+        "2017": 4798.622000004463,
+        "2018": 4290.694000004615
+      },
+      "milestones": {
+        "125": {
+          "At": "2012-11-20T19:45:00Z",
+          "Balance": 136.63700000001452,
+          "Equity": 136.63700000001452,
+          "MaxFloatingDDPct": 28.303435131341338
+        },
+        "250": {
+          "At": "2013-06-18T14:00:00Z",
+          "Balance": 251.82550000005077,
+          "Equity": 251.82550000005077,
+          "MaxFloatingDDPct": 28.303435131341338
+        },
+        "500": {
+          "At": "2013-10-15T08:47:17Z",
+          "Balance": 547.884000000081,
+          "Equity": 547.884000000081,
+          "MaxFloatingDDPct": 28.303435131341338
+        },
+        "1000": {
+          "At": "2014-11-28T20:00:00Z",
+          "Balance": 1070.5525000003495,
+          "Equity": 1070.5525000003495,
+          "MaxFloatingDDPct": 33.050913840863586
+        }
+      },
+      "max_dd_recovery_days": null,
+      "longest_underwater_days": 1005.0109027777778,
+      "unrecovered": true,
+      "sampled_points": 4955,
+      "receipt_sha256": "b29ce7e31f374024af8aab442d5d1a4b2e83d45bf88931ddf5f8f8acb9693465",
+      "risk_authority": true,
+      "classification": "M1 synthetic native replay; sampled-equity block bootstrap, not market-path MC; no prospective family membership certification",
+      "growth_baskets": 0,
+      "growth_baskets_month": null,
+      "graduation_utc": null,
+      "graduation_balance": 0
+    },
+    "authority_b1/CP05_UCB_ORIGINAL_GUARD_B_cost1.json.gz": {
+      "name": "CP05_UCB_ORIGINAL_GUARD_B",
+      "cost": 1,
+      "cutoff": "2018-12-31T21:59:00Z",
+      "balance": 17381.709999986102,
+      "dd": 45.26303531141463,
+      "mc_p95": 68.3903271040988,
+      "mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 67.2285851279045,
+          "median": 49.070117211754756,
+          "p99": 74.3301051407993
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 68.3903271040988,
+          "median": 49.88829118444217,
+          "p99": 76.18610628612825
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 67.02866430328925,
+          "median": 49.003543280405395,
+          "p99": 74.50222631196044
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 63.528783121601776,
+          "median": 46.987325611153736,
+          "p99": 71.13850453013391
+        }
+      },
+      "margin": 40.156560117244474,
+      "baskets": 1423,
+      "baskets_month": 16.94047619047619,
+      "PF": 1.0959528920581771,
+      "unaffordable": 146,
+      "postfill_closes": 3,
+      "asset_pnl": {
+        "XAUUSD": 1437.611000009062,
+        "EURUSD": 15844.098999976994
+      },
+      "origins": {
+        "SEED": 1423
+      },
+      "annual": {
+        "2012": 196.315499999989,
+        "2013": 813.4854999999116,
+        "2014": 4640.797499999557,
+        "2015": 15645.870499997498,
+        "2016": 24024.39999999222,
+        "2017": 21647.80949998896,
+        "2018": 17381.709999986102
+      },
+      "milestones": {
+        "125": {
+          "At": "2012-04-03T18:14:40Z",
+          "Balance": 126.59049999999823,
+          "Equity": 126.59049999999823,
+          "MaxFloatingDDPct": 24.645964936487086
+        },
+        "250": {
+          "At": "2013-05-22T14:10:31Z",
+          "Balance": 258.99699999997716,
+          "Equity": 258.99699999997716,
+          "MaxFloatingDDPct": 28.23065206243039
+        },
+        "500": {
+          "At": "2013-09-24T14:30:00Z",
+          "Balance": 539.0129999999654,
+          "Equity": 539.0129999999654,
+          "MaxFloatingDDPct": 28.23065206243039
+        },
+        "1000": {
+          "At": "2014-03-26T15:51:02Z",
+          "Balance": 1067.2224999998266,
+          "Equity": 1067.2224999998266,
+          "MaxFloatingDDPct": 28.23065206243039
+        },
+        "10000": {
+          "At": "2015-04-22T19:06:00Z",
+          "Balance": 11855.193999999468,
+          "Equity": 11855.193999999468,
+          "MaxFloatingDDPct": 30.879153105080725
+        }
+      },
+      "max_dd_recovery_days": null,
+      "longest_underwater_days": 1005.0109027777778,
+      "unrecovered": true,
+      "sampled_points": 5604,
+      "receipt_sha256": "e2f1aac238cc31b4fcbbd2306e9f432463e15ba8b76f6de5b0bc358ee17ce501",
+      "risk_authority": true,
+      "classification": "M1 synthetic native replay; sampled-equity block bootstrap, not market-path MC; no prospective family membership certification",
+      "growth_baskets": 0,
+      "growth_baskets_month": null,
+      "graduation_utc": null,
+      "graduation_balance": 0
+    },
+    "authority_b2/CP05_PAIRED_STOP_EFFICIENCY_B_cost2.json.gz": {
+      "name": "CP05_PAIRED_STOP_EFFICIENCY_B",
+      "cost": 2,
+      "cutoff": "2018-12-31T21:59:00Z",
+      "balance": 1644.5215000017147,
+      "dd": 45.116985728725375,
+      "mc_p95": 69.19190871733751,
+      "mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 68.03499795210114,
+          "median": 48.05223447462966,
+          "p99": 76.77458983236231
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 69.19190871733751,
+          "median": 48.53577599635069,
+          "p99": 77.7534468837359
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 67.97430557953034,
+          "median": 48.21012513963588,
+          "p99": 76.17142975472686
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 65.85382367944972,
+          "median": 46.90695320760791,
+          "p99": 74.30505842220029
+        }
+      },
+      "margin": 46.70386945878765,
+      "baskets": 1105,
+      "baskets_month": 13.154761904761905,
+      "PF": 1.1251844662060635,
+      "unaffordable": 284,
+      "postfill_closes": 1,
+      "asset_pnl": {
+        "XAUUSD": 191.2595000009132,
+        "EURUSD": 1353.2620000008053
+      },
+      "origins": {
+        "SEED": 1105
+      },
+      "annual": {
+        "2012": 108.32400000001746,
+        "2013": 243.29550000005696,
+        "2014": 924.4320000001929,
+        "2015": 1621.8545000007064,
+        "2016": 2027.8945000013337,
+        "2017": 1838.0540000016663,
+        "2018": 1644.5215000017147
+      },
+      "milestones": {
+        "125": {
+          "At": "2013-05-22T14:10:33Z",
+          "Balance": 147.06500000002254,
+          "Equity": 147.06500000002254,
+          "MaxFloatingDDPct": 29.955262995347937
+        },
+        "250": {
+          "At": "2013-10-24T17:00:00Z",
+          "Balance": 250.85850000003572,
+          "Equity": 250.85850000003572,
+          "MaxFloatingDDPct": 29.955262995347937
+        },
+        "500": {
+          "At": "2014-10-29T19:32:38Z",
+          "Balance": 513.7285000001519,
+          "Equity": 513.7285000001519,
+          "MaxFloatingDDPct": 29.955262995347937
+        },
+        "1000": {
+          "At": "2015-04-21T14:45:36Z",
+          "Balance": 1077.2620000002769,
+          "Equity": 1077.2620000002769,
+          "MaxFloatingDDPct": 31.874402479880377
+        }
+      },
+      "max_dd_recovery_days": null,
+      "longest_underwater_days": 1005.0109027777778,
+      "unrecovered": true,
+      "sampled_points": 4506,
+      "receipt_sha256": "b208a8b7d28d6d5426e0f8f54ebc43b200686edc5a553c6abcee7a0747a93e68",
+      "risk_authority": true,
+      "classification": "M1 synthetic native replay; sampled-equity block bootstrap, not market-path MC; no prospective family membership certification",
+      "growth_baskets": 0,
+      "growth_baskets_month": null,
+      "graduation_utc": null,
+      "graduation_balance": 0
+    },
+    "equity_b2/CP05_UCB_STATIC08_EQUITY_HANDOFF_B_cost2.json.gz": {
+      "name": "CP05_UCB_STATIC08_EQUITY_HANDOFF_B",
+      "cost": 2,
+      "cutoff": "2026-11-13T03:00:00Z",
+      "balance": 9787.0178186589,
+      "dd": 33.050913840863586,
+      "mc_p95": 61.9113962064725,
+      "mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 60.825648911343364,
+          "median": 43.40419205902731,
+          "p99": 68.22586068385135
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 61.9113962064725,
+          "median": 44.02965746531871,
+          "p99": 71.27478548373303
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 60.50312151442964,
+          "median": 43.30229367408619,
+          "p99": 69.51789086636626
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 57.620026932586896,
+          "median": 41.241692826543726,
+          "p99": 64.90346940204687
+        }
+      },
+      "margin": 31.20821122911476,
+      "baskets": 920,
+      "baskets_month": 5.139664804469274,
+      "PF": 1.3332557688974256,
+      "unaffordable": 200,
+      "postfill_closes": 0,
+      "asset_pnl": {
+        "XAUUSD": 4546.112510528171,
+        "EURUSD": 1778.2138684214358,
+        "BTCUSD": 3362.6914397091023
+      },
+      "origins": {
+        "SEED": 553,
+        "GUARD47": 240,
+        "BTC_H4_BULL_COMPRESS32": 33,
+        "BTC_H4_BREAK40_ALL": 76,
+        "INCUMBENT": 18
+      },
+      "annual": {
+        "2012": 187.9490000000232,
+        "2013": 551.7520000001421,
+        "2014": 1620.6185000003754,
+        "2015": 4242.619500000767,
+        "2016": 4944.992342106331,
+        "2017": 4940.448368422712,
+        "2018": 4769.404368423076,
+        "2019": 5216.086702397965,
+        "2020": 5301.391525260042,
+        "2021": 5476.796819133595,
+        "2022": 5901.610318343599,
+        "2023": 6341.207638593487,
+        "2024": 7018.699456724812,
+        "2025": 6599.805273580116,
+        "2026": 9787.0178186589
+      },
+      "milestones": {
+        "125": {
+          "At": "2012-11-20T19:45:00Z",
+          "Balance": 136.63700000001452,
+          "Equity": 136.63700000001452,
+          "MaxFloatingDDPct": 28.303435131341338
+        },
+        "250": {
+          "At": "2013-06-18T14:00:00Z",
+          "Balance": 251.82550000005077,
+          "Equity": 251.82550000005077,
+          "MaxFloatingDDPct": 28.303435131341338
+        },
+        "500": {
+          "At": "2013-10-15T08:47:17Z",
+          "Balance": 547.884000000081,
+          "Equity": 547.884000000081,
+          "MaxFloatingDDPct": 28.303435131341338
+        },
+        "1000": {
+          "At": "2014-11-28T20:00:00Z",
+          "Balance": 1070.5525000003495,
+          "Equity": 1070.5525000003495,
+          "MaxFloatingDDPct": 33.050913840863586
+        },
+        "10000": {
+          "At": "2026-08-28T18:43:11Z",
+          "Balance": 10231.70781865891,
+          "Equity": 10231.70781865891,
+          "MaxFloatingDDPct": 33.050913840863586
+        }
+      },
+      "max_dd_recovery_days": 314.8909722222222,
+      "longest_underwater_days": 1257.0359027777777,
+      "unrecovered": true,
+      "sampled_points": 9670,
+      "receipt_sha256": "86226612db77943c7d4d1c3e39276ef8d1ca7b5eae476228ee14784d08350d9d",
+      "risk_authority": true,
+      "classification": "M1 synthetic native replay; sampled-equity block bootstrap, not market-path MC; no prospective family membership certification",
+      "growth_baskets": 367,
+      "growth_baskets_month": 2.6214285714285714,
+      "graduation_utc": "2015-04-29T20:00:00Z",
+      "graduation_balance": 5071.849500000657
+    },
+    "authority_b1/CP05_PAIRED_STOP_EFFICIENCY_B_cost1.json.gz": {
+      "name": "CP05_PAIRED_STOP_EFFICIENCY_B",
+      "cost": 1,
+      "cutoff": "2018-12-31T21:59:00Z",
+      "balance": 5393.017999995511,
+      "dd": 45.2863117776392,
+      "mc_p95": 68.8868977045312,
+      "mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 67.52425432120108,
+          "median": 48.359548257783274,
+          "p99": 75.74390709976754
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 68.8868977045312,
+          "median": 49.17790945106003,
+          "p99": 76.8994238180935
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 68.33792295707418,
+          "median": 48.835570950894294,
+          "p99": 76.54026266906024
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 65.95060453814223,
+          "median": 47.872199755403344,
+          "p99": 74.31676465687082
+        }
+      },
+      "margin": 48.420846812906476,
+      "baskets": 1268,
+      "baskets_month": 15.095238095238095,
+      "PF": 1.0983078642289836,
+      "unaffordable": 265,
+      "postfill_closes": 2,
+      "asset_pnl": {
+        "XAUUSD": 614.9060000027727,
+        "EURUSD": 4678.1119999927405
+      },
+      "origins": {
+        "SEED": 1268
+      },
+      "annual": {
+        "2012": 90.51599999999371,
+        "2013": 289.5904999999673,
+        "2014": 1660.7364999998215,
+        "2015": 4702.038499999236,
+        "2016": 7153.447499997564,
+        "2017": 6665.515499996522,
+        "2018": 5393.017999995511
+      },
+      "milestones": {
+        "125": {
+          "At": "2012-04-03T18:14:40Z",
+          "Balance": 126.59049999999823,
+          "Equity": 126.59049999999823,
+          "MaxFloatingDDPct": 24.645964936487086
+        },
+        "250": {
+          "At": "2013-10-15T08:47:17Z",
+          "Balance": 264.9824999999879,
+          "Equity": 264.9824999999879,
+          "MaxFloatingDDPct": 31.763071482701804
+        },
+        "500": {
+          "At": "2014-07-24T18:30:00Z",
+          "Balance": 521.392999999899,
+          "Equity": 521.392999999899,
+          "MaxFloatingDDPct": 31.763071482701804
+        },
+        "1000": {
+          "At": "2014-11-28T20:00:00Z",
+          "Balance": 1059.7489999998595,
+          "Equity": 1059.7489999998595,
+          "MaxFloatingDDPct": 31.763071482701804
+        }
+      },
+      "max_dd_recovery_days": null,
+      "longest_underwater_days": 1005.0109027777778,
+      "unrecovered": true,
+      "sampled_points": 5031,
+      "receipt_sha256": "06791cd75a6ab52dc5217dc624bdd132dbdda21bd4c51f6a408040e39e2f39fc",
+      "risk_authority": true,
+      "classification": "M1 synthetic native replay; sampled-equity block bootstrap, not market-path MC; no prospective family membership certification",
+      "growth_baskets": 0,
+      "growth_baskets_month": null,
+      "graduation_utc": null,
+      "graduation_balance": 0
+    }
+  },
+  "source_prefix": {
+    "cutoff": "2015-01-01 00:00:00+00:00",
+    "input_prices": {
+      "eur": {
+        "rows": 1170497,
+        "sha256": "b17775ddad756729c382fd180238a3a25464ca46dccdb135da31c3d24f039cfa"
+      },
+      "xau": {
+        "rows": 1120315,
+        "sha256": "2ac289fd28b9dd11000ac35d5e89f55bd2d75eed73545fb3efdb5be1c80db6c8"
+      }
+    },
+    "raw_signals": 1424,
+    "results": {
+      "40801": {
+        "0": {
+          "expected": 648,
+          "actual": 648,
+          "exact_bytes": true,
+          "expected_sha256": "7f01c0178b41042e4fc3fd1004364fac62828fb38111384a079e8826311f3bec",
+          "actual_sha256": "7f01c0178b41042e4fc3fd1004364fac62828fb38111384a079e8826311f3bec"
+        },
+        "1": {
+          "expected": 591,
+          "actual": 591,
+          "exact_bytes": true,
+          "expected_sha256": "97f0a54d848d0f23d43188d7ee231d8bcb8061e2746c4cfdcd18c69f4e3bab9f",
+          "actual_sha256": "97f0a54d848d0f23d43188d7ee231d8bcb8061e2746c4cfdcd18c69f4e3bab9f"
+        }
+      },
+      "40802": {
+        "0": {
+          "expected": 648,
+          "actual": 648,
+          "exact_bytes": true,
+          "expected_sha256": "2aa6a28056d73d95b4452f1e304ac31b03c3e9f0021dad01afad4ff0bab11f7c",
+          "actual_sha256": "2aa6a28056d73d95b4452f1e304ac31b03c3e9f0021dad01afad4ff0bab11f7c"
+        },
+        "1": {
+          "expected": 591,
+          "actual": 591,
+          "exact_bytes": true,
+          "expected_sha256": "024ba440122686e1d07071c99f06d740341e1d6c9ae7f42cfaf1e32602cb6a02",
+          "actual_sha256": "024ba440122686e1d07071c99f06d740341e1d6c9ae7f42cfaf1e32602cb6a02"
+        }
+      }
+    },
+    "pass": true,
+    "runtime_s": 9.13720417022705,
+    "limitation": "Physical price prefix + archived legacy family membership (not prospective universe); tape equality only, not native financial prefix."
+  },
+  "financial_prefix": {
+    "cutoff": "2014-12-31T21:59:00Z",
+    "initial": 100,
+    "ending_balance": 45273.6859999966,
+    "dd": 38.51813529782046,
+    "margin": 40.35374150718133,
+    "raw_short_sha256": "fb32062d42583719e2a212b421d263d200e1ba0f2407f984f20dfe1bd50888e1",
+    "raw_long_sha256": "082fc6abffc59b4f9159b9c19995d1a7223317621d62a22e34643d2985f79cd9",
+    "comparisons": {
+      "OrderLedger": {
+        "short": 625,
+        "long": 625,
+        "exact": true
+      },
+      "Ledger": {
+        "short": 625,
+        "long": 625,
+        "exact": true
+      },
+      "CashLedger": {
+        "short": 1246,
+        "long": 1246,
+        "exact": true
+      },
+      "EquityCurve": {
+        "short": 2440,
+        "long": 2440,
+        "exact": true
+      }
+    },
+    "pass": true,
+    "scope": "Legacy physical prefix runtime and CP05 original guard B1 only; strict time < cutoff; no V5 authority; no prospective family certification"
+  },
+  "full_gate_audits": {
+    "equity_b1/CP05_UCB_STATIC08_EQUITY_HANDOFF_B_cost1.json.gz": {
+      "attempts": 2302,
+      "accepted": 1515,
+      "resized": 170,
+      "seedSizing": true,
+      "seedCap": 0.06,
+      "growthEnabled": true,
+      "growthConfig": {
+        "XauSlots": 4,
+        "EurSlots": 4,
+        "BtcSlots": 2,
+        "SymbolStressCap": 0.04,
+        "PortfolioStressCap": 0.1,
+        "MarginCap": 0.5,
+        "Stress": 1.5,
+        "UncappedPositions": true,
+        "BrokerMaxPositions": null,
+        "PositionLimit": null
+      },
+      "preflightCalls": 3118,
+      "preflightReduced": 915,
+      "preflightBlocked": 56,
+      "denied": {
+        "BELOW_BROKER_MINIMUM": 123,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 11,
+        "RESIZE_REQUIRED": 648,
+        "GROWTH_ENVELOPE_CHANGED": 5
+      },
+      "cp33DynamicFactor": "STATIC08",
+      "adaptiveCapCalls": 6360,
+      "adaptiveAbove04": 6360,
+      "adaptiveBelow08": 0,
+      "adaptiveInvalid": 0,
+      "adaptiveMinCap": 0.08,
+      "adaptiveMaxCap": 0.08,
+      "HyperEnabled": false,
+      "CP52Mode": "BOTH",
+      "HyperAudit": null,
+      "RiskState": {
+        "Peak": 16566.484988811073,
+        "Drawdown": 0.07565687859569437,
+        "Halted": false,
+        "LastAt": "2026-11-12T14:00:00+00:00"
+      },
+      "Unresolved": 0
+    },
+    "equity_b2/CP05_UCB_STATIC08_EQUITY_HANDOFF_B_cost2.json.gz": {
+      "attempts": 2160,
+      "accepted": 1352,
+      "resized": 226,
+      "seedSizing": true,
+      "seedCap": 0.06,
+      "growthEnabled": true,
+      "growthConfig": {
+        "XauSlots": 4,
+        "EurSlots": 4,
+        "BtcSlots": 2,
+        "SymbolStressCap": 0.04,
+        "PortfolioStressCap": 0.1,
+        "MarginCap": 0.5,
+        "Stress": 1.5,
+        "UncappedPositions": true,
+        "BrokerMaxPositions": null,
+        "PositionLimit": null
+      },
+      "preflightCalls": 2761,
+      "preflightReduced": 678,
+      "preflightBlocked": 23,
+      "denied": {
+        "BELOW_BROKER_MINIMUM": 136,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 8,
+        "RESIZE_REQUIRED": 658,
+        "GROWTH_ENVELOPE_CHANGED": 6
+      },
+      "cp33DynamicFactor": "STATIC08",
+      "adaptiveCapCalls": 5687,
+      "adaptiveAbove04": 5687,
+      "adaptiveBelow08": 0,
+      "adaptiveInvalid": 0,
+      "adaptiveMinCap": 0.08,
+      "adaptiveMaxCap": 0.08,
+      "HyperEnabled": false,
+      "CP52Mode": "BOTH",
+      "HyperAudit": null,
+      "RiskState": {
+        "Peak": 10268.157818658918,
+        "Drawdown": 0.0468574800365561,
+        "Halted": false,
+        "LastAt": "2026-11-12T14:00:00+00:00"
+      },
+      "Unresolved": 0
+    },
+    "full_b1/CP05_UCB_STATIC08_CONTINUOUS_B_cost1.json.gz": {
+      "attempts": 1580,
+      "accepted": 1423,
+      "resized": 920,
+      "seedSizing": true,
+      "seedCap": 0.06,
+      "growthEnabled": true,
+      "growthConfig": {
+        "XauSlots": 4,
+        "EurSlots": 4,
+        "BtcSlots": 2,
+        "SymbolStressCap": 0.04,
+        "PortfolioStressCap": 0.1,
+        "MarginCap": 0.5,
+        "Stress": 1.5,
+        "UncappedPositions": true,
+        "BrokerMaxPositions": null,
+        "PositionLimit": null
+      },
+      "preflightCalls": 767,
+      "preflightReduced": 0,
+      "preflightBlocked": 767,
+      "denied": {
+        "BELOW_BROKER_MINIMUM": 123,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 11,
+        "DD_FREEZE": 23
+      },
+      "cp33DynamicFactor": "STATIC08",
+      "adaptiveCapCalls": 767,
+      "adaptiveAbove04": 767,
+      "adaptiveBelow08": 0,
+      "adaptiveInvalid": 0,
+      "adaptiveMinCap": 0.08,
+      "adaptiveMaxCap": 0.08,
+      "HyperEnabled": false,
+      "CP52Mode": "BOTH",
+      "HyperAudit": null,
+      "RiskState": {
+        "Peak": 31754.97599999515,
+        "Drawdown": 0.45263035311414634,
+        "Halted": false,
+        "LastAt": "2026-11-12T14:00:00+00:00"
+      },
+      "Unresolved": 0
+    }
+  },
+  "diagnosis": {
+    "D1_handoff": "2019-06-21 graduation at 45.263% DD, hard growth envelope blocks all 767 preflight attempts; no growth fills",
+    "equity_handoff": "Earlier equity threshold allows growth, but B1 has 648 RESIZE_REQUIRED; only 369 growth baskets; B2 367; both fail target, MC and frequency",
+    "paired_stop": "Rejected under both authority-off and authority-on paired tests; higher min-lot denials with authority",
+    "risk_authority": "No-authority prefix returns not comparable with UCB10 or STATIC08. Do not promote; stress observed DD >60."
+  },
+  "limitations": [
+    "CP04 evidence archive and CP63 evidence archive not independently recovered; terminal summaries verified from GitHub only",
+    "M1 synthetic path not real ticks, no broker capacity, no stopout certification",
+    "Archived base8400 family membership retrospectively selected, no independent OOS",
+    "Offline shadow affordability proxy not actual live-wallet ranking; thresholds 16 mature samples, 48 window, 5% affordability improvement, half SE chosen for diagnostic",
+    "Native C# existing runtime, no newly compiled allocator, no concurrent allocator integration",
+    "No full D1 B2 because B1 zero growth and failed MC/frequency",
+    "MC sampled-equity moving block, not full market-path MC or regime aware",
+    "No new production changes or live transactions"
+  ],
+  "next": "Do not repeat CP05 rejected tests. Keep Frozen V4/STATIC08/UNCAPPED40 as parent/donors. Audit preflight/admission normalized-volume mismatch; use same reconciled risk budget and broker-normalized plan before intent, revalidate on change; preserve global peak and hard risk limits. Integrate concurrent Seed/Growth allocation in C# and reconstruct full causal legacy family generator. Validate 1x/2x continuous wallet before promotion. See cp05/REPRODUCE.md and CP05_SOURCE_BUNDLE.jsonl.",
+  "promotion": false,
+  "target_met": false,
+  "evidence_archive": {
+    "name": "RIZAN_V7_CP05_EVIDENCE_20261205.zip",
+    "bytes": 76609962,
+    "entries": 128,
+    "sha256": "2615855a530474ca96d85d45a77032c5650d592cbbf1d5776d8ff50183e8921d",
+    "crc_verified": true,
+    "raw_terminal_json_sha256": "75d84d53d05a64eeff35bcf3c72e166f711d3bdbf90d2bad7eca85d55aa52e37",
+    "archive_uploaded_to_github": false
+  }
+}
