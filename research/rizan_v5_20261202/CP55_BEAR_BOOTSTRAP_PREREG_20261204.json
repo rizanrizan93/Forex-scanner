@@ -1,0 +1,7 @@
+{
+  "status": "CP55_PREREGISTERED_BEFORE_OUTCOMES",
+  "parent": "958540158f9bf4ab9c120e53750f179765baabc6",
+  "objective": "Improve pre-handoff capital generation and stress affordability; independently test new bearish modules not CP54 addon. No further handoff threshold optimization.",
+  "method": "Exact CP52 MARGIN_ONLY SOURCE14 seed and settings except append only CP54 chronologically selected new bearish family IDs 30–33, as fresh Seed modules with SL=1.25 ATR, TP=8R, hold480min, Risk index0 (2%). Preserve all existing SOURCE14 records, include every eligible new bear winner, no historical membership filter. Do not add CP54 addon; isolate early bear contribution. Same HandoffEquity2500, original guard .38/.20, $100 continuous, 200x, no new hard risk relaxation. CP54 selector prefix inherited. B2 first as original CP48 cost2 failed handoff, B1 if capacity permits. If no growth or MC/risk failure, reject and disclose. Both costs needed for promotion. No fully prospective family selection/independent OOS claim. Frequency reported only.",
+  "protected": "No protected main/frozen/VPS/LIVE changes."
+}
