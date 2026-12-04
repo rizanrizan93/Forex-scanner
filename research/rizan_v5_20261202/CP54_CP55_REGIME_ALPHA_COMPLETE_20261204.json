@@ -1,0 +1,75 @@
+{
+  "status": "CP54_CP55_TERMINAL_REJECT_NO_PROMOTION",
+  "parent": "74db745b39b5f042f2183c01dd424aff1d16f9f9",
+  "target_usd": 10000000000,
+  "actual": {
+    "full_native_terminals": 2,
+    "exit0": 2,
+    "mc_paths": 32000,
+    "all_processes_terminal": true
+  },
+  "CP54": {
+    "balance": 3875254.803112851,
+    "dd": 37.870077721144156,
+    "mc": 59.373622323866684,
+    "margin": 44.34947357409853,
+    "profit_regression_pct": -15.27,
+    "addon_baskets": 250,
+    "addon_pnl": -288853.0608000466,
+    "addon_2015_2018_pnl": -268.0155000000939,
+    "year2018_end": 1828.5023578943178
+  },
+  "CP55": {
+    "prereg": "905da4200dcfbbefb52c73efdf0e601c36f15468",
+    "profile_sha256": "461edaa9539d7f543b04a16aacf8b6845a2c1d5eed45b7dd3e83182d1ad1a735",
+    "builder_sha256": "405dd205157f4661340b5e3886a869b2504479965efe57ece262f2d271e578ec",
+    "runner_sha256": "0d450f4099ef0f5851f80614eb6e611bd8bf5780ccf1b033357c734063d2ba6e",
+    "added_bear_signals": 126,
+    "B2": {
+      "balance": 226.56150000026287,
+      "dd": 40.27657096370048,
+      "margin": 31.40271868359315,
+      "mc": 75.48409567985043,
+      "pf": 1.0688828173262461,
+      "baskets": 816,
+      "growth_baskets": 0,
+      "raw": "379a12f2d8337bcc6c838ff81d1688fc89c7fb098c424c24601495bca2ed2e7b",
+      "gate": "610cd45b48096403c8a80d83a1cce8a9cf8abeb0bbfba0de811d9f53bd2bdc96",
+      "ledger_residual": 4.561684363579843e-12,
+      "annual": [
+        172.65100000002326,
+        242.60250000008637,
+        275.24800000017063,
+        257.2015000002102,
+        232.6550000002613,
+        232.6550000002613,
+        232.6550000002613,
+        227.33500000026237,
+        226.37500000026276,
+        226.37500000026276,
+        226.37500000026276,
+        226.37500000026276,
+        227.11500000026285,
+        227.11500000026285,
+        226.56150000026287
+      ]
+    }
+  },
+  "CP56": {
+    "build": "dbeb26ac00362c2fcf7df65002523a2398c3efbd",
+    "artifact_id": 15823998352,
+    "runtime_sha256": "1701141315d3363d687d761de3d26cabd91fac545d1c5806d248f327d78700fb",
+    "build_success": true,
+    "local_selftest_pass": true,
+    "financial_parity_pending": true
+  },
+  "archive": {
+    "name": "RIZAN_CP54_CP55_REGIME_ALPHA_EVIDENCE_20261204.zip",
+    "bytes": 6039875,
+    "sha256": "f31ac28fce368bf81e272f821ffe2fcb31ba332e7fc678eeff9de45b2ff620b9",
+    "entries": 59,
+    "summary_sha256": "3d5bf42e11f665d9fc271b5d6192a1912942ea3898d04f2824c5d299c3a9a23e"
+  },
+  "limitations": "CP54 B2 and CP55 B1 not run after profit/risk failure. CP55 initial parallel heap-limited attempt exited134 OOM, serial retry exit0. Physical prefix selector pass, no new native prefix or independent OOS. Historical family selection and synthetic M1 execution, not fully prospective. CP56 compile/selftest only, no financial parity certification. No LIVE/main/frozen/VPS changes.",
+  "decision": "Reject CP54 idle addon and CP55 bear seed, preserve CP52 normal profit reference and CP49 paired numerical risk pass. Next prioritize recovery of original source module1 without admission masks, and regime-conditioned contract selection with affordable sizing and native parity. No $10B target claim."
+}
