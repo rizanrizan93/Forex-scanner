@@ -1,0 +1,27 @@
+{
+  "status": "V7_DIRECT_V4_DESCENDANT_PREREG",
+  "parent": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+  "donor_commit": "46c0a465414748ca221b7886e19253bac311bfc0",
+  "base_runtime_ancestor": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+  "purpose": "Isolate actual FAST10 selection on unchanged exact V4 frozen admissions, using STATIC08 and UNCAPPED40 native donor layers. Research-only retrospective diagnostic, no promotion or causal claim.",
+  "arms": {
+    "V4_CONTROL": "original artifact15477320101, exact profile; expected B1 cd811f1e..., B2 98bd8509...",
+    "STATIC08_CONTROL": "donor full STATIC08 0.40 entry margin, 0.06 seed cap, native V5 authority; prior paired receipt CP33C; new runtime parity required",
+    "V7_FAST10": "same as STATIC08_CONTROL, set RESEARCH_CP33_DYNAMIC_SYMBOL=STATIC08_FAST10 and RESEARCH_CP37_FULL=STATIC08_FAST10, RESEARCH_V7_FROZEN_DIAGNOSTIC=1. Existing CP39 cap fades .08 to .04 with DD .10-.20; preserve seed, signals, exits, hard authority."
+  },
+  "initial": 100,
+  "leverage": 200,
+  "continuous": true,
+  "costs": [
+    1,
+    2
+  ],
+  "limits": {
+    "floating_dd_lt": 60,
+    "mc_p95_lt": 60,
+    "margin_lte": 50,
+    "baskets_per_month_gte": 15,
+    "target": 10000000000
+  },
+  "validation": "compare exact fresh terminal receipts and seed prefix; 16k moving-block sampled equity MC per distinct terminal; no new private data on GitHub. Frozen seed remains historical hindsight; prospective replacement, market-path MC, real broker capacity, concurrent allocator pending."
+}
