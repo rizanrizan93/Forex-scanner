@@ -1,0 +1,71 @@
+{
+  "status": "CP46_PAIRED_TERMINAL_NO_PROMOTION",
+  "parent": "660eca723dfe58ebdc95b7076264f33df97529e4",
+  "prereg": "876155df0657f946aca85af231f0a2b3add9cc81",
+  "actual": {
+    "full_native_terminals": 2,
+    "all_exit_zero": true,
+    "mc_paths": 32000,
+    "all_processes_terminal": true,
+    "canonical_input_sha_exact": true
+  },
+  "arm": "EARLY2500",
+  "profile_sha256": "f1913adee594c9491b690e2428cab58978f57687831456970b5be15ea09c56a3",
+  "runner_sha256": "db2ca2483d11f28deca7ba6e57f4b9969c145a5c73c91a55c7b002e5dad41fb2",
+  "results": {
+    "B1": {
+      "balance": 4829459.440543409,
+      "dd": 42.657431472397676,
+      "mc": 54.46291331378769,
+      "margin": 50.75952642135378,
+      "pf": 1.7498020593923633,
+      "baskets": 1923,
+      "growth_baskets": 1409,
+      "handoff": "2014-10-03T15:00:00Z",
+      "handoff_balance": 2703.462999999618,
+      "raw": "8f37ca3c4deb7c3efb7232274b95615b0d0bfb12ec5b2ebd651d956be295ba56",
+      "gate": "b9135df4ed2a31177e919c620eb25812199eab11aa31dcc95fdbb11be3f5ed00",
+      "ledger_residual": -2.8870999813079834e-8
+    },
+    "B2": {
+      "balance": 962017.2045651546,
+      "dd": 39.059558204640545,
+      "mc": 59.746845882713586,
+      "margin": 48.656777612516244,
+      "pf": 1.6351388920051761,
+      "baskets": 1958,
+      "growth_baskets": 1371,
+      "handoff": "2015-04-29T16:00:00Z",
+      "handoff_balance": 2612.8395000005844,
+      "raw": "92cd9cb525f9d8b3db7a39fa8e3a551e492ec854d9382437c84386b1ccffb3c6",
+      "gate": "922c62423cda91a77e1981981c4d065c02daf63ce4dc2e2cf48d08db77409460",
+      "ledger_residual": 5.820766091346741e-9
+    }
+  },
+  "source_recovery": {
+    "exact_modules": [
+      7,
+      9
+    ],
+    "archive_rows_exact": 726,
+    "archive_rows_total": 2512,
+    "partial_modules": [
+      6,
+      8
+    ],
+    "partial_extra_rows": [
+      4,
+      16
+    ],
+    "source_recovery_used_in_financial_runs": false
+  },
+  "archive": {
+    "name": "RIZAN_CP46_EARLY2500_PAIRED_EVIDENCE_20261204.zip",
+    "bytes": 10661896,
+    "sha256": "d65bd91af42a2fa839b630b9667096af54726b7bfcf92fbcd6eb40cc6154a44c",
+    "verified_entries": 50,
+    "summary_sha256": "b973b21ffd1401f07c28e6ddbcd344223b37b069b8cd2ed39b4542f6ba76a3a3"
+  },
+  "limitations": "EARLY1000 intentionally not run, paired EARLY2500 prioritized after B2 success; CP45B clean control rerun pending. B1 margin exceeds50%, both frequency fail, no new native prefix, no independent OOS or broker certification. Sampled-equity MC only. Legacy source recovery incomplete; historical family and contract selection; archived base tape ends in 2018. No claim fully prospective.",
+  "decision": "Preserve CP45B B1 profit lead and CP46 stress robustness. Next preregister margin headroom correction and regime-based readiness before capital handoff; recover other legacy sources, clean replay and physical prefix; keep hard gates. No promotion or main/frozen/VPS/LIVE changes."
+}
