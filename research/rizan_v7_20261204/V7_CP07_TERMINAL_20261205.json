@@ -1,0 +1,176 @@
+{
+  "checkpoint": "RIZAN_V7_CP07_CAPITAL_PRODUCTIVITY_20261205",
+  "parent": "6be0210696a06a37fa4723de43f981d548d05638",
+  "initial_balance": 100,
+  "continuous_wallet": true,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "leverage": 200,
+  "promotion": false,
+  "production_changes": false,
+  "completed_native_replays": 10,
+  "monte_carlo_paths": 160000,
+  "results": [
+    {
+      "arm": "early1000",
+      "cost": 1,
+      "balance": 680.4261842105332,
+      "dd": 43.73613691913022,
+      "mc_p95": 52.24913907054292,
+      "margin": 31.58913274330556,
+      "baskets": 374,
+      "baskets_month": 2.089385474860335,
+      "receipt_sha256": "be07ba7af16e62d8135a6f19f418d159f4a0ec46cfb1567692c9c59815470b11"
+    },
+    {
+      "arm": "early2500",
+      "cost": 1,
+      "balance": 11819.677319961718,
+      "dd": 41.7867320111222,
+      "mc_p95": 62.085355033181,
+      "margin": 31.810619670928197,
+      "baskets": 1292,
+      "baskets_month": 7.217877094972067,
+      "receipt_sha256": "40892deb845ff5fc069509a85a2c924c3f98d4580420e7a24bbbf6971317980a"
+    },
+    {
+      "arm": "fallback",
+      "cost": 1,
+      "balance": 13090.326791961234,
+      "dd": 42.99782571107832,
+      "mc_p95": 59.379880719150925,
+      "margin": 27.33509364930072,
+      "baskets": 1618,
+      "baskets_month": 9.039106145251397,
+      "receipt_sha256": "f3366836b15c702810e38285c0a18aa3eee12cc5c9afdda29bc98725319afd8e"
+    },
+    {
+      "arm": "fallback",
+      "cost": 2,
+      "balance": 84.13950000000543,
+      "dd": 26.403215417057968,
+      "mc_p95": 50.43786708978545,
+      "margin": 14.958309256904942,
+      "baskets": 34,
+      "baskets_month": 0.18994413407821228,
+      "receipt_sha256": "b1c1d5cc8de439d57a2121d3e771ed2593a3a7c467fb0015909b71d950e81c80"
+    },
+    {
+      "arm": "trail",
+      "cost": 1,
+      "balance": 3381.0670920173443,
+      "dd": 42.98440783471549,
+      "mc_p95": 51.1196188801652,
+      "margin": 27.559404261333125,
+      "baskets": 1381,
+      "baskets_month": 7.715083798882682,
+      "receipt_sha256": "cdb137a02a68bf559bb4104aecb6483da603ee3275f96c213ac797f2664c3fb8"
+    },
+    {
+      "arm": "trail",
+      "cost": 2,
+      "balance": 687.9015000009057,
+      "dd": 42.804036355426994,
+      "mc_p95": 55.392035208134665,
+      "margin": 22.90668949740172,
+      "baskets": 1588,
+      "baskets_month": 8.871508379888269,
+      "receipt_sha256": "0f2063fbbd749fd8127517c2d97eb071efe780dd1b15eb057f34bd09b52ddd63"
+    },
+    {
+      "arm": "headroom",
+      "cost": 1,
+      "balance": 66765.34712042831,
+      "dd": 42.8955558262743,
+      "mc_p95": 70.3735629271823,
+      "margin": 42.02810876770513,
+      "baskets": 2580,
+      "baskets_month": 14.41340782122905,
+      "receipt_sha256": "95039cb61b35ec02e642ec685e5eec9dbea0e6ff162a559b2720f70a4a5fc774"
+    },
+    {
+      "arm": "headroom",
+      "cost": 2,
+      "balance": 2816.54451550374,
+      "dd": 42.85205407749194,
+      "mc_p95": 58.45843871754333,
+      "margin": 24.42636434927198,
+      "baskets": 968,
+      "baskets_month": 5.407821229050279,
+      "receipt_sha256": "9f265aaf865c28248615459e5a5611a1ee12f4aabc44b90ae9b505a343cf081a"
+    },
+    {
+      "arm": "rotation",
+      "cost": 1,
+      "balance": 573687.4642769772,
+      "dd": 42.91247486045711,
+      "mc_p95": 68.22925921248816,
+      "margin": 42.02810876770513,
+      "baskets": 2692,
+      "baskets_month": 15.039106145251397,
+      "receipt_sha256": "bfbf819a57e8d3e9c1d3379671a4f544300eb9107c8cfb543f7c2df63735e265"
+    },
+    {
+      "arm": "rotation",
+      "cost": 2,
+      "balance": 28733.735081171646,
+      "dd": 42.773528534249316,
+      "mc_p95": 70.5071570333323,
+      "margin": 32.67803511588009,
+      "baskets": 2347,
+      "baskets_month": 13.111731843575418,
+      "receipt_sha256": "efff122b5c2bbf10c2ed6f57ea71372ac63a3a2c27cb602d210d5b5482ed1a70"
+    }
+  ],
+  "source_prefix": {
+    "cutoff_exclusive": "2023-01-01",
+    "eur_rows": 2055,
+    "xau_rows": 1620,
+    "exact": true,
+    "classification": "physical signal source prefix only"
+  },
+  "seed_extension": {
+    "admitted": 4189,
+    "original": 2957,
+    "new": 1232,
+    "eur_new": 559,
+    "xau_new": 673
+  },
+  "best_research_candidate": {
+    "arm": "rotation",
+    "runner": "cp07/run_rotation_smooth.sh",
+    "source_commit": "d442f3a21a33f822854a64987521e469235d9994",
+    "artifact": 15882756592,
+    "active_to": "2026-11-12",
+    "risk_authority_unresolved": 0,
+    "rotation_invalid": 0,
+    "reason_no_promotion": "MC P95 DD fails both costs; stress frequency below 15; balance far below $10B"
+  },
+  "evidence": {
+    "name": "RIZAN_V7_CP07_EVIDENCE_20261205.zip",
+    "bytes": 152062791,
+    "entries": 115,
+    "sha256": "7805556c2002160808d3a60b73d9cded36ecb4517d5958a950dfa276fff9078d",
+    "full_terminal_sha256": "8c8d0ab4abc448779b67d69da23bed6f6e41c9d0b93febb985949cc77663842c",
+    "results_sha256": "c5b867a297d41487b8c6c0462d7b42c036ad138447c768c01bd18e37aa9d9b5c",
+    "source_manifest_sha256": "4eb2dc0a78497074764b103e3f323e4e31f6ded19411f37a41893713a7b7934c"
+  },
+  "failed_attempts_excluded": [
+    "early_b2_oom",
+    "fallback_b1_oom"
+  ],
+  "limitations": [
+    "Early handoff 2x not completed",
+    "Legacy retrospective family membership remains",
+    "M1 synthetic native replay; no real tick/broker certification",
+    "Sampled-equity moving-block MC, not full market-path MC",
+    "No new native financial prefix or independent OOS",
+    "Sequential idle fallback, not simultaneous bootstrap/growth"
+  ],
+  "next": [
+    "cost-aware net expectancy admission",
+    "minimum viable recovery sizing",
+    "phase-specific symbol allocation",
+    "order parity at broker min lot",
+    "independent OOS validation"
+  ]
+}
