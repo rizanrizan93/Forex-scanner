@@ -1,0 +1,8 @@
+{
+  "status": "CP54_PREREGISTERED_IDLE_CAPITAL_ALPHA",
+  "parent": "02806cf85e5e39cb8517a0274a8091cc98831dd9",
+  "objective": "Improve stagnation in 2015–2018 and full-period profit; maximum $10B+ aspiration, no frequency gate. Not another handoff threshold search.",
+  "arm": "SOURCE14_MARG44_IDLE_ALPHA",
+  "method": "Exact CP52 MARGIN_ONLY seed/profile, add existing native XauAddonController with independent tape. Source14 14-family regenerated raw universe, PLUS four explicit historically informed bearish XAU formulas previously identified in CP48 module1 forensics (H1 16 compression .85 body .35 break trend/range; M30 8 compression .65 body .65 break trend/range). All raw formula rows, no archive membership. Addon shadow fixed stop1.25ATR, 8R, 480m, risk2%, both costs. Group per symbol/family/side; require >=12 strictly matured paired shadow outcomes (last32), mean minus standard error >.025 using min paired R, choose single highest score per timestamp globally, deterministic tie. Shadow stop-first, release max both settlement+1min, conservative cost spread x2. No trade outcomes from current bar enter its admission. Existing native addon only when main portfolio flat/queues idle; same $100 continuous, original handoff2500, UNCAPPED40 MARGIN_ONLY above1000. Addon separate audit, no forced year switches. Handoff threshold unchanged. Native B1 first, B2 if resources permit; verify physical 2019 source prefix including selection. No hard risk relaxation, DD/MC<60, margin<=50. Historical family selection and reused history not independent OOS; no claim fully prospective selection or live readiness.",
+  "protected": "main/frozen/VPS/LIVE unchanged"
+}
