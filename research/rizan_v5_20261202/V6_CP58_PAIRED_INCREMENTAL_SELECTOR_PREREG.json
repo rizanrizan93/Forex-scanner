@@ -1,0 +1,18 @@
+{
+  "status": "V6_CP58_PREREGISTERED",
+  "parent": "567f03e8ad9c698211acfa46064935c839ea4bcb",
+  "mandate": {
+    "target_min": 10000000000,
+    "target_max": "uncapped subject to capacity",
+    "initial": 100,
+    "leverage": 200,
+    "dd_lt": 60,
+    "mc_p95_lt": 60,
+    "margin_lte": 50,
+    "frequency_gte": 15,
+    "continuous": true
+  },
+  "hypothesis": "RAW44 discarded too many raw signals and selected absolute edge with approximate shadow model. Preserve every SOURCE15 event and its original fallback contract. Switch only on strictly matured paired incremental geometric advantage over the fallback contract, positive in each cost scenario after one standard error, last32 min24 samples; both costs evaluated with identical entry time. No hard gate or handoff changes. All old 44 variants plus fallback; no membership mask. Physical selector prefix before2019. Compare full native against CP57 both costs if capacity. CP56 history cursor must pass economic parity against CP57 before research promotion; run parity first. CP56 runtime local only, no production changes.",
+  "limits": "4GiB local memory means serial native, independent source jobs bounded; no authorized separate research VPS confirmed. Historical raw family/parameter selection still not independent OOS; no claim fully prospective.",
+  "protected": "main/frozen/VPS/LIVE untouched"
+}
