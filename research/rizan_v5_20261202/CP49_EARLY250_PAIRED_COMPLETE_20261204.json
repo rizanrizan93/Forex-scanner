@@ -1,0 +1,56 @@
+{
+  "status": "CP49_PAIRED_TERMINAL_RISK_PASS_NO_PROMOTION",
+  "parent": "9e237c546800c17efbea1beeeedca0c2b66e478c",
+  "prereg": "04aaa338a0e398140483c00aca13a02040cd22bf",
+  "objective_usd": 1000000000,
+  "actual": {
+    "full_native_terminals": 2,
+    "exit0": 2,
+    "mc_paths": 32000,
+    "all_processes_terminal": true
+  },
+  "arm": "SOURCE14_EARLY250",
+  "profile_sha256": "ce875397de25d4a2ebd35ec22efcdef562c66ca953d03c41b303a110d90a43cf",
+  "runner_sha256": "73d983cf60ab1285db98cf5992ddd2d85de599deacb053c5109578908c4739dc",
+  "canonical_feed_hashes_exact": true,
+  "seed_tape_hashes_exact_cp48": true,
+  "results": {
+    "B1": {
+      "balance": 129308.44124200795,
+      "dd": 36.489239891949836,
+      "margin": 48.578856490946734,
+      "mc_p95": 45.96609817236501,
+      "pf": 1.7586921656655208,
+      "baskets": 1090,
+      "growth_baskets": 975,
+      "handoff": "2012-11-20T19:45:00Z",
+      "handoff_balance": 251.51049999998742,
+      "ledger_residual": 5.238689482212067e-10,
+      "raw": "b5cc36ac851916c3445ead7b8c07adebf78806f9ed75562f67ec94d98b780bc2",
+      "gate": "eaed6a9e72d596a188f726e75c8a6ad98c575045a681064b438c14d52cbaeebb"
+    },
+    "B2": {
+      "balance": 51718.57900764546,
+      "dd": 36.07515778318252,
+      "margin": 46.40034243829813,
+      "mc_p95": 49.801178237554375,
+      "pf": 1.6691647635996014,
+      "baskets": 1149,
+      "growth_baskets": 924,
+      "handoff": "2013-10-09T14:05:20Z",
+      "handoff_balance": 292.2375000000612,
+      "ledger_residual": -3.2741809263825417e-10,
+      "raw": "11da0a1488a36930c3ae9528dc48f4009d213851de572b557e8fa897d3db011a",
+      "gate": "c51f378a93fc3aefed403c8771486eee2213b6878fa9158976359ee11598f3c8"
+    }
+  },
+  "archive": {
+    "name": "RIZAN_CP49_SOURCE14_EARLY250_EVIDENCE_20261204.zip",
+    "bytes": 8479220,
+    "sha256": "dd97990a5777ad92769b65089a907934edbf57e64133adc3c0a2955b451e406a",
+    "manifest_entries": 29,
+    "summary_sha256": "cc077119598aea8ccb39a8bdacd23da62ab7ec5d9f1a001f64c2b55184bd21db"
+  },
+  "limitations": "No new source generation or physical native prefix, fixed historically informed selection and threshold, no independent OOS, sampled-equity MC not market path, broker capacity not certified. Both paired numerical risk gates pass, frequency reported only. B1 profit much lower than CP48. No promotion or LIVE/frozen/main/VPS changes.",
+  "decision": "Retain CP49 as risk-qualified diagnostic and CP48 as source-only normal-profit reference. Next preregister adaptive phase readiness and reversible seed/growth allocation from matured evidence rather than choosing threshold by known future cost outcomes. $1B target unmet."
+}
