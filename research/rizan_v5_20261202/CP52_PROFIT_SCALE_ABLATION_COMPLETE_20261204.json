@@ -1,0 +1,32 @@
+{
+  "status": "CP52_COMPLETE_NORMAL_COST_ONLY_NO_PROMOTION",
+  "parent": "43989f56728563b7553d4860f9c836a33afd80ca",
+  "actual": {
+    "full_native_terminals": 2,
+    "exit0": 2,
+    "mc_paths": 32000,
+    "canonical_feeds_verified": true
+  },
+  "results": {
+    "SCALE_B1": {
+      "balance": 2538141.3332327106,
+      "dd": 39.25679927196496,
+      "mc": 59.86937767131417,
+      "margin": 45.10488761606724
+    },
+    "MARGIN_ONLY_B1": {
+      "balance": 4573769.964793422,
+      "dd": 37.112572103683746,
+      "mc": 55.905803639935726,
+      "margin": 44.58079011033536
+    }
+  },
+  "archive": {
+    "name": "RIZAN_CP52_PROFIT_SCALE_ABLATION_EVIDENCE_20261204.zip",
+    "bytes": 10053869,
+    "sha256": "7336971b15507fd565de1d77481db8b272702fd048dde77324fdd6df9ed19dd9",
+    "entries": 30,
+    "summary_sha256": "5cfdeeae08a2bf216b3473a1e0eda66b1dc018b7ce1d45c200344bad9274a9d0"
+  },
+  "decision": "Preserve margin-only B1 risk-qualified diagnostic; CAP_ONLY B2 and SCALE B2 deferred to prioritize actual original FAST10 compatibility test CP53. No new paired-cost or causal validation claim. Target $10B unmet. No LIVE/main/frozen/VPS changes."
+}
