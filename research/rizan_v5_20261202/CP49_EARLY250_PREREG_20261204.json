@@ -1,0 +1,7 @@
+{
+  "status": "CP49_PREREGISTERED",
+  "parent": "97fa645e53c41a582e746d2c757dcd100154b3f7",
+  "objective": "User requests $1B final equity target, maximize profit, frequency reported only; no relaxation of risk or causality.",
+  "arm": "SOURCE14_EARLY250",
+  "method": "Same exact CP48 regenerated source14 tapes and fixed family contracts; only change HandoffEquity from 2500 to 250, preserve cash/equity flat handoff and guard .38/.20. Stress B2 first, B1 if feasible. UNCAPPED40, same native risk cap, $100 continuous 200x, canonical M1 through 2026-11-13T03:00Z. Hypothesis: earlier capital handoff avoids prolonged minimum-lot constrained seed. Historically informed threshold and family selection; not independent OOS nor fully prospective selection. No admission mask; no future candle access in signal generation. Native terminal plus sampled-equity MC16k per unique result; DD/MC<60 margin<=50; no deployment. Protect frozen/main/VPS/LIVE."
+}
