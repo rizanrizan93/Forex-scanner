@@ -1,0 +1,72 @@
+{
+  "status": "CP48_SOURCE14_COMPLETE_NO_PROMOTION",
+  "parent": "814eec885bcf54bdaec61dbc9aee6d64f81893af",
+  "cp47": "a1f00d4d7c259a2c369381a134bcd04152d342d5",
+  "actual": {
+    "full_native_terminals": 2,
+    "exit0": 2,
+    "mc_paths": 32000,
+    "source_rows": 8887,
+    "all_processes_terminal": true
+  },
+  "source": {
+    "EUR_rows": 5193,
+    "XAU_rows": 3694,
+    "EUR_sha256": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+    "XAU_sha256": "7444a1c8736a6194e3eb4d0fb3c40e3889d1f2e5cbe8f65b26afb1ce10fa605b",
+    "modules_2_3_4": {
+      "full": [
+        571,
+        77,
+        84
+      ],
+      "prefix": [
+        257,
+        38,
+        51
+      ],
+      "prefix_exact": true
+    },
+    "module1_excluded": true,
+    "module1_forensic": {
+      "matches": 198,
+      "archive_rows": 272,
+      "extra": 40,
+      "unmatched": 74
+    },
+    "prefix_files_byte_identical_to_full": true
+  },
+  "results": {
+    "B1": {
+      "balance": 4582861.1181776,
+      "dd": 37.12609085779835,
+      "mc": 55.89781900332257,
+      "margin": 50.68398552692076,
+      "pf": 1.7628698519369737,
+      "baskets": 1992,
+      "growth_baskets": 1373,
+      "handoff": "2015-04-30T15:00:00Z",
+      "handoff_balance": 2572.3354999995763,
+      "raw": "f3a923724f178acf85e02bece4275b34de9751fa34be992f2ef4208b7261c5cb"
+    },
+    "B2": {
+      "balance": 249.75150000014588,
+      "dd": 40.16341900292906,
+      "mc": 66.8505918904736,
+      "margin": 25.895727379506454,
+      "pf": 1.1529643634909272,
+      "baskets": 451,
+      "growth_baskets": 0,
+      "raw": "9f382e7a48590d67760df74a5f566aadccfe3cecf9c7c80f72cf3c3524842beb"
+    }
+  },
+  "archive": {
+    "name": "RIZAN_CP48_SOURCE14_EVIDENCE_20261204.zip",
+    "bytes": 5566695,
+    "sha256": "ed7dfbfbaafc6318d01af32054259a4600c70d0014341d870796c1bae68dae18",
+    "entries": 42,
+    "summary_sha256": "a614f76d13609231d8e5ada129ee5d5bb4813966916b669431f090537d835ab0"
+  },
+  "limitations": "B1 margin exceeds50, B2 MC fails, source family selection historically informed. No archived membership or module1; new source prefix exact but no native prefix reexecution or independent OOS. Frequency suspended. No promotion or main/frozen/VPS/LIVE changes.",
+  "decision": "SOURCE14 demonstrates source-only fixed library profit potential; next address stress affordability and margin headroom, then chronological prospective strategy/configuration selection. Do not claim fully prospective or billion target."
+}
