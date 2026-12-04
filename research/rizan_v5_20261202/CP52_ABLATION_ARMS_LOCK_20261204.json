@@ -1,0 +1,22 @@
+{
+  "status": "CP52_ABLATION_RUNS_LOCKED_BEFORE_OUTCOMES",
+  "parent": "fa52bed31746abb755f5b846b0e8a16897d55993",
+  "build_run": 47283832820,
+  "artifact_id": 15816995535,
+  "build_status": "success",
+  "arms": [
+    {
+      "id": "MARGIN_ONLY_EARLY2500_B1",
+      "seed": "exact CP48 SOURCE14_EARLY2500",
+      "cost": 1,
+      "policy": "UNCAPPED40 base cap .04; independent entry margin .44 above equity1000. No CP51 cap expansion. Isolate whether buffer preserves CP48 B1 compounding while fixing observed margin."
+    },
+    {
+      "id": "CAP_ONLY_EARLY250_B2",
+      "seed": "exact CP49 SOURCE14_EARLY250",
+      "cost": 2,
+      "policy": "CP51 cap policy and post-cost symbol check, original margin .50. Isolate cap policy from .44 buffer."
+    }
+  ],
+  "execution": "Serial, given 4GiB memory limit. Native complete receipts, risk metrics, MC16k per distinct series. These arms differ on seed and cost and cannot be combined to claim one paired result. Unchanged hard gates and same canonical feeds. No hindsight choices or LIVE modifications."
+}
