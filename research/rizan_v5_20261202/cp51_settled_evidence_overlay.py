@@ -25,7 +25,7 @@ edit(p,'EffectiveSymbolCap(symbol,a.Equity-cost)','EffectiveSymbolCap(symbol,a.E
 edit(p,'var effective=cp33DynamicFactor=="CONTROL"?growthConfig:growthConfig with{SymbolStressCap=effectiveCap};',
 '''var effective=cp33DynamicFactor=="CONTROL"&&hyper==null?growthConfig:growthConfig with{SymbolStressCap=effectiveCap};
   if(hyper!=null&&v.Account.Equity>=1000)effective=effective with{MarginCap=Math.Min(effective.MarginCap,.44)};''')
-edit(p,'if(growth&&CP33EExposure.IsNew(cp33DynamicFactor)){','if(growth&&(CP33EExposure.IsNew(cp33DynamicFactor)||hyper!=null)){')
+edit(p,'if(growth&&CP33EExposure.IsNew(cp33DynamicFactor)){','if(growth&&(CP33EExposure.IsNew(cp33DynamicFactor)||(hyper!=null&&a.Equity>=1000))){')
 edit(p,'a.Margin+(double)result.Plan.IncrementalMargin>postCapital*.5',
 'a.Margin+(double)result.Plan.IncrementalMargin>postCapital*(growth&&hyper!=null&&a.Equity>=1000?.44:.5)')
 edit(p,'adaptiveMaxCap,authority.RiskState','adaptiveMaxCap,HyperEnabled=hyper!=null,HyperAudit=hyper?.Audit(),authority.RiskState')
