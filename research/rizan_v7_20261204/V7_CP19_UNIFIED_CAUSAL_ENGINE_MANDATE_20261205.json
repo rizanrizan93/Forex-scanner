@@ -1,0 +1,32 @@
+{
+  "checkpoint": "RIZAN_V7_CP19_UNIFIED_CAUSAL_ENGINE_MANDATE_20261205",
+  "status": "USER_CORRECTED_ARCHITECTURE_SPECIFICATION_ONLY_NO_NEW_REPLAY",
+  "parent": "ff254032a52b06470e5fc83e4ece6e2e3716704a",
+  "mandate": "One continuous autonomous engine from first available 2012 market event through canonical cutoff 2026-11-13T03:00Z and forward deployment. Phase A/B labels are reporting windows only, never routing conditions. Supersede CP18 decision to delay full integration until a Phase A target. Preserve CP18D as diagnostic evidence, CP17B as paired numerical risk reference, CP13B as normal growth reference, historical STATIC08 and Frozen V1 protected as diagnostic sources.",
+  "invariants": {
+    "initial_usd": 100,
+    "continuous_shared_wallet": true,
+    "leverage": 200,
+    "minimum_target_usd": 10000000000,
+    "maximum_target": "uncapped subject to actual execution capacity",
+    "floating_dd_strict_lt_pct": 60,
+    "mc_p95_normal_and_stress_strict_lt_pct": 60,
+    "margin_lte_pct": 50,
+    "frequency": "report only",
+    "no_artificial_peak_reset": true,
+    "no_future_data": true,
+    "no_calendar_routing": true,
+    "no_irreversible_capital_handoff": true,
+    "no_fixed_strategy_allocation_assumed_optimal": true,
+    "production_changes": false
+  },
+  "architecture": {
+    "registry": "Recover actual signal and entry/exit contracts from SOURCE15, CP18D/PERSIST, STATIC08/UNCAPPED40, Frozen V1 and eligible alternative sources; deduplicate identical contracts, verify timestamp availability, distinguish historical family selection from causal generation. No archived hindsight admissions. Modules can propose throughout the timeline, subject only to required data history, genuine market availability, capital/minimum lot and hard risk constraints.",
+    "intents": "Separate proposal generation from submission; gather all eligible trade intents for each decision event before ranking; include module ID, symbol, timestamp, side, entry/stop/target, expiration, modeled friction, margin and stressed loss. Deterministic tie order; no module auto-wins due to calling order.",
+    "selection": "Use only completed market data and strictly matured outcomes. Compare normal and stress net geometric growth estimates with uncertainty, sample adequacy, correlated exposure, opportunity cost and affordability. Shadow observations for rejected candidates must be causal, cost-calibrated and distinct from actual wallet PnL. Cold-start policy preregistered; abstain if no executable positive evidence after warmup; controlled research exploration permitted under common risk budget. Do not assume ex-post best strategy is observable.",
+    "allocation": "Shared atomic risk reservations and current actual broker limits. Allocate per intent and keep productive incumbent strategies eligible; no global fixed handoff, forced switch or unconditional fallback. Allow multiple modules when joint portfolio risk is admissible; ownership and per-position expiry/cooldown independent; same-symbol conflict policy explicit. Preserve peak and recovery controls; do not bypass existing guard with flags.",
+    "validation": "Compare fixed combined registry with causal selector and same registry with sequential vs concurrent allocation. Preregister actual scoring, exploration, sizing and execution policies before outcomes. Run full paired native continuous 2012–2026; physical native prefix plus future perturbation and ledger reconciliation; report years 2012–2018 separately only as diagnostics. Standard and regime MC retained; controller-in-loop market path MC additive; independent OOS and broker tick/capacity required before promotion."
+  },
+  "implementation_audit": "CP06 concurrent_seed.py explicitly requires SeedOnly and excludes foreign positions; CP07 idle_fallback.py explicitly requires zero positions, idle growth legs and no queued BTC. Neither implements unified competing intents. Refactor proposal/admission boundary and ownership before claiming true unified engine. No new C# implementation, compilation or native results in this correction.",
+  "decision": "Next checkpoint CP19 actual shared-intent controller implementation and deterministic ownership/risk tests before full wallet native ablation. Target remains optimization aspiration, not guarantee."
+}
