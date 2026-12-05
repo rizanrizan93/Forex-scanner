@@ -1,0 +1,104 @@
+{
+  "checkpoint": "RIZAN_V7_CP16_ADAPTIVE_RISK_TERMINAL_20261205",
+  "status": "ACTUAL_TWO_FULL_STRESS_NATIVE_TERMINALS_NO_QUALIFIED_CANDIDATE",
+  "parent": "caf6c668542b560f80ca341f21c16e4d5d7c0713",
+  "target_usd": 10000000000,
+  "initial_usd": 100,
+  "continuous_wallet": true,
+  "leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "actual": {
+    "distinct_full_native_terminals": 2,
+    "exit_zero": 2,
+    "new_full_mc_paths": 32000,
+    "new_phase_diagnostic_mc_paths": 32000,
+    "walkforward_formula_symbol_pairs": 288,
+    "walkforward_raw_rows": 47134,
+    "walkforward_unique_shadow_geometries": 20625,
+    "walkforward_paired_cost_evaluations": 41250,
+    "walkforward_prefix_extra_paired_evaluations": 21104,
+    "no_unresolved_orders": true,
+    "no_local_processes_remaining": true
+  },
+  "inputs": {
+    "canonical_sha_exact": true,
+    "baseline_profile_and_tapes_sha_exact": true,
+    "runtime_artifact": 15925705952,
+    "runtime_sha256": "6a7ca3b4a6b2b7c9979d6717c53d2ffe02f25e06c804848b825496f6a579f002",
+    "candidate_profile_sha256": "f3814c6b259ee34d093a813b05fe9daa4baa2d859de6859b669173fb4c94102e",
+    "tapes": [
+      "0609e9a1965190ecfcb25e2b2d22b2915c0c643475446c136e620c9fa586db58",
+      "3e449e67d2b45fc68bdf627a80f7b779cafe11c78b0b6eca1f7ec254e40b2ed9"
+    ]
+  },
+  "results": [
+    {
+      "arm": "CP16A",
+      "cost": 2,
+      "balance": 167595.4787979158,
+      "dd": 43.121275989221836,
+      "mc": 61.71203791807589,
+      "margin": 41.37233903761148,
+      "pf": 1.5669652895477097,
+      "baskets": 2267,
+      "growth_baskets": 633,
+      "handoff_balance": 11591.112600007738,
+      "receipt_sha256": "25e653bd2923d64343cb51d263ce4d4adcf95d8c70c800f59f1c164e1b62592b"
+    },
+    {
+      "arm": "CP16C",
+      "cost": 2,
+      "balance": 85584.03850436438,
+      "dd": 43.121275989221836,
+      "mc": 63.0904731566262,
+      "margin": 39.03595925567699,
+      "pf": 1.2897495710827962,
+      "baskets": 2369,
+      "growth_baskets": 735,
+      "handoff_balance": 11591.112600007738,
+      "rotation_calls": 13807,
+      "rotation_reduced": 5074,
+      "rotation_invalid": 0,
+      "receipt_sha256": "1a88a9c9f28a92903bd8cb70f1698dc210fb7bb3e7dca4fe186292072afbc218"
+    }
+  ],
+  "source_audit": {
+    "all_5019_signals_preserved": true,
+    "risk_reduced": 2177,
+    "prefix_exact_rows": 1803,
+    "cp16b_passed": 0,
+    "cp16c_pre_handoff_exact": {
+      "Ledger": 1634,
+      "OrderLedger": 1634,
+      "CashLedger": 3266,
+      "EquityCurve": 6320
+    }
+  },
+  "phase_diagnostic": {
+    "cp16a_seed_mc": 58.585417196798616,
+    "cp16a_growth_mc": 60.216922327540566,
+    "not_full_qualification": true
+  },
+  "source_blobs": {
+    "seed": "fe21732b3eb6865c0210ad7b0b4c2d995a9c0cd1",
+    "runner": "99f81b156af8a152bfe97eade68a42d90c52c8d0",
+    "walkforward": "4f602faf0f89d3ed11983a9649e4ccc158a480b7",
+    "rotation_runner": "24a4b9676cf5d4f86d5a26d328b86eee2c925e57",
+    "all_four_exact_verified": true
+  },
+  "evidence": {
+    "name": "RIZAN_CP16_ADAPTIVE_RISK_EVIDENCE_20261205.zip",
+    "bytes": 7871523,
+    "entries": 66,
+    "sha256": "3d69e8b8231f05433786cbb42c8a8081ab787cf06640c9ac3a311a2413a7a994",
+    "zip_integrity_pass": true
+  },
+  "decision": "Preserve CP16A as stress-only improvement within CP13 recovery lineage (5.55x prior stress balance); no paired qualification. Reject CP16C and CP16B, B1 omitted per preregistered gates. Retain CP13B normal 24.07m and SOURCE15 paired historical research references; CP16A not best globally in stress. Next recover exact SOURCE15 9343-row source/tape/profile and paired parity before testing structural growth enhancements; no additional threshold sweeps or unqualified live promotion. Exact archive unavailable in Library search, reconstruction not completed. All local processes terminal; no background work claimed. No target achievement.",
+  "limitations": [
+    "Historically selected original families, shadow approximation, no independent OOS or actual tick/broker certification.",
+    "Prefix tests calculate using truncated price frames; same-horizon native prehandoff ledger parity, not independent physical native financial prefix.",
+    "Full MC is sampled equity block resampling, not controller-in-loop market-path; no new market-path MC claimed.",
+    "Both candidates B2 only, not a combined normal/stress engine."
+  ],
+  "production_changes": false
+}
