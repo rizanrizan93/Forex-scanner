@@ -1,0 +1,8 @@
+{
+  "checkpoint": "CP17C_SOURCE15_SEED_ONLY_DIAGNOSTIC",
+  "status": "PREREGISTERED_BEFORE_PHASE_ONLY_OUTCOMES",
+  "parent": "6f812af2bfc55b726115c45e9a64604becc94e41",
+  "rationale": "SOURCE15 CP57 B1/B2 capital-only handoff in 2014/15 followed by multi-year underwater period. Determine whether the recovered raw source library has more productive seed-only capacity in Phase A, rather than assume early growth best. This is a diagnostic, not forced calendar integration.",
+  "design": "Exact recovered SOURCE15 seed contracts, original tape truncated to minute <2019-01-01, same risk guard .38/.20, costs, $100 continuous and 1:200. Profile only SeedOnly=true, EndYear=2018, HandoffEquity=1e12; same CP56 execution and risk authority; physical FX data truncated before2019, BTC header only with existing permitted prefix flag. B2 first, B1 if feasible. Compare end2018, DD, MC16k, margin, actual ledger, accepted seed baskets and year returns. No balance stitching or calendar handoff promotion. If insufficient resources, report unexecuted.",
+  "limits": "Historical formula selection, modeled M1, no independent OOS, no broker proof. No change to main/frozen/VPS/LIVE."
+}
