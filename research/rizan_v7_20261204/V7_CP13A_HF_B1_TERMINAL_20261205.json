@@ -1,0 +1,34 @@
+{
+  "checkpoint": "CP13A_HF_B1_TERMINAL",
+  "status": "ACTUAL_FULL_NATIVE_NORMAL_TERMINAL_NO_PROMOTION",
+  "parent": "b9ca2217362ac881187c2caca44bc62780df934f",
+  "result": {
+    "cost": 1,
+    "balance": 285712.8807069932,
+    "dd": 42.8816957543059,
+    "mc_p95": 72.68577819471449,
+    "margin": 42.0117007402979,
+    "baskets": 2915,
+    "pf": 1.1592876129651073,
+    "handoff_balance": 44250.30159997629,
+    "handoff_utc": "2019-06-20T08:15:00Z",
+    "receipt_sha256": "7180a3c991c7fe9eed6b27572fb2e598d100a17824d7756d05854ead58c4932d",
+    "ledger_residual": -5.587935447692871e-9,
+    "preflight_calls": 7029,
+    "preflight_blocked": 173,
+    "seed_before": {
+      "baskets": 1678,
+      "pnl": 44150.30159997625
+    },
+    "seed_after": {
+      "baskets": 687,
+      "pnl": -130341.54145008454
+    },
+    "growth": {
+      "baskets": 550,
+      "pnl": 371804.1205570958
+    }
+  },
+  "decision": "The original 45% freeze is avoided and growth enters without relaxing hard limits. MC fails. Fallback is negative in this realized path; accounting attribution not causal counterfactual. H vs HF paired runs required, no promotion.",
+  "limitations": "Historical base membership, modeled M1, sampled-equity MC, sequential fallback rather than true mixed concurrency. Other arms not terminal when saved. No production changes."
+}
