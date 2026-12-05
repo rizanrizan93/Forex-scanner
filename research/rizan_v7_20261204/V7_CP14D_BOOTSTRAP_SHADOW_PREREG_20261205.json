@@ -1,0 +1,7 @@
+{
+  "checkpoint": "CP14D_BOOTSTRAP_COST_SHADOW_SCREEN",
+  "status": "PREREGISTERED_BEFORE_SHADOW_OUTCOMES",
+  "parent": "bb59d2b934b943d14b7a4e2d532e6fc380054c90",
+  "design": "Screen exact 3997 raw FIXED CP12A pre2019 seed signals from prior evidence archive, fixed original contracts. Use actual canonical M1 model and archived CP12 shadow stop/target/expiry simulation, both costs. Filter only if stress-cost friction proxy (spread + 2*slip + 2*fee)/unbuffered price stop distance >.25, evaluated at signal minute using observed open and spread, same criterion for both cost paths. Compare baseline and filter paired outcomes, report 2012-15 and 2016-18 separately, not an independent OOS. No risk/sizing/portfolio simulation; no selecting thresholds after outcomes. Outcomes may overlap and historical family membership remains. If little/no difference or negative stress results, reject seed filter; no native test without evidence. Cost gate active on growth in CP14C independently, not combined.",
+  "production_changes": false
+}
