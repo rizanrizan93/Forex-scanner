@@ -53,7 +53,7 @@ def apply(tree):
     rewrite(native / "V5ReplayGate.cs", [
         (" readonly OrderAuthority authority;", """ readonly OrderAuthority authority;
  readonly bool unifiedHeadroom = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
-     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur";"""),
+     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence";"""),
         ("  return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput",
          """  if(unifiedHeadroom)
     desired=UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,

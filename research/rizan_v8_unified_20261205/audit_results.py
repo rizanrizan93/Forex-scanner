@@ -65,6 +65,25 @@ def sampled_equity(equity, cost):
     return output
 
 
+def native_diagnostics(data):
+    metrics = data["Diagnostics"]
+    asset_orders = {}
+    for row in data["OrderLedger"]:
+        bucket = asset_orders.setdefault(row["SymbolName"], {"orders": 0, "net_pnl": 0.})
+        bucket["orders"] += 1
+        bucket["net_pnl"] += row["NetProfit"]
+    return {
+        "maximum_simultaneous_positions": metrics["MaximumSimultaneousPositions"],
+        "maximum_simultaneous_symbols": metrics["MaximumSimultaneousSymbols"],
+        "maximum_gross_entry_notional_usd": metrics["MaximumGrossEntryNotionalUSD"],
+        "peak_equity": metrics["PeakEquity"],
+        "peak_equity_utc": metrics["PeakEquityAt"],
+        "drawdown_trough_utc": metrics["MaxDDTroughAt"],
+        "unrecovered_at_end": metrics["UnrecoveredAtEnd"],
+        "last_order_exit": max((x["ClosingTime"] for x in data["OrderLedger"]), default=None),
+        "asset_orders": asset_orders,
+    }
+
 def audit(directory, regimes):
     raw, = directory.glob("*.json.gz")
     run = json.loads((directory / "run.json").read_text())
@@ -112,7 +131,7 @@ def audit(directory, regimes):
         "target_gap_usd": 10_000_000_000 - summary["EndingBalance"], "orders": len(data["OrderLedger"]),
         "sampled_equity_mc": equity_mc, "sampled_equity_worst_p95": max(x["p95"] for x in equity_mc.values()),
         "daily_regime_mc": regimes_mc, "daily_regime_worst_p95": max(x["p95"] for x in regimes_mc.values()),
-        "unified": unified, "risk_gate": native,
+        "unified": unified, "risk_gate": native, "native_diagnostics": native_diagnostics(data),
     }
 
 

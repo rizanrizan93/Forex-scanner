@@ -3,7 +3,7 @@
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint_commit": null,
-  "last_financial_checkpoint": "CP27_TERMINAL.json",
+  "last_financial_checkpoint": "CP29_CP30_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -14,7 +14,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP29_COMPOUND_PREREG.json and CP30_EUR_PREREG.json",
+    "current_batch": "CP31_PERSISTENCE_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json"
   },
@@ -44,7 +44,8 @@
       "CP26": "80b152b5b5dd96b46fb5188dca3ad9984f2277be8112ba6378c13da3161feb6e",
       "CP27": "1d592d03f91c594cef525aa04739db920e27e406fc0331931bc9763a440ba178",
       "CP29": "06e258bf69ec3fa569b576db6122e3794c9145990602434974311d7d2979cd73",
-      "CP30": "83d55f2483174d60f1c3ff7b6f2d6e694dc63873fedf20b85b06729f60c61b5b"
+      "CP30": "83d55f2483174d60f1c3ff7b6f2d6e694dc63873fedf20b85b06729f60c61b5b",
+      "CP31": "d80b60b2d00ba8fa1462399c996fb9b13efc61f84fb1aff9c3ed063f9236ec6b"
     }
   },
   "cache_manifest": {
@@ -60,5 +61,12 @@
     "sampled_equity": "20261205 + block + 1000 * cost; blocks 12/24/48/96",
     "daily_regime": "20261205 + block + 100 * regime_mode + 2000; blocks 20/60"
   },
-  "deployment": "Research only. Production and frozen references outside scope."
+  "deployment": "Research only. Production and frozen references outside scope.",
+  "validation": {
+    "completed": [
+      "CP26_NATIVE_VALIDATION.json",
+      "CP27_NATIVE_VALIDATION.json"
+    ],
+    "active": "CP27 alternate native path A, no market-path MC qualification"
+  }
 }

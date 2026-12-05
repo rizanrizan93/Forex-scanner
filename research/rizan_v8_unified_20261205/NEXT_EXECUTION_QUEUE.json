@@ -2,8 +2,14 @@
   "queue": [
     {
       "order": 0,
-      "candidate": "CP29 controlled upward risk and CP30 native EUR basket",
+      "candidate": "CP31 robust losing-family persistence",
       "status": "COMPUTING",
+      "dependency": "Use CP27 controls and unchanged portfolio risk."
+    },
+    {
+      "order": 0,
+      "candidate": "CP29 controlled upward risk and CP30 native EUR basket",
+      "status": "TERMINAL_CP29_CP30",
       "dependency": "CP27 best paired V8 balance, MC failed. CP28 geometry proxy rejected."
     },
     {

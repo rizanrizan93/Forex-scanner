@@ -439,5 +439,25 @@
   "source15_signal_hashes": {
     "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
     "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+  },
+  "native_diagnostics": {
+    "maximum_simultaneous_positions": 1,
+    "maximum_simultaneous_symbols": 1,
+    "maximum_gross_entry_notional_usd": 2122224.0000000005,
+    "peak_equity": 60047.45049999028,
+    "peak_equity_utc": "2016-03-31T14:14:20Z",
+    "drawdown_trough_utc": "2024-02-22T07:03:39Z",
+    "unrecovered_at_end": true,
+    "last_order_exit": "2024-02-22T07:03:39Z",
+    "asset_orders": {
+      "XAUUSD": {
+        "orders": 957,
+        "net_pnl": 6537.369650010219
+      },
+      "EURUSD": {
+        "orders": 1341,
+        "net_pnl": 26392.566499973706
+      }
+    }
   }
 }

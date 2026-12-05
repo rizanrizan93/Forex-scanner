@@ -43,3 +43,5 @@ CP24 enables `three-asset-basket`. CP25 enables `fixed-headroom` and `three-asse
 CP26 adds `three-asset-regime` using the existing completed-day market kernel. CP27 adds `three-asset-sizing`, which changes SOURCE15 risk selection using settled paired evidence without changing entry ordering. CP28 screen is a separate proxy run with `screen_contract_geometry.py`; it does not simulate a shared wallet.
 
 Use `three-asset-compound` for the bounded upward sizing trial and `three-asset-eur` for the F0245 adapter ablation. Both compare with `three-asset-sizing` using the same market and tape hashes. Use separate cache parents for any physical prefix or perturbed market run.
+
+CP31 uses `three-asset-persistence` and compares with CP27 on path B at both cost levels. Use `--path A` with `three-asset-sizing` for the legacy deterministic alternate intraminute path. Keep its receipt out of the paired path B leaderboard.

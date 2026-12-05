@@ -1,6 +1,6 @@
 using cAlgo.API;
 
-enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur }
+enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence }
 
 readonly record struct ModuleKey(int Symbol, int Family);
 readonly record struct SeedGeometry(
@@ -28,9 +28,13 @@ sealed class PairedGrowthEvidence
     }
 
     public double Score(double risk, bool penalizeUncertainty = true) =>
-        Math.Min(CostScore(risk, false, penalizeUncertainty), CostScore(risk, true, penalizeUncertainty));
+        Math.Min(CostScore(risk, false, penalizeUncertainty ? -1 : 0),
+            CostScore(risk, true, penalizeUncertainty ? -1 : 0));
 
-    double CostScore(double risk, bool stressed, bool penalizeUncertainty)
+    public bool PersistentNegative(double risk) => Count == 32 &&
+        CostScore(risk, false, 1.645) < 0 && CostScore(risk, true, 1.645) < 0;
+
+    double CostScore(double risk, bool stressed, double uncertaintyMultiplier)
     {
         double mean = 0, squared = 0;
         int n = 0;
@@ -44,7 +48,7 @@ sealed class PairedGrowthEvidence
             mean += delta / ++n;
             squared += delta * (growth - mean);
         }
-        return n < 2 ? 0 : mean - (penalizeUncertainty ? Math.Sqrt(Math.Max(0, squared) / (n * (n - 1))) : 0);
+        return n < 2 ? 0 : mean + uncertaintyMultiplier * Math.Sqrt(Math.Max(0, squared) / (n * (n - 1)));
     }
 }
 
@@ -113,12 +117,13 @@ sealed partial class SeedController
     int maximumPositions, switches;
 
     public bool UnifiedEnabled => unifiedArm != UnifiedArm.Off;
-    public bool XauBasketEnabled => unifiedArm is UnifiedArm.XauBasketFixed or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur;
-    public bool BtcBasketEnabled => unifiedArm is UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur;
-    public bool XauRegimeEnabled => unifiedArm is UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur;
-    bool SeedSizingExperiment => unifiedArm is UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur;
+    public bool XauBasketEnabled => unifiedArm is UnifiedArm.XauBasketFixed or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence;
+    public bool BtcBasketEnabled => unifiedArm is UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence;
+    public bool XauRegimeEnabled => unifiedArm is UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence;
+    bool SeedSizingExperiment => unifiedArm is UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence;
     bool CompoundingExperiment => unifiedArm == UnifiedArm.ThreeAssetCompound;
     public bool EurBasketEnabled => unifiedArm == UnifiedArm.ThreeAssetEur;
+    bool PersistenceExperiment => unifiedArm == UnifiedArm.ThreeAssetPersistence;
     public Func<bool>? EurBasketBusy { get; set; }
     public Func<bool>? EurBasketPending { get; set; }
     public Func<string, string, bool>? OwnsEurBasketOrder { get; set; }
@@ -136,7 +141,7 @@ sealed partial class SeedController
     bool FixedOrder => unifiedArm is UnifiedArm.Fixed or UnifiedArm.FixedRecovery or UnifiedArm.FixedHeadroom || XauBasketEnabled;
     bool RecoveryEnabled => unifiedArm is UnifiedArm.FixedRecovery or UnifiedArm.ConfigurationRecovery;
     bool DynamicSizing => unifiedArm is UnifiedArm.Configuration or UnifiedArm.ConfigurationRecovery or UnifiedArm.ConfigurationMean;
-    bool ConcurrentPositions => DynamicSizing || unifiedArm is UnifiedArm.Concurrent or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur;
+    bool ConcurrentPositions => DynamicSizing || unifiedArm is UnifiedArm.Concurrent or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence;
     bool IncumbentPreference => ConcurrentPositions || unifiedArm == UnifiedArm.Persistent;
 
     static UnifiedArm ReadUnifiedArm()
@@ -162,6 +167,7 @@ sealed partial class SeedController
             "three-asset-sizing" => UnifiedArm.ThreeAssetSizing,
             "three-asset-compound" => UnifiedArm.ThreeAssetCompound,
             "three-asset-eur" => UnifiedArm.ThreeAssetEur,
+            "three-asset-persistence" => UnifiedArm.ThreeAssetPersistence,
             "fixed-headroom" => UnifiedArm.FixedHeadroom,
             _ => throw new ArgumentException("UNKNOWN_UNIFIED_RESEARCH_ARM")
         };
@@ -319,6 +325,12 @@ sealed partial class SeedController
             }
 
             var (riskIndex, score, observations) = SelectRisk(key, module.Risk, scale);
+            if (PersistenceExperiment && evidence.TryGetValue(key, out var persisted) &&
+                persisted.PersistentNegative(Risks[riskIndex] * scale))
+            {
+                Bump("PersistentPairedNegativeRejected");
+                continue;
+            }
             double admissionScore = unifiedArm == UnifiedArm.ConfigurationMean && observations >= 16
                 ? evidence[key].Score(Risks[riskIndex] * scale, penalizeUncertainty: false)
                 : score;

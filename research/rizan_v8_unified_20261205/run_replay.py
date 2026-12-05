@@ -18,7 +18,7 @@ SIGNALS = {
     "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
     "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207",
 }
-ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "legacy")
+ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "legacy")
 
 
 def digest(path):
@@ -93,7 +93,7 @@ def run(args):
         MACRO_DATA=str(args.output / "macro_off.json"),
         RESEARCH_CONFIGS=str(args.output / "profile.json"),
         SEED_DATA=str(seed),
-        RESEARCH_PATH="B",
+        RESEARCH_PATH=args.path,
         RESEARCH_COST=str(args.cost),
         DOTNET_GCHeapHardLimit="0x100000000",
         DOTNET_gcServer="0",
@@ -141,6 +141,7 @@ if __name__ == "__main__":
     parser.add_argument("--source15", type=Path, required=True)
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--dotnet", type=Path, required=True)
+    parser.add_argument("--path", choices=("A", "B"), default="B")
     parser.add_argument("--variant", choices=("canonical", "prefix", "shock"), default="canonical")
     parser.add_argument("--output", type=Path, required=True)
     raise SystemExit(run(parser.parse_args()))

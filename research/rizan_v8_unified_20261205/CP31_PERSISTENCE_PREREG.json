@@ -1,0 +1,6 @@
+{
+  "hypothesis": "CP12A's negative-evidence persistence can reduce exposure to persistently losing SOURCE15 families without returning to CP22's starvation. CP27 has the best actual paired V8 growth at preregistration but both MC gates failed.",
+  "arm": "three-asset-persistence against CP27 three-asset-sizing",
+  "single_change": "Once exactly 32 paired shadows have matured, skip a SOURCE15 candidate only if both mean log growth plus 1.645 sample standard errors are below zero at the risk index already selected by CP27. Keep the native basket contracts and the remainder of CP27 frozen, including no capital handoff, no additional exploration and the common risk authority.",
+  "decision": "Require paired growth and both sampled-equity risk ceilings. If growth deteriorates, keep CP27 and archive the negative result. Regime and risk state are inputs known at decision time."
+}

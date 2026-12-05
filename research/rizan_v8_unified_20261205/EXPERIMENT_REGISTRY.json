@@ -299,6 +299,46 @@
       "raw_receipt_sha256": "6fd6ccbaf0ad59a273faa0b6614a59abb4daf2c76acad6b72f264fdc2eafc001",
       "runtime_sha256": "1d592d03f91c594cef525aa04739db920e27e406fc0331931bc9763a440ba178",
       "profile_sha256": "d074ae6ffdf37623ddf618f4eff00a7c659f88abddc1aa1203beb87ac68676e1"
+    },
+    {
+      "arm": "three-asset-compound",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 55176.729968905354,
+      "receipt": "receipts/three-asset-compound_B1.json",
+      "raw_receipt_sha256": "9cb47df19555e801fc9ef3f8edf0fdd988d969b795b2e831b153adea39b4cb1b",
+      "runtime_sha256": "06e258bf69ec3fa569b576db6122e3794c9145990602434974311d7d2979cd73",
+      "profile_sha256": "7c1720c0d80e6defc465547ee3afdd570c0f1a91d9396ffba687639c621ec1de"
+    },
+    {
+      "arm": "three-asset-compound",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 6523.5165765558095,
+      "receipt": "receipts/three-asset-compound_B2.json",
+      "raw_receipt_sha256": "9bc752662eef1659874c4d294fd47225b135a9031a9a9d9176e5e2b7cad6d55b",
+      "runtime_sha256": "06e258bf69ec3fa569b576db6122e3794c9145990602434974311d7d2979cd73",
+      "profile_sha256": "7c1720c0d80e6defc465547ee3afdd570c0f1a91d9396ffba687639c621ec1de"
+    },
+    {
+      "arm": "three-asset-eur",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 46794.24864922745,
+      "receipt": "receipts/three-asset-eur_B1.json",
+      "raw_receipt_sha256": "b6dea6f77919d3b8792b41b0aea9193a817294929ac59b246c420f248e73f559",
+      "runtime_sha256": "83d55f2483174d60f1c3ff7b6f2d6e694dc63873fedf20b85b06729f60c61b5b",
+      "profile_sha256": "65e750973d9bc5ff3fe4c8f6ecbe29ddbd54e364b70c84aea9db9bd5274244cd"
+    },
+    {
+      "arm": "three-asset-eur",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 5324.585918797327,
+      "receipt": "receipts/three-asset-eur_B2.json",
+      "raw_receipt_sha256": "81b0959a2662168b821cb5909125f8569a7288e917207d164e5fc6d1e07109e8",
+      "runtime_sha256": "83d55f2483174d60f1c3ff7b6f2d6e694dc63873fedf20b85b06729f60c61b5b",
+      "profile_sha256": "65e750973d9bc5ff3fe4c8f6ecbe29ddbd54e364b70c84aea9db9bd5274244cd"
     }
   ],
   "failed_attempts": [
@@ -325,18 +365,14 @@
   "current_batch": {
     "status": "COMPUTING",
     "arms": [
-      "three-asset-compound",
-      "three-asset-eur"
+      "three-asset-persistence"
     ],
     "costs": [
       1,
       2
     ],
-    "prereg": [
-      "CP29_COMPOUND_PREREG.json",
-      "CP30_EUR_PREREG.json"
-    ],
-    "prefix_validation": "CP27"
+    "prereg": "CP31_PERSISTENCE_PREREG.json",
+    "substrate_diagnostic": "CP27 path A native from same canonical inputs, one path sensitivity, no Monte Carlo promotion"
   },
   "proxy_screens": [
     {
