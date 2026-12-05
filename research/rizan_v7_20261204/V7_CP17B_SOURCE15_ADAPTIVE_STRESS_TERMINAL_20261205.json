@@ -1,0 +1,62 @@
+{
+  "checkpoint": "CP17B_SOURCE15_ADAPTIVE_STRESS_TERMINAL",
+  "status": "ACTUAL_NATIVE_B2_NUMERICAL_RISK_PASS_B1_PENDING",
+  "parent": "f14d9e09388c63abaaeec9e092a423b7d814cc75",
+  "input": {
+    "profile_sha256": "3b1a1033f9531376d9bdbbed68bdb6eace876cdaad65bc125d2f234d273fdcab",
+    "tapes": [
+      "6f720832c87954cc86ae72fceb8451b62b148aa01968a2fe37700174b25f0ee6",
+      "a17999c2258147c874a91c536c70f83586b10d51d5057d08a5ab6d67708ad6bb"
+    ],
+    "signals": 9343,
+    "reduced": 3321,
+    "prefix_rows": 1976,
+    "prefix_exact": true
+  },
+  "result": {
+    "cost": 2,
+    "initial": 100,
+    "continuous": true,
+    "leverage": 200,
+    "balance": 1216118.7755587685,
+    "dd": 37.39667925819413,
+    "mc_p95": 58.712201161494335,
+    "margin": 44.2281039012569,
+    "pf": 1.660647815513367,
+    "baskets": 2111,
+    "handoff": "2016-03-30T15:50:00Z",
+    "handoff_balance": 2616.515000000835,
+    "receipt_sha256": "5de39adc96dc6df8f5ac7b6a25dd115d32b548ff0ee82e31eee34ae05b081373",
+    "ledger_residual": 1.5599653124809265e-8,
+    "mc_paths": 16000,
+    "breach60_by_block": [
+      154,
+      148,
+      109,
+      66
+    ]
+  },
+  "supplementary_daily_mc": {
+    "control": [
+      59.387060696964866,
+      60.77629098011782,
+      58.75079669462841,
+      58.17066276784827
+    ],
+    "adapt": [
+      58.581107937782996,
+      59.66571350278972,
+      58.07131866404248,
+      56.58906558828254
+    ],
+    "blocks": [
+      "20_uniform",
+      "20_regime",
+      "60_uniform",
+      "60_regime"
+    ],
+    "paths_per_block": 4000,
+    "classification": "New sampled daily equity geometry diagnostic, not exact V6 method or controller-in-loop."
+  },
+  "decision": "Stress gate passes, continue paired B1 per prereg. No promotion, no independent OOS or production change."
+}
