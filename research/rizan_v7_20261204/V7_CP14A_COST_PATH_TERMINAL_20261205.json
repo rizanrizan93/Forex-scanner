@@ -1,0 +1,51 @@
+{
+  "checkpoint": "CP14A_COST_PATH_TERMINAL",
+  "status": "ACTUAL_ARCHIVED_LEDGER_DIAGNOSTIC_VETO_REJECTED",
+  "parent": "f6ddac1b9b30d2f64032f6b7f67947fec0a6f928",
+  "input_archive_sha256": "d355352ec4b2598a2274e5607c0b3030e2388cc409dda01d3a248c9dbc32274b",
+  "source_sha256": "a1d8b79f9fe1a7d4cb0c9434f1ee91c6605ab444251ca7259e18ffd58163dfe2",
+  "full_diagnostic_sha256": "4ec382c067e82fa1c704f4a714e77fb6326a043709e27554600a5f25661a89bf",
+  "balance_ratio": 797.4992888702411,
+  "handoff_ratio": 11.786946624927287,
+  "growth_multiple_ratio": 67.65953170464626,
+  "stress_retention_pct": 0.12539196134163666,
+  "matched_growth": {
+    "same_entry_symbol_origin": 536,
+    "normal_only": 341,
+    "stress_only": 152,
+    "matched_by_symbol": {
+      "XAUUSD": 244,
+      "EURUSD": 176,
+      "BTCUSD": 116
+    },
+    "xau_normal_only_pnl": 16018874.412743632,
+    "eur_normal_only_pnl": -1486392.5078172097,
+    "eur_matched_normal_pnl": 451299.4908677052
+  },
+  "veto": {
+    "normal": {
+      "raw_sha256": "a5a96548bc845c58bf4c214dc63e4f2f10b7632eaba2b9ad1f6c508dd8e9dbe0",
+      "baskets": 877,
+      "denied": 5,
+      "denied_pnl": -3118.862952631935,
+      "score_delta": 0.002841133974984013,
+      "prefix_decisions": 352
+    },
+    "stress": {
+      "raw_sha256": "8fcd69b8d23917e8ab63342d98e3f6143240340944824a58d6383fc16d2203f1",
+      "baskets": 688,
+      "denied": 4,
+      "denied_pnl": 77.27300000002033,
+      "score_delta": -0.0068521716784159655,
+      "prefix_decisions": 344
+    },
+    "prefix_2023_exact_both": true
+  },
+  "decision": "Reject negative-evidence veto on observed fill tape as insufficient and stress-negative. Do not delete EUR based on realized aggregate loss; matched EUR baskets profitable in both paths. Need native sizing and opportunity tests. CP14B prereg separate. No new market replay or MC here.",
+  "limitations": [
+    "Endogenous filled tape; no rejected opportunities; retrospective matching; normalized scores not wallet returns, overlapping observations.",
+    "Event-tape prefix only, not physical price-prefix or independent OOS.",
+    "Historic base membership, modeled M1, broker capacity unresolved."
+  ],
+  "production_changes": false
+}
