@@ -1,0 +1,69 @@
+{
+  "checkpoint": "RIZAN_V7_CP12_TERMINAL",
+  "status": "RESEARCH_COMPLETE_FOR_CP12_NOT_QUALIFIED",
+  "parent": "3052a832ead7b33d0b3c4920e0cd2862618e91ca",
+  "native_terminals": 11,
+  "mc_paths": 176000,
+  "initial": 100,
+  "continuous_wallet": true,
+  "leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "phase_a_checkpoint": "65236eb1c39621d301fe81e602e6e6ae77ece547",
+  "static_control_checkpoint": "294b30d3f071c39262144844c9f6c770be9a3af6",
+  "full_integration": {
+    "profile_sha256": "be061d1dd747924f767b1df8e65a415132194af5a8873587226b3e4ec2675194",
+    "runtime_artifact": 15897406585,
+    "raw_signals": 6246,
+    "selected": 5019,
+    "blocked": 1227,
+    "early_selected_prefix_exact": true,
+    "rows": [
+      {
+        "cost": 1,
+        "balance": 38560.90209997705,
+        "dd": 45.029178616314915,
+        "mc_p95": 60.96496044150869,
+        "margin": 37.05598653773177,
+        "baskets": 1658,
+        "pf": 1.159644769298539,
+        "handoff": "2019-06-20T08:15:00Z",
+        "handoff_balance": 38560.90209997705,
+        "growth_preflight": 1802,
+        "growth_preflight_blocked": 1802,
+        "growth_baskets": 0,
+        "receipt_sha256": "345c6f1188e5b3a6940cca438c2e8b40f93249e2f00d63095bed709dc624a619"
+      },
+      {
+        "cost": 2,
+        "balance": 3644.610300002679,
+        "dd": 45.065601624212725,
+        "mc_p95": 61.39509168837935,
+        "margin": 25.602703134896746,
+        "baskets": 1536,
+        "pf": 1.1773696641622322,
+        "handoff": "2019-06-20T08:15:00Z",
+        "handoff_balance": 3644.610300002679,
+        "growth_preflight": 1802,
+        "growth_preflight_blocked": 1802,
+        "growth_baskets": 0,
+        "receipt_sha256": "5e1890518695718a635cc61c83e37dc994261ec5490732f70183845fb5894242"
+      }
+    ]
+  },
+  "decision": "Reject both full CP12D arms. Handoff under drawdown and zero accepted growth intents demonstrates the exclusive handoff failure; exact per-intent denial reasons not isolated. Next ablation concurrent reversible risk-budget allocation with original equity peak preserved, not relaxed hard limits or synthetic resets. No new qualified leader or $10B result.",
+  "limitations": [
+    "Historical base8400 membership not fully causal; modeled M1 and shadow proxy; sampled-equity MC not market-path; independent OOS and broker capacity unverified.",
+    "Exact CP57 profile not recovered; FIXED reproduces CP44 balances instead.",
+    "STATIC08 B2 not freshly rerun. Failed runtime flag invocations and duplicate wrapper run excluded.",
+    "Concurrent allocation not yet implemented. No protected refs, main, frozen, VPS, LIVE changes."
+  ],
+  "evidence": {
+    "name": "RIZAN_CP12_EVIDENCE_20261205.zip",
+    "sha256": "cdfec6e9e665baa540dfec5a915ed2dc6c555e3c933ca370035d107a37736c1a",
+    "bytes": 21648317,
+    "entries": 249,
+    "zip_integrity_pass": true,
+    "private_prices_and_runtime_binaries_not_redistributed": true
+  },
+  "production_changes": false
+}
