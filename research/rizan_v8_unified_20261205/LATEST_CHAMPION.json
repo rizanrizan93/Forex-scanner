@@ -36,17 +36,25 @@
   "fully_validated": null,
   "v8_controls": {
     "growth": {
-      "name": "SOURCE15 fixed",
-      "normal_end_usd": 33012.290049983814,
-      "stress_receipt": "receipts/fixed_B2.json",
-      "receipt": "receipts/fixed_B1.json"
+      "name": "three-asset-sizing",
+      "normal_end_usd": 74612.27952387548,
+      "stress_end_usd": 7325.9937449785575,
+      "receipt": "receipts/three-asset-sizing_B1.json",
+      "stress_receipt": "receipts/three-asset-sizing_B2.json",
+      "qualification": "Best verified unified V8 growth in this research branch at CP27. Both sampled-equity MC gates failed. No promotion."
     },
     "numerical_risk": {
       "name": "SOURCE15 configuration",
       "receipt": "receipts/configuration_B1.json",
       "stress_receipt": "receipts/configuration_B2.json"
     },
-    "prospective": null
+    "prospective": null,
+    "early_growth": {
+      "name": "three-asset-sizing",
+      "end_2018_normal": 83811.15141839701,
+      "end_2018_stress": 7328.439868427561,
+      "qualification": "Best cost-1 early growth on branch at CP27. Historical CP18D retains higher cost-2 2018 diagnostic."
+    }
   },
   "static08_reference": {
     "candidate": "STATIC08 frozen full paired control",

@@ -1,0 +1,7 @@
+{
+  "hypothesis": "CP27's risk-only selection improves normal compounding materially. A narrowly bounded upward step may capture persistent positive geometric growth while keeping the existing portfolio ceilings and freeze guard.",
+  "arm": "three-asset-compound against three-asset-sizing",
+  "eligibility": "Completed paired 32-observation window. Evaluate at most the next original registered risk level and never exceed existing index 3 (5% pre-authority intent sizing). Permit the higher intent only if the worse cost has positive conservative mean-minus-standard-error log growth and improves the worse-cost unpenalized score selected by CP27.",
+  "portfolio": "Preserve the same selection order, continuous wallet, CP25 headroom, authoritative order reservation, account stress limits, leverage and symbol exposure. No change to broker max volume, margin, hard drawdown or costs.",
+  "decision": "Ablation only. Require paired ending-balance growth and all numerical gates before promotion. Report selections and retain previous growth and stress champions."
+}

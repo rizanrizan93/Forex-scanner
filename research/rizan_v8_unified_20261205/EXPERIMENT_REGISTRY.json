@@ -279,6 +279,26 @@
       "raw_receipt_sha256": "be2d9ceb35efe2b8e0c456903780c73f6c484d54f8dd67e53fe9b7d30ae8d454",
       "runtime_sha256": "80b152b5b5dd96b46fb5188dca3ad9984f2277be8112ba6378c13da3161feb6e",
       "profile_sha256": "4619b8c4f033e6ef9f91ea85ff7eddf84c5e843e14c58c3de889137d3e27d41f"
+    },
+    {
+      "arm": "three-asset-sizing",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 74612.27952387548,
+      "receipt": "receipts/three-asset-sizing_B1.json",
+      "raw_receipt_sha256": "8c7ebb0a7047f029780442caa8140796d4520b3454b292776800b9984861c8c1",
+      "runtime_sha256": "1d592d03f91c594cef525aa04739db920e27e406fc0331931bc9763a440ba178",
+      "profile_sha256": "d074ae6ffdf37623ddf618f4eff00a7c659f88abddc1aa1203beb87ac68676e1"
+    },
+    {
+      "arm": "three-asset-sizing",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 7325.9937449785575,
+      "receipt": "receipts/three-asset-sizing_B2.json",
+      "raw_receipt_sha256": "6fd6ccbaf0ad59a273faa0b6614a59abb4daf2c76acad6b72f264fdc2eafc001",
+      "runtime_sha256": "1d592d03f91c594cef525aa04739db920e27e406fc0331931bc9763a440ba178",
+      "profile_sha256": "d074ae6ffdf37623ddf618f4eff00a7c659f88abddc1aa1203beb87ac68676e1"
     }
   ],
   "failed_attempts": [
@@ -304,13 +324,27 @@
   ],
   "current_batch": {
     "status": "COMPUTING",
-    "candidate": "three-asset-sizing",
+    "arms": [
+      "three-asset-compound",
+      "three-asset-eur"
+    ],
     "costs": [
       1,
       2
     ],
-    "prereg": "CP27_SIZING_PREREG.json",
-    "screening": "CP28_GEOMETRY_PREREG.json",
-    "native_prefix_validation": "CP26"
-  }
+    "prereg": [
+      "CP29_COMPOUND_PREREG.json",
+      "CP30_EUR_PREREG.json"
+    ],
+    "prefix_validation": "CP27"
+  },
+  "proxy_screens": [
+    {
+      "prereg": "CP28_GEOMETRY_PREREG.json",
+      "result": "CP28_GEOMETRY_SCREEN.json",
+      "configurations": 405,
+      "scenarios": 504522,
+      "decision": "Reject winner selection by proxy contract geometry. All three held-out historical folds deteriorated in both cost arms."
+    }
+  ]
 }

@@ -41,3 +41,5 @@ If a CP20 or CP22 `--variant shock` copy survived but the original market archiv
 CP24 enables `three-asset-basket`. CP25 enables `fixed-headroom` and `three-asset-headroom`. Use the same prepared build and canonical cache rules. The V5 authority preserves the high-water mark. CP25 sizes to a fraction of projected stressed room before the existing 45% freeze. See the preregistrations and terminal receipts for the exact policy, source pins, random seeds, and replay outputs.
 
 CP26 adds `three-asset-regime` using the existing completed-day market kernel. CP27 adds `three-asset-sizing`, which changes SOURCE15 risk selection using settled paired evidence without changing entry ordering. CP28 screen is a separate proxy run with `screen_contract_geometry.py`; it does not simulate a shared wallet.
+
+Use `three-asset-compound` for the bounded upward sizing trial and `three-asset-eur` for the F0245 adapter ablation. Both compare with `three-asset-sizing` using the same market and tape hashes. Use separate cache parents for any physical prefix or perturbed market run.

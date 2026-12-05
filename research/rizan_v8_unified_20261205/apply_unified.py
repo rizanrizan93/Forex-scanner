@@ -30,7 +30,7 @@ def apply(tree):
         (" public object Run(){\n  bool cp37Waiting", " public object Run(){\n  seed.ValidateUnifiedScope();\n  ConfigureUnifiedBasket();\n  bool cp37Waiting"),
         ("seed.Manage(host.Server.TimeInUtc);seed.Enter(at);if(seed.GrowthEnabled)",
          "seed.Manage(host.Server.TimeInUtc);if(seed.UnifiedEnabled)seed.EnterUnified(at,he,hx,ed,xd,"
-         "ProposeUnifiedBasket(at,hx),ProposeUnifiedBtcBasket(at,hb),CommitUnifiedNativeBasket);"
+         "ProposeUnifiedBasket(at,hx),ProposeUnifiedBtcBasket(at,hb),ProposeUnifiedEurBasket(at,he),CommitUnifiedNativeBasket);"
          "else seed.Enter(at);if(seed.GrowthEnabled)"),
         ('if(V5ReplayGate.Enabled)File.WriteAllText(args[2]+".v5_gate.json",JsonSerializer.Serialize(engine.V5Audit()));',
          'if(V5ReplayGate.Enabled)File.WriteAllText(args[2]+".v5_gate.json",JsonSerializer.Serialize(engine.V5Audit()));'
@@ -53,7 +53,7 @@ def apply(tree):
     rewrite(native / "V5ReplayGate.cs", [
         (" readonly OrderAuthority authority;", """ readonly OrderAuthority authority;
  readonly bool unifiedHeadroom = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
-     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing";"""),
+     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur";"""),
         ("  return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput",
          """  if(unifiedHeadroom)
     desired=UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,
@@ -168,7 +168,28 @@ def apply(tree):
 #endif
     internal void Enter(BtcSignal s,DateTime now){"""),
     ])
-    for filename in ("UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs", "UnifiedXauBasket.cs", "UnifiedBtcBasket.cs", "UnifiedHeadroom.cs"):
+    rewrite(tree / "source/eur/RizanRobot.cs", [
+        ("    private void QueueStage(int stage,double fill)", """#if REPLAY
+    internal double UnifiedEurChildUnits => Contract.ChildUnits;
+    internal Basket? PreviewUnifiedEurBasket(Signal s, DateTime now, double fast, double slow)
+    {
+        if (!Symbol.MarketHours.IsOpened(now) || Symbol.Ask-Symbol.Bid>.00022)
+            return null;
+        if (Contract.Hash==F0245Policy.ConfigHash)
+            s=F0245Policy.ExecutionSignal(s);
+        var side=s.Side==1 ? TradeType.Buy : TradeType.Sell;
+        double margin=Symbol.GetEstimatedMargin(side,Contract.ChildUnits);
+        double adjustment=Math.Min(FrozenCore.EurScale(new EurState{Fast=fast,Slow=slow}),s.AsiaExtra ? .1 : 1) *
+            EarlyRiskPolicy.Factor(Contract.Symbol,now,Account.Balance);
+        var start=Batch ? EurBatchExecution.Start :
+            (Func<FrozenContract,Signal,double,double,double,double,double,double,double,double,Basket?>) FrozenCore.StartBasket;
+        return start(Contract,s,Quote(s.Side),Account.Balance,Account.Equity,Account.FreeMargin,
+            Account.Margin,margin,adjustment,_state.PeakEquity);
+    }
+#endif
+    private void QueueStage(int stage,double fill)"""),
+    ])
+    for filename in ("UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs", "UnifiedXauBasket.cs", "UnifiedBtcBasket.cs", "UnifiedEurBasket.cs", "UnifiedHeadroom.cs"):
         shutil.copy2(HERE / filename, native / filename)
 
 

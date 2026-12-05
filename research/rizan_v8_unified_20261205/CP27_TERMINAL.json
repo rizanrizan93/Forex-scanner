@@ -1,0 +1,43 @@
+{
+  "status": "V8_GROWTH_CHALLENGER_RETAINED_NO_PROMOTION",
+  "source_checkpoint": "9ebdd111916dfb7c847b31a6539397d8d7da9b3f",
+  "rows": [
+    {
+      "arm": "three-asset-sizing",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 74612.27952387548,
+      "receipt": "receipts/three-asset-sizing_B1.json",
+      "raw_receipt_sha256": "8c7ebb0a7047f029780442caa8140796d4520b3454b292776800b9984861c8c1",
+      "runtime_sha256": "1d592d03f91c594cef525aa04739db920e27e406fc0331931bc9763a440ba178",
+      "profile_sha256": "d074ae6ffdf37623ddf618f4eff00a7c659f88abddc1aa1203beb87ac68676e1",
+      "year2018": 83811.15141839701,
+      "dd": 44.996870690790495,
+      "mc": 64.18200842349358,
+      "daily_regime_mc": 63.56009967052647,
+      "margin": 37.19366970515988,
+      "baskets": 3566
+    },
+    {
+      "arm": "three-asset-sizing",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 7325.9937449785575,
+      "receipt": "receipts/three-asset-sizing_B2.json",
+      "raw_receipt_sha256": "6fd6ccbaf0ad59a273faa0b6614a59abb4daf2c76acad6b72f264fdc2eafc001",
+      "runtime_sha256": "1d592d03f91c594cef525aa04739db920e27e406fc0331931bc9763a440ba178",
+      "profile_sha256": "d074ae6ffdf37623ddf618f4eff00a7c659f88abddc1aa1203beb87ac68676e1",
+      "year2018": 7328.439868427561,
+      "dd": 44.968301839111945,
+      "mc": 64.03603693215423,
+      "daily_regime_mc": 63.68775119676556,
+      "margin": 25.090234309123563,
+      "baskets": 1949
+    }
+  ],
+  "new_native_replays": 2,
+  "mc_paths_per_method": 32000,
+  "decision": "Retain risk-only seed sizing as growth control. Improvement paired but both MC values exceed 60%; target and prospective requirements remain unverified.",
+  "experimental_growth_milestone_achieved": null,
+  "production_changes": false
+}

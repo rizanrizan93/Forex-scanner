@@ -2,8 +2,14 @@
   "queue": [
     {
       "order": 0,
-      "candidate": "CP27 causal risk-only selection and CP28 geometry screening",
+      "candidate": "CP29 controlled upward risk and CP30 native EUR basket",
       "status": "COMPUTING",
+      "dependency": "CP27 best paired V8 balance, MC failed. CP28 geometry proxy rejected."
+    },
+    {
+      "order": 0,
+      "candidate": "CP27 causal risk-only selection and CP28 geometry screening",
+      "status": "TERMINAL_CP27_AND_CP28",
       "dependency": "Native prior controls and canonical hashes verified."
     },
     {

@@ -45,6 +45,8 @@ sealed partial class Simulation
     {
         if (intent.XauBasket)
             return CommitUnifiedBasket(intent);
+        if (intent.EurBasket)
+            return CommitUnifiedEurBasket(intent);
         var engine = host.Btc!;
         var decision = host.Server.TimeInUtc;
         if (!bt.TryGetValue(intent.SignalTime, out var signal) ||

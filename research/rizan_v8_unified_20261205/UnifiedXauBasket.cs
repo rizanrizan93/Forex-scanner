@@ -26,6 +26,8 @@ sealed partial class Simulation
         host.UnifiedSeedOwner = seed.OwnsSeedPosition;
         if (seed.BtcBasketEnabled)
             ConfigureUnifiedBtcBasket();
+        if (seed.EurBasketEnabled)
+            ConfigureUnifiedEurBasket();
         if (seed.XauRegimeEnabled)
             xauRegimes = AdaptiveGrowthBrain.UnifiedMarketHistory(xd);
     }

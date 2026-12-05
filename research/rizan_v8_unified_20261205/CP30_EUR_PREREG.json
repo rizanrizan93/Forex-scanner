@@ -1,0 +1,7 @@
+{
+  "hypothesis": "The pinned native F0245 EUR basket uses a different entry and multi-child exit lifecycle from SOURCE15. Evaluate whether early capital efficiency or complementary capacity improves the strongest current unified candidate.",
+  "arm": "three-asset-eur against CP27 three-asset-sizing",
+  "single_change": "Attach eligible EUR F0245 native basket proposals from the completed CP56 EUR tape. Preserve XAU regime policy, BTC lifecycle, SOURCE15 risk-only selection and projected freeze headroom. Stable intent priority remains XAU and BTC, then EUR basket, then SOURCE15. No handoff or calendar route.",
+  "risk": "Use the original EUR scale, spread ceiling, quote, geometry, minimum volume, stop handling, expiry and shared V5 reservation. Distinct symbols can coexist only with reconciled pending slices and exact basket ownership. Keep policy bounds unchanged.",
+  "decision": "Paired canonical full replay, order attribution and MC. Reject if the EUR basket defers early profitable SOURCE15 opportunities or weakens stress terminal performance."
+}
