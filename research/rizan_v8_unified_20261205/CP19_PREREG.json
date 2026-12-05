@@ -1,0 +1,20 @@
+{
+  "parent": "1020ad38e2d9748f79520f98da488d53525b0b53",
+  "hypothesis": "Competing SOURCE15 families on one continuous wallet can improve early growth after costs when matured evidence controls priority and risk sizing. Measure the effect separately from changes to the signal library and native fill model.",
+  "scope": "Native CP56 SOURCE15 tranche on canonical modeled M1. EURUSD and XAUUSD single-entry modules. The legacy growth, addon and BTC entry paths are disabled only in this tranche. Growth basket adapters require separate work.",
+  "arms": {
+    "fixed": "Stable symbol/family ordering, original risk configuration, globally sequential.",
+    "adaptive": "Matured paired-cost edge ranks and gates intents, original risk configuration, globally sequential.",
+    "persistent": "Adaptive plus a 0.0005 log-growth preference for the last filled family per symbol if it still has positive evidence.",
+    "concurrent": "Persistent with different-symbol positions permitted together under the same native V5 risk authority.",
+    "configuration": "Concurrent with dynamic selection of the original risk index or a smaller registered one using the same evidence."
+  },
+  "policy": {
+    "shadow": "Separate paired modeled 1x/2x positions for every geometrically valid SOURCE15 family with at most one unsettled pair per symbol and family. Track 32 settled pairs. Both legs must use bars fully ended strictly before decision time. Resolve simultaneous bracket hits at the stop. Omit XAU rollover charges from shadow scores. Capture real modeled costs and rollover in the native wallet.",
+    "score": "Minimum across cost arms of mean log(1+risk*net_R) minus one sample standard error. After 16 pairs permit only strictly positive evidence. Cold start uses the original risk index and zero score. Risk variants share the same shadow observations.",
+    "tie_order": "Score descending, symbol ascending, family ascending, then stop, target and risk index ascending.",
+    "ownership": "One single-entry basket per symbol while that symbol is occupied. Expiry by position. Cooldown by symbol after close. Preserve original native expiry, sizing geometry and daily cap which is counted separately per symbol for these ablations.",
+    "risk": "Reuse the native V5 shared account reservation and reconciliation. Keep original seed risk limits and drawdown guard, no resets or new deposits. Gate independently at submission against marked portfolio exposure.",
+    "evaluation": "Native B1 and B2. Report 2012–2018 solely as annual diagnostics. Hold geometry, source data and friction constant across arms. Compare against $10B, DD <60%, margin <=50%, both MC P95 <60%. Modeled backtest only."
+  }
+}

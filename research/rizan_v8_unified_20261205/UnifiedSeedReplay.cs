@@ -1,0 +1,412 @@
+using cAlgo.API;
+
+enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration }
+
+readonly record struct ModuleKey(int Symbol, int Family);
+readonly record struct SeedGeometry(
+    double Entry, double Stop, double Target, DateTime Expires, double PerRisk,
+    double EntryCost, int Side);
+
+readonly record struct UnifiedTradeIntent(
+    ModuleKey Module, int SlIndex, int TpIndex, int HoldIndex, int RiskIndex,
+    DateTime SignalTime, DateTime DecisionTime, SeedGeometry Geometry,
+    double EstimatedMargin, double EstimatedStressedLoss, double RequestedUnits,
+    double GrowthScore, int MaturedSamples);
+
+sealed class PairedGrowthEvidence
+{
+    readonly Queue<(double Normal, double Stress)> history = new();
+    public int Count => history.Count;
+
+    public void Add(double normal, double stress)
+    {
+        if (!double.IsFinite(normal) || !double.IsFinite(stress))
+            throw new InvalidOperationException("UNIFIED_NONFINITE_EVIDENCE");
+        if (history.Count == 32)
+            history.Dequeue();
+        history.Enqueue((normal, stress));
+    }
+
+    public double Score(double risk) =>
+        Math.Min(CostScore(risk, false), CostScore(risk, true));
+
+    double CostScore(double risk, bool stressed)
+    {
+        double mean = 0, squared = 0;
+        int n = 0;
+        foreach (var pair in history)
+        {
+            double factor = 1 + risk * (stressed ? pair.Stress : pair.Normal);
+            if (!(factor > 0))
+                return double.NegativeInfinity;
+            double growth = Math.Log(factor);
+            double delta = growth - mean;
+            mean += delta / ++n;
+            squared += delta * (growth - mean);
+        }
+        return n < 2 ? 0 : mean - Math.Sqrt(Math.Max(0, squared) / (n * (n - 1)));
+    }
+}
+
+sealed class ShadowLeg(SeedGeometry geometry, int symbol, double cost)
+{
+    public double? NetR { get; private set; }
+
+    public void Observe(Row row)
+    {
+        if (NetR.HasValue)
+            return;
+        int side = geometry.Side;
+        double offset = side < 0 ? row.Spread : 0;
+        double open = row.Open + offset;
+        double worst = (side > 0 ? row.Low : row.High) + offset;
+        double best = (side > 0 ? row.High : row.Low) + offset;
+        double exit;
+        if (row.At >= geometry.Expires)
+            exit = open;
+        else if (side * (worst - geometry.Stop) <= 0)
+            exit = side * (open - geometry.Stop) <= 0 ? open : geometry.Stop;
+        else if (side * (best - geometry.Target) >= 0)
+            exit = geometry.Target;
+        else
+            return;
+
+        double slip = (symbol == 0 ? .00001 : .05) * cost;
+        double fees = (symbol == 0 ? .00003 : .03) * cost * 2;
+        NetR = (side * (exit - geometry.Entry) - slip - fees) / geometry.PerRisk;
+    }
+}
+
+sealed class ShadowPair(Data data, int next, ShadowLeg normal, ShadowLeg stress)
+{
+    int nextBar = next;
+
+    public bool Advance(DateTime decision, out double normalR, out double stressR)
+    {
+        while (nextBar < data.Rows.Length && data.Rows[nextBar].At.AddMinutes(1) < decision)
+        {
+            var row = data.Rows[nextBar++];
+            normal.Observe(row);
+            stress.Observe(row);
+            if (normal.NetR is double n && stress.NetR is double s)
+            {
+                normalR = n;
+                stressR = s;
+                return true;
+            }
+        }
+        normalR = stressR = 0;
+        return false;
+    }
+}
+
+sealed partial class SeedController
+{
+    readonly UnifiedArm unifiedArm = ReadUnifiedArm();
+    readonly Dictionary<ModuleKey, PairedGrowthEvidence> evidence = new();
+    readonly Dictionary<ModuleKey, ShadowPair> shadows = new();
+    readonly Dictionary<long, UnifiedTradeIntent> owners = new();
+    readonly Dictionary<int, DateTime> cooldown = new();
+    readonly Dictionary<int, int> lastFamily = new();
+    readonly Dictionary<int, (DateTime Date, int Count)> daily = new();
+    readonly Dictionary<string, int> unifiedCounters = new();
+    int maximumPositions, switches;
+
+    public bool UnifiedEnabled => unifiedArm != UnifiedArm.Off;
+
+    static UnifiedArm ReadUnifiedArm()
+    {
+        string? value = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED");
+        if (string.IsNullOrEmpty(value))
+            return UnifiedArm.Off;
+        return value switch
+        {
+            "fixed" => UnifiedArm.Fixed,
+            "adaptive" => UnifiedArm.Adaptive,
+            "persistent" => UnifiedArm.Persistent,
+            "concurrent" => UnifiedArm.Concurrent,
+            "configuration" => UnifiedArm.Configuration,
+            _ => throw new ArgumentException("UNKNOWN_UNIFIED_RESEARCH_ARM")
+        };
+    }
+
+    public void ValidateUnifiedScope()
+    {
+        if (!UnifiedEnabled)
+            return;
+        if (c == null || !c.SeedOnly || c.HandoffGate != "off" ||
+            c.Universe != 4 || c.Base != 40057 || c.Modules == null ||
+            host.V5Gate == null || !V5ReplayGate.GrowthEnabled ||
+            global::Rizan.V5.DiagnosticWallet.Initial != 100)
+            throw new InvalidOperationException("UNIFIED_RESEARCH_SCOPE");
+    }
+
+    void Bump(string reason) =>
+        unifiedCounters[reason] = unifiedCounters.GetValueOrDefault(reason) + 1;
+
+    SeedGeometry? Geometry(SeedPoint point, SeedModule module, double bid, double ask, double cost)
+    {
+        int side = point.Side;
+        if (side * (bid - point.Anchor) <= 0)
+            return null;
+        double spread = ask - bid;
+        double slip = Slip(point.Symbol, bid, cost);
+        double entry = (side > 0 ? ask : bid) + side * slip;
+        double anchor = point.Anchor + (side < 0 ? spread : 0);
+        double distance = Math.Max(
+            Math.Max(Stops[module.Sl] * point.Atr, side * (entry - anchor)),
+            point.Symbol == 0 ? .00005 : .5);
+        double target = entry + side * Targets[module.Tp] * distance;
+        double stop = entry - side * distance;
+        double entryFee = Fee(point.Symbol, entry, cost);
+        double exitFee = Fee(point.Symbol, target, cost);
+        double perRisk = distance + entryFee + exitFee + slip;
+        if ((Targets[module.Tp] * distance - entryFee - exitFee - slip) / perRisk < .8)
+            return null;
+        DateTime expires = point.At.AddMinutes(Holds[module.Hold]);
+        if (expires > point.At.Date.AddHours(20))
+            expires = point.At.Date.AddHours(20);
+        return new(entry, stop, target, expires, perRisk, spread + slip + entryFee, side);
+    }
+
+    (int Risk, double Score, int Count) SelectRisk(ModuleKey key, int original, double scale)
+    {
+        evidence.TryGetValue(key, out var stats);
+        int count = stats?.Count ?? 0;
+        if (unifiedArm == UnifiedArm.Fixed || stats == null || count < 16)
+            return (original, 0, count);
+
+        int chosen = original;
+        double score = stats.Score(Risks[original] * scale);
+        if (unifiedArm == UnifiedArm.Configuration)
+        {
+            for (int option = 0; option < original; option++)
+            {
+                double next = stats.Score(Risks[option] * scale);
+                if (next > score)
+                    (chosen, score) = (option, next);
+            }
+        }
+        return (chosen, score, count);
+    }
+
+    public void EnterUnified(DateTime at, bool hasEur, bool hasXau, Data eur, Data xau)
+    {
+        if (!tape.TryGetValue(at, out var points))
+            return;
+
+        DateTime decision = host.Server.TimeInUtc;
+        if (unifiedArm != UnifiedArm.Fixed)
+        {
+            foreach (var (module, shadow) in shadows.ToArray())
+            {
+                if (!shadow.Advance(decision, out double normal, out double stress))
+                    continue;
+                if (!evidence.TryGetValue(module, out var stats))
+                    evidence.Add(module, stats = new());
+                stats.Add(normal, stress);
+                shadows.Remove(module);
+                Bump("SettledShadowPairs");
+            }
+        }
+
+        if (!host.PortfolioReady || host.PendingOrders.Count != 0 ||
+            host.Positions.Any(position => !owners.ContainsKey(position.Id)))
+            throw new InvalidOperationException("UNIFIED_UNRECONCILED_WALLET");
+        double reference = Math.Min(host.Account.Balance, host.Account.Equity);
+        double scale = c!.GuardStart > 0 && (peak - host.Account.Equity) / peak >= c.GuardStart
+            ? c.GuardFactor : 1;
+        bool concurrent = unifiedArm is UnifiedArm.Concurrent or UnifiedArm.Configuration;
+        var intents = new List<UnifiedTradeIntent>();
+        foreach (var point in points.Distinct().OrderBy(p => p.Symbol).ThenBy(p => p.Trend)
+                     .ThenBy(p => p.Side).ThenBy(p => p.Atr).ThenBy(p => p.Anchor))
+        {
+            if (point.Symbol == 0 ? !hasEur : !hasXau)
+                continue;
+            var sym = host.Symbols.GetSymbol(Symbols[point.Symbol]);
+            if (!sym.MarketHours.IsOpened(decision))
+                continue;
+            var module = modules[point.Trend >> 8];
+            var key = new ModuleKey(point.Symbol, module.Id);
+            var geometry = Geometry(point, module, sym.Bid, sym.Ask, friction);
+            if (geometry == null)
+                continue;
+
+            if (unifiedArm != UnifiedArm.Fixed && !shadows.ContainsKey(key))
+            {
+                var normal = Geometry(point, module, sym.Bid, sym.Ask, 1);
+                var stress = Geometry(point, module, sym.Bid, sym.Ask, 2);
+                if (normal is SeedGeometry n && stress is SeedGeometry s)
+                {
+                    var data = point.Symbol == 0 ? eur : xau;
+                    shadows.Add(key, new(data, data.Lower(decision),
+                        new(n, point.Symbol, 1), new(s, point.Symbol, 2)));
+                    Bump("StartedShadowPairs");
+                }
+            }
+
+            var (riskIndex, score, observations) = SelectRisk(key, module.Risk, scale);
+            if (observations >= 16 && unifiedArm != UnifiedArm.Fixed && !(score > 0))
+            {
+                Bump("NonpositiveMaturedEvidence");
+                continue;
+            }
+
+            var plan = geometry.Value;
+            var side = point.Side > 0 ? TradeType.Buy : TradeType.Sell;
+            double marginPerUnit = sym.GetEstimatedMargin(side, sym.VolumeInUnitsMin) / sym.VolumeInUnitsMin;
+            double risk = Risks[riskIndex] * scale;
+            double volume = sym.NormalizeVolumeInUnits((1 - c.EntrySizingBuffer) *
+                Math.Min(sym.VolumeInUnitsMax, Math.Min(
+                    reference * risk / (plan.PerRisk + risk * plan.EntryCost),
+                    reference * .5 / (marginPerUnit + .5 * plan.EntryCost))), RoundingMode.Down);
+            if (volume < sym.VolumeInUnitsMin)
+            {
+                Bump("MinimumLotUnaffordable");
+                continue;
+            }
+
+            if ((int)unifiedArm >= (int)UnifiedArm.Persistent && observations >= 16 &&
+                lastFamily.GetValueOrDefault(point.Symbol) == module.Id)
+                score += .0005;
+
+            intents.Add(new(key, module.Sl, module.Tp, module.Hold, riskIndex, at, decision,
+                plan, marginPerUnit * volume, 1.5 * plan.PerRisk * volume, volume, score, observations));
+        }
+
+        if (intents.Count > 1)
+            Bump("CompetingEvents");
+        foreach (var intent in Rank(intents))
+        {
+            int symbol = intent.Module.Symbol;
+            if (owners.Count > 0 && (!concurrent || owners.Values.Any(o => o.Module.Symbol == symbol)))
+            {
+                Bump("OwnershipConflict");
+                continue;
+            }
+            if (decision < cooldown.GetValueOrDefault(symbol))
+            {
+                Bump("Cooldown");
+                continue;
+            }
+            var counted = daily.GetValueOrDefault(symbol);
+            int used = counted.Date == at.Date ? counted.Count : 0;
+            if (used >= Days[c.Day])
+            {
+                Bump("DailyContractLimit");
+                continue;
+            }
+            if (halted)
+                continue;
+            daily[symbol] = (at.Date, used + 1);
+            SubmitUnified(intent, scale);
+        }
+    }
+
+    internal static IOrderedEnumerable<UnifiedTradeIntent> Rank(IEnumerable<UnifiedTradeIntent> intents) =>
+        intents.OrderByDescending(p => p.GrowthScore)
+            .ThenBy(p => p.Module.Symbol).ThenBy(p => p.Module.Family)
+            .ThenBy(p => p.Geometry.Stop).ThenBy(p => p.Geometry.Target)
+            .ThenBy(p => p.RiskIndex);
+
+    void SubmitUnified(UnifiedTradeIntent intent, double scale)
+    {
+        int symbol = intent.Module.Symbol;
+        var g = intent.Geometry;
+        var sym = host.Symbols.GetSymbol(Symbols[symbol]);
+        double reference = Math.Min(host.Account.Balance, host.Account.Equity);
+        double bid = sym.Bid;
+        double distance = Math.Abs(g.Entry - g.Stop);
+        double targetDistance = Math.Abs(g.Target - g.Entry);
+        if (host.Server.TimeInUtc >= g.Expires || !sym.MarketHours.IsOpened(host.Server.TimeInUtc))
+        {
+            Bump("ExpiredAtSubmission");
+            return;
+        }
+        var side = g.Side > 0 ? TradeType.Buy : TradeType.Sell;
+        string label = FormattableString.Invariant(
+            $"RZSEED|{intent.SignalTime.Ticks}|{intent.Module.Family}:{intent.RiskIndex}|{++requests}");
+        TradeResult result;
+        host.UnifiedAbsoluteStop = g.Stop;
+        try
+        {
+            result = host.Send(side, sym.Name, intent.RequestedUnits, label,
+                distance / sym.PipSize, targetDistance / sym.PipSize, "SOURCE15 unified replay");
+        }
+        finally
+        {
+            host.UnifiedAbsoluteStop = null;
+        }
+
+        if (!result.IsSuccessful || result.Position == null)
+        {
+            cooldown[symbol] = host.Server.TimeInUtc.AddMinutes(5);
+            Bump("NativeAdmissionRejected");
+            return;
+        }
+
+        var position = result.Position;
+        entries++;
+        owners.Add(position.Id, intent);
+        maximumPositions = Math.Max(maximumPositions, owners.Count);
+        if (lastFamily.TryGetValue(symbol, out int previous) && previous != intent.Module.Family)
+            switches++;
+        lastFamily[symbol] = intent.Module.Family;
+        Bump($"Fill:{symbol}:{intent.Module.Family}:{intent.RiskIndex}");
+        if (position.VolumeInUnits < intent.RequestedUnits)
+            Bump("ReducedNativeFill");
+
+        if (!host.Protect(position, g.Stop, g.Target, ProtectionType.Absolute).IsSuccessful)
+        {
+            if (!host.ClosePosition(position).IsSuccessful)
+                throw new InvalidOperationException("UNIFIED_UNPROTECTED_POSITION");
+            Bump("ProtectionRejected");
+        }
+        else
+        {
+            host.Mark();
+            double mark = g.Side > 0 ? sym.Bid : sym.Ask;
+            double risk = position.VolumeInUnits * (Math.Max(0, g.Side * (position.EntryPrice - g.Stop))
+                + Fee(symbol, position.EntryPrice, friction) + Fee(symbol, g.Stop, friction)
+                + Slip(symbol, bid, friction));
+            if (risk > reference * Risks[intent.RiskIndex] * scale + 1e-8 ||
+                host.Account.Margin > host.Account.Equity * .5 + 1e-8 ||
+                g.Side * (g.Target - mark) <= 0 || g.Side * (mark - g.Stop) <= 0)
+            {
+                postfillCloses++;
+                if (!host.ClosePosition(position).IsSuccessful)
+                    throw new InvalidOperationException("UNIFIED_POSTFILL_CLOSE_FAILED");
+            }
+        }
+        ManageUnified(host.Server.TimeInUtc);
+    }
+
+    void ManageUnified(DateTime at)
+    {
+        foreach (var position in host.Positions.ToArray())
+        {
+            if (!owners.TryGetValue(position.Id, out var owner))
+                throw new InvalidOperationException("UNIFIED_POSITION_WITHOUT_OWNER");
+            if (at >= owner.Geometry.Expires && !host.ClosePosition(position).IsSuccessful)
+                throw new InvalidOperationException("UNIFIED_EXPIRY_CLOSE_FAILED");
+        }
+        while (cp56HistoryCursor < host.History.Count)
+        {
+            var historical = host.History[cp56HistoryCursor++];
+            if (!owners.Remove(historical.PositionId, out var owner))
+                throw new InvalidOperationException("UNIFIED_SETTLEMENT_WITHOUT_OWNER");
+            record(historical);
+            cooldown[owner.Module.Symbol] = historical.ClosingTime.AddMinutes(historical.NetProfit < 0 ? 60 : 5);
+        }
+        Observe();
+        if (dd >= .6 || host.Account.Balance <= 0)
+            halted = true;
+    }
+
+    public object? UnifiedAudit() => !UnifiedEnabled ? null : new
+    {
+        Arm = unifiedArm.ToString(), maximumPositions, switches,
+        UnresolvedOwners = owners.Count, UnsettledShadows = shadows.Count,
+        Counters = unifiedCounters
+    };
+}

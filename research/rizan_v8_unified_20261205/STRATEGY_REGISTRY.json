@@ -1,0 +1,271 @@
+{
+  "active_adapter": "CP56 native SOURCE15, EURUSD and XAUUSD",
+  "profile_provenance": "4f04dcc5a803aab3e8641f3c0a0caa4ac0c62595 -> CP17 recovery -> 1020ad38e2d9748f79520f98da488d53525b0b53",
+  "historical_family_selection": true,
+  "portfolio_entry_semantics": "same-time batching; identical seed points collapsed; one single-entry owner per symbol in this tranche",
+  "modules": [
+    {
+      "id": 1,
+      "symbol": "XAUUSD",
+      "signal": "Compression breakout SELL",
+      "atr_stop": 1.25,
+      "target_r": 8,
+      "hold_minutes": 480,
+      "original_risk_index": 3,
+      "candidate_risk_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 2,
+      "symbol": "EURUSD",
+      "signal": "Trend liquidity sweep BUY",
+      "atr_stop": 1.25,
+      "target_r": 8,
+      "hold_minutes": 480,
+      "original_risk_index": 0,
+      "candidate_risk_indices": [
+        0
+      ]
+    },
+    {
+      "id": 3,
+      "symbol": "EURUSD",
+      "signal": "Compression breakout BUY",
+      "atr_stop": 1.25,
+      "target_r": 8,
+      "hold_minutes": 480,
+      "original_risk_index": 2,
+      "candidate_risk_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 4,
+      "symbol": "XAUUSD",
+      "signal": "Trend continuation retest SELL",
+      "atr_stop": 1.25,
+      "target_r": 8,
+      "hold_minutes": 480,
+      "original_risk_index": 3,
+      "candidate_risk_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 6,
+      "symbol": "EURUSD",
+      "signal": "Range sweep BUY",
+      "atr_stop": 1.25,
+      "target_r": 8,
+      "hold_minutes": 480,
+      "original_risk_index": 0,
+      "candidate_risk_indices": [
+        0
+      ]
+    },
+    {
+      "id": 7,
+      "symbol": "EURUSD",
+      "signal": "Range sweep SELL",
+      "atr_stop": 1.25,
+      "target_r": 5,
+      "hold_minutes": 240,
+      "original_risk_index": 0,
+      "candidate_risk_indices": [
+        0
+      ]
+    },
+    {
+      "id": 8,
+      "symbol": "XAUUSD",
+      "signal": "Trend liquidity sweep SELL",
+      "atr_stop": 1.25,
+      "target_r": 8,
+      "hold_minutes": 480,
+      "original_risk_index": 0,
+      "candidate_risk_indices": [
+        0
+      ]
+    },
+    {
+      "id": 9,
+      "symbol": "EURUSD",
+      "signal": "Asia-range retest BUY",
+      "atr_stop": 1.25,
+      "target_r": 8,
+      "hold_minutes": 480,
+      "original_risk_index": 1,
+      "candidate_risk_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 10,
+      "symbol": "XAUUSD",
+      "signal": "Opening-range failed breakout SELL",
+      "atr_stop": 1.25,
+      "target_r": 8,
+      "hold_minutes": 480,
+      "original_risk_index": 2,
+      "candidate_risk_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 11,
+      "symbol": "XAUUSD",
+      "signal": "Opening-range sweep SELL",
+      "atr_stop": 1.25,
+      "target_r": 8,
+      "hold_minutes": 480,
+      "original_risk_index": 2,
+      "candidate_risk_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 12,
+      "symbol": "XAUUSD",
+      "signal": "Intermarket relative reclaim SELL",
+      "atr_stop": 1.25,
+      "target_r": 8,
+      "hold_minutes": 480,
+      "original_risk_index": 2,
+      "candidate_risk_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 13,
+      "symbol": "EURUSD",
+      "signal": "Intermarket relative reclaim BUY",
+      "atr_stop": 1.25,
+      "target_r": 8,
+      "hold_minutes": 480,
+      "original_risk_index": 2,
+      "candidate_risk_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 14,
+      "symbol": "EURUSD",
+      "signal": "Intermarket relative sweep SELL",
+      "atr_stop": 1.25,
+      "target_r": 8,
+      "hold_minutes": 480,
+      "original_risk_index": 2,
+      "candidate_risk_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 15,
+      "symbol": "EURUSD",
+      "signal": "Opening-range failed breakout SELL",
+      "atr_stop": 1.25,
+      "target_r": 8,
+      "hold_minutes": 480,
+      "original_risk_index": 2,
+      "candidate_risk_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 16,
+      "symbol": "EURUSD",
+      "signal": "Prior-day sweep SELL",
+      "atr_stop": 1.25,
+      "target_r": 8,
+      "hold_minutes": 480,
+      "original_risk_index": 2,
+      "candidate_risk_indices": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "input_hashes": {
+    "EURUSD": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+    "XAUUSD": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+  },
+  "audited_follow_on_sources": [
+    {
+      "name": "Frozen V1 / BOOTSTRAP125",
+      "ref": "a9769d43ad6316a3b7cda1d2600d4a7e52354390",
+      "entry": "repairs/bootstrap125_v1_20261114/source",
+      "integration": "Extract bootstrap contract from wallet handoff and reuse native basket contracts."
+    },
+    {
+      "name": "STATIC08",
+      "ref": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+      "entry": "research/rizan_v5_20261202/reproduce_cp33_static08_margin40.sh",
+      "integration": "Adapt growth geometry and basket ownership; historical bootstrap admissions excluded."
+    },
+    {
+      "name": "UNCAPPED40; SOURCE15 Adaptive CP17B",
+      "ref": "46c0a465414748ca221b7886e19253bac311bfc0",
+      "entry": "research/rizan_v5_20261202/CP17_UNCAPPED40_FULL_PREREG.json",
+      "integration": "Share native capacity gate. Discovery and sizing must remain separate from submission. CP17B paired-risk pattern reused as evidence design."
+    },
+    {
+      "name": "FAST10; CP13B; CP16A; CP18D",
+      "ref": "1020ad38e2d9748f79520f98da488d53525b0b53",
+      "entry": "research/rizan_v7_20261204",
+      "integration": "Separate selective de-risking and minimum-lot recovery from old growth routing. CP18D early tape alone cannot provide continuous eligibility."
+    },
+    {
+      "name": "RIZAN V4",
+      "ref": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+      "entry": "research",
+      "integration": "Reuse source contracts and compounding; exclude one-way handoff."
+    },
+    {
+      "name": "Maximum Growth 10512",
+      "ref": "64f4b0a992ec99d2c441b7e804a39bff5e2e3e34",
+      "entry": "research/phase10m_10512_permanent_freeze/signal_generators.py",
+      "integration": "Reuse raw formulas for SOURCE15. Exclude historical admission vectors."
+    },
+    {
+      "name": "COMPOUND 8962 / 8952",
+      "ref": "1a2a5e0d243c44e07e33cd91067794aac25d3021",
+      "entry": "research/8962_full_b1_freeze_20261130/FREEZE_LOCK.json",
+      "integration": "Adapt native basket geometry, compounding and order expansion."
+    },
+    {
+      "name": "Bear V2 R3",
+      "ref": "e84da87549ddec0c4df5565d18823cd8519780fa",
+      "entry": "research/bear_intraday_v2_20261202/REFERENCE_AND_PROTOCOL_LOCK.json",
+      "integration": "Inventory distinct SELL fixtures before competing for shared risk."
+    },
+    {
+      "name": "R1–R66",
+      "ref": "c2471333ded56e00007ae3ac83624a82cb77afe8",
+      "entry": "research/r1_r66_native_recovery_20261129",
+      "integration": "Eligible raw modules need contract and prefix checks; no historic year switch or reset."
+    }
+  ]
+}

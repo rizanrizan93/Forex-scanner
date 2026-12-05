@@ -1,0 +1,42 @@
+static class UnifiedReplaySelfTest
+{
+    public static void Run()
+    {
+        var at = new DateTime(2012, 1, 2, 7, 0, 0, DateTimeKind.Utc);
+        var geometry = new SeedGeometry(100, 99, 102, at.AddHours(1), 1, 0, 1);
+
+        var ranked = new[]
+        {
+            new UnifiedTradeIntent(new(1, 2), 0, 0, 0, 0, at, at, geometry, 1, 1, 1, .01, 16),
+            new UnifiedTradeIntent(new(0, 3), 0, 0, 0, 0, at, at, geometry, 1, 1, 1, .01, 16),
+            new UnifiedTradeIntent(new(1, 1), 0, 0, 0, 0, at, at, geometry, 1, 1, 1, .02, 16)
+        };
+        Check(SeedController.Rank(ranked).SequenceEqual(SeedController.Rank(ranked.Reverse())),
+            "permutation invariant");
+        Check(SeedController.Rank(ranked).Select(p => p.Module.Family).SequenceEqual(new[] { 1, 3, 2 }),
+            "score and stable tie-break");
+
+        var evidence = new PairedGrowthEvidence();
+        for (int index = 0; index < 33; index++)
+            evidence.Add(2, -1);
+        Check(evidence.Count == 32 && evidence.Score(.02) < 0, "rolling paired-cost evidence");
+
+        var resolved = new Row(at, 100, 103, 98, 100, .1, 0, true, true);
+        var future = resolved with { At = at.AddMinutes(1), High = 1000, Low = 1 };
+        foreach (var data in new[] { new Data { Rows = [resolved] }, new Data { Rows = [resolved, future] } })
+        {
+            var pair = new ShadowPair(data, 0, new ShadowLeg(geometry, 1, 1), new ShadowLeg(geometry, 1, 2));
+            Check(!pair.Advance(at.AddMinutes(1), out _, out _), "strictly matured bar");
+            Check(pair.Advance(at.AddMinutes(2), out double normal, out double stress), "settled pair");
+            Check(Math.Abs(normal - -1.11) < 1e-10 && Math.Abs(stress - -1.22) < 1e-10,
+                "physical prefix and future shock; simultaneous bracket hits resolve at the stop");
+        }
+        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=5");
+    }
+
+    static void Check(bool condition, string name)
+    {
+        if (!condition)
+            throw new InvalidOperationException("UNIFIED_SELFTEST_FAILED " + name);
+    }
+}

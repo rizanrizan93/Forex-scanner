@@ -1,0 +1,146 @@
+"""Run a canonical paired-cost arm on the pinned CP56 build."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+V7 = HERE.parent / "rizan_v7_20261204"
+CANONICAL = {
+    "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+    "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+    "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51",
+}
+SIGNALS = {
+    "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+    "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207",
+}
+ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "legacy")
+
+
+def digest(path):
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def verify(directory, hashes):
+    for name, expected in hashes.items():
+        if digest(directory / name) != expected:
+            raise ValueError(f"Hash mismatch for {name}")
+
+
+TEST_CUT = b"2021-01-01"
+SHOCK_END = b"2021-01-08"
+
+
+def market_inputs(args):
+    if args.variant == "canonical":
+        return args.inputs
+    output = args.output / "inputs"
+    output.mkdir()
+    for name in CANONICAL:
+        with (args.inputs / name).open("rb") as src, (output / name).open("wb") as dst:
+            dst.write(next(src))
+            for line in src:
+                day = line[:10]
+                if args.variant == "prefix" and day >= TEST_CUT:
+                    break
+                if args.variant == "shock" and TEST_CUT <= day < SHOCK_END:
+                    fields = line.rstrip(b"\n").split(b",")
+                    for i in range(1, 5):
+                        fields[i] = format(float(fields[i]) * 1.10, ".12g").encode()
+                    line = b",".join(fields) + b"\n"
+                dst.write(line)
+    return output
+
+
+def run(args):
+    verify(args.inputs, CANONICAL)
+    verify(args.source15, SIGNALS)
+    profile = json.loads((V7 / "cp17/source15/profile.json").read_text())
+    if args.arm != "legacy":
+        profile[0]["Id"] = "V8_SOURCE15_" + args.arm.upper()
+        profile[0]["Seed"].update(SeedOnly=True, HandoffEquity=1e100)
+    if args.variant == "prefix":
+        profile[0]["EndYear"] = 2020
+    args.output.mkdir(parents=True)
+    args.output = args.output.resolve()
+    inputs = market_inputs(args)
+    seed = args.output / "seed"
+    seed.mkdir()
+    for symbol in (0, 1):
+        source = args.source15 / f"source15_symbol{symbol}.bin"
+        target = seed / f"base40057_symbol{symbol}.bin"
+        if args.variant == "prefix":
+            import struct
+            from datetime import datetime, timezone
+            cut = datetime.fromisoformat(TEST_CUT.decode()).replace(tzinfo=timezone.utc)
+            cut_minute = int(cut.timestamp() // 60)
+            records = source.read_bytes()
+            target.write_bytes(b"".join(records[i:i+40] for i in range(0, len(records), 40)
+                                       if struct.unpack_from("<q", records, i)[0] < cut_minute))
+        else:
+            shutil.copyfile(source, target)
+    (args.output / "profile.json").write_text(json.dumps(profile, indent=2) + "\n")
+    (args.output / "macro_off.json").write_text("[]\n")
+    env = {key: value for key, value in os.environ.items()
+           if not key.startswith("RESEARCH_") and key != "BTC_SIGNAL_CACHE"}
+    env.update(
+        BTC_INPUT=str((inputs / "BTCUSD_M1.csv").resolve()),
+        MACRO_DATA=str(args.output / "macro_off.json"),
+        RESEARCH_CONFIGS=str(args.output / "profile.json"),
+        SEED_DATA=str(seed),
+        RESEARCH_PATH="B",
+        RESEARCH_COST=str(args.cost),
+        DOTNET_GCHeapHardLimit="0x100000000",
+        DOTNET_gcServer="0",
+        DOTNET_PROCESSOR_COUNT="2",
+        RESEARCH_BTC_H4_COMPRESS32="1",
+        RESEARCH_XAU_H2_COMPRESS32="1",
+        RESEARCH_XAU_H4_SWEEP16="1",
+        RESEARCH_XAU_H4_TREND24="1",
+        RESEARCH_SHADOW_ROUTER="1",
+        RESEARCH_V3_SHADOW_AUDIT="0",
+        RESEARCH_V5_FILL_GATE="1",
+        RESEARCH_V5_SEED_SIZING="1",
+        RESEARCH_V5_SEED_CAP="0.06",
+        RESEARCH_V5_GROWTH_ENVELOPE="1",
+        RESEARCH_V5_GROWTH_PROFILE="UNCAPPED40",
+        RESEARCH_CP51_HYPER="1",
+        RESEARCH_CP52_MODE="MARGIN_ONLY",
+    )
+    if args.arm != "legacy":
+        env["RESEARCH_V8_UNIFIED"] = args.arm
+    command = [str(args.dotnet.resolve()), str(args.runtime.resolve()),
+               str((inputs / "xau_2012_2026.csv").resolve()),
+               str((inputs / "eur_2012_2026.csv").resolve()),
+               str(args.output / "receipt.json"), "research", "2012", str(profile[0]["EndYear"])]
+    (args.output / "run.json").write_text(json.dumps({
+        "arm": args.arm, "cost": args.cost, "variant": args.variant,
+        "runtime_sha256": digest(args.runtime),
+        "runtime_inputs": {name: digest(inputs / name) for name in CANONICAL}
+        if args.variant != "canonical" else CANONICAL,
+        "profile_sha256": digest(args.output / "profile.json"), "inputs": CANONICAL,
+        "source15": SIGNALS,
+        "control_variables": {key: value for key, value in env.items() if key.startswith("RESEARCH_")},
+    }, indent=2) + "\n")
+    with (args.output / "native.log").open("w") as log:
+        process = subprocess.run(command, env=env, cwd=args.output, stdout=log, stderr=subprocess.STDOUT)
+    (args.output / "exit_code").write_text(f"{process.returncode}\n")
+    return process.returncode
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("arm", choices=ARMS)
+    parser.add_argument("cost", type=int, choices=(1, 2))
+    parser.add_argument("--inputs", type=Path, required=True)
+    parser.add_argument("--source15", type=Path, required=True)
+    parser.add_argument("--runtime", type=Path, required=True)
+    parser.add_argument("--dotnet", type=Path, required=True)
+    parser.add_argument("--variant", choices=("canonical", "prefix", "shock"), default="canonical")
+    parser.add_argument("--output", type=Path, required=True)
+    raise SystemExit(run(parser.parse_args()))
