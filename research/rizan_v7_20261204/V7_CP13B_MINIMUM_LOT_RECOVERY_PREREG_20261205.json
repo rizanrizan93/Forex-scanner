@@ -1,0 +1,8 @@
+{
+  "checkpoint": "CP13B_MINIMUM_LOT_RECOVERY",
+  "status": "PREREGISTERED_BEFORE_BUILD_AND_NEW_FINANCIAL_OUTCOMES",
+  "parent": "f7cd72730e0b50f17865e2a19527d1d6fbe53ff3",
+  "motivating_observation": "HF B2 terminates at equity3741.5987631601615 peak6555.405000001263 DD42.92345%; 2962 headroom blocks, only two growth baskets, current fixed 57% peak floor leaves ~5 USD, smooth 20% leaves ~1 USD.",
+  "design": "Same CP12D tape/profile; CP13 H headroom+smooth, no idle fallback. When ordinary headroom cannot size minimum, allow exactly broker minimum units ONLY flat (no positions/reservations/risk), valid account, no halt, DD<45%, and entry cost plus 1.5x risk of one minimum unit order <=20% remaining equity loss room to the existing 45% freeze. Check again on actual admitted geometry before MarkSubmitted. No peak reset, no change to governor or hard caps, no changed strategy contracts, no increase in ordinary sizing. Default-off isolated native research. Counters for recovery sizing and admitted recovery. Run both costs on canonical 2012-2026 full continuous wallet. Compare against H (same without recovery).",
+  "limitations": "No independent OOS, base family selection historical, modeled M1, not broker execution; stress model cannot guarantee gap loss stays within limits. This is an ablation, not a live recommendation. No production changes."
+}
