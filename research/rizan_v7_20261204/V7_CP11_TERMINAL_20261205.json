@@ -1,0 +1,89 @@
+{
+  "status": "ACTUAL_CP11_FOUR_FULL_NATIVE_REPLAYS_REJECTED",
+  "parent": "bc1eb0ee18d785b66254c0ac4ccd987721160077",
+  "source_bundle_commit": "6483ad54e1eaa9fe56d8fd17ef7e4eaac1c9e9e7",
+  "sticky_terminal": "e7a0cb0c15874e3c6a525cc246590861d3b5daef",
+  "initial_usd": 100,
+  "continuous_wallet": true,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "no_frequency_gate": true,
+  "actual_native_replays": 4,
+  "sampled_equity_MC_paths": 64000,
+  "runtimes": {
+    "sticky": {
+      "build": "7891835dad46b33da397f39d7748a4f9aed44f0c",
+      "artifact": 15913494131,
+      "sha256": "836d4417e9d9f8a1ee735653741f46eec14a77051df1eb2bad64381165ecfd67"
+    },
+    "asymmetric": {
+      "build": "94eaac92ddad308320b60e8022359aa7823eed0f",
+      "artifact": 15915280505,
+      "sha256": "f262693d103a33fde22efba180fe3caef88b3897d2b7cc5437f1ec26ae2e8f8c"
+    }
+  },
+  "rows": [
+    {
+      "arm": "sticky",
+      "cost": 1,
+      "balance": 77643.66745035302,
+      "dd": 42.78882911650441,
+      "mc_p95": 69.97226181965537,
+      "margin": 42.02810876770513,
+      "baskets": 2949,
+      "allocation_changes": 14,
+      "receipt_sha256": "c0617f49003aedbf751c7a2ca493777ed7442b1117adf7a73ea7bafe4f4d78ba"
+    },
+    {
+      "arm": "sticky",
+      "cost": 2,
+      "balance": 2815.547643015269,
+      "dd": 42.872280711493,
+      "mc_p95": 58.47224916465096,
+      "margin": 24.42636434927198,
+      "baskets": 968,
+      "allocation_changes": 3,
+      "receipt_sha256": "f81f5cbca6b8c371a2e233b8489240e1fffa34f4d3efd050dd5462020ff51e20"
+    },
+    {
+      "arm": "asymmetric",
+      "cost": 1,
+      "balance": 106170.69807819591,
+      "dd": 42.673133926271476,
+      "mc_p95": 68.25735629737778,
+      "margin": 42.02810876770513,
+      "baskets": 2961,
+      "allocation_changes": 133,
+      "receipt_sha256": "b4ebf8f776d1893abc5253d8fd3dcc2a4ccd8bb2d49d4b02d1fdd9e9cffc653e",
+      "risk_gate_sha256": "03d32e75db3f1ac1ac7a68d61f5cd981da42c33691d1e61712196b862eb1390e"
+    },
+    {
+      "arm": "asymmetric",
+      "cost": 2,
+      "balance": 65874.40938578082,
+      "dd": 42.814599417085525,
+      "mc_p95": 66.31664758369928,
+      "margin": 31.2841450109866,
+      "baskets": 2580,
+      "allocation_changes": 130,
+      "receipt_sha256": "e5cc09fd44fcd2858a9836abb7ff919d712639d30491c869625debf78bcf9880",
+      "risk_gate_sha256": "6a6b8c73c107f4a538e9bef17fc4a3ac4e4e6aae02f20d424a52022c718b196b"
+    }
+  ],
+  "all_exit_zero": true,
+  "unresolved": 0,
+  "evidence": {
+    "name": "RIZAN_V7_CP11_EVIDENCE_20261205.zip",
+    "bytes": 13004873,
+    "entries": 58,
+    "sha256": "c83650cabbad6911261eaceba073451b7206ce8cb587781bc5c897e96258724b",
+    "full_terminal_sha256": "60a7c9c5b8ef6e59c780d0288aaf9cfc9a90cf85becbbdbf5abd3573e52918fb"
+  },
+  "decision": "Reject both for promotion. Asymmetric stress improves, normal growth regresses, both MC gates fail. Preserve strategy contracts; separate strategy stability from sizing. No frequency minimum. No production edits.",
+  "limitations": [
+    "M1 synthetic",
+    "sampled-equity block MC",
+    "historically selected families",
+    "no independent OOS or broker certification",
+    "tier changes not actual strategy swaps"
+  ]
+}
