@@ -1,0 +1,6 @@
+{
+  "hypothesis": "The one-standard-error deduction used as a veto starves a small wallet despite positive paired shadow expectancy in some regimes. Use the same confidence penalty for relative priority, but gate the candidate on positive mean net log growth at both costs.",
+  "observed": "Configuration rejected 8,313 and 8,322 intents on nonpositive lower confidence scoring. Its native ending balances were $134.16 and $130.90, while the fixed registry ended at $33,012.29 and $4,201.94. The fixed registry earned positive native P&L in EUR BUY range sweep and XAU SELL trend sweep at both costs.",
+  "challenger": "configuration-mean: same data, risk index ordering, uncertainty-aware score, cold start and all native risk checks. Evaluate positive paired mean at the chosen risk index before submission. Only the admission evidence threshold changes. No extra exploration trades after warmup with a nonpositive mean in either arm.",
+  "evaluation": "Run paired native full replay, ledger reconciliation, sampled-equity and daily-regime MC. No tuning after results."
+}

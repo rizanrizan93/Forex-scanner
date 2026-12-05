@@ -35,7 +35,12 @@ static class UnifiedReplaySelfTest
         Check(!SeedController.FitsMinimumRecovery(55, 100, 0, .1, .5), "hard freeze");
         Check(!SeedController.FitsMinimumRecovery(65, 100, 1, .1, .5), "flat-wallet recovery only");
         Check(!SeedController.FitsMinimumRecovery(56, 100, 0, .1, .5), "stressed-headroom cap");
-        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=9");
+        var uncertain = new PairedGrowthEvidence();
+        for (int i = 0; i < 16; i++)
+            uncertain.Add(i == 0 ? 4 : -.2, i == 0 ? 4 : -.2);
+        Check(uncertain.Score(.02, penalizeUncertainty: false) > 0 && uncertain.Score(.02) < 0,
+            "positive paired mean below conservative ranking score");
+        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=10");
     }
 
     static void Check(bool condition, string name)

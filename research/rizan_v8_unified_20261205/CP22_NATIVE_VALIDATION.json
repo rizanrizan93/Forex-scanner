@@ -1,0 +1,230 @@
+{
+  "compared_strictly_before_utc": "2020-12-30T00:00:00+00:00",
+  "physical_market_and_tape_prefix": {
+    "OrderLedger": 1042,
+    "CashLedger": 2079,
+    "EquityCurve": 5098
+  },
+  "future_market_ohlc_perturbation_source15_tape_held_constant": {
+    "OrderLedger": 1042,
+    "CashLedger": 2079,
+    "EquityCurve": 5098
+  },
+  "disabled_control_complete_native_receipt_equal": true,
+  "disabled_control_baskets": 1123,
+  "disabled_control_ending_balance": 8148.942408807321,
+  "replay_cutoffs": [
+    "2026-11-13T03:00:00Z",
+    "2020-12-31T21:59:00Z",
+    "2026-11-13T03:00:00Z",
+    "2020-12-31T21:59:00Z",
+    "2020-12-31T21:59:00Z"
+  ],
+  "native_receipt_sha256": {
+    "full": "6ff9175334cc2b80cea51f5231b2ac1487e38c54686f31472f575a2d951a8532",
+    "prefix": "bf33dc2eb3bfea579019e6b6c28413466765595167578084099ba5dc68cae7bd",
+    "shock": "963dbcff00a6fb6ab77349a05f5b185459c3c685d7ab807b3a56214fa3dcf531",
+    "baseline": "5351f8ec471d69b16848f42ae378896f8211b0419ec5da43ba850041d6820364",
+    "overlay": "5351f8ec471d69b16848f42ae378896f8211b0419ec5da43ba850041d6820364"
+  },
+  "runs": {
+    "full": {
+      "arm": "configuration-mean",
+      "cost": 1,
+      "variant": "canonical",
+      "runtime_sha256": "ffff2f681598084f1a3adbbb1a70a88b57a2bd4aa35cb28bf1d1d679051189a7",
+      "runtime_inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "profile_sha256": "04abadb3b7c11ae1fc4b057d7d02c2c198aa77bd3ff633658856a881141b746b",
+      "inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "source15": {
+        "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+        "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+      },
+      "control_variables": {
+        "RESEARCH_CONFIGS": "/tmp/rizan-runs/b1/configuration-mean/profile.json",
+        "RESEARCH_PATH": "B",
+        "RESEARCH_COST": "1",
+        "RESEARCH_BTC_H4_COMPRESS32": "1",
+        "RESEARCH_XAU_H2_COMPRESS32": "1",
+        "RESEARCH_XAU_H4_SWEEP16": "1",
+        "RESEARCH_XAU_H4_TREND24": "1",
+        "RESEARCH_SHADOW_ROUTER": "1",
+        "RESEARCH_V3_SHADOW_AUDIT": "0",
+        "RESEARCH_V5_FILL_GATE": "1",
+        "RESEARCH_V5_SEED_SIZING": "1",
+        "RESEARCH_V5_SEED_CAP": "0.06",
+        "RESEARCH_V5_GROWTH_ENVELOPE": "1",
+        "RESEARCH_V5_GROWTH_PROFILE": "UNCAPPED40",
+        "RESEARCH_CP51_HYPER": "1",
+        "RESEARCH_CP52_MODE": "MARGIN_ONLY",
+        "RESEARCH_V8_UNIFIED": "configuration-mean"
+      }
+    },
+    "prefix": {
+      "arm": "configuration-mean",
+      "cost": 1,
+      "variant": "prefix",
+      "runtime_sha256": "ffff2f681598084f1a3adbbb1a70a88b57a2bd4aa35cb28bf1d1d679051189a7",
+      "runtime_inputs": {
+        "xau_2012_2026.csv": "78bacc6f6f076a9b51c6a8aea1399fb25e92de29433825c6fd981c8ab831d943",
+        "eur_2012_2026.csv": "795d1e7560dc82f28502eaac791c07cd081ede191e0b5aa61ac037334d20fd9d",
+        "BTCUSD_M1.csv": "7721c3ba7bf628ace7cb475bd34d33e7fe989a636922a1827cb4c11884678c84"
+      },
+      "profile_sha256": "b8ca87b064a026e8ebd4ca578119cfbd94d21b78350dc1895511f49d7bf5c84a",
+      "inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "source15": {
+        "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+        "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+      },
+      "control_variables": {
+        "RESEARCH_CONFIGS": "/workspace/scratch/ef1b5adc6b91/rizan-mean-validation/prefix/run/profile.json",
+        "RESEARCH_PATH": "B",
+        "RESEARCH_COST": "1",
+        "RESEARCH_BTC_H4_COMPRESS32": "1",
+        "RESEARCH_XAU_H2_COMPRESS32": "1",
+        "RESEARCH_XAU_H4_SWEEP16": "1",
+        "RESEARCH_XAU_H4_TREND24": "1",
+        "RESEARCH_SHADOW_ROUTER": "1",
+        "RESEARCH_V3_SHADOW_AUDIT": "0",
+        "RESEARCH_V5_FILL_GATE": "1",
+        "RESEARCH_V5_SEED_SIZING": "1",
+        "RESEARCH_V5_SEED_CAP": "0.06",
+        "RESEARCH_V5_GROWTH_ENVELOPE": "1",
+        "RESEARCH_V5_GROWTH_PROFILE": "UNCAPPED40",
+        "RESEARCH_CP51_HYPER": "1",
+        "RESEARCH_CP52_MODE": "MARGIN_ONLY",
+        "RESEARCH_V8_UNIFIED": "configuration-mean"
+      }
+    },
+    "shock": {
+      "arm": "configuration-mean",
+      "cost": 1,
+      "variant": "shock",
+      "runtime_sha256": "ffff2f681598084f1a3adbbb1a70a88b57a2bd4aa35cb28bf1d1d679051189a7",
+      "runtime_inputs": {
+        "xau_2012_2026.csv": "15726ba0905dbc26d45513cade25cb9b431be6663e8af20f015768d771614a10",
+        "eur_2012_2026.csv": "cba55701a33d2a9a6ae5d7651aba9890fdf7e919c7da0609ca023ae3fe26edb9",
+        "BTCUSD_M1.csv": "2294a6d5c9eddf73c7230c20da63c0ba85e5f6ed9c0a0262858ef474ef486d58"
+      },
+      "profile_sha256": "04abadb3b7c11ae1fc4b057d7d02c2c198aa77bd3ff633658856a881141b746b",
+      "inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "source15": {
+        "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+        "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+      },
+      "control_variables": {
+        "RESEARCH_CONFIGS": "/workspace/scratch/ef1b5adc6b91/rizan-mean-validation/shock/run/profile.json",
+        "RESEARCH_PATH": "B",
+        "RESEARCH_COST": "1",
+        "RESEARCH_BTC_H4_COMPRESS32": "1",
+        "RESEARCH_XAU_H2_COMPRESS32": "1",
+        "RESEARCH_XAU_H4_SWEEP16": "1",
+        "RESEARCH_XAU_H4_TREND24": "1",
+        "RESEARCH_SHADOW_ROUTER": "1",
+        "RESEARCH_V3_SHADOW_AUDIT": "0",
+        "RESEARCH_V5_FILL_GATE": "1",
+        "RESEARCH_V5_SEED_SIZING": "1",
+        "RESEARCH_V5_SEED_CAP": "0.06",
+        "RESEARCH_V5_GROWTH_ENVELOPE": "1",
+        "RESEARCH_V5_GROWTH_PROFILE": "UNCAPPED40",
+        "RESEARCH_CP51_HYPER": "1",
+        "RESEARCH_CP52_MODE": "MARGIN_ONLY",
+        "RESEARCH_V8_UNIFIED": "configuration-mean"
+      }
+    },
+    "baseline": {
+      "arm": "legacy",
+      "cost": 2,
+      "variant": "prefix",
+      "runtime_sha256": "a8d2e6aa4fa5ffd6e7eac8e2fe2114a7105528f27e133436eee76b059001e072",
+      "runtime_inputs": {
+        "xau_2012_2026.csv": "78bacc6f6f076a9b51c6a8aea1399fb25e92de29433825c6fd981c8ab831d943",
+        "eur_2012_2026.csv": "795d1e7560dc82f28502eaac791c07cd081ede191e0b5aa61ac037334d20fd9d",
+        "BTCUSD_M1.csv": "7721c3ba7bf628ace7cb475bd34d33e7fe989a636922a1827cb4c11884678c84"
+      },
+      "profile_sha256": "fdd451df5f1c3de2df92cb5c86d6464f28ea33d5097cc554a92b6404a1ee2499",
+      "inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "source15": {
+        "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+        "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+      },
+      "control_variables": {
+        "RESEARCH_CONFIGS": "/tmp/rizan-validation/baseline/run/profile.json",
+        "RESEARCH_PATH": "B",
+        "RESEARCH_COST": "2",
+        "RESEARCH_BTC_H4_COMPRESS32": "1",
+        "RESEARCH_XAU_H2_COMPRESS32": "1",
+        "RESEARCH_XAU_H4_SWEEP16": "1",
+        "RESEARCH_XAU_H4_TREND24": "1",
+        "RESEARCH_SHADOW_ROUTER": "1",
+        "RESEARCH_V3_SHADOW_AUDIT": "0",
+        "RESEARCH_V5_FILL_GATE": "1",
+        "RESEARCH_V5_SEED_SIZING": "1",
+        "RESEARCH_V5_SEED_CAP": "0.06",
+        "RESEARCH_V5_GROWTH_ENVELOPE": "1",
+        "RESEARCH_V5_GROWTH_PROFILE": "UNCAPPED40",
+        "RESEARCH_CP51_HYPER": "1",
+        "RESEARCH_CP52_MODE": "MARGIN_ONLY"
+      }
+    },
+    "overlay": {
+      "arm": "legacy",
+      "cost": 2,
+      "variant": "prefix",
+      "runtime_sha256": "663e1feb5a8399ff187005f885cc6ca1341ba96db840b7fd96eca24c7bd2ff7f",
+      "runtime_inputs": {
+        "xau_2012_2026.csv": "78bacc6f6f076a9b51c6a8aea1399fb25e92de29433825c6fd981c8ab831d943",
+        "eur_2012_2026.csv": "795d1e7560dc82f28502eaac791c07cd081ede191e0b5aa61ac037334d20fd9d",
+        "BTCUSD_M1.csv": "7721c3ba7bf628ace7cb475bd34d33e7fe989a636922a1827cb4c11884678c84"
+      },
+      "profile_sha256": "fdd451df5f1c3de2df92cb5c86d6464f28ea33d5097cc554a92b6404a1ee2499",
+      "inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "source15": {
+        "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+        "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+      },
+      "control_variables": {
+        "RESEARCH_CONFIGS": "/tmp/rizan-validation/overlay/run/profile.json",
+        "RESEARCH_PATH": "B",
+        "RESEARCH_COST": "2",
+        "RESEARCH_BTC_H4_COMPRESS32": "1",
+        "RESEARCH_XAU_H2_COMPRESS32": "1",
+        "RESEARCH_XAU_H4_SWEEP16": "1",
+        "RESEARCH_XAU_H4_TREND24": "1",
+        "RESEARCH_SHADOW_ROUTER": "1",
+        "RESEARCH_V3_SHADOW_AUDIT": "0",
+        "RESEARCH_V5_FILL_GATE": "1",
+        "RESEARCH_V5_SEED_SIZING": "1",
+        "RESEARCH_V5_SEED_CAP": "0.06",
+        "RESEARCH_V5_GROWTH_ENVELOPE": "1",
+        "RESEARCH_V5_GROWTH_PROFILE": "UNCAPPED40",
+        "RESEARCH_CP51_HYPER": "1",
+        "RESEARCH_CP52_MODE": "MARGIN_ONLY"
+      }
+    }
+  }
+}

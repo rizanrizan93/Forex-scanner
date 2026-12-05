@@ -1,0 +1,156 @@
+{
+  "checkpoint": "RIZAN_V8_CP22_PAIRED_MEAN_NATIVE_TERMINAL",
+  "parent_github": "4bd528b7657f62e41745960d0c9fe5eed89d381c",
+  "hypothesis": "CP22_EVIDENCE_PREREG.json",
+  "new_full_replays": 2,
+  "total_full_replays_on_branch": 16,
+  "new_sampled_equity_mc_paths": 32000,
+  "new_daily_regime_mc_paths": 32000,
+  "comparison": [
+    {
+      "arm": "fixed",
+      "cost": 1,
+      "last_fill_utc": "2019-09-20T12:40:02Z",
+      "last_exit_utc": "2019-09-20T12:41:16Z",
+      "ending_balance": 33012.290049983814,
+      "end_2018": 36117.19399998602,
+      "baskets": 2158,
+      "profit_factor": 1.1570046728258123,
+      "floating_dd_pct": 45.05156954440065,
+      "sampled_mc_worst_p95": 65.06588848803044,
+      "daily_regime_mc_worst_p95": 64.2506171352622,
+      "margin_max_pct": 38.64387654073553,
+      "cap_exposure_max": 1,
+      "switches": 1396,
+      "mature_evidence_veto": 0,
+      "native_admission_denials": {
+        "BELOW_BROKER_MINIMUM": 31,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 5,
+        "DD_FREEZE": 3805
+      },
+      "receipt": "receipts/fixed_B1.json"
+    },
+    {
+      "arm": "fixed",
+      "cost": 2,
+      "last_fill_utc": "2018-07-16T16:30:02Z",
+      "last_exit_utc": "2018-07-16T17:26:40Z",
+      "ending_balance": 4201.944000003044,
+      "end_2018": 4201.944000003044,
+      "baskets": 1651,
+      "profit_factor": 1.1763059378735046,
+      "floating_dd_pct": 45.017986829366095,
+      "sampled_mc_worst_p95": 66.257908626171,
+      "daily_regime_mc_worst_p95": 63.92989952920215,
+      "margin_max_pct": 31.786610366161398,
+      "cap_exposure_max": 1,
+      "switches": 1064,
+      "mature_evidence_veto": 0,
+      "native_admission_denials": {
+        "BELOW_BROKER_MINIMUM": 108,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 9,
+        "DD_FREEZE": 4503
+      },
+      "receipt": "receipts/fixed_B2.json"
+    },
+    {
+      "arm": "configuration",
+      "cost": 1,
+      "last_fill_utc": "2017-09-21T08:00:02Z",
+      "last_exit_utc": "2017-09-21T11:22:40Z",
+      "ending_balance": 134.16299999996576,
+      "end_2018": 134.16299999996576,
+      "baskets": 187,
+      "profit_factor": 1.123927384059403,
+      "floating_dd_pct": 38.013481858641946,
+      "sampled_mc_worst_p95": 55.00458311965895,
+      "daily_regime_mc_worst_p95": 57.19621242049363,
+      "margin_max_pct": 25.894350809534618,
+      "cap_exposure_max": 2,
+      "switches": 104,
+      "mature_evidence_veto": 8313,
+      "native_admission_denials": {
+        "BELOW_BROKER_MINIMUM": 277,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 11
+      },
+      "receipt": "receipts/configuration_B1.json"
+    },
+    {
+      "arm": "configuration",
+      "cost": 2,
+      "last_fill_utc": "2019-05-10T07:20:02Z",
+      "last_exit_utc": "2019-05-10T09:00:18Z",
+      "ending_balance": 130.89850000004105,
+      "end_2018": 137.6765000000388,
+      "baskets": 207,
+      "profit_factor": 1.1012912806594557,
+      "floating_dd_pct": 38.26095774433929,
+      "sampled_mc_worst_p95": 56.484430441885515,
+      "daily_regime_mc_worst_p95": 57.52290448224584,
+      "margin_max_pct": 22.13674973505547,
+      "cap_exposure_max": 1,
+      "switches": 112,
+      "mature_evidence_veto": 8322,
+      "native_admission_denials": {
+        "BELOW_BROKER_MINIMUM": 304,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 10
+      },
+      "receipt": "receipts/configuration_B2.json"
+    },
+    {
+      "arm": "configuration-mean",
+      "cost": 1,
+      "last_fill_utc": "2026-11-09T10:20:02Z",
+      "last_exit_utc": "2026-11-09T13:54:34Z",
+      "ending_balance": 748.4069999996394,
+      "end_2018": 768.0419999997007,
+      "baskets": 1268,
+      "profit_factor": 1.1413184208119425,
+      "floating_dd_pct": 40.89673279602991,
+      "sampled_mc_worst_p95": 61.14706873558925,
+      "daily_regime_mc_worst_p95": 58.60146344825884,
+      "margin_max_pct": 34.57819162277938,
+      "cap_exposure_max": 2,
+      "switches": 711,
+      "mature_evidence_veto": 5583,
+      "native_admission_denials": {
+        "BELOW_BROKER_MINIMUM": 866,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 9,
+        "RISK_OR_MARGIN_BUDGET": 3
+      },
+      "receipt": "receipts/configuration-mean_B1.json"
+    },
+    {
+      "arm": "configuration-mean",
+      "cost": 2,
+      "last_fill_utc": "2026-09-04T12:00:02Z",
+      "last_exit_utc": "2026-09-04T12:17:39Z",
+      "ending_balance": 410.2576000002242,
+      "end_2018": 418.8190000002197,
+      "baskets": 622,
+      "profit_factor": 1.1810436717991495,
+      "floating_dd_pct": 39.75703555772201,
+      "sampled_mc_worst_p95": 60.11629343388658,
+      "daily_regime_mc_worst_p95": 65.6114440076136,
+      "margin_max_pct": 24.568343604591362,
+      "cap_exposure_max": 2,
+      "switches": 377,
+      "mature_evidence_veto": 5532,
+      "native_admission_denials": {
+        "BELOW_BROKER_MINIMUM": 1292,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 5,
+        "RISK_OR_MARGIN_BUDGET": 3
+      },
+      "receipt": "receipts/configuration-mean_B2.json"
+    }
+  ],
+  "decision": "Do not promote. Paired-mean gating improved activity and ending balance versus the conservative selector, but failed sampled-equity MC in both costs and daily-regime MC in stress. Results remain below the fixed control and $10B target. Do not repeat thresholds or minimum-lot variants without new evidence.",
+  "scope": "Source15 only, no future wallet outcomes used in live-in-replay ranking. Historical family selection remains. Fixed diagnostic control used exact same input signals. No BTC fills.",
+  "validation_file": "CP22_NATIVE_VALIDATION.json",
+  "unresolved": [
+    "Unified multi-child growth basket adapters and competing BTC intents.",
+    "Independent prospective dataset, broker verified volume/margin/capacity and execution.",
+    "Controller-in-loop market-path MC and formal walk-forward validation on a broader unified engine."
+  ],
+  "production_changes": false
+}

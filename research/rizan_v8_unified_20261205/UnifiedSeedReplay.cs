@@ -1,6 +1,6 @@
 using cAlgo.API;
 
-enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery }
+enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean }
 
 readonly record struct ModuleKey(int Symbol, int Family);
 readonly record struct SeedGeometry(
@@ -27,10 +27,10 @@ sealed class PairedGrowthEvidence
         history.Enqueue((normal, stress));
     }
 
-    public double Score(double risk) =>
-        Math.Min(CostScore(risk, false), CostScore(risk, true));
+    public double Score(double risk, bool penalizeUncertainty = true) =>
+        Math.Min(CostScore(risk, false, penalizeUncertainty), CostScore(risk, true, penalizeUncertainty));
 
-    double CostScore(double risk, bool stressed)
+    double CostScore(double risk, bool stressed, bool penalizeUncertainty)
     {
         double mean = 0, squared = 0;
         int n = 0;
@@ -44,7 +44,7 @@ sealed class PairedGrowthEvidence
             mean += delta / ++n;
             squared += delta * (growth - mean);
         }
-        return n < 2 ? 0 : mean - Math.Sqrt(Math.Max(0, squared) / (n * (n - 1)));
+        return n < 2 ? 0 : mean - (penalizeUncertainty ? Math.Sqrt(Math.Max(0, squared) / (n * (n - 1))) : 0);
     }
 }
 
@@ -115,7 +115,7 @@ sealed partial class SeedController
     public bool UnifiedEnabled => unifiedArm != UnifiedArm.Off;
     bool FixedOrder => unifiedArm is UnifiedArm.Fixed or UnifiedArm.FixedRecovery;
     bool RecoveryEnabled => unifiedArm is UnifiedArm.FixedRecovery or UnifiedArm.ConfigurationRecovery;
-    bool DynamicSizing => unifiedArm is UnifiedArm.Configuration or UnifiedArm.ConfigurationRecovery;
+    bool DynamicSizing => unifiedArm is UnifiedArm.Configuration or UnifiedArm.ConfigurationRecovery or UnifiedArm.ConfigurationMean;
     bool ConcurrentPositions => DynamicSizing || unifiedArm == UnifiedArm.Concurrent;
     bool IncumbentPreference => ConcurrentPositions || unifiedArm == UnifiedArm.Persistent;
 
@@ -133,6 +133,7 @@ sealed partial class SeedController
             "configuration" => UnifiedArm.Configuration,
             "fixed-recovery" => UnifiedArm.FixedRecovery,
             "configuration-recovery" => UnifiedArm.ConfigurationRecovery,
+            "configuration-mean" => UnifiedArm.ConfigurationMean,
             _ => throw new ArgumentException("UNKNOWN_UNIFIED_RESEARCH_ARM")
         };
     }
@@ -253,7 +254,10 @@ sealed partial class SeedController
             }
 
             var (riskIndex, score, observations) = SelectRisk(key, module.Risk, scale);
-            if (observations >= 16 && !FixedOrder && !(score > 0))
+            double admissionScore = unifiedArm == UnifiedArm.ConfigurationMean && observations >= 16
+                ? evidence[key].Score(Risks[riskIndex] * scale, penalizeUncertainty: false)
+                : score;
+            if (observations >= 16 && !FixedOrder && !(admissionScore > 0))
             {
                 Bump("NonpositiveMaturedEvidence");
                 continue;

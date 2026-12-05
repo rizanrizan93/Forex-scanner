@@ -28,6 +28,6 @@ The two modeled MC methods resample sampled equity and daily regime blocks. Both
 
 This tranche exercises EURUSD/XAUUSD single-entry contracts. The registry records historical family selection, native runtime provenance and the basket strategies awaiting adapters. Broker capacity, independent prospective evidence and controller-in-loop market-path Monte Carlo remain to be validated.
 
-For the two minimum-lot recovery arms, use `fixed-recovery` and `configuration-recovery`. The numbered preregistrations detail each isolated change.
+For the two minimum-lot recovery arms, use `fixed-recovery` and `configuration-recovery`. For the paired-mean evidence gate, use `configuration-mean`. The numbered preregistrations detail each isolated change.
 
 For a physical prefix use `--variant prefix`. It truncates all three market inputs and the two SOURCE15 tapes at 2021-01-01 UTC before starting the native process. `--variant shock` perturbs the first seven calendar days of 2021 by multiplying all market OHLC values by 1.1 and holds the independent SOURCE15 signals constant. Give each variant a separate output parent so it has its own native signal cache. Run the `legacy` arm with the original build and with the overlay in separate output parents for the disabled-control comparison. The validator compares filled orders, cash and sampled equity before 2020-12-30 UTC and the complete original and disabled-overlay legacy receipts.
