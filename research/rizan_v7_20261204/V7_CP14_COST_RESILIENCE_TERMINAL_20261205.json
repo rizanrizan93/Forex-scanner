@@ -1,0 +1,91 @@
+{
+  "checkpoint": "RIZAN_V7_CP14_COST_RESILIENCE_TERMINAL_20261205",
+  "status": "ACTUAL_TERMINAL_NO_QUALIFIED_CANDIDATE",
+  "parent": "1d29b02401677b3ce28bfb75ef85449d6da168b0",
+  "initial": 100,
+  "continuous_wallet": true,
+  "leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "actual": {
+    "native_terminals": 3,
+    "distinct_new_economics": 2,
+    "disabled_duplicate": 1,
+    "new_distinct_mc_paths": 32000,
+    "shadow_signals": 3997,
+    "shadow_cost_evaluations": 7994,
+    "all_exit_zero": true,
+    "no_unresolved": true,
+    "no_local_processes_remaining": true
+  },
+  "rows": [
+    {
+      "arm": "ROT",
+      "cost": 2,
+      "balance": 44715.88478948471,
+      "dd": 43.38908214268367,
+      "mc": 64.94632532970476,
+      "margin": 39.020001624183706,
+      "baskets": 2227,
+      "pf": 1.3612702290881626,
+      "growth_baskets": 760,
+      "receipt": "ee5645efbdfbf56f27adb786f0b9d9d8cbed4b7b29a42ee4df5b12fed0927e45"
+    },
+    {
+      "arm": "P_DISABLED",
+      "cost": 2,
+      "balance": 30182.84716296078,
+      "dd": 43.38908214268367,
+      "mc": 66.81769960606363,
+      "margin": 41.673355214304806,
+      "baskets": 2155,
+      "growth_baskets": 688,
+      "receipt": "8fcd69b8d23917e8ab63342d98e3f6143240340944824a58d6383fc16d2203f1",
+      "exact_duplicate": true
+    },
+    {
+      "arm": "G",
+      "cost": 2,
+      "balance": 31887.31221718485,
+      "dd": 43.19277590602554,
+      "mc": 69.02434968484236,
+      "margin": 38.9778721205133,
+      "baskets": 2141,
+      "pf": 1.3907567592379322,
+      "growth_baskets": 674,
+      "cost_gate_checks": 9076,
+      "cost_gate_denials": 63,
+      "receipt": "42a20d79b9d155d62f7c6642f724aff52624be10b8ff358679016264711aaf6a"
+    }
+  ],
+  "canonical_hashes_verified": true,
+  "seed_prefix_exact_all_arms": {
+    "basket": 1467,
+    "orders": 1467,
+    "cash": 2933,
+    "equity": 5671
+  },
+  "build": {
+    "source": "a9c595e68d9adb6395e4b3b854b0d875eab59374",
+    "workflow": "c4da256c60123d758abca9bafd32016d00b5ad88",
+    "run": 47513438795,
+    "artifact": 15929886417,
+    "sha256": "7bf536b660c46f93a1213e47ef12c3c2943bfc5c06b2d91f3c6fb9bcb3d6b6b7",
+    "boundary_selftest_pass": true,
+    "internal_manifest_verified": true,
+    "raw_disabled_control_exact": true
+  },
+  "evidence": {
+    "name": "RIZAN_CP14_COST_RESILIENCE_EVIDENCE_20261205.zip",
+    "bytes": 19808681,
+    "entries": 81,
+    "sha256": "2950f3027ca5908912bc42c9cb70bc85e7b40975e27731e098e7d196813dd267",
+    "terminal_sha256": "ad053b93ce541cdd64d3e20e5ac75900bc83e4a39b595a69ce89cf422f6d9df2",
+    "zip_integrity_pass": true
+  },
+  "decision": "Both new active arms fail MC. B1 omitted per prereg stress gates. Keep CP13B $24.07m as normal historical growth reference, ROT $44.7k as stress-only challenger, not a single paired candidate. Global cost gate and observed-fill veto rejected. CP14D indicates EUR-only seed cost screening hypothesis; preregister independently, avoid threshold grid. Prioritize robust raw-family bootstrap edge and capacity-aware execution. No $10B result or independent OOS.",
+  "limitations": [
+    "Historical families, modeled M1, sampled-equity MC, broker capacity unverified, no new physical native financial prefix (same prehandoff ledgers match).",
+    "Restore timed out initially and optimized logging corrected; final canonical hashes exact. Two CP14D serialization reruns excluded. No fresh B1 for CP14 candidates. No full simultaneous seed/growth implementation."
+  ],
+  "production_changes": false
+}
