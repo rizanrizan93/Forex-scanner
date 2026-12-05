@@ -1,0 +1,8 @@
+{
+  "checkpoint": "CP13C_EARLY_CAPITAL_HANDOFF",
+  "status": "PREREGISTERED_BEFORE_EARLY_HANDOFF_OUTCOMES",
+  "parent": "48033d770c9a327c9979a3716b30913745271487",
+  "reason": "CP13 H preserves bootstrap until D1_756 opens on June 2019 although capital goal $2500 was exceeded in 2014. CP46 used capital-only handoff, previously different tape/risk configuration. Test exact controlled causal timing effect on CP13 H.",
+  "arm": "H_EARLY: identical H CP13A flags, CP08 runtime and CP12D profile except Seed.HandoffGate=off; HandoffEquity=2500 unchanged, no fallback, no minimum recovery, no new selection. Full 2012-2026 continuous native B1/B2, actual risk gates and paired costs. Stop on demonstrated loss or risk failure; do not select favorable calendar dates.",
+  "limits": "All other constraints unchanged. Historical family selection, modeled M1, sampled-equity MC. No production changes."
+}
