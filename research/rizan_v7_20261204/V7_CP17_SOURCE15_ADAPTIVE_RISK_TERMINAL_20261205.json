@@ -1,0 +1,125 @@
+{
+  "checkpoint": "RIZAN_V7_CP17_SOURCE15_ADAPTIVE_RISK_TERMINAL_20261205",
+  "status": "ACTUAL_PAIRED_NUMERICAL_RISK_PASS_NO_PROMOTION",
+  "parent": "bf64a51eef86914425dc14fe419ce0c7a3cd27da",
+  "target_usd": 10000000000,
+  "initial_usd": 100,
+  "continuous_wallet": true,
+  "leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "actual": {
+    "full_native_terminals_recovered": 3,
+    "new_full_native_terminals_this_resume": 0,
+    "all_three_exit_zero": true,
+    "unresolved": 0,
+    "sampled_equity_mc_paths": 48000,
+    "daily_mc_paths": 48000,
+    "daily_mc_paths_new_on_resume": 16000
+  },
+  "rows": [
+    {
+      "arm": "SOURCE15_CONTROL",
+      "cost": 2,
+      "balance": 876923.8751946398,
+      "dd": 39.24795137813982,
+      "mc": 59.214449360199154,
+      "daily_mc_worst": 60.77629098011782,
+      "margin": 44.09966527418826,
+      "baskets": 1956,
+      "receipt": "aef1fce28030635f15381796ae27cf4e4905bcddd9cc78fa6cc67b641093efdd"
+    },
+    {
+      "arm": "SOURCE15_ADAPT",
+      "cost": 1,
+      "balance": 4685910.295050044,
+      "dd": 42.245788159343206,
+      "mc": 52.333121236171586,
+      "daily_mc_worst": 53.75560503799076,
+      "margin": 44.634913989583296,
+      "baskets": 1917,
+      "pf": 1.7531813441951054,
+      "handoff": "2014-09-30T11:00:25Z",
+      "handoff_balance": 2662.0884999996006,
+      "year2018": 1909.0992710523367,
+      "receipt": "44861c0c5ef1d7286881d881d3654f7e34020ef04b5d10c36c5a3749de8043fb",
+      "growth_assets": {
+        "XAU": 3769020.4198154868,
+        "EUR": -94849.23321093369,
+        "BTC": 1009077.019945461
+      }
+    },
+    {
+      "arm": "SOURCE15_ADAPT",
+      "cost": 2,
+      "balance": 1216118.7755587685,
+      "dd": 37.39667925819413,
+      "mc": 58.712201161494335,
+      "daily_mc_worst": 59.66571350278972,
+      "margin": 44.2281039012569,
+      "baskets": 2111,
+      "pf": 1.660647815513367,
+      "handoff": "2016-03-30T15:50:00Z",
+      "handoff_balance": 2616.515000000835,
+      "year2018": 1933.6184473699025,
+      "receipt": "5de39adc96dc6df8f5ac7b6a25dd115d32b548ff0ee82e31eee34ae05b081373",
+      "growth_assets": {
+        "XAU": 1041335.4110710167,
+        "EUR": -25580.513815732043,
+        "BTC": 197747.36330349927
+      }
+    }
+  ],
+  "cp17c": {
+    "status": "NO_TERMINAL",
+    "attempts": [
+      {
+        "runtime": "CP56",
+        "exit": 134,
+        "reason": "IndexOutOfRangeException Simulation.Run empty BTC prefix"
+      },
+      {
+        "runtime": "CP52",
+        "exit": 134,
+        "reason": "same"
+      },
+      {
+        "runtime": "CP33PREFIX",
+        "exit": null,
+        "reason": "execution timeout before terminal in 2013"
+      }
+    ],
+    "no_financial_result_claimed": true
+  },
+  "source_audit": {
+    "all_9343_signals_retained": true,
+    "risk_reduced": 3321,
+    "prefix_exact_rows": 1976,
+    "source_tapes_and_original_profile_exact": true,
+    "control_B2_raw_exact": true,
+    "source_blobs_verified": {
+      "reconstruction": "aeff74b6b758b56a13a38483cb151069805f0de2",
+      "selector": "284cc4392f022c9cd30eadbd10c22fd38c0273ce",
+      "runner": "6c27cab2a861899cbb4e2a6ad5263da196db5e41",
+      "adapt_runner": "b1e5e3d18205310cda435d7b29016a588ae01986",
+      "daily_mc": "604872ebb9e83eb88d4b41b203dfb2e15a414a7e",
+      "profile": "14935002a7c88a9e177d2bed8046ec1633ec67d1"
+    }
+  },
+  "evidence": {
+    "name": "RIZAN_CP17_SOURCE15_EVIDENCE_20261205.zip",
+    "bytes": 15544378,
+    "entries": 87,
+    "sha256": "1ba5df1568260f45a5fa93d28052ed40e534e684c4248202f71c3be99f7354b0",
+    "summary_sha256": "794103158e4a9df6fab4976d0bc7554dbdeb5b9d1e1658c790bd936cb7cac8fa",
+    "zip_integrity_pass": true
+  },
+  "decision": "Preserve SOURCE15_ADAPT as improved paired stress reference, passes sampled-equity and supplementary daily risk numerically; normal balance lower than CP57. Not a full prospective or independent OOS qualification. CP17C blocked; fix physical prefix runtime independently. Next isolate seed/growth competition without calendar gate, protect high-water mark and original edge; do not claim profit target or use stress-only CP16A as paired candidate.",
+  "limitations": [
+    "Modeled M1, historic family selection, no independent OOS, broker capacity not certified",
+    "Daily MC is supplementary custom sampled daily equity geometry, not exact V6 or controller-in-loop market-path MC",
+    "B1 control old CP57 only; no fresh B1 baseline",
+    "Seed-only CP17C failed or timed out, no full native financial prefix",
+    "No background process remaining, no changes to main/frozen/VPS/LIVE"
+  ],
+  "production_changes": false
+}
