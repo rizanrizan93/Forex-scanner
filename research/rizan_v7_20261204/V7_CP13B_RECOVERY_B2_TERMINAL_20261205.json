@@ -1,0 +1,29 @@
+{
+  "checkpoint": "CP13B_RECOVERY_B2_TERMINAL",
+  "status": "ACTUAL_NATIVE_STRESS_TERMINAL_MC_FAIL",
+  "parent": "1895cb4d6b04decb73460f349b811d27889e5255",
+  "cost": 2,
+  "initial": 100,
+  "continuous": true,
+  "leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "result": {
+    "balance": 30182.84716296078,
+    "dd": 43.38908214268367,
+    "mc": 66.81769960606363,
+    "margin": 41.673355214304806,
+    "baskets": 2155,
+    "pf": 1.3464708706959572,
+    "seed_baskets": 1467,
+    "growth_baskets": 688,
+    "growth_pnl": 26428.668662959055,
+    "preflight_calls": 6095,
+    "preflight_blocked": 453,
+    "recovery_sizes": 440,
+    "recovery_post_check_passes": 72,
+    "headroom_blocked": 272,
+    "ledger_residual": 4.984030965715647e-10,
+    "receipt_sha256": "8fcd69b8d23917e8ab63342d98e3f6143240340944824a58d6383fc16d2203f1"
+  },
+  "decision": "Recovery restores activity under stress but increases sampled MC risk; no promotion. Complete paired B1 to quantify tradeoff. No production changes."
+}
