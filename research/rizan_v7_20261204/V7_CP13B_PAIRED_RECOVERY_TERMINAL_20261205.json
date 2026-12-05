@@ -1,0 +1,61 @@
+{
+  "checkpoint": "CP13B_PAIRED_RECOVERY_TERMINAL",
+  "status": "ACTUAL_TWO_FULL_NATIVE_TERMINALS_MC_FAIL_NO_PROMOTION",
+  "parent": "cac03518f2f66468b3daef7d819c74d79e342ce5",
+  "initial": 100,
+  "continuous_wallet": true,
+  "leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "runtime": {
+    "artifact": 15925705952,
+    "sha256": "6a7ca3b4a6b2b7c9979d6717c53d2ffe02f25e06c804848b825496f6a579f002",
+    "build": "06166be53811811c90c0ca4ab653138650bf8529"
+  },
+  "results": [
+    {
+      "cost": 1,
+      "balance": 24070799.148540396,
+      "dd": 43.00093002825326,
+      "mc_p95": 63.41930167016629,
+      "margin": 40.57810531690229,
+      "baskets": 2555,
+      "pf": 1.6479227473046594,
+      "growth_baskets": 877,
+      "handoff_balance": 44250.30159997629,
+      "growth_pnl": 24026548.846940253,
+      "preflight_calls": 24145,
+      "preflight_blocked": 302,
+      "recovery_sizes": 108,
+      "recovery_post_check_passes": 13,
+      "receipt_sha256": "a5a96548bc845c58bf4c214dc63e4f2f10b7632eaba2b9ad1f6c508dd8e9dbe0",
+      "max_positions": 615,
+      "gross_notional": 1238569396.0578938,
+      "assets": {
+        "XAU": 20148389.71602222,
+        "BTC": 4913252.147867533,
+        "EUR": -1035093.0169495044
+      }
+    },
+    {
+      "cost": 2,
+      "balance": 30182.84716296078,
+      "dd": 43.38908214268367,
+      "mc_p95": 66.81769960606363,
+      "margin": 41.673355214304806,
+      "baskets": 2155,
+      "pf": 1.3464708706959572,
+      "growth_baskets": 688,
+      "handoff_balance": 3754.178500002265,
+      "growth_pnl": 26428.668662959055,
+      "preflight_calls": 6095,
+      "preflight_blocked": 453,
+      "recovery_sizes": 440,
+      "recovery_post_check_passes": 72,
+      "receipt_sha256": "8fcd69b8d23917e8ab63342d98e3f6143240340944824a58d6383fc16d2203f1",
+      "max_positions": 35,
+      "gross_notional": 1302352.4800000002
+    }
+  ],
+  "decision": "Preserve new high-growth research reference only; H and R control/active paired economic comparison actual. Both MC gates fail, stress profit retention extremely low, capacity unrealistic until broker audit. Minimum recovery restores growth without resetting peak; no promotion. CP13C early stress running separately. Historical selected families remain; not full prospective; no real ticks or independent OOS. No main/frozen/VPS/LIVE changes.",
+  "production_changes": false
+}
