@@ -1,0 +1,8 @@
+{
+  "checkpoint": "CP14A_COST_PATH_AND_SETTLED_EDGE_DIAGNOSTIC",
+  "status": "PREREGISTERED_BEFORE_SELECTOR_EVALUATION",
+  "parent": "661cf833fa64d0904e8707242fd0e263270fe040",
+  "inputs": "CP13 evidence archive SHA256 d355352ec4b2598a2274e5607c0b3030e2388cc409dda01d3a248c9dbc32274b; R B1 and R B2 raw receipts",
+  "design": "Decompose exact final balance ratio into handoff and subsequent growth ratios; match filled growth baskets by exact Entry/Symbol/Origin, separate matched and unmatched realized accounting. Compare past-only shadow veto against fixed observed filled growth tape, each cost separately. Normalize PnL by last cash balance strictly before basket entry, log1p when valid; retain fixed 32 matured observations per Symbol/Origin, at least 16, veto only when mean + 1.645 sample SE < 0. Strict Exit < Entry, keep observations for vetoed shadow baskets. Report entire growth and 2023+ subset; physical event prefix at 2023-01-01 for decision equality. No change to risk sizing, no future-based module deletion.",
+  "decision": "Diagnostic only; observed filled tape is endogenous and excludes rejected opportunities; normalized basket scores overlap and are not wallet returns, no new native replay/MC or independent OOS claim. If both costs show consistent opportunity improvement without excessive profitable displacement, nominate actual native ablation. Otherwise reject veto as unsupported. No protected refs or production changes."
+}
