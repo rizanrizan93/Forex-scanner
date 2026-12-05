@@ -1,0 +1,8 @@
+{
+  "checkpoint": "CP16C_SHADOW_RISK_PLUS_SETTLED_ROTATION",
+  "status": "PREREGISTERED_BEFORE_NEW_NATIVE_OUTCOMES",
+  "parent": "1e0f126aec942b78994223736e25a00eb052efae",
+  "rationale": "CP16A actual B2 $167595.4787979158 DD43.121275989221836 MC61.71203791807589; CP14B independent growth-only settled rotation on CP13B increased stress balance and reduced MC. Test composition without changing bootstrap, source membership, risk caps, recovery, or strategy contracts.",
+  "design": "Exact CP16A profile/tapes and CP13B min runtime 15925705952; only enable RESEARCH_V7_CP07_SETTLED_ROTATION=1. Same $100 continuous full 2012–2026 canonical M1, leverage200, B2 first; B1 only if B2 balance improves over CP16A and MC<60, DD<60, margin<=50. Compare prehandoff financial ledger exactly to CP16A. No new threshold tuning. B1 of standalone CP16A omitted per prereg. No promotion or independent OOS claim.",
+  "production_changes": false
+}
