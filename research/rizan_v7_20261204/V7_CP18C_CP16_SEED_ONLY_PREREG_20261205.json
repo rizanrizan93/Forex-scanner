@@ -1,0 +1,7 @@
+{
+  "checkpoint": "CP18C_CP16_SEED_ONLY_TRANSFER",
+  "status": "PREREGISTERED_BEFORE_NEW_OUTCOMES",
+  "parent": "f3a3a55317487d306900818652c77f3f8d54ca42",
+  "design": "Test previously recovered CP16A adaptive PERSIST35 library in seed-only 2012–2018 diagnostic. Exact CP16A signal contracts and risk index, existing headroom and recovery runtime 15925705952, no fallback or settled rotation. Original tape filtered to before2019, full canonical feeds retained to avoid empty BTC crash, explicit EndYear2018/CLI2018, SeedOnly=true HandoffEquity1e12. Both costs. No comparisons presented as isolated risk selector effect because source universe/runtime differ. Confirm no growth/trades after cutoff. Same original hard limits and no peak reset. This is horizon-limited native diagnostic and not independent prospective/OOS. No protected ref changes.",
+  "production_changes": false
+}
