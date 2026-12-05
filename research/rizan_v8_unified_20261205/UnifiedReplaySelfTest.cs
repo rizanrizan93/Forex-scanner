@@ -51,7 +51,19 @@ static class UnifiedReplaySelfTest
         }).ToArray();
         Check(nativeRank[0].XauBasket && nativeRank[1].BtcBasket,
             "native basket priorities use the common rank");
-        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=13");
+        var xauContract = new UnifiedXauEdge.Key("test", 1, 0);
+        var matured = Enumerable.Range(1, 64).Select(i => new UnifiedXauEdge.Evidence(
+            xauContract, at.AddHours(i - 1), at.AddHours(i), 1, i <= 32 ? 1 : -3)).ToArray();
+        var xauEdge = new UnifiedXauEdge(matured);
+        var prefix = new UnifiedXauEdge(matured.Take(32));
+        Check(!xauEdge.Allows(xauContract, at.AddHours(32), false), "XAU paired close is strictly matured");
+        var after32 = at.AddHours(32).AddTicks(1);
+        Check(xauEdge.Allows(xauContract, after32, false) && prefix.Allows(xauContract, after32, false),
+            "XAU positive evidence matches the physical evidence prefix");
+        Check(!xauEdge.Allows(xauContract with { Regime = 3 }, after32, false),
+            "XAU regime evidence stays isolated");
+        Check(!xauEdge.Allows(xauContract, at.AddHours(65), true), "XAU stress evidence reverses allocation");
+        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=17");
     }
 
     static void Check(bool condition, string name)

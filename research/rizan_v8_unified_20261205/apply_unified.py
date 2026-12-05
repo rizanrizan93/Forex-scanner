@@ -53,7 +53,7 @@ def apply(tree):
     rewrite(native / "V5ReplayGate.cs", [
         (" readonly OrderAuthority authority;", """ readonly OrderAuthority authority;
  readonly bool unifiedHeadroom = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
-     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence" or "growth-static08" or "growth-fast10";"""),
+     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence" or "growth-static08" or "growth-fast10" or "btc-recovered-low" or "xau-matured-edge";"""),
         (" readonly string cp33DynamicFactor;", """ readonly string cp33DynamicFactor;
  readonly string? unifiedRecipe=Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") switch{
    "growth-static08"=>"STATIC08",
@@ -103,6 +103,25 @@ def apply(tree):
          """ internal static (DateTime Available,int Regime)[] UnifiedMarketHistory(Data data) =>
   MarketHistory(data).Select(row=>(row.Available,row.Regime)).ToArray();
 
+
+ internal static IEnumerable<UnifiedXauEdge.Evidence> UnifiedXauEvidence(Data data, Tape tape,
+     (DateTime Available, int Regime)[] market) {
+  var signals = tape.Signals.Values.Select(v => (X.Signal)v.Signal).ToDictionary(v => v.AtUtc);
+  var ideas = signals.Values.Select(v => {
+   var contract = EntryFamilies.XauContract(RP.X(X.FrozenContract.Xau),v.Origin,v.Side);
+   return new Idea(v.AtUtc,v.Side,v.Atr,v.Anchor,contract.StopAtrMultiplier,contract.TargetR,contract.HoldMinutes);
+  });
+  int cursor = 0, regime = 0;
+  var keys = new Dictionary<DateTime, UnifiedXauEdge.Key>();
+  foreach (var signal in signals.Values.OrderBy(v => v.AtUtc)) {
+   while (cursor < market.Length && market[cursor].Available <= signal.AtUtc)
+    regime = market[cursor++].Regime;
+   keys.Add(signal.AtUtc,new UnifiedXauEdge.Key(signal.Origin,signal.Side,regime));
+  }
+  foreach (var outcome in BuildShadow(data,ideas,"XAUUSD"))
+   yield return new(keys[outcome.Entry],outcome.Entry,outcome.Closed,outcome.Normal,outcome.Stress);
+ }
+
  static List<Market> MarketHistory(Data d){"""),
     ])
     rewrite(tree / "source/PortfolioHost.cs", [
@@ -143,6 +162,19 @@ def apply(tree):
     if text.count(needle) != 1:
         raise ValueError("XAU basket anchor mismatch")
     robot.write_text(text.replace(needle, helper + needle))
+    rewrite(native / "CP34BExecution.cs", [
+        (" internal static bool Enabled {", """ internal static bool UnifiedRecovery=>
+  Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")=="btc-recovered-low";
+ internal static bool Enabled {"""),
+        ('var s=Environment.GetEnvironmentVariable("RESEARCH_CP34B_BTC")??"0";',
+         'if(UnifiedRecovery)return true; var s=Environment.GetEnvironmentVariable("RESEARCH_CP34B_BTC")??"0";'),
+        ('internal static string CapMode=>Environment.GetEnvironmentVariable("RESEARCH_CP34C_RECOVERED_CAP")??"BASE";',
+         'internal static string CapMode=>UnifiedRecovery?"LOW":Environment.GetEnvironmentVariable("RESEARCH_CP34C_RECOVERED_CAP")??"BASE";'),
+    ])
+    rewrite(native / "ResearchBtc.cs", [
+        ('if((!global::Rizan.V5.DiagnosticWallet.Enabled&&!CP34BExecution.FullRecovered)||',
+         'if((!global::Rizan.V5.DiagnosticWallet.Enabled&&!CP34BExecution.FullRecovered&&!CP34BExecution.UnifiedRecovery)||'),
+    ])
     rewrite(tree / "source/BtcEngine.cs", [
         ("    internal void Enter(BtcSignal s,DateTime now){", """#if REPLAY
     internal bool OwnsUnifiedBtcOrder(string label) =>
@@ -156,7 +188,9 @@ def apply(tree):
             s.At<=state.LastSignal || Owned.Any() || ResearchBatchQueued ||
             !Host.PortfolioReady || !Host.NoForeignExposure() ||
             !BtcWeekendPolicy.CanEnter(now,weekClose,marketOpen,state.WeekendLockUntil) ||
-            !EntryFamilies.ValidBtcOrigin(s.Origin) || CP34BExecution.IsRecovered(s.Origin))
+            !EntryFamilies.ValidBtcOrigin(s.Origin) ||
+            (CP34BExecution.IsRecovered(s.Origin) &&
+             (!CP34BExecution.UnifiedRecovery || !CP34BExecution.Cooldown(cp34bFlatAt,now))))
             return null;
         int side = s.Side;
         double entry = (side>0 ? Symbol.Ask : Symbol.Bid) + side*Symbol.Bid*.0001;
@@ -207,7 +241,7 @@ def apply(tree):
 #endif
     private void QueueStage(int stage,double fill)"""),
     ])
-    for filename in ("UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs", "UnifiedXauBasket.cs", "UnifiedBtcBasket.cs", "UnifiedEurBasket.cs", "UnifiedHeadroom.cs"):
+    for filename in ("UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs", "UnifiedXauBasket.cs", "UnifiedBtcBasket.cs", "UnifiedEurBasket.cs", "UnifiedHeadroom.cs", "UnifiedXauEdge.cs"):
         shutil.copy2(HERE / filename, native / filename)
 
 

@@ -6,6 +6,7 @@ sealed partial class Simulation
 {
     Leg? unifiedXauLeg;
     (DateTime Available, int Regime)[]? xauRegimes;
+    UnifiedXauEdge? xauEdge;
     int xauRegimeCursor;
     int currentXauRegime;
     readonly HashSet<long> unifiedXauBasketTimes = new();
@@ -30,6 +31,8 @@ sealed partial class Simulation
             ConfigureUnifiedEurBasket();
         if (seed.XauRegimeEnabled)
             xauRegimes = AdaptiveGrowthBrain.UnifiedMarketHistory(xd);
+        if (seed.XauEdgeEnabled)
+            xauEdge = new(AdaptiveGrowthBrain.UnifiedXauEvidence(xd, xt, xauRegimes!));
     }
 
     bool OwnsXauBasketOrder(string symbol, string label)
@@ -74,7 +77,12 @@ sealed partial class Simulation
         {
             while (xauRegimeCursor < xauRegimes.Length && xauRegimes[xauRegimeCursor].Available <= decision)
                 currentXauRegime = xauRegimes[xauRegimeCursor++].Regime;
-            if (currentXauRegime != signal.Side)
+            bool followsTrend = currentXauRegime == signal.Side;
+            bool allowed = xauEdge?.Allows(new(signal.Origin, signal.Side, currentXauRegime),
+                decision, followsTrend) ?? followsTrend;
+            if (allowed != followsTrend)
+                seed.RecordXauEvidenceOverride(allowed);
+            if (!allowed)
             {
                 seed.RecordXauRegimeReject();
                 return null;

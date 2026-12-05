@@ -3,7 +3,7 @@
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint_commit": null,
-  "last_financial_checkpoint": "CP31_TERMINAL.json",
+  "last_financial_checkpoint": "CP32_CP33_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -14,7 +14,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP32_GROWTH_RECIPES_PREREG.json",
+    "current_batch": "CP34_XAU_MATURED_EDGE_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json"
   },
@@ -46,7 +46,9 @@
       "CP29": "06e258bf69ec3fa569b576db6122e3794c9145990602434974311d7d2979cd73",
       "CP30": "83d55f2483174d60f1c3ff7b6f2d6e694dc63873fedf20b85b06729f60c61b5b",
       "CP31": "d80b60b2d00ba8fa1462399c996fb9b13efc61f84fb1aff9c3ed063f9236ec6b",
-      "CP32": "0870ce77e4d0cc4888ce09a712a95b293606b2f8007a1c43a9d47c61e0392883"
+      "CP32": "0870ce77e4d0cc4888ce09a712a95b293606b2f8007a1c43a9d47c61e0392883",
+      "CP33": "518a08e7103b5fe3fc265c1a47a77b8a05084330c2713234a42ddf6c73a98973",
+      "CP34": "ba17a7097e9a76bd3c91d819fcae2e2642b096414d005bb65a806e0b663230b1"
     }
   },
   "cache_manifest": {
@@ -75,6 +77,12 @@
       "CP26_NATIVE_VALIDATION.json",
       "CP27_NATIVE_VALIDATION.json",
       "CP27_PATH_A_DIAGNOSTIC.json"
+    ],
+    "outstanding": [
+      "Walk-forward for the selected configuration.",
+      "Controller-in-loop market-path Monte Carlo. CP27 had one alternate deterministic path.",
+      "Independent prospective data and FP Markets broker execution and capacity evidence."
     ]
-  }
+  },
+  "previous_verified_remote_checkpoint": "d4b4054f9c771c6e597621d9b1356b450459ab8d"
 }

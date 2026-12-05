@@ -1,0 +1,655 @@
+{
+  "status": "NATIVE_TERMINAL",
+  "source_checkpoint_parent": "d4b4054f9c771c6e597621d9b1356b450459ab8d",
+  "controls": [
+    "CP27 continuous unified",
+    "CP31 paired control"
+  ],
+  "comparative_audit": "CP32_COMPARATIVE_AUDIT.json",
+  "new_native_replays": 6,
+  "mc_paths_per_method_per_run": 16000,
+  "classification": "Modeled M1 native shared-wallet replay with canonical path B. No broker or independent prospective qualification.",
+  "rows": [
+    {
+      "arm": "growth-static08",
+      "receipt": "receipts/growth-static08_B1.json",
+      "cost": 1,
+      "ending_balance": 38630.438220291726,
+      "floating_dd_pct": 44.99528996906485,
+      "sampled_equity_worst_p95": 63.092647414793724,
+      "daily_regime_worst_p95": 62.932629078278744,
+      "margin_max_pct": 37.23840658055087,
+      "baskets": 2221,
+      "pf": 1.1322449135866153,
+      "avg_baskets_per_calendar_month": 12.40782122905028,
+      "cash_reconciliation_residual_usd": -2.764863893389702e-10,
+      "raw_receipt_sha256": "24b61dbd9773e5758411777ce542b35e53b90d1fd52cf4d674f7cd7a2a51bfc5",
+      "runtime_sha256": "0870ce77e4d0cc4888ce09a712a95b293606b2f8007a1c43a9d47c61e0392883",
+      "profile_sha256": "c2d8a0a196db90b9294fc339b460fd6cd1e6a0ba20a9bd8ff6ea0792aa6585db",
+      "end_2018": 44031.30043419309,
+      "native_diagnostics": {
+        "maximum_simultaneous_positions": 15,
+        "maximum_simultaneous_symbols": 3,
+        "maximum_gross_entry_notional_usd": 2631750.3000000003,
+        "peak_equity": 70230.06449999004,
+        "peak_equity_utc": "2016-03-31T14:14:20Z",
+        "drawdown_trough_utc": "2022-12-30T06:19:20Z",
+        "unrecovered_at_end": true,
+        "last_order_exit": "2024-02-22T07:03:39Z",
+        "asset_orders": {
+          "XAUUSD": {
+            "orders": 1248,
+            "net_pnl": 9652.383110543036
+          },
+          "EURUSD": {
+            "orders": 1231,
+            "net_pnl": 28774.344999966066
+          },
+          "BTCUSD": {
+            "orders": 9,
+            "net_pnl": 103.71010978231108
+          }
+        }
+      },
+      "switches": 1310,
+      "risk_gate": {
+        "attempts": 6234,
+        "accepted": 2488,
+        "resized": 1590,
+        "seedSizing": true,
+        "seedCap": 0.06,
+        "growthEnabled": true,
+        "growthConfig": {
+          "XauSlots": 4,
+          "EurSlots": 4,
+          "BtcSlots": 2,
+          "SymbolStressCap": 0.04,
+          "PortfolioStressCap": 0.1,
+          "MarginCap": 0.5,
+          "Stress": 1.5,
+          "UncappedPositions": true,
+          "BrokerMaxPositions": null,
+          "PositionLimit": null
+        },
+        "preflightCalls": 2907,
+        "preflightReduced": 742,
+        "preflightBlocked": 1548,
+        "denied": {
+          "BELOW_BROKER_MINIMUM": 1348,
+          "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 8,
+          "RISK_OR_MARGIN_BUDGET": 24,
+          "RESIZE_REQUIRED": 133,
+          "GROWTH_ENVELOPE_CHANGED": 2,
+          "UNIFIED_FREEZE_HEADROOM": 2231
+        },
+        "cp33DynamicFactor": "CONTROL",
+        "unifiedRecipe": "STATIC08",
+        "adaptiveCapCalls": 4318,
+        "adaptiveAbove04": 4318,
+        "adaptiveBelow08": 0,
+        "adaptiveInvalid": 0,
+        "adaptiveMinCap": 0.08,
+        "adaptiveMaxCap": 0.08,
+        "HyperEnabled": true,
+        "CP52Mode": "MARGIN_ONLY",
+        "HyperAudit": {
+          "Calls": 0,
+          "Accelerated": 0,
+          "Rejected": 0,
+          "Settlements": {
+            "XAUUSD": 103,
+            "BTCUSD": 9
+          }
+        },
+        "RiskState": {
+          "Peak": 70230.06449999004,
+          "Drawdown": 0.44994442913693744,
+          "Halted": false,
+          "LastAt": "2026-11-12T14:00:00+00:00"
+        },
+        "Unresolved": 0
+      }
+    },
+    {
+      "arm": "growth-static08",
+      "receipt": "receipts/growth-static08_B2.json",
+      "cost": 2,
+      "ending_balance": 7914.487371187165,
+      "floating_dd_pct": 44.97232465223304,
+      "sampled_equity_worst_p95": 64.39950710595399,
+      "daily_regime_worst_p95": 63.10220023269131,
+      "margin_max_pct": 31.391219480499135,
+      "baskets": 1704,
+      "pf": 1.1524345407583636,
+      "avg_baskets_per_calendar_month": 9.519553072625698,
+      "cash_reconciliation_residual_usd": 5.184119800105691e-11,
+      "raw_receipt_sha256": "62cdf528a93814ed5ff6d6ef175df69e9613c044818df3ba4cdb7abdd102c2f3",
+      "runtime_sha256": "0870ce77e4d0cc4888ce09a712a95b293606b2f8007a1c43a9d47c61e0392883",
+      "profile_sha256": "c2d8a0a196db90b9294fc339b460fd6cd1e6a0ba20a9bd8ff6ea0792aa6585db",
+      "end_2018": 7915.443000006819,
+      "native_diagnostics": {
+        "maximum_simultaneous_positions": 16,
+        "maximum_simultaneous_symbols": 2,
+        "maximum_gross_entry_notional_usd": 513348.405,
+        "peak_equity": 14381.655500004425,
+        "peak_equity_utc": "2016-03-31T14:14:20Z",
+        "drawdown_trough_utc": "2019-02-08T16:05:40Z",
+        "unrecovered_at_end": true,
+        "last_order_exit": "2024-02-22T07:03:39Z",
+        "asset_orders": {
+          "XAUUSD": {
+            "orders": 903,
+            "net_pnl": 576.5700000039121
+          },
+          "EURUSD": {
+            "orders": 931,
+            "net_pnl": 7221.0525000029365
+          },
+          "BTCUSD": {
+            "orders": 11,
+            "net_pnl": 16.86487118036809
+          }
+        }
+      },
+      "switches": 1005,
+      "risk_gate": {
+        "attempts": 6233,
+        "accepted": 1845,
+        "resized": 1157,
+        "seedSizing": true,
+        "seedCap": 0.06,
+        "growthEnabled": true,
+        "growthConfig": {
+          "XauSlots": 4,
+          "EurSlots": 4,
+          "BtcSlots": 2,
+          "SymbolStressCap": 0.04,
+          "PortfolioStressCap": 0.1,
+          "MarginCap": 0.5,
+          "Stress": 1.5,
+          "UncappedPositions": true,
+          "BrokerMaxPositions": null,
+          "PositionLimit": null
+        },
+        "preflightCalls": 2483,
+        "preflightReduced": 434,
+        "preflightBlocked": 1673,
+        "denied": {
+          "BELOW_BROKER_MINIMUM": 2034,
+          "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 8,
+          "RISK_OR_MARGIN_BUDGET": 23,
+          "RESIZE_REQUIRED": 86,
+          "POST_FILL_STRESS": 1,
+          "GROWTH_ENVELOPE_CHANGED": 3,
+          "UNIFIED_FREEZE_HEADROOM": 2233
+        },
+        "cp33DynamicFactor": "CONTROL",
+        "unifiedRecipe": "STATIC08",
+        "adaptiveCapCalls": 3329,
+        "adaptiveAbove04": 3329,
+        "adaptiveBelow08": 0,
+        "adaptiveInvalid": 0,
+        "adaptiveMinCap": 0.08,
+        "adaptiveMaxCap": 0.08,
+        "HyperEnabled": true,
+        "CP52Mode": "MARGIN_ONLY",
+        "HyperAudit": {
+          "Calls": 0,
+          "Accelerated": 0,
+          "Rejected": 0,
+          "Settlements": {
+            "XAUUSD": 68,
+            "BTCUSD": 11
+          }
+        },
+        "RiskState": {
+          "Peak": 14381.655500004425,
+          "Drawdown": 0.44968175804345123,
+          "Halted": false,
+          "LastAt": "2026-11-12T14:00:00+00:00"
+        },
+        "Unresolved": 0
+      }
+    },
+    {
+      "arm": "growth-fast10",
+      "receipt": "receipts/growth-fast10_B1.json",
+      "cost": 1,
+      "ending_balance": 103645.10835690844,
+      "floating_dd_pct": 44.997758455882675,
+      "sampled_equity_worst_p95": 65.90109235571937,
+      "daily_regime_worst_p95": 65.56221625881278,
+      "margin_max_pct": 37.25417224272497,
+      "baskets": 3677,
+      "pf": 1.0942614945896474,
+      "avg_baskets_per_calendar_month": 20.54189944134078,
+      "cash_reconciliation_residual_usd": -1.5279510989785194e-09,
+      "raw_receipt_sha256": "4d9bbaa520b84e7c2491759475f4f78a335969e5e0108ee2c1c80e615b01855d",
+      "runtime_sha256": "0870ce77e4d0cc4888ce09a712a95b293606b2f8007a1c43a9d47c61e0392883",
+      "profile_sha256": "d04d59207dc3e8e516bcb26504be59b9b4273d122507155bb049cd36ae68fab4",
+      "end_2018": 102561.70256312715,
+      "native_diagnostics": {
+        "maximum_simultaneous_positions": 14,
+        "maximum_simultaneous_symbols": 3,
+        "maximum_gross_entry_notional_usd": 4234005.486,
+        "peak_equity": 188437.97170297988,
+        "peak_equity_utc": "2021-03-05T13:33:20Z",
+        "drawdown_trough_utc": "2024-07-29T07:49:38Z",
+        "unrecovered_at_end": true,
+        "last_order_exit": "2024-07-29T07:49:38Z",
+        "asset_orders": {
+          "XAUUSD": {
+            "orders": 2680,
+            "net_pnl": -7885.748452573505
+          },
+          "EURUSD": {
+            "orders": 1856,
+            "net_pnl": 68720.8979998968
+          },
+          "BTCUSD": {
+            "orders": 79,
+            "net_pnl": 42709.95880958382
+          }
+        }
+      },
+      "switches": 1944,
+      "risk_gate": {
+        "attempts": 6571,
+        "accepted": 4615,
+        "resized": 2578,
+        "seedSizing": true,
+        "seedCap": 0.06,
+        "growthEnabled": true,
+        "growthConfig": {
+          "XauSlots": 4,
+          "EurSlots": 4,
+          "BtcSlots": 2,
+          "SymbolStressCap": 0.04,
+          "PortfolioStressCap": 0.1,
+          "MarginCap": 0.5,
+          "Stress": 1.5,
+          "UncappedPositions": true,
+          "BrokerMaxPositions": null,
+          "PositionLimit": null
+        },
+        "preflightCalls": 4777,
+        "preflightReduced": 2238,
+        "preflightBlocked": 1091,
+        "denied": {
+          "BELOW_BROKER_MINIMUM": 956,
+          "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 5,
+          "RISK_OR_MARGIN_BUDGET": 29,
+          "RESIZE_REQUIRED": 13,
+          "POST_FILL_STRESS": 5,
+          "GROWTH_ENVELOPE_CHANGED": 35,
+          "UNIFIED_FREEZE_HEADROOM": 913
+        },
+        "cp33DynamicFactor": "CONTROL",
+        "unifiedRecipe": "STATIC08_FAST10",
+        "adaptiveCapCalls": 9028,
+        "adaptiveAbove04": 902,
+        "adaptiveBelow08": 8627,
+        "adaptiveInvalid": 0,
+        "adaptiveMinCap": 0.04,
+        "adaptiveMaxCap": 0.08,
+        "HyperEnabled": true,
+        "CP52Mode": "MARGIN_ONLY",
+        "HyperAudit": {
+          "Calls": 0,
+          "Accelerated": 0,
+          "Rejected": 0,
+          "Settlements": {
+            "XAUUSD": 368,
+            "BTCUSD": 79
+          }
+        },
+        "RiskState": {
+          "Peak": 188437.97170297988,
+          "Drawdown": 0.44997758455882675,
+          "Halted": false,
+          "LastAt": "2026-11-12T14:00:00+00:00"
+        },
+        "Unresolved": 0
+      }
+    },
+    {
+      "arm": "growth-fast10",
+      "receipt": "receipts/growth-fast10_B2.json",
+      "cost": 2,
+      "ending_balance": 5832.471497607309,
+      "floating_dd_pct": 44.96281469879903,
+      "sampled_equity_worst_p95": 61.428018149074326,
+      "daily_regime_worst_p95": 61.06186942538554,
+      "margin_max_pct": 24.297595758200355,
+      "baskets": 1438,
+      "pf": 1.1939485447403646,
+      "avg_baskets_per_calendar_month": 8.033519553072626,
+      "cash_reconciliation_residual_usd": 3.092281986027956e-11,
+      "raw_receipt_sha256": "4af6f6b3e90bfc7a54df1c3a7868e87284d5f28382454ea04b94ee079b518c3d",
+      "runtime_sha256": "0870ce77e4d0cc4888ce09a712a95b293606b2f8007a1c43a9d47c61e0392883",
+      "profile_sha256": "d04d59207dc3e8e516bcb26504be59b9b4273d122507155bb049cd36ae68fab4",
+      "end_2018": 5833.554421056318,
+      "native_diagnostics": {
+        "maximum_simultaneous_positions": 11,
+        "maximum_simultaneous_symbols": 2,
+        "maximum_gross_entry_notional_usd": 329732.92000000004,
+        "peak_equity": 10596.992500001594,
+        "peak_equity_utc": "2015-06-05T13:29:40Z",
+        "drawdown_trough_utc": "2019-09-23T09:48:20Z",
+        "unrecovered_at_end": true,
+        "last_order_exit": "2019-12-03T07:23:05Z",
+        "asset_orders": {
+          "XAUUSD": {
+            "orders": 907,
+            "net_pnl": -335.5155789450446
+          },
+          "EURUSD": {
+            "orders": 756,
+            "net_pnl": 6051.981000001397
+          },
+          "BTCUSD": {
+            "orders": 8,
+            "net_pnl": 16.006076550989373
+          }
+        }
+      },
+      "switches": 847,
+      "risk_gate": {
+        "attempts": 6379,
+        "accepted": 1671,
+        "resized": 903,
+        "seedSizing": true,
+        "seedCap": 0.06,
+        "growthEnabled": true,
+        "growthConfig": {
+          "XauSlots": 4,
+          "EurSlots": 4,
+          "BtcSlots": 2,
+          "SymbolStressCap": 0.04,
+          "PortfolioStressCap": 0.1,
+          "MarginCap": 0.5,
+          "Stress": 1.5,
+          "UncappedPositions": true,
+          "BrokerMaxPositions": null,
+          "PositionLimit": null
+        },
+        "preflightCalls": 2600,
+        "preflightReduced": 444,
+        "preflightBlocked": 1769,
+        "denied": {
+          "BELOW_BROKER_MINIMUM": 2019,
+          "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 8,
+          "RISK_OR_MARGIN_BUDGET": 20,
+          "RESIZE_REQUIRED": 6,
+          "GROWTH_ENVELOPE_CHANGED": 8,
+          "UNIFIED_FREEZE_HEADROOM": 2647
+        },
+        "cp33DynamicFactor": "CONTROL",
+        "unifiedRecipe": "STATIC08_FAST10",
+        "adaptiveCapCalls": 3636,
+        "adaptiveAbove04": 514,
+        "adaptiveBelow08": 3404,
+        "adaptiveInvalid": 0,
+        "adaptiveMinCap": 0.04,
+        "adaptiveMaxCap": 0.08,
+        "HyperEnabled": true,
+        "CP52Mode": "MARGIN_ONLY",
+        "HyperAudit": {
+          "Calls": 0,
+          "Accelerated": 0,
+          "Rejected": 0,
+          "Settlements": {
+            "XAUUSD": 93,
+            "BTCUSD": 8
+          }
+        },
+        "RiskState": {
+          "Peak": 10596.992500001594,
+          "Drawdown": 0.44961067985974024,
+          "Halted": false,
+          "LastAt": "2026-11-12T14:00:00+00:00"
+        },
+        "Unresolved": 0
+      }
+    },
+    {
+      "arm": "btc-recovered-low",
+      "receipt": "receipts/btc-recovered-low_B1.json",
+      "cost": 1,
+      "ending_balance": 70441.42376593842,
+      "floating_dd_pct": 44.997924388076186,
+      "sampled_equity_worst_p95": 63.2885780764824,
+      "daily_regime_worst_p95": 62.45600240017881,
+      "margin_max_pct": 37.2259682281832,
+      "baskets": 2596,
+      "pf": 1.133456102130325,
+      "avg_baskets_per_calendar_month": 14.502793296089385,
+      "cash_reconciliation_residual_usd": 3.055902197957039e-10,
+      "raw_receipt_sha256": "20e669861b933e126025e3f7300cb7245429561453c4dae68d800a9633eb6c3f",
+      "runtime_sha256": "518a08e7103b5fe3fc265c1a47a77b8a05084330c2713234a42ddf6c73a98973",
+      "profile_sha256": "1cb53fe03b81389a40516af59b9225ce1f1b8f28c595b1256fc5639bad0f1178",
+      "end_2018": 78629.77653681737,
+      "native_diagnostics": {
+        "maximum_simultaneous_positions": 14,
+        "maximum_simultaneous_symbols": 3,
+        "maximum_gross_entry_notional_usd": 3474387.7979999995,
+        "peak_equity": 128070.48276314056,
+        "peak_equity_utc": "2016-03-31T15:35:40Z",
+        "drawdown_trough_utc": "2020-10-08T10:22:04Z",
+        "unrecovered_at_end": true,
+        "last_order_exit": "2020-10-08T10:22:04Z",
+        "asset_orders": {
+          "XAUUSD": {
+            "orders": 1738,
+            "net_pnl": -4745.07024470687
+          },
+          "EURUSD": {
+            "orders": 1354,
+            "net_pnl": 70962.8149999414
+          },
+          "BTCUSD": {
+            "orders": 76,
+            "net_pnl": 4123.679010704206
+          }
+        }
+      },
+      "switches": 1440,
+      "risk_gate": {
+        "attempts": 6499,
+        "accepted": 3168,
+        "resized": 1746,
+        "seedSizing": true,
+        "seedCap": 0.06,
+        "growthEnabled": true,
+        "growthConfig": {
+          "XauSlots": 4,
+          "EurSlots": 4,
+          "BtcSlots": 2,
+          "SymbolStressCap": 0.04,
+          "PortfolioStressCap": 0.1,
+          "MarginCap": 0.5,
+          "Stress": 1.5,
+          "UncappedPositions": true,
+          "BrokerMaxPositions": null,
+          "PositionLimit": null
+        },
+        "preflightCalls": 4510,
+        "preflightReduced": 1336,
+        "preflightBlocked": 2326,
+        "denied": {
+          "BELOW_BROKER_MINIMUM": 633,
+          "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 4,
+          "RISK_OR_MARGIN_BUDGET": 23,
+          "GROWTH_ENVELOPE_CHANGED": 11,
+          "POST_FILL_STRESS": 6,
+          "UNIFIED_FREEZE_HEADROOM": 2654
+        },
+        "cp33DynamicFactor": "CONTROL",
+        "unifiedRecipe": null,
+        "adaptiveCapCalls": 6220,
+        "adaptiveAbove04": 0,
+        "adaptiveBelow08": 6220,
+        "adaptiveInvalid": 0,
+        "adaptiveMinCap": 0.04,
+        "adaptiveMaxCap": 0.04,
+        "HyperEnabled": true,
+        "CP52Mode": "MARGIN_ONLY",
+        "HyperAudit": {
+          "Calls": 0,
+          "Accelerated": 0,
+          "Rejected": 0,
+          "Settlements": {
+            "XAUUSD": 196,
+            "BTCUSD": 76
+          }
+        },
+        "RiskState": {
+          "Peak": 128070.48276314056,
+          "Drawdown": 0.44997924388076194,
+          "Halted": false,
+          "LastAt": "2026-11-12T14:00:00+00:00"
+        },
+        "Unresolved": 0
+      },
+      "native_signal_router": {
+        "Added": 913,
+        "Collision": 9,
+        "Calendar": 373,
+        "Unavailable": 0,
+        "sha256": "d3bae24876690adf3034a1fb1ee15b240c968ccb367716610d62983066df9904",
+        "raw_by_family": {
+          "COMPRESS24": 378,
+          "SWEEP20": 627,
+          "EMA20": 290
+        }
+      },
+      "native_recovered_baskets_by_family": {
+        "CP34B_SWEEP20": 33,
+        "CP34B_EMA20": 9,
+        "CP34B_COMPRESS24": 16
+      }
+    },
+    {
+      "arm": "btc-recovered-low",
+      "receipt": "receipts/btc-recovered-low_B2.json",
+      "cost": 2,
+      "ending_balance": 13998.63660196887,
+      "floating_dd_pct": 44.99135153716868,
+      "sampled_equity_worst_p95": 61.21101165796635,
+      "daily_regime_worst_p95": 61.06147858603499,
+      "margin_max_pct": 31.455963052797557,
+      "baskets": 1491,
+      "pf": 1.1985461806927882,
+      "avg_baskets_per_calendar_month": 8.329608938547485,
+      "cash_reconciliation_residual_usd": 3.092281986027956e-11,
+      "raw_receipt_sha256": "488dc617be8365499eafc171a48f79ce437fa25a3ddb55839a20c227d3bb9080",
+      "runtime_sha256": "518a08e7103b5fe3fc265c1a47a77b8a05084330c2713234a42ddf6c73a98973",
+      "profile_sha256": "1cb53fe03b81389a40516af59b9225ce1f1b8f28c595b1256fc5639bad0f1178",
+      "end_2018": 14001.723368429792,
+      "native_diagnostics": {
+        "maximum_simultaneous_positions": 16,
+        "maximum_simultaneous_symbols": 2,
+        "maximum_gross_entry_notional_usd": 858629.045,
+        "peak_equity": 25448.064973687877,
+        "peak_equity_utc": "2015-06-05T13:29:40Z",
+        "drawdown_trough_utc": "2020-01-03T04:43:18Z",
+        "unrecovered_at_end": true,
+        "last_order_exit": "2020-01-03T04:43:18Z",
+        "asset_orders": {
+          "XAUUSD": {
+            "orders": 986,
+            "net_pnl": -1330.5361315734272
+          },
+          "EURUSD": {
+            "orders": 767,
+            "net_pnl": 15227.690500003264
+          },
+          "BTCUSD": {
+            "orders": 21,
+            "net_pnl": 1.4822335390812977
+          }
+        }
+      },
+      "switches": 874,
+      "risk_gate": {
+        "attempts": 6505,
+        "accepted": 1774,
+        "resized": 907,
+        "seedSizing": true,
+        "seedCap": 0.06,
+        "growthEnabled": true,
+        "growthConfig": {
+          "XauSlots": 4,
+          "EurSlots": 4,
+          "BtcSlots": 2,
+          "SymbolStressCap": 0.04,
+          "PortfolioStressCap": 0.1,
+          "MarginCap": 0.5,
+          "Stress": 1.5,
+          "UncappedPositions": true,
+          "BrokerMaxPositions": null,
+          "PositionLimit": null
+        },
+        "preflightCalls": 3642,
+        "preflightReduced": 590,
+        "preflightBlocked": 2656,
+        "denied": {
+          "BELOW_BROKER_MINIMUM": 1037,
+          "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 6,
+          "RISK_OR_MARGIN_BUDGET": 19,
+          "GROWTH_ENVELOPE_CHANGED": 8,
+          "UNIFIED_FREEZE_HEADROOM": 3661
+        },
+        "cp33DynamicFactor": "CONTROL",
+        "unifiedRecipe": null,
+        "adaptiveCapCalls": 4462,
+        "adaptiveAbove04": 0,
+        "adaptiveBelow08": 4462,
+        "adaptiveInvalid": 0,
+        "adaptiveMinCap": 0.04,
+        "adaptiveMaxCap": 0.04,
+        "HyperEnabled": true,
+        "CP52Mode": "MARGIN_ONLY",
+        "HyperAudit": {
+          "Calls": 0,
+          "Accelerated": 0,
+          "Rejected": 0,
+          "Settlements": {
+            "XAUUSD": 98,
+            "BTCUSD": 21
+          }
+        },
+        "RiskState": {
+          "Peak": 25448.064973687877,
+          "Drawdown": 0.4499135153716869,
+          "Halted": false,
+          "LastAt": "2026-11-12T14:00:00+00:00"
+        },
+        "Unresolved": 0
+      },
+      "native_signal_router": {
+        "Added": 913,
+        "Collision": 9,
+        "Calendar": 373,
+        "Unavailable": 0,
+        "sha256": "d3bae24876690adf3034a1fb1ee15b240c968ccb367716610d62983066df9904",
+        "raw_by_family": {
+          "COMPRESS24": 378,
+          "SWEEP20": 627,
+          "EMA20": 290
+        }
+      },
+      "native_recovered_baskets_by_family": {
+        "CP34B_SWEEP20": 6,
+        "CP34B_EMA20": 5,
+        "CP34B_COMPRESS24": 5
+      }
+    }
+  ],
+  "decisions": {
+    "growth-static08": "Rejected as a portfolio promotion. Recovered positive XAU P&L in both cost arms, while total ending balances fell in both. Paired sample and regime MC still fail.",
+    "growth-fast10": "New normal-only V8 ending balance high. Paired promotion rejected due to large stress regression and failing Monte Carlo in both arms.",
+    "btc-recovered-low": "Original recovered BTC contracts generate 58 normal and 16 stress native baskets. Both ending balances regress relative to CP31 and both MC gates fail. Keep integration as an isolated research control.",
+    "control": "Retain CP31 as the paired research control and highest stress endpoint."
+  }
+}

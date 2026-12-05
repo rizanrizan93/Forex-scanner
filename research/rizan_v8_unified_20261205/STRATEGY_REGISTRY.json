@@ -291,6 +291,25 @@
   "cp32_native_recipes": {
     "source": "Pinned CP33DynamicSymbol.cs and CP39Policy.cs from CP56; actual control references in CP32_COMPARATIVE_AUDIT.json",
     "priority": "Explicit research arms. CP31 source, no equity milestone or handoff.",
-    "prereg": "CP32_GROWTH_RECIPES_PREREG.json"
+    "prereg": "CP32_GROWTH_RECIPES_PREREG.json",
+    "status": "NATIVE_TESTED_NO_PAIRED_PROMOTION",
+    "terminal": "CP32_CP33_TERMINAL.json"
+  },
+  "cp33_adapter": {
+    "id": "RECOVERED_BTC_CP34B",
+    "status": "NATIVE_TESTED_NO_PAIRED_PROMOTION",
+    "prereg": "CP33_RECOVERED_BTC_PREREG.json",
+    "terminal": "CP32_CP33_TERMINAL.json",
+    "provenance": "Pinned CP34BRecoveredBtcRouter, CP34BExecution and native BtcEngine",
+    "contracts": [
+      "SWEEP20",
+      "EMA20",
+      "COMPRESS24"
+    ]
+  },
+  "cp34_selector": {
+    "id": "XAU_MATURED_EDGE",
+    "status": "NATIVE_EXECUTION",
+    "prereg": "CP34_XAU_MATURED_EDGE_PREREG.json"
   }
 }

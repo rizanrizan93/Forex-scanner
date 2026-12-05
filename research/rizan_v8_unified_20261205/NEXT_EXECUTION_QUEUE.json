@@ -2,21 +2,21 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "CP32 native STATIC08 and FAST10 growth financing",
+      "candidate": "CP34 reversible XAU family and regime selection",
       "status": "NATIVE_EXECUTION",
-      "dependency": "Use CP31 as paired control."
+      "dependency": "Canonical shared wallet, isolated CP31 ablation."
     },
     {
       "order": 2,
-      "candidate": "Causal recovery of productive V4 XAU/BTC signal families",
+      "candidate": "Extend native opportunity admission for source-pinned XAU families",
       "status": "PENDING",
-      "dependency": "CP32 attribution determines whether sizing alone recovers edge."
+      "dependency": "Use CP32/CP34 family attribution before investing in independent signal work."
     },
     {
       "order": 3,
-      "candidate": "Independent validation and broker capacity",
-      "status": "PENDING",
-      "dependency": "Risk-qualified unified candidate and independent/broker data."
+      "candidate": "Independent prospective validation and broker capacity",
+      "status": "BLOCKED_ON_INPUTS_AND_CANDIDATE",
+      "dependency": "Risk-qualified unified candidate and independently sourced market and broker evidence."
     }
   ],
   "avoid_repeating": [
@@ -24,6 +24,8 @@
     "CP21 minimum-volume variants without addressing demonstrated wallet growth bottleneck",
     "Existing CP20/CP22 native terminals",
     "Archived CP41 source-only case never activated growth",
-    "CP31 paired native replay already terminal"
+    "CP31 paired native replay already terminal",
+    "CP32 fixed STATIC08 and FAST10 recipes with unchanged parameters",
+    "CP33 isolated CP34B BTC router with unchanged LOW allocation/priority"
   ]
 }

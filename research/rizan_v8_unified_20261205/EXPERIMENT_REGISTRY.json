@@ -359,6 +359,66 @@
       "raw_receipt_sha256": "637029b2d1b2c0479df17f4f8db9611fd31bf8005984c40d8f317e955b87cc54",
       "runtime_sha256": "d80b60b2d00ba8fa1462399c996fb9b13efc61f84fb1aff9c3ed063f9236ec6b",
       "profile_sha256": "16e35bf24e27dc54ff6c1fc4722f42284e02ea8897a1a71ab5cae73df4f2cd34"
+    },
+    {
+      "arm": "growth-static08",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 38630.438220291726,
+      "receipt": "receipts/growth-static08_B1.json",
+      "raw_receipt_sha256": "24b61dbd9773e5758411777ce542b35e53b90d1fd52cf4d674f7cd7a2a51bfc5",
+      "runtime_sha256": "0870ce77e4d0cc4888ce09a712a95b293606b2f8007a1c43a9d47c61e0392883",
+      "profile_sha256": "c2d8a0a196db90b9294fc339b460fd6cd1e6a0ba20a9bd8ff6ea0792aa6585db"
+    },
+    {
+      "arm": "growth-static08",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 7914.487371187165,
+      "receipt": "receipts/growth-static08_B2.json",
+      "raw_receipt_sha256": "62cdf528a93814ed5ff6d6ef175df69e9613c044818df3ba4cdb7abdd102c2f3",
+      "runtime_sha256": "0870ce77e4d0cc4888ce09a712a95b293606b2f8007a1c43a9d47c61e0392883",
+      "profile_sha256": "c2d8a0a196db90b9294fc339b460fd6cd1e6a0ba20a9bd8ff6ea0792aa6585db"
+    },
+    {
+      "arm": "growth-fast10",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 103645.10835690844,
+      "receipt": "receipts/growth-fast10_B1.json",
+      "raw_receipt_sha256": "4d9bbaa520b84e7c2491759475f4f78a335969e5e0108ee2c1c80e615b01855d",
+      "runtime_sha256": "0870ce77e4d0cc4888ce09a712a95b293606b2f8007a1c43a9d47c61e0392883",
+      "profile_sha256": "d04d59207dc3e8e516bcb26504be59b9b4273d122507155bb049cd36ae68fab4"
+    },
+    {
+      "arm": "growth-fast10",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 5832.471497607309,
+      "receipt": "receipts/growth-fast10_B2.json",
+      "raw_receipt_sha256": "4af6f6b3e90bfc7a54df1c3a7868e87284d5f28382454ea04b94ee079b518c3d",
+      "runtime_sha256": "0870ce77e4d0cc4888ce09a712a95b293606b2f8007a1c43a9d47c61e0392883",
+      "profile_sha256": "d04d59207dc3e8e516bcb26504be59b9b4273d122507155bb049cd36ae68fab4"
+    },
+    {
+      "arm": "btc-recovered-low",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 70441.42376593842,
+      "receipt": "receipts/btc-recovered-low_B1.json",
+      "raw_receipt_sha256": "20e669861b933e126025e3f7300cb7245429561453c4dae68d800a9633eb6c3f",
+      "runtime_sha256": "518a08e7103b5fe3fc265c1a47a77b8a05084330c2713234a42ddf6c73a98973",
+      "profile_sha256": "1cb53fe03b81389a40516af59b9225ce1f1b8f28c595b1256fc5639bad0f1178"
+    },
+    {
+      "arm": "btc-recovered-low",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 13998.63660196887,
+      "receipt": "receipts/btc-recovered-low_B2.json",
+      "raw_receipt_sha256": "488dc617be8365499eafc171a48f79ce437fa25a3ddb55839a20c227d3bb9080",
+      "runtime_sha256": "518a08e7103b5fe3fc265c1a47a77b8a05084330c2713234a42ddf6c73a98973",
+      "profile_sha256": "1cb53fe03b81389a40516af59b9225ce1f1b8f28c595b1256fc5639bad0f1178"
     }
   ],
   "failed_attempts": [
@@ -383,10 +443,9 @@
     }
   ],
   "current_batch": {
-    "prereg": "CP32_GROWTH_RECIPES_PREREG.json",
+    "prereg": "CP34_XAU_MATURED_EDGE_PREREG.json",
     "arms": [
-      "growth-static08",
-      "growth-fast10"
+      "xau-matured-edge"
     ],
     "costs": [
       1,
@@ -402,5 +461,9 @@
       "scenarios": 504522,
       "decision": "Reject winner selection by proxy contract geometry. All three held-out historical folds deteriorated in both cost arms."
     }
+  ],
+  "recovery_terminals": [
+    "CP31_TERMINAL.json",
+    "CP32_CP33_TERMINAL.json"
   ]
 }

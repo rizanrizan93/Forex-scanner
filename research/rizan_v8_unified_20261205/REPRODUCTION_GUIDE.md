@@ -51,3 +51,11 @@ CP31 uses `three-asset-persistence` and compares with CP27 on path B at both cos
 CP31's two original raw replays were recovered as terminal. The JSON receipts were regenerated with the pinned sampled-equity and daily-regime bootstrap seeds. Do not rerun those native replays to reconstruct the leaderboard. Use `growth-static08` and `growth-fast10` for paired CP32 runs on path B and compare with the CP31 receipts. These use the original CP33/CP39 formula kernels with unified CP31 activation and shared portfolio risk.
 
 The independently hashed input archive `RIZAN_V8_CANONICAL_CACHE_CP31.zip` contains canonical feeds, SOURCE15 tapes, native tape cache, two compiled runtime snapshots and their manifests. Its SHA-256 and recovery routes are in the resume file. Check the archive hash, then the entry hashes, before use. Put the two verified native caches beside the new run directories, never with different input hashes or a perturbed replay. Use the previous private original input bundle or the versioned recovery script if the workspace cache is absent.
+
+## CP32–CP34
+
+The six CP32–CP33 paired native receipts and checksums are indexed by `CP32_CP33_TERMINAL.json`. CP33 exposes `btc-recovered-low`, reusing the pinned original CP34B LOW router and lifecycle on the CP31 wallet. Its signal attribution is captured in the native `receipt.json.cp34b_recovered.json` sidecar. The terminal audit preserves family counts and the sidecar SHA-256.
+
+Run `xau-matured-edge` for CP34. The optional XAU selector uses the same signal tape, contract geometry, sizing and V5 risk authority as CP31. The shadow builder uses modeled within-tape M1 outcomes. A pair enters the decision state only strictly after both scenarios have closed. The selector self-tests cover prefix equality and reversibility.
+
+To reproduce prior binary identities, check out the source checkpoint for the experiment rather than building a later overlay. A terminal entry's `raw_receipt_sha256` binds the original native gzip artifact. The per-run JSON files include the annual wallet, Monte Carlo seed variants, symbol contribution, ownership, and cash reconciliation, and can be verified independently of the raw artifacts.

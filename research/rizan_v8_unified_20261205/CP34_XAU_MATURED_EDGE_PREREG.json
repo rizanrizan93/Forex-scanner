@@ -1,0 +1,17 @@
+{
+  "hypothesis": "The same portfolio's STATIC08 financing restored positive normal XAU P&L but displaced EURUSD and BTCUSD growth. CP31's daily sign veto also discarded XAU families in compression and transition. Reversible, matured paired-cost evidence may select more productive native XAU baskets with identical financing and risk controls.",
+  "control": "CP31 persistence, without CP32 financing or CP33 BTC additions",
+  "arm": "xau-matured-edge",
+  "selector": {
+    "key": ["native source family", "direction", "signal-time completed D1 regime"],
+    "cold_start": "CP31 daily trend rule",
+    "lookback": [16, 32],
+    "promote": "Both cost scenarios have positive geometric shadow drift over the last 16 and 32 outcomes",
+    "demote": "Worst paired geometric shadow drift negative over both windows",
+    "persistence": "Preserve allocation with mixed windows. Update only upon arrival of an additional fully settled pair. Require full close availability strictly before proposal.",
+    "shadow_sizing": 0.02,
+    "geometry": "Reuse native AdaptiveGrowthBrain BuildShadow and original family contracts",
+    "limitations": "The shadow is a single-position modeled proxy for trade selection; native multi-child baskets and costs determine the realized wallet."
+  },
+  "evaluation": "Paired full native replay with identical starting cash, sizing and hard caps. Compare growth, displacement and both Monte Carlo gates; validate physical prefix and future perturbation on a candidate that warrants promotion."
+}
