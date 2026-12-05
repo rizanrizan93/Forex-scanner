@@ -1,0 +1,8 @@
+{
+  "checkpoint": "CP15A_EUR_SEED_COST_ABLATION",
+  "status": "PREREGISTERED_BEFORE_NEW_OUTCOMES",
+  "parent": "45cd674cf26fb0cbdffca2964d0eea057ef490d6",
+  "design": "CP13B Recovery baseline, unchanged full PERSIST35 tape except EURUSD seed rows rejected by CP14D stress friction proxy at entry minute using observed open, fixed EUR modeled spread .00001 times2, slip .00001 times2, fee .00003 times2, stop distance max(1.25*ATR, side*(entry-anchor-adjusted spread),.00005). Same threshold .25, all years, both costs same filtered tape; XAU bytes unchanged. No selection based on subsequent returns. This EUR-only subgroup is historically informed; not independent OOS. Use same runtime 15925705952 and original hard risk/MC gates. Stress B2 first; run B1 only if B2 improves CP13B stress balance and MC<60, DD<60, margin<=50. Physical prefix test on truncated price rows for 2016; compare original/filtered seed rows. No change to growth strategy, risk, handoff or production.",
+  "mc": "Keep original 4 moving-block lengths with 4000 paths each and report actual fraction DD>=60 by block; no method changes to pass.",
+  "production_changes": false
+}
