@@ -1,0 +1,13 @@
+{
+  "checkpoint": "CP12A_INPUT_RECOVERY_AND_PERSISTENT_SEED_ABLATION",
+  "status": "PREREGISTERED_BEFORE_CHALLENGER_OUTCOMES",
+  "parent": "8b3a6eea920660d8fc1a5bbcdede65ff4241a06f",
+  "design": "Phase A physical 2012-2018; same native seed-only profile and raw signal universe for both arms. Historical 10512 admission codes not applied. Base8400 archived family membership still historical, explicitly diagnostic. Canonical raw seven reconstructed open/cross families verified against original pre2019 hashes.",
+  "arms": {
+    "FIXED": "all raw signals in existing fixed module contracts, no admission mask",
+    "PERSIST": "same signals/contracts; reject only when rolling 32 prior paired-cost shadow outcomes, at least 16 matured, have negative upper one-sided approximate confidence bound mean+1.645*SE<0. Matured strictly before entry. Shadow trade cost path min of B1/B2, update for denied trades too. No ranking based on future outcomes or change of sizing. Cold-start accepts all. Same native risk, no additional signals."
+  },
+  "metrics": "paired native B1/B2 phase A results, floating DD, max margin, PF, baskets, min lot, sampled-equity MC if receipts support it. No full 2012-2026 claim or prospective certification.",
+  "notes": "This is a narrower CP12B/P3 diagnostic because exact CP57 profile/evidence archive still not present. Native full STATIC08 historical control separately executed. Never replace STATIC08 or SOURCE15 based only on this diagnostic.",
+  "production_changes": false
+}
