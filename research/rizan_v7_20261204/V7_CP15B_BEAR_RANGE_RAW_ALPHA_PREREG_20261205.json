@@ -1,0 +1,6 @@
+{
+  "checkpoint": "CP15B_BEAR_RANGE_RAW_ALPHA",
+  "status": "PREREGISTERED_BEFORE_SHADOW_OUTCOMES",
+  "parent": "e5e2503f6cb1d1b71fb3ad3996b1ff3c0c8e02a7",
+  "design": "Two fixed unoptimized raw families across EUR/XAU. Completed H4 bar bearish breakout: EMA20<EMA80, close below prior16 low, sell. Completed H1 sideways sweep: abs EMA20-EMA80<=ATR14; buy when sweep prior12 low and close back above, bullish close; sell inverse. Complete bars require exact minute count, entry exact following minute, weekday UTC 07-17. ATR14 simple true range, stop 1.25 ATR or anchor distance (entry close minus side*0.35ATR for breakout, swept extreme minus side*.1ATR for range); minimum stop original symbol floor; TP5R and max480min, same archived CP12 shadow fills 1x and 2x. Train-free fixed hypothesis; no grid. Test 2012-15 and 2016-18 separately, physical prefix before2016 for raw signals. Screen each symbol/family: stress mean >0 in both spans, >=30 resolved signals in each, normal also positive both spans. Screen is exploratory only; no sizing, overlapping shadow outcomes, no independent OOS. No promotion solely on screening. If no qualifying family, reject and preserve results. No production changes."
+}
