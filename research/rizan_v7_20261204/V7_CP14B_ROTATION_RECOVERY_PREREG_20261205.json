@@ -1,0 +1,9 @@
+{
+  "checkpoint": "CP14B_R_PLUS_SETTLED_ROTATION",
+  "status": "PREREGISTERED_BEFORE_NEW_NATIVE_OUTCOMES",
+  "parent": "f6ddac1b9b30d2f64032f6b7f67947fec0a6f928",
+  "rationale": "CP14A veto of observed filled baskets does not justify new exclusion rule. Test existing causal CP07 settled rotation on the new CP13B recovery baseline, an isolated already-compiled flag rather than constructing new hindsight rules. CP13 R has never been tested with this flag in the archived CP13 evidence.",
+  "candidate": "Exact CP13B R baseline, same canonical M1 SHA, profile, tapes, seed headroom, smooth headroom, flat-only minimum recovery, costs, 45% freeze, no fallback. Only RESEARCH_V7_CP07_SETTLED_ROTATION=1. Existing cap at most STATIC08 incumbent based on settled per-symbol log cash return history, not actual strategy swaps. B2 first; B1 only if B2 improves terminal balance vs R B2 and passes MC<60, DD<60, margin<=50. No frequency gate.",
+  "required": "Canonical data byte parity before execution. Archived R baseline comparison, no new parity claim unless rerun. Record all terminal outcomes, MC and gate telemetry; no promotion or claim of independent OOS.",
+  "production_changes": false
+}
