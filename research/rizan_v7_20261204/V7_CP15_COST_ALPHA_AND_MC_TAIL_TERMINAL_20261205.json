@@ -1,0 +1,115 @@
+{
+  "checkpoint": "RIZAN_V7_CP15_COST_ALPHA_AND_MC_TAIL_TERMINAL_20261205",
+  "status": "ACTUAL_TERMINALS_NO_QUALIFIED_CANDIDATE",
+  "parent": "05b729e0c434a7a03f076604b41fd15a32fc1925",
+  "initial_usd": 100,
+  "continuous_wallet": true,
+  "leverage": 200,
+  "target_usd": 10000000000,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "actual": {
+    "new_full_native_terminals": 1,
+    "new_distinct_mc_paths": 16000,
+    "reproduced_existing_mc_paths": 32000,
+    "shadow_signals": 1557,
+    "shadow_cost_evaluations": 3114,
+    "all_native_exit_zero": true,
+    "unresolved": 0,
+    "no_local_native_processes_remaining": true
+  },
+  "cp15a": {
+    "prereg": "cd19d4e2003aa4c310bde2ceca11f672aade1949",
+    "cost": 2,
+    "balance": 2235.6857500016527,
+    "dd": 42.448783058118664,
+    "mc_p95": 62.0710251126371,
+    "margin": 26.059068062559962,
+    "baskets": 1672,
+    "pf": 1.180648949457376,
+    "handoff": null,
+    "growth_preflight": 0,
+    "ledger_residual": -7.321432349272072e-11,
+    "receipt_sha256": "519ed71a8c80f485712b864e631a338770a597341e768cda37f3d321cafafce8",
+    "source": {
+      "original": 2705,
+      "retained": 2436,
+      "rejected": 269,
+      "prefix_original": 961,
+      "prefix_retained": 919,
+      "prefix_exact": true,
+      "eur_filtered_sha256": "8ba416c60d441156d03899554c6484f7dcda7eafb16eca2d1f7ccb516f1faa64",
+      "profile_and_xau_unchanged": true
+    },
+    "decision": "Reject; B1 skipped by prereg gate. No handoff; not improvement."
+  },
+  "cp15b": {
+    "prereg": "69bec7123119e3fefb40fb35e33bbe6a99d5d23c",
+    "summary_sha256": "044c3a0ce76004719c851ae92a48c5c839288d2e5e1740368a76f905b5f11e62",
+    "signals": 1557,
+    "paired_cost_evals": 3114,
+    "censored": 0,
+    "prefix_exact": true,
+    "stress_mean_r": {
+      "EUR_H4_BEAR": [
+        -0.02175433587318369,
+        -0.11100976546064566
+      ],
+      "EUR_H1_RANGE": [
+        -0.03176669131068411,
+        -0.07471640763071767
+      ],
+      "XAU_H4_BEAR": [
+        0.054609887793497874,
+        -0.011133823866020113
+      ],
+      "XAU_H1_RANGE": [
+        -0.17976162667538262,
+        -0.2834084781079704
+      ]
+    },
+    "passing_families": 0,
+    "decision": "Reject all fixed variants per prereg; not wallet results."
+  },
+  "mc_tail": {
+    "classification": "same seeds exact reproduction of archived CP13B MC; not new independent paths or live probabilities",
+    "B1": {
+      "paths": 16000,
+      "breach60": 1409,
+      "breach70": 177,
+      "breach80": 9,
+      "worst_p99": 71.2153118121564,
+      "max": 86.02311434486464
+    },
+    "B2": {
+      "paths": 16000,
+      "breach60": 1951,
+      "breach70": 345,
+      "breach80": 25,
+      "worst_p99": 74.0078170793709,
+      "max": 90.44529950933118
+    },
+    "sha256": "cc955720e59f4890531e1266fa5cb221a8791873877c723384f842e2eed2d79c"
+  },
+  "source_blobs": {
+    "seed": "a9df42847cf04ece1a6cc8a460dfd13f879c41c4",
+    "runner": "cdfa9db833058496a954372f3d10d29a5323b2c3",
+    "alpha": "725fcedb1ede5df17efdc8456395e6d9a2eb7251",
+    "mc": "bbc74c971b8ea9f0a4b54fd6292e80fd40dab133",
+    "all_exact_verified": true
+  },
+  "evidence": {
+    "name": "RIZAN_CP15_EVIDENCE_20261205.zip",
+    "bytes": 8313965,
+    "entries": 35,
+    "sha256": "0af71f1cd091433a2f70732362a94b257bed39b7a2d788881a94565fb23fa6ba",
+    "zip_integrity_pass": true
+  },
+  "decision": "Keep CP13B normal research reference and SOURCE15 stress-robust comparative reference; no new qualified result. Focus next on true train-before-test raw alpha and full controller-in-loop market-path robustness, retain current MC gate, no arbitrary filter thresholds or deletion of assets. No production changes.",
+  "limitations": [
+    "Prefix checks exclude later rows from calculations but are not physical native financial replay prefix.",
+    "Historical inherited families and subgroup selection; no independent OOS.",
+    "Modeled M1, overlapping shadow outcomes, sampled-equity MC omits reexecution of guards, broker capacity unverified.",
+    "No fresh normal-cost CP15A; B1 skipped on failed B2. Initial interactive exec unavailable; serial local run completed and checked exit zero."
+  ],
+  "production_changes": false
+}
