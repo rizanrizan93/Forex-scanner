@@ -1,0 +1,10 @@
+{
+  "checkpoint": "CP14C_COST_GEOMETRY_GATE",
+  "status": "PREREGISTERED_BEFORE_BUILD_OR_NATIVE_OUTCOMES",
+  "parent": "c85d64a6664f951fc6bb24c25247153c97e0c192",
+  "rationale": "CP14A observed-fill veto rejected; direct pre-entry cost geometry is testable without selecting symbols using future realized PnL. CP13 R stress path incurred gross-to-net burden of 61.6% of gross EUR growth profit and 40.2% for BTC; path-dependent diagnostic only.",
+  "candidate": "CP13B R baseline unchanged; optional growth-only roundtrip friction proxy (spread + 2*slip + 2*fee)/nativeStopDistance <= 0.25. Use absolute stop geometry at final admission; deny if invalid or over limit. Threshold 0.25 is a predeclared research hypothesis limiting observable cost relative to price risk, not empirically optimized or a complete swap/market-impact model. Seed unchanged. Rotation off. Recovery unchanged. Existing hard guard, authority, margin and high-water mark unchanged. Default-off.",
+  "tests": "Build existing native suite plus isolated deterministic geometry boundary tests; telemetry by instrument; exact disabled B2 control parity against CP13 R B2 before active cost2 native experiment. B1 only if stress improves and hard gates pass. No tuning threshold grid on these same outcomes.",
+  "validation": "Actual full canonical wallet $100, nominal 1:200, cost2 then cost1 if gate, sampled equity MC P95; independent OOS remains required. No protected changes.",
+  "production_changes": false
+}
