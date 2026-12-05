@@ -1,0 +1,20 @@
+{
+  "checkpoint": "CP12C_PERSIST30",
+  "status": "PREREGISTERED_AFTER_PERSIST35_TERMINALS_BEFORE_NEW_OUTCOMES",
+  "parent": "4c185ab5077b95ecc414688906c66e2c44e50550",
+  "basis": "Original legacy base8400 profile had GuardStart=.30 and GuardFactor=.35. PERSIST35 remained above MC P95 60 at both costs. Final single guard threshold ablation; no further threshold grid based on this history.",
+  "design": "Same selected tape, module contracts, runtime, physical 2012–2018 feed, costs, initial USD100 and leverage200. Only Seed.GuardStart=.30 vs PERSIST35 .35 and PERSIST .45. GuardFactor=.35 fixed. Paired B1/B2 native + 16k sampled equity MC each. Preserve hard limits and disclose retrospective family selection. No promotion if any gate fails.",
+  "observed_cp12b": {
+    "B1": {
+      "balance": 43526.66549997873,
+      "dd": 41.60046895743946,
+      "mc_p95": 60.10331959214407
+    },
+    "B2": {
+      "balance": 3916.7960000026205,
+      "dd": 44.22830584621723,
+      "mc_p95": 61.721152703630175
+    }
+  },
+  "production_changes": false
+}
