@@ -1,0 +1,205 @@
+{
+  "checkpoint": "RIZAN_V7_CP18_PHASE_A_TERMINAL_20261205",
+  "status": "ACTUAL_SEVEN_PHASE_A_NATIVE_TERMINALS_PAIRED_NUMERICAL_RISK_PASS_CP18D",
+  "parent": "3cc3a541405393d3845c61c2b80cdc629d828249",
+  "initial": 100,
+  "continuous_wallet": true,
+  "leverage": 200,
+  "cutoff": "2018-12-31T21:59:00Z",
+  "full_target": 10000000000,
+  "actual": {
+    "native_terminals": 7,
+    "all_exit_zero": true,
+    "all_seed_only": true,
+    "no_post2018_orders": true,
+    "no_unresolved": true,
+    "new_sampled_equity_mc_paths": 112000,
+    "archived_prefix_mc_paths": 16000,
+    "no_running_native_processes": true
+  },
+  "rows": [
+    {
+      "arm": "FIXED",
+      "cost": 1,
+      "balance": 12922.09149999405,
+      "dd": 41.20318156093479,
+      "mc": 66.85876607506151,
+      "margin": 36.83480309630085,
+      "baskets": 1765,
+      "pf": 1.1530852273534427,
+      "receipt_sha256": "6138039d07c41775f4d1d0885202805867bb996d91990ba1236e6919c0b6af11",
+      "numerical_risk_pass": false
+    },
+    {
+      "arm": "FIXED",
+      "cost": 2,
+      "balance": 2411.961000002176,
+      "dd": 42.94952246178454,
+      "mc": 70.01118315013494,
+      "margin": 32.83885890486005,
+      "baskets": 1673,
+      "pf": 1.1480164263873518,
+      "receipt_sha256": "529c1ddd8627234bfc1e533c8e4f9bc2f59909fcedab2e140673a9a72161561d",
+      "numerical_risk_pass": false
+    },
+    {
+      "arm": "ADAPT",
+      "cost": 1,
+      "balance": 16863.03899999175,
+      "dd": 40.63904802652275,
+      "mc": 63.06444956536995,
+      "margin": 37.01939343194445,
+      "baskets": 1765,
+      "pf": 1.1535450935966198,
+      "receipt_sha256": "8127201faba5a21a377a21d7c953d7602456d12b046c8e3cc414e6ca43d1c401",
+      "numerical_risk_pass": false
+    },
+    {
+      "arm": "ADAPT",
+      "cost": 2,
+      "balance": 1676.537500001466,
+      "dd": 41.43717814590996,
+      "mc": 66.73677661749782,
+      "margin": 32.87948032278985,
+      "baskets": 1591,
+      "pf": 1.1560331970175939,
+      "receipt_sha256": "0f7b9c2d3bdb65940a3dda7dfb9d50a05d7f2d6e810b555c20a3cebc300c69b5",
+      "numerical_risk_pass": false
+    },
+    {
+      "arm": "EXPAND5",
+      "cost": 2,
+      "balance": 1106.1060000011123,
+      "dd": 41.283436853130084,
+      "mc": 67.49975156453215,
+      "margin": 33.633386191743455,
+      "baskets": 1479,
+      "pf": 1.130769073799042,
+      "receipt_sha256": "06a53382d90c738cc21a1ec972482030967ba69d28f9d3139b0bef23b6372ce1",
+      "numerical_risk_pass": false
+    },
+    {
+      "arm": "CP16_CP56",
+      "cost": 1,
+      "balance": 36173.40199998204,
+      "dd": 39.261069043658125,
+      "mc": 59.06446900878793,
+      "margin": 36.87646438795287,
+      "baskets": 1589,
+      "pf": 1.1843377907171102,
+      "receipt_sha256": "ba06c27194e62af40824d299b5246eb7f83e69b112f141c52f03eda8f12fd47a",
+      "numerical_risk_pass": true
+    },
+    {
+      "arm": "CP16_CP56",
+      "cost": 2,
+      "balance": 11035.66050000814,
+      "dd": 42.39966653757307,
+      "mc": 58.166611434517215,
+      "margin": 33.69034323259355,
+      "baskets": 1565,
+      "pf": 1.1860279518908747,
+      "receipt_sha256": "dfba3c46c85e5f78cb92e5a6f484a1f64f1107ebe83871319fdf960c71068e5f",
+      "numerical_risk_pass": true
+    }
+  ],
+  "cp18d": {
+    "candidate": "Adaptive PERSIST library CP16A on compatible CP56 Phase A runtime, not original CP16 risk controller",
+    "profile_sha256": "92d0e25ea619efb15af8951a7bea2bf483be06a1d258e97f871fc79f2a7ecd",
+    "tapes": [
+      "536c1648aec2edff069ff237e1a373e0ec00b930b9a47fc008d29ae4b89e8fe2",
+      "071b65c30c009ec098e4b9d20e8d838db38b3118ba513e4969d9d4144dfbce1a"
+    ],
+    "annual_B1": [
+      300.3279999999895,
+      1048.726499999882,
+      4999.557499999433,
+      21636.486999996272,
+      37787.09899998504,
+      36307.6794999836,
+      36173.40199998204
+    ],
+    "annual_B2": [
+      260.06550000003136,
+      831.9540000002431,
+      2852.5845000006716,
+      8565.438500003009,
+      11916.682000006478,
+      11259.687500007129,
+      11035.66050000814
+    ]
+  },
+  "archived_CP16_prefix": {
+    "cost": 2,
+    "balance": 11681.534500007721,
+    "max_recorded_dd_pct": 42.40780844485445,
+    "mc": 57.77959632057035,
+    "orders": 1565,
+    "margin_prefix_not_available": true,
+    "classification": "Archived full-replay ledger prefix; new MC only, not new native result"
+  },
+  "pre_handoff_parity": {
+    "FIXED_B2": {
+      "orders": 588,
+      "baskets": 588,
+      "cash": 1177,
+      "equity": 2363
+    },
+    "ADAPT_B1": {
+      "orders": 507,
+      "baskets": 507,
+      "cash": 1014,
+      "equity": 2053
+    },
+    "ADAPT_B2": {
+      "orders": 801,
+      "baskets": 801,
+      "cash": 1602,
+      "equity": 3197
+    }
+  },
+  "failures": [
+    {
+      "arm": "EXPAND",
+      "exit": 134,
+      "reason": "INVALID_RESEARCH_SEED_MODULE (native module risk index >3)"
+    },
+    {
+      "arm": "CP16",
+      "exit": 134,
+      "reason": "CP37_FULL_REFERENCE_SCOPE (LastYear must be2026)"
+    }
+  ],
+  "source_blobs_verified": {
+    "expand5": "14c601f16eb5672b9fd368928d84570d7faf3347",
+    "runner": "1b0948981a485339df1bd778bd1e06b82bb08558",
+    "compatible_runner": "8121ea1343f360b5f89b4ff1ce57f3a6595bd67f"
+  },
+  "runtime": {
+    "artifact": 15823998352,
+    "sha256": "1701141315d3363d687d761de3d26cabd91fac545d1c5806d248f327d78700fb"
+  },
+  "evidence": {
+    "name": "RIZAN_CP18_PHASE_A_EVIDENCE_20261205.zip",
+    "bytes": 3300665,
+    "entries": 155,
+    "sha256": "010c79bb575258499e0706fe55b037be3dfbb98eaad624b0c6d62ab0583dc1d3",
+    "summary_sha256": "45402f68f01ad6b14644ca4ee25b2e6ad61baf92fbc9e31e5489478f36c00a42",
+    "zip_integrity_pass": true
+  },
+  "target_sensitivity": {
+    "CP17B_late_growth_multiple": 2454.5136893101785,
+    "required_phase_A_capital_if_same_multiple": 4074126.798946646,
+    "gap_from_CP18D_normal": 112.62769255014138,
+    "classification": "Mathematical sensitivity only; no stitching or scale-invariance assumption."
+  },
+  "decision": "Preserve CP18D as paired numerical Phase A reference, improve edge for 2016–2018 and acceleration from day1. Reject SOURCE15 seed-only and bounded risk expansion as inadequate. Do not integrate full horizon until new Phase A result materially improves and validation passes. No independent OOS or broker certification, no target reached.",
+  "limitations": [
+    "Canonical full input includes later BTC; endYear and actual ledger cutoff enforced, no physical native price-prefix claim.",
+    "CP18D different runtime/risk controller from CP16A original; comparative not isolated effect.",
+    "Historical inherited family selection, modeled M1, sampled-equity MC, no independent OOS or broker certification.",
+    "EXPAND5 B1 not run after stress rejection; failed nonfinancial invocations excluded.",
+    "No full 2012–2026 integration or cBot promotion."
+  ],
+  "production_changes": false
+}
