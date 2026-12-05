@@ -1,0 +1,8 @@
+{
+  "checkpoint": "CP17B_SOURCE15_PAIRED_SHADOW_RISK",
+  "status": "PREREGISTERED_BEFORE_CHALLENGER_OUTCOMES",
+  "parent": "7da449243c9559013fb486f66a8af1776b480078",
+  "rationale": "CP16A on CP13 recovery lineage improved stress bootstrap and MC without removing signals. Test whether the same settled risk-index rule can improve the independently recovered SOURCE15 baseline. No tuning based on CP17 outcome.",
+  "design": "Exact SOURCE15 9343 raw source signals and original CP57 contracts, CP56 runtime with CP52 MARGIN_ONLY. Change only seed risk index using CP16A's prior 32 matured paired-cost shadow log-return score, >=16 observations, candidates original risk or lower, same stop/target/expiry, same ordering and low-bit flags, same $2500 capital-only handoff. Recode IDs by CP16A formula. Require both raw and prefix decisions, no additional signal veto. CP17A control must match CP57 on relevant cost before interpreting challenger. B2 first; B1 if B2 improves CP57 stress balance and DD<60, MC<60, margin<=50. No production changes.",
+  "validation": "Full native continuous wallet $100 leverage200; modeled M1, original 16k sampled equity MC; independently reconstructed exact source tape; chronological selector does not eliminate historical family selection. No independent OOS, broker certification, market-path MC or target guarantee."
+}
