@@ -1,0 +1,22 @@
+{
+  "checkpoint": "CP13A_HEADROOM_RECOVERY_ABLATION",
+  "status": "PREREGISTERED_BEFORE_NEW_FINANCIAL_RUNS",
+  "parent": "07dff2455e25fe2071c7ec300c1457a6d791781d",
+  "source": "CP08 fresh runtime artifact 15897406585; existing audited opt-in CP06 shared headroom, CP07 smooth and idle fallback. Not new concurrent mixed-position implementation.",
+  "diagnosis": {
+    "source_commit": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+    "governor_freeze": 0.45,
+    "growth_envelope_freeze": 0.45,
+    "cp12d_B1_dd": 0.45029178616314913,
+    "cp12d_B2_dd": 0.45065601624212726,
+    "blocked_preflights_each": 1802,
+    "flat_after_handoff": true
+  },
+  "arms": {
+    "H": "CP12D same tape and profile; enable shared headroom and proportional smooth headroom only",
+    "HF": "H plus CP07 idle fallback; sequential idle seed/growth, not simultaneous exposure"
+  },
+  "validation": "Paired costs 1 and 2, full continuous 2012-2026 canonical M1, initial100, leverage200, same contract and hard risk. No resets, no selection mask change, no new strategy rotation. Actual terminal ledger and 16k MC per unique run; preserve rejection reasons, seed fallback counts, growth fills. No promotion before all gates incl independent OOS and broker capacity.",
+  "target": 10000000000,
+  "production_changes": false
+}
