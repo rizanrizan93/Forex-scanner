@@ -1,0 +1,55 @@
+{
+  "checkpoint": "CP13_INPUT_AND_DEADLOCK_AUDIT",
+  "status": "ACTUAL_INPUT_RESTORATION_AND_ARCHIVED_NATIVE_LEDGER_FORENSICS",
+  "parent": "6c4f586af50fea8138f5c733a862793a1109001b",
+  "canonical": {
+    "XAU": [
+      5271503,
+      "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7"
+    ],
+    "EUR": [
+      5534545,
+      "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5"
+    ],
+    "BTC": [
+      4137300,
+      "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    ]
+  },
+  "runtime": {
+    "artifact": 15897406585,
+    "sha256": "1472433b5723b08d4ef69d3516e92c90d07fd8a7dd59698525b048302631acca",
+    "internal_manifest_verified": true
+  },
+  "source": {
+    "commit": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+    "files": [
+      "research/rizan_v5_20261202/PortfolioRiskGovernor.cs",
+      "research/rizan_v5_20261202/GrowthEnvelope.cs",
+      "research/rizan_v5_20261202/V5ReplayGate.cs"
+    ],
+    "growth_envelope_rejects_at_dd_ge": 0.45,
+    "governor_freeze": 0.45,
+    "governor_halt": 0.5
+  },
+  "archived_cp12d": {
+    "B1": {
+      "first_sampled_freeze": "2019-05-02T08:00:00Z",
+      "last_order_close": "2019-05-01T17:19:34Z",
+      "peak": 70147.9459999876,
+      "equity": 38560.90209997705,
+      "recovery_usd_to_45pct": 20.46820001613378,
+      "preflight_blocked": 1802
+    },
+    "B2": {
+      "first_sampled_freeze": "2019-02-26T11:00:00Z",
+      "last_order_close": "2019-02-25T19:29:34Z",
+      "peak": 6634.477500001287,
+      "equity": 3644.610300002679,
+      "recovery_usd_to_45pct": 4.352324998028962,
+      "preflight_blocked": 1802
+    }
+  },
+  "classification": "Source-level root cause consistent with every archived preflight and flat equity after last seed order. No instrumented per-call counterfactual. No risk reset, no threshold increase. CP13A H/HF running only in current research execution; no new financial terminal claimed in this checkpoint.",
+  "production_changes": false
+}
