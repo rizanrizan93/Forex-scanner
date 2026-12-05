@@ -1,0 +1,8 @@
+{
+  "checkpoint": "CP18B_RETRY_NATIVE_CAP5",
+  "status": "PREREGISTERED_AFTER_NONFINANCIAL_VALIDATOR_REJECTION",
+  "parent": "f1aa6207041e5ed7ad8f2218ad0df0253c8d8171",
+  "reason": "CP18B original module index4 rejected INVALID_RESEARCH_SEED_MODULE, exit134, no financial result. Pinned apply_seed_buffer.py at 03e574f523c4bf63ca42520a94472af1dc3130ad explicitly rejects m.Risk>3 (module max5%, although authority seed cap6%).",
+  "retry": "Same CP18B predeclared positive evidence rule, cap candidate index at 3 and registered module list 0..3. Preserve all hard caps, no new source or change to threshold; do not modify runtime validator. Both phase-A costs as feasible.",
+  "production_changes": false
+}
