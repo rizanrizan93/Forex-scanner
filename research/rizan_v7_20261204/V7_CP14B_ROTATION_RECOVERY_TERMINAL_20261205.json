@@ -1,0 +1,37 @@
+{
+  "checkpoint": "CP14B_ROTATION_RECOVERY_TERMINAL",
+  "status": "ACTUAL_FULL_NATIVE_STRESS_TERMINAL_MC_FAIL_NO_PROMOTION",
+  "parent": "c85d64a6664f951fc6bb24c25247153c97e0c192",
+  "initial": 100,
+  "continuous": true,
+  "leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "runtime_artifact": 15925705952,
+  "cost": 2,
+  "result": {
+    "balance": 44715.88478948471,
+    "dd": 43.38908214268367,
+    "mc_p95": 64.94632532970476,
+    "margin": 39.020001624183706,
+    "pf": 1.3612702290881626,
+    "baskets": 2227,
+    "seed_baskets": 1467,
+    "growth_baskets": 760,
+    "handoff_balance": 3754.178500002265,
+    "assets_growth": {
+      "XAUUSD": 29502.94516842052,
+      "EURUSD": 2594.926894740236,
+      "BTCUSD": 8863.83422632129
+    },
+    "rotation_calls": 12951,
+    "rotation_reduced": 5066,
+    "rotation_invalid": 0,
+    "max_positions": 22,
+    "max_gross_notional": 2217804.3294736836,
+    "ledger_residual": -4.3655745685100555e-10,
+    "raw_sha256": "ee5645efbdfbf56f27adb786f0b9d9d8cbed4b7b29a42ee4df5b12fed0927e45"
+  },
+  "actual_native_runs": 1,
+  "new_mc_paths": 16000,
+  "decision": "Stress terminal improves 48.15%, MC decreases but remains above60. Do not run B1 under prereg gate; preserve comparison, no promotion. No independent OOS or broker proof. No protected refs or production changes."
+}
