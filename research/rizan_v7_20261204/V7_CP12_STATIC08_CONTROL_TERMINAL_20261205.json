@@ -1,0 +1,30 @@
+{
+  "checkpoint": "CP12_STATIC08_CONTROL_B1",
+  "status": "ACTUAL_FULL_NATIVE_TERMINAL_REPRODUCED",
+  "initial": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "continuous_wallet": true,
+  "leverage": 200,
+  "cost": 1,
+  "exit": 0,
+  "runtime": {
+    "artifact": 15683404227,
+    "sha256": "95c4a0da5facb336c7aecfdb8dd6c03ee734f0c1b42cceface7098ccf573bdc5"
+  },
+  "result": {
+    "balance": 1729243897.4872763,
+    "dd": 34.629118214181595,
+    "mc_p95": 55.51899182763322,
+    "margin": 49.01065995890148,
+    "baskets": 2831,
+    "pf": 1.783914501159184,
+    "handoff": "2019-06-20T07:15:00Z",
+    "handoff_balance": 1077103.8989998214,
+    "ledger_residual": -0.0005543231964111328,
+    "receipt_sha256": "33e0d5136244c6042a16ca43d178be822839c4eaa4ae1899429cb6b2dffe70ea"
+  },
+  "mc_paths": 16000,
+  "parity": "Economic balance, floating DD, margin, baskets and handoff exact vs CP09 historical STATIC08. New MC seed differs; do not claim raw byte parity against CP09 or stress retest. 10512 historical admission mask retained only for diagnostic control.",
+  "limitations": "Modeled M1, retrospective seed selection, no independent OOS, no broker certification. No new B2 control. No LIVE promotion.",
+  "production_changes": false
+}
