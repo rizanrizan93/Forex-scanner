@@ -1,0 +1,48 @@
+{
+  "checkpoint": "CP17_SOURCE15_INPUT_RECOVERY",
+  "status": "EXACT_SOURCE15_TAPE_AND_PROFILE_SHA_RECOVERY",
+  "parent": "4f04dcc5a803aab3e8641f3c0a0caa4ac0c62595",
+  "reference": {
+    "branch": "research/rizan-v5-autonomous-20261202",
+    "path": "research/rizan_v5_20261202/CP57_REGISTRY44_SOURCE_RECOVERY_20261204.json"
+  },
+  "actual": {
+    "canonical_three_hashes_exact": true,
+    "eur": {
+      "rows": 5193,
+      "sha256": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291"
+    },
+    "xau": {
+      "rows": 4150,
+      "sha256": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+    },
+    "profile": {
+      "sha256": "e2845de519dbbd8a15749f51792f7acb46f0bf11c18ef8393ebfba5c31de1262",
+      "base": 40057,
+      "id": "INCUMBENT_SHADOW_OVERLAY_FULL",
+      "guard_start": 0.38,
+      "guard_factor": 0.2,
+      "handoff_equity": 2500,
+      "handoff_gate": "off",
+      "module_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "source_reconstruction": "Reconstructed original low_tf, main bull/bear, Asia retest and family1 formula; original open/cross sources regenerated; tested raw vs original entry geometry filtered variant to match prerecord hashes, no PnL optimization. All 15 source families exact aggregate byte parity. Legacy record identity match is not independent OOS."
+  },
+  "decision": "Proceed to native controls under CP52 margin-only runtime mode, verify against SOURCE15 economic receipts. No new financial terminal at this checkpoint. Research only; no production changes."
+}
