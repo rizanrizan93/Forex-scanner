@@ -1,0 +1,20 @@
+{
+  "checkpoint": "CP12B",
+  "status": "PREREGISTERED_AFTER_CP12A_PERSIST_TERMINALS_BEFORE_NEW_REPLAYS",
+  "parent": "bceb982dec78ce72e5d9958111754ef54686e856",
+  "observed_cp12a": {
+    "normal": {
+      "balance": 38763.57249997838,
+      "dd": 45.21497091526896,
+      "mc_p95": 60.99029589746361
+    },
+    "stress": {
+      "balance": 4978.1460000037805,
+      "dd": 45.43311713654792,
+      "mc_p95": 62.75806944993321
+    }
+  },
+  "test": "PERSIST35 same raw selected tape, module contracts, initial capital, execution costs and runtime; change only Seed.GuardStart from .45 to .35. Keep GuardFactor=.35 and all hard risk caps. Seed-only physical 2012–2018 B1/B2. No selection of strategy from future, but thresholds and inherited family membership historically informed. No independent OOS.",
+  "decision_rule": "Retain only if paired MC, DD, margin pass. Record growth tradeoff. No full engine or target claim. No changes to production.",
+  "mc_method": "4000 moving-block sampled equity paths per block length 12,24,48,96, each cost; worst p95."
+}
