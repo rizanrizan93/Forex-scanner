@@ -1,0 +1,145 @@
+{
+  "checkpoint": "RIZAN_V7_CP13_RECOVERY_TERMINAL_20261205",
+  "status": "ACTUAL_TERMINAL_RESEARCH_NOT_QUALIFIED",
+  "parent": "574e60981562728b4f8d37b72386fe1ca5af85d9",
+  "initial_usd": 100,
+  "continuous_wallet": true,
+  "leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "target_usd": 10000000000,
+  "actual": {
+    "native_runs_terminal": 8,
+    "distinct_financial_receipts": 7,
+    "disabled_control_exact_duplicate": 1,
+    "distinct_full_mc_paths": 112000,
+    "phase_mc_paths_executed": 128000,
+    "distinct_phase_mc_paths": 96000,
+    "all_exit_zero": true,
+    "no_unresolved_orders": true,
+    "no_local_replay_processes_remaining": true
+  },
+  "results": [
+    {
+      "arm": "H",
+      "cost": 1,
+      "balance": 1095634.1242861454,
+      "dd": 42.99968837203158,
+      "mc": 63.027152582568156,
+      "margin": 40.57810531690229,
+      "baskets": 2098,
+      "raw": "23e4d26601a2fd5fd7c6f4ea06495847e66e06f7913c5a99d48461f2cf0c4cf2"
+    },
+    {
+      "arm": "H",
+      "cost": 2,
+      "balance": 3741.867000002266,
+      "dd": 42.91936196159436,
+      "mc": 61.21474226900189,
+      "margin": 25.602703134896746,
+      "baskets": 1469,
+      "raw": "8201c94efd140fd1de517ec8c0bb7ca28df8e081c2719da40c5db0c9858324b9"
+    },
+    {
+      "arm": "HF",
+      "cost": 1,
+      "balance": 285712.8807069932,
+      "dd": 42.8816957543059,
+      "mc": 72.68577819471449,
+      "margin": 42.0117007402979,
+      "baskets": 2915,
+      "raw": "7180a3c991c7fe9eed6b27572fb2e598d100a17824d7756d05854ead58c4932d"
+    },
+    {
+      "arm": "HF",
+      "cost": 2,
+      "balance": 3741.5987631601615,
+      "dd": 42.92345380400691,
+      "mc": 61.3965169805727,
+      "margin": 25.602703134896746,
+      "baskets": 1471,
+      "raw": "19c7bfbe4fd4b2a0bee8de458fbec74cb70de9eb9fc09fadfe99773ab774f355"
+    },
+    {
+      "arm": "R",
+      "cost": 1,
+      "balance": 24070799.148540396,
+      "dd": 43.00093002825326,
+      "mc": 63.41930167016629,
+      "margin": 40.57810531690229,
+      "baskets": 2555,
+      "raw": "a5a96548bc845c58bf4c214dc63e4f2f10b7632eaba2b9ad1f6c508dd8e9dbe0"
+    },
+    {
+      "arm": "R",
+      "cost": 2,
+      "balance": 30182.84716296078,
+      "dd": 43.38908214268367,
+      "mc": 66.81769960606363,
+      "margin": 41.673355214304806,
+      "baskets": 2155,
+      "raw": "8fcd69b8d23917e8ab63342d98e3f6143240340944824a58d6383fc16d2203f1"
+    },
+    {
+      "arm": "EARLY",
+      "cost": 2,
+      "balance": 9304.168257119827,
+      "dd": 42.959187107321284,
+      "mc": 69.37742815993249,
+      "margin": 41.22077771058573,
+      "baskets": 1106,
+      "growth_baskets": 554,
+      "handoff": "2015-04-29T20:00:00Z",
+      "handoff_balance": 2589.3555000004158,
+      "raw": "900b2d74acab7dfa134f3e242fcd1b0cb7752707cf4ad1858234912debe12398"
+    }
+  ],
+  "phase_diagnostic": {
+    "H_B1": {
+      "seed_mc": 59.79079378431259,
+      "growth_mc": 61.321667472090205
+    },
+    "H_B2": {
+      "seed_mc": 61.133358367958365,
+      "growth_mc": 0.817680980201485
+    },
+    "R_B1": {
+      "seed_mc": 59.79079378431259,
+      "growth_mc": 60.864230367391094
+    },
+    "R_B2": {
+      "seed_mc": 61.133358367958365,
+      "growth_mc": 64.43343506758477
+    }
+  },
+  "reproducibility": {
+    "canonical_rebuilt_exact": true,
+    "profile_sha256": "be061d1dd747924f767b1df8e65a415132194af5a8873587226b3e4ec2675194",
+    "seed_tapes": [
+      "407bc1dfcfb393f2cdb553d9e6d556661216512d5083cc94fadfe71e4790ea2d",
+      "c79184614c16c75126c776e644420f6fa7f25a4557408d1e14988fe13fefdde4"
+    ],
+    "runtime_artifact": 15925705952,
+    "runtime_sha256": "6a7ca3b4a6b2b7c9979d6717c53d2ffe02f25e06c804848b825496f6a579f002",
+    "runner_git_blobs": [
+      "53b42b267b944a03f8f306b9188bef5f022fa44e",
+      "78bd29cadbd86eeee3e570f7b42d5132d27026fd",
+      "9a2ef87c1c96c4569f3c56f706b4a845089c000a"
+    ]
+  },
+  "evidence": {
+    "name": "RIZAN_CP13_RECOVERY_EVIDENCE_20261205.zip",
+    "bytes": 18074966,
+    "entries": 137,
+    "sha256": "d355352ec4b2598a2274e5607c0b3030e2388cc409dda01d3a248c9dbc32274b",
+    "integrity_pass": true,
+    "distribution": "chat archive; no private M1 or runtime binary redistributed"
+  },
+  "decision": "Preserve R B1 as highest new normal-cost research reference, not qualified prospective or live engine. Both MC gates fail, stress retention ~0.125%, max positions615 gross notional1.239B unverified. EARLY stress fails, B1 not run under prereg stop. No forced fallback; next isolate stress-aware source expectancy and cost risk, module-specific realized/shadow attribution with train-before-test and independent holdout. Protect minimum recovery mechanism, no further threshold grid or risk reset. No true mixed concurrent implementation. No target achieved.",
+  "limitations": [
+    "Historical base8400 membership and contracts selected with hindsight; no independent OOS or full physical financial prefix for new runtime",
+    "Modeled M1, sampled-equity MC not market-path; broker minimum lot/tier/stopout/capacity unverified",
+    "New recovery code compiled with existing suite and exact disabled B2 native parity; no CP13-specific isolated C# unit suite",
+    "No production deployment. All local runs terminal."
+  ],
+  "production_changes": false
+}
