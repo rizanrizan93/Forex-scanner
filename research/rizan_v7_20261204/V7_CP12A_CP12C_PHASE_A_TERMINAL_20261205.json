@@ -1,0 +1,150 @@
+{
+  "checkpoint": "CP12A_CP12C_TERMINAL_PHASE_A",
+  "status": "ACTUAL_8_DISTINCT_NATIVE_TERMINALS_NO_PROMOTION",
+  "initial": 100,
+  "continuous_wallet": true,
+  "leverage": 200,
+  "cutoff": "2018-12-31T21:59:00Z",
+  "all_final_exit0": true,
+  "distinct_native_terminals": 8,
+  "new_mc_paths": 128000,
+  "raw_signal_rows": 3997,
+  "selected": 3322,
+  "blocked": 675,
+  "shadow_cost_evaluations": 7994,
+  "source_blob": "f475e92ed295b7094c55c558aa92260d8a05330f",
+  "canonical": {
+    "XAU": [
+      5271503,
+      "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7"
+    ],
+    "EUR": [
+      5534545,
+      "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5"
+    ],
+    "BTC": [
+      4137300,
+      "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    ]
+  },
+  "runtime": {
+    "artifact": 15672393268,
+    "sha256": "d3fb9fff95669bf2f5747bb98594bd52fdfb486c28a1099da0525bc8c7f933ec"
+  },
+  "prefix": {
+    "cutoff_exclusive": "2016-01-01",
+    "physical_raw_reconstructed_families_exact": 7,
+    "eur_selected": 961,
+    "xau_selected": 842,
+    "selector_exact": true,
+    "archived_base_membership_not_proven_causal": true
+  },
+  "rows": [
+    {
+      "arm": "FIXED",
+      "cost": 1,
+      "balance": 11969.455499993806,
+      "dd": 45.31310446183419,
+      "mc_p95": 68.61650236789552,
+      "margin": 36.83480309630085,
+      "baskets": 1301,
+      "pf": 1.1336154091141788,
+      "receipt_sha256": "f19caf6304ad444b4c154729b2acd31ed6ff538d3d4b12cd4324c6f7467c2f4f",
+      "risk_pass": false
+    },
+    {
+      "arm": "FIXED",
+      "cost": 2,
+      "balance": 2327.226000002234,
+      "dd": 45.30630547418492,
+      "mc_p95": 70.87716568040601,
+      "margin": 32.83885890486005,
+      "baskets": 1111,
+      "pf": 1.1368242312935548,
+      "receipt_sha256": "ba9b23c323e5116a613bff59d913f92c102b540b67f1b78435f8c5cf49ddf378",
+      "risk_pass": false
+    },
+    {
+      "arm": "PERSIST",
+      "cost": 1,
+      "balance": 38763.57249997838,
+      "dd": 45.21497091526896,
+      "mc_p95": 60.99029589746361,
+      "margin": 37.05598653773177,
+      "baskets": 1217,
+      "pf": 1.1638239239265895,
+      "receipt_sha256": "9f75486ba642ea7f15cb4f708b17ab8dfb5d09bad87f8b060350ce6f042a036b",
+      "risk_pass": false
+    },
+    {
+      "arm": "PERSIST",
+      "cost": 2,
+      "balance": 4978.1460000037805,
+      "dd": 45.43311713654792,
+      "mc_p95": 62.75806944993321,
+      "margin": 25.602703134896746,
+      "baskets": 1082,
+      "pf": 1.1750023166127737,
+      "receipt_sha256": "d68dc9ce513fc9296d0c3026c22e9157b8a4fe5299f28eb81de12423b3743bd3",
+      "risk_pass": false
+    },
+    {
+      "arm": "PERSIST35",
+      "cost": 1,
+      "balance": 43526.66549997873,
+      "dd": 41.60046895743946,
+      "mc_p95": 60.10331959214407,
+      "margin": 37.05598653773177,
+      "baskets": 1594,
+      "pf": 1.1878790063463087,
+      "receipt_sha256": "fc8a1410f607d4640fc57c51351098e2ecb60e212111d780c423e2fe54f97c52",
+      "risk_pass": false
+    },
+    {
+      "arm": "PERSIST35",
+      "cost": 2,
+      "balance": 3916.7960000026205,
+      "dd": 44.22830584621723,
+      "mc_p95": 61.721152703630175,
+      "margin": 25.602703134896746,
+      "baskets": 1506,
+      "pf": 1.1952331211640488,
+      "receipt_sha256": "d54e3d7a4fbd005c05f9f2d8310e94184422f8782f83b2f366b4c856cd65a206",
+      "risk_pass": false
+    },
+    {
+      "arm": "PERSIST30",
+      "cost": 1,
+      "balance": 9491.932499996119,
+      "dd": 37.701977726747245,
+      "mc_p95": 59.7282331197716,
+      "margin": 28.99974926688026,
+      "baskets": 1588,
+      "pf": 1.1958185292112076,
+      "receipt_sha256": "5dc0f4b91d78697b97776457e186671195eea32c84c2479af0bce599f4da83ef",
+      "risk_pass": true
+    },
+    {
+      "arm": "PERSIST30",
+      "cost": 2,
+      "balance": 494.1225000003541,
+      "dd": 38.38385440890264,
+      "mc_p95": 62.49311008595283,
+      "margin": 25.602703134896746,
+      "baskets": 1002,
+      "pf": 1.171046638470266,
+      "receipt_sha256": "f663108d97899f0691a7fb6038d73b8bb8126a1e7d5c4e82b33957ed8151e349",
+      "risk_pass": false
+    }
+  ],
+  "decision": "PERSIST improves normal and stress growth vs FIXED without changing contracts. PERSIST35 highest normal and closest paired MC, stress tradeoff. PERSIST30 B1 numerical pass, B2 fails and growth collapses; no further threshold grid. No paired qualification. CP12D full diagnostic preregistered, not terminal at time of this checkpoint.",
+  "limitations": [
+    "Historical family/contract selection and base8400 membership remain; no independent OOS.",
+    "Shadow M1 approximation with overlapping outcomes; heuristic upper bound is not calibrated confidence interval.",
+    "Sampled equity MC, not real market paths or broker capacity.",
+    "First FIXED B1 attempt rejected EMPTY_BTC_NOT_PERMITTED; opt-in prefix flag fixed. First terminal wrapper modified in flight, exit missing; rerun captured exit0 with identical raw hash; count only one distinct economics.",
+    "Full CP57 exact profile/evidence not restored; FIXED matches CP44 economic balance, not SOURCE15 baseline.",
+    "No main/frozen/VPS/LIVE changes."
+  ],
+  "production_changes": false
+}
