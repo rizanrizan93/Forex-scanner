@@ -1,0 +1,39 @@
+{
+  "checkpoint": "CP17A_SOURCE15_B2_PARITY_TERMINAL",
+  "status": "ACTUAL_NATIVE_CONTROL_RAW_BYTE_EXACT",
+  "parent": "24602c1425f3a8c6ac13ad40b844da584be3fadf",
+  "runtime": {
+    "artifact": 15823998352,
+    "sha256": "1701141315d3363d687d761de3d26cabd91fac545d1c5806d248f327d78700fb"
+  },
+  "initial": 100,
+  "continuous_wallet": true,
+  "leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "result": {
+    "cost": 2,
+    "balance": 876923.8751946398,
+    "dd": 39.24795137813982,
+    "mc_p95": 59.214449360199154,
+    "margin": 44.09966527418826,
+    "pf": 1.6363339873264116,
+    "baskets": 1956,
+    "handoff": "2015-04-29T16:00:00Z",
+    "handoff_balance": 2548.892000000583,
+    "receipt_sha256": "aef1fce28030635f15381796ae27cf4e4905bcddd9cc78fa6cc67b641093efdd",
+    "ledger_residual": -1.3969838619232178e-9,
+    "exit": 0,
+    "unresolved": 0,
+    "mc_paths": 16000,
+    "breach60_by_block": [
+      159,
+      167,
+      141,
+      81
+    ]
+  },
+  "parity": "Exact original CP57 B2 raw gzip SHA256, balances, risk, ledger and count. MC uses different seed than CP57, not a mismatch in economics.",
+  "source_recovered_exact": true,
+  "decision": "Allow CP17B isolated adaptive risk challenger on same runtime and source. No new B1 control at this checkpoint. No independent OOS or live promotion.",
+  "production_changes": false
+}
