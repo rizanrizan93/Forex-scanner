@@ -1,0 +1,7 @@
+{
+  "checkpoint": "CP18D_CP16_LIBRARY_CP56_COMPATIBLE",
+  "status": "PREREGISTERED_AFTER_CP18C_SCOPE_REJECTION_BEFORE_NEW_OUTCOMES",
+  "parent": "17df5333fda7de314d068f3ad37a0b6e0a1fa02c",
+  "reason": "CP18C min runtime rejects CP37_FULL_REFERENCE_SCOPE on 2018 cutoff (full reference requires LastYear2026). Do not bypass native guard. Preserve CP16A original full replay historical 2018 prefix as separate diagnostic.",
+  "design": "Use exact CP18/CP16 prepared seed-only tape/profile, compatible CP56 runner flags of CP18A, no STATIC08 dynamic growth mode, no headroom/recovery overlay. Compare paired cost1/2 on 2012–2018 only. Different runtime/risk controller from CP16A original, not exact parity, no claim isolated effect. Preserve hard risk caps, original contract/guard, $100 continuous, cutoff2018, no new signals or optimization. Report both terminals and Monte Carlo. No production changes."
+}
