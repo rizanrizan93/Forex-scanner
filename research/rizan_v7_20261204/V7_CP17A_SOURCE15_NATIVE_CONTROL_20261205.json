@@ -1,0 +1,9 @@
+{
+  "checkpoint": "CP17A_SOURCE15_NATIVE_PARITY",
+  "status": "PREREGISTERED_NATIVE_CONTROL_RECONSTRUCTION",
+  "parent": "c407cc8aa428e9f10341feb3450e0e3793aad5b5",
+  "baseline": "SOURCE15 CP57 exact profile and both exact raw tapes; verify canonical M1; original CP52 artifact 15816995535 sha256 fdc3cb846b797799f848b42059a458d97e037acf529582a196836db4d6039698 restored, faster CP56 artifact 15823998352 sha256 1701141315d3363d687d761de3d26cabd91fac545d1c5806d248f327d78700fb restored and manifest verified. V6 previously verified CP56 B1 economic parity.",
+  "design": "Re-execute full wallet using CP56 native runtime, CP51_HYPER=1, CP52_MODE=MARGIN_ONLY, UNCAPPED40; no STATIC08 dynamic symbol, no CP13 recovery, same source15 profile and hard risk. Both costs if current execution capacity permits. Compare balance, DD, margin, PF, baskets, handoff, ledger reconciliation and raw receipt SHA to CP57. Audit sampled equity moving-block MC, note MC seed may differ. Do not treat a mismatched control as baseline for new ablations.",
+  "limits": "$100 continuous, leverage200, cutoff 2026-11-13T03Z, DD<60, MC<60, margin<=50, no frequency gate. Historical family selection, modeled M1, no independent OOS or broker certification. No protected changes.",
+  "production_changes": false
+}
