@@ -2,15 +2,15 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "CP35 cross-module causal ranking",
+      "candidate": "CP36 drawdown-adaptive room use",
       "status": "NATIVE_EXECUTION",
-      "dependency": "Use CP34 side-by-side controls and instrument ordering changes."
+      "dependency": "Retain the same high-water floor and compare with CP34."
     },
     {
       "order": 2,
-      "candidate": "CP36 drawdown-adaptive room use",
+      "candidate": "CP37 native seeded intraminute path sensitivity",
       "status": "COMPILED",
-      "dependency": "Serial full paired native replays; preserve the same high-water floor."
+      "dependency": "Use the pinned CP36 portfolio configuration and two paired seeds."
     },
     {
       "order": 3,

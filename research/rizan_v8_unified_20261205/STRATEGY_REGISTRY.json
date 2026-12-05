@@ -315,12 +315,13 @@
   },
   "cp35_selector": {
     "id": "CROSS_MODULE_PAIRED_GEOMETRIC_PRIORITY",
-    "status": "NATIVE_EXECUTION",
-    "prereg": "CP35_CROSS_MODULE_RANK_PREREG.json"
+    "status": "NATIVE_TESTED_RISK_FAIL",
+    "prereg": "CP35_CROSS_MODULE_RANK_PREREG.json",
+    "terminal": "CP35_TERMINAL.json"
   },
   "cp36_risk": {
     "id": "DRAWDOWN_ADAPTIVE_PROJECTED_HEADROOM",
-    "status": "COMPILED",
+    "status": "NATIVE_EXECUTION",
     "prereg": "CP36_DRAWDOWN_HEADROOM_PREREG.json"
   }
 }

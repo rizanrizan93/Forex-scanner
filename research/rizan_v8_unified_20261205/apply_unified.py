@@ -24,6 +24,13 @@ def apply(tree):
     ])
     rewrite(native / "Replay.cs", [
         ("sealed class Simulation", "sealed partial class Simulation"),
+        (" double Path(Row r,int sec,int side){ulong key=unchecked((ulong)r.At.Ticks/600000000UL);",
+         """ readonly ulong? unifiedIntraminuteSeed =
+     ulong.TryParse(Environment.GetEnvironmentVariable("RESEARCH_V8_INTRAMINUTE_SEED"),out var pathSeed)
+         ? pathSeed : null;
+ double Path(Row r,int sec,int side){ulong minute=unchecked((ulong)r.At.Ticks/600000000UL);ulong key=minute;"""),
+        ("bool lowFirst=((key^(cfg.Adverse?0UL:1UL))&1)==0;", """bool lowFirst=unifiedIntraminuteSeed is ulong seed
+    ? UnifiedIntraminutePath.LowFirst(minute,seed) : ((key^(cfg.Adverse?0UL:1UL))&1)==0;"""),
         ('if(args.Length==1&&args[0]=="--filter-selftest")',
          'if(args.Length==1&&args[0]=="--unified-selftest"){UnifiedReplaySelfTest.Run();return;}\n'
          'if(args.Length==1&&args[0]=="--filter-selftest")'),
@@ -243,7 +250,7 @@ def apply(tree):
 #endif
     private void QueueStage(int stage,double fill)"""),
     ])
-    for filename in ("UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs", "UnifiedXauBasket.cs", "UnifiedBtcBasket.cs", "UnifiedEurBasket.cs", "UnifiedHeadroom.cs", "UnifiedXauEdge.cs"):
+    for filename in ("UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs", "UnifiedXauBasket.cs", "UnifiedBtcBasket.cs", "UnifiedEurBasket.cs", "UnifiedHeadroom.cs", "UnifiedXauEdge.cs", "UnifiedIntraminutePath.cs"):
         shutil.copy2(HERE / filename, native / filename)
 
 

@@ -74,7 +74,13 @@ static class UnifiedReplaySelfTest
         Check(UnifiedHeadroom.LimitUnits(60, 100, 0, .1, .1, 1, 100, adaptive: true) == 2 &&
             UnifiedHeadroom.LimitUnits(55, 100, 0, .1, .1, 1, 100, adaptive: true) == 0,
             "adaptive headroom spends 12 percent near freeze and preserves the same floor");
-        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=20");
+        var choices = Enumerable.Range(0, 128)
+            .Select(m => UnifiedIntraminutePath.LowFirst((ulong)m, 2026120601)).ToArray();
+        Check(choices.Contains(false) && choices.Contains(true) &&
+            !choices.SequenceEqual(Enumerable.Range(0, 128)
+                .Select(m => UnifiedIntraminutePath.LowFirst((ulong)m, 2026120602))),
+            "market minute ordering varies by minute and seed");
+        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=21");
     }
 
     static void Check(bool condition, string name)

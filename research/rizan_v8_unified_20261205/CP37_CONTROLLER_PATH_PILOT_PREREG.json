@@ -1,0 +1,8 @@
+{
+  "scope": "Controller-in-loop randomized intraminute market-path sensitivity pilot, separate from both mandatory return resampling tests.",
+  "control": "Same native wallet candidate under canonical deterministic path B and both costs. Use drawdown-headroom when its paired receipt is available, because the new risk throttle can interact with execution order.",
+  "change": "For each seeded path, use a reproducible SplitMix64-derived bit to select low-first or high-first for each original completed minute. Preserve OHLC endpoints, causal signal origin, discrete robot and broker events, regime, fees, and risk. The same UTC-minute draw applies to all assets and both fees in the seed for paired comparisons.",
+  "seeds": [2026120601, 2026120602],
+  "costs": [1, 2],
+  "decision": "Display each terminal replay, native floating DD and margin. Two paths per cost are sufficient to detect execution sensitivity only. Do not estimate P95 from this pilot. Future production validation still requires richer and adequately sampled market paths, independent market observations, and verified execution capacity."
+}

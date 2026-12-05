@@ -1,0 +1,35 @@
+{
+  "status": "NATIVE_TERMINAL",
+  "source_checkpoint": "e8788cc2b763400935c49dc99dba918f20704381",
+  "arm": "cross-module-rank",
+  "control": "CP34 xau-matured-edge",
+  "rows": [
+    {
+      "receipt": "receipts/cross-module-rank_B1.json",
+      "cost": 1,
+      "end_usd": 100615.18084852684,
+      "end_2018": 100616.50592101869,
+      "sampled_equity_p95": 62.3482429626077,
+      "daily_regime_p95": 60.3914261623011,
+      "max_dd": 44.99818857536997,
+      "margin": 37.165519500050976,
+      "competing_events": 566,
+      "priority_reversals": 322,
+      "last_exit": "2019-12-03T07:23:06Z"
+    },
+    {
+      "receipt": "receipts/cross-module-rank_B2.json",
+      "cost": 2,
+      "end_usd": 19313.631321973364,
+      "end_2018": 19316.615868434626,
+      "sampled_equity_p95": 61.40563426740181,
+      "daily_regime_p95": 60.81464672379673,
+      "max_dd": 44.988332616767465,
+      "margin": 25.0807164791472,
+      "competing_events": 560,
+      "priority_reversals": 317,
+      "last_exit": "2019-12-03T07:23:05Z"
+    }
+  ],
+  "decision": "New stress-only leader. Normal endpoint declines against CP34. Both MC methods still fail and both arms stagnate after their last fills in December 2019. Keep the priority implementation for ablation."
+}

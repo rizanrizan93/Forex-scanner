@@ -56,17 +56,17 @@
       "cost": 1
     },
     "stress": {
-      "name": "xau-matured-edge",
-      "normal_end_usd": 101965.44479161908,
-      "stress_end_usd": 14111.301102371704,
-      "receipt": "receipts/xau-matured-edge_B1.json",
-      "stress_receipt": "receipts/xau-matured-edge_B2.json",
-      "qualification": "Highest stress endpoint through CP34; both sampled and regime MC still fail."
+      "name": "cross-module-rank",
+      "normal_end_usd": 100615.18084852684,
+      "stress_end_usd": 19313.631321973364,
+      "receipt": "receipts/cross-module-rank_B1.json",
+      "stress_receipt": "receipts/cross-module-rank_B2.json",
+      "qualification": "Highest V8 stress endpoint through CP35. Both MC measures fail; normal endpoint is below CP34."
     },
     "early_growth_stress": {
-      "name": "xau-matured-edge",
-      "end_2018": 14112.323947378747,
-      "receipt": "receipts/xau-matured-edge_B2.json"
+      "name": "cross-module-rank",
+      "end_2018": 19316.615868434626,
+      "receipt": "receipts/cross-module-rank_B2.json"
     },
     "paired_research_control": {
       "name": "xau-matured-edge",

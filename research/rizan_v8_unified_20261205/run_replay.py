@@ -1,5 +1,6 @@
 """Run a canonical paired-cost arm on the pinned CP56 build."""
 import argparse
+from datetime import date, timedelta
 import hashlib
 import json
 import os
@@ -33,12 +34,13 @@ def verify(directory, hashes):
 
 
 TEST_CUT = b"2021-01-01"
-SHOCK_END = b"2021-01-08"
 
 
 def market_inputs(args):
     if args.variant == "canonical":
         return args.inputs
+    shock_start = args.shock_start.isoformat().encode()
+    shock_end = (args.shock_start + timedelta(days=7)).isoformat().encode()
     output = args.output / "inputs"
     output.mkdir()
     for name in CANONICAL:
@@ -48,7 +50,7 @@ def market_inputs(args):
                 day = line[:10]
                 if args.variant == "prefix" and day >= TEST_CUT:
                     break
-                if args.variant == "shock" and TEST_CUT <= day < SHOCK_END:
+                if args.variant == "shock" and shock_start <= day < shock_end:
                     fields = line.rstrip(b"\n").split(b",")
                     for i in range(1, 5):
                         fields[i] = format(float(fields[i]) * 1.10, ".12g").encode()
@@ -114,12 +116,15 @@ def run(args):
     )
     if args.arm != "legacy":
         env["RESEARCH_V8_UNIFIED"] = args.arm
+    if args.path_seed is not None:
+        env["RESEARCH_V8_INTRAMINUTE_SEED"] = str(args.path_seed)
     command = [str(args.dotnet.resolve()), str(args.runtime.resolve()),
                str((inputs / "xau_2012_2026.csv").resolve()),
                str((inputs / "eur_2012_2026.csv").resolve()),
                str(args.output / "receipt.json"), "research", "2012", str(profile[0]["EndYear"])]
     (args.output / "run.json").write_text(json.dumps({
         "arm": args.arm, "cost": args.cost, "variant": args.variant,
+        **({"shock_start": args.shock_start.isoformat()} if args.variant == "shock" else {}),
         "runtime_sha256": digest(args.runtime),
         "runtime_inputs": {name: digest(inputs / name) for name in CANONICAL}
         if args.variant != "canonical" else CANONICAL,
@@ -142,6 +147,13 @@ if __name__ == "__main__":
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--dotnet", type=Path, required=True)
     parser.add_argument("--path", choices=("A", "B"), default="B")
+    parser.add_argument("--path-seed", type=int,
+                        help="Seed for experimental per-minute high/low order. Omit for canonical A/B.")
     parser.add_argument("--variant", choices=("canonical", "prefix", "shock"), default="canonical")
+    parser.add_argument("--shock-start", type=date.fromisoformat,
+                        default=date(2021, 1, 1), help="UTC date for the seven-day OHLC perturbation")
     parser.add_argument("--output", type=Path, required=True)
-    raise SystemExit(run(parser.parse_args()))
+    args = parser.parse_args()
+    if args.path_seed is not None and (args.arm == "legacy" or not 0 <= args.path_seed < 2**64):
+        parser.error("--path-seed requires a unified arm and an unsigned 64-bit integer")
+    raise SystemExit(run(args))
