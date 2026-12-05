@@ -1,0 +1,80 @@
+{
+  "checkpoint": "CP16A_CP16B_TERMINAL",
+  "status": "ACTUAL_NATIVE_STRESS_IMPROVEMENT_MC_FAIL_AND_WALKFORWARD_REJECTED",
+  "parent": "5f3e01e06b18e2e41016d263bac511c5d05438c3",
+  "initial": 100,
+  "continuous_wallet": true,
+  "leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "cp16a": {
+    "cost": 2,
+    "balance": 167595.4787979158,
+    "dd": 43.121275989221836,
+    "mc": 61.71203791807589,
+    "margin": 41.37233903761148,
+    "baskets": 2267,
+    "pf": 1.5669652895477097,
+    "handoff": "2019-06-20T08:15:00Z",
+    "handoff_balance": 11591.112600007738,
+    "seed_baskets": 1634,
+    "growth_baskets": 633,
+    "raw_sha256": "25e653bd2923d64343cb51d263ce4d4adcf95d8c70c800f59f1c164e1b62592b",
+    "ledger_residual": 5.820766091346741e-10,
+    "mc_paths": 16000,
+    "breach60_by_block": [
+      208,
+      202,
+      161,
+      274
+    ],
+    "preflight_calls": 6801,
+    "preflight_blocked": 381,
+    "recovery_post_pass": 55,
+    "assets_growth": {
+      "XAU": 122993.24733158099,
+      "EUR": -4360.4252105142,
+      "BTC": 37371.54407684187
+    },
+    "seed_signals": 5019,
+    "reduced": 2177,
+    "prefix_exact": true,
+    "prefix_rows": 1803,
+    "tapes": [
+      "0609e9a1965190ecfcb25e2b2d22b2915c0c643475446c136e620c9fa586db58",
+      "3e449e67d2b45fc68bdf627a80f7b779cafe11c78b0b6eca1f7ec254e40b2ed9"
+    ],
+    "profile_sha256": "f3814c6b259ee34d093a813b05fe9daa4baa2d859de6859b669173fb4c94102e",
+    "source_blobs": [
+      "fe21732b3eb6865c0210ad7b0b4c2d995a9c0cd1",
+      "99f81b156af8a152bfe97eade68a42d90c52c8d0"
+    ],
+    "decision": "Preserve diagnostic; B1 not run under prereg gate."
+  },
+  "cp16b": {
+    "formula_symbol_pairs": 288,
+    "raw_rows": 47134,
+    "unique_shadow_geometries": 20625,
+    "paired_cost_evaluations": 41250,
+    "prefix_extra_unique_geometries": 10552,
+    "prefix_exact": true,
+    "EUR": {
+      "early": {
+        "n": 28,
+        "r1": -0.061027644026985337,
+        "r2": -0.09661204245594122
+      },
+      "late": {
+        "n": 102,
+        "r1": -0.06470746718556408,
+        "r2": -0.12121514780858916
+      }
+    },
+    "XAU": {
+      "qualified_families": 0
+    },
+    "summary_sha256": "affe39ffd5f601ce50f419eb7d3a966bb0537b9336e02615312260220fb50516",
+    "selected_sha256": "0c816af2885cdd4f8778c577703d2d7375d96615528e84f26eb3aa22b6cc4763",
+    "decision": "Reject annual raw family selector under prereg gate; no new portfolio."
+  },
+  "production_changes": false
+}
