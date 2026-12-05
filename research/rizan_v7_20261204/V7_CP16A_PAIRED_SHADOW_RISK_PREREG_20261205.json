@@ -1,0 +1,9 @@
+{
+  "checkpoint": "CP16A_PAIRED_SHADOW_RISK_SELECTION",
+  "status": "PREREGISTERED_BEFORE_CANDIDATE_OUTCOMES",
+  "parent": "3f78afef7766397bd5045941ef9d7102ac726efb",
+  "objective": "Test a different mechanism from rejected vetoes: preserve all CP13B PERSIST35 entry signals and entry/exit contracts, adjust only seed risk index from past paired-cost evidence. Avoid additional hard exclusions.",
+  "design": "For each symbol and original module, use last 32 shadow outcomes whose availability (max B1/B2 settlement) is strictly earlier than current signal. Require 16 matured; otherwise original risk. For each risk index 0..original risk (2/3/4/5% as applicable), score minimum across costs of mean log(1+risk*R), choose highest score, ties favor lower risk. No risk above original, no new admission filter, no future outcomes. Recode module ID with same low-bit admission flags and unchanged Sl/Tp/Hold. No modification to original profile. Shadow outcomes from canonical M1 and exact CP12 shadow model, proxy not broker fill. Preserve signal ordering within minute; same module order by encoded id. Validate prefix using physically truncated rows at 2016-01-01. Report reductions, mature counts and exact signal parity apart from ID. Full CP13B runtime R B2 first; B1 if B2 improves balance and full MC/DD/margin pass; no frequency gate. Hard risk, freeze, recovery, handoff unchanged.",
+  "limitations": "Historical family selection remains, shadow R is proxy and overlapping; risk adaptation may reduce affordability. Not independent OOS or full prospective family selection. No guarantee target. No production changes.",
+  "production_changes": false
+}
