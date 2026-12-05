@@ -1,0 +1,94 @@
+{
+  "checkpoint": "RIZAN_V7_CP12_ROOT_CAUSE_AND_CONTROLLED_ABLATION",
+  "status": "ACCOUNTING_DIAGNOSTIC_EXECUTED_PREREGISTERED_NO_NEW_MARKET_REPLAY",
+  "parent": "93e73595b1a7ba5bee3cdf910015c8fe3932f850",
+  "date": "2026-12-05",
+  "mandate": {
+    "initial_usd": 100,
+    "continuous_wallet": true,
+    "leverage": 200,
+    "target_usd": 10000000000,
+    "upside_uncapped_subject_to_capacity": true,
+    "dd_lt_pct": 60,
+    "mc_p95_lt_pct": 60,
+    "margin_lte_pct": 50,
+    "frequency_gate": false
+  },
+  "sources": [
+    {
+      "branch": "research/rizan-v5-autonomous-20261202",
+      "path": "research/rizan_v5_20261202/CP57_MAXIMUM_GROWTH_RECOVERY_COMPLETE_20261204.json"
+    },
+    {
+      "branch": "research/rizan-v5-autonomous-20261202",
+      "path": "research/rizan_v5_20261202/V6_POST_CP60_FORENSIC_ACCOUNTING_20261204.json"
+    },
+    {
+      "branch": "research/rizan-v5-autonomous-20261202",
+      "path": "research/rizan_v5_20261202/CP44_LEGACY_PROFIT_COMPLETE_20261204.json"
+    },
+    {
+      "commit": "93e73595b1a7ba5bee3cdf910015c8fe3932f850",
+      "path": "research/rizan_v7_20261204/V7_CP11_TERMINAL_20261205.json"
+    },
+    {
+      "branch": "research/rizan-v7-v4-evolution-20261204",
+      "path": "research/rizan_v7_20261204/V7_CP09_TERMINAL_20261205.json"
+    }
+  ],
+  "accounting": {
+    "source15_end2018": 1919.0431394734112,
+    "source15_final": 4810805.801869881,
+    "late_multiple": 2506.8773613864537,
+    "target_gap": 2078.653849655117,
+    "months_calendar": 179,
+    "required_monthly_geometric_pct": 10.839035359810968,
+    "observed_monthly_geometric_pct": 6.208100452098142,
+    "additional_multiplicative_monthly_factor_pct": 4.360246429415682,
+    "capital_needed_end2018_at_same_late_multiple": 3989026.4095206475,
+    "cp59_seed_end2018_times_source15_late_multiple": 32394098.64309941,
+    "cp09_family5_end2018_times_source15_late_multiple": 62087941.91201952,
+    "static08_handoff_times_source15_late_multiple": 2700167380.2637334,
+    "classification": "Arithmetic sensitivity only; not a replay, no stitching, no assumed scale invariance or forecast."
+  },
+  "experiment": {
+    "control": "Exact CP57 SOURCE15 baseline B1/B2; fail closed if parity unavailable.",
+    "arms": [
+      {
+        "id": "A",
+        "change": "Baseline, exact replay."
+      },
+      {
+        "id": "B",
+        "change": "Fixed source contracts, same universe and risk, replace only retrospective membership with timestamp-verified train-before-test or raw source universe."
+      },
+      {
+        "id": "C",
+        "change": "On B same fixed contracts, remove exclusive handoff by competing seed and growth intents under authoritative shared reservations; same risk constraints; no new signals."
+      },
+      {
+        "id": "D",
+        "change": "On C add one prior-only regime-conditioned challenger with shadow matured evidence, no forced switches, no future selection."
+      },
+      {
+        "id": "E",
+        "change": "On C separately test persistent sizing against adaptive sizing while contracts remain identical; measure actual strategy swaps separately from allocation tiers."
+      }
+    ],
+    "rules": [
+      "Use same canonical feed SHA256, start, costs, fill model and cutoff for paired comparisons.",
+      "Do not combine balances from separate replays.",
+      "Audit minimum-volume denials, rejected growth intents, displaced profitable intents, settled net log-growth by module, costs, margin, equity DD and exposure.",
+      "Require 1x and 2x sampled-equity MC and regime-aware stress; physical prefix and future perturbation; independent holdout not used for selecting configs.",
+      "Reject negative-expectancy additions; keep champion unchanged unless challenger passes predefined paired risk and net-growth criteria.",
+      "No 10B claim without actual full continuous native replay and independent validation. No real-world capacity claim until broker evidence.",
+      "65/25/10 or any fixed allocation is an unvalidated challenger, not a production default."
+    ]
+  },
+  "blockers": [
+    "Current local container /mnt/data has no canonical inputs, dotnet/csc/mcs not found.",
+    "Exact recent canonical archive/evidence names not returned in Library search; no new native replay or MC executed.",
+    "Historical family selection remains, real tick/broker certification and independent OOS unresolved."
+  ],
+  "production_changes": false
+}
