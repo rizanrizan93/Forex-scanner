@@ -3,7 +3,7 @@
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint_commit": null,
-  "last_financial_checkpoint": "CP36_CP38_TERMINALS.json",
+  "last_financial_checkpoint": "CP39_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -14,7 +14,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP39_R8_SWEEP_PREREG.json",
+    "current_batch": "CP40_R8_QUALIFIED_PRIORITY_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json"
   },
@@ -53,7 +53,8 @@
       "CP36": "0599db72ec2ea0ac8baf9f60ccf1af66226bb6204f7d12be3c23c83203c32601",
       "CP37": "b22e59ab77041a093e5ad2f3a8a9284f7d33913e537a97dbc4b8318a36395037",
       "CP38": "aa36fe6bb82a280bb8fe78039f4aa9c27a7b16b1ac3370a3dee7d0bfa31dd214",
-      "CP39": "ef0b7f9cf835f94ccd4b48595e6f0b4748a517499c56af4df9ccf5e2bf980f4b"
+      "CP39": "ef0b7f9cf835f94ccd4b48595e6f0b4748a517499c56af4df9ccf5e2bf980f4b",
+      "CP40": "c061906e4f0f9d8df1d80612bb3a3558932d5125f88b323fc66883f8a1476df2"
     }
   },
   "cache_manifest": {
@@ -71,7 +72,7 @@
       "storage": "Workspace and user-downloadable archive, no durability guarantee in a different Work environment; remote private storage rejected due to account quota. No raw data published to the public repository.",
       "fallback": "Use verified original input archive or restore_canonical_from_shock.py on an unaltered CP22/26 validation shock copy."
     },
-    "r8_sweep": "Verified weights/tape hash and prefix receipt in CP39_R8_SWEEP_SIGNAL_AUDIT.json. Regenerate through prepare_r8_sweep.py from canonical EUR + SOURCE15."
+    "r8_sweep": "Verified generated tape hash and prefix receipt in CP39_R8_SWEEP_SIGNAL_AUDIT.json. Regenerate through prepare_r8_sweep.py from canonical EUR and SOURCE15."
   },
   "random_seeds": {
     "sampled_equity": "20261205 + block + 1000 * cost; blocks 12/24/48/96",
@@ -87,13 +88,15 @@
       "CP26_NATIVE_VALIDATION.json",
       "CP27_NATIVE_VALIDATION.json",
       "CP27_PATH_A_DIAGNOSTIC.json",
-      "CP34_NATIVE_CAUSAL_VALIDATION.json"
+      "CP34_NATIVE_CAUSAL_VALIDATION.json",
+      "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json"
     ],
     "outstanding": [
       "Walk-forward for the selected configuration.",
-      "Controller-in-loop market-path Monte Carlo. CP27 had one alternate deterministic path.",
-      "Independent prospective data and FP Markets broker execution and capacity evidence."
+      "Adequately sampled controller-in-loop market-path Monte Carlo. CP37 exercised a two-seed intraminute sensitivity pilot only.",
+      "Independent prospective data and FP Markets broker execution and capacity evidence.",
+      "Explicit joint quote-spread and fee stress, in addition to the pinned paired-cost convention."
     ]
   },
-  "previous_verified_remote_checkpoint": "cebe63966d9243e9274cd2ebe11a0301d9e2ecd0"
+  "previous_verified_remote_checkpoint": "cf8664b532919feb213386885db6300ffeccd8de"
 }

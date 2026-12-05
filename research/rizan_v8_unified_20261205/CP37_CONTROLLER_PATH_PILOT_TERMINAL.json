@@ -1,0 +1,105 @@
+{
+  "status": "NATIVE_PILOT_TERMINAL",
+  "prereg": "CP37_CONTROLLER_PATH_PILOT_PREREG.json",
+  "scope": "Seeded OHLC-conditional intraminute-order sensitivity. The controller re-executes each path.",
+  "p95": null,
+  "qualification": "Two paths per cost. No market-path tail validation or broker certification.",
+  "rows": [
+    {
+      "arm": "drawdown-headroom",
+      "seed": 2026120601,
+      "cost": 1,
+      "ending_balance": 70547.55624844648,
+      "floating_dd_pct": 44.98265686122314,
+      "margin_max_pct": 27.52445661019986,
+      "profit_factor": 1.1984083478156056,
+      "baskets": 2483,
+      "actual_cutoff": "2026-11-13T03:00:00Z",
+      "cash_reconciliation_residual_usd": -2.6193447411060333e-09,
+      "runtime_sha256": "b22e59ab77041a093e5ad2f3a8a9284f7d33913e537a97dbc4b8318a36395037",
+      "profile_sha256": "108b4acf203fe2977ed7e0fffee82cf5d164039ab23080f844c115f865bcb30e",
+      "raw_receipt_sha256": "1fffda75e224488e0a6f94981dada2e15ddf9e0434ec45ed8d0cfef20df003a3",
+      "canonical_inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "source15_signal_hashes": {
+        "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+        "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+      }
+    },
+    {
+      "arm": "drawdown-headroom",
+      "seed": 2026120601,
+      "cost": 2,
+      "ending_balance": 13757.631698883773,
+      "floating_dd_pct": 44.91207802637059,
+      "margin_max_pct": 31.415157492998752,
+      "profit_factor": 1.1883907778446516,
+      "baskets": 1807,
+      "actual_cutoff": "2026-11-13T03:00:00Z",
+      "cash_reconciliation_residual_usd": -2.8558133635669947e-10,
+      "runtime_sha256": "b22e59ab77041a093e5ad2f3a8a9284f7d33913e537a97dbc4b8318a36395037",
+      "profile_sha256": "108b4acf203fe2977ed7e0fffee82cf5d164039ab23080f844c115f865bcb30e",
+      "raw_receipt_sha256": "963bb5ae4759496924256a882eec5a804e8597b242a8e276362fc0940d4d5985",
+      "canonical_inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "source15_signal_hashes": {
+        "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+        "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+      }
+    },
+    {
+      "arm": "drawdown-headroom",
+      "seed": 2026120602,
+      "cost": 1,
+      "ending_balance": 67864.54315078413,
+      "floating_dd_pct": 44.98219790297061,
+      "margin_max_pct": 37.25912023479624,
+      "profit_factor": 1.181512905377388,
+      "baskets": 2559,
+      "actual_cutoff": "2026-11-13T03:00:00Z",
+      "cash_reconciliation_residual_usd": -2.371962182223797e-09,
+      "runtime_sha256": "b22e59ab77041a093e5ad2f3a8a9284f7d33913e537a97dbc4b8318a36395037",
+      "profile_sha256": "108b4acf203fe2977ed7e0fffee82cf5d164039ab23080f844c115f865bcb30e",
+      "raw_receipt_sha256": "90abea403cfe73499e625acfee65f53962f98123a3c82d8ff3ac74baaf3e0163",
+      "canonical_inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "source15_signal_hashes": {
+        "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+        "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+      }
+    },
+    {
+      "arm": "drawdown-headroom",
+      "seed": 2026120602,
+      "cost": 2,
+      "ending_balance": 12675.834124982752,
+      "floating_dd_pct": 44.90575600482558,
+      "margin_max_pct": 24.843259637862356,
+      "profit_factor": 1.2019254247633928,
+      "baskets": 1786,
+      "actual_cutoff": "2026-11-13T03:00:00Z",
+      "cash_reconciliation_residual_usd": -2.0736479200422764e-10,
+      "runtime_sha256": "b22e59ab77041a093e5ad2f3a8a9284f7d33913e537a97dbc4b8318a36395037",
+      "profile_sha256": "108b4acf203fe2977ed7e0fffee82cf5d164039ab23080f844c115f865bcb30e",
+      "raw_receipt_sha256": "8448d9e7c98faeac29be38af013e708c714350a39ae4193ebefaf42fc542dade",
+      "canonical_inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "source15_signal_hashes": {
+        "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+        "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+      }
+    }
+  ]
+}

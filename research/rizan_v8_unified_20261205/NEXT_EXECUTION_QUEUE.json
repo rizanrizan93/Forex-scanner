@@ -2,21 +2,21 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "CP39 continuous sourced R8 EUR sweep",
+      "candidate": "CP40 R8 with positive paired evidence and native competition",
       "status": "NATIVE_EXECUTION",
-      "dependency": "Verified 251 signals and byte-identical truncated prefix. Test both costs with CP36 risk."
+      "dependency": "Compare with CP38 through both costs and preserve R8 direct attribution."
     },
     {
       "order": 2,
-      "candidate": "CP37 native seeded intraminute path sensitivity",
+      "candidate": "CP38 physical-prefix and active future perturbation",
       "status": "NATIVE_EXECUTION",
-      "dependency": "Complete both cost receipts for both path seeds."
+      "dependency": "Compare before the chosen cutoff and keep any terminal deviation visible."
     },
     {
       "order": 3,
-      "candidate": "Independent evidence and broker capacity",
+      "candidate": "Independent prospective market and verified broker-capacity evidence",
       "status": "BLOCKED_ON_INPUTS_AND_CANDIDATE",
-      "dependency": "Risk-qualified unified candidate and independent market and broker data."
+      "dependency": "Data outside the research history and independent FP Markets modeled or demo execution records."
     }
   ],
   "avoid_repeating": [
@@ -26,6 +26,7 @@
     "Archived CP41 source-only case never activated growth",
     "CP31 paired native replay already terminal",
     "CP32 fixed STATIC08 and FAST10 recipes with unchanged parameters",
-    "CP33 isolated CP34B BTC router with unchanged LOW allocation/priority"
+    "CP33 isolated CP34B BTC router with unchanged LOW allocation/priority",
+    "Unqualified addition of R8 under CP39, which regressed paired wallet growth despite positive module P&L."
   ]
 }

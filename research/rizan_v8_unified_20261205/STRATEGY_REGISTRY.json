@@ -333,8 +333,14 @@
   },
   "cp39_r8": {
     "id": "R8_H1_EUR_SWEEP64_SHORT",
-    "status": "NATIVE_EXECUTION",
+    "status": "NATIVE_TESTED_PORTFOLIO_REGRESSION",
     "prereg": "CP39_R8_SWEEP_PREREG.json",
-    "signal_audit": "CP39_R8_SWEEP_SIGNAL_AUDIT.json"
+    "signal_audit": "CP39_R8_SWEEP_SIGNAL_AUDIT.json",
+    "terminal": "CP39_TERMINAL.json"
+  },
+  "cp40_r8_rank": {
+    "id": "MATURED_R8_PRIORITY",
+    "status": "NATIVE_EXECUTION",
+    "prereg": "CP40_R8_QUALIFIED_PRIORITY_PREREG.json"
   }
 }

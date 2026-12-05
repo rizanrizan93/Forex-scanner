@@ -1,0 +1,40 @@
+{
+  "status": "NATIVE_TERMINAL",
+  "source_checkpoint": "cf8664b532919feb213386885db6300ffeccd8de",
+  "arm": "r8-causal-sweep",
+  "control": "CP36 drawdown-headroom",
+  "signal_audit": "CP39_R8_SWEEP_SIGNAL_AUDIT.json",
+  "decision": "The original-style EUR short sweep earns positive net contribution within both wallets. The shared-wallet endpoints both regress and both risk gates fail. Preserve the isolated integration and test positive-evidence admission plus CP38 ranking in the next independent ablation.",
+  "rows": [
+    {
+      "cost": 1,
+      "receipt": "receipts/r8-causal-sweep_B1.json",
+      "r8_fills": 68,
+      "r8_net_pnl_usd": 14748.60199999766,
+      "r8_tape_sha256": "8599edaa336e20d6a455a840f530b6fde243c9ece9515ebbb3b9a19f59dd0760",
+      "augmented_seed_sha256": "8c1370900911710d9747490fe1989477f668f8e97c762d9c07c0a038f9d1d42b",
+      "ending_balance": 74429.13131835031,
+      "floating_dd_pct": 44.98329167243569,
+      "sampled_equity_worst_p95": 61.627513351629624,
+      "daily_regime_worst_p95": 60.126624535551144,
+      "margin_max_pct": 37.21813102714674,
+      "cash_reconciliation_residual_usd": -2.4883775040507317e-09,
+      "raw_receipt_sha256": "26cb88840bf0b5473ccc1c33424118d22597cbcfa98d22f91e19dfa2fbe87941"
+    },
+    {
+      "cost": 2,
+      "receipt": "receipts/r8-causal-sweep_B2.json",
+      "r8_fills": 62,
+      "r8_net_pnl_usd": 1937.0340000002093,
+      "r8_tape_sha256": "8599edaa336e20d6a455a840f530b6fde243c9ece9515ebbb3b9a19f59dd0760",
+      "augmented_seed_sha256": "8c1370900911710d9747490fe1989477f668f8e97c762d9c07c0a038f9d1d42b",
+      "ending_balance": 9728.013408272296,
+      "floating_dd_pct": 44.87676455829987,
+      "sampled_equity_worst_p95": 63.032677977168085,
+      "daily_regime_worst_p95": 61.80945934621944,
+      "margin_max_pct": 31.50446037210996,
+      "cash_reconciliation_residual_usd": -3.1650415621697903e-10,
+      "raw_receipt_sha256": "0bb5c355125f221b434df2e8f0a91a07f1636001dd40078502ace5142e5021de"
+    }
+  ]
+}

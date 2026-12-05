@@ -499,6 +499,26 @@
       "raw_receipt_sha256": "1c0f4c8935fb187610cfec6731327bbfd76ec557d185753e1d1689c2a657b98e",
       "runtime_sha256": "aa36fe6bb82a280bb8fe78039f4aa9c27a7b16b1ac3370a3dee7d0bfa31dd214",
       "profile_sha256": "95316ab426c0f8f7f2a0afd70acec1ae398111cb3814b361782f578c65dc5cab"
+    },
+    {
+      "arm": "r8-causal-sweep",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/r8-causal-sweep_B1.json",
+      "end_usd": 74429.13131835031,
+      "raw_receipt_sha256": "26cb88840bf0b5473ccc1c33424118d22597cbcfa98d22f91e19dfa2fbe87941",
+      "runtime_sha256": "ef0b7f9cf835f94ccd4b48595e6f0b4748a517499c56af4df9ccf5e2bf980f4b",
+      "profile_sha256": "39fff178ffe77d41897c31748d156f97e6fbef5f43684c93896c6755fe5e1d51"
+    },
+    {
+      "arm": "r8-causal-sweep",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/r8-causal-sweep_B2.json",
+      "end_usd": 9728.013408272296,
+      "raw_receipt_sha256": "0bb5c355125f221b434df2e8f0a91a07f1636001dd40078502ace5142e5021de",
+      "runtime_sha256": "ef0b7f9cf835f94ccd4b48595e6f0b4748a517499c56af4df9ccf5e2bf980f4b",
+      "profile_sha256": "39fff178ffe77d41897c31748d156f97e6fbef5f43684c93896c6755fe5e1d51"
     }
   ],
   "failed_attempts": [
@@ -523,15 +543,15 @@
     }
   ],
   "current_batch": {
-    "prereg": "CP39_R8_SWEEP_PREREG.json",
-    "status": "NATIVE_EXECUTION",
+    "prereg": "CP40_R8_QUALIFIED_PRIORITY_PREREG.json",
+    "arms": [
+      "r8-qualified-rank"
+    ],
     "costs": [
       1,
       2
     ],
-    "arms": [
-      "r8-causal-sweep"
-    ]
+    "status": "NATIVE_EXECUTION"
   },
   "proxy_screens": [
     {
@@ -547,18 +567,10 @@
     "CP32_CP33_TERMINAL.json",
     "CP34_TERMINAL.json",
     "CP35_TERMINAL.json",
-    "CP36_CP38_TERMINALS.json"
+    "CP36_CP38_TERMINALS.json",
+    "CP39_TERMINAL.json"
   ],
-  "queued_batch": {
-    "prereg": "CP37_CONTROLLER_PATH_PILOT_PREREG.json",
-    "costs": [
-      1,
-      2
-    ],
-    "seeds": [
-      2026120601,
-      2026120602
-    ],
-    "status": "NATIVE_EXECUTION"
-  }
+  "controller_path_pilots": [
+    "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json"
+  ]
 }

@@ -20,7 +20,7 @@ SIGNALS = {
     "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
     "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207",
 }
-ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "legacy")
+ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "r8-qualified-rank", "legacy")
 
 
 def digest(path):
@@ -68,7 +68,7 @@ def run(args):
         profile[0]["Id"] = "V8_SOURCE15_" + args.arm.upper()
         profile[0]["Seed"].update(SeedOnly=True, HandoffEquity=1e100)
     r8 = None
-    if args.arm == "r8-causal-sweep":
+    if args.arm in ("r8-causal-sweep", "r8-qualified-rank"):
         manifest = json.loads((args.r8_tape / "manifest.json").read_text())
         r8 = args.r8_tape / "r8_eur_sweep.bin"
         if (digest(r8) != manifest["r8_tape_sha256"] or
@@ -171,8 +171,8 @@ if __name__ == "__main__":
     parser.add_argument("--r8-tape", type=Path, help="Directory produced by prepare_r8_sweep.py")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if (args.arm == "r8-causal-sweep") != bool(args.r8_tape):
-        parser.error("--r8-tape is required only for r8-causal-sweep")
+    if (args.arm in ("r8-causal-sweep", "r8-qualified-rank")) != bool(args.r8_tape):
+        parser.error("--r8-tape is required only for the R8 arms")
     if args.path_seed is not None and (args.arm == "legacy" or not 0 <= args.path_seed < 2**64):
         parser.error("--path-seed requires a unified arm and an unsigned 64-bit integer")
     raise SystemExit(run(args))

@@ -1,0 +1,7 @@
+{
+  "hypothesis": "The CP39 R8 short sweep earned positive realized net P&L directly in both cost runs, yet both shared-wallet endpoints fell against CP36. Admission only after positive settled paired evidence, and common ranking against incumbent opportunities, may avoid the displaced portfolio edge.",
+  "control": "CP38 rank-with-headroom; CP39 unqualified module as attribution reference",
+  "arm": "r8-qualified-rank",
+  "change": "Add only the original R8 tape module to CP38. Accrue both shadow outcomes even when R8 is not picked. Require at least 16 settled pairs and a strictly positive uncertainty-adjusted geometric score at its selected sizing; then rank the intent under the existing CP35 method. Preserve the CP39 module attempt limit and all shared risk.",
+  "evaluation": "Paired native replay with ledger attribution, evidence rejects, and cash. Compare matched CP38 balances, sampled and regime MC. No assumption that isolated positive module P&L is additive to the portfolio."
+}

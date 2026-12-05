@@ -71,3 +71,9 @@ For CP37 use `--path-seed` with the listed preregistered unsigned seeds and dist
 CP38 `rank-with-headroom` combines the exact tested CP35 ranking and CP36 projected headroom policies. Its paired cost receipts and CP36 controls are indexed by `CP36_CP38_TERMINALS.json`.
 
 CP39 `r8-causal-sweep` uses the pinned R8 generator on one unbroken EURUSD warmup, preserving the original H1 sweep length, native geometry and directional contract as a module. Run `python prepare_r8_sweep.py --inputs ... --source15 ... --out ...`. Verify the generated manifest against `CP39_R8_SWEEP_SIGNAL_AUDIT.json`. Point `run_replay.py --r8-tape` at the generated directory. The original SOURCE15 tape remains unchanged and the runner records a separate hash for the augmented native input.
+
+Audit the four complete CP37 native path runs with `python audit_controller_path.py --output CP37_CONTROLLER_PATH_PILOT_TERMINAL.json <four run directories>`. The audit checks the two preregistered seeds at both costs and verifies financial reconciliation. The result does not provide a P95 estimate.
+
+The paired fee arm follows the pinned CP56 `RESEARCH_COST` convention. The modeled bid/ask spreads still come from the canonical quote model: XAU uses its CSV spread, EUR a fixed modeled spread, and BTC a price-relative modeled spread. Do not equate the paired fee results with a run where the quote spread itself was widened.
+
+CP40 uses the same hashed R8 tape with `r8-qualified-rank`. It admits R8 only after the preregistered settled paired-cost requirement, and then uses the common CP38 proposal priority.
