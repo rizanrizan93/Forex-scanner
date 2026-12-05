@@ -1,0 +1,8 @@
+{
+  "checkpoint": "CP17C_RETRY_PREFIX_RUNTIME",
+  "status": "PREREGISTERED_AFTER_TWO_NONFINANCIAL_RUNTIME_FAILURES_BEFORE_RETRY",
+  "parent": "a013a95835d9f88f0b3fb659429d3f812bfacd6e",
+  "reason": "CP56 and CP52 both exit134 IndexOutOfRangeException Simulation.Run with physically empty pre2019 BTC after successful input parsing; no financial terminal. Use verified CP33 dedicated prefix runtime 15672393268 SHA256 d3fb9fff95669bf2f5747bb98594bd52fdfb486c28a1099da0525bc8c7f933ec and exact CP12 prefix flag set. CP52 margin-only operates in growth; seed-only disables growth, but runtime version difference remains a confound. Compare seed ledger up to original CP57 handoff to audit early-path economic parity. Do not label as exact CP56 financial prefix.",
+  "design": "CP17C seed-only profile and physical truncated input unchanged. Test cost2 then cost1, native terminals with standard 16k MC. Same capital and limits, no data after 2018, no peak reset. Record all failures, report diagnostic only.",
+  "production_changes": false
+}
