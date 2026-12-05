@@ -63,7 +63,18 @@ static class UnifiedReplaySelfTest
         Check(!xauEdge.Allows(xauContract with { Regime = 3 }, after32, false),
             "XAU regime evidence stays isolated");
         Check(!xauEdge.Allows(xauContract, at.AddHours(65), true), "XAU stress evidence reverses allocation");
-        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=17");
+        var priority = prefix.RankAtRisk(xauContract, .02);
+        Check(priority.Count == 32 && priority.Score > 0 &&
+            SeedController.Rank(new[] { ranked[0] with { GrowthScore = priority.Score },
+                ranked[1] with { XauBasket = true, GrowthScore = 0 } }).First().Module == ranked[0].Module,
+            "sufficient paired evidence overrides the static basket tie-break");
+        Check(UnifiedHeadroom.LimitUnits(100, 100, 0, .1, .5, 1, 100, adaptive: true)
+            == UnifiedHeadroom.LimitUnits(100, 100, 0, .1, .5, 1, 100),
+            "adaptive headroom leaves zero-drawdown capacity unchanged");
+        Check(UnifiedHeadroom.LimitUnits(60, 100, 0, .1, .1, 1, 100, adaptive: true) == 2 &&
+            UnifiedHeadroom.LimitUnits(55, 100, 0, .1, .1, 1, 100, adaptive: true) == 0,
+            "adaptive headroom spends 12 percent near freeze and preserves the same floor");
+        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=20");
     }
 
     static void Check(bool condition, string name)

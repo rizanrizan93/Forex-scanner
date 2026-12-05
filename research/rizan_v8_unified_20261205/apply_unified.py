@@ -53,7 +53,9 @@ def apply(tree):
     rewrite(native / "V5ReplayGate.cs", [
         (" readonly OrderAuthority authority;", """ readonly OrderAuthority authority;
  readonly bool unifiedHeadroom = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
-     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence" or "growth-static08" or "growth-fast10" or "btc-recovered-low" or "xau-matured-edge";"""),
+     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence" or "growth-static08" or "growth-fast10" or "btc-recovered-low" or "xau-matured-edge" or "cross-module-rank" or "drawdown-headroom";
+ readonly bool adaptiveUnifiedHeadroom =
+     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")=="drawdown-headroom";"""),
         (" readonly string cp33DynamicFactor;", """ readonly string cp33DynamicFactor;
  readonly string? unifiedRecipe=Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") switch{
    "growth-static08"=>"STATIC08",
@@ -75,14 +77,14 @@ def apply(tree):
         ("  return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput",
          """  if(unifiedHeadroom)
     desired=UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,
-        v.Account.OpenRisk+v.Account.ReservedRisk,costUnit,riskUnit,step,desired);
+        v.Account.OpenRisk+v.Account.ReservedRisk,costUnit,riskUnit,step,desired,adaptiveUnifiedHeadroom);
   return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput"""),
         ("   decimal safeCapital=seed?capital-(decimal)(volume*costUnit):capital;",
          """   double desiredVolume=volume;
    if(seed&&unifiedHeadroom){
     var mark=View(now,a,positions,symbols,pending,feeFactor).Account;
     desiredVolume=UnifiedHeadroom.LimitUnits(mark.Equity,authority.RiskState.Peak,
-        mark.OpenRisk+mark.ReservedRisk,costUnit,(double)riskUnit,s.VolumeInUnitsStep,volume);
+        mark.OpenRisk+mark.ReservedRisk,costUnit,(double)riskUnit,s.VolumeInUnitsStep,volume,adaptiveUnifiedHeadroom);
     if(desiredVolume<s.VolumeInUnitsMin)return Deny("UNIFIED_FREEZE_HEADROOM");
    }
    decimal safeCapital=seed?capital-(decimal)(desiredVolume*costUnit):capital;"""),

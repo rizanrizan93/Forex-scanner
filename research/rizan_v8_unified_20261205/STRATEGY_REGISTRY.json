@@ -309,7 +309,18 @@
   },
   "cp34_selector": {
     "id": "XAU_MATURED_EDGE",
+    "status": "NATIVE_TESTED_RISK_FAIL",
+    "prereg": "CP34_XAU_MATURED_EDGE_PREREG.json",
+    "terminal": "CP34_TERMINAL.json"
+  },
+  "cp35_selector": {
+    "id": "CROSS_MODULE_PAIRED_GEOMETRIC_PRIORITY",
     "status": "NATIVE_EXECUTION",
-    "prereg": "CP34_XAU_MATURED_EDGE_PREREG.json"
+    "prereg": "CP35_CROSS_MODULE_RANK_PREREG.json"
+  },
+  "cp36_risk": {
+    "id": "DRAWDOWN_ADAPTIVE_PROJECTED_HEADROOM",
+    "status": "COMPILED",
+    "prereg": "CP36_DRAWDOWN_HEADROOM_PREREG.json"
   }
 }

@@ -59,3 +59,7 @@ The six CP32–CP33 paired native receipts and checksums are indexed by `CP32_CP
 Run `xau-matured-edge` for CP34. The optional XAU selector uses the same signal tape, contract geometry, sizing and V5 risk authority as CP31. The shadow builder uses modeled within-tape M1 outcomes. A pair enters the decision state only strictly after both scenarios have closed. The selector self-tests cover prefix equality and reversibility.
 
 To reproduce prior binary identities, check out the source checkpoint for the experiment rather than building a later overlay. A terminal entry's `raw_receipt_sha256` binds the original native gzip artifact. The per-run JSON files include the annual wallet, Monte Carlo seed variants, symbol contribution, ownership, and cash reconciliation, and can be verified independently of the raw artifacts.
+
+## CP34 terminal, CP35 and CP36
+
+CP34 receipts show that XAU paired evidence restores trades in otherwise excluded regimes. It still suffers a material stop in compounded activity after the last orders recorded in the terminal audit. CP35 tests common paired geometric ranking with `cross-module-rank`. CP36 isolates an earlier headroom throttle in `drawdown-headroom`; it inherits CP34's fixed proposal priority and preserves the original drawdown and margin limits. Use paired costs for both. See the preregistrations for their isolated changes.

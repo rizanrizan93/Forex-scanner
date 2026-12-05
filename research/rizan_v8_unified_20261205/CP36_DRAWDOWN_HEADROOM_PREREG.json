@@ -1,0 +1,7 @@
+{
+  "hypothesis": "CP34 keeps the native hard stop at 45%, but normal wallet headroom at the cutoff is about $3.39 and the last fill settles in 2019. Repeatedly spending half the remaining stressed room near the floor can make the minimum lot unaffordable indefinitely. Start reducing the fraction of headroom consumed at 15% DD to preserve future optionality.",
+  "control": "CP34 xau-matured-edge, without CP35 rank changes",
+  "arm": "drawdown-headroom",
+  "single_change": "Scale the allowed fraction of remaining stressed room linearly from 0.50 at a 15% DD to 0.12 at a 40% DD. Preserve the same 45% high-water floor, stressed cost geometry, caps, sizing contracts, native lots and ownership.",
+  "evaluation": "Paired full replay. Observe balances, sampled and daily P95, last settle dates, first passage into tiny headroom, preflight denials, and annual baskets. Recovery in a terminally frozen window counts only if native fills and reconciled P&L are present."
+}

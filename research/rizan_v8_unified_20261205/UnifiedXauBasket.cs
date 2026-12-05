@@ -105,9 +105,13 @@ sealed partial class Simulation
 
         var geometry = new SeedGeometry(basket.Entry, basket.Stop, basket.Target, basket.ExitUtc,
             oneChildRisk, Math.Abs(symbol.Ask - symbol.Bid), signal.Side);
+        var (score, count) = seed.EvidenceRankEnabled && xauEdge != null
+            ? xauEdge.RankAtRisk(new(signal.Origin, signal.Side, currentXauRegime),
+                (cap / unit) * oneChildRisk / Math.Min(host.Account.Balance, host.Account.Equity))
+            : (0d, 0);
         return new(new(1, 0), 0, 0, 0, 0, at, decision, geometry,
             symbol.GetEstimatedMargin(signal.Side > 0 ? TradeType.Buy : TradeType.Sell, cap),
-            (cap / unit) * oneChildRisk * 1.5, cap, 0, 0, XauBasket: true);
+            (cap / unit) * oneChildRisk * 1.5, cap, score, count, XauBasket: true);
     }
 
     bool CommitUnifiedBasket(UnifiedTradeIntent intent)

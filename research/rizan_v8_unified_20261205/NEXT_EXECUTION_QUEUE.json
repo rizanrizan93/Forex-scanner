@@ -2,21 +2,21 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "CP34 reversible XAU family and regime selection",
+      "candidate": "CP35 cross-module causal ranking",
       "status": "NATIVE_EXECUTION",
-      "dependency": "Canonical shared wallet, isolated CP31 ablation."
+      "dependency": "Use CP34 side-by-side controls and instrument ordering changes."
     },
     {
       "order": 2,
-      "candidate": "Extend native opportunity admission for source-pinned XAU families",
-      "status": "PENDING",
-      "dependency": "Use CP32/CP34 family attribution before investing in independent signal work."
+      "candidate": "CP36 drawdown-adaptive room use",
+      "status": "COMPILED",
+      "dependency": "Serial full paired native replays; preserve the same high-water floor."
     },
     {
       "order": 3,
-      "candidate": "Independent prospective validation and broker capacity",
+      "candidate": "Independent evidence and broker capacity",
       "status": "BLOCKED_ON_INPUTS_AND_CANDIDATE",
-      "dependency": "Risk-qualified unified candidate and independently sourced market and broker evidence."
+      "dependency": "Risk-qualified unified candidate and independent market and broker data."
     }
   ],
   "avoid_repeating": [

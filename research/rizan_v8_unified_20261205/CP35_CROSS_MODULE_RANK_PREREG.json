@@ -1,0 +1,8 @@
+{
+  "hypothesis": "CP34 improved both terminal balances relative to CP31 but still ranks simultaneous intents by hardcoded ties. Mixed opportunities can displace better trades. Compare CP34 with and without a common paired-cost geometric score for eligible SOURCE15 and native XAU intents.",
+  "arm": "cross-module-rank",
+  "control": "xau-matured-edge (CP34)",
+  "changed": "Rank using worst-cost geometric mean minus one standard error, at the normalized risk of each proposed intent. SOURCE15 uses a minimum of 16 matured pairs; native XAU uses 32 in its family/side/regime bucket. Unknown estimates, including BTC, receive neutral score. Stable tie-break and all baseline admission, sizing, ownership, and risk conditions are retained.",
+  "limits": "Native XAU ranking uses a single-position modeled shadow for its multi-child basket; evidence is filled only after both scenario closes are available. Estimated initial capacity is used, with actual fills still controlled by the V5 authority.",
+  "evaluation": "Paired native full replay, risk checks unchanged. Count simultaneous decision events with observed rank reversal and compare displacement and net cash. A risk or growth regression does not qualify for paired promotion."
+}

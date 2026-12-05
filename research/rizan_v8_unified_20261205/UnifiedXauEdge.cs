@@ -8,15 +8,20 @@ sealed class UnifiedXauEdge
     {
         const int Window = 32;
         readonly Queue<Evidence> recent = new(Window);
+        readonly PairedGrowthEvidence score = new();
         bool? allow;
 
         public bool? Allow => allow;
+
+        public (double Score, int Count) RankAtRisk(double risk) =>
+            (score.Count == Window ? score.Score(risk) : 0, score.Count);
 
         public void Observe(Evidence item)
         {
             if (recent.Count == Window)
                 recent.Dequeue();
             recent.Enqueue(item);
+            score.Add(item.Normal, item.Stress);
             if (recent.Count < Window)
                 return;
 
@@ -49,6 +54,9 @@ sealed class UnifiedXauEdge
     {
         pairs = input.OrderBy(x => x.Available).ThenBy(x => x.Entry).ToArray();
     }
+
+    public (double Score, int Count) RankAtRisk(Key contract, double risk) =>
+        history.TryGetValue(contract, out var entry) ? entry.RankAtRisk(risk) : (0, 0);
 
     public bool Allows(Key contract, DateTime decision, bool fallback)
     {

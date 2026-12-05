@@ -3,7 +3,7 @@
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint_commit": null,
-  "last_financial_checkpoint": "CP32_CP33_TERMINAL.json",
+  "last_financial_checkpoint": "CP34_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -14,7 +14,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP34_XAU_MATURED_EDGE_PREREG.json",
+    "current_batch": "CP35_CROSS_MODULE_RANK_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json"
   },
@@ -48,7 +48,9 @@
       "CP31": "d80b60b2d00ba8fa1462399c996fb9b13efc61f84fb1aff9c3ed063f9236ec6b",
       "CP32": "0870ce77e4d0cc4888ce09a712a95b293606b2f8007a1c43a9d47c61e0392883",
       "CP33": "518a08e7103b5fe3fc265c1a47a77b8a05084330c2713234a42ddf6c73a98973",
-      "CP34": "ba17a7097e9a76bd3c91d819fcae2e2642b096414d005bb65a806e0b663230b1"
+      "CP34": "ba17a7097e9a76bd3c91d819fcae2e2642b096414d005bb65a806e0b663230b1",
+      "CP35": "696392be11432e7a878c6f41a5bd570ed73a8a4b037805571130ec151237947f",
+      "CP36": "0599db72ec2ea0ac8baf9f60ccf1af66226bb6204f7d12be3c23c83203c32601"
     }
   },
   "cache_manifest": {
@@ -84,5 +86,5 @@
       "Independent prospective data and FP Markets broker execution and capacity evidence."
     ]
   },
-  "previous_verified_remote_checkpoint": "d4b4054f9c771c6e597621d9b1356b450459ab8d"
+  "previous_verified_remote_checkpoint": "dbe7e757d411dd008a39476c3fca4766bed247ac"
 }

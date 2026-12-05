@@ -56,24 +56,25 @@
       "cost": 1
     },
     "stress": {
-      "name": "three-asset-persistence",
-      "normal_end_usd": 75162.18931144332,
-      "stress_end_usd": 14000.572444980859,
-      "receipt": "receipts/three-asset-persistence_B1.json",
-      "stress_receipt": "receipts/three-asset-persistence_B2.json",
-      "qualification": "Best stress endpoint through CP33. Both cost arms fail sampled and regime Monte Carlo."
+      "name": "xau-matured-edge",
+      "normal_end_usd": 101965.44479161908,
+      "stress_end_usd": 14111.301102371704,
+      "receipt": "receipts/xau-matured-edge_B1.json",
+      "stress_receipt": "receipts/xau-matured-edge_B2.json",
+      "qualification": "Highest stress endpoint through CP34; both sampled and regime MC still fail."
     },
     "early_growth_stress": {
-      "name": "three-asset-persistence",
-      "end_2018": 14001.723368429792
+      "name": "xau-matured-edge",
+      "end_2018": 14112.323947378747,
+      "receipt": "receipts/xau-matured-edge_B2.json"
     },
     "paired_research_control": {
-      "name": "three-asset-persistence",
-      "normal_end_usd": 75162.18931144332,
-      "stress_end_usd": 14000.572444980859,
-      "receipt": "receipts/three-asset-persistence_B1.json",
-      "stress_receipt": "receipts/three-asset-persistence_B2.json",
-      "qualification": "Best stress endpoint through CP33. Both cost arms fail sampled and regime Monte Carlo."
+      "name": "xau-matured-edge",
+      "normal_end_usd": 101965.44479161908,
+      "stress_end_usd": 14111.301102371704,
+      "receipt": "receipts/xau-matured-edge_B1.json",
+      "stress_receipt": "receipts/xau-matured-edge_B2.json",
+      "qualification": "Highest stress endpoint through CP34; both sampled and regime MC still fail."
     }
   },
   "static08_reference": {

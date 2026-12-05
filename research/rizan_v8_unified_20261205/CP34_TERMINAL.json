@@ -1,0 +1,61 @@
+{
+  "status": "NATIVE_TERMINAL",
+  "source_checkpoint": "dbe7e757d411dd008a39476c3fca4766bed247ac",
+  "arm": "xau-matured-edge",
+  "control": "CP31 persistence",
+  "decision": "Improve both cost endpoints and restore a positive net XAU contribution in both. Do not promote: both Monte Carlo methods exceed 60%, and both paths experience effectively persistent minimum-lot freezes near the existing 45% drawdown limits.",
+  "rows": [
+    {
+      "receipt": "receipts/xau-matured-edge_B1.json",
+      "cost": 1,
+      "end_2018": 101967.9929736517,
+      "ending_balance": 101965.44479161908,
+      "sampled_equity_worst_p95": 62.0099827542111,
+      "daily_regime_worst_p95": 60.87326434881204,
+      "last_order_exit": "2019-12-03T07:23:06Z",
+      "headroom_at_end": 3.394621893123258,
+      "asset_orders": {
+        "XAUUSD": {
+          "orders": 1097,
+          "net_pnl": 10401.487973719844
+        },
+        "EURUSD": {
+          "orders": 1087,
+          "net_pnl": 91447.65349993132
+        },
+        "BTCUSD": {
+          "orders": 8,
+          "net_pnl": 16.303317966920556
+        }
+      },
+      "xau_restored": 441,
+      "xau_declined": 944
+    },
+    {
+      "receipt": "receipts/xau-matured-edge_B2.json",
+      "cost": 2,
+      "end_2018": 14112.323947378747,
+      "ending_balance": 14111.301102371704,
+      "sampled_equity_worst_p95": 62.018800144016915,
+      "daily_regime_worst_p95": 61.52996684418901,
+      "last_order_exit": "2019-12-03T07:23:05Z",
+      "headroom_at_end": 4.2874471048489795,
+      "asset_orders": {
+        "XAUUSD": {
+          "orders": 932,
+          "net_pnl": 471.62494737444354
+        },
+        "EURUSD": {
+          "orders": 844,
+          "net_pnl": 13522.234500004271
+        },
+        "BTCUSD": {
+          "orders": 9,
+          "net_pnl": 17.441654992893714
+        }
+      },
+      "xau_restored": 441,
+      "xau_declined": 947
+    }
+  ]
+}
