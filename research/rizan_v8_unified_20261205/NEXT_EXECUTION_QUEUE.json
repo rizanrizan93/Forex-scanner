@@ -1,63 +1,29 @@
 {
   "queue": [
     {
-      "order": 0,
-      "candidate": "CP31 robust losing-family persistence",
-      "status": "COMPUTING",
-      "dependency": "Use CP27 controls and unchanged portfolio risk."
-    },
-    {
-      "order": 0,
-      "candidate": "CP29 controlled upward risk and CP30 native EUR basket",
-      "status": "TERMINAL_CP29_CP30",
-      "dependency": "CP27 best paired V8 balance, MC failed. CP28 geometry proxy rejected."
-    },
-    {
-      "order": 0,
-      "candidate": "CP27 causal risk-only selection and CP28 geometry screening",
-      "status": "TERMINAL_CP27_AND_CP28",
-      "dependency": "Native prior controls and canonical hashes verified."
-    },
-    {
-      "order": 0,
-      "candidate": "CP25 projected portfolio headroom",
-      "status": "TERMINAL",
-      "dependency": "CP23/24 documented flat freeze before BTC data coverage."
-    },
-    {
       "order": 1,
-      "candidate": "CP23 paired XAU basket fixed",
-      "status": "TERMINAL",
-      "dependency": "Canonical hashes pass; native portfolio and seed ownership tests pass."
+      "candidate": "CP32 native STATIC08 and FAST10 growth financing",
+      "status": "NATIVE_EXECUTION",
+      "dependency": "Use CP31 as paired control."
     },
     {
       "order": 2,
-      "candidate": "CP23 paired XAU basket concurrent",
-      "status": "TERMINAL",
-      "dependency": "Existing account limits and label-scoped ownership."
+      "candidate": "Causal recovery of productive V4 XAU/BTC signal families",
+      "status": "PENDING",
+      "dependency": "CP32 attribution determines whether sizing alone recovers edge."
     },
     {
       "order": 3,
-      "candidate": "Add native BTC intents and EUR adapter",
-      "status": "BTC_NATIVE_FILLED_CP25_CP26_EUR_GROWTH_ADAPTER_PENDING",
-      "dependency": "Review CP23 growth and paired risk evidence. Preserve BTC market-hours and sizing lifecycle."
-    },
-    {
-      "order": 4,
-      "candidate": "Qualify STATIC08 and FAST10 growth recipes alongside UNCAPPED40",
+      "candidate": "Independent validation and broker capacity",
       "status": "PENDING",
-      "dependency": "Extract policies from pinned source without historical admission or eligibility by equity milestone."
-    },
-    {
-      "order": 5,
-      "candidate": "Independent comprehensive validation",
-      "status": "PENDING",
-      "dependency": "A risk-qualified unified candidate; independent market data and broker execution capacity."
+      "dependency": "Risk-qualified unified candidate and independent/broker data."
     }
   ],
   "avoid_repeating": [
     "CP22 hard confidence veto without a different hypothesis",
     "CP21 minimum-volume variants without addressing demonstrated wallet growth bottleneck",
-    "Existing CP20/CP22 native terminals"
+    "Existing CP20/CP22 native terminals",
+    "Archived CP41 source-only case never activated growth",
+    "CP31 paired native replay already terminal"
   ]
 }

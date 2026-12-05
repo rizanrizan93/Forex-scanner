@@ -287,5 +287,10 @@
     "status": "NATIVE_TESTED_REJECTED_FOR_CHAMPION",
     "prereg": "CP30_EUR_PREREG.json",
     "terminal": "CP29_CP30_TERMINAL.json"
+  },
+  "cp32_native_recipes": {
+    "source": "Pinned CP33DynamicSymbol.cs and CP39Policy.cs from CP56; actual control references in CP32_COMPARATIVE_AUDIT.json",
+    "priority": "Explicit research arms. CP31 source, no equity milestone or handoff.",
+    "prereg": "CP32_GROWTH_RECIPES_PREREG.json"
   }
 }

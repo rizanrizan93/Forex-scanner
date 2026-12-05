@@ -36,12 +36,12 @@
   "fully_validated": null,
   "v8_controls": {
     "growth": {
-      "name": "three-asset-sizing",
-      "normal_end_usd": 74612.27952387548,
-      "stress_end_usd": 7325.9937449785575,
-      "receipt": "receipts/three-asset-sizing_B1.json",
-      "stress_receipt": "receipts/three-asset-sizing_B2.json",
-      "qualification": "Best verified unified V8 growth in this research branch at CP27. Both sampled-equity MC gates failed. No promotion."
+      "name": "three-asset-persistence",
+      "normal_end_usd": 75162.18931144332,
+      "stress_end_usd": 14000.572444980859,
+      "receipt": "receipts/three-asset-persistence_B1.json",
+      "stress_receipt": "receipts/three-asset-persistence_B2.json",
+      "qualification": "Best verified unified branch on both cost endpoints before CP32. Both cost regimes fail sampled-equity and daily-regime MC."
     },
     "numerical_risk": {
       "name": "SOURCE15 configuration",
@@ -53,7 +53,19 @@
       "name": "three-asset-sizing",
       "end_2018_normal": 83811.15141839701,
       "end_2018_stress": 7328.439868427561,
-      "qualification": "Best cost-1 early growth on branch at CP27. Historical CP18D retains higher cost-2 2018 diagnostic."
+      "qualification": "Best cost-1 early growth through CP31. CP31 stress 2018 is higher."
+    },
+    "stress": {
+      "name": "three-asset-persistence",
+      "normal_end_usd": 75162.18931144332,
+      "stress_end_usd": 14000.572444980859,
+      "receipt": "receipts/three-asset-persistence_B1.json",
+      "stress_receipt": "receipts/three-asset-persistence_B2.json",
+      "qualification": "Best verified unified branch on both cost endpoints before CP32. Both cost regimes fail sampled-equity and daily-regime MC."
+    },
+    "early_growth_stress": {
+      "name": "three-asset-persistence",
+      "end_2018": 14001.723368429792
     }
   },
   "static08_reference": {

@@ -1,0 +1,403 @@
+{
+  "classification": "Exact archived native controls and new unified native receipts. Descriptive attribution; grouped scope and realized wealth path differ.",
+  "v4_audit": {
+    "pinned": "46c0a465414748ca221b7886e19253bac311bfc0",
+    "balance": [
+      2889121804.3127027,
+      2441364966.2162995
+    ],
+    "orders": [
+      492013,
+      415178
+    ],
+    "baskets": [
+      2846,
+      2833
+    ],
+    "margin_pct": [
+      48.73842030538444,
+      49.5491016400921
+    ],
+    "common_mc_worst_p95": [
+      68.53403097036771,
+      75.58294597191882
+    ],
+    "stress_pnl": {
+      "XAUUSD": 2295556995.995823,
+      "EURUSD": 20106643.895775035,
+      "BTCUSD": 125701226.32407439
+    },
+    "stress_end_2018": 871796.8000003407
+  },
+  "uncapped40": {
+    "pinned": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+    "results": [
+      {
+        "cost": 1,
+        "balance": 804627299.3579174,
+        "dd": 31.63927491814695,
+        "margin": 49.01065995890148,
+        "pf": 1.8179169525127918,
+        "baskets": 2844,
+        "frequency": 15.888268156424582,
+        "growth_frequency_2020_onward": 12.08433734939759,
+        "requests": 146135,
+        "fills": 145996,
+        "max_positions": 1151,
+        "symbol_peaks": {
+          "XAUUSD": 942,
+          "EURUSD": 1048,
+          "BTCUSD": 128
+        },
+        "gross_notional": 7223138663.267372,
+        "ledger_residual": 0.0004315376281738281,
+        "mc_p95": [
+          50.86722932423693,
+          46.97097405627581,
+          44.47340257194935,
+          42.16942420985424
+        ],
+        "breach60": [
+          19,
+          8,
+          4,
+          0
+        ],
+        "raw_sha256": "e0965272e6274c5cdd8063a323cda5f26ca2de0349116ae0bc66b8adee596aca",
+        "symbol_net_pnl": {
+          "XAUUSD": 641200897.3568559,
+          "EURUSD": 20048424.043090355,
+          "BTCUSD": 143377877.9575691
+        }
+      },
+      {
+        "cost": 2,
+        "balance": 292860841.6488881,
+        "dd": 35.57996389017945,
+        "margin": 49.621448610433724,
+        "pf": 1.7822888149094023,
+        "baskets": 2814,
+        "frequency": 15.720670391061452,
+        "growth_frequency_2020_onward": 12.108433734939759,
+        "requests": 68369,
+        "fills": 68215,
+        "max_positions": 1097,
+        "symbol_peaks": {
+          "XAUUSD": 492,
+          "EURUSD": 1060,
+          "BTCUSD": 105
+        },
+        "gross_notional": 3639703922.261053,
+        "ledger_residual": -0.00014859437942504883,
+        "mc_p95": [
+          55.72240045927755,
+          54.45727458944587,
+          51.147826115953976,
+          48.482293799198814
+        ],
+        "breach60": [
+          81,
+          64,
+          26,
+          5
+        ],
+        "raw_sha256": "33cb20933c55a22e6a5bd94a6ee455369e56081f8bbba5c2d6719b26b12f8bff",
+        "symbol_net_pnl": {
+          "XAUUSD": 224692483.9784488,
+          "EURUSD": 9033658.540268673,
+          "BTCUSD": 59134599.13032439
+        }
+      }
+    ],
+    "early_seed_parity": {
+      "classification": "archived capped control, not a physical lookahead prefix",
+      "cutoff": "2019-06-20T07:15:00Z",
+      "B1": {
+        "orders": 1757,
+        "equity_marks": 6247,
+        "exact": true,
+        "handoff_balance": 1077103.8989998214
+      },
+      "B2": {
+        "orders": 1725,
+        "equity_marks": 6169,
+        "exact": true,
+        "handoff_balance": 534732.291000322
+      }
+    }
+  },
+  "static08": {
+    "pinned": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+    "B1": {
+      "balance": 1729243897.4872763,
+      "baseline": 804627299.3579174,
+      "uplift_pct": 114.91240713149944,
+      "dd": 34.629118214181595,
+      "mc_worst": 55.97757893254456,
+      "margin": 49.01065995890148,
+      "baskets": 2831,
+      "overall_frequency": 15.815642458100559,
+      "growth_baskets": 992,
+      "growth_frequency": 11.951807228915662,
+      "fills": 315257,
+      "max_positions": 1911,
+      "max_gross_notional": 14679471403.989475,
+      "ledger_residual": -0.0005543231964111328,
+      "receipt_sha256": "33e0d5136244c6042a16ca43d178be822839c4eaa4ae1899429cb6b2dffe70ea",
+      "audit_sha256": "0afebed9a335ef8a9c1faf3a970e146309fa662366e73cb2db34ae5b384efe2f",
+      "seed_prefix": {
+        "OrderLedger": 1757,
+        "EquityCurve": 6247,
+        "Ledger": 1757,
+        "exact": true
+      },
+      "seed_audit_exact": true,
+      "handoff_exact": true,
+      "handoff_balance": 1077103.8989998214,
+      "mc": {
+        "12": [
+          55.97757893254456,
+          77
+        ],
+        "24": [
+          52.93053701453939,
+          41
+        ],
+        "48": [
+          50.70189268556052,
+          19
+        ],
+        "96": [
+          48.03294473870534,
+          6
+        ]
+      },
+      "gates": {
+        "dd": true,
+        "mc": true,
+        "margin": true,
+        "overall_frequency": true,
+        "growth_frequency": false,
+        "target_3b": false
+      }
+    },
+    "B2": {
+      "balance": 952783682.1639642,
+      "baseline": 292860841.6488881,
+      "uplift_pct": 225.3366605106803,
+      "dd": 39.76581907208655,
+      "mc_worst": 61.64539482644534,
+      "margin": 48.648013416673415,
+      "baskets": 2790,
+      "overall_frequency": 15.58659217877095,
+      "growth_baskets": 984,
+      "growth_frequency": 11.855421686746988,
+      "fills": 182074,
+      "max_positions": 1769,
+      "max_gross_notional": 14116784355.34104,
+      "ledger_residual": -0.001201033592224121,
+      "receipt_sha256": "a74edc2b50a7b8a45592c758dcba2d69dc3ee855045e842c6d9d0c9ec70e62b2",
+      "audit_sha256": "f17adfc074784bab544efaccb999d62d2109377e2ca88e265bbf37e526e3b3ec",
+      "seed_prefix": {
+        "OrderLedger": 1725,
+        "EquityCurve": 6169,
+        "Ledger": 1725,
+        "exact": true
+      },
+      "seed_audit_exact": true,
+      "handoff_exact": true,
+      "handoff_balance": 534732.291000322,
+      "mc": {
+        "12": [
+          61.64539482644534,
+          281
+        ],
+        "24": [
+          59.65402084535325,
+          189
+        ],
+        "48": [
+          57.48500463896094,
+          105
+        ],
+        "96": [
+          55.335571625507676,
+          78
+        ]
+      },
+      "gates": {
+        "dd": true,
+        "mc": false,
+        "margin": true,
+        "overall_frequency": true,
+        "growth_frequency": false,
+        "target_3b": false
+      }
+    }
+  },
+  "cp27": [
+    {
+      "cost": 1,
+      "end_usd": 74612.27952387548,
+      "end_2018": 83811.15141839701,
+      "baskets": 3566,
+      "orders": 4499,
+      "margin_pct": 37.19366970515988,
+      "denial_counts": {
+        "BELOW_BROKER_MINIMUM": 1306,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 4,
+        "RISK_OR_MARGIN_BUDGET": 24,
+        "GROWTH_ENVELOPE_CHANGED": 27,
+        "POST_FILL_STRESS": 2,
+        "UNIFIED_FREEZE_HEADROOM": 1227
+      },
+      "diagnostics": {
+        "maximum_simultaneous_positions": 14,
+        "maximum_simultaneous_symbols": 3,
+        "maximum_gross_entry_notional_usd": 3517704.8900000006,
+        "peak_equity": 135650.97197366678,
+        "peak_equity_utc": "2016-03-31T15:35:40Z",
+        "drawdown_trough_utc": "2024-02-22T07:03:39Z",
+        "unrecovered_at_end": true,
+        "last_order_exit": "2024-02-22T07:03:39Z",
+        "asset_orders": {
+          "XAUUSD": {
+            "orders": 2596,
+            "net_pnl": -12576.859971014004
+          },
+          "EURUSD": {
+            "orders": 1850,
+            "net_pnl": 64909.798999927865
+          },
+          "BTCUSD": {
+            "orders": 53,
+            "net_pnl": 22179.340494958225
+          }
+        }
+      }
+    },
+    {
+      "cost": 2,
+      "end_usd": 7325.9937449785575,
+      "end_2018": 7328.439868427561,
+      "baskets": 1949,
+      "orders": 2324,
+      "margin_pct": 25.090234309123563,
+      "denial_counts": {
+        "BELOW_BROKER_MINIMUM": 2047,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 6,
+        "RISK_OR_MARGIN_BUDGET": 21,
+        "GROWTH_ENVELOPE_CHANGED": 10,
+        "UNIFIED_FREEZE_HEADROOM": 2610
+      },
+      "diagnostics": {
+        "maximum_simultaneous_positions": 11,
+        "maximum_simultaneous_symbols": 2,
+        "maximum_gross_entry_notional_usd": 475651.19500000007,
+        "peak_equity": 13312.103552635992,
+        "peak_equity_utc": "2016-03-31T15:35:40Z",
+        "drawdown_trough_utc": "2019-09-23T09:48:20Z",
+        "unrecovered_at_end": true,
+        "last_order_exit": "2019-12-03T07:23:05Z",
+        "asset_orders": {
+          "XAUUSD": {
+            "orders": 1297,
+            "net_pnl": -358.478831575005
+          },
+          "EURUSD": {
+            "orders": 1019,
+            "net_pnl": 7568.4665000026
+          },
+          "BTCUSD": {
+            "orders": 8,
+            "net_pnl": 16.006076550989373
+          }
+        }
+      }
+    }
+  ],
+  "cp31": [
+    {
+      "arm": "three-asset-persistence",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 75162.18931144332,
+      "receipt": "receipts/three-asset-persistence_B1.json",
+      "raw_receipt_sha256": "ea7d2cbaf1d0fa9222cee5da178687bd8a164020eff1d47d546985df79ada897",
+      "runtime_sha256": "d80b60b2d00ba8fa1462399c996fb9b13efc61f84fb1aff9c3ed063f9236ec6b",
+      "profile_sha256": "16e35bf24e27dc54ff6c1fc4722f42284e02ea8897a1a71ab5cae73df4f2cd34",
+      "year2018": 78629.77653681737,
+      "dd": 44.996968613814445,
+      "mc": 65.27191162689553,
+      "regime_mc": 65.42264319963292,
+      "margin": 37.2259682281832,
+      "baskets": 3659,
+      "pnl_by_symbol": {
+        "XAUUSD": {
+          "orders": 2703,
+          "net_pnl": -4735.993649958355
+        },
+        "EURUSD": {
+          "orders": 1847,
+          "net_pnl": 47494.5774999206
+        },
+        "BTCUSD": {
+          "orders": 79,
+          "net_pnl": 32303.60546148196
+        }
+      }
+    },
+    {
+      "arm": "three-asset-persistence",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 14000.572444980859,
+      "receipt": "receipts/three-asset-persistence_B2.json",
+      "raw_receipt_sha256": "637029b2d1b2c0479df17f4f8db9611fd31bf8005984c40d8f317e955b87cc54",
+      "runtime_sha256": "d80b60b2d00ba8fa1462399c996fb9b13efc61f84fb1aff9c3ed063f9236ec6b",
+      "profile_sha256": "16e35bf24e27dc54ff6c1fc4722f42284e02ea8897a1a71ab5cae73df4f2cd34",
+      "year2018": 14001.723368429792,
+      "dd": 44.98420465198586,
+      "mc": 61.000921395390606,
+      "regime_mc": 61.054172124946895,
+      "margin": 31.455963052797557,
+      "baskets": 1499,
+      "pnl_by_symbol": {
+        "XAUUSD": {
+          "orders": 987,
+          "net_pnl": -1333.1441315734269
+        },
+        "EURUSD": {
+          "orders": 787,
+          "net_pnl": 15217.71050000326
+        },
+        "BTCUSD": {
+          "orders": 8,
+          "net_pnl": 16.006076550989373
+        }
+      }
+    }
+  ],
+  "cp41_no_activation": {
+    "all_exit0": true,
+    "full_native_terminals": 6,
+    "distinct_economic_outcomes": 2,
+    "mc_paths_newly_executed": 32000,
+    "duplicate_series_not_counted": true,
+    "all_economic_records_exact_by_cost": true,
+    "STATIC08_FAST10_raw_byte_identical": true,
+    "UNCAPPED40_different_raw_key": "ResearchAdmissionAudit.EntryMarginFraction 1 vs 0.40; no financial divergence",
+    "growth_baskets": 0,
+    "growth_preflight_calls": 0,
+    "no_handoff": true,
+    "errors": 0,
+    "additional_deposits": 0
+  },
+  "observations": [
+    "Exact seed prefix between STATIC08 and UNCAPPED40 demonstrates that changing growth geometry/capacity after activation increased historical wealth independently of different bootstrap trades. Archived seed eligibility itself has retrospective qualifications.",
+    "CP27 normal exceeds observed archived basket frequency, yet order width is dramatically lower and XAU net P&L has opposite sign. Restoring basket count alone is an insufficient growth objective.",
+    "CP27 and CP31 use the same causal XAU regime restriction, exclude unqualified historical directional masks and avoid incumbent handoffs. Ordering and opportunity displacement can contribute; aggregate P&L does not identify their isolated effect.",
+    "Unified high-water headroom and minimum-volume rejections dominated the late flat wallet. Current finding is a measurable execution constraint, not proof that the underlying high-growth contracts have no prospective edge.",
+    "Archived CP41 did not activate growth at either cost, so it does not discriminate between the growth recipes. CP32 uses an actually active basket portfolio."
+  ]
+}

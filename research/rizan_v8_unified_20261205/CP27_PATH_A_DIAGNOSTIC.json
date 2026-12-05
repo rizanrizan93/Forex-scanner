@@ -1,0 +1,50 @@
+{
+  "scope": "One alternative native deterministic intraminute path, 1x costs. No MC qualification or paired leaderboard entry.",
+  "exit": 0,
+  "raw_sha256": "9dbf72e4ff489dd485b4d05ff3fe707779a59997010034493c2b280b3a42880c",
+  "balance": 57204.50565907192,
+  "dd": 44.99627268321129,
+  "margin": 36.97979827004566,
+  "baskets": 3014,
+  "actual_cutoff": "2026-11-13T03:00:00Z",
+  "run": {
+    "arm": "three-asset-sizing",
+    "cost": 1,
+    "variant": "canonical",
+    "runtime_sha256": "1d592d03f91c594cef525aa04739db920e27e406fc0331931bc9763a440ba178",
+    "runtime_inputs": {
+      "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+      "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+      "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    },
+    "profile_sha256": "d074ae6ffdf37623ddf618f4eff00a7c659f88abddc1aa1203beb87ac68676e1",
+    "inputs": {
+      "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+      "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+      "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    },
+    "source15": {
+      "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+      "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+    },
+    "control_variables": {
+      "RESEARCH_CONFIGS": "/workspace/scratch/ef1b5adc6b91/rizan-cp23-work/path-a/cp27/profile.json",
+      "RESEARCH_PATH": "A",
+      "RESEARCH_COST": "1",
+      "RESEARCH_BTC_H4_COMPRESS32": "1",
+      "RESEARCH_XAU_H2_COMPRESS32": "1",
+      "RESEARCH_XAU_H4_SWEEP16": "1",
+      "RESEARCH_XAU_H4_TREND24": "1",
+      "RESEARCH_SHADOW_ROUTER": "1",
+      "RESEARCH_V3_SHADOW_AUDIT": "0",
+      "RESEARCH_V5_FILL_GATE": "1",
+      "RESEARCH_V5_SEED_SIZING": "1",
+      "RESEARCH_V5_SEED_CAP": "0.06",
+      "RESEARCH_V5_GROWTH_ENVELOPE": "1",
+      "RESEARCH_V5_GROWTH_PROFILE": "UNCAPPED40",
+      "RESEARCH_CP51_HYPER": "1",
+      "RESEARCH_CP52_MODE": "MARGIN_ONLY",
+      "RESEARCH_V8_UNIFIED": "three-asset-sizing"
+    }
+  }
+}

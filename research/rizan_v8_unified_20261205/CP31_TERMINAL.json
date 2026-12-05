@@ -1,0 +1,69 @@
+{
+  "source_checkpoint": "4fc7d105164a147fc0451731d2a5fb4147d933fd",
+  "status": "UNIFIED_GROWTH_AND_STRESS_CHAMPION_RISK_FAIL",
+  "existing_replays_recovered": 2,
+  "new_replays_for_cp31": 0,
+  "new_mc_paths_per_method": 32000,
+  "rows": [
+    {
+      "arm": "three-asset-persistence",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 75162.18931144332,
+      "receipt": "receipts/three-asset-persistence_B1.json",
+      "raw_receipt_sha256": "ea7d2cbaf1d0fa9222cee5da178687bd8a164020eff1d47d546985df79ada897",
+      "runtime_sha256": "d80b60b2d00ba8fa1462399c996fb9b13efc61f84fb1aff9c3ed063f9236ec6b",
+      "profile_sha256": "16e35bf24e27dc54ff6c1fc4722f42284e02ea8897a1a71ab5cae73df4f2cd34",
+      "year2018": 78629.77653681737,
+      "dd": 44.996968613814445,
+      "mc": 65.27191162689553,
+      "regime_mc": 65.42264319963292,
+      "margin": 37.2259682281832,
+      "baskets": 3659,
+      "pnl_by_symbol": {
+        "XAUUSD": {
+          "orders": 2703,
+          "net_pnl": -4735.993649958355
+        },
+        "EURUSD": {
+          "orders": 1847,
+          "net_pnl": 47494.5774999206
+        },
+        "BTCUSD": {
+          "orders": 79,
+          "net_pnl": 32303.60546148196
+        }
+      }
+    },
+    {
+      "arm": "three-asset-persistence",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 14000.572444980859,
+      "receipt": "receipts/three-asset-persistence_B2.json",
+      "raw_receipt_sha256": "637029b2d1b2c0479df17f4f8db9611fd31bf8005984c40d8f317e955b87cc54",
+      "runtime_sha256": "d80b60b2d00ba8fa1462399c996fb9b13efc61f84fb1aff9c3ed063f9236ec6b",
+      "profile_sha256": "16e35bf24e27dc54ff6c1fc4722f42284e02ea8897a1a71ab5cae73df4f2cd34",
+      "year2018": 14001.723368429792,
+      "dd": 44.98420465198586,
+      "mc": 61.000921395390606,
+      "regime_mc": 61.054172124946895,
+      "margin": 31.455963052797557,
+      "baskets": 1499,
+      "pnl_by_symbol": {
+        "XAUUSD": {
+          "orders": 987,
+          "net_pnl": -1333.1441315734269
+        },
+        "EURUSD": {
+          "orders": 787,
+          "net_pnl": 15217.71050000326
+        },
+        "BTCUSD": {
+          "orders": 8,
+          "net_pnl": 16.006076550989373
+        }
+      }
+    }
+  ]
+}

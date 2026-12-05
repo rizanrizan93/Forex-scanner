@@ -45,3 +45,9 @@ CP26 adds `three-asset-regime` using the existing completed-day market kernel. C
 Use `three-asset-compound` for the bounded upward sizing trial and `three-asset-eur` for the F0245 adapter ablation. Both compare with `three-asset-sizing` using the same market and tape hashes. Use separate cache parents for any physical prefix or perturbed market run.
 
 CP31 uses `three-asset-persistence` and compares with CP27 on path B at both cost levels. Use `--path A` with `three-asset-sizing` for the legacy deterministic alternate intraminute path. Keep its receipt out of the paired path B leaderboard.
+
+## CP31 recovery and CP32 native recipes
+
+CP31's two original raw replays were recovered as terminal. The JSON receipts were regenerated with the pinned sampled-equity and daily-regime bootstrap seeds. Do not rerun those native replays to reconstruct the leaderboard. Use `growth-static08` and `growth-fast10` for paired CP32 runs on path B and compare with the CP31 receipts. These use the original CP33/CP39 formula kernels with unified CP31 activation and shared portfolio risk.
+
+The independently hashed input archive `RIZAN_V8_CANONICAL_CACHE_CP31.zip` contains canonical feeds, SOURCE15 tapes, native tape cache, two compiled runtime snapshots and their manifests. Its SHA-256 and recovery routes are in the resume file. Check the archive hash, then the entry hashes, before use. Put the two verified native caches beside the new run directories, never with different input hashes or a perturbed replay. Use the previous private original input bundle or the versioned recovery script if the workspace cache is absent.

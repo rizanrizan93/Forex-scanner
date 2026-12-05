@@ -53,7 +53,25 @@ def apply(tree):
     rewrite(native / "V5ReplayGate.cs", [
         (" readonly OrderAuthority authority;", """ readonly OrderAuthority authority;
  readonly bool unifiedHeadroom = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
-     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence";"""),
+     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence" or "growth-static08" or "growth-fast10";"""),
+        (" readonly string cp33DynamicFactor;", """ readonly string cp33DynamicFactor;
+ readonly string? unifiedRecipe=Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") switch{
+   "growth-static08"=>"STATIC08",
+   "growth-fast10"=>"STATIC08_FAST10",
+   _=>null
+ };
+ double GrowthMargin(double equity)=>unifiedRecipe!=null?.40:CP52Margin&&equity>=1000?.44:.50;"""),
+        ("  adaptiveCapCalls++;", """  if(unifiedRecipe!=null)
+   cap=CP33DynamicSymbol.Cap(unifiedRecipe,authority.RiskState,equity);
+  adaptiveCapCalls++;"""),
+        ('cp33DynamicFactor=="CONTROL"&&!CP52Cap?growthConfig:','cp33DynamicFactor=="CONTROL"&&!CP52Cap&&unifiedRecipe==null?growthConfig:'),
+        ('  if(CP52Margin&&v.Account.Equity>=1000)effective=effective with{MarginCap=Math.Min(effective.MarginCap,.44)};',
+         '  effective=effective with{MarginCap=Math.Min(effective.MarginCap,GrowthMargin(v.Account.Equity))};'),
+        ('if(growth&&(CP33EExposure.IsNew(cp33DynamicFactor)||(CP52Cap&&a.Equity>=1000)))',
+         'if(growth&&(unifiedRecipe!=null||CP33EExposure.IsNew(cp33DynamicFactor)||(CP52Cap&&a.Equity>=1000)))'),
+        ('postCapital*(growth&&CP52Margin&&a.Equity>=1000?.44:.5)',
+         'postCapital*(growth?GrowthMargin(a.Equity):.5)'),
+        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,adaptiveCapCalls'),
         ("  return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput",
          """  if(unifiedHeadroom)
     desired=UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,

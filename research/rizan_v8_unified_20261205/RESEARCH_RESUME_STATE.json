@@ -3,7 +3,7 @@
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint_commit": null,
-  "last_financial_checkpoint": "CP29_CP30_TERMINAL.json",
+  "last_financial_checkpoint": "CP31_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -14,7 +14,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP31_PERSISTENCE_PREREG.json",
+    "current_batch": "CP32_GROWTH_RECIPES_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json"
   },
@@ -45,7 +45,8 @@
       "CP27": "1d592d03f91c594cef525aa04739db920e27e406fc0331931bc9763a440ba178",
       "CP29": "06e258bf69ec3fa569b576db6122e3794c9145990602434974311d7d2979cd73",
       "CP30": "83d55f2483174d60f1c3ff7b6f2d6e694dc63873fedf20b85b06729f60c61b5b",
-      "CP31": "d80b60b2d00ba8fa1462399c996fb9b13efc61f84fb1aff9c3ed063f9236ec6b"
+      "CP31": "d80b60b2d00ba8fa1462399c996fb9b13efc61f84fb1aff9c3ed063f9236ec6b",
+      "CP32": "0870ce77e4d0cc4888ce09a712a95b293606b2f8007a1c43a9d47c61e0392883"
     }
   },
   "cache_manifest": {
@@ -55,6 +56,13 @@
     "native_tapes": {
       "fresh_xau_tape.json": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
       "fresh_eur_tape.json": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7"
+    },
+    "canonical_replay_cache": {
+      "name": "RIZAN_V8_CANONICAL_CACHE_CP31.zip",
+      "bytes": 172133261,
+      "sha256": "93ec27eea55bc514b7710d403d5bb0a35ddae96c85274e1a4fe3d05b7c6ef17b",
+      "storage": "Workspace and user-downloadable archive, no durability guarantee in a different Work environment; remote private storage rejected due to account quota. No raw data published to the public repository.",
+      "fallback": "Use verified original input archive or restore_canonical_from_shock.py on an unaltered CP22/26 validation shock copy."
     }
   },
   "random_seeds": {
@@ -65,8 +73,8 @@
   "validation": {
     "completed": [
       "CP26_NATIVE_VALIDATION.json",
-      "CP27_NATIVE_VALIDATION.json"
-    ],
-    "active": "CP27 alternate native path A, no market-path MC qualification"
+      "CP27_NATIVE_VALIDATION.json",
+      "CP27_PATH_A_DIAGNOSTIC.json"
+    ]
   }
 }

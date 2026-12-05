@@ -1,0 +1,11 @@
+{
+  "hypothesis": "Apply only the contemporaneous native STATIC08 and FAST10 allocation formulas to executable unified basket intents. Earlier CP41 paired outcomes were economically identical because no growth basket or preflight was reached.",
+  "control": "CP31 three-asset-persistence, identical signals, costs, common wallet, growth recipes off",
+  "challengers": {
+    "growth-static08": "Use pinned CP33DynamicSymbol STATIC08 per-symbol cap 8%, growth entry margin maximum 40%.",
+    "growth-fast10": "Use pinned CP33DynamicSymbol/CP39Policy STATIC08_FAST10, which tapers 8% toward 4% from 10% to 20% observed drawdown. Growth entry margin maximum 40%."
+  },
+  "preserved_bounds": "Same native portfolio aggregate stressed-loss budget 10%, per-order authority, existing 45% freeze, high-water mark, CP25 headroom, maximum wallet margin 50%, no extra deposit or leverage change. A recipe spreads eligible native basket risk within the unchanged account ceiling. Other order lifecycle and liquidity rules remain active.",
+  "what_is_reused": "Pinned formulas from CP33DynamicSymbol and CP39Policy. Does not import historical seed admission, the isolated $1m diagnostic wallet, the full reference activation flag, archived macro masks or the irreversible handoff. CP39 recovered-order reserve applies to a different recovered BTC module and is outside this ablation.",
+  "decision": "Paired continuous native replay, accurate preflight and accepted child activity, 2018 and terminal attribution, both MC methods and exact ledger, positive paired material improvement before candidate retention."
+}
