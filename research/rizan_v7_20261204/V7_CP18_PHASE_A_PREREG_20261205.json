@@ -1,0 +1,11 @@
+{
+  "checkpoint": "CP18_PHASE_A_ONLY",
+  "status": "PREREGISTERED_BEFORE_NEW_OUTCOMES",
+  "parent": "3fed7e05ac6ca4c7ef67d674c57707c817eb04b2",
+  "objective": "Maximize 2012-2018 seed-only geometric growth under paired normal/stress risk gates. Do not extrapolate balance into 2026 as actual replay.",
+  "arms": [
+    "SOURCE15 original",
+    "SOURCE15_ADAPT CP17B"
+  ],
+  "design": "Use verified CP56 runtime and CP17 original flags with canonical full input feeds and explicit simulation EndYear=2018 / CLI 2012 2018; truncate seed tapes to strictly before 2019-01-01, SeedOnly=true, HandoffEquity=1e12. Full BTC feed retained to avoid prior empty BTC runtime failure. This is horizon-limited native diagnostic, not a physical price prefix or independent OOS. Verify actual cutoff, no post2018 trades, no growth, original pre-handoff ledger parity where possible. B2 first; B1 if budget allows. $100 continuous, 1:200, margin<=50, DD<60, MC P95<60. No frequency gate. No production changes."
+}
