@@ -519,6 +519,26 @@
       "raw_receipt_sha256": "0bb5c355125f221b434df2e8f0a91a07f1636001dd40078502ace5142e5021de",
       "runtime_sha256": "ef0b7f9cf835f94ccd4b48595e6f0b4748a517499c56af4df9ccf5e2bf980f4b",
       "profile_sha256": "39fff178ffe77d41897c31748d156f97e6fbef5f43684c93896c6755fe5e1d51"
+    },
+    {
+      "arm": "r8-qualified-rank",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/r8-qualified-rank_B1.json",
+      "end_usd": 78344.89945188818,
+      "raw_receipt_sha256": "318f11170056ad5318b3a53ca85dec8a290d4b5e65b3eaf3233d84bf18513b8c",
+      "runtime_sha256": "c061906e4f0f9d8df1d80612bb3a3558932d5125f88b323fc66883f8a1476df2",
+      "profile_sha256": "7f52e1b2c4c9301ddf31f26c0f3bfab171f720e2e25231dfa20267df1264f718"
+    },
+    {
+      "arm": "r8-qualified-rank",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/r8-qualified-rank_B2.json",
+      "end_usd": 9360.455668798739,
+      "raw_receipt_sha256": "bc3f6312a839dde9dea742d0dc4580324b9edf2828b541540940b0804fc8a418",
+      "runtime_sha256": "c061906e4f0f9d8df1d80612bb3a3558932d5125f88b323fc66883f8a1476df2",
+      "profile_sha256": "7f52e1b2c4c9301ddf31f26c0f3bfab171f720e2e25231dfa20267df1264f718"
     }
   ],
   "failed_attempts": [
@@ -551,7 +571,8 @@
       1,
       2
     ],
-    "status": "NATIVE_EXECUTION"
+    "status": "NATIVE_TERMINAL",
+    "terminal": "CP40_TERMINAL.json"
   },
   "proxy_screens": [
     {
@@ -568,7 +589,8 @@
     "CP34_TERMINAL.json",
     "CP35_TERMINAL.json",
     "CP36_CP38_TERMINALS.json",
-    "CP39_TERMINAL.json"
+    "CP39_TERMINAL.json",
+    "CP40_TERMINAL.json"
   ],
   "controller_path_pilots": [
     "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json"

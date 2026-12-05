@@ -77,3 +77,7 @@ Audit the four complete CP37 native path runs with `python audit_controller_path
 The paired fee arm follows the pinned CP56 `RESEARCH_COST` convention. The modeled bid/ask spreads still come from the canonical quote model: XAU uses its CSV spread, EUR a fixed modeled spread, and BTC a price-relative modeled spread. Do not equate the paired fee results with a run where the quote spread itself was widened.
 
 CP40 uses the same hashed R8 tape with `r8-qualified-rank`. It admits R8 only after the preregistered settled paired-cost requirement, and then uses the common CP38 proposal priority.
+
+CP38 has two completed native causal diagnostics at normal cost. Use a physically truncated `--variant prefix` run and a separate `--variant shock --shock-start 2016-01-01` run under the original CP38 DLL. Compare closed orders, cash and sampled equity strictly before the documented dates. The 2016 shock changes the ending balance while preserving its incoming financial history. Use `CP38_NATIVE_CAUSAL_VALIDATION.json` for exact counts and hashes.
+
+CP40 is terminal at both costs. Its source-pinned R8 tape generates positive direct R8 P&L inside both tested wallets, while the shared-wallet results regress against CP38. The receipt archive listed in the resume file includes manifest-verified raw replays and pilot metadata for the current research session.

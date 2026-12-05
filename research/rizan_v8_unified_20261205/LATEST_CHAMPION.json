@@ -61,7 +61,7 @@
       "stress_end_usd": 19313.631321973364,
       "receipt": "receipts/cross-module-rank_B1.json",
       "stress_receipt": "receipts/cross-module-rank_B2.json",
-      "qualification": "Highest V8 stress endpoint through CP35. Both MC measures fail; normal endpoint is below CP34."
+      "qualification": "Highest V8 stress endpoint through CP40. Both MC measures fail; normal endpoint is below CP34."
     },
     "early_growth_stress": {
       "name": "cross-module-rank",
@@ -91,5 +91,10 @@
     "commit": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
     "receipt": "research/rizan_v5_20261202/CP33C_FULL_STATIC08_MARGIN40_PAIRED_TERMINAL_20261203.json",
     "qualification": "Paired archived comparison, stress MC 61.6454%."
+  },
+  "last_challenger": {
+    "name": "r8-qualified-rank",
+    "terminal": "CP40_TERMINAL.json",
+    "status": "REJECTED"
   }
 }

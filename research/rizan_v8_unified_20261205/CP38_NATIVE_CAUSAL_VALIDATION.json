@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "CP38 normal modeled fee path B; future OHLC perturbation holds original SOURCE15 tape fixed. This is a causal diagnostic on the historical research data.",
+  "canonical_raw_sha256": "ca19f65ee8f5abf82b44cde9b416111514343ad18f2cfc28005b606e821544b9",
+  "canonical_ending_balance": 96234.06396338908,
+  "native_checks": {
+    "prefix": {
+      "result": "PASS",
+      "before_utc": "2020-12-30T00:00:00+00:00",
+      "identical_entries": {
+        "OrderLedger": 2521,
+        "CashLedger": 54306,
+        "EquityCurve": 8389
+      },
+      "native_raw_sha256": "1f00990e3fbcea44b1dcb7d3ddecc8fe7ed98ddca7758c430a9583c52e9abc40",
+      "input_sha256": {
+        "xau_2012_2026.csv": "78bacc6f6f076a9b51c6a8aea1399fb25e92de29433825c6fd981c8ab831d943",
+        "eur_2012_2026.csv": "795d1e7560dc82f28502eaac791c07cd081ede191e0b5aa61ac037334d20fd9d",
+        "BTCUSD_M1.csv": "7721c3ba7bf628ace7cb475bd34d33e7fe989a636922a1827cb4c11884678c84"
+      },
+      "runtime_sha256": "aa36fe6bb82a280bb8fe78039f4aa9c27a7b16b1ac3370a3dee7d0bfa31dd214",
+      "ending_balance": 96263.42873237871,
+      "actual_cutoff": "2020-12-31T21:59:00Z"
+    },
+    "shock": {
+      "result": "PASS",
+      "before_utc": "2015-12-30T00:00:00+00:00",
+      "identical_entries": {
+        "OrderLedger": 1156,
+        "CashLedger": 2173,
+        "EquityCurve": 3746
+      },
+      "native_raw_sha256": "37810292ed9632afae0d64739790f204b28eadc9ce13d8e52df95ada757884ed",
+      "input_sha256": {
+        "xau_2012_2026.csv": "6fbb631cc0f9372b31c9f940d4d4d609005827b89681f4832358e070e0b87980",
+        "eur_2012_2026.csv": "8e74a9f1b4a371a5e44180267b2b9ce1128371e14f73c06c7df72d9c9d914f06",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "runtime_sha256": "aa36fe6bb82a280bb8fe78039f4aa9c27a7b16b1ac3370a3dee7d0bfa31dd214",
+      "ending_balance": 74137.90162582627,
+      "actual_cutoff": "2026-11-13T03:00:00Z",
+      "shock_start": "2016-01-01",
+      "ending_balance_changed": true
+    }
+  }
+}

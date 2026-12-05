@@ -340,7 +340,8 @@
   },
   "cp40_r8_rank": {
     "id": "MATURED_R8_PRIORITY",
-    "status": "NATIVE_EXECUTION",
-    "prereg": "CP40_R8_QUALIFIED_PRIORITY_PREREG.json"
+    "status": "NATIVE_TESTED_PORTFOLIO_REGRESSION",
+    "prereg": "CP40_R8_QUALIFIED_PRIORITY_PREREG.json",
+    "terminal": "CP40_TERMINAL.json"
   }
 }

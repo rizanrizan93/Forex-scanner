@@ -2,21 +2,21 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "CP40 R8 with positive paired evidence and native competition",
-      "status": "NATIVE_EXECUTION",
-      "dependency": "Compare with CP38 through both costs and preserve R8 direct attribution."
+      "candidate": "Late-period opportunity displacement and contract breadth audit of V4, UNCAPPED40 and CP38",
+      "status": "READY",
+      "dependency": "Use saved ledgers and chronological evidence. Keep CP38 as the risk challenger and CP35 as the stress leader. Measure displaced native opportunities before adding another single module."
     },
     {
       "order": 2,
-      "candidate": "CP38 physical-prefix and active future perturbation",
-      "status": "NATIVE_EXECUTION",
-      "dependency": "Compare before the chosen cutoff and keep any terminal deviation visible."
+      "candidate": "Spread stress and larger native controller path ensemble",
+      "status": "PENDING",
+      "dependency": "Preregister path dimensions and widen quoted spread as an additional scenario. Pilot receipts must remain separate from P95 validation."
     },
     {
       "order": 3,
-      "candidate": "Independent prospective market and verified broker-capacity evidence",
+      "candidate": "Independent prospective and demonstrated broker capacity",
       "status": "BLOCKED_ON_INPUTS_AND_CANDIDATE",
-      "dependency": "Data outside the research history and independent FP Markets modeled or demo execution records."
+      "dependency": "An independent market holdout and verified FP Markets execution and capacity records."
     }
   ],
   "avoid_repeating": [
@@ -27,6 +27,7 @@
     "CP31 paired native replay already terminal",
     "CP32 fixed STATIC08 and FAST10 recipes with unchanged parameters",
     "CP33 isolated CP34B BTC router with unchanged LOW allocation/priority",
-    "Unqualified addition of R8 under CP39, which regressed paired wallet growth despite positive module P&L."
+    "Unqualified addition of R8 under CP39, which regressed paired wallet growth despite positive module P&L.",
+    "Adding R8 unchanged or adding only its positive paired-evidence gate. CP39 and CP40 both exhibit positive direct attribution and paired wallet regression."
   ]
 }

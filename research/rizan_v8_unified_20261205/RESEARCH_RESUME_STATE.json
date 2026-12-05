@@ -3,7 +3,7 @@
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint_commit": null,
-  "last_financial_checkpoint": "CP39_TERMINAL.json",
+  "last_financial_checkpoint": "CP40_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -14,9 +14,10 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP40_R8_QUALIFIED_PRIORITY_PREREG.json",
+    "current_batch": "CP40_TERMINAL.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
-    "prior_results": "EXPERIMENT_REGISTRY.json"
+    "prior_results": "EXPERIMENT_REGISTRY.json",
+    "last_batch_status": "NATIVE_TERMINAL"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -72,7 +73,14 @@
       "storage": "Workspace and user-downloadable archive, no durability guarantee in a different Work environment; remote private storage rejected due to account quota. No raw data published to the public repository.",
       "fallback": "Use verified original input archive or restore_canonical_from_shock.py on an unaltered CP22/26 validation shock copy."
     },
-    "r8_sweep": "Verified generated tape hash and prefix receipt in CP39_R8_SWEEP_SIGNAL_AUDIT.json. Regenerate through prepare_r8_sweep.py from canonical EUR and SOURCE15."
+    "r8_sweep": "Verified generated tape hash and prefix receipt in CP39_R8_SWEEP_SIGNAL_AUDIT.json. Regenerate through prepare_r8_sweep.py from canonical EUR and SOURCE15.",
+    "native_raw_receipt_archive": {
+      "name": "RIZAN_V8_CP31_CP40_NATIVE_RECEIPTS.zip",
+      "sha256": "944ad4a483a26739d661a3a9240207a2fe0d7590a314d15f4edf8b18bb7c275e",
+      "bytes": 25837720,
+      "members": 176,
+      "availability": "Downloadable while this research workspace is retained. Exact native runs and audited summaries are reproducible from the source pins and input hashes."
+    }
   },
   "random_seeds": {
     "sampled_equity": "20261205 + block + 1000 * cost; blocks 12/24/48/96",
@@ -89,14 +97,15 @@
       "CP27_NATIVE_VALIDATION.json",
       "CP27_PATH_A_DIAGNOSTIC.json",
       "CP34_NATIVE_CAUSAL_VALIDATION.json",
-      "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json"
+      "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json",
+      "CP38_NATIVE_CAUSAL_VALIDATION.json"
     ],
     "outstanding": [
-      "Walk-forward for the selected configuration.",
-      "Adequately sampled controller-in-loop market-path Monte Carlo. CP37 exercised a two-seed intraminute sensitivity pilot only.",
-      "Independent prospective data and FP Markets broker execution and capacity evidence.",
-      "Explicit joint quote-spread and fee stress, in addition to the pinned paired-cost convention."
+      "Walk-forward and independent prospective data. Historical native prefix tests do not qualify as independent validation.",
+      "Full controller-in-loop market-path risk validation. Four controller-in-loop sensitivity paths passed through native execution; only two per cost.",
+      "A joint wider quoted spread and fees scenario, in addition to the pinned paired-cost method.",
+      "FP Markets broker execution, real tick data and capacity evidence. No certified data or independent records were available in this research environment."
     ]
   },
-  "previous_verified_remote_checkpoint": "cf8664b532919feb213386885db6300ffeccd8de"
+  "previous_verified_remote_checkpoint": "3523f1ec8e09f880eaab78b5664c69cf4cad93ad"
 }
