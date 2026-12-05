@@ -53,7 +53,7 @@ def apply(tree):
     rewrite(native / "V5ReplayGate.cs", [
         (" readonly OrderAuthority authority;", """ readonly OrderAuthority authority;
  readonly bool unifiedHeadroom = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
-     is "fixed-headroom" or "three-asset-headroom";"""),
+     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing";"""),
         ("  return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput",
          """  if(unifiedHeadroom)
     desired=UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,
@@ -79,6 +79,13 @@ def apply(tree):
    var proposal=new OrderProposal"""),
         ("safeCapital*.5m:capital*.5m,1),growth);",
          "safeCapital*.5m:capital*.5m,1),growth||minimumRecovery);"),
+    ])
+    rewrite(native / "AdaptiveGrowthBrain.cs", [
+        (" static List<Market> MarketHistory(Data d){",
+         """ internal static (DateTime Available,int Regime)[] UnifiedMarketHistory(Data data) =>
+  MarketHistory(data).Select(row=>(row.Available,row.Regime)).ToArray();
+
+ static List<Market> MarketHistory(Data d){"""),
     ])
     rewrite(tree / "source/PortfolioHost.cs", [
         ("    internal bool NoForeignExposure() => !PendingOrders.Any() && Positions.All(p=>",

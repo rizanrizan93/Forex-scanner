@@ -1,0 +1,208 @@
+{
+  "status": "INCOMPLETE_RESEARCH_CONTINUES",
+  "build_predecessor": "bec658b0424e5c39a8cce0549ba47ce4a6ffe852",
+  "additional_full_replays": 6,
+  "sampled_equity_paths": 96000,
+  "daily_regime_paths": 96000,
+  "results": [
+    {
+      "arm": "fixed-headroom",
+      "cost": 1,
+      "ending_balance": 33029.936149983936,
+      "end_2018": 36013.455999986065,
+      "dd": 44.99360776359808,
+      "mc": 65.00305182835471,
+      "regime_mc": 64.29404237435851,
+      "margin": 38.64387654073553,
+      "pf": 1.1578747074038003,
+      "baskets": 2298,
+      "last_order_exit": "2024-02-22T07:03:39Z",
+      "denied": {
+        "BELOW_BROKER_MINIMUM": 1403,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 5,
+        "UNIFIED_FREEZE_HEADROOM": 2194
+      },
+      "fills_by_symbol": {
+        "XAUUSD": {
+          "orders": 957,
+          "net_pnl": 6537.369650010219
+        },
+        "EURUSD": {
+          "orders": 1341,
+          "net_pnl": 26392.566499973706
+        }
+      },
+      "receipt": "receipts/fixed-headroom_B1.json"
+    },
+    {
+      "arm": "fixed-headroom",
+      "cost": 2,
+      "ending_balance": 4207.221500002961,
+      "end_2018": 4210.067000002962,
+      "dd": 44.94893127448405,
+      "mc": 66.26175785645626,
+      "regime_mc": 63.97637198222368,
+      "margin": 31.786610366161398,
+      "pf": 1.1779463182198922,
+      "baskets": 1655,
+      "last_order_exit": "2019-04-19T10:44:17Z",
+      "denied": {
+        "BELOW_BROKER_MINIMUM": 1835,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 9,
+        "UNIFIED_FREEZE_HEADROOM": 2781
+      },
+      "fills_by_symbol": {
+        "XAUUSD": {
+          "orders": 718,
+          "net_pnl": 779.7185000016965
+        },
+        "EURUSD": {
+          "orders": 937,
+          "net_pnl": 3327.5030000012944
+        }
+      },
+      "receipt": "receipts/fixed-headroom_B2.json"
+    },
+    {
+      "arm": "three-asset-headroom",
+      "cost": 1,
+      "ending_balance": 10112.94563582324,
+      "end_2018": 10113.838973682034,
+      "dd": 44.9834634813844,
+      "mc": 69.13310582271718,
+      "regime_mc": 72.0086189226041,
+      "margin": 36.55788555171414,
+      "pf": 1.1971952554069343,
+      "baskets": 1530,
+      "last_order_exit": "2019-12-03T07:23:06Z",
+      "denied": {
+        "BELOW_BROKER_MINIMUM": 1981,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 6,
+        "RISK_OR_MARGIN_BUDGET": 22,
+        "GROWTH_ENVELOPE_CHANGED": 9,
+        "UNIFIED_FREEZE_HEADROOM": 3466
+      },
+      "fills_by_symbol": {
+        "XAUUSD": {
+          "orders": 1348,
+          "net_pnl": -93.66247631302912
+        },
+        "EURUSD": {
+          "orders": 737,
+          "net_pnl": 10089.861499995202
+        },
+        "BTCUSD": {
+          "orders": 6,
+          "net_pnl": 16.74661214126086
+        }
+      },
+      "receipt": "receipts/three-asset-headroom_B1.json"
+    },
+    {
+      "arm": "three-asset-headroom",
+      "cost": 2,
+      "ending_balance": 801.611161902227,
+      "end_2018": 802.9585000006782,
+      "dd": 44.74958373898488,
+      "mc": 71.10656245488681,
+      "regime_mc": 74.9679183945932,
+      "margin": 31.090392624772637,
+      "pf": 1.1352083337699657,
+      "baskets": 1194,
+      "last_order_exit": "2019-12-03T07:23:05Z",
+      "denied": {
+        "BELOW_BROKER_MINIMUM": 2360,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 12,
+        "RISK_OR_MARGIN_BUDGET": 12,
+        "UNIFIED_FREEZE_HEADROOM": 2639
+      },
+      "fills_by_symbol": {
+        "XAUUSD": {
+          "orders": 737,
+          "net_pnl": -162.43654999958895
+        },
+        "EURUSD": {
+          "orders": 621,
+          "net_pnl": 849.5600000002426
+        },
+        "BTCUSD": {
+          "orders": 5,
+          "net_pnl": 14.487711901540345
+        }
+      },
+      "receipt": "receipts/three-asset-headroom_B2.json"
+    },
+    {
+      "arm": "three-asset-regime",
+      "cost": 1,
+      "ending_balance": 17821.866127317957,
+      "end_2018": 17823.20460525911,
+      "dd": 44.99030164980164,
+      "mc": 65.64636830299328,
+      "regime_mc": 68.44874252315212,
+      "margin": 35.030395474444404,
+      "pf": 1.2057754423478297,
+      "baskets": 1547,
+      "last_order_exit": "2019-12-26T12:55:08Z",
+      "denied": {
+        "BELOW_BROKER_MINIMUM": 1883,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 5,
+        "RISK_OR_MARGIN_BUDGET": 23,
+        "POST_FILL_STRESS": 1,
+        "GROWTH_ENVELOPE_CHANGED": 5,
+        "UNIFIED_FREEZE_HEADROOM": 3356
+      },
+      "fills_by_symbol": {
+        "XAUUSD": {
+          "orders": 1001,
+          "net_pnl": -868.0933447322975
+        },
+        "EURUSD": {
+          "orders": 813,
+          "net_pnl": 18573.38999999136
+        },
+        "BTCUSD": {
+          "orders": 8,
+          "net_pnl": 16.569472058857716
+        }
+      },
+      "receipt": "receipts/three-asset-regime_B1.json"
+    },
+    {
+      "arm": "three-asset-regime",
+      "cost": 2,
+      "ending_balance": 3074.443076553044,
+      "end_2018": 3075.464500002044,
+      "dd": 44.92414477062779,
+      "mc": 66.44588746923235,
+      "regime_mc": 65.85348736383526,
+      "margin": 31.667617790298863,
+      "pf": 1.1884943304694249,
+      "baskets": 1377,
+      "last_order_exit": "2019-12-03T07:23:05Z",
+      "denied": {
+        "BELOW_BROKER_MINIMUM": 2504,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 9,
+        "RISK_OR_MARGIN_BUDGET": 17,
+        "GROWTH_ENVELOPE_CHANGED": 4,
+        "UNIFIED_FREEZE_HEADROOM": 2885
+      },
+      "fills_by_symbol": {
+        "XAUUSD": {
+          "orders": 789,
+          "net_pnl": 555.5420000012022
+        },
+        "EURUSD": {
+          "orders": 745,
+          "net_pnl": 2402.895000000798
+        },
+        "BTCUSD": {
+          "orders": 8,
+          "net_pnl": 16.006076550989373
+        }
+      },
+      "receipt": "receipts/three-asset-regime_B2.json"
+    }
+  ],
+  "decision": "Keep original fixed SOURCE15 and all historical champion classes. CP25 delayed freeze while most models remained constrained by minimum lot headroom. CP26 improves the all-asset candidate versus CP25 without reaching the fixed SOURCE15 growth control. BTC fills achieved. Continue CP27 causal seed-sizing trial."
+}

@@ -1,6 +1,6 @@
 using cAlgo.API;
 
-enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom }
+enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing }
 
 readonly record struct ModuleKey(int Symbol, int Family);
 readonly record struct SeedGeometry(
@@ -113,8 +113,12 @@ sealed partial class SeedController
     int maximumPositions, switches;
 
     public bool UnifiedEnabled => unifiedArm != UnifiedArm.Off;
-    public bool XauBasketEnabled => unifiedArm is UnifiedArm.XauBasketFixed or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom;
-    public bool BtcBasketEnabled => unifiedArm is UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom;
+    public bool XauBasketEnabled => unifiedArm is UnifiedArm.XauBasketFixed or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing;
+    public bool BtcBasketEnabled => unifiedArm is UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing;
+    public bool XauRegimeEnabled => unifiedArm is UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing;
+    bool SeedSizingExperiment => unifiedArm == UnifiedArm.ThreeAssetSizing;
+    bool UseShadowEvidence => !FixedOrder || SeedSizingExperiment;
+    public void RecordXauRegimeReject() => Bump("XauMarketRegimeRejected");
     public Func<bool>? BtcBasketPending { get; set; }
     public Func<string, string, bool>? OwnsBtcBasketOrder { get; set; }
     public Func<string, string, bool>? IsCurrentBtcBasketOrder { get; set; }
@@ -126,7 +130,7 @@ sealed partial class SeedController
     bool FixedOrder => unifiedArm is UnifiedArm.Fixed or UnifiedArm.FixedRecovery or UnifiedArm.FixedHeadroom || XauBasketEnabled;
     bool RecoveryEnabled => unifiedArm is UnifiedArm.FixedRecovery or UnifiedArm.ConfigurationRecovery;
     bool DynamicSizing => unifiedArm is UnifiedArm.Configuration or UnifiedArm.ConfigurationRecovery or UnifiedArm.ConfigurationMean;
-    bool ConcurrentPositions => DynamicSizing || unifiedArm is UnifiedArm.Concurrent or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom;
+    bool ConcurrentPositions => DynamicSizing || unifiedArm is UnifiedArm.Concurrent or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing;
     bool IncumbentPreference => ConcurrentPositions || unifiedArm == UnifiedArm.Persistent;
 
     static UnifiedArm ReadUnifiedArm()
@@ -148,6 +152,8 @@ sealed partial class SeedController
             "xau-basket-concurrent" => UnifiedArm.XauBasketConcurrent,
             "three-asset-basket" => UnifiedArm.ThreeAssetBasket,
             "three-asset-headroom" => UnifiedArm.ThreeAssetHeadroom,
+            "three-asset-regime" => UnifiedArm.ThreeAssetRegime,
+            "three-asset-sizing" => UnifiedArm.ThreeAssetSizing,
             "fixed-headroom" => UnifiedArm.FixedHeadroom,
             _ => throw new ArgumentException("UNKNOWN_UNIFIED_RESEARCH_ARM")
         };
@@ -196,16 +202,17 @@ sealed partial class SeedController
     {
         evidence.TryGetValue(key, out var stats);
         int count = stats?.Count ?? 0;
-        if (FixedOrder || stats == null || count < 16)
+        if (!UseShadowEvidence || stats == null || count < 16)
             return (original, 0, count);
 
         int chosen = original;
-        double score = stats.Score(Risks[original] * scale);
-        if (DynamicSizing)
+        bool penalizeUncertainty = !SeedSizingExperiment;
+        double score = stats.Score(Risks[original] * scale, penalizeUncertainty);
+        if (DynamicSizing || SeedSizingExperiment)
         {
             for (int option = 0; option < original; option++)
             {
-                double next = stats.Score(Risks[option] * scale);
+                double next = stats.Score(Risks[option] * scale, penalizeUncertainty);
                 if (next > score)
                     (chosen, score) = (option, next);
             }
@@ -221,7 +228,7 @@ sealed partial class SeedController
             return;
 
         DateTime decision = host.Server.TimeInUtc;
-        if (!FixedOrder)
+        if (UseShadowEvidence)
         {
             foreach (var (module, shadow) in shadows.ToArray())
             {
@@ -276,7 +283,7 @@ sealed partial class SeedController
             if (geometry == null)
                 continue;
 
-            if (!FixedOrder && !shadows.ContainsKey(key))
+            if (UseShadowEvidence && !shadows.ContainsKey(key))
             {
                 var normal = Geometry(point, module, sym.Bid, sym.Ask, 1);
                 var stress = Geometry(point, module, sym.Bid, sym.Ask, 2);
@@ -323,7 +330,13 @@ sealed partial class SeedController
                 continue;
             }
 
-            if (IncumbentPreference && observations >= 16 &&
+            if (SeedSizingExperiment)
+            {
+                score = 0;
+                if (riskIndex != module.Risk)
+                    Bump("Source15AdaptiveRiskIntent");
+            }
+            else if (IncumbentPreference && observations >= 16 &&
                 lastFamily.GetValueOrDefault(point.Symbol) == module.Id)
                 score += .0005;
 

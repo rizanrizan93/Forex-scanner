@@ -219,6 +219,66 @@
       "raw_receipt_sha256": "877634500cd33191443d1899869c2c0e34f3e1ed9fdd40ae886ee5186c6e68d4",
       "runtime_sha256": "3b32b7e41319911ce140559957db9f9d4a763c37ced1f97ad3342d986f5a4169",
       "profile_sha256": "8530d9b6e98efada1204b764af3d721980dffe741fe06c9f8b492b0bb4c573b1"
+    },
+    {
+      "arm": "fixed-headroom",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 33029.936149983936,
+      "receipt": "receipts/fixed-headroom_B1.json",
+      "raw_receipt_sha256": "82e204c068a251aaf0c1771805a2407a97adfb6955d0792336a6aaff4e630d28",
+      "runtime_sha256": "c605e6910820662676f169f870bf1a8467da7917da0643d9841bde64a8d901a3",
+      "profile_sha256": "b7d2ec474d9a6f38974a79ac9440dca8fa10b2bcf0f865f50703106d5eade9c9"
+    },
+    {
+      "arm": "fixed-headroom",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 4207.221500002961,
+      "receipt": "receipts/fixed-headroom_B2.json",
+      "raw_receipt_sha256": "5a475e6a263f38496ed416c3ea1ed013c2faadfb3b7417694c287a99d5b39320",
+      "runtime_sha256": "c605e6910820662676f169f870bf1a8467da7917da0643d9841bde64a8d901a3",
+      "profile_sha256": "b7d2ec474d9a6f38974a79ac9440dca8fa10b2bcf0f865f50703106d5eade9c9"
+    },
+    {
+      "arm": "three-asset-headroom",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 10112.94563582324,
+      "receipt": "receipts/three-asset-headroom_B1.json",
+      "raw_receipt_sha256": "af6b848bb715435e2c3d306448faf63babb5fc7b6827454d65b7bd056753f110",
+      "runtime_sha256": "c605e6910820662676f169f870bf1a8467da7917da0643d9841bde64a8d901a3",
+      "profile_sha256": "8f72062497425e9b1cb53e6c8385ffae98311f6c2ae44e0e78bb87d068fa7246"
+    },
+    {
+      "arm": "three-asset-headroom",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 801.611161902227,
+      "receipt": "receipts/three-asset-headroom_B2.json",
+      "raw_receipt_sha256": "1a7b96290904f66d97ec493047ccdf340ad4f6e12afc71eb2aabc98b8043f266",
+      "runtime_sha256": "c605e6910820662676f169f870bf1a8467da7917da0643d9841bde64a8d901a3",
+      "profile_sha256": "8f72062497425e9b1cb53e6c8385ffae98311f6c2ae44e0e78bb87d068fa7246"
+    },
+    {
+      "arm": "three-asset-regime",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 17821.866127317957,
+      "receipt": "receipts/three-asset-regime_B1.json",
+      "raw_receipt_sha256": "3faee1bf94e666b0eed7d3e04735eedc5459da62a3e26b5598707d41e87fe0d8",
+      "runtime_sha256": "80b152b5b5dd96b46fb5188dca3ad9984f2277be8112ba6378c13da3161feb6e",
+      "profile_sha256": "4619b8c4f033e6ef9f91ea85ff7eddf84c5e843e14c58c3de889137d3e27d41f"
+    },
+    {
+      "arm": "three-asset-regime",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 3074.443076553044,
+      "receipt": "receipts/three-asset-regime_B2.json",
+      "raw_receipt_sha256": "be2d9ceb35efe2b8e0c456903780c73f6c484d54f8dd67e53fe9b7d30ae8d454",
+      "runtime_sha256": "80b152b5b5dd96b46fb5188dca3ad9984f2277be8112ba6378c13da3161feb6e",
+      "profile_sha256": "4619b8c4f033e6ef9f91ea85ff7eddf84c5e843e14c58c3de889137d3e27d41f"
     }
   ],
   "failed_attempts": [
@@ -243,15 +303,14 @@
     }
   ],
   "current_batch": {
-    "status": "COMPILED_REPLAY_SUBMITTED",
-    "prereg": "CP25_HEADROOM_PREREG.json",
-    "arms": [
-      "fixed-headroom",
-      "three-asset-headroom"
-    ],
+    "status": "COMPUTING",
+    "candidate": "three-asset-sizing",
     "costs": [
       1,
       2
-    ]
+    ],
+    "prereg": "CP27_SIZING_PREREG.json",
+    "screening": "CP28_GEOMETRY_PREREG.json",
+    "native_prefix_validation": "CP26"
   }
 }

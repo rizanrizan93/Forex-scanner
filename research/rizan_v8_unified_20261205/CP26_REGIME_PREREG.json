@@ -1,0 +1,7 @@
+{
+  "hypothesis": "Unconditionally prioritizing the native XAU basket diluted the early SOURCE15 edge. Use the existing completed-daily-market kernel as an eligibility test so XAU trend baskets and SOURCE15 range/sweep families compete when their market regimes differ.",
+  "arm": "three-asset-regime against three-asset-headroom",
+  "single_change": "Require the sign of the existing AdaptiveGrowthBrain market regime to match native XAU basket side. Keep BTC and SOURCE15 eligible as before. Use the last regime record with AvailableUtc <= the native decision time. Exclude stress, sideways and warmup XAU growth entries; preserve native peaks, contracts and shared order authority.",
+  "regime_provenance": "Pinned CP56 AdaptiveGrowthBrain.MarketHistory. EMA 20/80, EMA true range 14, directional separation 0.5 ATR, 80-session warmup and existing trailing volatility stress percentile. No new thresholds are fitted to CP23–CP25 or to calendar periods.",
+  "decision": "Run the full paired native replay and compare compounded growth, late participation, both MC methods and actual BTC/XAU fills. Fixed and previous champions remain separately recorded."
+}

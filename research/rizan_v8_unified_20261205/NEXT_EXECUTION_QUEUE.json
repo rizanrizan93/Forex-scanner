@@ -2,8 +2,14 @@
   "queue": [
     {
       "order": 0,
+      "candidate": "CP27 causal risk-only selection and CP28 geometry screening",
+      "status": "COMPUTING",
+      "dependency": "Native prior controls and canonical hashes verified."
+    },
+    {
+      "order": 0,
       "candidate": "CP25 projected portfolio headroom",
-      "status": "REPLAY_SUBMITTED",
+      "status": "TERMINAL",
       "dependency": "CP23/24 documented flat freeze before BTC data coverage."
     },
     {
@@ -21,7 +27,7 @@
     {
       "order": 3,
       "candidate": "Add native BTC intents and EUR adapter",
-      "status": "BTC_COMPILED_NO_FILL_BEFORE_FREEZE",
+      "status": "BTC_NATIVE_FILLED_CP25_CP26_EUR_GROWTH_ADAPTER_PENDING",
       "dependency": "Review CP23 growth and paired risk evidence. Preserve BTC market-hours and sizing lifecycle."
     },
     {

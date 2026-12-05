@@ -5,6 +5,9 @@ using X = Rizan.Portfolio.Xau;
 sealed partial class Simulation
 {
     Leg? unifiedXauLeg;
+    (DateTime Available, int Regime)[]? xauRegimes;
+    int xauRegimeCursor;
+    int currentXauRegime;
     readonly HashSet<long> unifiedXauBasketTimes = new();
 
     void ConfigureUnifiedBasket()
@@ -23,6 +26,8 @@ sealed partial class Simulation
         host.UnifiedSeedOwner = seed.OwnsSeedPosition;
         if (seed.BtcBasketEnabled)
             ConfigureUnifiedBtcBasket();
+        if (seed.XauRegimeEnabled)
+            xauRegimes = AdaptiveGrowthBrain.UnifiedMarketHistory(xd);
     }
 
     bool OwnsXauBasketOrder(string symbol, string label)
@@ -62,6 +67,17 @@ sealed partial class Simulation
         if (signal.AtUtc > decision || decision >= at.AddMinutes(1) ||
             at <= (DateTime)leg.State.LastSignalUtc || at <= (DateTime)leg.State.LastRealExitUtc)
             return null;
+
+        if (xauRegimes != null)
+        {
+            while (xauRegimeCursor < xauRegimes.Length && xauRegimes[xauRegimeCursor].Available <= decision)
+                currentXauRegime = xauRegimes[xauRegimeCursor++].Regime;
+            if (currentXauRegime != signal.Side)
+            {
+                seed.RecordXauRegimeReject();
+                return null;
+            }
+        }
 
         var robot = (X.RizanRobot)leg.Context;
         var basket = robot.PreviewUnifiedBasket(signal, decision);

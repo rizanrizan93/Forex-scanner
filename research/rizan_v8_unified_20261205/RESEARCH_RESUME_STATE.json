@@ -3,7 +3,7 @@
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint_commit": null,
-  "last_financial_checkpoint": "CP23_CP24_TERMINAL.json",
+  "last_financial_checkpoint": "CP25_CP26_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -14,7 +14,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP25_HEADROOM_PREREG.json",
+    "current_batch": "CP27_SIZING_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json"
   },
@@ -36,13 +36,23 @@
     "baseline": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
     "base_source": "03e574f523c4bf63ca42520a94472af1dc3130ad",
     "generator": "prepare_cp56.py",
-    "native_core_tree": "e8aa88fc892411818cd7cc7b59c09139671d8173"
+    "native_core_tree": "e8aa88fc892411818cd7cc7b59c09139671d8173",
+    "built_dll_sha256": {
+      "CP23": "0b28bfe52dd214a661c474a7a84c5d1ab49d8f601dac09dfb3a4690e96547f4c",
+      "CP24": "3b32b7e41319911ce140559957db9f9d4a763c37ced1f97ad3342d986f5a4169",
+      "CP25": "c605e6910820662676f169f870bf1a8467da7917da0643d9841bde64a8d901a3",
+      "CP26": "80b152b5b5dd96b46fb5188dca3ad9984f2277be8112ba6378c13da3161feb6e",
+      "CP27": "1d592d03f91c594cef525aa04739db920e27e406fc0331931bc9763a440ba178"
+    }
   },
   "cache_manifest": {
     "must_verify": "SHA-256 before use",
     "canonical": "Exact market files recovered from the previous test copy; archive or verified originals also accepted.",
     "source15": "Reused exact two binary tapes from CP22, verified before replay.",
-    "native_tapes": "Build from canonical market bytes; reuse within same input and runtime batch only."
+    "native_tapes": {
+      "fresh_xau_tape.json": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+      "fresh_eur_tape.json": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7"
+    }
   },
   "random_seeds": {
     "sampled_equity": "20261205 + block + 1000 * cost; blocks 12/24/48/96",

@@ -1,0 +1,753 @@
+{
+  "classification": "proxy normalized per-signal log returns, before shared wallet and broker constraints",
+  "preregistration": "CP28_GEOMETRY_PREREG.json",
+  "distinct_module_geometry_combinations": 405,
+  "priced_signal_cost_scenarios": 504522,
+  "canonical_inputs": {
+    "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+    "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+    "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+  },
+  "source_tapes": {
+    "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+    "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+  },
+  "proxy_shadow_source_sha256": "d4f66e5c42a70ef57900bb4c37e7e71dd418b34000ec03c17ce0a6bf23583627",
+  "folds": {
+    "2015-2018": {
+      "control_log": [
+        -0.10778652298281832,
+        -5.240580307452215
+      ],
+      "selected_log": [
+        -0.31714991679092397,
+        -5.631445614039574
+      ],
+      "control_observations": [
+        2594,
+        2594
+      ],
+      "selected_observations": [
+        2594,
+        2594
+      ],
+      "selection": [
+        {
+          "symbol": "EURUSD",
+          "family": 2,
+          "train_pairs": 97,
+          "choice": [
+            1.25,
+            10.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 3,
+          "train_pairs": 17,
+          "choice": [
+            1.25,
+            8.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 6,
+          "train_pairs": 182,
+          "choice": [
+            1.5,
+            8.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 7,
+          "train_pairs": 163,
+          "choice": [
+            1.0,
+            6.25,
+            120.0
+          ],
+          "original": [
+            1.25,
+            5.0,
+            240.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 9,
+          "train_pairs": 61,
+          "choice": [
+            1.0,
+            10.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 13,
+          "train_pairs": 31,
+          "choice": [
+            1.25,
+            8.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 14,
+          "train_pairs": 30,
+          "choice": [
+            1.25,
+            8.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 15,
+          "train_pairs": 123,
+          "choice": [
+            1.5,
+            6.0,
+            120.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 16,
+          "train_pairs": 29,
+          "choice": [
+            1.25,
+            8.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 1,
+          "train_pairs": 120,
+          "choice": [
+            1.25,
+            10.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 4,
+          "train_pairs": 26,
+          "choice": [
+            1.25,
+            8.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 8,
+          "train_pairs": 231,
+          "choice": [
+            1.25,
+            8.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 10,
+          "train_pairs": 94,
+          "choice": [
+            1.25,
+            10.0,
+            240.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 11,
+          "train_pairs": 167,
+          "choice": [
+            1.0,
+            10.0,
+            240.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 12,
+          "train_pairs": 62,
+          "choice": [
+            1.25,
+            8.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        }
+      ]
+    },
+    "2019-2022": {
+      "control_log": [
+        -6.343178337334092,
+        -11.845814460639387
+      ],
+      "selected_log": [
+        -7.320936938991679,
+        -12.282494419138446
+      ],
+      "control_observations": [
+        2929,
+        2929
+      ],
+      "selected_observations": [
+        2929,
+        2929
+      ],
+      "selection": [
+        {
+          "symbol": "EURUSD",
+          "family": 2,
+          "train_pairs": 257,
+          "choice": [
+            1.25,
+            8.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 3,
+          "train_pairs": 38,
+          "choice": [
+            1.25,
+            6.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 6,
+          "train_pairs": 552,
+          "choice": [
+            1.0,
+            10.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 7,
+          "train_pairs": 530,
+          "choice": [
+            1.0,
+            5.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            5.0,
+            240.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 9,
+          "train_pairs": 196,
+          "choice": [
+            1.5,
+            8.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 13,
+          "train_pairs": 135,
+          "choice": [
+            1.0,
+            6.0,
+            120.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 14,
+          "train_pairs": 103,
+          "choice": [
+            1.25,
+            10.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 15,
+          "train_pairs": 342,
+          "choice": [
+            1.5,
+            6.0,
+            120.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 16,
+          "train_pairs": 99,
+          "choice": [
+            1.0,
+            6.0,
+            120.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 1,
+          "train_pairs": 272,
+          "choice": [
+            1.25,
+            10.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 4,
+          "train_pairs": 51,
+          "choice": [
+            1.5,
+            10.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 8,
+          "train_pairs": 646,
+          "choice": [
+            1.25,
+            8.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 10,
+          "train_pairs": 237,
+          "choice": [
+            1.0,
+            10.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 11,
+          "train_pairs": 408,
+          "choice": [
+            1.0,
+            10.0,
+            240.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 12,
+          "train_pairs": 161,
+          "choice": [
+            1.25,
+            6.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        }
+      ]
+    },
+    "2023-2026": {
+      "control_log": [
+        -4.897543794815658,
+        -8.186885959006936
+      ],
+      "selected_log": [
+        -5.518296389559832,
+        -8.37597845107684
+      ],
+      "control_observations": [
+        2387,
+        2387
+      ],
+      "selected_observations": [
+        2387,
+        2387
+      ],
+      "selection": [
+        {
+          "symbol": "EURUSD",
+          "family": 2,
+          "train_pairs": 418,
+          "choice": [
+            1.25,
+            8.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 3,
+          "train_pairs": 54,
+          "choice": [
+            1.5,
+            6.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 6,
+          "train_pairs": 948,
+          "choice": [
+            1.5,
+            8.0,
+            120.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 7,
+          "train_pairs": 870,
+          "choice": [
+            1.5,
+            3.75,
+            480.0
+          ],
+          "original": [
+            1.25,
+            5.0,
+            240.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 9,
+          "train_pairs": 376,
+          "choice": [
+            1.5,
+            8.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 13,
+          "train_pairs": 233,
+          "choice": [
+            1.5,
+            6.0,
+            120.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 14,
+          "train_pairs": 169,
+          "choice": [
+            1.25,
+            10.0,
+            240.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 15,
+          "train_pairs": 627,
+          "choice": [
+            1.25,
+            6.0,
+            240.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "EURUSD",
+          "family": 16,
+          "train_pairs": 172,
+          "choice": [
+            1.0,
+            6.0,
+            120.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 1,
+          "train_pairs": 377,
+          "choice": [
+            1.25,
+            10.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 4,
+          "train_pairs": 74,
+          "choice": [
+            1.5,
+            10.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 8,
+          "train_pairs": 1070,
+          "choice": [
+            1.25,
+            8.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 10,
+          "train_pairs": 464,
+          "choice": [
+            1.5,
+            6.0,
+            240.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 11,
+          "train_pairs": 806,
+          "choice": [
+            1.5,
+            6.0,
+            120.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        },
+        {
+          "symbol": "XAUUSD",
+          "family": 12,
+          "train_pairs": 298,
+          "choice": [
+            1.25,
+            10.0,
+            480.0
+          ],
+          "original": [
+            1.25,
+            8.0,
+            480.0
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "hypothesis": "Contract geometry has more upside than another isolated minimum-lot adjustment. Existing SOURCE15 families can provide the same causal signals with economically distinct stop, target and holding policies.",
+  "grid": "15 native SOURCE15 families, stop multipliers 0.8/1/1.2, target multipliers 0.75/1/1.25, holding 120/240/480 minutes, both entry/exit cost scenarios.",
+  "selection": "For each fold and family, choose maximum worst-cost mean log return at normalized 2% risk using only paired outcomes matured by its training cutoff, with minimum 32 train pairs. Keep original geometry when no configuration is eligible. Test on subsequent disjoint 2015–2018, 2019–2022, 2023–cutoff windows. Preserve raw signals and family IDs.",
+  "decision": "Proxy screen only. No wallet equity curve or milestone credit. Proceed to native prospective configuration adapter only if paired held-out contraction is absent and improvement is material across folds. Keep exact candidate choices and count."
+}

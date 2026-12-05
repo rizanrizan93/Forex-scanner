@@ -1,0 +1,6 @@
+{
+  "hypothesis": "Reuse the CP16A paired-cost risk selection mechanism without CP22's hard veto, which rejected over 8,300 candidate signals per cost. Smaller causal risk can preserve capital through hostile periods and let the existing profitable seed contracts compound.",
+  "arm": "three-asset-sizing against three-asset-regime",
+  "single_change": "For SOURCE15 only, use the original registered risk during warmup. After at least 16 closed paired shadows, choose the existing original or smaller risk index maximizing the smaller of paired mean net log returns over the last 32 settled observations. Keep fixed native basket priority and the original SOURCE15 admission ordering without adding a shadow-mean veto. Preserve CP25 freeze headroom and CP26 regime gate.",
+  "validation": "Paired full native 2012–2026 replay under identical costs and contracts. Check risk-index changes, transaction attribution, cash ledger, both MC methods and whether BTC actually participates."
+}
