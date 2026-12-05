@@ -1,0 +1,9 @@
+{
+  "checkpoint": "CP12D_PERSIST35_STATIC08_FULL",
+  "status": "PREREGISTERED_BEFORE_FULL_FINANCIAL_RUN",
+  "parent": "da47e6e4b0abd1915d96d68d8b12dde4347eb1a8",
+  "reason": "PERSIST35 has highest B1 Phase A endpoint and closest paired MC gates among tested threshold variants, but both fail. Only diagnostic full replay, not qualification. PERSIST30 stress balance collapses. End threshold exploration.",
+  "profile": "PERSIST35 fixed contracts and .35/.35 guard; 10512 retrospective admission not used; extend seven regenerated raw families to 2026; base8400 archive still restricted to its historical membership and pre2019 provenance. Require exact early raw and selected prefix parity. Handoff equity $2500 as prior CP57, retain original causal D1_756 gate; no forced calendar switch. STATIC08 full growth profile, 40% entry margin, same canonical inputs, initial $100, 1:200, costs 1x/2x. Fresh-cache CP08 native runtime 15897406585 used in prior CP09 STATIC08 control.",
+  "validation": "Full continuous actual native receipts, ledger reconciliation, MC 16k per cost, DD and margin. No phase balance stitching. No claim of fully prospective source, independent OOS, tick or broker certification. No promotion if gates fail; phase A failure remains relevant even if full MC passes.",
+  "production_changes": false
+}
