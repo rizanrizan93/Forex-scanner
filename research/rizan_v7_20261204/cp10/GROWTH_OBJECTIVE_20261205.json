@@ -1,0 +1,50 @@
+{
+  "status": "USER_AUTHORIZED_RESEARCH_OBJECTIVE_UPDATE_NOT_A_REPLAY",
+  "parent": "7a9efa8d9bceac82d5810a6ad4ed8873711aa226",
+  "effective_from": "CP10",
+  "objective": {
+    "primary": "maximize actual terminal equity through causal net compounding; assess both normal and stressed costs; do not reward turnover",
+    "initial_usd": 100,
+    "target_terminal_usd": 10000000000,
+    "target_maximum": null,
+    "continuous_wallet": true,
+    "basket_frequency": {
+      "minimum": null,
+      "maximum": null,
+      "role": "diagnostic_only",
+      "optimization_weight": 0,
+      "applies_to": [
+        "overall",
+        "bootstrap",
+        "growth",
+        "per_symbol",
+        "monthly"
+      ]
+    },
+    "symbols": [
+      "XAUUSD",
+      "BTCUSD",
+      "EURUSD"
+    ]
+  },
+  "constraints": {
+    "floating_dd_pct_exclusive": 60,
+    "mc_p95_dd_pct_exclusive": 60,
+    "cost_multipliers": [
+      1,
+      2
+    ],
+    "maximum_margin_pct": 50,
+    "leverage_max": 200,
+    "artificial_position_count_limit": null,
+    "causal": true,
+    "no_future_masks": true,
+    "no_additional_deposits": true,
+    "no_resets": true,
+    "broker_capacity_validation": true,
+    "independent_oos_required": true
+  },
+  "evaluation": "Retain exact historical receipts and their original gates for provenance. Re-evaluate future candidates without any frequency rejection, score bonus, or forced trades. Preserve opportunity arbitration, affordability, diversification and all existing risk controls. Basket counts, idle periods, cost and per-basket log return remain diagnostic. Inspect actual code for any frequency gate before CP10 optimization; do not remove operational cooldowns or risk safeguards merely because they affect frequency.",
+  "protection": "No changes to main, frozen profiles, LIVE, VPS, databases or bridge. Research branch only.",
+  "limitations": "Policy checkpoint only; no new backtest, compiled runtime or production change. Target is aspiration, not guarantee."
+}
