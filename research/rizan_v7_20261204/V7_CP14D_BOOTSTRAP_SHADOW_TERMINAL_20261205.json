@@ -1,0 +1,49 @@
+{
+  "checkpoint": "CP14D_BOOTSTRAP_COST_SHADOW_TERMINAL",
+  "status": "ACTUAL_PAIRED_M1_SHADOW_SCREEN_NO_GLOBAL_FILTER_PROMOTION",
+  "parent": "859278d45ed7a1299c6a4a72add392b013b7aae2",
+  "source_sha256": "cda5a0210394b04035f7081831d37c7983b4fad196d39f78dd03b2f8cfa8b516",
+  "summary_sha256": "029a70ba505f283fe394d0b3440b83bcebc40819fbd2696046661eec5891ea94",
+  "rows_sha256": "6c2738b3d94e089abd14ebce12351807c2fe1cbc11e73e96d10899f80daf4895",
+  "actual": {
+    "signals": 3997,
+    "distinct_cost_evaluations": 7994,
+    "censored": 0,
+    "reruns_for_serialization_not_counted": 2
+  },
+  "results": {
+    "all": {
+      "fixed_n": 3997,
+      "allowed_n": 2867,
+      "fixed_mean_r1": 0.09672449827372495,
+      "fixed_mean_r2": -0.009120267203511893,
+      "allowed_mean_r1": 0.08440555428246349,
+      "allowed_mean_r2": 0.009956480914147622
+    },
+    "early_2012_2015": {
+      "fixed_stress_mean": 0.09553365768796573,
+      "allowed_stress_mean": 0.088738601011414,
+      "vetoed_stress_mean": 0.11988790287915825
+    },
+    "late_2016_2018": {
+      "fixed_stress_mean": -0.1100200218163272,
+      "allowed_stress_mean": -0.08070501363139373,
+      "vetoed_stress_mean": -0.1656851299509658
+    },
+    "EUR": {
+      "fixed_n": 2244,
+      "allowed_n": 2067,
+      "vetoed_n": 177,
+      "vetoed_mean_r1": -0.05487232753667306,
+      "vetoed_mean_r2": -0.17499101859103092
+    },
+    "XAU": {
+      "fixed_n": 1753,
+      "allowed_n": 800,
+      "vetoed_n": 953,
+      "vetoed_mean_r1": 0.16194071085650258,
+      "vetoed_mean_r2": -0.03570359758938695
+    }
+  },
+  "decision": "Reject global seed cost gate: loss of early profitable opportunities and late stress remains negative. EUR-only cost gate is an exploratory hypothesis for future preregistered native ablation, not approved from this ex-post subgroup. No new financial replay here. Overlapping M1 shadow outcomes, historical families, not independent OOS. No production changes."
+}
