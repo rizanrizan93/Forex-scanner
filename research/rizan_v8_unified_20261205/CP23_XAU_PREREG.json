@@ -1,0 +1,12 @@
+{
+  "parent_github": "e9ea3cb97f71f366b44a3081808254528d444b55",
+  "hypothesis": "Restore the native XAU multi-child compounding contract as an eligible intent from the first decision. It accounted for approximately $641.2m of native UNCAPPED40 net P&L at 1x under the historical admission benchmark. Test whether it materially improves a chronological SOURCE15 portfolio.",
+  "baseline": "CP20 fixed SOURCE15 shared wallet. B1 $33012.29, B2 $4201.94. Reuse both terminals.",
+  "new_arms": {
+    "xau-basket-fixed": "Fixed SOURCE15 plus original CP56 XAU growth basket. Basket first at equal score, common intent ranking, sequential exposure across modules.",
+    "xau-basket-concurrent": "Identical priority and contracts, EUR SOURCE15 can coexist with reconciled XAU basket exposure. Same-symbol ownership conflict. Defer cross-module admission while a basket has pending order/transport state."
+  },
+  "growth_signal_policy": "Use the native completed-bar CP56 tape and XAU family contracts, temporal checks, modeled costs and original native order queue. Exclude the canonical historical buy_ok/sell_ok gate from new proposals because its vintage qualification is unresolved. Scope archived mode off and reuse its synthetic macro snapshot. Unlike frozen UNCAPPED40, the basket never depends on seed graduation or an equity milestone.",
+  "risk_policy": "Existing native V5/CP56 preflight, account authority, capacity checks, freeze/halt, margin, and stressed budgets apply to every child and seed order. No count cap on basket children beyond contract and modeled broker capacity. Ownership ties native labels to the current/settling XAU basket and SOURCE15 to exact position IDs. Preserve existing basket lifecycle and do not evict open strategies.",
+  "validation": "Run paired canonical 1x/2x native replays. Retain losing runs and exact candidate profiles. Conditional next candidate only after evaluating growth effect vs SOURCE15 baseline, unresolved broker state, sampled-equity MC, daily-regime MC and cash ledger."
+}

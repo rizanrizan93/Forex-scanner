@@ -1,6 +1,6 @@
 using cAlgo.API;
 
-enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean }
+enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent }
 
 readonly record struct ModuleKey(int Symbol, int Family);
 readonly record struct SeedGeometry(
@@ -11,7 +11,7 @@ readonly record struct UnifiedTradeIntent(
     ModuleKey Module, int SlIndex, int TpIndex, int HoldIndex, int RiskIndex,
     DateTime SignalTime, DateTime DecisionTime, SeedGeometry Geometry,
     double EstimatedMargin, double EstimatedStressedLoss, double RequestedUnits,
-    double GrowthScore, int MaturedSamples, bool Recovery = false);
+    double GrowthScore, int MaturedSamples, bool Recovery = false, bool XauBasket = false);
 
 sealed class PairedGrowthEvidence
 {
@@ -113,10 +113,16 @@ sealed partial class SeedController
     int maximumPositions, switches;
 
     public bool UnifiedEnabled => unifiedArm != UnifiedArm.Off;
-    bool FixedOrder => unifiedArm is UnifiedArm.Fixed or UnifiedArm.FixedRecovery;
+    public bool XauBasketEnabled => unifiedArm is UnifiedArm.XauBasketFixed or UnifiedArm.XauBasketConcurrent;
+    public Func<bool>? XauBasketBusy { get; set; }
+    public Func<bool>? XauBasketPending { get; set; }
+    public Func<string, string, bool>? OwnsXauBasketOrder { get; set; }
+    public Func<string, string, bool>? IsCurrentXauBasketOrder { get; set; }
+    public bool OwnsSeedPosition(long id) => owners.ContainsKey(id);
+    bool FixedOrder => unifiedArm is UnifiedArm.Fixed or UnifiedArm.FixedRecovery || XauBasketEnabled;
     bool RecoveryEnabled => unifiedArm is UnifiedArm.FixedRecovery or UnifiedArm.ConfigurationRecovery;
     bool DynamicSizing => unifiedArm is UnifiedArm.Configuration or UnifiedArm.ConfigurationRecovery or UnifiedArm.ConfigurationMean;
-    bool ConcurrentPositions => DynamicSizing || unifiedArm == UnifiedArm.Concurrent;
+    bool ConcurrentPositions => DynamicSizing || unifiedArm is UnifiedArm.Concurrent or UnifiedArm.XauBasketConcurrent;
     bool IncumbentPreference => ConcurrentPositions || unifiedArm == UnifiedArm.Persistent;
 
     static UnifiedArm ReadUnifiedArm()
@@ -134,6 +140,8 @@ sealed partial class SeedController
             "fixed-recovery" => UnifiedArm.FixedRecovery,
             "configuration-recovery" => UnifiedArm.ConfigurationRecovery,
             "configuration-mean" => UnifiedArm.ConfigurationMean,
+            "xau-basket-fixed" => UnifiedArm.XauBasketFixed,
+            "xau-basket-concurrent" => UnifiedArm.XauBasketConcurrent,
             _ => throw new ArgumentException("UNKNOWN_UNIFIED_RESEARCH_ARM")
         };
     }
@@ -198,9 +206,10 @@ sealed partial class SeedController
         return (chosen, score, count);
     }
 
-    public void EnterUnified(DateTime at, bool hasEur, bool hasXau, Data eur, Data xau)
+    public void EnterUnified(DateTime at, bool hasEur, bool hasXau, Data eur, Data xau,
+        UnifiedTradeIntent? basket = null, Func<UnifiedTradeIntent, bool>? commitBasket = null)
     {
-        if (!tape.TryGetValue(at, out var points))
+        if (!tape.TryGetValue(at, out var points) && basket == null)
             return;
 
         DateTime decision = host.Server.TimeInUtc;
@@ -218,15 +227,28 @@ sealed partial class SeedController
             }
         }
 
-        if (!host.PortfolioReady || host.PendingOrders.Count != 0 ||
-            host.Positions.Any(position => !owners.ContainsKey(position.Id)))
+        if (host.PendingOrders.Count != 0 ||
+            host.Positions.Any(position => !owners.ContainsKey(position.Id) &&
+                !(IsCurrentXauBasketOrder?.Invoke(position.SymbolName, position.Label) ?? false)))
             throw new InvalidOperationException("UNIFIED_UNRECONCILED_WALLET");
+        if (!host.PortfolioReady)
+        {
+            if (!XauBasketEnabled)
+                throw new InvalidOperationException("UNIFIED_UNRECONCILED_WALLET");
+            Bump("BasketTransportNotReady");
+            return;
+        }
         double reference = Math.Min(host.Account.Balance, host.Account.Equity);
         double scale = c!.GuardStart > 0 && (peak - host.Account.Equity) / peak >= c.GuardStart
             ? c.GuardFactor : 1;
 
         var intents = new List<UnifiedTradeIntent>();
-        foreach (var point in points.Distinct().OrderBy(p => p.Symbol).ThenBy(p => p.Trend)
+        if (basket is UnifiedTradeIntent proposal)
+        {
+            intents.Add(proposal);
+            Bump("XauBasketProposals");
+        }
+        foreach (var point in (points ?? Enumerable.Empty<SeedPoint>()).Distinct().OrderBy(p => p.Symbol).ThenBy(p => p.Trend)
                      .ThenBy(p => p.Side).ThenBy(p => p.Atr).ThenBy(p => p.Anchor))
         {
             if (point.Symbol == 0 ? !hasEur : !hasXau)
@@ -305,6 +327,18 @@ sealed partial class SeedController
                 Bump("OwnershipConflict");
                 continue;
             }
+            if (XauBasketBusy?.Invoke() == true &&
+                (!ConcurrentPositions || symbol == 1 || XauBasketPending?.Invoke() == true))
+            {
+                Bump("BasketOwnershipConflict");
+                continue;
+            }
+            if (intent.XauBasket)
+            {
+                if (!halted && host.Server.TimeInUtc < at.AddMinutes(1) && commitBasket!(intent))
+                    Bump("XauBasketsPrepared");
+                continue;
+            }
             if (decision < cooldown.GetValueOrDefault(symbol))
             {
                 Bump("Cooldown");
@@ -335,6 +369,7 @@ sealed partial class SeedController
 
     internal static IOrderedEnumerable<UnifiedTradeIntent> Rank(IEnumerable<UnifiedTradeIntent> intents) =>
         intents.OrderByDescending(p => p.GrowthScore)
+            .ThenByDescending(p => p.XauBasket)
             .ThenBy(p => p.Module.Symbol).ThenBy(p => p.Module.Family)
             .ThenBy(p => p.Geometry.Stop).ThenBy(p => p.Geometry.Target)
             .ThenBy(p => p.RiskIndex);
@@ -417,10 +452,16 @@ sealed partial class SeedController
 
     void ManageUnified(DateTime at)
     {
+        if (XauBasketEnabled)
+            maximumPositions = Math.Max(maximumPositions, host.Positions.Count);
         foreach (var position in host.Positions.ToArray())
         {
             if (!owners.TryGetValue(position.Id, out var owner))
+            {
+                if (IsCurrentXauBasketOrder?.Invoke(position.SymbolName, position.Label) == true)
+                    continue;
                 throw new InvalidOperationException("UNIFIED_POSITION_WITHOUT_OWNER");
+            }
             if (at >= owner.Geometry.Expires && !host.ClosePosition(position).IsSuccessful)
                 throw new InvalidOperationException("UNIFIED_EXPIRY_CLOSE_FAILED");
         }
@@ -428,7 +469,11 @@ sealed partial class SeedController
         {
             var historical = host.History[cp56HistoryCursor++];
             if (!owners.Remove(historical.PositionId, out var owner))
+            {
+                if (OwnsXauBasketOrder?.Invoke(historical.SymbolName, historical.Label) == true)
+                    continue;
                 throw new InvalidOperationException("UNIFIED_SETTLEMENT_WITHOUT_OWNER");
+            }
             record(historical);
             cooldown[owner.Module.Symbol] = historical.ClosingTime.AddMinutes(historical.NetProfit < 0 ? 60 : 5);
         }

@@ -87,7 +87,8 @@ def audit(directory, regimes):
     groups = {}
     for row in data["OrderLedger"]:
         symbol = row["SymbolName"]
-        origin = row["Label"].split("|")[2] if unified else row["Label"].split("|")[0]
+        label = row["Label"].split("|")
+        origin = label[2] if unified and label[0] == "RZSEED" else label[0]
         item = groups.setdefault(f"{symbol}/{origin}", {"orders": 0, "net_pnl": 0})
         item["orders"] += 1
         item["net_pnl"] += row["NetProfit"]

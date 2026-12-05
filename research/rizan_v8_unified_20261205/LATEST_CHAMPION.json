@@ -1,0 +1,58 @@
+{
+  "checkpoint_basis": "e9ea3cb97f71f366b44a3081808254528d444b55",
+  "promotion_scope": "Separate classes; archived admissions and limited latest engine scope remain explicit.",
+  "highest_growth": {
+    "candidate": "V4 freeze",
+    "normal_end_usd": 2889121804.3127027,
+    "commit": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+    "receipt": "research/8962_equity_capacity_v4_20261201/ADAPTIVE_CORE_V4_FREEZE_LOCK.json",
+    "qualification": "Historical admission benchmark; MC fails."
+  },
+  "stress_resilience": {
+    "candidate": "V4 freeze, paired cost 2x",
+    "stress_end_usd": 2441364966.2162995,
+    "commit": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+    "receipt": "research/8962_equity_capacity_v4_20261201/SESSION_RESUME_TERMINAL_AUDIT_CHECKPOINT.json",
+    "qualification": "Highest archived stress balance among pinned controls. Historical admission and risk-qualification limitations apply."
+  },
+  "risk_qualified": {
+    "candidate": "UNCAPPED40 frozen research control",
+    "normal_end_usd": 804627299.3579174,
+    "stress_end_usd": 292860841.6488881,
+    "mc_p95_normal": 50.86722932423693,
+    "mc_p95_stress": 55.72240045927755,
+    "commit": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+    "receipt": "research/rizan_v5_20261202/CP17_UNCAPPED40_PAIRED_TERMINAL.json",
+    "qualification": "Numerical historical pass; prospective admission and capacity unverified."
+  },
+  "early_growth": {
+    "candidate": "CP18D Adaptive PERSIST",
+    "scope": "Diagnostic cutoff 2018. Continuous through that cutoff, no full-engine promotion.",
+    "normal_end_usd": 36173.40199998204,
+    "stress_end_usd": 11035.66050000814,
+    "commit": "1020ad38e2d9748f79520f98da488d53525b0b53",
+    "receipt": "research/rizan_v7_20261204/V7_CP18_PHASE_A_TERMINAL_20261205.json"
+  },
+  "fully_validated": null,
+  "v8_controls": {
+    "growth": {
+      "name": "SOURCE15 fixed",
+      "normal_end_usd": 33012.290049983814,
+      "stress_receipt": "receipts/fixed_B2.json",
+      "receipt": "receipts/fixed_B1.json"
+    },
+    "numerical_risk": {
+      "name": "SOURCE15 configuration",
+      "receipt": "receipts/configuration_B1.json",
+      "stress_receipt": "receipts/configuration_B2.json"
+    },
+    "prospective": null
+  },
+  "static08_reference": {
+    "candidate": "STATIC08 frozen full paired control",
+    "stress_end_usd": 952783682.1639642,
+    "commit": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+    "receipt": "research/rizan_v5_20261202/CP33C_FULL_STATIC08_MARGIN40_PAIRED_TERMINAL_20261203.json",
+    "qualification": "Paired archived comparison, stress MC 61.6454%."
+  }
+}

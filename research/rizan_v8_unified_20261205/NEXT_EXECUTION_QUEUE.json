@@ -1,0 +1,39 @@
+{
+  "queue": [
+    {
+      "order": 1,
+      "candidate": "CP23 paired XAU basket fixed",
+      "status": "READY_AFTER_COMPILE",
+      "dependency": "Canonical hashes pass; native portfolio and seed ownership tests pass."
+    },
+    {
+      "order": 2,
+      "candidate": "CP23 paired XAU basket concurrent",
+      "status": "READY_AFTER_COMPILE",
+      "dependency": "Existing account limits and label-scoped ownership."
+    },
+    {
+      "order": 3,
+      "candidate": "Add native BTC intents and EUR adapter",
+      "status": "PENDING",
+      "dependency": "Review CP23 growth and paired risk evidence. Preserve BTC market-hours and sizing lifecycle."
+    },
+    {
+      "order": 4,
+      "candidate": "Qualify STATIC08 and FAST10 growth recipes alongside UNCAPPED40",
+      "status": "PENDING",
+      "dependency": "Extract policies from pinned source without historical admission or eligibility by equity milestone."
+    },
+    {
+      "order": 5,
+      "candidate": "Independent comprehensive validation",
+      "status": "PENDING",
+      "dependency": "A risk-qualified unified candidate; independent market data and broker execution capacity."
+    }
+  ],
+  "avoid_repeating": [
+    "CP22 hard confidence veto without a different hypothesis",
+    "CP21 minimum-volume variants without addressing demonstrated wallet growth bottleneck",
+    "Existing CP20/CP22 native terminals"
+  ]
+}

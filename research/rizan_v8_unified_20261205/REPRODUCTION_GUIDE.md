@@ -1,0 +1,39 @@
+# RIZAN V8 · SOURCE15 native tranche
+
+The branch starts at RIZAN V7 CP19 `1020ad38e2d9748f79520f98da488d53525b0b53`.
+The native substrate is CP56, with existing CP52 MARGIN_ONLY mode. Build inputs are pinned by `prepare_cp56.py`. The native project compiles the opt-in overlay alongside its existing portfolio authority. The legacy runner is available with the overlay disabled, and the build script can also produce the unmodified baseline.
+
+Use .NET 8, Python 3.11+, NumPy 2.3.5, pandas 2.2.3 and Numba 0.64.0. Provide the private canonical M1 CSV files from the verified input bundle. Its SHA-256 is `382c8ee10b31ad7e7835993a5c67c5d0ee48fdb0dc87170f9d157287e6690477`. The runner checks the three individual market files and both original SOURCE15 signal files.
+
+```bash
+work="$(mktemp -d)"
+v8=research/rizan_v8_unified_20261205
+git fetch --no-tags origin 46c0a465414748ca221b7886e19253bac311bfc0 5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe 03e574f523c4bf63ca42520a94472af1dc3130ad 64f4b0a992ec99d2c441b7e804a39bff5e2e3e34
+python "$v8/prepare_cp56.py" "$work/native" --dotnet "$(command -v dotnet)"
+dotnet "$work/native/build/NovemberReplay.dll" --unified-selftest
+python "$v8/restore_source15.py" "$CANONICAL_INPUTS" "$work/source15"
+for cost in 1 2; do
+  for arm in fixed adaptive persistent concurrent configuration; do
+    python "$v8/run_replay.py" "$arm" "$cost" --inputs "$CANONICAL_INPUTS" \
+      --source15 "$work/source15/cp17_source" --dotnet "$(command -v dotnet)" \
+      --runtime "$work/native/build/NovemberReplay.dll" --output "$work/B$cost/$arm"
+  done
+done
+python "$v8/audit_results.py" --inputs "$CANONICAL_INPUTS" --output "$work/receipts" "$work"/B[12]/*
+```
+
+Use one replay process at a time. Two concurrent shells could exhaust the 2.5 GiB managed heap limit during the construction of the XAU or EUR bar arrays. The reruns use a 4 GiB managed heap limit and preserve the strategy and cost flags.
+
+The two modeled MC methods resample sampled equity and daily regime blocks. Both retain their prior seeds, window sizes and path counts. Order ledgers in the raw receipts are reconciled against the same starting $100 wallet. Source15 shadow observations are separate from wallet cash and their results are available only after the two modeled outcomes mature.
+
+This tranche exercises EURUSD/XAUUSD single-entry contracts. The registry records historical family selection, native runtime provenance and the basket strategies awaiting adapters. Broker capacity, independent prospective evidence and controller-in-loop market-path Monte Carlo remain to be validated.
+
+For the two minimum-lot recovery arms, use `fixed-recovery` and `configuration-recovery`. For the paired-mean evidence gate, use `configuration-mean`. The numbered preregistrations detail each isolated change.
+
+For a physical prefix use `--variant prefix`. It truncates all three market inputs and the two SOURCE15 tapes at 2021-01-01 UTC before starting the native process. `--variant shock` perturbs the first seven calendar days of 2021 by multiplying all market OHLC values by 1.1 and holds the independent SOURCE15 signals constant. Give each variant a separate output parent so it has its own native signal cache. Run the `legacy` arm with the original build and with the overlay in separate output parents for the disabled-control comparison. The validator compares filled orders, cash and sampled equity before 2020-12-30 UTC and the complete original and disabled-overlay legacy receipts.
+
+## CP23
+
+Run `xau-basket-fixed` and `xau-basket-concurrent` with costs 1 and 2. Keep their outputs together under a canonical parent for native tape caching. The basket uses existing native XAU origination, staged order lifecycle and shared V5 capacity; both cost arms simulate the existing legacy macro-off fixture.
+
+If a CP20 or CP22 `--variant shock` copy survived but the original market archive is unavailable, `restore_canonical_from_shock.py <shock-run>/inputs <fresh-output>` verifies the exact SHA-256 of each recovered feed. The CP22 shock directory also includes the two unmodified SOURCE15 tapes under `seed`. Copy `base40057_symbol0.bin` and `base40057_symbol1.bin` as `source15_symbol0.bin` and `source15_symbol1.bin`; `run_replay.py` checks their expected hashes. Do not exchange a shock-run cache with a canonical-run cache.

@@ -1,0 +1,109 @@
+using cAlgo.API;
+using Rizan.Portfolio;
+using X = Rizan.Portfolio.Xau;
+
+sealed partial class Simulation
+{
+    Leg? unifiedXauLeg;
+    readonly HashSet<long> unifiedXauBasketTimes = new();
+
+    void ConfigureUnifiedBasket()
+    {
+        if (!seed.XauBasketEnabled)
+            return;
+        if (MacroDirection.Enabled || CP34BExecution.FullRecovered)
+            throw new InvalidOperationException("UNIFIED_XAU_SCOPE");
+        unifiedXauLeg = legs.Single(l => l.IsXau);
+        seed.XauBasketBusy = () => unifiedXauLeg.Basket != null || unifiedXauLeg.Acks.Count != 0;
+        seed.XauBasketPending = () => unifiedXauLeg.Acks.Count != 0 ||
+            (unifiedXauLeg.Basket != null && (int)unifiedXauLeg.Basket.QueueStage >= 0) ||
+            !string.IsNullOrEmpty((string)unifiedXauLeg.State.PendingLabel);
+        seed.OwnsXauBasketOrder = OwnsXauBasketOrder;
+        seed.IsCurrentXauBasketOrder = IsCurrentXauBasketOrder;
+        host.UnifiedSeedOwner = seed.OwnsSeedPosition;
+    }
+
+    bool OwnsXauBasketOrder(string symbol, string label)
+    {
+        var leg = unifiedXauLeg;
+        if (leg == null || symbol != leg.Symbol ||
+            !label.StartsWith(leg.Prefix + "|", StringComparison.Ordinal))
+            return false;
+        var fields = label.Split('|');
+        return fields.Length >= 4 && long.TryParse(fields[1], out var ticks) &&
+            unifiedXauBasketTimes.Contains(ticks);
+    }
+
+    bool IsCurrentXauBasketOrder(string symbol, string label)
+    {
+        var leg = unifiedXauLeg;
+        if (leg == null || symbol != leg.Symbol)
+            return false;
+        var basket = (X.Basket?)(leg.Basket ?? leg.Tracked);
+        if (basket == null)
+            return false;
+        long ticks = ((DateTime)basket.AtUtc).Ticks;
+        return label.StartsWith(FormattableString.Invariant($"{leg.Prefix}|{ticks}|"), StringComparison.Ordinal);
+    }
+
+    UnifiedTradeIntent? ProposeUnifiedBasket(DateTime at, bool xauMarket)
+    {
+        var leg = unifiedXauLeg;
+        if (leg == null || !xauMarket || leg.Basket != null || leg.Acks.Count != 0 ||
+            (bool)leg.State.Quarantined || host.Positions.Any(p => p.SymbolName == leg.Symbol))
+            return null;
+        if (!xt.Signals.TryGetValue(at, out var point))
+            return null;
+
+        var signal = (X.Signal)point.Signal;
+        var decision = host.Server.TimeInUtc;
+        if (signal.AtUtc > decision || decision >= at.AddMinutes(1) ||
+            at <= (DateTime)leg.State.LastSignalUtc || at <= (DateTime)leg.State.LastRealExitUtc)
+            return null;
+
+        var robot = (X.RizanRobot)leg.Context;
+        var basket = robot.PreviewUnifiedBasket(signal, decision);
+        if (basket == null || basket.ExitUtc <= decision)
+            return null;
+
+        var symbol = host.Symbols.GetSymbol(leg.Symbol);
+        double unit = robot.UnifiedChildUnits;
+        double oneChildRisk = basket.InitialRiskAllocation / basket.InitialWanted;
+        double cap = host.V5Gate!.Preflight(decision, host.Account, host.Positions, host.Symbols,
+            host.PendingOrders.Count, leg.Symbol, basket.InitialWanted * unit,
+            unit, oneChildRisk / unit, cfg.Cost);
+        if (cap < symbol.VolumeInUnitsMin)
+            return null;
+
+        var geometry = new SeedGeometry(basket.Entry, basket.Stop, basket.Target, basket.ExitUtc,
+            oneChildRisk, Math.Abs(symbol.Ask - symbol.Bid), signal.Side);
+        return new(new(1, 0), 0, 0, 0, 0, at, decision, geometry,
+            symbol.GetEstimatedMargin(signal.Side > 0 ? TradeType.Buy : TradeType.Sell, cap),
+            (cap / unit) * oneChildRisk * 1.5, cap, 0, 0, XauBasket: true);
+    }
+
+    bool CommitUnifiedBasket(UnifiedTradeIntent intent)
+    {
+        var leg = unifiedXauLeg!;
+        if (leg.Basket != null || leg.Acks.Count != 0 ||
+            host.Positions.Any(p => p.SymbolName == leg.Symbol))
+            return false;
+        if (!xt.Signals.TryGetValue(intent.SignalTime, out var point))
+            return false;
+        var signal = (X.Signal)point.Signal;
+        DateTime at = intent.SignalTime;
+        leg.Set("_snapshot", new X.ExternalSnapshot
+        {
+            ProducedUtc = at, CoverageFromUtc = at.AddMinutes(-30), CoverageToUtc = at.AddMinutes(495),
+            ForexFactoryOk = true, BlsOk = true, Dgs10 = new() { Delta = -signal.Side, AvailableUtc = at },
+            Dfii10 = new() { Delta = -signal.Side, AvailableUtc = at }
+        });
+        leg.EntryBalance = host.Account.Balance;
+        leg.Call("PrepareBasket", signal, host.Server.TimeInUtc);
+        if (leg.Basket == null)
+            return false;
+        leg.Tracked = leg.Basket;
+        unifiedXauBasketTimes.Add(at.Ticks);
+        return true;
+    }
+}

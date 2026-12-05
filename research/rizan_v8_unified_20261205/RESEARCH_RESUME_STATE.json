@@ -1,0 +1,52 @@
+{
+  "status": "INCOMPLETE",
+  "branch": "research/rizan-v8-unified-causal-20261205",
+  "resolve_checkpoint": "Use the current Git branch head and this file together; the file cannot embed its own commit hash.",
+  "last_financial_checkpoint_commit": "e9ea3cb97f71f366b44a3081808254528d444b55",
+  "last_financial_checkpoint": "CP22_TERMINAL.json",
+  "optimization": {
+    "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
+    "milestones_usd": [
+      100000000,
+      500000000,
+      1000000000,
+      3000000000,
+      5000000000,
+      10000000000
+    ],
+    "current_batch": "CP23_XAU_PREREG.json",
+    "next": "NEXT_EXECUTION_QUEUE.json",
+    "prior_results": "EXPERIMENT_REGISTRY.json"
+  },
+  "champions": "LATEST_CHAMPION.json",
+  "reproduction": "REPRODUCTION_GUIDE.md",
+  "strategy_registry": "STRATEGY_REGISTRY.json",
+  "input_hashes": {
+    "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+    "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+    "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+  },
+  "source15_hashes": {
+    "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+    "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+  },
+  "cutoff_utc": "2026-11-13T03:00:00Z",
+  "runtime_pins": {
+    "donor": "46c0a465414748ca221b7886e19253bac311bfc0",
+    "baseline": "5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe",
+    "base_source": "03e574f523c4bf63ca42520a94472af1dc3130ad",
+    "generator": "prepare_cp56.py",
+    "native_core_tree": "e8aa88fc892411818cd7cc7b59c09139671d8173"
+  },
+  "cache_manifest": {
+    "must_verify": "SHA-256 before use",
+    "canonical": "Exact market files recovered from the previous test copy; archive or verified originals also accepted.",
+    "source15": "Reused exact two binary tapes from CP22, verified before replay.",
+    "native_tapes": "Build from canonical market bytes; reuse within same input and runtime batch only."
+  },
+  "random_seeds": {
+    "sampled_equity": "20261205 + block + 1000 * cost; blocks 12/24/48/96",
+    "daily_regime": "20261205 + block + 100 * regime_mode + 2000; blocks 20/60"
+  },
+  "deployment": "Research only. Production and frozen references outside scope."
+}

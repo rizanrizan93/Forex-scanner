@@ -267,5 +267,13 @@
       "entry": "research/r1_r66_native_recovery_20261129",
       "integration": "Eligible raw modules need contract and prefix checks; no historic year switch or reset."
     }
-  ]
+  ],
+  "cp23_adapter": {
+    "id": "XAU_NATIVE_GROWTH_BASKET",
+    "status": "CANDIDATE_NATIVE_RESEARCH",
+    "risk_authority": "Pinned CP56 UNCAPPED40 V5 gate plus modeled portfolio capacity",
+    "proposal": "Native completed-bar XAU core and family tape with original staged basket sizing and settlement, causal proposal competition with SOURCE15. Archived buy_ok and sell_ok excluded.",
+    "prereg": "CP23_XAU_PREREG.json",
+    "profile": "SOURCE15 market profile with native growth XAU parameters, CP52 margin-only baseline"
+  }
 }

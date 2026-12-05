@@ -1,0 +1,197 @@
+{
+  "completed_search": [
+    {
+      "arm": "adaptive",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 131.09599999996826,
+      "receipt": "receipts/adaptive_B1.json",
+      "raw_receipt_sha256": "5905c6af6328451b796051247876bc2475e6cd07f3db7412288c4fb5db465b5c",
+      "runtime_sha256": "663e1feb5a8399ff187005f885cc6ca1341ba96db840b7fd96eca24c7bd2ff7f",
+      "profile_sha256": "5cf6193d73fc5ad969d6297078916edf174e7e3dc5994265cabc216fe9b9bcf0"
+    },
+    {
+      "arm": "adaptive",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 129.00100000003948,
+      "receipt": "receipts/adaptive_B2.json",
+      "raw_receipt_sha256": "c863a06f0d97299ab07602b71b0f3833702aa07fef29967eb6c68bc186b382b5",
+      "runtime_sha256": "663e1feb5a8399ff187005f885cc6ca1341ba96db840b7fd96eca24c7bd2ff7f",
+      "profile_sha256": "5cf6193d73fc5ad969d6297078916edf174e7e3dc5994265cabc216fe9b9bcf0"
+    },
+    {
+      "arm": "concurrent",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 132.20599999997617,
+      "receipt": "receipts/concurrent_B1.json",
+      "raw_receipt_sha256": "492b869435c54e876ac801343092160011eecdbad476581d578b25473f286d42",
+      "runtime_sha256": "663e1feb5a8399ff187005f885cc6ca1341ba96db840b7fd96eca24c7bd2ff7f",
+      "profile_sha256": "0223327a3fb82ae3c6f76c5b58688da6108c87df78749f3f0bfa8361288a2e9a"
+    },
+    {
+      "arm": "concurrent",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 129.00100000003948,
+      "receipt": "receipts/concurrent_B2.json",
+      "raw_receipt_sha256": "38bd2ed19847e490551dfac2a0e58903c17aa031a22263e1aa373a821066466b",
+      "runtime_sha256": "663e1feb5a8399ff187005f885cc6ca1341ba96db840b7fd96eca24c7bd2ff7f",
+      "profile_sha256": "0223327a3fb82ae3c6f76c5b58688da6108c87df78749f3f0bfa8361288a2e9a"
+    },
+    {
+      "arm": "configuration-mean",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 748.4069999996394,
+      "receipt": "receipts/configuration-mean_B1.json",
+      "raw_receipt_sha256": "6ff9175334cc2b80cea51f5231b2ac1487e38c54686f31472f575a2d951a8532",
+      "runtime_sha256": "ffff2f681598084f1a3adbbb1a70a88b57a2bd4aa35cb28bf1d1d679051189a7",
+      "profile_sha256": "04abadb3b7c11ae1fc4b057d7d02c2c198aa77bd3ff633658856a881141b746b"
+    },
+    {
+      "arm": "configuration-mean",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 410.2576000002242,
+      "receipt": "receipts/configuration-mean_B2.json",
+      "raw_receipt_sha256": "d7cf0f4bb613bcf5d108334d98d49a4dbee8a6c999df1bd6988961e7b5616f2f",
+      "runtime_sha256": "ffff2f681598084f1a3adbbb1a70a88b57a2bd4aa35cb28bf1d1d679051189a7",
+      "profile_sha256": "04abadb3b7c11ae1fc4b057d7d02c2c198aa77bd3ff633658856a881141b746b"
+    },
+    {
+      "arm": "configuration-recovery",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 123.1064999999628,
+      "receipt": "receipts/configuration-recovery_B1.json",
+      "raw_receipt_sha256": "2b5c1c299128ea796476e0a9f1640b6afd52a262823df72cad8f2a9e3ba86f32",
+      "runtime_sha256": "2c90b22fbb3b527a818162fc18ed4ca490a0d4df10f34d1f3c8d9eb7c46a4a29",
+      "profile_sha256": "c6e672f8b65c726129e361731a15ea3d2d5a97b144c29554d9f027f218041619"
+    },
+    {
+      "arm": "configuration-recovery",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 121.49000000003387,
+      "receipt": "receipts/configuration-recovery_B2.json",
+      "raw_receipt_sha256": "e84df1cf2c15d07f79bd75f5f151ca7571c4e367b13884bba5dff71097c96a21",
+      "runtime_sha256": "2c90b22fbb3b527a818162fc18ed4ca490a0d4df10f34d1f3c8d9eb7c46a4a29",
+      "profile_sha256": "c6e672f8b65c726129e361731a15ea3d2d5a97b144c29554d9f027f218041619"
+    },
+    {
+      "arm": "configuration",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 134.16299999996576,
+      "receipt": "receipts/configuration_B1.json",
+      "raw_receipt_sha256": "0719f1fbec96f80f269a5df674424d30d9a620554857f3befa1dd1d4a9ed33b2",
+      "runtime_sha256": "663e1feb5a8399ff187005f885cc6ca1341ba96db840b7fd96eca24c7bd2ff7f",
+      "profile_sha256": "75927d5578ea2f22282e82a59f3647239e214941967dfe6a148db465d1230e90"
+    },
+    {
+      "arm": "configuration",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 130.89850000004105,
+      "receipt": "receipts/configuration_B2.json",
+      "raw_receipt_sha256": "4d2f602548a0056ea97b6584a308ee8b297dbc5fb51764994a2d116be6b569ce",
+      "runtime_sha256": "663e1feb5a8399ff187005f885cc6ca1341ba96db840b7fd96eca24c7bd2ff7f",
+      "profile_sha256": "75927d5578ea2f22282e82a59f3647239e214941967dfe6a148db465d1230e90"
+    },
+    {
+      "arm": "fixed-recovery",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 33012.290049983814,
+      "receipt": "receipts/fixed-recovery_B1.json",
+      "raw_receipt_sha256": "d618ab5a422ff73d36e53dcd51674b53c003636e550147c9dd79d7934338236e",
+      "runtime_sha256": "2c90b22fbb3b527a818162fc18ed4ca490a0d4df10f34d1f3c8d9eb7c46a4a29",
+      "profile_sha256": "6cc3ffad24cb4d4144bd5d9cef1274b335e05910a0a5a62cd7fe300356a4ce96"
+    },
+    {
+      "arm": "fixed-recovery",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 4198.367500003167,
+      "receipt": "receipts/fixed-recovery_B2.json",
+      "raw_receipt_sha256": "f9dba718dddd4b472f5dc3c269992239a6ff051709693c174fa95be4ae1e075b",
+      "runtime_sha256": "2c90b22fbb3b527a818162fc18ed4ca490a0d4df10f34d1f3c8d9eb7c46a4a29",
+      "profile_sha256": "6cc3ffad24cb4d4144bd5d9cef1274b335e05910a0a5a62cd7fe300356a4ce96"
+    },
+    {
+      "arm": "fixed",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 33012.290049983814,
+      "receipt": "receipts/fixed_B1.json",
+      "raw_receipt_sha256": "68e84e652e2bad564446a4889249cbf077055c15799f221cee3544ed7b194fc9",
+      "runtime_sha256": "663e1feb5a8399ff187005f885cc6ca1341ba96db840b7fd96eca24c7bd2ff7f",
+      "profile_sha256": "570c327fd4033cb1bd643dc77968cf38fec60e49128ed3729414692af63923eb"
+    },
+    {
+      "arm": "fixed",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 4201.944000003044,
+      "receipt": "receipts/fixed_B2.json",
+      "raw_receipt_sha256": "1ad65be24498ee0f4570f442af3e08ad65df3184554c4ca1f4b00588d16d6e74",
+      "runtime_sha256": "663e1feb5a8399ff187005f885cc6ca1341ba96db840b7fd96eca24c7bd2ff7f",
+      "profile_sha256": "570c327fd4033cb1bd643dc77968cf38fec60e49128ed3729414692af63923eb"
+    },
+    {
+      "arm": "persistent",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 131.09599999996826,
+      "receipt": "receipts/persistent_B1.json",
+      "raw_receipt_sha256": "a4b884b9a66007f08536f6a61997e36a1a28f6fd039ce58880962aee7535ad30",
+      "runtime_sha256": "663e1feb5a8399ff187005f885cc6ca1341ba96db840b7fd96eca24c7bd2ff7f",
+      "profile_sha256": "42bfcb0229116bc7746ed3987a493de2c58a12c0f21999968555f4f3b98b40fc"
+    },
+    {
+      "arm": "persistent",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 129.00100000003948,
+      "receipt": "receipts/persistent_B2.json",
+      "raw_receipt_sha256": "a5d0fc6ac731a796e178f8ea2f2aead7bf193929ccc5446a284833657739ab55",
+      "runtime_sha256": "663e1feb5a8399ff187005f885cc6ca1341ba96db840b7fd96eca24c7bd2ff7f",
+      "profile_sha256": "42bfcb0229116bc7746ed3987a493de2c58a12c0f21999968555f4f3b98b40fc"
+    }
+  ],
+  "failed_attempts": [
+    {
+      "arm": "fixed B1",
+      "exit": -6,
+      "cause": "Managed heap exhausted during canonical loading. Serial retry at 4 GiB passed."
+    },
+    {
+      "arm": "adaptive B2",
+      "exit": -6,
+      "cause": "Managed heap exhausted during canonical loading. Serial retry at 4 GiB passed."
+    },
+    {
+      "arm": "configuration-recovery B2",
+      "exit": -9,
+      "cause": "Process killed during canonical loading while other native runs held memory. Retry after freeing tmpfs completed."
+    },
+    {
+      "arm": "CP23 first build",
+      "cause": "Native dynamic conditional compilation reported definite-assignment errors and missing namespace imports. Separated dynamic checks from native tape reads and added the required imports; rebuild and self-test passed."
+    }
+  ],
+  "current_batch": {
+    "prereg": "CP23_XAU_PREREG.json",
+    "arms": [
+      "xau-basket-fixed",
+      "xau-basket-concurrent"
+    ],
+    "costs": [
+      1,
+      2
+    ],
+    "status": "COMPILED_REPLAY_SUBMITTED"
+  }
+}
