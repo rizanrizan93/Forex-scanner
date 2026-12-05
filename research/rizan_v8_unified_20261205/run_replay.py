@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 
 HERE = Path(__file__).resolve().parent
@@ -19,7 +20,7 @@ SIGNALS = {
     "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
     "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207",
 }
-ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "legacy")
+ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "legacy")
 
 
 def digest(path):
@@ -66,6 +67,16 @@ def run(args):
     if args.arm != "legacy":
         profile[0]["Id"] = "V8_SOURCE15_" + args.arm.upper()
         profile[0]["Seed"].update(SeedOnly=True, HandoffEquity=1e100)
+    r8 = None
+    if args.arm == "r8-causal-sweep":
+        manifest = json.loads((args.r8_tape / "manifest.json").read_text())
+        r8 = args.r8_tape / "r8_eur_sweep.bin"
+        if (digest(r8) != manifest["r8_tape_sha256"] or
+                manifest["canonical_eur_sha256"] != CANONICAL["eur_2012_2026.csv"] or
+                manifest["source15_eur_sha256"] != SIGNALS["source15_symbol0.bin"] or
+                not manifest["prefix_exact"] or r8.stat().st_size % 40):
+            raise ValueError("Expected the verified, causal R8 tape")
+        profile[0]["Seed"]["Modules"].append({"Id": 17, "Sl": 2, "Tp": 3, "Hold": 3, "Risk": 3})
     if args.variant == "prefix":
         profile[0]["EndYear"] = 2020
     args.output.mkdir(parents=True)
@@ -76,16 +87,19 @@ def run(args):
     for symbol in (0, 1):
         source = args.source15 / f"source15_symbol{symbol}.bin"
         target = seed / f"base40057_symbol{symbol}.bin"
+        extra = r8 if symbol == 0 else None
+        if args.variant != "prefix" and not extra:
+            shutil.copyfile(source, target)
+            continue
+        sources = (source, extra) if extra else (source,)
+        records = b"".join(item.read_bytes() for item in sources)
         if args.variant == "prefix":
-            import struct
             from datetime import datetime, timezone
             cut = datetime.fromisoformat(TEST_CUT.decode()).replace(tzinfo=timezone.utc)
             cut_minute = int(cut.timestamp() // 60)
-            records = source.read_bytes()
-            target.write_bytes(b"".join(records[i:i+40] for i in range(0, len(records), 40)
-                                       if struct.unpack_from("<q", records, i)[0] < cut_minute))
-        else:
-            shutil.copyfile(source, target)
+            records = b"".join(records[i:i+40] for i in range(0, len(records), 40)
+                               if struct.unpack_from("<q", records, i)[0] < cut_minute)
+        target.write_bytes(records)
     (args.output / "profile.json").write_text(json.dumps(profile, indent=2) + "\n")
     (args.output / "macro_off.json").write_text("[]\n")
     env = {key: value for key, value in os.environ.items()
@@ -130,6 +144,8 @@ def run(args):
         if args.variant != "canonical" else CANONICAL,
         "profile_sha256": digest(args.output / "profile.json"), "inputs": CANONICAL,
         "source15": SIGNALS,
+        **({"r8_tape_sha256": digest(r8),
+            "augmented_seed_sha256": digest(seed / "base40057_symbol0.bin")} if r8 else {}),
         "control_variables": {key: value for key, value in env.items() if key.startswith("RESEARCH_")},
     }, indent=2) + "\n")
     with (args.output / "native.log").open("w") as log:
@@ -152,8 +168,11 @@ if __name__ == "__main__":
     parser.add_argument("--variant", choices=("canonical", "prefix", "shock"), default="canonical")
     parser.add_argument("--shock-start", type=date.fromisoformat,
                         default=date(2021, 1, 1), help="UTC date for the seven-day OHLC perturbation")
+    parser.add_argument("--r8-tape", type=Path, help="Directory produced by prepare_r8_sweep.py")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if (args.arm == "r8-causal-sweep") != bool(args.r8_tape):
+        parser.error("--r8-tape is required only for r8-causal-sweep")
     if args.path_seed is not None and (args.arm == "legacy" or not 0 <= args.path_seed < 2**64):
         parser.error("--path-seed requires a unified arm and an unsigned 64-bit integer")
     raise SystemExit(run(args))

@@ -75,6 +75,14 @@
       "receipt": "receipts/xau-matured-edge_B1.json",
       "stress_receipt": "receipts/xau-matured-edge_B2.json",
       "qualification": "Highest stress endpoint through CP34; both sampled and regime MC still fail."
+    },
+    "growth_risk_challenger": {
+      "name": "rank-with-headroom",
+      "normal_end_usd": 96234.06396338908,
+      "stress_end_usd": 13767.158039852618,
+      "receipt": "receipts/rank-with-headroom_B1.json",
+      "stress_receipt": "receipts/rank-with-headroom_B2.json",
+      "qualification": "Sampled MC passes in both and regime MC passes only in normal. Stress regime P95 is 60.21028%."
     }
   },
   "static08_reference": {

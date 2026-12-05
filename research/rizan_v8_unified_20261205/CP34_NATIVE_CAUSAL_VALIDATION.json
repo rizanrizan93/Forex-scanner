@@ -34,5 +34,26 @@
       "eur_2012_2026.csv": "cba55701a33d2a9a6ae5d7651aba9890fdf7e919c7da0609ca023ae3fe26edb9",
       "xau_2012_2026.csv": "15726ba0905dbc26d45513cade25cb9b431be6663e8af20f015768d771614a10"
     }
+  },
+  "active_window_shock": {
+    "shock_start": "2016-01-01",
+    "shock_days": 7,
+    "cost": 1,
+    "compared_strictly_before_utc": "2015-12-30T00:00:00+00:00",
+    "identical_entries": {
+      "OrderLedger": 1157,
+      "CashLedger": 2174,
+      "EquityCurve": 3740
+    },
+    "native_raw_sha256": "37b61bde5b1c96597a174b04a9ef3949c962dc327466b50d87a3ea4ef9ce7737",
+    "physical_input_sha256": {
+      "xau_2012_2026.csv": "6fbb631cc0f9372b31c9f940d4d4d609005827b89681f4832358e070e0b87980",
+      "eur_2012_2026.csv": "8e74a9f1b4a371a5e44180267b2b9ce1128371e14f73c06c7df72d9c9d914f06",
+      "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    },
+    "ending_balance_different": true,
+    "canonical_end_usd": 101965.44479161908,
+    "end_usd": 78503.50653899492,
+    "result": "PASS"
   }
 }

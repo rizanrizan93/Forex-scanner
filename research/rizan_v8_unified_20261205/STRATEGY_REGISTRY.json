@@ -321,7 +321,20 @@
   },
   "cp36_risk": {
     "id": "DRAWDOWN_ADAPTIVE_PROJECTED_HEADROOM",
+    "status": "NATIVE_TESTED_RISK_FAIL",
+    "prereg": "CP36_DRAWDOWN_HEADROOM_PREREG.json",
+    "terminal": "CP36_CP38_TERMINALS.json"
+  },
+  "cp38_ranking_risk": {
+    "id": "PAIRED_GEOMETRIC_PRIORITY_WITH_ADAPTIVE_RISK",
+    "status": "RISK_CHALLENGER_STRESS_REGIME_FAIL",
+    "prereg": "CP38_RANK_HEADROOM_INTERACTION_PREREG.json",
+    "terminal": "CP36_CP38_TERMINALS.json"
+  },
+  "cp39_r8": {
+    "id": "R8_H1_EUR_SWEEP64_SHORT",
     "status": "NATIVE_EXECUTION",
-    "prereg": "CP36_DRAWDOWN_HEADROOM_PREREG.json"
+    "prereg": "CP39_R8_SWEEP_PREREG.json",
+    "signal_audit": "CP39_R8_SWEEP_SIGNAL_AUDIT.json"
   }
 }

@@ -2,15 +2,15 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "CP36 drawdown-adaptive room use",
+      "candidate": "CP39 continuous sourced R8 EUR sweep",
       "status": "NATIVE_EXECUTION",
-      "dependency": "Retain the same high-water floor and compare with CP34."
+      "dependency": "Verified 251 signals and byte-identical truncated prefix. Test both costs with CP36 risk."
     },
     {
       "order": 2,
       "candidate": "CP37 native seeded intraminute path sensitivity",
-      "status": "COMPILED",
-      "dependency": "Use the pinned CP36 portfolio configuration and two paired seeds."
+      "status": "NATIVE_EXECUTION",
+      "dependency": "Complete both cost receipts for both path seeds."
     },
     {
       "order": 3,

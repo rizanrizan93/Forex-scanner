@@ -3,7 +3,7 @@
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint_commit": null,
-  "last_financial_checkpoint": "CP35_TERMINAL.json",
+  "last_financial_checkpoint": "CP36_CP38_TERMINALS.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -14,7 +14,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP36_DRAWDOWN_HEADROOM_PREREG.json",
+    "current_batch": "CP39_R8_SWEEP_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json"
   },
@@ -51,7 +51,9 @@
       "CP34": "ba17a7097e9a76bd3c91d819fcae2e2642b096414d005bb65a806e0b663230b1",
       "CP35": "696392be11432e7a878c6f41a5bd570ed73a8a4b037805571130ec151237947f",
       "CP36": "0599db72ec2ea0ac8baf9f60ccf1af66226bb6204f7d12be3c23c83203c32601",
-      "CP37": "b22e59ab77041a093e5ad2f3a8a9284f7d33913e537a97dbc4b8318a36395037"
+      "CP37": "b22e59ab77041a093e5ad2f3a8a9284f7d33913e537a97dbc4b8318a36395037",
+      "CP38": "aa36fe6bb82a280bb8fe78039f4aa9c27a7b16b1ac3370a3dee7d0bfa31dd214",
+      "CP39": "ef0b7f9cf835f94ccd4b48595e6f0b4748a517499c56af4df9ccf5e2bf980f4b"
     }
   },
   "cache_manifest": {
@@ -68,7 +70,8 @@
       "sha256": "93ec27eea55bc514b7710d403d5bb0a35ddae96c85274e1a4fe3d05b7c6ef17b",
       "storage": "Workspace and user-downloadable archive, no durability guarantee in a different Work environment; remote private storage rejected due to account quota. No raw data published to the public repository.",
       "fallback": "Use verified original input archive or restore_canonical_from_shock.py on an unaltered CP22/26 validation shock copy."
-    }
+    },
+    "r8_sweep": "Verified weights/tape hash and prefix receipt in CP39_R8_SWEEP_SIGNAL_AUDIT.json. Regenerate through prepare_r8_sweep.py from canonical EUR + SOURCE15."
   },
   "random_seeds": {
     "sampled_equity": "20261205 + block + 1000 * cost; blocks 12/24/48/96",
@@ -92,5 +95,5 @@
       "Independent prospective data and FP Markets broker execution and capacity evidence."
     ]
   },
-  "previous_verified_remote_checkpoint": "e8788cc2b763400935c49dc99dba918f20704381"
+  "previous_verified_remote_checkpoint": "cebe63966d9243e9274cd2ebe11a0301d9e2ecd0"
 }

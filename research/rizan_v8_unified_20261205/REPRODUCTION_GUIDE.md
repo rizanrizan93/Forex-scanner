@@ -67,3 +67,7 @@ CP34 receipts show that XAU paired evidence restores trades in otherwise exclude
 CP34 passed the normal-cost physical input prefix and the original future-market perturbation before 2020-12-30 UTC. See `CP34_NATIVE_CAUSAL_VALIDATION.json` for input and receipt SHA-256. The next validation pass uses `--shock-start 2016-01-01` to perturb a period when the candidate still trades.
 
 For CP37 use `--path-seed` with the listed preregistered unsigned seeds and distinct output directories. Reuse the canonical raw market and SOURCE15 tapes; the original native path A/B is selected when the flag is omitted. A simulation made with this flag exercises the original controller and modeled fill process under changed high/low order within each candle. Two seeds per cost are a sensitivity pilot.
+
+CP38 `rank-with-headroom` combines the exact tested CP35 ranking and CP36 projected headroom policies. Its paired cost receipts and CP36 controls are indexed by `CP36_CP38_TERMINALS.json`.
+
+CP39 `r8-causal-sweep` uses the pinned R8 generator on one unbroken EURUSD warmup, preserving the original H1 sweep length, native geometry and directional contract as a module. Run `python prepare_r8_sweep.py --inputs ... --source15 ... --out ...`. Verify the generated manifest against `CP39_R8_SWEEP_SIGNAL_AUDIT.json`. Point `run_replay.py --r8-tape` at the generated directory. The original SOURCE15 tape remains unchanged and the runner records a separate hash for the augmented native input.

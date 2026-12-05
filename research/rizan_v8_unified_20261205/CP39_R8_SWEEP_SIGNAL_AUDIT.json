@@ -1,0 +1,12 @@
+{
+  "generator_sha256": "4dbef075bfa97c5d969b0c3d329798f2a328302fbba17829e255c15261e945bf",
+  "canonical_eur_sha256": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+  "source15_eur_sha256": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+  "r8_tape_sha256": "8599edaa336e20d6a455a840f530b6fde243c9ece9515ebbb3b9a19f59dd0760",
+  "rows": 251,
+  "prefix_rows": 157,
+  "physical_prefix": "2021-01-01T00:00:00+00:00",
+  "prefix_exact": true,
+  "source15_matching_timestamp_side": 21,
+  "source15_nonmatching_timestamp_side": 230
+}

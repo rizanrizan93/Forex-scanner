@@ -1,0 +1,9 @@
+{
+  "hypothesis": "CP36 extends native trading beyond the historic freeze but lacks profitability during 2020–2026. The archived R8 study contains a different EURUSD hourly bearish liquidity sweep. Reuse that entry contract as an additional candidate in the same wallet without the archive's warmup splice or irreversible $125 handoff.",
+  "arm": "r8-causal-sweep",
+  "control": "CP36 drawdown-headroom",
+  "source": "Pinned R1/R66 native recovery source r1_seed_research.py::build, base 31 (H1 sweep / 64 bars), archived NATIVE_FULL_CORE2012_R8 profile.",
+  "contract": "SELL only with completed H4 bearish trend flag, original stop index 2, target index 3, hold index 3, nominal risk index 3 (subject to existing adaptive sizing), and no more than two new R8 attempts per UTC day. Independent ownership and shared risk unchanged.",
+  "causality": "Build unbroken from initial raw market history through canonical cutoff. Audited prefix recomputed from physically truncated independent input view. No historic admissions and no fixed 2019 switch.",
+  "evaluation": "First compare raw tape to SOURCE15 by time/side and run a physical signal prefix check. If the tape is distinct and causal under the check, run two complete native cost comparisons. Archive balance is a historical control for a different engine, and the new trade family must earn promotion prospectively."
+}

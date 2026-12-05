@@ -459,6 +459,46 @@
       "raw_receipt_sha256": "05a4e98abd33ed1b44c51d0c13cc2b34511319ba1e55bd2f3bb0cac427ad2d0a",
       "runtime_sha256": "696392be11432e7a878c6f41a5bd570ed73a8a4b037805571130ec151237947f",
       "profile_sha256": "a58457a673b48c89e586bc8ce483e232f50a3132f1015db5aeaaf2bb18b16b83"
+    },
+    {
+      "arm": "drawdown-headroom",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 95506.19157917435,
+      "receipt": "receipts/drawdown-headroom_B1.json",
+      "raw_receipt_sha256": "a6ccf036822241c7350bf6c8e85db0e52cce15eae47c0e812398277d80d267c9",
+      "runtime_sha256": "0599db72ec2ea0ac8baf9f60ccf1af66226bb6204f7d12be3c23c83203c32601",
+      "profile_sha256": "108b4acf203fe2977ed7e0fffee82cf5d164039ab23080f844c115f865bcb30e"
+    },
+    {
+      "arm": "drawdown-headroom",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 9733.138934587005,
+      "receipt": "receipts/drawdown-headroom_B2.json",
+      "raw_receipt_sha256": "e6d694a0ae17ea32c720ab7f54638ba689200decaed30f6065b6f16179d5034f",
+      "runtime_sha256": "0599db72ec2ea0ac8baf9f60ccf1af66226bb6204f7d12be3c23c83203c32601",
+      "profile_sha256": "108b4acf203fe2977ed7e0fffee82cf5d164039ab23080f844c115f865bcb30e"
+    },
+    {
+      "arm": "rank-with-headroom",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 96234.06396338908,
+      "receipt": "receipts/rank-with-headroom_B1.json",
+      "raw_receipt_sha256": "ca19f65ee8f5abf82b44cde9b416111514343ad18f2cfc28005b606e821544b9",
+      "runtime_sha256": "aa36fe6bb82a280bb8fe78039f4aa9c27a7b16b1ac3370a3dee7d0bfa31dd214",
+      "profile_sha256": "95316ab426c0f8f7f2a0afd70acec1ae398111cb3814b361782f578c65dc5cab"
+    },
+    {
+      "arm": "rank-with-headroom",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 13767.158039852618,
+      "receipt": "receipts/rank-with-headroom_B2.json",
+      "raw_receipt_sha256": "1c0f4c8935fb187610cfec6731327bbfd76ec557d185753e1d1689c2a657b98e",
+      "runtime_sha256": "aa36fe6bb82a280bb8fe78039f4aa9c27a7b16b1ac3370a3dee7d0bfa31dd214",
+      "profile_sha256": "95316ab426c0f8f7f2a0afd70acec1ae398111cb3814b361782f578c65dc5cab"
     }
   ],
   "failed_attempts": [
@@ -483,15 +523,15 @@
     }
   ],
   "current_batch": {
-    "prereg": "CP36_DRAWDOWN_HEADROOM_PREREG.json",
-    "arms": [
-      "drawdown-headroom"
-    ],
+    "prereg": "CP39_R8_SWEEP_PREREG.json",
+    "status": "NATIVE_EXECUTION",
     "costs": [
       1,
       2
     ],
-    "status": "NATIVE_EXECUTION"
+    "arms": [
+      "r8-causal-sweep"
+    ]
   },
   "proxy_screens": [
     {
@@ -506,7 +546,8 @@
     "CP31_TERMINAL.json",
     "CP32_CP33_TERMINAL.json",
     "CP34_TERMINAL.json",
-    "CP35_TERMINAL.json"
+    "CP35_TERMINAL.json",
+    "CP36_CP38_TERMINALS.json"
   ],
   "queued_batch": {
     "prereg": "CP37_CONTROLLER_PATH_PILOT_PREREG.json",
@@ -518,6 +559,6 @@
       2026120601,
       2026120602
     ],
-    "status": "COMPILED"
+    "status": "NATIVE_EXECUTION"
   }
 }

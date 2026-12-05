@@ -1,0 +1,7 @@
+{
+  "hypothesis": "CP35 improved the stress endpoint with evidence-weighted priority, but both cost arms stop making trades in 2019. CP36 extended fills into 2026 and lowered normal regime MC while stress performance regressed. Test whether combining the two isolated changes recovers stress edge while preserving affordable risk headroom.",
+  "arm": "rank-with-headroom",
+  "controls": ["CP34 xau-matured-edge", "CP35 cross-module-rank", "CP36 drawdown-headroom"],
+  "changed": "Enable the existing CP35 priority flag on the existing CP36 configuration. No changes to signal inputs, fills, evidence, or risk formulas.",
+  "evaluation": "Paired native replay from the same $100 wallet, compare outcomes with both independent ablations, order displacement in competing events, time of last order, cash reconciliation, and both risk methods. No other changes or promotion until evidence supports it."
+}
