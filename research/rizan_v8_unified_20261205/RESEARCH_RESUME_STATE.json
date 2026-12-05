@@ -1,9 +1,9 @@
 {
   "status": "INCOMPLETE",
   "branch": "research/rizan-v8-unified-causal-20261205",
-  "resolve_checkpoint": "Use the current Git branch head and this file together; the file cannot embed its own commit hash.",
-  "last_financial_checkpoint_commit": "e9ea3cb97f71f366b44a3081808254528d444b55",
-  "last_financial_checkpoint": "CP22_TERMINAL.json",
+  "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
+  "last_financial_checkpoint_commit": null,
+  "last_financial_checkpoint": "CP23_CP24_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -14,7 +14,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP23_XAU_PREREG.json",
+    "current_batch": "CP25_HEADROOM_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json"
   },

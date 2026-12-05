@@ -40,7 +40,18 @@ static class UnifiedReplaySelfTest
             uncertain.Add(i == 0 ? 4 : -.2, i == 0 ? 4 : -.2);
         Check(uncertain.Score(.02, penalizeUncertainty: false) > 0 && uncertain.Score(.02) < 0,
             "positive paired mean below conservative ranking score");
-        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=10");
+        Check(UnifiedHeadroom.LimitUnits(60, 100, 1, .1, 1, .1, 20) == 1,
+            "portfolio freeze headroom normalizes volume after open risk");
+        Check(UnifiedHeadroom.LimitUnits(55, 100, 0, .1, 1, .1, 20) == 0,
+            "headroom keeps the original high-water freeze");
+        var nativeRank = SeedController.Rank(new[] {
+            ranked[0] with { BtcBasket = true, GrowthScore = 0 },
+            ranked[1] with { XauBasket = true, GrowthScore = 0 },
+            ranked[2] with { GrowthScore = 0 }
+        }).ToArray();
+        Check(nativeRank[0].XauBasket && nativeRank[1].BtcBasket,
+            "native basket priorities use the common rank");
+        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=13");
     }
 
     static void Check(bool condition, string name)

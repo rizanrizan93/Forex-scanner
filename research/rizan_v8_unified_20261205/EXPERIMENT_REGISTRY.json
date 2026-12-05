@@ -159,6 +159,66 @@
       "raw_receipt_sha256": "a5d0fc6ac731a796e178f8ea2f2aead7bf193929ccc5446a284833657739ab55",
       "runtime_sha256": "663e1feb5a8399ff187005f885cc6ca1341ba96db840b7fd96eca24c7bd2ff7f",
       "profile_sha256": "42bfcb0229116bc7746ed3987a493de2c58a12c0f21999968555f4f3b98b40fc"
+    },
+    {
+      "arm": "xau-basket-fixed",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 7359.968026314442,
+      "receipt": "receipts/xau-basket-fixed_B1.json",
+      "raw_receipt_sha256": "7e0e89019a5a1cd88c4e60fc8ffee17d9ed15afa0f20580b62127021a7dffb98",
+      "runtime_sha256": "0b28bfe52dd214a661c474a7a84c5d1ab49d8f601dac09dfb3a4690e96547f4c",
+      "profile_sha256": "9b33d2b7b843f907aa0ff9ed57cd4442fd23642cc425c112c6550e3ad18a341b"
+    },
+    {
+      "arm": "xau-basket-fixed",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 1156.609000000915,
+      "receipt": "receipts/xau-basket-fixed_B2.json",
+      "raw_receipt_sha256": "5f5024d4aadd6d8f725c66b2b4642e5076b5a0fb2edcdb3500a18758aaccb38f",
+      "runtime_sha256": "0b28bfe52dd214a661c474a7a84c5d1ab49d8f601dac09dfb3a4690e96547f4c",
+      "profile_sha256": "9b33d2b7b843f907aa0ff9ed57cd4442fd23642cc425c112c6550e3ad18a341b"
+    },
+    {
+      "arm": "xau-basket-concurrent",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 10105.343473682122,
+      "receipt": "receipts/xau-basket-concurrent_B1.json",
+      "raw_receipt_sha256": "303abf930f9b22faf1867c9a5d22bc0f53120f62262d92168b585627d5c7b968",
+      "runtime_sha256": "0b28bfe52dd214a661c474a7a84c5d1ab49d8f601dac09dfb3a4690e96547f4c",
+      "profile_sha256": "880e834154480e1b3f1df7ca51b359e0d2aaf75fe88a74536fa9dc2573d1d573"
+    },
+    {
+      "arm": "xau-basket-concurrent",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 794.0260000006945,
+      "receipt": "receipts/xau-basket-concurrent_B2.json",
+      "raw_receipt_sha256": "c4a1dfed0924f3d57ae476ae99cfc9c486b879ccdc17501a9f147415fda1feaf",
+      "runtime_sha256": "0b28bfe52dd214a661c474a7a84c5d1ab49d8f601dac09dfb3a4690e96547f4c",
+      "profile_sha256": "880e834154480e1b3f1df7ca51b359e0d2aaf75fe88a74536fa9dc2573d1d573"
+    },
+    {
+      "arm": "three-asset-basket",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 10105.343473682122,
+      "receipt": "receipts/three-asset-basket_B1.json",
+      "raw_receipt_sha256": "59626a27fc117d36f23000c92e3cb5174a1fa4add6ece3f110e66c5e42b9dae5",
+      "runtime_sha256": "3b32b7e41319911ce140559957db9f9d4a763c37ced1f97ad3342d986f5a4169",
+      "profile_sha256": "8530d9b6e98efada1204b764af3d721980dffe741fe06c9f8b492b0bb4c573b1"
+    },
+    {
+      "arm": "three-asset-basket",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "end_usd": 794.0260000006945,
+      "receipt": "receipts/three-asset-basket_B2.json",
+      "raw_receipt_sha256": "877634500cd33191443d1899869c2c0e34f3e1ed9fdd40ae886ee5186c6e68d4",
+      "runtime_sha256": "3b32b7e41319911ce140559957db9f9d4a763c37ced1f97ad3342d986f5a4169",
+      "profile_sha256": "8530d9b6e98efada1204b764af3d721980dffe741fe06c9f8b492b0bb4c573b1"
     }
   ],
   "failed_attempts": [
@@ -183,15 +243,15 @@
     }
   ],
   "current_batch": {
-    "prereg": "CP23_XAU_PREREG.json",
+    "status": "COMPILED_REPLAY_SUBMITTED",
+    "prereg": "CP25_HEADROOM_PREREG.json",
     "arms": [
-      "xau-basket-fixed",
-      "xau-basket-concurrent"
+      "fixed-headroom",
+      "three-asset-headroom"
     ],
     "costs": [
       1,
       2
-    ],
-    "status": "COMPILED_REPLAY_SUBMITTED"
+    ]
   }
 }

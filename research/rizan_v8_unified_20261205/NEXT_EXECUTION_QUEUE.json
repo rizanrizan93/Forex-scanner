@@ -1,21 +1,27 @@
 {
   "queue": [
     {
+      "order": 0,
+      "candidate": "CP25 projected portfolio headroom",
+      "status": "REPLAY_SUBMITTED",
+      "dependency": "CP23/24 documented flat freeze before BTC data coverage."
+    },
+    {
       "order": 1,
       "candidate": "CP23 paired XAU basket fixed",
-      "status": "READY_AFTER_COMPILE",
+      "status": "TERMINAL",
       "dependency": "Canonical hashes pass; native portfolio and seed ownership tests pass."
     },
     {
       "order": 2,
       "candidate": "CP23 paired XAU basket concurrent",
-      "status": "READY_AFTER_COMPILE",
+      "status": "TERMINAL",
       "dependency": "Existing account limits and label-scoped ownership."
     },
     {
       "order": 3,
       "candidate": "Add native BTC intents and EUR adapter",
-      "status": "PENDING",
+      "status": "BTC_COMPILED_NO_FILL_BEFORE_FREEZE",
       "dependency": "Review CP23 growth and paired risk evidence. Preserve BTC market-hours and sizing lifecycle."
     },
     {

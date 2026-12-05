@@ -21,6 +21,8 @@ sealed partial class Simulation
         seed.OwnsXauBasketOrder = OwnsXauBasketOrder;
         seed.IsCurrentXauBasketOrder = IsCurrentXauBasketOrder;
         host.UnifiedSeedOwner = seed.OwnsSeedPosition;
+        if (seed.BtcBasketEnabled)
+            ConfigureUnifiedBtcBasket();
     }
 
     bool OwnsXauBasketOrder(string symbol, string label)

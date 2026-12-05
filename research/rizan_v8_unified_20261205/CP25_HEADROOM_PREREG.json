@@ -1,0 +1,9 @@
+{
+  "hypothesis": "Treat distance to the 45% native freeze as allocatable portfolio headroom before entering. CP23 sequential B1/B2 hit the freeze and rejected 5,443 / 5,081 subsequent submissions, while the terminal XAU basket contribution was negative. A headroom-aware size may prevent a long-lived flat lockout while retaining the original risk thresholds.",
+  "arms": [
+    "fixed-headroom against CP20 fixed SOURCE15",
+    "three-asset-headroom against CP24 three-asset-basket"
+  ],
+  "rule": "Compute room = equity - max(peak,equity)*0.55 - 1.5*(openRisk+reservedRisk). Cap new stressed loss plus modeled entry friction to one half of remaining room. Apply before native growth sizing and to seed reservation. Recheck against fresh quote and marked account before order submission. Broker minimum, position lifecycle, V5 portfolio limits, high-water mark and native hard freeze remain authoritative.",
+  "success": "Improve paired full-replay growth substantially with the same hard-risk constraints and verify whether the last-fill date advances. Record residual minimum-lot constraints; do not promote merely for keeping the engine active."
+}

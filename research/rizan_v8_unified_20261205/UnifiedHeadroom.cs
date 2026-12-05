@@ -1,0 +1,18 @@
+static class UnifiedHeadroom
+{
+    public static double LimitUnits(double equity, double peak, double reservedAndOpenRisk,
+        double costPerUnit, double riskPerUnit, double step, double desired)
+    {
+        if (!double.IsFinite(equity) || equity <= 0 || !double.IsFinite(peak) || peak <= 0 ||
+            !double.IsFinite(reservedAndOpenRisk) || reservedAndOpenRisk < 0 ||
+            !double.IsFinite(costPerUnit) || costPerUnit < 0 ||
+            !double.IsFinite(riskPerUnit) || riskPerUnit <= 0 ||
+            !double.IsFinite(step) || step <= 0 || !double.IsFinite(desired) || desired <= 0)
+            return 0;
+        double room = equity - .55 * Math.Max(peak, equity) - 1.5 * reservedAndOpenRisk;
+        if (!(room > 0))
+            return 0;
+        double units = .5 * room / (costPerUnit + 1.5 * riskPerUnit);
+        return Math.Floor(Math.Min(desired, units) / step + 1e-9) * step;
+    }
+}

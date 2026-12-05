@@ -1,6 +1,6 @@
 using cAlgo.API;
 
-enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent }
+enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom }
 
 readonly record struct ModuleKey(int Symbol, int Family);
 readonly record struct SeedGeometry(
@@ -11,7 +11,7 @@ readonly record struct UnifiedTradeIntent(
     ModuleKey Module, int SlIndex, int TpIndex, int HoldIndex, int RiskIndex,
     DateTime SignalTime, DateTime DecisionTime, SeedGeometry Geometry,
     double EstimatedMargin, double EstimatedStressedLoss, double RequestedUnits,
-    double GrowthScore, int MaturedSamples, bool Recovery = false, bool XauBasket = false);
+    double GrowthScore, int MaturedSamples, bool Recovery = false, bool XauBasket = false, bool BtcBasket = false);
 
 sealed class PairedGrowthEvidence
 {
@@ -113,16 +113,20 @@ sealed partial class SeedController
     int maximumPositions, switches;
 
     public bool UnifiedEnabled => unifiedArm != UnifiedArm.Off;
-    public bool XauBasketEnabled => unifiedArm is UnifiedArm.XauBasketFixed or UnifiedArm.XauBasketConcurrent;
+    public bool XauBasketEnabled => unifiedArm is UnifiedArm.XauBasketFixed or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom;
+    public bool BtcBasketEnabled => unifiedArm is UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom;
+    public Func<bool>? BtcBasketPending { get; set; }
+    public Func<string, string, bool>? OwnsBtcBasketOrder { get; set; }
+    public Func<string, string, bool>? IsCurrentBtcBasketOrder { get; set; }
     public Func<bool>? XauBasketBusy { get; set; }
     public Func<bool>? XauBasketPending { get; set; }
     public Func<string, string, bool>? OwnsXauBasketOrder { get; set; }
     public Func<string, string, bool>? IsCurrentXauBasketOrder { get; set; }
     public bool OwnsSeedPosition(long id) => owners.ContainsKey(id);
-    bool FixedOrder => unifiedArm is UnifiedArm.Fixed or UnifiedArm.FixedRecovery || XauBasketEnabled;
+    bool FixedOrder => unifiedArm is UnifiedArm.Fixed or UnifiedArm.FixedRecovery or UnifiedArm.FixedHeadroom || XauBasketEnabled;
     bool RecoveryEnabled => unifiedArm is UnifiedArm.FixedRecovery or UnifiedArm.ConfigurationRecovery;
     bool DynamicSizing => unifiedArm is UnifiedArm.Configuration or UnifiedArm.ConfigurationRecovery or UnifiedArm.ConfigurationMean;
-    bool ConcurrentPositions => DynamicSizing || unifiedArm is UnifiedArm.Concurrent or UnifiedArm.XauBasketConcurrent;
+    bool ConcurrentPositions => DynamicSizing || unifiedArm is UnifiedArm.Concurrent or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom;
     bool IncumbentPreference => ConcurrentPositions || unifiedArm == UnifiedArm.Persistent;
 
     static UnifiedArm ReadUnifiedArm()
@@ -142,6 +146,9 @@ sealed partial class SeedController
             "configuration-mean" => UnifiedArm.ConfigurationMean,
             "xau-basket-fixed" => UnifiedArm.XauBasketFixed,
             "xau-basket-concurrent" => UnifiedArm.XauBasketConcurrent,
+            "three-asset-basket" => UnifiedArm.ThreeAssetBasket,
+            "three-asset-headroom" => UnifiedArm.ThreeAssetHeadroom,
+            "fixed-headroom" => UnifiedArm.FixedHeadroom,
             _ => throw new ArgumentException("UNKNOWN_UNIFIED_RESEARCH_ARM")
         };
     }
@@ -207,9 +214,10 @@ sealed partial class SeedController
     }
 
     public void EnterUnified(DateTime at, bool hasEur, bool hasXau, Data eur, Data xau,
-        UnifiedTradeIntent? basket = null, Func<UnifiedTradeIntent, bool>? commitBasket = null)
+        UnifiedTradeIntent? basket = null, UnifiedTradeIntent? btc = null,
+        Func<UnifiedTradeIntent, bool>? commitBasket = null)
     {
-        if (!tape.TryGetValue(at, out var points) && basket == null)
+        if (!tape.TryGetValue(at, out var points) && basket == null && btc == null)
             return;
 
         DateTime decision = host.Server.TimeInUtc;
@@ -229,7 +237,8 @@ sealed partial class SeedController
 
         if (host.PendingOrders.Count != 0 ||
             host.Positions.Any(position => !owners.ContainsKey(position.Id) &&
-                !(IsCurrentXauBasketOrder?.Invoke(position.SymbolName, position.Label) ?? false)))
+                !(IsCurrentXauBasketOrder?.Invoke(position.SymbolName, position.Label) ?? false) &&
+                !(IsCurrentBtcBasketOrder?.Invoke(position.SymbolName, position.Label) ?? false)))
             throw new InvalidOperationException("UNIFIED_UNRECONCILED_WALLET");
         if (!host.PortfolioReady)
         {
@@ -247,6 +256,11 @@ sealed partial class SeedController
         {
             intents.Add(proposal);
             Bump("XauBasketProposals");
+        }
+        if (btc is UnifiedTradeIntent btcProposal)
+        {
+            intents.Add(btcProposal);
+            Bump("BtcBasketProposals");
         }
         foreach (var point in (points ?? Enumerable.Empty<SeedPoint>()).Distinct().OrderBy(p => p.Symbol).ThenBy(p => p.Trend)
                      .ThenBy(p => p.Side).ThenBy(p => p.Atr).ThenBy(p => p.Anchor))
@@ -327,16 +341,16 @@ sealed partial class SeedController
                 Bump("OwnershipConflict");
                 continue;
             }
-            if (XauBasketBusy?.Invoke() == true &&
-                (!ConcurrentPositions || symbol == 1 || XauBasketPending?.Invoke() == true))
+            if (BtcBasketPending?.Invoke() == true || (XauBasketBusy?.Invoke() == true &&
+                (!ConcurrentPositions || symbol == 1 || XauBasketPending?.Invoke() == true)))
             {
                 Bump("BasketOwnershipConflict");
                 continue;
             }
-            if (intent.XauBasket)
+            if (intent.XauBasket || intent.BtcBasket)
             {
                 if (!halted && host.Server.TimeInUtc < at.AddMinutes(1) && commitBasket!(intent))
-                    Bump("XauBasketsPrepared");
+                    Bump(intent.XauBasket ? "XauBasketsPrepared" : "BtcBasketRequests");
                 continue;
             }
             if (decision < cooldown.GetValueOrDefault(symbol))
@@ -369,7 +383,7 @@ sealed partial class SeedController
 
     internal static IOrderedEnumerable<UnifiedTradeIntent> Rank(IEnumerable<UnifiedTradeIntent> intents) =>
         intents.OrderByDescending(p => p.GrowthScore)
-            .ThenByDescending(p => p.XauBasket)
+            .ThenByDescending(p => p.XauBasket).ThenByDescending(p => p.BtcBasket)
             .ThenBy(p => p.Module.Symbol).ThenBy(p => p.Module.Family)
             .ThenBy(p => p.Geometry.Stop).ThenBy(p => p.Geometry.Target)
             .ThenBy(p => p.RiskIndex);
@@ -458,7 +472,8 @@ sealed partial class SeedController
         {
             if (!owners.TryGetValue(position.Id, out var owner))
             {
-                if (IsCurrentXauBasketOrder?.Invoke(position.SymbolName, position.Label) == true)
+                if (IsCurrentXauBasketOrder?.Invoke(position.SymbolName, position.Label) == true ||
+                    IsCurrentBtcBasketOrder?.Invoke(position.SymbolName, position.Label) == true)
                     continue;
                 throw new InvalidOperationException("UNIFIED_POSITION_WITHOUT_OWNER");
             }
@@ -470,7 +485,8 @@ sealed partial class SeedController
             var historical = host.History[cp56HistoryCursor++];
             if (!owners.Remove(historical.PositionId, out var owner))
             {
-                if (OwnsXauBasketOrder?.Invoke(historical.SymbolName, historical.Label) == true)
+                if (OwnsXauBasketOrder?.Invoke(historical.SymbolName, historical.Label) == true ||
+                    OwnsBtcBasketOrder?.Invoke(historical.SymbolName, historical.Label) == true)
                     continue;
                 throw new InvalidOperationException("UNIFIED_SETTLEMENT_WITHOUT_OWNER");
             }

@@ -30,7 +30,7 @@ def apply(tree):
         (" public object Run(){\n  bool cp37Waiting", " public object Run(){\n  seed.ValidateUnifiedScope();\n  ConfigureUnifiedBasket();\n  bool cp37Waiting"),
         ("seed.Manage(host.Server.TimeInUtc);seed.Enter(at);if(seed.GrowthEnabled)",
          "seed.Manage(host.Server.TimeInUtc);if(seed.UnifiedEnabled)seed.EnterUnified(at,he,hx,ed,xd,"
-         "ProposeUnifiedBasket(at,hx),CommitUnifiedBasket);"
+         "ProposeUnifiedBasket(at,hx),ProposeUnifiedBtcBasket(at,hb),CommitUnifiedNativeBasket);"
          "else seed.Enter(at);if(seed.GrowthEnabled)"),
         ('if(V5ReplayGate.Enabled)File.WriteAllText(args[2]+".v5_gate.json",JsonSerializer.Serialize(engine.V5Audit()));',
          'if(V5ReplayGate.Enabled)File.WriteAllText(args[2]+".v5_gate.json",JsonSerializer.Serialize(engine.V5Audit()));'
@@ -51,6 +51,25 @@ def apply(tree):
         ("label,v5SeedStop,out var approvedVolume)", "label,v5SeedStop,out var approvedVolume,UnifiedMinimumRecovery)"),
     ])
     rewrite(native / "V5ReplayGate.cs", [
+        (" readonly OrderAuthority authority;", """ readonly OrderAuthority authority;
+ readonly bool unifiedHeadroom = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
+     is "fixed-headroom" or "three-asset-headroom";"""),
+        ("  return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput",
+         """  if(unifiedHeadroom)
+    desired=UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,
+        v.Account.OpenRisk+v.Account.ReservedRisk,costUnit,riskUnit,step,desired);
+  return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput"""),
+        ("   decimal safeCapital=seed?capital-(decimal)(volume*costUnit):capital;",
+         """   double desiredVolume=volume;
+   if(seed&&unifiedHeadroom){
+    var mark=View(now,a,positions,symbols,pending,feeFactor).Account;
+    desiredVolume=UnifiedHeadroom.LimitUnits(mark.Equity,authority.RiskState.Peak,
+        mark.OpenRisk+mark.ReservedRisk,costUnit,(double)riskUnit,s.VolumeInUnitsStep,volume);
+    if(desiredVolume<s.VolumeInUnitsMin)return Deny("UNIFIED_FREEZE_HEADROOM");
+   }
+   decimal safeCapital=seed?capital-(decimal)(desiredVolume*costUnit):capital;"""),
+        ("new CapacityRequest((decimal)volume,riskUnit,seed?safeCapital",
+         "new CapacityRequest((decimal)desiredVolume,riskUnit,seed?safeCapital"),
         ("double absoluteSeedStop,out double admittedVolume){",
          "double absoluteSeedStop,out double admittedVolume,bool minimumRecovery=false){"),
         ("   var proposal=new OrderProposal", """   if(minimumRecovery&&(!seed||authority.RiskState.Halted||pending!=0||a.Margin!=0||
@@ -99,7 +118,50 @@ def apply(tree):
     if text.count(needle) != 1:
         raise ValueError("XAU basket anchor mismatch")
     robot.write_text(text.replace(needle, helper + needle))
-    for filename in ("UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs", "UnifiedXauBasket.cs"):
+    rewrite(tree / "source/BtcEngine.cs", [
+        ("    internal void Enter(BtcSignal s,DateTime now){", """#if REPLAY
+    internal bool OwnsUnifiedBtcOrder(string label) =>
+        label == Prefix + "|" + state.EntryAt.Ticks ||
+        label.StartsWith(Prefix + "|" + state.EntryAt.Ticks + "|", StringComparison.Ordinal);
+
+    internal (double Entry,double Distance,double TargetDistance,DateTime Expiry,double Units)?
+        PreviewUnifiedBtcBasket(BtcSignal s, DateTime now)
+    {
+        if (!replay || !RecoveryReady || s.At>now || now>s.At.AddSeconds(5) ||
+            s.At<=state.LastSignal || Owned.Any() || ResearchBatchQueued ||
+            !Host.PortfolioReady || !Host.NoForeignExposure() ||
+            !BtcWeekendPolicy.CanEnter(now,weekClose,marketOpen,state.WeekendLockUntil) ||
+            !EntryFamilies.ValidBtcOrigin(s.Origin) || CP34BExecution.IsRecovered(s.Origin))
+            return null;
+        int side = s.Side;
+        double entry = (side>0 ? Symbol.Ask : Symbol.Bid) + side*Symbol.Bid*.0001;
+        double dist = CP34BExecution.Stop(s.Origin,s.Atr,(side>0?RP.C.BtcBuyStop:RP.C.BtcSellStop)*s.Atr);
+        if (!double.IsFinite(entry) || entry<=0 || !double.IsFinite(dist) || dist<=0 ||
+            entry-side*dist<=0 || side*(entry-s.Reference)>.5*s.Atr)
+            return null;
+        double risk=(side>0?.23:.18)*RP.C.BtcRisk;
+        if (EntryFamilies.IsAdded(s.Origin))
+            risk=Math.Min(risk,.025);
+        risk=CP34BExecution.Limit(s.Origin,risk)*EarlyRiskPolicy.Factor(Instrument,now,Account.Balance);
+        double value=Symbol.PipValue/Symbol.PipSize;
+        if (!double.IsFinite(value) || value<=0)
+            return null;
+        double amount=Math.Min(100,Math.Min(Account.Balance,Account.Equity)*risk/(dist+.0011*entry));
+        double units=Symbol.NormalizeVolumeInUnits(Math.Floor(amount/.01+1e-12)*.01/value,RoundingMode.Down);
+        units=Host.CapBtc(this,units,dist,entry,side,value);
+        if (units<Symbol.VolumeInUnitsMin || units*value<.01)
+            return null;
+        double r=CP34BExecution.Target(s.Origin,s.Origin==EntryFamilies.BtcH4Compress32?8d:
+            (side>0?RP.C.BtcBuyTarget:RP.C.BtcSellTarget));
+        DateTime expiry=s.At.AddHours(CP34BExecution.Hours(s.Origin,side>0?RP.C.BtcBuyHours:RP.C.BtcSellHours));
+        if (weekClose.HasValue && expiry>weekClose.Value.AddMinutes(-BtcWeekendPolicy.FlattenMinutes))
+            expiry=weekClose.Value.AddMinutes(-BtcWeekendPolicy.FlattenMinutes);
+        return (entry,dist,dist*r,expiry,Math.Min(units,Symbol.VolumeInUnitsMax));
+    }
+#endif
+    internal void Enter(BtcSignal s,DateTime now){"""),
+    ])
+    for filename in ("UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs", "UnifiedXauBasket.cs", "UnifiedBtcBasket.cs", "UnifiedHeadroom.cs"):
         shutil.copy2(HERE / filename, native / filename)
 
 

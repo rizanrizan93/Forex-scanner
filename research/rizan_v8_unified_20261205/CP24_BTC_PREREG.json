@@ -1,0 +1,7 @@
+{
+  "hypothesis": "The original BTC lifecycle added roughly $143.4m of 1x net P&L in the archived UNCAPPED40 control, so admitting its causal intents to the existing combined wallet has more upside than another SOURCE15 risk-grid search.",
+  "comparison": "CP23 XAU basket concurrent vs the identical portfolio with native BTC basket intents enabled. Use one wallet, CP56 modeled settlement, identical market bytes, XAU policy, SOURCE15 tape and costs. Do not load retrospective BTC activations.",
+  "selection": "Common event ordering with native XAU basket priority, then BTC basket, then fixed SOURCE15. Existing BTC window, signal, funding, capacity, expiry and protection rules remain authoritative. Price availability follows its feed; no year or capital handoff.",
+  "concurrency": "Do not submit a competing module while XAU or BTC owns a pending basket tranche. Allow concurrent positions across distinct symbols once native child submission is reconciled. Match all position identities and preserve native per-symbol capacity and portfolio caps.",
+  "tests": "Paired native runs, source15 fixed and CP23 paired controls, realized per-symbol attribution, Monte Carlo, exact ledger reconciliation, no production deployment."
+}
