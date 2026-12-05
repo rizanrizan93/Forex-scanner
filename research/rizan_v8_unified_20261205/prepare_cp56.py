@@ -16,7 +16,7 @@ EXPECTED_TREE = "e8aa88fc892411818cd7cc7b59c09139671d8173"
 
 
 def git(*args):
-    return subprocess.check_output(["git", "-C", str(HERE), *args])
+    return subprocess.check_output(["git", "-C", str(HERE.parents[1]), *args])
 
 
 def prepare(output, dotnet, overlay):

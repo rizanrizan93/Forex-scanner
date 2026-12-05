@@ -1,0 +1,13 @@
+{
+  "hypothesis": "Below the unchanged 45% native freeze, sequential reserve scaling can zero an otherwise affordable broker minimum. Reuse the CP13B 20%-of-stressed-headroom rule at the same native reservation boundary to test whether small balances can keep trading.",
+  "baseline_observed": {
+    "fixed_B1": {"balance": 33012.29, "floating_dd_pct": 45.052},
+    "fixed_B2": {"balance": 4201.94, "floating_dd_pct": 45.018},
+    "configuration_B1": {"balance": 134.16, "native_below_broker_minimum": 277},
+    "configuration_B2": {"balance": 130.90, "native_below_broker_minimum": 304}
+  },
+  "arms": ["fixed-recovery against fixed", "configuration-recovery against configuration"],
+  "eligibility": "Flat reconciled wallet, 30% <= current native DD < 45%, ordinary computed lot times existing 0.35 defensive scale below the broker minimum, one minimum lot affordable within the unscaled original candidate budget and CP13B post-cost stressed headroom.",
+  "reservation": "Existing OrderAuthority with BudgetEnvelope for this single minimum-size proposal. Effective risk and margin budgets continue to contract with drawdown. Recheck the 20% headroom condition at native admission using contemporaneous quote, exact proposed stop and native governor peak. Never clear the high-water mark, alter freeze/halt, or use the recovery exemption for an open portfolio.",
+  "comparison": "Same signal bytes, evidence, score, cost, geometry and cash path. Recoveries are counted separately. Promotion requires paired risk gates and additional validation."
+}

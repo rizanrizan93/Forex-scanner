@@ -39,10 +39,23 @@ def apply(tree):
     rewrite(native / "ApiStubs.cs", [
         (" protected TradeResult ExecuteMarketOrder(TradeType side,string symbol,double volume,string label,double sl,double tp,string comment){",
          " internal double? UnifiedAbsoluteStop { get; set; }\n"
+         " internal bool UnifiedMinimumRecovery { get; set; }\n"
          " protected TradeResult ExecuteMarketOrder(TradeType side,string symbol,double volume,string label,double sl,double tp,string comment){"),
         ("   v5SeedStop=(d>0?before.Ask:before.Bid)",
          "   v5SeedStop=UnifiedAbsoluteStop??((d>0?before.Ask:before.Bid)"),
         ("*before.PipSize;\n  }", "*before.PipSize);\n  }"),
+        ("label,v5SeedStop,out var approvedVolume)", "label,v5SeedStop,out var approvedVolume,UnifiedMinimumRecovery)"),
+    ])
+    rewrite(native / "V5ReplayGate.cs", [
+        ("double absoluteSeedStop,out double admittedVolume){",
+         "double absoluteSeedStop,out double admittedVolume,bool minimumRecovery=false){"),
+        ("   var proposal=new OrderProposal", """   if(minimumRecovery&&(!seed||authority.RiskState.Halted||pending!=0||a.Margin!=0||
+       volume!=s.VolumeInUnitsMin||!SeedController.FitsMinimumRecovery(a.Equity,
+           authority.RiskState.Peak,positions.Count,volume*costUnit,volume*(double)riskUnit)))
+       return Deny("UNIFIED_MINIMUM_RECOVERY_BUDGET");
+   var proposal=new OrderProposal"""),
+        ("safeCapital*.5m:capital*.5m,1),growth);",
+         "safeCapital*.5m:capital*.5m,1),growth||minimumRecovery);"),
     ])
     for filename in ("UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs"):
         shutil.copy2(HERE / filename, native / filename)

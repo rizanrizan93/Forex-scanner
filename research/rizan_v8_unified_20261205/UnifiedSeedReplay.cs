@@ -1,6 +1,6 @@
 using cAlgo.API;
 
-enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration }
+enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery }
 
 readonly record struct ModuleKey(int Symbol, int Family);
 readonly record struct SeedGeometry(
@@ -11,7 +11,7 @@ readonly record struct UnifiedTradeIntent(
     ModuleKey Module, int SlIndex, int TpIndex, int HoldIndex, int RiskIndex,
     DateTime SignalTime, DateTime DecisionTime, SeedGeometry Geometry,
     double EstimatedMargin, double EstimatedStressedLoss, double RequestedUnits,
-    double GrowthScore, int MaturedSamples);
+    double GrowthScore, int MaturedSamples, bool Recovery = false);
 
 sealed class PairedGrowthEvidence
 {
@@ -113,6 +113,11 @@ sealed partial class SeedController
     int maximumPositions, switches;
 
     public bool UnifiedEnabled => unifiedArm != UnifiedArm.Off;
+    bool FixedOrder => unifiedArm is UnifiedArm.Fixed or UnifiedArm.FixedRecovery;
+    bool RecoveryEnabled => unifiedArm is UnifiedArm.FixedRecovery or UnifiedArm.ConfigurationRecovery;
+    bool DynamicSizing => unifiedArm is UnifiedArm.Configuration or UnifiedArm.ConfigurationRecovery;
+    bool ConcurrentPositions => DynamicSizing || unifiedArm == UnifiedArm.Concurrent;
+    bool IncumbentPreference => ConcurrentPositions || unifiedArm == UnifiedArm.Persistent;
 
     static UnifiedArm ReadUnifiedArm()
     {
@@ -126,6 +131,8 @@ sealed partial class SeedController
             "persistent" => UnifiedArm.Persistent,
             "concurrent" => UnifiedArm.Concurrent,
             "configuration" => UnifiedArm.Configuration,
+            "fixed-recovery" => UnifiedArm.FixedRecovery,
+            "configuration-recovery" => UnifiedArm.ConfigurationRecovery,
             _ => throw new ArgumentException("UNKNOWN_UNIFIED_RESEARCH_ARM")
         };
     }
@@ -173,12 +180,12 @@ sealed partial class SeedController
     {
         evidence.TryGetValue(key, out var stats);
         int count = stats?.Count ?? 0;
-        if (unifiedArm == UnifiedArm.Fixed || stats == null || count < 16)
+        if (FixedOrder || stats == null || count < 16)
             return (original, 0, count);
 
         int chosen = original;
         double score = stats.Score(Risks[original] * scale);
-        if (unifiedArm == UnifiedArm.Configuration)
+        if (DynamicSizing)
         {
             for (int option = 0; option < original; option++)
             {
@@ -196,7 +203,7 @@ sealed partial class SeedController
             return;
 
         DateTime decision = host.Server.TimeInUtc;
-        if (unifiedArm != UnifiedArm.Fixed)
+        if (!FixedOrder)
         {
             foreach (var (module, shadow) in shadows.ToArray())
             {
@@ -216,7 +223,7 @@ sealed partial class SeedController
         double reference = Math.Min(host.Account.Balance, host.Account.Equity);
         double scale = c!.GuardStart > 0 && (peak - host.Account.Equity) / peak >= c.GuardStart
             ? c.GuardFactor : 1;
-        bool concurrent = unifiedArm is UnifiedArm.Concurrent or UnifiedArm.Configuration;
+
         var intents = new List<UnifiedTradeIntent>();
         foreach (var point in points.Distinct().OrderBy(p => p.Symbol).ThenBy(p => p.Trend)
                      .ThenBy(p => p.Side).ThenBy(p => p.Atr).ThenBy(p => p.Anchor))
@@ -232,7 +239,7 @@ sealed partial class SeedController
             if (geometry == null)
                 continue;
 
-            if (unifiedArm != UnifiedArm.Fixed && !shadows.ContainsKey(key))
+            if (!FixedOrder && !shadows.ContainsKey(key))
             {
                 var normal = Geometry(point, module, sym.Bid, sym.Ask, 1);
                 var stress = Geometry(point, module, sym.Bid, sym.Ask, 2);
@@ -246,7 +253,7 @@ sealed partial class SeedController
             }
 
             var (riskIndex, score, observations) = SelectRisk(key, module.Risk, scale);
-            if (observations >= 16 && unifiedArm != UnifiedArm.Fixed && !(score > 0))
+            if (observations >= 16 && !FixedOrder && !(score > 0))
             {
                 Bump("NonpositiveMaturedEvidence");
                 continue;
@@ -260,18 +267,28 @@ sealed partial class SeedController
                 Math.Min(sym.VolumeInUnitsMax, Math.Min(
                     reference * risk / (plan.PerRisk + risk * plan.EntryCost),
                     reference * .5 / (marginPerUnit + .5 * plan.EntryCost))), RoundingMode.Down);
-            if (volume < sym.VolumeInUnitsMin)
+            double minimum = sym.VolumeInUnitsMin;
+            bool recovery = RecoveryEnabled && volume * .35 < minimum
+                && minimum * (plan.PerRisk + Risks[riskIndex] * plan.EntryCost) <= reference * Risks[riskIndex]
+                && FitsMinimumRecovery(host.Account.Equity, peak, owners.Count,
+                    minimum * plan.EntryCost, minimum * plan.PerRisk);
+            if (recovery)
+            {
+                volume = minimum;
+                Bump("MinimumRecoveryCandidates");
+            }
+            if (volume < minimum)
             {
                 Bump("MinimumLotUnaffordable");
                 continue;
             }
 
-            if ((int)unifiedArm >= (int)UnifiedArm.Persistent && observations >= 16 &&
+            if (IncumbentPreference && observations >= 16 &&
                 lastFamily.GetValueOrDefault(point.Symbol) == module.Id)
                 score += .0005;
 
             intents.Add(new(key, module.Sl, module.Tp, module.Hold, riskIndex, at, decision,
-                plan, marginPerUnit * volume, 1.5 * plan.PerRisk * volume, volume, score, observations));
+                plan, marginPerUnit * volume, 1.5 * plan.PerRisk * volume, volume, score, observations, recovery));
         }
 
         if (intents.Count > 1)
@@ -279,7 +296,7 @@ sealed partial class SeedController
         foreach (var intent in Rank(intents))
         {
             int symbol = intent.Module.Symbol;
-            if (owners.Count > 0 && (!concurrent || owners.Values.Any(o => o.Module.Symbol == symbol)))
+            if (owners.Count > 0 && (!ConcurrentPositions || owners.Values.Any(o => o.Module.Symbol == symbol)))
             {
                 Bump("OwnershipConflict");
                 continue;
@@ -301,6 +318,15 @@ sealed partial class SeedController
             daily[symbol] = (at.Date, used + 1);
             SubmitUnified(intent, scale);
         }
+    }
+
+    internal static bool FitsMinimumRecovery(double equity, double highWater, int open, double cost, double risk)
+    {
+        if (open != 0 || !(highWater > 0) || !(equity > 0) || !(cost >= 0) || !(risk > 0))
+            return false;
+        double drawdown = 1 - equity / highWater;
+        return drawdown >= .30 && drawdown < .45
+            && cost + 1.5 * risk <= .20 * (equity - .55 * highWater);
     }
 
     internal static IOrderedEnumerable<UnifiedTradeIntent> Rank(IEnumerable<UnifiedTradeIntent> intents) =>
@@ -328,6 +354,7 @@ sealed partial class SeedController
             $"RZSEED|{intent.SignalTime.Ticks}|{intent.Module.Family}:{intent.RiskIndex}|{++requests}");
         TradeResult result;
         host.UnifiedAbsoluteStop = g.Stop;
+        host.UnifiedMinimumRecovery = intent.Recovery;
         try
         {
             result = host.Send(side, sym.Name, intent.RequestedUnits, label,
@@ -336,6 +363,7 @@ sealed partial class SeedController
         finally
         {
             host.UnifiedAbsoluteStop = null;
+            host.UnifiedMinimumRecovery = false;
         }
 
         if (!result.IsSuccessful || result.Position == null)
@@ -353,6 +381,8 @@ sealed partial class SeedController
             switches++;
         lastFamily[symbol] = intent.Module.Family;
         Bump($"Fill:{symbol}:{intent.Module.Family}:{intent.RiskIndex}");
+        if (intent.Recovery)
+            Bump("MinimumRecoveryFills");
         if (position.VolumeInUnits < intent.RequestedUnits)
             Bump("ReducedNativeFill");
 
@@ -369,7 +399,7 @@ sealed partial class SeedController
             double risk = position.VolumeInUnits * (Math.Max(0, g.Side * (position.EntryPrice - g.Stop))
                 + Fee(symbol, position.EntryPrice, friction) + Fee(symbol, g.Stop, friction)
                 + Slip(symbol, bid, friction));
-            if (risk > reference * Risks[intent.RiskIndex] * scale + 1e-8 ||
+            if (risk > reference * Risks[intent.RiskIndex] * (intent.Recovery ? 1 : scale) + 1e-8 ||
                 host.Account.Margin > host.Account.Equity * .5 + 1e-8 ||
                 g.Side * (g.Target - mark) <= 0 || g.Side * (mark - g.Stop) <= 0)
             {

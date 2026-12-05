@@ -31,7 +31,11 @@ static class UnifiedReplaySelfTest
             Check(Math.Abs(normal - -1.11) < 1e-10 && Math.Abs(stress - -1.22) < 1e-10,
                 "physical prefix and future shock; simultaneous bracket hits resolve at the stop");
         }
-        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=5");
+        Check(SeedController.FitsMinimumRecovery(65, 100, 0, .1, .5), "minimum recovery below freeze");
+        Check(!SeedController.FitsMinimumRecovery(55, 100, 0, .1, .5), "hard freeze");
+        Check(!SeedController.FitsMinimumRecovery(65, 100, 1, .1, .5), "flat-wallet recovery only");
+        Check(!SeedController.FitsMinimumRecovery(56, 100, 0, .1, .5), "stressed-headroom cap");
+        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=9");
     }
 
     static void Check(bool condition, string name)
