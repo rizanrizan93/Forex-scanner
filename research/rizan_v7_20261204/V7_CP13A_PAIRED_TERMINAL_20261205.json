@@ -1,0 +1,75 @@
+{
+  "checkpoint": "CP13A_PAIRED_TERMINAL",
+  "status": "ACTUAL_FOUR_FULL_NATIVE_TERMINALS_REJECT_NO_PROMOTION",
+  "parent": "06166be53811811c90c0ca4ab653138650bf8529",
+  "initial": 100,
+  "continuous_wallet": true,
+  "leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "completed": 4,
+  "mc_paths": 64000,
+  "rows": [
+    {
+      "arm": "H",
+      "cost": 1,
+      "balance": 1095634.1242861454,
+      "dd": 42.99968837203158,
+      "mc": 63.027152582568156,
+      "margin": 40.57810531690229,
+      "baskets": 2098,
+      "growth_baskets": 420,
+      "seed_post_pnl": 0,
+      "preflight_calls": 6448,
+      "preflight_blocked": 944,
+      "headroom_blocked": 846
+    },
+    {
+      "arm": "H",
+      "cost": 2,
+      "balance": 3741.867000002266,
+      "dd": 42.91936196159436,
+      "mc": 61.21474226900189,
+      "margin": 25.602703134896746,
+      "baskets": 1469,
+      "growth_baskets": 2,
+      "seed_post_pnl": 0
+    },
+    {
+      "arm": "HF",
+      "cost": 1,
+      "balance": 285712.8807069932,
+      "dd": 42.8816957543059,
+      "mc": 72.68577819471449,
+      "margin": 42.0117007402979,
+      "baskets": 2915,
+      "growth_baskets": 550,
+      "seed_post_pnl": -130341.54145008454,
+      "preflight_calls": 7029,
+      "preflight_blocked": 173
+    },
+    {
+      "arm": "HF",
+      "cost": 2,
+      "balance": 3741.5987631601615,
+      "dd": 42.92345380400691,
+      "mc": 61.3965169805727,
+      "margin": 25.602703134896746,
+      "baskets": 1471,
+      "growth_baskets": 2,
+      "seed_post_pnl": -1.203999999999743,
+      "headroom_blocked": 2962
+    }
+  ],
+  "build_cp13b": {
+    "source": "288c0d5c61f90f3324526ab2ea2f747f8ffebe39",
+    "workflow_commit": "06166be53811811c90c0ca4ab653138650bf8529",
+    "run": 47503093905,
+    "artifact": 15925705952,
+    "sha256": "6a7ca3b4a6b2b7c9979d6717c53d2ffe02f25e06c804848b825496f6a579f002",
+    "build_success": true,
+    "internal_manifest_verified": true,
+    "financial_parity_pending": true
+  },
+  "decision": "H outperforms HF normal, preserves peak and allows growth. Both stress arms near soft headroom floor with min-lot starvation; both MC fail. No unconditional fallback. Test CP13B minimum-volume recovery; no claim of true simultaneous seed/growth allocation or full prospective.",
+  "production_changes": false
+}
