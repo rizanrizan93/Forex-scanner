@@ -1,0 +1,64 @@
+{
+  "status": "ACTUAL_CP11_STICKY_PAIRED_TERMINALS_REJECTED",
+  "parent": "bc1eb0ee18d785b66254c0ac4ccd987721160077",
+  "build": "7891835dad46b33da397f39d7748a4f9aed44f0c",
+  "workflow": 47476929133,
+  "artifact": 15913494131,
+  "runtime_sha256": "836d4417e9d9f8a1ee735653741f46eec14a77051df1eb2bad64381165ecfd67",
+  "initial": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "continuous_wallet": true,
+  "leverage": 200,
+  "results": [
+    {
+      "cost": 1,
+      "balance": 77643.66745035302,
+      "dd": 42.78882911650441,
+      "mc_p95": 69.97226181965537,
+      "margin": 42.02810876770513,
+      "baskets": 2949,
+      "sticky_changes": 14,
+      "sticky_reviews": 107,
+      "receipt_sha256": "c0617f49003aedbf751c7a2ca493777ed7442b1117adf7a73ea7bafe4f4d78ba",
+      "risk_gate_sha256": "c7e6a1af5488a3810fabd2a852446cefeb541079b494913d6328ec0a923f25b9"
+    },
+    {
+      "cost": 2,
+      "balance": 2815.547643015269,
+      "dd": 42.872280711493,
+      "mc_p95": 58.47224916465096,
+      "margin": 24.42636434927198,
+      "baskets": 968,
+      "sticky_changes": 3,
+      "sticky_reviews": 14,
+      "receipt_sha256": "f81f5cbca6b8c371a2e233b8489240e1fffa34f4d3efd050dd5462020ff51e20",
+      "risk_gate_sha256": "18d4d87800a627137ade25ce86b36470398981ca908948e7f96d80b3b953b3e1"
+    }
+  ],
+  "prefix": {
+    "b1": {
+      "Ledger": 692,
+      "OrderLedger": 781,
+      "EquityCurve": 2764
+    },
+    "b2": {
+      "Ledger": 703,
+      "OrderLedger": 799,
+      "EquityCurve": 2801
+    }
+  },
+  "mc_paths": 32000,
+  "all_exit_zero": true,
+  "all_ledger_reconciled": true,
+  "unresolved": 0,
+  "frequency_gate": false,
+  "decision": "Reject symmetric sticky rotation. Both balances below CP07, normal MC fails. No change of actual entry/exit strategy contracts; only allocation caps. Asymmetric research variant separately implemented, no financial claim yet.",
+  "limitations": [
+    "M1 synthetic",
+    "sampled-equity block MC",
+    "historically selected families",
+    "prefix matching across full replays, not physical truncation",
+    "independent OOS and broker capacity not certified"
+  ],
+  "production_changes": false
+}
