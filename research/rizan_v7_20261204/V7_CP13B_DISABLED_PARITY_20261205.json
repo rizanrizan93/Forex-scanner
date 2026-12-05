@@ -1,0 +1,22 @@
+{
+  "checkpoint": "CP13B_DISABLED_PARITY",
+  "status": "ACTUAL_NATIVE_DISABLED_CONTROL_EXACT_PARITY",
+  "parent": "0a04bdaf2ea8fb080e2e8596a9f447add8e92601",
+  "build": "06166be53811811c90c0ca4ab653138650bf8529",
+  "run": 47503093905,
+  "artifact": 15925705952,
+  "cost": 2,
+  "baseline": "CP13A H B2",
+  "receipt_sha256": "8201c94efd140fd1de517ec8c0bb7ca28df8e081c2719da40c5db0c9858324b9",
+  "balance": 3741.867000002266,
+  "dd": 42.91936196159436,
+  "mc_p95": 61.21474226900189,
+  "margin": 25.602703134896746,
+  "baskets": 1469,
+  "pf": 1.214784317884062,
+  "raw_exact": true,
+  "economic_exact": true,
+  "new_distinct_economic_replay": false,
+  "decision": "New build disabled parity verified; active recovery challenger may now be tested. No claim of risk pass.",
+  "production_changes": false
+}
