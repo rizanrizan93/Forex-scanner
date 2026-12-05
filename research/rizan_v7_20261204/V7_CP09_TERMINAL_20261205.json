@@ -1,0 +1,501 @@
+{
+  "checkpoint": "RIZAN_V7_CP09_GROWTH_RESTORATION_20261205",
+  "parent": "4717b4d7e677096804cf43912ada36b3fe75e63f",
+  "source_checkpoint": "99783be3e3e10cde84f7f7d85133f21b00adf67d",
+  "bootstrap_source_checkpoint": "8b85d56fed6b468b0132a163f09948b4db668087",
+  "runtime": {
+    "full_artifact": 15897406585,
+    "physical_prefix_artifact": 15672393268
+  },
+  "initial": 100,
+  "continuous_wallet": true,
+  "leverage": 200,
+  "native_terminals": 9,
+  "distinct_mc_paths": 144000,
+  "results": {
+    "extended41201_b1": {
+      "balance": 6446.7850772831325,
+      "dd": 42.964395508859674,
+      "mc_p95": 61.06764680471699,
+      "margin": 42.02810876770513,
+      "baskets": 1500,
+      "baskets_month": 8.379888268156424,
+      "PF": 1.1489962233970468,
+      "receipt_sha256": "7561030a9c3444860a9f43e44bbdbdd443cf1d50a520d587c3d9070adda64140",
+      "handoff_balance": 2806.3829999996933,
+      "growth_multiple": 2.2971864771429407,
+      "growth_baskets": 205,
+      "assets": {
+        "XAUUSD": {
+          "seed_count": 545,
+          "seed_pnl": 4524.953900001544,
+          "growth_count": 124,
+          "growth_pnl": -5254.197560525639
+        },
+        "EURUSD": {
+          "seed_count": 750,
+          "seed_pnl": 8275.358999995942,
+          "growth_count": 71,
+          "growth_pnl": -1443.6516578954243
+        },
+        "BTCUSD": {
+          "seed_count": 0,
+          "seed_pnl": 0.0,
+          "growth_count": 10,
+          "growth_pnl": 244.32139570660584
+        }
+      },
+      "asset_pnl": {
+        "XAUUSD": -729.2436605241012,
+        "EURUSD": 6831.707342100525,
+        "BTCUSD": 244.32139570660584
+      },
+      "classification": "Matured evidence, inherited family membership; extended fallback, no promotion",
+      "ledger_reconciled": true,
+      "cutoff": "2026-11-13T03:00:00Z"
+    },
+    "extended41201_b2": {
+      "balance": 6570.284090876864,
+      "dd": 42.942946629124414,
+      "mc_p95": 67.98906555713405,
+      "margin": 40.52378816260831,
+      "baskets": 2167,
+      "baskets_month": 12.106145251396647,
+      "PF": 1.108700939803701,
+      "receipt_sha256": "bd4511483be5c54699b59e5e2cb1115c2bbea81b2240bd7b8938d9ed69638cba",
+      "handoff_balance": 2640.0340000005494,
+      "growth_multiple": 2.4887119222235383,
+      "growth_baskets": 562,
+      "assets": {
+        "XAUUSD": {
+          "seed_count": 694,
+          "seed_pnl": -86.63704999759159,
+          "growth_count": 319,
+          "growth_pnl": 239.47627105408452
+        },
+        "EURUSD": {
+          "seed_count": 911,
+          "seed_pnl": 3397.993000002,
+          "growth_count": 159,
+          "growth_pnl": 2314.738263158809
+        },
+        "BTCUSD": {
+          "seed_count": 0,
+          "seed_pnl": 0.0,
+          "growth_count": 84,
+          "growth_pnl": 604.7136066594757
+        }
+      },
+      "asset_pnl": {
+        "XAUUSD": 152.83922105648207,
+        "EURUSD": 5712.731263160808,
+        "BTCUSD": 604.7136066594757
+      },
+      "classification": "Matured evidence, inherited family membership; extended fallback, no promotion",
+      "ledger_reconciled": true,
+      "cutoff": "2026-11-13T03:00:00Z"
+    },
+    "static_b1": {
+      "balance": 1729243897.4872763,
+      "dd": 34.629118214181595,
+      "mc_p95": 56.55246150024354,
+      "margin": 49.01065995890148,
+      "baskets": 2831,
+      "baskets_month": 15.815642458100559,
+      "PF": 1.783914501159184,
+      "receipt_sha256": "7fdd97521aeb0b0bd13236ac7f6b19ba0368ab2d85dd70517c0664be3c9cb43e",
+      "handoff_balance": 1077103.8989998214,
+      "growth_multiple": 1605.4569100464867,
+      "growth_baskets": 1074,
+      "assets": {
+        "XAUUSD": {
+          "seed_count": 669,
+          "seed_pnl": 495375.9320001264,
+          "growth_count": 642,
+          "growth_pnl": 1481317289.7602134
+        },
+        "EURUSD": {
+          "seed_count": 1088,
+          "seed_pnl": 581627.966999694,
+          "growth_count": 257,
+          "growth_pnl": 27069240.79916402
+        },
+        "BTCUSD": {
+          "seed_count": 0,
+          "seed_pnl": 0.0,
+          "growth_count": 175,
+          "growth_pnl": 219780263.02834672
+        }
+      },
+      "asset_pnl": {
+        "XAUUSD": 1481812665.6922133,
+        "EURUSD": 27650868.766163714,
+        "BTCUSD": 219780263.02834672
+      },
+      "classification": "Historical masked diagnostic, isolated fresh-cache C# runtime, no promotion",
+      "ledger_reconciled": true,
+      "cutoff": "2026-11-13T03:00:00Z"
+    },
+    "broad_b1": {
+      "balance": 2294.9729999985907,
+      "dd": 45.135243812781454,
+      "mc_p95": 65.74124206890795,
+      "margin": 27.146389980963228,
+      "baskets": 1613,
+      "baskets_month": 19.202380952380953,
+      "PF": 1.1017012629737173,
+      "receipt_sha256": "753b652d40a712509b489e233d4b727dec9d12c499c1a8fac51803ad388df940",
+      "asset_pnl": {
+        "XAUUSD": 1425.964000001078,
+        "EURUSD": 769.0089999975053
+      },
+      "classification": "Native C# physical 2012\u20132018 prefix; causal matured admission / sizing, inherited historically selected family membership",
+      "cutoff": "2018-12-31T21:59:00Z"
+    },
+    "broad_b2": {
+      "balance": 643.6115000007263,
+      "dd": 45.220147492671664,
+      "mc_p95": 65.91124021629281,
+      "margin": 25.037366289514466,
+      "baskets": 1163,
+      "baskets_month": 13.845238095238095,
+      "PF": 1.1012055040779696,
+      "receipt_sha256": "b3fdd1dcf6f4bf690204710e8c1458b8786af5b19c0a8934e1496e7b1f925f25",
+      "asset_pnl": {
+        "XAUUSD": 418.8280000003916,
+        "EURUSD": 124.7835000003087
+      },
+      "classification": "Native C# physical 2012\u20132018 prefix; causal matured admission / sizing, inherited historically selected family membership",
+      "cutoff": "2018-12-31T21:59:00Z"
+    },
+    "family5_b1": {
+      "balance": 24767.043999982976,
+      "dd": 39.78381567149811,
+      "mc_p95": 61.758107632783805,
+      "margin": 29.792460521059592,
+      "baskets": 1505,
+      "baskets_month": 17.916666666666668,
+      "PF": 1.1085776945361683,
+      "receipt_sha256": "9879a4e482544af91efd744f74899a0c475106bba73e7d3c100804ffc88ba6dc",
+      "asset_pnl": {
+        "XAUUSD": 7527.220500011678,
+        "EURUSD": 17139.82349997135
+      },
+      "classification": "Native C# physical 2012\u20132018 prefix; causal matured admission / sizing, inherited historically selected family membership",
+      "cutoff": "2018-12-31T21:59:00Z"
+    },
+    "family5_b2": {
+      "balance": 4330.849000005013,
+      "dd": 45.052859444298136,
+      "mc_p95": 61.791025312150424,
+      "margin": 24.43285095837919,
+      "baskets": 1434,
+      "baskets_month": 17.071428571428573,
+      "PF": 1.1239028415940508,
+      "receipt_sha256": "d37276736db717364a74bd36baddf72ce8df7c6dedb7d73bce0bc36aecc9aaa8",
+      "asset_pnl": {
+        "XAUUSD": 1718.5435000025464,
+        "EURUSD": 2512.3055000024656
+      },
+      "classification": "Native C# physical 2012\u20132018 prefix; causal matured admission / sizing, inherited historically selected family membership",
+      "cutoff": "2018-12-31T21:59:00Z"
+    },
+    "logrisk_b1": {
+      "balance": 19350.071499987986,
+      "dd": 42.453075823311146,
+      "mc_p95": 59.710148166253454,
+      "margin": 37.16148573950132,
+      "baskets": 1472,
+      "baskets_month": 17.523809523809526,
+      "PF": 1.1283817884139398,
+      "receipt_sha256": "2c517030f4a8811080f3dbb9ee59a1ab799ddbcd97e96d3b19e10f6f6562346b",
+      "asset_pnl": {
+        "XAUUSD": 8199.624000007441,
+        "EURUSD": 11050.447499980617
+      },
+      "classification": "Native C# physical 2012\u20132018 prefix; causal matured admission / sizing, inherited historically selected family membership",
+      "cutoff": "2018-12-31T21:59:00Z"
+    },
+    "logrisk_b2": {
+      "balance": 4097.992500004519,
+      "dd": 45.20732706928807,
+      "mc_p95": 61.306261699807926,
+      "margin": 33.73165466775168,
+      "baskets": 1382,
+      "baskets_month": 16.452380952380953,
+      "PF": 1.126269156635256,
+      "receipt_sha256": "501e984e783be2df8afdc339d9541432bd9dcf9c6fa18ee448fbcd9c0d630b9f",
+      "asset_pnl": {
+        "XAUUSD": 1638.501500002317,
+        "EURUSD": 2359.4910000022
+      },
+      "classification": "Native C# physical 2012\u20132018 prefix; causal matured admission / sizing, inherited historically selected family membership",
+      "cutoff": "2018-12-31T21:59:00Z"
+    }
+  },
+  "static08_exact_balance_dd_handoff": true,
+  "full_core_tapes": {
+    "eur": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7",
+    "xau": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e"
+  },
+  "financial_prefix": {
+    "1": {
+      "Ledger": {
+        "old": 1341,
+        "new": 1341,
+        "exact": true
+      },
+      "OrderLedger": {
+        "old": 2061,
+        "new": 2061,
+        "exact": true
+      },
+      "EquityCurve": {
+        "old": 5326,
+        "new": 5326,
+        "exact": true
+      },
+      "CashLedger": {
+        "old": 3399,
+        "new": 3399,
+        "exact": true
+      }
+    },
+    "2": {
+      "Ledger": {
+        "old": 915,
+        "new": 915,
+        "exact": true
+      },
+      "OrderLedger": {
+        "old": 1203,
+        "new": 1203,
+        "exact": true
+      },
+      "EquityCurve": {
+        "old": 3966,
+        "new": 3966,
+        "exact": true
+      },
+      "CashLedger": {
+        "old": 2117,
+        "new": 2117,
+        "exact": true
+      }
+    }
+  },
+  "extension": {
+    "41201_0": {
+      "rows": 3381,
+      "prior": 2281,
+      "additional_base": 1100,
+      "additional_family5": 0,
+      "hash": "5d8c6cfa8a5793b246807a3276d1b6b8ee7a9b76c154b963c632ba0624084337",
+      "exact_original_base_prefix": true,
+      "raw_full_hash": "44a46b8f7602a88ddad061d27f3e3fae6a6de5a0707e4cd841871b20500b6097",
+      "raw_rows": 3594,
+      "selector_stats": {
+        "admitted": 2289,
+        "risk0": 2086,
+        "reduced": 198,
+        "risk1": 143,
+        "risk2": 60,
+        "denied": 1305
+      }
+    },
+    "41202_0": {
+      "rows": 3381,
+      "prior": 2281,
+      "additional_base": 1100,
+      "additional_family5": 0,
+      "hash": "5d8c6cfa8a5793b246807a3276d1b6b8ee7a9b76c154b963c632ba0624084337",
+      "exact_original_base_prefix": true,
+      "raw_full_hash": "44a46b8f7602a88ddad061d27f3e3fae6a6de5a0707e4cd841871b20500b6097",
+      "raw_rows": 3594,
+      "selector_stats": {
+        "admitted": 2289,
+        "risk0": 2086,
+        "reduced": 198,
+        "risk1": 143,
+        "risk2": 60,
+        "denied": 1305
+      }
+    },
+    "41201_1": {
+      "rows": 2572,
+      "prior": 1908,
+      "additional_base": 664,
+      "additional_family5": 0,
+      "hash": "2f7b3ac2e486d15f6f14f49df56dd8497bac549bb32e40f3803c7e40e49c21a4",
+      "exact_original_base_prefix": true,
+      "raw_full_hash": "920a6f0522d01634c7f8f8c2bf5cc8f97af95db1b205502bd0b389bd86a2d9a2",
+      "raw_rows": 2129,
+      "selector_stats": {
+        "admitted": 1635,
+        "risk0": 1339,
+        "reduced": 457,
+        "risk2": 230,
+        "denied": 494,
+        "risk1": 66
+      }
+    },
+    "41202_1": {
+      "rows": 2748,
+      "prior": 1908,
+      "additional_base": 664,
+      "additional_family5": 176,
+      "hash": "f765bf819cac1597cdcf3bf9fab8aedc45e48abc7aefd9c05331f4ee739561ed",
+      "exact_original_base_prefix": true,
+      "raw_full_hash": "920a6f0522d01634c7f8f8c2bf5cc8f97af95db1b205502bd0b389bd86a2d9a2",
+      "raw_rows": 2129,
+      "selector_stats": {
+        "admitted": 1635,
+        "risk0": 1339,
+        "reduced": 457,
+        "risk2": 230,
+        "denied": 494,
+        "risk1": 66
+      }
+    }
+  },
+  "broad": {
+    "stats": {
+      "registry_candidates": 45649,
+      "eligible_proposals": 2427,
+      "added": 1714
+    },
+    "manifest": {
+      "0": {
+        "rows": 2875,
+        "primary": 1722,
+        "added": 1153,
+        "sha256": "dbce193ca3b3a6280cda73a77b76ea3cad68273da7f53cd9ec8e6bd06389ca29"
+      },
+      "1": {
+        "rows": 1796,
+        "primary": 1235,
+        "added": 561,
+        "sha256": "85410ce3f127e91d264dc3aa2186c5c8a7bbc8e9f3b0d8d8b238f779b344f6fb"
+      }
+    },
+    "active_modules": 107,
+    "classification": "all original open/cross formula families with strictly matured rolling paired outcomes; CP06 primary membership historical; no future masks; synthetic shadow"
+  },
+  "displacement": {
+    "1": {
+      "baseline": {
+        "count": 1472,
+        "pnl": 22524.943499986188,
+        "log_growth": 5.4216380853387305,
+        "pf": 1.1326794908926139
+      },
+      "broad": {
+        "count": 1613,
+        "pnl": 2194.972999998581,
+        "log_growth": 3.1333061717308515,
+        "pf": 1.1017012629737186
+      },
+      "common_count": 996,
+      "baseline_missing_in_broad": {
+        "count": 476,
+        "pnl": 9377.51499999352,
+        "log_growth": 1.0664012654276545,
+        "pf": 1.1684767399569023
+      },
+      "new_registry_fills": {
+        "count": 586,
+        "pnl": -2238.978000000507,
+        "log_growth": -0.8820103901219098,
+        "pf": 0.7038791354745919
+      },
+      "new_primary_fills": {
+        "count": 31,
+        "pnl": -347.25850000008995,
+        "log_growth": -0.09240442069736202,
+        "pf": 0.35331625645845344
+      },
+      "same_minute_key_common_baseline": {
+        "count": 996,
+        "pnl": 13147.428499992666,
+        "log_growth": 4.3552368199110765,
+        "pf": 1.1152181514089117
+      },
+      "same_minute_key_common_broad": {
+        "count": 996,
+        "pnl": 4781.209499999179,
+        "log_growth": 4.1077209825501235,
+        "pf": 1.3545696357673376
+      },
+      "classification": "ex-post ledger matching at symbol/minute; path differences and fill timing not isolated causal displacement"
+    },
+    "2": {
+      "baseline": {
+        "count": 1398,
+        "pnl": 4616.9850000053,
+        "log_growth": 3.8537549173049546,
+        "pf": 1.1253252713029704
+      },
+      "broad": {
+        "count": 1163,
+        "pnl": 543.6115000007036,
+        "log_growth": 1.8619250972127355,
+        "pf": 1.1012055040779694
+      },
+      "common_count": 747,
+      "baseline_missing_in_broad": {
+        "count": 651,
+        "pnl": 1142.2130000027046,
+        "log_growth": 0.4133461521664062,
+        "pf": 1.0650215357905601
+      },
+      "new_registry_fills": {
+        "count": 388,
+        "pnl": -669.092999999817,
+        "log_growth": -0.8477580184629584,
+        "pf": 0.6271806067252698
+      },
+      "new_primary_fills": {
+        "count": 28,
+        "pnl": -37.13249999998457,
+        "log_growth": 0.024563268958182633,
+        "pf": 0.6270732797365745
+      },
+      "same_minute_key_common_baseline": {
+        "count": 747,
+        "pnl": 3474.772000002596,
+        "log_growth": 3.4404087651385487,
+        "pf": 1.1802891493289767
+      },
+      "same_minute_key_common_broad": {
+        "count": 747,
+        "pnl": 1249.8370000005052,
+        "log_growth": 2.685119846717511,
+        "pf": 1.3594472246122407
+      },
+      "classification": "ex-post ledger matching at symbol/minute; path differences and fill timing not isolated causal displacement"
+    }
+  },
+  "no_promotion": true,
+  "production_changes": false,
+  "not_run": [
+    "static_b2",
+    "masked_rotation_b1",
+    "masked_rotation_b2",
+    "extended41202_full"
+  ],
+  "limitations": [
+    "Historical masked control not prospective; candidate inherited historically selected family membership",
+    "Synthetic M1; no real tick or broker capacity certification",
+    "Sampled-equity moving-block MC; not market-path MC",
+    "No independent OOS; all history reused",
+    "Prefix equality compares two full-horizon native ledgers; not physical truncated financial replay",
+    "No claim of causal $10B candidate; no new cBot live release"
+  ],
+  "decision": "Preserve STATIC08 as historical diagnostic growth reference only. Reject CP09 risk-tier, family5, broad registry and 8300 extension for promotion unless all paired gates pass. Focus on cost-aware opportunity displacement and validated prospective seed; do not add low-edge modules indiscriminately.",
+  "evidence": {
+    "name": "RIZAN_V7_CP09_EVIDENCE_20261205.zip",
+    "bytes": 22448410,
+    "entries": 118,
+    "sha256": "0b997a36fed51a016b9bcc28cce95c454c5aae3921908992bdb34279a59e1356"
+  }
+}
