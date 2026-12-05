@@ -1,0 +1,8 @@
+{
+  "checkpoint": "CP17D_DAILY_REGIME_MC_SUPPLEMENT",
+  "status": "PREREGISTERED_BEFORE_NEW_DAILY_MC_OUTCOMES",
+  "parent": "52e4b3fe5978640881816c28e831b73b7a6ac1ff",
+  "purpose": "Supplement original sampled-equity MC, preserve all existing gates. Evaluate chronological SOURCE15 CP17A B2 control and CP17B B2 terminal using calendar-day synchronized equity path aggregation.",
+  "design": "For each UTC day from 2012-01-01 to 2026-11-13 inclusive, retain equity close log return, relative high/low and internal chronological log drawdown from observed equity marks plus previous close. Missing days flat. Sample 20/60 consecutive calendar-day blocks with 4000 paths each, uniform and regime-conditioned starts. Regime at start of day from prior completed XAU D1 EMA20/80 difference normalized by Wilder ATR14; bull >0.7, bear <-0.7, otherwise range; volatility flag ATR>1.7 times prior rolling60 median, use warmup range; forward-fill only from earlier observed day. Conditional next start matches regime of historical day following previous sampled block, otherwise uniform if no candidate. Fixed rng seeds 20261205+block+100*mode+2000. Use cross-day peak and intraday chronological DD. Report MC P95, breach>=60 and p99. This new explicit implementation is not an exact V6 algorithm reconstruction. No real-price engine reexecution or independent OOS, no gate relaxation.",
+  "production_changes": false
+}
