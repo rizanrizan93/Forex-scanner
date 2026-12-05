@@ -1,0 +1,8 @@
+{
+  "checkpoint": "CP18B_BOUNDED_RISK_EXPANSION",
+  "status": "PREREGISTERED_BEFORE_CANDIDATE_OUTCOMES",
+  "parent": "b3d6413eeecefe89b6c261a460c440113f4ea816",
+  "rationale": "CP17 adaptive selector can only reduce original per-module risk. Test if mature positive paired-cost evidence supports controlled acceleration of low-risk profitable families, without increasing hard caps or deleting signals.",
+  "design": "Phase-A SOURCE15 original 4027 raw signals; exact CP17B rule as incumbent. At full 32 matured paired shadow observations only, evaluate indices above incumbent through index4 (6% nominal cap); require minimum across cost means of paired log-growth increment minus 1.645 sample SE strictly positive, choose highest lower bound. Otherwise incumbent. Strict max B1/B2 settlement < entry, shadow outcomes of denied trades retained. Same entry/exit, no veto, no guard or phase change. 2016 truncated-input decision prefix exact, all geometry unchanged. Paired native B2/B1 if capacity permits. No OOS or full 2012–2026 result. Disclose 1.645 heuristic not calibrated confidence interval due overlapping outcomes and historical family selection.",
+  "production_changes": false
+}
