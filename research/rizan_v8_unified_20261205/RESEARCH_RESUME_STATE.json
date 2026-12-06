@@ -2,7 +2,7 @@
   "status": "PAUSED WITH REPRODUCIBLE CHECKPOINT",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Verify the latest Git branch head and use the tracked experiment receipts and input manifests in this directory.",
-  "last_financial_checkpoint": "V9_CP65_XAU_D1_756_REGIME_TERMINAL.json",
+  "last_financial_checkpoint": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -15,10 +15,10 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP68_XAU_VINTAGE_ADMISSION_PREREG.json",
+    "current_batch": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
-    "last_batch_status": "BLOCKED_ON_VERIFIED_VINTAGE_INPUTS"
+    "last_batch_status": "CP69_CAUSAL_SHADOW_TERMINAL_NO_NATIVE_PROMOTION"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -127,6 +127,12 @@
       "file": "fresh_xau_tape.json",
       "sha256": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
       "scope": "Full frozen raw CP59 native incumbent candidate cache, sorted only at ingestion"
+    },
+    "cp68_alfred_archive": {
+      "kind": "Official ALFRED public download form batches",
+      "provenance_manifest": "V9_CP68_ALFRED_SOURCE_MANIFEST.json",
+      "context_manifest": "V9_CP68_XAU_VINTAGE_CONTEXT_MANIFEST.json",
+      "recovery": "fetch_v9_alfred_form.py. ZIP creation dates can vary. Compare normalized snapshots and context SHA-256 for parity."
     }
   },
   "random_seeds": {
@@ -179,10 +185,12 @@
     },
     "cp68": {
       "control_parity": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json",
-      "required": "Vintage inputs, paired and widened native costs with complete pipeline causality, independent prospective validation and broker capacity"
+      "input_audit": "V9_CP68_XAU_VINTAGE_TRANSFORM_CAUSAL.json",
+      "terminal": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json",
+      "required": "Verified news schedule and revision coverage for next ablation, independent prospective validation and actual broker capacity"
     }
   },
-  "previous_verified_remote_checkpoint": "12f56cfa472b2d6e6a4d8be98a394b77ec0a5a32",
+  "previous_verified_remote_checkpoint": "f8a8669d7cd846f7d8b79fb2dc7b598d0a0e65c5",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -219,7 +227,11 @@
     "native_attribution": "V9_NATIVE_MATCHED_ATTRIBUTION.json",
     "cp68_runtime_sha256": "114e7f20ebbcf4f82169fcf2d90415808d083536f0f4f23970dc4c7bc1496ad3",
     "cp68_input_validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json",
-    "cp66_cp67_terminal": "V9_CP66_CP67_XAU_INCUMBENT_TERMINAL.json"
+    "cp66_cp67_terminal": "V9_CP66_CP67_XAU_INCUMBENT_TERMINAL.json",
+    "cp68_official_data": "V9_CP68_ALFRED_SOURCE_MANIFEST.json",
+    "cp68_compiled_data": "V9_CP68_XAU_VINTAGE_CONTEXT_MANIFEST.json",
+    "cp68_terminal": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json",
+    "cp69_terminal": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_TERMINAL.json"
   },
   "target_status": "INCOMPLETE"
 }

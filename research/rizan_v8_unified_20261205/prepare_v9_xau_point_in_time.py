@@ -75,6 +75,21 @@ def load_vintages(document):
     return sorted(events,key=lambda r:(r.available,r.observation))
 
 
+def apply_legacy_observation_floor(events):
+    """Preserve the donor's two federal business days, subject to real release time."""
+    from pandas import Timestamp
+    from pandas.tseries.holiday import USFederalHolidayCalendar
+    from pandas.tseries.offsets import CustomBusinessDay
+
+    lag = CustomBusinessDay(n=2, calendar=USFederalHolidayCalendar())
+    dates = {event.observation for event in events}
+    floors = {day:datetime.combine((Timestamp(day)+lag).date(),time(),tzinfo=NEW_YORK).astimezone(timezone.utc)
+              for day in dates}
+    delayed = [Vintage(max(event.available,floors[event.observation]),event.observation,event.value_bp)
+               for event in events]
+    return sorted(delayed,key=lambda event:(event.available,event.observation))
+
+
 @dataclass(frozen=True)
 class NewsRevision:
     event_id: str
@@ -180,6 +195,8 @@ def checks():
 def main(args):
     sources = {"DFII10":args.real,"DGS10":args.nominal}
     yields = {key:load_vintages(json.loads(p.read_text())) for key,p in sources.items()}
+    if args.legacy_observation_floor:
+        yields = {key:apply_legacy_observation_floor(events) for key,events in yields.items()}
     news = load_news(args.news) if args.news else None
     if args.tape:
         if digest(args.tape)!=FROZEN_XAU_TAPE:
@@ -205,6 +222,8 @@ def main(args):
                 "news_sha256":digest(args.news) if args.news else None,
                 "calendar_coverage_utc":[t.isoformat() for t in coverage] if coverage else None,
                 "decision_sha256":digest(args.tape or args.decisions),"output_sha256":digest(args.output),"rows":len(allowed)}
+    if args.legacy_observation_floor:
+        manifest["additional_observation_floor"] = "New York midnight two US federal business days after observation"
     args.output.with_suffix(".manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
 
 
@@ -217,6 +236,7 @@ if __name__=="__main__":
     decision.add_argument("--tape",type=Path)
     parser.add_argument("--news-coverage-from")
     parser.add_argument("--news-coverage-to")
+    parser.add_argument("--legacy-observation-floor",action="store_true")
     parser.add_argument("--selftest",action="store_true")
     opts=parser.parse_args()
     if opts.selftest:

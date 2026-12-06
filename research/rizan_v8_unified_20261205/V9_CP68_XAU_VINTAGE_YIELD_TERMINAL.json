@@ -1,0 +1,180 @@
+{
+  "status": "NATIVE_PAIRED_AND_WIDER_TERMINAL_NO_PROMOTION",
+  "prereg": "V9_CP68_XAU_VINTAGE_ADMISSION_PREREG.json",
+  "scope": "Canonical native C# modeled replay with real-time-period yield only",
+  "source_checkpoint": "7c6dc29503d89d0f604d90e9968f70b6983a1452",
+  "public_exporter_checkpoint": "6c212fdb794d7b47aabe9d1cdaf3ac4378ad0c82",
+  "source_manifest": "V9_CP68_ALFRED_SOURCE_MANIFEST.json",
+  "context_manifest": "V9_CP68_XAU_VINTAGE_CONTEXT_MANIFEST.json",
+  "input_validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json",
+  "attribution": "V9_CP68_XAU_VINTAGE_ATTRIBUTION.json",
+  "rows": [
+    {
+      "ending_balance": 23659.224676176662,
+      "floating_dd_pct": 44.958518700416874,
+      "sampled_equity_worst_p95": 64.87842667080594,
+      "daily_regime_worst_p95": 64.28863602312005,
+      "margin_max_pct": 37.1619743276522,
+      "baskets": 1928,
+      "avg_baskets_per_calendar_month": 10.77094972067039,
+      "pf": 1.159902434923141,
+      "raw_receipt_sha256": "026a62ee678a3abfc42004c7f7f36bcf52b6e688b5c445967661dd2ddffa9ffc",
+      "runtime_sha256": "114e7f20ebbcf4f82169fcf2d90415808d083536f0f4f23970dc4c7bc1496ad3",
+      "profile_sha256": "3da8703190cbad1c7a631db5fb20d1eed2c7b7b71c034a96c1a7be42f032cfab",
+      "cash_reconciliation_residual_usd": -4.3655745685100555e-10,
+      "target_gap_usd": 9999976340.775324,
+      "native_diagnostics": {
+        "maximum_simultaneous_positions": 44,
+        "maximum_simultaneous_symbols": 2,
+        "maximum_gross_entry_notional_usd": 1606756.8300000003,
+        "peak_equity": 42984.353105256734,
+        "peak_equity_utc": "2016-03-31T15:35:40Z",
+        "drawdown_trough_utc": "2026-07-22T07:30:34Z",
+        "unrecovered_at_end": true,
+        "last_order_exit": "2026-07-22T07:30:34Z",
+        "asset_orders": {
+          "XAUUSD": {
+            "orders": 1934,
+            "net_pnl": 1387.0149631658205
+          },
+          "EURUSD": {
+            "orders": 975,
+            "net_pnl": 22149.111499983377
+          },
+          "BTCUSD": {
+            "orders": 12,
+            "net_pnl": 23.098213027076106
+          }
+        }
+      },
+      "arm": "v9-xau-vintage-yield",
+      "cost": 1,
+      "wider_spread": false,
+      "receipt": "receipts/v9-xau-vintage-yield_B1.json",
+      "end_2018": 23665.133236833688,
+      "incumbent_intents": {
+        "XauVintageIncumbentAllowed": 1302,
+        "XauVintageIncumbentRejected": 985
+      },
+      "numeric_risk_pass": false,
+      "basket_frequency_pass": false,
+      "cp59_same_cost_control": {
+        "receipt": "receipts/v9-v4-swing-calendar-free_B1.json",
+        "ending_balance": 95399.74963588602,
+        "ending_balance_change_pct": -75.19990904957585
+      }
+    },
+    {
+      "ending_balance": 7785.282406111905,
+      "floating_dd_pct": 44.84914924632532,
+      "sampled_equity_worst_p95": 64.34023334622309,
+      "daily_regime_worst_p95": 64.51108022576035,
+      "margin_max_pct": 33.81743419018822,
+      "baskets": 1764,
+      "avg_baskets_per_calendar_month": 9.854748603351956,
+      "pf": 1.1465039037796545,
+      "raw_receipt_sha256": "083a12978adeda781e468b9ae21b8d7ffdc4b90df7cd55bdddda0e07d9aea5ee",
+      "runtime_sha256": "114e7f20ebbcf4f82169fcf2d90415808d083536f0f4f23970dc4c7bc1496ad3",
+      "profile_sha256": "3da8703190cbad1c7a631db5fb20d1eed2c7b7b71c034a96c1a7be42f032cfab",
+      "cash_reconciliation_residual_usd": 1.4279066817834973e-10,
+      "target_gap_usd": 9999992214.717594,
+      "native_diagnostics": {
+        "maximum_simultaneous_positions": 28,
+        "maximum_simultaneous_symbols": 2,
+        "maximum_gross_entry_notional_usd": 504203.29500000004,
+        "peak_equity": 14115.615763162772,
+        "peak_equity_utc": "2016-03-31T15:35:40Z",
+        "drawdown_trough_utc": "2022-12-30T06:19:20Z",
+        "unrecovered_at_end": true,
+        "last_order_exit": "2024-02-22T07:03:39Z",
+        "asset_orders": {
+          "XAUUSD": {
+            "orders": 1543,
+            "net_pnl": -483.83198946962807
+          },
+          "EURUSD": {
+            "orders": 868,
+            "net_pnl": 8150.457500002816
+          },
+          "BTCUSD": {
+            "orders": 11,
+            "net_pnl": 18.656895578869104
+          }
+        }
+      },
+      "arm": "v9-xau-vintage-yield",
+      "cost": 2,
+      "wider_spread": false,
+      "receipt": "receipts/v9-xau-vintage-yield_B2.json",
+      "end_2018": 7790.67794737515,
+      "incumbent_intents": {
+        "XauVintageIncumbentAllowed": 1311,
+        "XauVintageIncumbentRejected": 982
+      },
+      "numeric_risk_pass": false,
+      "basket_frequency_pass": false,
+      "cp59_same_cost_control": {
+        "receipt": "receipts/v9-v4-swing-calendar-free_B2.json",
+        "ending_balance": 19839.41093533802,
+        "ending_balance_change_pct": -60.758500181854004
+      }
+    },
+    {
+      "ending_balance": 431.9064702271761,
+      "floating_dd_pct": 39.95795170198025,
+      "sampled_equity_worst_p95": 70.51817295159599,
+      "daily_regime_worst_p95": 71.08220140758,
+      "margin_max_pct": 23.736249262521895,
+      "baskets": 1407,
+      "avg_baskets_per_calendar_month": 7.860335195530726,
+      "pf": 1.0917888778715743,
+      "raw_receipt_sha256": "43506069d909b55689f82ca559560c1a1f1b52a94ac802f87d39a255572473a7",
+      "runtime_sha256": "114e7f20ebbcf4f82169fcf2d90415808d083536f0f4f23970dc4c7bc1496ad3",
+      "profile_sha256": "3da8703190cbad1c7a631db5fb20d1eed2c7b7b71c034a96c1a7be42f032cfab",
+      "cash_reconciliation_residual_usd": -1.5802470443304628e-11,
+      "target_gap_usd": 9999999568.09353,
+      "native_diagnostics": {
+        "maximum_simultaneous_positions": 6,
+        "maximum_simultaneous_symbols": 3,
+        "maximum_gross_entry_notional_usd": 20688.225,
+        "peak_equity": 719.3400000003345,
+        "peak_equity_utc": "2015-06-05T13:29:40Z",
+        "drawdown_trough_utc": "2026-11-09T07:00:38Z",
+        "unrecovered_at_end": true,
+        "last_order_exit": "2026-11-09T07:00:38Z",
+        "asset_orders": {
+          "XAUUSD": {
+            "orders": 515,
+            "net_pnl": -167.96699999984008
+          },
+          "EURUSD": {
+            "orders": 906,
+            "net_pnl": 404.3910000005853
+          },
+          "BTCUSD": {
+            "orders": 35,
+            "net_pnl": 95.4824702264133
+          }
+        }
+      },
+      "arm": "v9-xau-vintage-yield",
+      "cost": 2,
+      "wider_spread": true,
+      "receipt": "receipts/wide-spread/v9-xau-vintage-yield_B2.json",
+      "end_2018": 438.6070000006552,
+      "incumbent_intents": {
+        "XauVintageIncumbentAllowed": 1404,
+        "XauVintageIncumbentRejected": 991
+      },
+      "numeric_risk_pass": false,
+      "basket_frequency_pass": false
+    }
+  ],
+  "decision": "No promotion. Both ordinary costs regress against CP59, all scenarios fail sampled and regime Monte Carlo, and all miss the basket rate.",
+  "news_overlay": "BLOCKED_ON_VERIFIED_POINT_IN_TIME_CALENDAR",
+  "failed_attempt": {
+    "cost": 2,
+    "native_exit": -9,
+    "observation": "Native worker killed during the three-run launch. Retried same configuration when a worker slot freed and completed."
+  }
+}

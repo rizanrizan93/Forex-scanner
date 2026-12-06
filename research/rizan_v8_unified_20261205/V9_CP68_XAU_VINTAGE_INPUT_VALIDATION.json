@@ -1,5 +1,5 @@
 {
-  "status": "BUILD_AND_DISABLED_CONTROL_COMPLETE",
+  "status": "OFFICIAL_INPUTS_AND_DISABLED_CONTROL_VERIFIED",
   "prereg": "V9_CP68_XAU_VINTAGE_ADMISSION_PREREG.json",
   "runtime_sha256": "114e7f20ebbcf4f82169fcf2d90415808d083536f0f4f23970dc4c7bc1496ad3",
   "sdk": "8.0.428",
@@ -66,17 +66,19 @@
     "cp68_raw_receipt_sha256": "eff253ac0d26bc99c26004e8f6101fa6098585d64527273de2353a4e1cf2fb20",
     "checkpoint_receipt": "receipts/v9-v4-swing-calendar-free_B1.json"
   },
-  "full_native_arms_run": [],
   "managed_api_credential_present": false,
   "api_export_exit_code_without_credential": 2,
   "outstanding": [
-    "Complete official point-in-time history for DFII10 and DGS10",
     "Verified historical release and revision calendar for the news arm",
-    "Financial, stress and end-to-end causal runs using the newly acquired inputs"
+    "End-to-end validation using regenerated qualifying inputs"
   ],
   "public_alfred_access": {
     "download_form_page": "GET successful, shows real-time-period CSV download for DFII10",
     "download_form_post": "HTTP 503 for requested sample vintage dates",
-    "graph_csv": "HTTP 503 for individual and grouped test dates"
-  }
+    "graph_csv": "HTTP 503 for individual and grouped test dates",
+    "resolution": "Public form and graph requests using curl succeeded. The complete real-time periods are from the official download form using 450-vintage batches.",
+    "source_manifest": "V9_CP68_ALFRED_SOURCE_MANIFEST.json"
+  },
+  "vintage_context_manifest": "V9_CP68_XAU_VINTAGE_CONTEXT_MANIFEST.json",
+  "vintage_transform_causality": "V9_CP68_XAU_VINTAGE_TRANSFORM_CAUSAL.json"
 }

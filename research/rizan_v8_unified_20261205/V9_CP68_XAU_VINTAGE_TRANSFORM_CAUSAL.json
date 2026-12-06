@@ -1,0 +1,17 @@
+{
+  "scope": "Fixed raw incumbent tape with ALFRED vintage input prefix and future revision perturbation",
+  "source_manifest_sha256": "e575f1d0027e8d42fb3d86ec61cf152d9b4cb50797966d109c0e2d0bf3212ce4",
+  "candidates": 2468,
+  "real_yield_coverage": 2468,
+  "nominal_yield_coverage": 2468,
+  "physical_vintage_prefix_and_perturbation": {
+    "2016-01-01T00:00:00Z": {
+      "prior_rows_equal": 411,
+      "later_rows_changed": 1959
+    },
+    "2023-01-01T00:00:00Z": {
+      "prior_rows_equal": 1698,
+      "later_rows_changed": 736
+    }
+  }
+}

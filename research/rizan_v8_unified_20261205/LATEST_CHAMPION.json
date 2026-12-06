@@ -131,9 +131,9 @@
     "qualification": "Paired archived comparison, stress MC 61.6454%."
   },
   "last_challenger": {
-    "name": "v9-xau-d1-756-regime",
-    "terminal": "V9_CP65_XAU_D1_756_REGIME_TERMINAL.json",
-    "status": "PAIRED_TERMINAL_NO_PROMOTION"
+    "name": "v9-xau-vintage-yield",
+    "terminal": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json",
+    "status": "NATIVE_PAIRED_AND_WIDER_TERMINAL_NO_PROMOTION"
   },
   "latest_edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json",
   "v9_research": {
@@ -158,6 +158,8 @@
     "xau_swing_shadow": "V9_CP64_XAU_SWING_ALPHA_TERMINAL.json",
     "xau_reversible_d1": "V9_CP65_XAU_D1_756_REGIME_TERMINAL.json",
     "xau_incumbent_attribution": "V9_CP66_CP67_XAU_INCUMBENT_TERMINAL.json",
-    "xau_vintage_admission_validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json"
+    "xau_vintage_admission_validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json",
+    "xau_vintage_yield_terminal": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json",
+    "xau_original_timing_terminal": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_TERMINAL.json"
   }
 }

@@ -1,0 +1,14 @@
+{
+  "kind": "POINT_IN_TIME_INPUT_TRANSFORMATION_NOT_NATIVE",
+  "release_time": "UTC instant of New York midnight after ALFRED vintage date",
+  "readiness": "Calendar coverage and endpoint metadata must be independently verified before a financial replay",
+  "inputs_sha256": {
+    "DFII10": "4f05c76aa41aca8f577b49452e636e85af9cf8b30d83f42ea0af4ed7f10282c3",
+    "DGS10": "8e8ec4e755cab97bb5e81c5cd221a81ff2c888fda5551415ed8a1fe4fc2cb2d8"
+  },
+  "news_sha256": null,
+  "calendar_coverage_utc": null,
+  "decision_sha256": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+  "output_sha256": "0f48b0a89bf513dfa474a5b5aaa081da9430ac669f3d4ce46e09ad6d57ed4ae0",
+  "rows": 2468
+}

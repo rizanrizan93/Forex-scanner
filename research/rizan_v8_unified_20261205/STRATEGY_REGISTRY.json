@@ -471,13 +471,20 @@
     "terminal": "V9_CP66_CP67_XAU_INCUMBENT_TERMINAL.json"
   },
   "v9_xau_vintage_admission": {
-    "status": "BUILT_INPUTS_PENDING",
+    "status": "YIELD_ONLY_TERMINAL_NO_PROMOTION",
     "prereg": "V9_CP68_XAU_VINTAGE_ADMISSION_PREREG.json",
     "validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json",
     "arms": [
       "v9-xau-vintage-yield",
       "v9-xau-vintage-yield-news"
     ],
-    "scope": "Opt-in reversal of the secondary price veto for the source-verified incumbent only. Strict point-in-time release, same CP59/CP49 authority and other modules."
+    "scope": "Opt-in reversal of the secondary price veto for the source-verified incumbent only. Strict point-in-time release, same CP59/CP49 authority and other modules.",
+    "terminal": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json",
+    "news_status": "BLOCKED_ON_VERIFIED_POINT_IN_TIME_CALENDAR"
+  },
+  "v9_xau_original_yield_timing": {
+    "status": "SHADOW_TERMINAL_NO_PROMOTION",
+    "prereg": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_PREREG.json",
+    "terminal": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_TERMINAL.json"
   }
 }

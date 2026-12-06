@@ -1243,6 +1243,39 @@
       "raw_receipt_sha256": "1cb22324c6098bd75111ae4f20d5aa231b27d3550652919a3cca726bc220004f",
       "runtime_sha256": "5b1828e056a742307c6496fc8b234f7335a665a73656681faaa6dc63dd71d9a4",
       "profile_sha256": "c05b89f74b1dfbe000b69a336f3ab4dd54090584b68fb4dbac73f3009fe6481a"
+    },
+    {
+      "arm": "v9-xau-vintage-yield",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-vintage-yield_B1.json",
+      "end_usd": 23659.224676176662,
+      "wider_spread": false,
+      "raw_receipt_sha256": "026a62ee678a3abfc42004c7f7f36bcf52b6e688b5c445967661dd2ddffa9ffc",
+      "runtime_sha256": "114e7f20ebbcf4f82169fcf2d90415808d083536f0f4f23970dc4c7bc1496ad3",
+      "profile_sha256": "3da8703190cbad1c7a631db5fb20d1eed2c7b7b71c034a96c1a7be42f032cfab"
+    },
+    {
+      "arm": "v9-xau-vintage-yield",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-vintage-yield_B2.json",
+      "end_usd": 7785.282406111905,
+      "wider_spread": false,
+      "raw_receipt_sha256": "083a12978adeda781e468b9ae21b8d7ffdc4b90df7cd55bdddda0e07d9aea5ee",
+      "runtime_sha256": "114e7f20ebbcf4f82169fcf2d90415808d083536f0f4f23970dc4c7bc1496ad3",
+      "profile_sha256": "3da8703190cbad1c7a631db5fb20d1eed2c7b7b71c034a96c1a7be42f032cfab"
+    },
+    {
+      "arm": "v9-xau-vintage-yield",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/wide-spread/v9-xau-vintage-yield_B2.json",
+      "end_usd": 431.9064702271761,
+      "wider_spread": true,
+      "raw_receipt_sha256": "43506069d909b55689f82ca559560c1a1f1b52a94ac802f87d39a255572473a7",
+      "runtime_sha256": "114e7f20ebbcf4f82169fcf2d90415808d083536f0f4f23970dc4c7bc1496ad3",
+      "profile_sha256": "3da8703190cbad1c7a631db5fb20d1eed2c7b7b71c034a96c1a7be42f032cfab"
     }
   ],
   "failed_attempts": [
@@ -1277,20 +1310,17 @@
       "stage": "CP67 unordered raw cache",
       "reason": "One cache block started 2019 after the preceding block ended in 2026. The original traversal let late outcomes into the second block. The 2023 physical prefix rejected it.",
       "resolution": "V9_CP66_CP67_XAU_INCUMBENT_TERMINAL.json"
+    },
+    {
+      "stage": "CP68 first native cost-2 process",
+      "reason": "Worker killed (-9) when three full native replays ran concurrently. Identical retry completed.",
+      "resolution": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json"
     }
   ],
   "current_batch": {
-    "status": "BLOCKED_ON_VERIFIED_VINTAGE_INPUTS",
-    "prereg": "V9_CP68_XAU_VINTAGE_ADMISSION_PREREG.json",
-    "arms": [
-      "v9-xau-vintage-yield",
-      "v9-xau-vintage-yield-news"
-    ],
-    "costs": [
-      1,
-      2
-    ],
-    "validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json"
+    "status": "CP69_TERMINAL_NO_NATIVE_PROMOTION",
+    "prereg": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_PREREG.json",
+    "terminal": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_TERMINAL.json"
   },
   "proxy_screens": [
     {
@@ -1396,10 +1426,18 @@
       "terminal": "V9_CP66_CP67_XAU_INCUMBENT_TERMINAL.json"
     },
     "xau_vintage_admission": {
-      "status": "BLOCKED_ON_VERIFIED_VINTAGE_INPUTS",
+      "status": "NATIVE_PAIRED_AND_WIDER_TERMINAL_NO_PROMOTION",
       "prereg": "V9_CP68_XAU_VINTAGE_ADMISSION_PREREG.json",
       "validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json",
-      "runtime_sha256": "114e7f20ebbcf4f82169fcf2d90415808d083536f0f4f23970dc4c7bc1496ad3"
+      "runtime_sha256": "114e7f20ebbcf4f82169fcf2d90415808d083536f0f4f23970dc4c7bc1496ad3",
+      "terminal": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json",
+      "source_manifest": "V9_CP68_ALFRED_SOURCE_MANIFEST.json",
+      "news_status": "BLOCKED_ON_VERIFIED_POINT_IN_TIME_CALENDAR"
+    },
+    "xau_original_observation_floor": {
+      "status": "CAUSAL_SHADOW_TERMINAL_NO_NATIVE_PROMOTION",
+      "prereg": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_PREREG.json",
+      "terminal": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_TERMINAL.json"
     }
   }
 }

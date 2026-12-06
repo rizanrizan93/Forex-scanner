@@ -8,9 +8,9 @@
     },
     {
       "order": 2,
-      "candidate": "Recover the archived XAU direction filter with point-in-time observations and known scheduled news",
-      "status": "BLOCKED_ON_VERIFIED_VINTAGE_INPUTS",
-      "dependency": "Obtain complete DFII10 and DGS10 real-time periods. Unblock the yield-only arm first. The news overlay additionally requires as-of announcement and revision timestamps with independently verified coverage.",
+      "candidate": "Archived XAU as-of announcement calendar alongside verified ALFRED yields",
+      "status": "BLOCKED_ON_VERIFIED_POINT_IN_TIME_CALENDAR",
+      "dependency": "Yield data recovered and CP68 yield-only and CP69 timing cases are terminal. Require release schedules, revisions and cancellations that could be known at each decision. Do not substitute revised outcome dates or canonical buy_ok and sell_ok flags.",
       "prereg": "V9_CP68_XAU_VINTAGE_ADMISSION_PREREG.json",
       "validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json"
     },
@@ -79,6 +79,18 @@
       "candidate": "Archived XAU cohorts and price-only causal admission",
       "status": "SHADOW_TERMINAL_NO_PROMOTION",
       "dependency": "V9_CP66_CP67_XAU_INCUMBENT_TERMINAL.json"
+    },
+    {
+      "order": 14,
+      "candidate": "ALFRED yield-only",
+      "status": "PAIRED_AND_WIDE_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json"
+    },
+    {
+      "order": 15,
+      "candidate": "Original observation delay with ALFRED data",
+      "status": "SHADOW_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_TERMINAL.json"
     }
   ],
   "avoid_repeating": [
@@ -105,6 +117,8 @@
     "CP63 removing H1 displacement year-gating with no new direction filter",
     "CP64 224-contract XAU multi-horizon price-only search with the same online qualification rule",
     "CP65 exact D1_756 scope and unchanged risk parameters",
-    "CP67 nearest-neighbor XAU/EUR admission with the same feature and target definitions"
+    "CP67 nearest-neighbor XAU/EUR admission with the same feature and target definitions",
+    "CP68 yield-only admission on the same ALFRED coverage and CP59 authority",
+    "CP69 original business-day floor without calendar or an independent alpha change"
   ]
 }

@@ -1,0 +1,404 @@
+{
+  "status": "CAUSAL_SHADOW_TERMINAL_NO_NATIVE_PROMOTION",
+  "prereg": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_PREREG.json",
+  "control": "V9_CP68_XAU_VINTAGE_ATTRIBUTION.json",
+  "context_manifest": "V9_CP69_XAU_ORIGINAL_TIMING_CONTEXT_MANIFEST.json",
+  "validation": "V9_CP69_XAU_ORIGINAL_TIMING_TRANSFORM_CAUSAL.json",
+  "shadow_costs": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "rows": {
+    "archived_allowed": {
+      "full": [
+        {
+          "n": 1267,
+          "profit_factor": 1.0947122128152142,
+          "sum_r": 64.80788256624746,
+          "log_growth_at_one_percent": 0.5151570451927339
+        },
+        {
+          "n": 1267,
+          "profit_factor": 0.969615745483075,
+          "sum_r": -21.15623059371717,
+          "log_growth_at_one_percent": -0.3307117193924547
+        },
+        {
+          "n": 1267,
+          "profit_factor": 0.9004222720026999,
+          "sum_r": -71.16155658934426,
+          "log_growth_at_one_percent": -0.828026923434914
+        }
+      ],
+      "2012_to_2018": [
+        {
+          "n": 475,
+          "profit_factor": 0.764841518188645,
+          "sum_r": -71.36186757664115,
+          "log_growth_at_one_percent": -0.7590737486749137
+        },
+        {
+          "n": 475,
+          "profit_factor": 0.6438649449913142,
+          "sum_r": -110.48136426784336,
+          "log_growth_at_one_percent": -1.1445004372320007
+        },
+        {
+          "n": 475,
+          "profit_factor": 0.5650862205155701,
+          "sum_r": -139.0224729668954,
+          "log_growth_at_one_percent": -1.42787600409974
+        }
+      ],
+      "2019_to_2026": [
+        {
+          "n": 792,
+          "profit_factor": 1.357590294373167,
+          "sum_r": 136.16975014288863,
+          "log_growth_at_one_percent": 1.2742307938676476
+        },
+        {
+          "n": 792,
+          "profit_factor": 1.2313726696839973,
+          "sum_r": 89.32513367412619,
+          "log_growth_at_one_percent": 0.8137887178395459
+        },
+        {
+          "n": 792,
+          "profit_factor": 1.171809352228598,
+          "sum_r": 67.86091637755113,
+          "log_growth_at_one_percent": 0.5998490806648263
+        }
+      ]
+    },
+    "vintage_allowed": {
+      "full": [
+        {
+          "n": 1450,
+          "profit_factor": 1.0562376470418688,
+          "sum_r": 45.75253894642938,
+          "log_growth_at_one_percent": 0.30045196392325013
+        },
+        {
+          "n": 1450,
+          "profit_factor": 0.9338680031118575,
+          "sum_r": -54.672882013521075,
+          "log_growth_at_one_percent": -0.6866967820794017
+        },
+        {
+          "n": 1450,
+          "profit_factor": 0.8651039297509323,
+          "sum_r": -114.34506645121371,
+          "log_growth_at_one_percent": -1.279824334216841
+        }
+      ],
+      "2012_to_2018": [
+        {
+          "n": 558,
+          "profit_factor": 0.7856192694633114,
+          "sum_r": -77.53863256388941,
+          "log_growth_at_one_percent": -0.8318352949255416
+        },
+        {
+          "n": 558,
+          "profit_factor": 0.6588628183310946,
+          "sum_r": -126.04304821781261,
+          "log_growth_at_one_percent": -1.3092969477410268
+        },
+        {
+          "n": 558,
+          "profit_factor": 0.5945395066336048,
+          "sum_r": -153.7110625490132,
+          "log_growth_at_one_percent": -1.584363823271513
+        }
+      ],
+      "2019_to_2026": [
+        {
+          "n": 892,
+          "profit_factor": 1.2728462157356204,
+          "sum_r": 123.2911715103188,
+          "log_growth_at_one_percent": 1.132287258848792
+        },
+        {
+          "n": 892,
+          "profit_factor": 1.1560875255662943,
+          "sum_r": 71.37016620429152,
+          "log_growth_at_one_percent": 0.6226001656616252
+        },
+        {
+          "n": 892,
+          "profit_factor": 1.0840165280540541,
+          "sum_r": 39.36599609779952,
+          "log_growth_at_one_percent": 0.3045394890546719
+        }
+      ]
+    },
+    "both": {
+      "full": [
+        {
+          "n": 1257,
+          "profit_factor": 1.087721205669009,
+          "sum_r": 59.716745849272314,
+          "log_growth_at_one_percent": 0.465696511720357
+        },
+        {
+          "n": 1257,
+          "profit_factor": 0.9639200841407916,
+          "sum_r": -24.991926065933967,
+          "log_growth_at_one_percent": -0.3678964031380033
+        },
+        {
+          "n": 1257,
+          "profit_factor": 0.9006112278710021,
+          "sum_r": -70.56214543485456,
+          "log_growth_at_one_percent": -0.8213426627185283
+        }
+      ],
+      "2012_to_2018": [
+        {
+          "n": 467,
+          "profit_factor": 0.7479539754551369,
+          "sum_r": -75.71139950529502,
+          "log_growth_at_one_percent": -0.8011955003728938
+        },
+        {
+          "n": 467,
+          "profit_factor": 0.6298970221640117,
+          "sum_r": -113.64551499249563,
+          "log_growth_at_one_percent": -1.1750419657700326
+        },
+        {
+          "n": 467,
+          "profit_factor": 0.5632345644055912,
+          "sum_r": -137.77567277308185,
+          "log_growth_at_one_percent": -1.4147897277671528
+        }
+      ],
+      "2019_to_2026": [
+        {
+          "n": 790,
+          "profit_factor": 1.3560442120287528,
+          "sum_r": 135.4281453545673,
+          "log_growth_at_one_percent": 1.2668920120932512
+        },
+        {
+          "n": 790,
+          "profit_factor": 1.2299000789320083,
+          "sum_r": 88.65358892656164,
+          "log_growth_at_one_percent": 0.8071455626320294
+        },
+        {
+          "n": 790,
+          "profit_factor": 1.1703698117910435,
+          "sum_r": 67.21352733822728,
+          "log_growth_at_one_percent": 0.5934470650486245
+        }
+      ]
+    },
+    "only_archived": {
+      "full": [
+        {
+          "n": 10,
+          "profit_factor": 2.4525369631840954,
+          "sum_r": 5.091136716975198,
+          "log_growth_at_one_percent": 0.04946053347237669
+        },
+        {
+          "n": 10,
+          "profit_factor": 2.0634670869990406,
+          "sum_r": 3.83569547221685,
+          "log_growth_at_one_percent": 0.03718468374554846
+        },
+        {
+          "n": 10,
+          "profit_factor": 0.8717104036510934,
+          "sum_r": -0.599411154489693,
+          "log_growth_at_one_percent": -0.006684260716385417
+        }
+      ],
+      "2012_to_2018": [
+        {
+          "n": 8,
+          "profit_factor": 2.41417408278342,
+          "sum_r": 4.349531928653859,
+          "log_growth_at_one_percent": 0.04212175169798016
+        },
+        {
+          "n": 8,
+          "profit_factor": 2.0017435962356194,
+          "sum_r": 3.164150724652268,
+          "log_growth_at_one_percent": 0.030541528538032107
+        },
+        {
+          "n": 8,
+          "profit_factor": 0.7038333273293517,
+          "sum_r": -1.2468001938135782,
+          "log_growth_at_one_percent": -0.01308627633258727
+        }
+      ],
+      "2019_to_2026": [
+        {
+          "n": 2,
+          "profit_factor": 2.727366062694955,
+          "sum_r": 0.7416047883213385,
+          "log_growth_at_one_percent": 0.0073387817743965295
+        },
+        {
+          "n": 2,
+          "profit_factor": 2.4985151637157275,
+          "sum_r": 0.6715447475645817,
+          "log_growth_at_one_percent": 0.006643155207516351
+        },
+        {
+          "n": 2,
+          "profit_factor": 2.3996502882252475,
+          "sum_r": 0.6473890393238853,
+          "log_growth_at_one_percent": 0.006402015616201854
+        }
+      ]
+    },
+    "only_vintage": {
+      "full": [
+        {
+          "n": 193,
+          "profit_factor": 0.8948486583398569,
+          "sum_r": -13.964206902842895,
+          "log_growth_at_one_percent": -0.16524454779710696
+        },
+        {
+          "n": 193,
+          "profit_factor": 0.7785682437908216,
+          "sum_r": -29.680955947587105,
+          "log_growth_at_one_percent": -0.3188003789413985
+        },
+        {
+          "n": 193,
+          "profit_factor": 0.6820230555931233,
+          "sum_r": -43.782921016359126,
+          "log_growth_at_one_percent": -0.45848167149831265
+        }
+      ],
+      "2012_to_2018": [
+        {
+          "n": 91,
+          "profit_factor": 0.9701916537480312,
+          "sum_r": -1.827233058594401,
+          "log_growth_at_one_percent": -0.03063979455264789
+        },
+        {
+          "n": 91,
+          "profit_factor": 0.8013677077342356,
+          "sum_r": -12.397533225316991,
+          "log_growth_at_one_percent": -0.13425498197099422
+        },
+        {
+          "n": 91,
+          "profit_factor": 0.7496678431417126,
+          "sum_r": -15.935389775931379,
+          "log_growth_at_one_percent": -0.16957409550435998
+        }
+      ],
+      "2019_to_2026": [
+        {
+          "n": 102,
+          "profit_factor": 0.830256047626203,
+          "sum_r": -12.136973844248496,
+          "log_growth_at_one_percent": -0.13460475324445909
+        },
+        {
+          "n": 102,
+          "profit_factor": 0.7587010891649584,
+          "sum_r": -17.283422722270107,
+          "log_growth_at_one_percent": -0.18454539697040434
+        },
+        {
+          "n": 102,
+          "profit_factor": 0.6238606348157386,
+          "sum_r": -27.847531240427752,
+          "log_growth_at_one_percent": -0.2889075759939526
+        }
+      ]
+    },
+    "neither": {
+      "full": [
+        {
+          "n": 1005,
+          "profit_factor": 0.7700357571495822,
+          "sum_r": -138.39337593440789,
+          "log_growth_at_one_percent": -1.4716004355970482
+        },
+        {
+          "n": 1005,
+          "profit_factor": 0.6675022889431749,
+          "sum_r": -205.05602431209704,
+          "log_growth_at_one_percent": -2.1295753191242897
+        },
+        {
+          "n": 1005,
+          "profit_factor": 0.6212639995984994,
+          "sum_r": -238.47701979331393,
+          "log_growth_at_one_percent": -2.4621192766050926
+        }
+      ],
+      "2012_to_2018": [
+        {
+          "n": 287,
+          "profit_factor": 0.7332951648469918,
+          "sum_r": -49.26921565745024,
+          "log_growth_at_one_percent": -0.5204320946943783
+        },
+        {
+          "n": 287,
+          "profit_factor": 0.6028761477437179,
+          "sum_r": -75.8057513147966,
+          "log_growth_at_one_percent": -0.7822018982710435
+        },
+        {
+          "n": 287,
+          "profit_factor": 0.5293526739715231,
+          "sum_r": -92.38139377578104,
+          "log_growth_at_one_percent": -0.9466325876694194
+        }
+      ],
+      "2019_to_2026": [
+        {
+          "n": 718,
+          "profit_factor": 0.7863092641943819,
+          "sum_r": -89.12416027695765,
+          "log_growth_at_one_percent": -0.9511683409026698
+        },
+        {
+          "n": 718,
+          "profit_factor": 0.6964724589275175,
+          "sum_r": -129.25027299730047,
+          "log_growth_at_one_percent": -1.3473734208532464
+        },
+        {
+          "n": 718,
+          "profit_factor": 0.6628923617259747,
+          "sum_r": -146.0956260175329,
+          "log_growth_at_one_percent": -1.5154866889356726
+        }
+      ]
+    }
+  },
+  "gate": {
+    "widest_improvement_both_periods": true,
+    "late_widest_pf_minimum": 1.1,
+    "late_widest_pf_observed": 1.0840165280540541,
+    "late_widest_minimum_selected": 100,
+    "late_widest_selected": 892,
+    "passed": false
+  },
+  "decision": "Retain the code and the original timing evidence. No financial run: the late widened-stress profit factor misses its preregistered threshold."
+}

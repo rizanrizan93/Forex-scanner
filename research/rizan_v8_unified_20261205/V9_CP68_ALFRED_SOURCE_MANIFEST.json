@@ -1,0 +1,154 @@
+{
+  "kind": "ALFRED_OFFICIAL_PUBLIC_FORM_EXPORT",
+  "observation_start": "2011-11-01",
+  "observation_end": "2026-11-13",
+  "script_sha256": "6f16282af075fbb7f341578c4c888e07d85f40476c3f6a60831435881c13b011",
+  "series": {
+    "DFII10": {
+      "sha256": "4f05c76aa41aca8f577b49452e636e85af9cf8b30d83f42ea0af4ed7f10282c3",
+      "rows": 3924,
+      "vintages": 3702,
+      "first_vintage": "2011-11-01",
+      "last_vintage": "2026-11-13",
+      "form_sha256": "29bd96a172f7bfca2f5cfdedd44e201222974f8d59c83c184ffb36f55a827bd7",
+      "archives": {
+        "DFII10-450-00.zip": {
+          "sha256": "99f5179745f980df0ca3c944e41e212faea4b21d2b99342fe1c5915bd41f5702",
+          "vintages": 450,
+          "rows": 484,
+          "first_vintage": "2011-11-01",
+          "last_vintage": "2013-09-09"
+        },
+        "DFII10-450-01.zip": {
+          "sha256": "82e85f641b714e66e6d0bccd65382881b80d526033afd5b90cfb8e1da6e71d9a",
+          "vintages": 450,
+          "rows": 969,
+          "first_vintage": "2013-09-10",
+          "last_vintage": "2015-07-20"
+        },
+        "DFII10-450-02.zip": {
+          "sha256": "ce647c7052a6cc047d4267fb49f17b4801bfa1100d811f8b3f7fbc3da3b1c0f4",
+          "vintages": 450,
+          "rows": 1446,
+          "first_vintage": "2015-07-21",
+          "last_vintage": "2017-05-17"
+        },
+        "DFII10-450-03.zip": {
+          "sha256": "71fdd3ba860e78c116b4ff23a4b21d8ae4aad38499853e9be92c21835bd68529",
+          "vintages": 450,
+          "rows": 1924,
+          "first_vintage": "2017-05-18",
+          "last_vintage": "2019-03-18"
+        },
+        "DFII10-450-04.zip": {
+          "sha256": "54d9c71854701e8d307fd60f773e7e4f6bbe608e2ffce49f3732706be9395506",
+          "vintages": 450,
+          "rows": 2398,
+          "first_vintage": "2019-03-19",
+          "last_vintage": "2021-01-07"
+        },
+        "DFII10-450-05.zip": {
+          "sha256": "fc62a64ca942fb0cf8d1c2743fbd2ebf7d221285d26f3a802d084d809184244f",
+          "vintages": 450,
+          "rows": 2867,
+          "first_vintage": "2021-01-08",
+          "last_vintage": "2022-10-27"
+        },
+        "DFII10-450-06.zip": {
+          "sha256": "b54dd8c5bccd0858953f05f25769b5a9a7a20e3584ca94e870327691fdcbc44b",
+          "vintages": 450,
+          "rows": 3341,
+          "first_vintage": "2022-10-28",
+          "last_vintage": "2024-08-21"
+        },
+        "DFII10-450-07.zip": {
+          "sha256": "8730792a5556485b0bd66556c9c454a4000ec37d03ad00f3490736f10c54b4fb",
+          "vintages": 450,
+          "rows": 3816,
+          "first_vintage": "2024-08-22",
+          "last_vintage": "2026-06-17"
+        },
+        "DFII10-450-08.zip": {
+          "sha256": "af5d569b44acc82b86570b991496f0f9568de3ae879cb0a99d4f545a6c1752dc",
+          "vintages": 102,
+          "rows": 3923,
+          "first_vintage": "2026-06-18",
+          "last_vintage": "2026-11-13"
+        }
+      }
+    },
+    "DGS10": {
+      "sha256": "8e8ec4e755cab97bb5e81c5cd221a81ff2c888fda5551415ed8a1fe4fc2cb2d8",
+      "rows": 3927,
+      "vintages": 3700,
+      "first_vintage": "2011-11-01",
+      "last_vintage": "2026-11-13",
+      "form_sha256": "dd9bbc886876d05958ffece88aa54666e9020288e50e86b6f47c42849723af94",
+      "archives": {
+        "DGS10-450-00.zip": {
+          "sha256": "a42f4b11f3139c7bfd7c79ebf35c22e92b9e930533a71589e683694aaede67eb",
+          "vintages": 450,
+          "rows": 482,
+          "first_vintage": "2011-11-01",
+          "last_vintage": "2013-09-05"
+        },
+        "DGS10-450-01.zip": {
+          "sha256": "246ee672282bb157f82e00bee4bc2b12c4ecfacedb8d17aa5a2524405e2225d8",
+          "vintages": 450,
+          "rows": 969,
+          "first_vintage": "2013-09-06",
+          "last_vintage": "2015-07-17"
+        },
+        "DGS10-450-02.zip": {
+          "sha256": "c878ee47d934d35277b6757c95ce0e8729798c4373ba796062a7f5848b3949bf",
+          "vintages": 450,
+          "rows": 1448,
+          "first_vintage": "2015-07-20",
+          "last_vintage": "2017-05-19"
+        },
+        "DGS10-450-03.zip": {
+          "sha256": "f7ca1fd114fd595114e445ad29741d81cd1db5b72c903f5d2fd2e2e5dc11c296",
+          "vintages": 450,
+          "rows": 1926,
+          "first_vintage": "2017-05-22",
+          "last_vintage": "2019-03-20"
+        },
+        "DGS10-450-04.zip": {
+          "sha256": "fd1f506728bf4399af97fe02c62138b6cb25f6f1cb658288d44d3ba0caf19a9f",
+          "vintages": 450,
+          "rows": 2400,
+          "first_vintage": "2019-03-21",
+          "last_vintage": "2021-01-11"
+        },
+        "DGS10-450-05.zip": {
+          "sha256": "7065b386089414074dbf6d9257d26dabc865266986db46ab2c3c8e5b6f5a4f87",
+          "vintages": 450,
+          "rows": 2871,
+          "first_vintage": "2021-01-12",
+          "last_vintage": "2022-10-31"
+        },
+        "DGS10-450-06.zip": {
+          "sha256": "88016f9d5d882b0516477334778999e6ae20cddd2004421c821d83f322904125",
+          "vintages": 450,
+          "rows": 3343,
+          "first_vintage": "2022-11-01",
+          "last_vintage": "2024-08-23"
+        },
+        "DGS10-450-07.zip": {
+          "sha256": "730faa3017341de9501bd18f1a234e7b2657bc063dcc1c33f30931798c315786",
+          "vintages": 450,
+          "rows": 3818,
+          "first_vintage": "2024-08-26",
+          "last_vintage": "2026-06-22"
+        },
+        "DGS10-450-08.zip": {
+          "sha256": "c4c5bf3713e1ba1d37bd6ad989eed53ab8202fcc53a1646c686bb7f554c19bce",
+          "vintages": 100,
+          "rows": 3923,
+          "first_vintage": "2026-06-23",
+          "last_vintage": "2026-11-13"
+        }
+      }
+    }
+  }
+}
