@@ -87,3 +87,11 @@ CP40 is terminal at both costs. Its source-pinned R8 tape generates positive dir
 Run `python audit_edge_recovery.py --runs <original run parent> --out CP41_EDGE_RECOVERY_AUDIT.json` against the original CP35/36/38/40 raw ledgers. It verifies each raw receipt SHA-256 first. Legacy benchmarks use the archived evidence already retained by the project. Treat unique or overlapping fills as observed outcomes of different bankroll paths.
 
 Use `rank-minlot-recovery` and `rank-defensive-edge` under the same canonical work parent as CP38. Run both costs with the ordinary CP56 runner. CP42 admits only an exactly normalized minimum lot under a fully flat book and a conservative validation of the original CP13B budget. It separately tests a prospective-evidence filter for ordinary SOURCE15 trades once defensive drawdown is reached. Verify the complete replay with `audit_results.py`.
+
+## CP43 to CP48
+
+CP43 tests original native XAU staged basket restart under the CP13B minimum-child room rule. A restart uses the matured 32-observation XAU score for the signal minute. The authority counter records approved admissions. CP44 evaluates joint sizing and occupancy priority. Inspect both paired terminals before promotion.
+
+Use the original pinned CP51 allocator via `rank-cp51-compound`. Use `rank-occupancy-only` for occupancy priority on the CP38 sizing control. The opt-in `--wider-spread` cost-2 run doubles the native XAU, EUR and BTC bid-ask widths. Put its summary in a separate directory from the default fee pair.
+
+CP48 uses `--regenerate-source15` on a separate physical prefix or shock run. The fixed archived filter flags first reproduced both canonical SOURCE15 tapes byte-for-byte. The 2016 market shock regenerates them and lets the original C# routers rebuild their signal caches from the physical market variant. This tests the modeled generator and admission pipeline in the historical dataset.

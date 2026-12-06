@@ -1,0 +1,8 @@
+{
+  "control": "CP38 rank-with-headroom",
+  "arms": {
+    "rank-cp51-compound": "Use both CAP and MARGIN in the pinned CP52 path, activating the original CP51 native-symbol allocation on already settled baskets. Keep the original native geometry, raw SOURCES, CP38 priority, projected headroom, and all hard portfolio limits.",
+    "rank-occupancy-only": "Replay the CP44 positive-score occupancy priority with CP38 sizing. This separates simultaneous opportunity ordering from the bootstrap failure observed under joint sizing."
+  },
+  "evaluation": "Canonical paired native replay and both mandatory resampling methods. Count allocation activations and changes to first-ranked intent. Do not promote on any fee or risk compromise."
+}

@@ -2,7 +2,7 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "CP42 potential risk recovery and CP43 native basket breadth",
+      "candidate": "CP45 isolated occupancy and original CP51 compound allocation",
       "status": "NATIVE_EXECUTION",
       "dependency": "Compare with existing CP38 receipts and use CP41 matched-event evidence."
     },
@@ -17,6 +17,12 @@
       "candidate": "Independent prospective and demonstrated broker capacity",
       "status": "BLOCKED_ON_INPUTS_AND_CANDIDATE",
       "dependency": "An independent market holdout and verified FP Markets execution and capacity records."
+    },
+    {
+      "order": 4,
+      "candidate": "CP48 regenerated SOURCE15 native prefix and future perturbation",
+      "status": "NATIVE_EXECUTION",
+      "dependency": "Exact canonical fixed policy verified; validate complete market-to-financial prefix."
     }
   ],
   "avoid_repeating": [

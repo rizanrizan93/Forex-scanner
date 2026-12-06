@@ -1,0 +1,9 @@
+{
+  "control": "CP38 rank-with-headroom",
+  "arm": "rank-xau-native-recovery",
+  "source": "Frozen XAU native staged basket adapter already pinned in CP23. Recovery room rule taken from CP13B.",
+  "hypothesis": "SOURCE15 minimum-lot fills may prolong trading without recovering the larger native XAU profit mechanism. On an independently evidenced XAU opportunity test a one-child reopening at defensive drawdown when the normal projected-room fraction rounds to zero. A profitable reset-free launch can restore the original staged lifecycle once sufficient capacity returns.",
+  "design": "Evidence must be strictly matured, paired and uncertainty-adjusted with at least 16 observations for the current native origin, side and regime. Attempt exactly one broker-sized native child under the CP13B 20% remaining-room cap only when fully flat. Bind recovery to the candidate signal minute. Native geometry, acknowledgement, exit management, protection, ordinary adds and shared portfolio authority all remain the same.",
+  "governor": "Never change equity high-water, the 45% hard freeze, stressed loss budget, hard margin or existing reservation checks. Calculate at both native proposal and actual admission. Count preflight authorizations and filled native openings separately.",
+  "evaluation": "Continuous paired cost replay with original MC procedures. Measure terminal wallet, post-2018 native XAU breadth and actual recovery entries. Treat no activation as a negative compatibility finding."
+}

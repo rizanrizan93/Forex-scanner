@@ -1,0 +1,9 @@
+{
+  "control": "CP38 rank-with-headroom",
+  "hypothesis": "Source inspection shows the projected-room throttle limits SOURCE15 before the authority applies the drawdown scale again. A floor-lot can be rejected after both size reductions even if it fits both independent budgets. Reconcile the two constraints and separately test simultaneous competition by growth per committed resource and holding horizon.",
+  "arms": {
+    "rank-joint-budget": "Use the smaller of the original desired units scaled once by the original drawdown tier and separately headroom-limited units. Reserve the result with the existing drawdown-scaled budget envelope, used by native growth. Margin, post-fill loss, risk governor, risk reserve, capacity planner, broker granularity, shared wallet and historical high-water mark remain authoritative.",
+    "rank-occupancy": "Inherit joint sizing and rank simultaneous eligible intents by their current positive paired geometric score divided by 1 + contractual remaining hours/4 + estimated margin/capital/0.25. Negative scores remain unmodified. Zero-evidence candidates retain the same neutral score and existing tie-break. No additional admission or time filter."
+  },
+  "evaluation": "Paired full native and both MC methods. Compare with CP38 and CP42. Record actual resized attempts, risk denials, fills during defensive drawdown, holding opportunity interaction and terminal cash. Authority margin still <=50%, and original freeze remains in effect."
+}

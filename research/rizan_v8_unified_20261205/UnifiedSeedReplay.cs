@@ -1,6 +1,6 @@
 using cAlgo.API;
 
-enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence, GrowthStatic08, GrowthFast10, BtcRecoveredLow, XauMaturedEdge, CrossModuleRank, DrawdownHeadroom, RankWithHeadroom, R8CausalSweep, R8QualifiedRank, RankMinlotRecovery, RankDefensiveEdge }
+enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence, GrowthStatic08, GrowthFast10, BtcRecoveredLow, XauMaturedEdge, CrossModuleRank, DrawdownHeadroom, RankWithHeadroom, R8CausalSweep, R8QualifiedRank, RankMinlotRecovery, RankDefensiveEdge, RankXauNativeRecovery, RankJointBudget, RankOccupancy, RankCp51Compound, RankOccupancyOnly }
 
 readonly record struct ModuleKey(int Symbol, int Family);
 readonly record struct SeedGeometry(
@@ -120,21 +120,26 @@ sealed partial class SeedController
 
     bool UnifiedRecoveryExperiment => unifiedArm is UnifiedArm.RankMinlotRecovery or UnifiedArm.RankDefensiveEdge;
 
+    public bool NativeXauRecoveryEnabled => unifiedArm == UnifiedArm.RankXauNativeRecovery;
+    bool RankOccupancyEnabled => unifiedArm is UnifiedArm.RankOccupancy or UnifiedArm.RankOccupancyOnly;
+    bool InheritRankHeadroom => UnifiedRecoveryExperiment || NativeXauRecoveryEnabled ||
+        unifiedArm is UnifiedArm.RankJointBudget or UnifiedArm.RankOccupancy or UnifiedArm.RankCp51Compound or UnifiedArm.RankOccupancyOnly;
+
     public bool UnifiedEnabled => unifiedArm != UnifiedArm.Off;
-    public bool XauBasketEnabled => UnifiedRecoveryExperiment || unifiedArm is UnifiedArm.XauBasketFixed or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
-    public bool BtcBasketEnabled => UnifiedRecoveryExperiment || unifiedArm is UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
-    public bool XauRegimeEnabled => UnifiedRecoveryExperiment || unifiedArm is UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
-    bool SeedSizingExperiment => UnifiedRecoveryExperiment || unifiedArm is UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
+    public bool XauBasketEnabled => InheritRankHeadroom || unifiedArm is UnifiedArm.XauBasketFixed or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
+    public bool BtcBasketEnabled => InheritRankHeadroom || unifiedArm is UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
+    public bool XauRegimeEnabled => InheritRankHeadroom || unifiedArm is UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
+    bool SeedSizingExperiment => InheritRankHeadroom || unifiedArm is UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
     bool CompoundingExperiment => unifiedArm == UnifiedArm.ThreeAssetCompound;
     public bool EurBasketEnabled => unifiedArm == UnifiedArm.ThreeAssetEur;
-    bool PersistenceExperiment => UnifiedRecoveryExperiment || unifiedArm is UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
+    bool PersistenceExperiment => InheritRankHeadroom || unifiedArm is UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
     public Func<bool>? EurBasketBusy { get; set; }
     public Func<bool>? EurBasketPending { get; set; }
     public Func<string, string, bool>? OwnsEurBasketOrder { get; set; }
     public Func<string, string, bool>? IsCurrentEurBasketOrder { get; set; }
     bool UseShadowEvidence => !FixedOrder || SeedSizingExperiment;
-    public bool XauEdgeEnabled => UnifiedRecoveryExperiment || unifiedArm is UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
-    public bool EvidenceRankEnabled => UnifiedRecoveryExperiment || unifiedArm is UnifiedArm.CrossModuleRank or UnifiedArm.RankWithHeadroom or UnifiedArm.R8QualifiedRank;
+    public bool XauEdgeEnabled => InheritRankHeadroom || unifiedArm is UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
+    public bool EvidenceRankEnabled => InheritRankHeadroom || unifiedArm is UnifiedArm.CrossModuleRank or UnifiedArm.RankWithHeadroom or UnifiedArm.R8QualifiedRank;
     public void RecordXauEvidenceOverride(bool allow) =>
         Bump(allow ? "XauPairedEdgeRestored" : "XauPairedEdgeDeclined");
     public void RecordXauRegimeReject() => Bump("XauMarketRegimeRejected");
@@ -149,7 +154,7 @@ sealed partial class SeedController
     bool FixedOrder => unifiedArm is UnifiedArm.Fixed or UnifiedArm.FixedRecovery or UnifiedArm.FixedHeadroom || XauBasketEnabled;
     bool RecoveryEnabled => unifiedArm is UnifiedArm.FixedRecovery or UnifiedArm.ConfigurationRecovery;
     bool DynamicSizing => unifiedArm is UnifiedArm.Configuration or UnifiedArm.ConfigurationRecovery or UnifiedArm.ConfigurationMean;
-    bool ConcurrentPositions => UnifiedRecoveryExperiment || DynamicSizing || unifiedArm is UnifiedArm.Concurrent or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
+    bool ConcurrentPositions => InheritRankHeadroom || DynamicSizing || unifiedArm is UnifiedArm.Concurrent or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
     bool IncumbentPreference => ConcurrentPositions || unifiedArm == UnifiedArm.Persistent;
 
     static UnifiedArm ReadUnifiedArm()
@@ -187,6 +192,11 @@ sealed partial class SeedController
             "r8-qualified-rank" => UnifiedArm.R8QualifiedRank,
             "rank-minlot-recovery" => UnifiedArm.RankMinlotRecovery,
             "rank-defensive-edge" => UnifiedArm.RankDefensiveEdge,
+            "rank-xau-native-recovery" => UnifiedArm.RankXauNativeRecovery,
+            "rank-joint-budget" => UnifiedArm.RankJointBudget,
+            "rank-occupancy" => UnifiedArm.RankOccupancy,
+            "rank-cp51-compound" => UnifiedArm.RankCp51Compound,
+            "rank-occupancy-only" => UnifiedArm.RankOccupancyOnly,
             "fixed-headroom" => UnifiedArm.FixedHeadroom,
             _ => throw new ArgumentException("UNKNOWN_UNIFIED_RESEARCH_ARM")
         };
@@ -431,6 +441,20 @@ sealed partial class SeedController
         if (intents.Count > 1)
         {
             Bump("CompetingEvents");
+            if (RankOccupancyEnabled)
+            {
+                var prior = Rank(intents).First();
+                for (int i = 0; i < intents.Count; i++)
+                {
+                    var item = intents[i];
+                    if (item.GrowthScore > 0 && reference > 0)
+                        intents[i] = item with { GrowthScore = item.GrowthScore /
+                            (1 + Math.Max(0, (item.Geometry.Expires - decision).TotalHours) / 4
+                               + item.EstimatedMargin / reference / .25) };
+                }
+                if (prior.Module != Rank(intents).First().Module)
+                    Bump("OccupancyRankingChanged");
+            }
             if (EvidenceRankEnabled && Rank(intents).First().Module !=
                 Rank(intents.Select(i => i with { GrowthScore = 0 })).First().Module)
                 Bump("PairedEvidencePriorityReversal");

@@ -20,7 +20,7 @@ SIGNALS = {
     "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
     "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207",
 }
-ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "r8-qualified-rank", "rank-minlot-recovery", "rank-defensive-edge", "legacy")
+ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "r8-qualified-rank", "rank-minlot-recovery", "rank-defensive-edge", "rank-xau-native-recovery", "rank-joint-budget", "rank-occupancy", "rank-cp51-compound", "rank-occupancy-only", "legacy")
 
 
 def digest(path):
@@ -82,10 +82,22 @@ def run(args):
     args.output.mkdir(parents=True)
     args.output = args.output.resolve()
     inputs = market_inputs(args)
+    regenerated = None
+    source_directory = args.source15
+    if args.regenerate_source15:
+        from regenerate_source15 import regenerate
+        fixed = json.loads((HERE / "CP48_SOURCE15_FIXED_POLICY.json").read_text())
+        if any(info["sha256"] != SIGNALS[name] for name, info in fixed["derived_signal_hashes"].items()):
+            raise ValueError("Expected a fixed policy verified against the canonical SOURCE15 tapes")
+        import pandas as pd
+        cutoff = pd.Timestamp("2021-01-01T00:00:00Z" if args.variant == "prefix"
+                              else "2026-11-13T03:00:00Z")
+        source_directory = args.output / "regenerated-source15"
+        regenerated = regenerate(inputs, source_directory, fixed["fixed_filter_flags"], cutoff)
     seed = args.output / "seed"
     seed.mkdir()
     for symbol in (0, 1):
-        source = args.source15 / f"source15_symbol{symbol}.bin"
+        source = source_directory / f"source15_symbol{symbol}.bin"
         target = seed / f"base40057_symbol{symbol}.bin"
         extra = r8 if symbol == 0 else None
         if args.variant != "prefix" and not extra:
@@ -126,10 +138,12 @@ def run(args):
         RESEARCH_V5_GROWTH_ENVELOPE="1",
         RESEARCH_V5_GROWTH_PROFILE="UNCAPPED40",
         RESEARCH_CP51_HYPER="1",
-        RESEARCH_CP52_MODE="MARGIN_ONLY",
+        RESEARCH_CP52_MODE="BOTH" if args.arm == "rank-cp51-compound" else "MARGIN_ONLY",
     )
     if args.arm != "legacy":
         env["RESEARCH_V8_UNIFIED"] = args.arm
+    if args.wider_spread:
+        env["RESEARCH_V8_SPREAD_X2"] = "1"
     if args.path_seed is not None:
         env["RESEARCH_V8_INTRAMINUTE_SEED"] = str(args.path_seed)
     command = [str(args.dotnet.resolve()), str(args.runtime.resolve()),
@@ -144,6 +158,7 @@ def run(args):
         if args.variant != "canonical" else CANONICAL,
         "profile_sha256": digest(args.output / "profile.json"), "inputs": CANONICAL,
         "source15": SIGNALS,
+        **({"regenerated_source15": regenerated} if regenerated else {}),
         **({"r8_tape_sha256": digest(r8),
             "augmented_seed_sha256": digest(seed / "base40057_symbol0.bin")} if r8 else {}),
         "control_variables": {key: value for key, value in env.items() if key.startswith("RESEARCH_")},
@@ -168,11 +183,18 @@ if __name__ == "__main__":
     parser.add_argument("--variant", choices=("canonical", "prefix", "shock"), default="canonical")
     parser.add_argument("--shock-start", type=date.fromisoformat,
                         default=date(2021, 1, 1), help="UTC date for the seven-day OHLC perturbation")
+    parser.add_argument("--wider-spread", action="store_true", help="Opt-in native doubled quoted widths.")
+    parser.add_argument("--regenerate-source15", action="store_true",
+                        help="Regenerate the fixed SOURCE15 signals for a physical prefix or shock.")
     parser.add_argument("--r8-tape", type=Path, help="Directory produced by prepare_r8_sweep.py")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if (args.arm in ("r8-causal-sweep", "r8-qualified-rank")) != bool(args.r8_tape):
         parser.error("--r8-tape is required only for the R8 arms")
+    if args.wider_spread and (args.cost != 2 or args.arm == "legacy"):
+        parser.error("Wider modeled spread is registered for the unified cost-2 scenario")
+    if args.regenerate_source15 and (args.variant == "canonical" or args.r8_tape):
+        parser.error("Source regeneration applies to SOURCE15-only physical variants")
     if args.path_seed is not None and (args.arm == "legacy" or not 0 <= args.path_seed < 2**64):
         parser.error("--path-seed requires a unified arm and an unsigned 64-bit integer")
     raise SystemExit(run(args))

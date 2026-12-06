@@ -24,6 +24,13 @@ def apply(tree):
     ])
     rewrite(native / "Replay.cs", [
         ("sealed class Simulation", "sealed partial class Simulation"),
+        (" public Row[] Rows=Array.Empty<Row>();", """ public Row[] Rows=Array.Empty<Row>();
+ public static readonly double QuoteSpreadScale =
+  Environment.GetEnvironmentVariable("RESEARCH_V8_SPREAD_X2")=="1"?2d:1d;"""),
+        ('xau?double.Parse(p[5],CultureInfo.InvariantCulture):.00001',
+         '(xau?double.Parse(p[5],CultureInfo.InvariantCulture):.00001)*QuoteSpreadScale'),
+        ('bs=bb*.0005;', 'bs=bb*(.0005*Data.QuoteSpreadScale);'),
+        ('sym.Ask=sym.Bid*1.0005;', 'sym.Ask=sym.Bid*(1+.0005*Data.QuoteSpreadScale);'),
         (" double Path(Row r,int sec,int side){ulong key=unchecked((ulong)r.At.Ticks/600000000UL);",
          """ readonly ulong? unifiedIntraminuteSeed =
      ulong.TryParse(Environment.GetEnvironmentVariable("RESEARCH_V8_INTRAMINUTE_SEED"),out var pathSeed)
@@ -59,10 +66,14 @@ def apply(tree):
     ])
     rewrite(native / "V5ReplayGate.cs", [
         (" readonly OrderAuthority authority;", """ readonly OrderAuthority authority;
- readonly bool unifiedHeadroom = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
-     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence" or "growth-static08" or "growth-fast10" or "btc-recovered-low" or "xau-matured-edge" or "cross-module-rank" or "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank" or "rank-minlot-recovery" or "rank-defensive-edge";
+ internal DateTime QualifiedXauRecoveryUntil { get; set; }
+ long unifiedXauRecoverySizes, unifiedXauRecoveryAdmitted, unifiedJointBudgetAttempts;
+ readonly bool unifiedJointBudget =
+     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "rank-joint-budget" or "rank-occupancy";
+ bool unifiedHeadroom => adaptiveUnifiedHeadroom || Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
+     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence" or "growth-static08" or "growth-fast10" or "btc-recovered-low" or "xau-matured-edge" or "cross-module-rank";
  readonly bool adaptiveUnifiedHeadroom =
-     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank" or "rank-minlot-recovery" or "rank-defensive-edge";"""),
+     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank" or "rank-minlot-recovery" or "rank-defensive-edge" or "rank-xau-native-recovery" or "rank-joint-budget" or "rank-occupancy" or "rank-cp51-compound" or "rank-occupancy-only";"""),
         (" readonly string cp33DynamicFactor;", """ readonly string cp33DynamicFactor;
  readonly string? unifiedRecipe=Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") switch{
    "growth-static08"=>"STATIC08",
@@ -80,11 +91,22 @@ def apply(tree):
          'if(growth&&(unifiedRecipe!=null||CP33EExposure.IsNew(cp33DynamicFactor)||(CP52Cap&&a.Equity>=1000)))'),
         ('postCapital*(growth&&CP52Margin&&a.Equity>=1000?.44:.5)',
          'postCapital*(growth?GrowthMargin(a.Equity):.5)'),
-        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,adaptiveCapCalls'),
+        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,unifiedXauRecoverySizes,unifiedXauRecoveryAdmitted,unifiedJointBudgetAttempts,adaptiveCapCalls'),
         ("  return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput",
-         """  if(unifiedHeadroom)
+         """  if(unifiedHeadroom){
+    double requested=desired;
     desired=UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,
         v.Account.OpenRisk+v.Account.ReservedRisk,costUnit,riskUnit,step,desired,adaptiveUnifiedHeadroom);
+    double minimum=Math.Max(step,s.VolumeInUnitsMin);
+    if(symbol=="XAUUSD"&&v.Account.At.UtcDateTime<QualifiedXauRecoveryUntil&&
+       desired<minimum&&requested>=minimum&&v.Account.ReservedPositions==0&&
+       v.Account.Margin==0&&v.Account.OpenRisk==0&&!authority.RiskState.Halted&&
+       SeedController.FitsMinimumRecovery(v.Account.Equity,authority.RiskState.Peak,
+           v.Account.Positions,minimum*costUnit,minimum*riskUnit)){
+      desired=minimum;
+      unifiedXauRecoverySizes++;
+    }
+  }
   return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput"""),
         ("   decimal safeCapital=seed?capital-(decimal)(volume*costUnit):capital;",
          """   double desiredVolume=volume;
@@ -92,6 +114,13 @@ def apply(tree):
     var mark=View(now,a,positions,symbols,pending,feeFactor).Account;
     desiredVolume=UnifiedHeadroom.LimitUnits(mark.Equity,authority.RiskState.Peak,
         mark.OpenRisk+mark.ReservedRisk,costUnit,(double)riskUnit,s.VolumeInUnitsStep,volume,adaptiveUnifiedHeadroom);
+    if(unifiedJointBudget){
+     double dd=authority.RiskState.Drawdown;
+     double nativeScale=dd<.20?1:dd<.30?.75:.35;
+     double tierUnits=s.NormalizeVolumeInUnits(volume*nativeScale,RoundingMode.Down);
+     desiredVolume=Math.Min(desiredVolume,tierUnits);
+     unifiedJointBudgetAttempts++;
+    }
     if(desiredVolume<s.VolumeInUnitsMin)return Deny("UNIFIED_FREEZE_HEADROOM");
    }
    decimal safeCapital=seed?capital-(decimal)(desiredVolume*costUnit):capital;"""),
@@ -104,6 +133,12 @@ def apply(tree):
            authority.RiskState.Peak,positions.Count,volume*costUnit,volume*(double)riskUnit)))
        return Deny("UNIFIED_MINIMUM_RECOVERY_BUDGET");
    var proposal=new OrderProposal"""),
+        ("   admittedVolume=volume;if(volume<requestedVolume)resized++;", """   if(growth&&symbol=="XAUUSD"&&at<QualifiedXauRecoveryUntil&&volume==s.VolumeInUnitsMin&&
+       UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,
+           v.Account.OpenRisk+v.Account.ReservedRisk,costUnit,(double)riskUnit,s.VolumeInUnitsStep,volume,
+           adaptiveUnifiedHeadroom)<s.VolumeInUnitsMin)
+      unifiedXauRecoveryAdmitted++;
+   admittedVolume=volume;if(volume<requestedVolume)resized++;"""),
         ("safeCapital*.5m:capital*.5m,1),growth);",
          "safeCapital*.5m:capital*.5m,1),growth||minimumRecovery);"),
     ])

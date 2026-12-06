@@ -44,9 +44,12 @@
       "qualification": "Normal-only V8 record. Stress balance regressed and both cost arms still fail sampled and regime Monte Carlo. No paired promotion."
     },
     "numerical_risk": {
-      "name": "SOURCE15 configuration",
-      "receipt": "receipts/configuration_B1.json",
-      "stress_receipt": "receipts/configuration_B2.json"
+      "name": "rank-defensive-edge",
+      "normal_end_usd": 3863.562648470217,
+      "stress_end_usd": 2191.756699284257,
+      "receipt": "receipts/rank-defensive-edge_B1.json",
+      "stress_receipt": "receipts/rank-defensive-edge_B2.json",
+      "qualification": "Both ordinary modeled cost arms pass floating DD, margin, sampled MC and regime MC. Lower growth; wider stress and prospective pending."
     },
     "prospective": null,
     "early_growth": {

@@ -539,6 +539,116 @@
       "raw_receipt_sha256": "bc3f6312a839dde9dea742d0dc4580324b9edf2828b541540940b0804fc8a418",
       "runtime_sha256": "c061906e4f0f9d8df1d80612bb3a3558932d5125f88b323fc66883f8a1476df2",
       "profile_sha256": "7f52e1b2c4c9301ddf31f26c0f3bfab171f720e2e25231dfa20267df1264f718"
+    },
+    {
+      "arm": "rank-minlot-recovery",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-minlot-recovery_B1.json",
+      "end_usd": 96219.11723974066,
+      "wider_spread": false,
+      "raw_receipt_sha256": "03de1211e8e357aa1665e34ca2b095015f44b32782c62dd5b85209563ca563d7",
+      "runtime_sha256": "f2297bd3c249ed1ff37f53082829ab937b86fec2ffa0ce7d9bc3672ab8353add",
+      "profile_sha256": "beaf4d8d7a6ba6662d45a4cd5a782fa4f14263c75401a10e087d7cb4267e32a4"
+    },
+    {
+      "arm": "rank-minlot-recovery",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-minlot-recovery_B2.json",
+      "end_usd": 13753.136215548104,
+      "wider_spread": false,
+      "raw_receipt_sha256": "c1afe077d24b5694f06fe902b54c7bd07f58766f8eb800693c962e84b2e2f9ed",
+      "runtime_sha256": "f2297bd3c249ed1ff37f53082829ab937b86fec2ffa0ce7d9bc3672ab8353add",
+      "profile_sha256": "beaf4d8d7a6ba6662d45a4cd5a782fa4f14263c75401a10e087d7cb4267e32a4"
+    },
+    {
+      "arm": "rank-defensive-edge",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-defensive-edge_B1.json",
+      "end_usd": 3863.562648470217,
+      "wider_spread": false,
+      "raw_receipt_sha256": "f386dd3a29c8005fdd58ffa9469858c38f9d001ed20688ef72524da9325d73d6",
+      "runtime_sha256": "f2297bd3c249ed1ff37f53082829ab937b86fec2ffa0ce7d9bc3672ab8353add",
+      "profile_sha256": "6cd7d973aa370d861ee8a7c75f5ce81674b3e915d11e6fa947bb5a440cb2029a"
+    },
+    {
+      "arm": "rank-defensive-edge",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-defensive-edge_B2.json",
+      "end_usd": 2191.756699284257,
+      "wider_spread": false,
+      "raw_receipt_sha256": "9b22d9ad9cf4a8b24ea2acb0debbf19fad5a50f2fce87ddff9841519e26a9a6c",
+      "runtime_sha256": "f2297bd3c249ed1ff37f53082829ab937b86fec2ffa0ce7d9bc3672ab8353add",
+      "profile_sha256": "6cd7d973aa370d861ee8a7c75f5ce81674b3e915d11e6fa947bb5a440cb2029a"
+    },
+    {
+      "arm": "rank-xau-native-recovery",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-xau-native-recovery_B1.json",
+      "end_usd": 96234.02782188282,
+      "wider_spread": false,
+      "raw_receipt_sha256": "1e003f1f27f46667e2a4358730ffddf85b4825cdec8347ba829ba460c98d27c1",
+      "runtime_sha256": "8672a2011dd9f1ab5794a516b97d85472a4615c86d892d79b00e1ede15db8852",
+      "profile_sha256": "ea99da35d577f89f07cbf0ed40962b251f5261d8a6dbe46091555f42ecf81a0d"
+    },
+    {
+      "arm": "rank-xau-native-recovery",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-xau-native-recovery_B2.json",
+      "end_usd": 13766.757939852607,
+      "wider_spread": false,
+      "raw_receipt_sha256": "d7a71058c08072ec6e655d802aca3c3e80c30002b8e3353102ffce4c7f5b7851",
+      "runtime_sha256": "8672a2011dd9f1ab5794a516b97d85472a4615c86d892d79b00e1ede15db8852",
+      "profile_sha256": "ea99da35d577f89f07cbf0ed40962b251f5261d8a6dbe46091555f42ecf81a0d"
+    },
+    {
+      "arm": "rank-joint-budget",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-joint-budget_B1.json",
+      "end_usd": 72.20430063446459,
+      "wider_spread": false,
+      "raw_receipt_sha256": "b667e53007a733fa4bcac5a8c49e5d74e956b2ba6cac8331697c2b3995a29faf",
+      "runtime_sha256": "0f1a789033da0009aa18604b9e972b6dc46f436083047278059e2a4f6fe3b33c",
+      "profile_sha256": "6a9fa9c414ec48f08f972615773e622ae2491bb3a6f2de48bd95672659bf3c91"
+    },
+    {
+      "arm": "rank-joint-budget",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-joint-budget_B2.json",
+      "end_usd": 74.82685084627272,
+      "wider_spread": false,
+      "raw_receipt_sha256": "05db37356afbf07e531115c149e96830596b872423ea2e83dd75bb45521cf005",
+      "runtime_sha256": "0f1a789033da0009aa18604b9e972b6dc46f436083047278059e2a4f6fe3b33c",
+      "profile_sha256": "6a9fa9c414ec48f08f972615773e622ae2491bb3a6f2de48bd95672659bf3c91"
+    },
+    {
+      "arm": "rank-occupancy",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-occupancy_B1.json",
+      "end_usd": 72.20430063446459,
+      "wider_spread": false,
+      "raw_receipt_sha256": "667d7a1fd0253a67b3db9590f175e9547d107160b158fe672bde62bcaba13880",
+      "runtime_sha256": "0f1a789033da0009aa18604b9e972b6dc46f436083047278059e2a4f6fe3b33c",
+      "profile_sha256": "38d88950a1057dd88a84a6d1f71958c49e0c7673f72f5e38aa0a171bae7b5432"
+    },
+    {
+      "arm": "rank-occupancy",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-occupancy_B2.json",
+      "end_usd": 74.82685084627272,
+      "wider_spread": false,
+      "raw_receipt_sha256": "7e9b843869b8cc1812babc64457bda5ec615a46b883809240ab0782a2819b56d",
+      "runtime_sha256": "0f1a789033da0009aa18604b9e972b6dc46f436083047278059e2a4f6fe3b33c",
+      "profile_sha256": "38d88950a1057dd88a84a6d1f71958c49e0c7673f72f5e38aa0a171bae7b5432"
     }
   ],
   "failed_attempts": [
@@ -560,18 +670,22 @@
     {
       "arm": "CP23 first build",
       "cause": "Native dynamic conditional compilation reported definite-assignment errors and missing namespace imports. Separated dynamic checks from native tape reads and added the required imports; rebuild and self-test passed."
+    },
+    {
+      "stage": "CP45 first local build",
+      "reason": "Flag registration omitted headroom activation for new arms. Cancelled before terminal and corrected before evaluating any result."
     }
   ],
   "current_batch": {
     "status": "NATIVE_EXECUTION",
-    "prereg": "CP42_RECOVERY_PREREG.json",
-    "arms": [
-      "rank-minlot-recovery",
-      "rank-defensive-edge"
-    ],
+    "prereg": "CP45_COMPOUNDING_PREREG.json",
     "costs": [
       1,
       2
+    ],
+    "arms": [
+      "rank-cp51-compound",
+      "rank-occupancy-only"
     ]
   },
   "proxy_screens": [
@@ -590,7 +704,10 @@
     "CP35_TERMINAL.json",
     "CP36_CP38_TERMINALS.json",
     "CP39_TERMINAL.json",
-    "CP40_TERMINAL.json"
+    "CP40_TERMINAL.json",
+    "CP42_TERMINAL.json",
+    "CP43_TERMINAL.json",
+    "CP44_TERMINAL.json"
   ],
   "controller_path_pilots": [
     "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json"

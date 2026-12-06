@@ -3,7 +3,7 @@
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint_commit": null,
-  "last_financial_checkpoint": "CP40_TERMINAL.json",
+  "last_financial_checkpoint": "CP44_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -14,7 +14,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP42_RECOVERY_PREREG.json",
+    "current_batch": "CP45_COMPOUNDING_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
     "last_batch_status": "NATIVE_EXECUTION"
@@ -56,7 +56,10 @@
       "CP38": "aa36fe6bb82a280bb8fe78039f4aa9c27a7b16b1ac3370a3dee7d0bfa31dd214",
       "CP39": "ef0b7f9cf835f94ccd4b48595e6f0b4748a517499c56af4df9ccf5e2bf980f4b",
       "CP40": "c061906e4f0f9d8df1d80612bb3a3558932d5125f88b323fc66883f8a1476df2",
-      "CP42": "f2297bd3c249ed1ff37f53082829ab937b86fec2ffa0ce7d9bc3672ab8353add"
+      "CP42": "f2297bd3c249ed1ff37f53082829ab937b86fec2ffa0ce7d9bc3672ab8353add",
+      "CP43": "8672a2011dd9f1ab5794a516b97d85472a4615c86d892d79b00e1ede15db8852",
+      "CP44": "0f1a789033da0009aa18604b9e972b6dc46f436083047278059e2a4f6fe3b33c",
+      "CP45": "baa1d45b4f3f4b9aa454b842e4e69968cc6159ea79c6c899cc15c5ea68d538c8"
     }
   },
   "cache_manifest": {
@@ -107,7 +110,8 @@
       "Full controller-in-loop market-path risk validation. Four controller-in-loop sensitivity paths passed through native execution; only two per cost.",
       "A joint wider quoted spread and fees scenario, in addition to the pinned paired-cost method.",
       "FP Markets broker execution, real tick data and capacity evidence. No certified data or independent records were available in this research environment."
-    ]
+    ],
+    "source15_exact_fixed_configuration": "CP48_SOURCE15_FIXED_POLICY.json"
   },
-  "previous_verified_remote_checkpoint": "b5db89d5024a8b0b45a17b2dec4982e5bc50b72a"
+  "previous_verified_remote_checkpoint": "d1030f0412983d041fb2a3382d9dd7fc6c0a63e6"
 }

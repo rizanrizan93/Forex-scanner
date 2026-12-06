@@ -1,0 +1,36 @@
+{
+  "geometry_commit": "64f4b0a992ec99d2c441b7e804a39bff5e2e3e34",
+  "cutoff": "2026-11-13T03:00:00+00:00",
+  "fixed_filter_flags": {
+    "0": {
+      "2": false,
+      "3": false,
+      "6": false,
+      "7": true,
+      "9": false,
+      "13": null,
+      "14": null,
+      "15": null,
+      "16": null
+    },
+    "1": {
+      "1": null,
+      "4": false,
+      "8": true,
+      "10": null,
+      "11": null,
+      "12": null
+    }
+  },
+  "exact_archived_source15": true,
+  "derived_signal_hashes": {
+    "source15_symbol0.bin": {
+      "rows": 5193,
+      "sha256": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291"
+    },
+    "source15_symbol1.bin": {
+      "rows": 4150,
+      "sha256": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+    }
+  }
+}

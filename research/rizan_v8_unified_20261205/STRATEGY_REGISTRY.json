@@ -345,9 +345,24 @@
     "terminal": "CP40_TERMINAL.json"
   },
   "cp42_risk_recovery": {
-    "status": "REPLAYING",
+    "status": "NATIVE_TERMINAL",
     "prereg": "CP42_RECOVERY_PREREG.json",
     "control": "CP38",
-    "archived_recovery": "CP13B"
+    "archived_recovery": "CP13B",
+    "terminal": "CP42_TERMINAL.json"
+  },
+  "cp43_native_basket_recovery": {
+    "status": "NATIVE_TERMINAL",
+    "prereg": "CP43_XAU_NATIVE_RECOVERY_PREREG.json",
+    "terminal": "CP43_TERMINAL.json"
+  },
+  "cp44_opportunity_allocation": {
+    "status": "NATIVE_TERMINAL",
+    "prereg": "CP44_OPPORTUNITY_ALLOCATION_PREREG.json",
+    "terminal": "CP44_TERMINAL.json"
+  },
+  "cp45_compounding": {
+    "status": "NATIVE_EXECUTION",
+    "prereg": "CP45_COMPOUNDING_PREREG.json"
   }
 }

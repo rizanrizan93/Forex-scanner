@@ -1,0 +1,14 @@
+{
+  "control": "Canonical path B cost 2 at unit quoted spread",
+  "arms": ["rank-with-headroom", "rank-defensive-edge"],
+  "stress": "Keep fees and modeled slippage at the existing 2x setting and double bid-ask width. Preserve bid paths; double the observed XAU and EUR quote additions and the BTC relative quote width consistently in native intraminute detection and order decisions.",
+  "assessment": "Additional modeled scenario, separate from the original ledger resampling and from FP Markets execution certification. Use same canonical input hashes and persist spread factor, capital risk and both MC results.",
+  "market_path_protocol_pending": {
+    "minimum_seeds_per_cost": 200,
+    "first_seed": 2026120701,
+    "paired_seed_across_costs": true,
+    "purpose": "Measure breach rates and percentile uncertainty under a preregistered intraminute path distribution, with wider spread separately evaluated.",
+    "tail_rule": "Require one-sided exact 95% upper confidence bound on the probability of drawdown at least 60% below 5% in both arms. Report the empirical P95 and exact binomial interval. Intraminute paths are not independent market histories.",
+    "current_status": "Pending full native ensemble and runtime allocation. The prior two-path-per-cost pilot does not qualify."
+  }
+}
