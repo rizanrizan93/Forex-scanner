@@ -1,0 +1,12 @@
+{
+ "status": "PREREGISTERED_BEFORE_SCREENING",
+ "source_checkpoint": "dfd039d2a7875fac8dde66633ab4a6f5cb4d6287",
+ "hypotheses": [
+  "CP66. Measure whether archived XAU direction flags separate normalized opportunity outcomes among original F005 incumbent candidates. An association may justify resolving archived yield and news data. Use flags solely to group read-only records and never as inputs to strategy construction or wallet simulation.",
+  "CP67. Test whether an independent, past-only quality score can identify native XAU opportunities that survive costs. Compare gold-only state with a gold-and-EUR model. Both use the same frozen signal opportunities and exit geometry."
+ ],
+ "measurement": "Join the hashed frozen raw XAU source tape to canonical M1 only at exact timestamps. Use stop-first one-order shadow, incumbent 2.4 ATR and 4.5R, earliest of 480 minutes and 19:59 UTC, conservative per-unit slippage .10 and total commission .12 scaled by costs. Compute canonical fees 1x and 2x and quote widths 1x and 2x with fees 2x. This is independent counterfactual R, no capital sizing or claimed native fills.",
+ "features": "Direction-aligned XAU and optional EUR log returns in completed H1 and H4 bars at the signal instant. Price-only H4 ATR fraction and H1 close location provide magnitude context. Each kNN prediction uses mean/std scaled by previously matured peers exclusively, 512 previous candidates on the same side, 32 nearest distinct entry dates, lower bound of mean log growth less one standard error. Require the bound positive at all cost scenarios. Market and settlement results become available only after their timestamps.",
+ "validation": "Physically truncate both price series at 2016 and keep the frozen source signal prefix. Compare online model decisions and verify no use of the archived flags in scoring. Audit 2012–2018 and 2019–2026 only as reporting intervals. Require normal and both cost-2 aggregate growth positive, widest-quote PF at least 1.10, positive growth in both reporting eras in widest stress and at least 100 independent virtual fills before a native trial.",
+ "data_lineage": "The ALFRED normalizer uses explicit real-time period/vintage data independently of this proxy diagnostic. The unchanged canonical flags and the late FRED snapshot are not release-vintage evidence."
+}
