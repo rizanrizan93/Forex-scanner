@@ -167,3 +167,11 @@ CP69 tests the original two-US-federal-business-day floor using `--legacy-observ
 ## V9 CP70 BLS and FOMC calendar evidence
 
 Run `audit_v9_news_archive_scope.py --cache <annual schedule cache> --tape <verified raw CP59 XAU cache> --context <CP68 context.csv> --output <search index>`. It uses the final annual BLS schedule only to locate source documents for the 105 event windows that overlap a yield-eligible incumbent proposal. Then run `verify_v9_bls_preannouncements.py --schedule-cache <annual schedule cache> --release-cache <dated archive cache> --scope <search index> --output <source audit>`. It compares each event timestamp to the next-release date announced in its prior archived official release and records missing or divergent dates. The resulting file is a source audit. Building the native calendar input requires the broader timeline of original announcements, revisions and cancellations, including FOMC release times and known coverage. A final published date is insufficient to infer what was known before an order decision.
+
+## V9 CP71 XAU–EUR relative pricing
+
+Run `screen_v9_xau_eur_residual.py --xau <canonical XAU CSV> --eur <canonical EUR CSV> --output <terminal>`. The script reads only priced fields, tests 64 contracts under the fixed CP64 three-cost execution model, and verifies full raw and decision prefixes against truncated market files. The terminal is a paired shadow screen. To reproduce the separate historical target audit, run `audit_v9_target_receipts.py --checkpoint <CP70 branch head> --output <audit>`. This reads tracked research JSON and the legacy companion CSV without rewriting archived sources.
+
+## V9 CP72 verified yield as an extra confirmation
+
+Compile through `prepare_cp56.py` and repeat `--unified-selftest`. Use `run_replay.py v9-xau-vintage-confirm <cost>` with the verified CP68 `--xau-vintage-context` and original market and SOURCE15 inputs. Audit the paired cost receipts with `audit_results.py`. The only eligibility change is an additional yield test on incumbent XAU proposals. The approved CP59 price, settlement and execution logic still runs and the submitted basket retains the original commit snapshot. The confirmation mode has its own `XauVintageConfirmedByPrice` and `XauVintageRejectedByPrice` count telemetry.

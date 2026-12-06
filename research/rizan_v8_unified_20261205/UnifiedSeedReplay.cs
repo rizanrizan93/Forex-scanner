@@ -1,6 +1,6 @@
 using cAlgo.API;
 
-enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence, GrowthStatic08, GrowthFast10, BtcRecoveredLow, XauMaturedEdge, CrossModuleRank, DrawdownHeadroom, RankWithHeadroom, R8CausalSweep, R8QualifiedRank, RankMinlotRecovery, RankDefensiveEdge, RankXauNativeRecovery, RankJointBudget, RankOccupancy, RankCp51Compound, RankOccupancyOnly, RankPooledRegime, RankXauDownsideGuard, RankV4Contract, RankV4ContractRisk, RankXauIntermarket, RankFrictionAware, V9Structural, V9Cp17bDonor, V9Cp17bNative, V9ArchivedGeometry, V9XauOffControl, V9XauQualified, V9SwingCalendarFree, V9SwingOriginalRouter, V9Smc250, V9R12Growth, V9SwingHold, V9DisplacementFull, V9D1756, V9VintageYield, V9VintageYieldNews }
+enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence, GrowthStatic08, GrowthFast10, BtcRecoveredLow, XauMaturedEdge, CrossModuleRank, DrawdownHeadroom, RankWithHeadroom, R8CausalSweep, R8QualifiedRank, RankMinlotRecovery, RankDefensiveEdge, RankXauNativeRecovery, RankJointBudget, RankOccupancy, RankCp51Compound, RankOccupancyOnly, RankPooledRegime, RankXauDownsideGuard, RankV4Contract, RankV4ContractRisk, RankXauIntermarket, RankFrictionAware, V9Structural, V9Cp17bDonor, V9Cp17bNative, V9ArchivedGeometry, V9XauOffControl, V9XauQualified, V9SwingCalendarFree, V9SwingOriginalRouter, V9Smc250, V9R12Growth, V9SwingHold, V9DisplacementFull, V9D1756, V9VintageYield, V9VintageYieldNews, V9VintageConfirm }
 
 readonly record struct ModuleKey(int Symbol, int Family);
 readonly record struct SeedGeometry(
@@ -121,7 +121,8 @@ sealed partial class SeedController
     bool UnifiedRecoveryExperiment => unifiedArm is UnifiedArm.RankMinlotRecovery or UnifiedArm.RankDefensiveEdge;
 
     public bool Cp17bNativeIntake => unifiedArm == UnifiedArm.V9Cp17bNative;
-    public bool XauVintageEnabled => unifiedArm is UnifiedArm.V9VintageYield or UnifiedArm.V9VintageYieldNews;
+    public bool XauVintageEnabled => unifiedArm is UnifiedArm.V9VintageYield or UnifiedArm.V9VintageYieldNews or UnifiedArm.V9VintageConfirm;
+    public bool XauVintageConfirmation => unifiedArm == UnifiedArm.V9VintageConfirm;
     public bool XauVintageCalendar => unifiedArm == UnifiedArm.V9VintageYieldNews;
     public bool D1RecoveryContext => unifiedArm == UnifiedArm.V9D1756;
     public bool PreserveV4SwingRouter => unifiedArm == UnifiedArm.V9SwingOriginalRouter;
@@ -161,6 +162,8 @@ sealed partial class SeedController
     public void RecordXauPooledAdmission() => Bump("XauSparseRegimePooledAdmission");
     public void RecordXauVintageAdmission(bool allowed) =>
         Bump(allowed ? "XauVintageIncumbentAllowed" : "XauVintageIncumbentRejected");
+    public void RecordXauVintagePriceVote(bool allowed) =>
+        Bump(allowed ? "XauVintageConfirmedByPrice" : "XauVintageRejectedByPrice");
     public void RecordD1GrowthAdmission(bool allowed) =>
         Bump(allowed ? "D1756IncumbentAllowed" : "D1756IncumbentRejected");
     public void RecordXauRegimeReject() => Bump("XauMarketRegimeRejected");
@@ -238,6 +241,7 @@ sealed partial class SeedController
             "v9-xau-d1-756-regime" => UnifiedArm.V9D1756,
             "v9-xau-vintage-yield" => UnifiedArm.V9VintageYield,
             "v9-xau-vintage-yield-news" => UnifiedArm.V9VintageYieldNews,
+            "v9-xau-vintage-confirm" => UnifiedArm.V9VintageConfirm,
             "v9-headroom" or "v9-governor" or "v9-unified-budget" or "v9-evidence-recovery" or "v9-fast-recovery" => UnifiedArm.V9Structural,
             "fixed-headroom" => UnifiedArm.FixedHeadroom,
             _ => throw new ArgumentException("UNKNOWN_UNIFIED_RESEARCH_ARM")

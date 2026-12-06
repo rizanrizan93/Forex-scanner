@@ -487,5 +487,15 @@
     "status": "SHADOW_TERMINAL_NO_PROMOTION",
     "prereg": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_PREREG.json",
     "terminal": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_TERMINAL.json"
+  },
+  "v9_xau_eur_residual": {
+    "status": "CAUSAL_SHADOW_TERMINAL_NO_PROMOTION",
+    "prereg": "V9_CP71_XAU_EUR_RESIDUAL_PREREG.json",
+    "terminal": "V9_CP71_XAU_EUR_RESIDUAL_TERMINAL.json"
+  },
+  "v9_xau_vintage_confirmation": {
+    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+    "prereg": "V9_CP72_XAU_YIELD_CONFIRMATION_PREREG.json",
+    "terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json"
   }
 }

@@ -2,7 +2,7 @@
   "status": "PAUSED WITH REPRODUCIBLE CHECKPOINT",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Verify the latest Git branch head and use the tracked experiment receipts and input manifests in this directory.",
-  "last_financial_checkpoint": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json",
+  "last_financial_checkpoint": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -15,10 +15,10 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP70_XAU_NEWS_PREANNOUNCEMENT_AUDIT.json",
+    "current_batch": "V9_CP72_XAU_YIELD_CONFIRMATION_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
-    "last_batch_status": "PARTIAL_DATED_NEWS_EVIDENCE"
+    "last_batch_status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -195,7 +195,7 @@
       "audit": "V9_CP70_XAU_NEWS_PREANNOUNCEMENT_AUDIT.json"
     }
   },
-  "previous_verified_remote_checkpoint": "6f483b9c16129ad6acc4da71c0004e661acbf347",
+  "previous_verified_remote_checkpoint": "87c121fec1670ab0a663fc0fe476c6b663cb37cd",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -238,7 +238,10 @@
     "cp68_terminal": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json",
     "cp69_terminal": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_TERMINAL.json",
     "cp70_news_search_index": "V9_CP70_XAU_NEWS_ARCHIVE_SCOPE.json",
-    "cp70_news_preannouncement_audit": "V9_CP70_XAU_NEWS_PREANNOUNCEMENT_AUDIT.json"
+    "cp70_news_preannouncement_audit": "V9_CP70_XAU_NEWS_PREANNOUNCEMENT_AUDIT.json",
+    "cp71_archive_audit": "V9_CP71_TEN_BILLION_ARCHIVE_TARGET_AUDIT.json",
+    "cp71_residual_terminal": "V9_CP71_XAU_EUR_RESIDUAL_TERMINAL.json",
+    "cp72_vintage_confirmation_terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json"
   },
   "target_status": "INCOMPLETE"
 }

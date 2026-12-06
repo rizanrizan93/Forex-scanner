@@ -93,6 +93,18 @@
       "candidate": "Original observation delay with ALFRED data",
       "status": "SHADOW_TERMINAL_NO_PROMOTION",
       "dependency": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_TERMINAL.json"
+    },
+    {
+      "order": 16,
+      "candidate": "XAU–EUR relative pricing",
+      "status": "CAUSAL_SHADOW_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP71_XAU_EUR_RESIDUAL_TERMINAL.json"
+    },
+    {
+      "order": 17,
+      "candidate": "Verified yield plus CP59 price confirmation",
+      "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json"
     }
   ],
   "avoid_repeating": [
@@ -121,6 +133,8 @@
     "CP65 exact D1_756 scope and unchanged risk parameters",
     "CP67 nearest-neighbor XAU/EUR admission with the same feature and target definitions",
     "CP68 yield-only admission on the same ALFRED coverage and CP59 authority",
-    "CP69 original business-day floor without calendar or an independent alpha change"
+    "CP69 original business-day floor without calendar or an independent alpha change",
+    "CP71 residual fade and momentum with unchanged hourly features, execution and costs",
+    "CP72 unconditional price-and-yield intersection on the same incumbent and risk authority"
   ]
 }

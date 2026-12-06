@@ -23,7 +23,7 @@ SIGNALS = {
 FROZEN_XAU_TAPE = "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e"
 XAU_RECOVERY_ARMS = ("v9-xau-swing-hold", "v9-xau-displacement-full")
 V4_SWING_ARMS = ("v9-v4-swing-calendar-free", "v9-v4-swing-original-router")
-XAU_VINTAGE_ARMS = ("v9-xau-vintage-yield", "v9-xau-vintage-yield-news")
+XAU_VINTAGE_ARMS = ("v9-xau-vintage-yield", "v9-xau-vintage-yield-news", "v9-xau-vintage-confirm")
 ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "r8-qualified-rank", "rank-minlot-recovery", "rank-defensive-edge", "rank-xau-native-recovery", "rank-joint-budget", "rank-occupancy", "rank-cp51-compound", "rank-occupancy-only", "rank-pooled-regime", "rank-xau-downside-guard", "rank-v4-contract", "rank-v4-contract-risk", "rank-xau-intermarket", "rank-friction-aware", "v9-headroom", "v9-governor", "v9-unified-budget", "v9-evidence-recovery", "v9-fast-recovery", "v9-cp17b-donor", "v9-cp17b-native", "v9-10512-causal", "v9-xau-off-control", "v9-xau-qualified", "legacy") + V4_SWING_ARMS + XAU_RECOVERY_ARMS + XAU_VINTAGE_ARMS + ("v9-smc250", "v9-r12-growth", "v9-xau-d1-756-regime")
 
 

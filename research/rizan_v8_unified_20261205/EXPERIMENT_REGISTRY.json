@@ -1276,6 +1276,28 @@
       "raw_receipt_sha256": "43506069d909b55689f82ca559560c1a1f1b52a94ac802f87d39a255572473a7",
       "runtime_sha256": "114e7f20ebbcf4f82169fcf2d90415808d083536f0f4f23970dc4c7bc1496ad3",
       "profile_sha256": "3da8703190cbad1c7a631db5fb20d1eed2c7b7b71c034a96c1a7be42f032cfab"
+    },
+    {
+      "arm": "v9-xau-vintage-confirm",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-vintage-confirm_B1.json",
+      "end_usd": 59312.92355261165,
+      "wider_spread": false,
+      "raw_receipt_sha256": "a1d6bbb5a9a96b4b8968b33beeee64f476411476f19ba455ca932ae5649b5381",
+      "runtime_sha256": "e7a9dc15f72f76220c2e384a67f5b4db8c460f66a57fc8c19e661f208bd0c6cc",
+      "profile_sha256": "ee6d41fd7fd1c58e55ab5cf4170f828597aee33efc5f6ae0057cbbe1b0f5f8fd"
+    },
+    {
+      "arm": "v9-xau-vintage-confirm",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-vintage-confirm_B2.json",
+      "end_usd": 23969.677894754946,
+      "wider_spread": false,
+      "raw_receipt_sha256": "d24fd1cd52f6e348bf2157df55b8a04fe7d35111ed40339c2f32fe9d2d68e4d2",
+      "runtime_sha256": "e7a9dc15f72f76220c2e384a67f5b4db8c460f66a57fc8c19e661f208bd0c6cc",
+      "profile_sha256": "ee6d41fd7fd1c58e55ab5cf4170f828597aee33efc5f6ae0057cbbe1b0f5f8fd"
     }
   ],
   "failed_attempts": [
@@ -1318,8 +1340,9 @@
     }
   ],
   "current_batch": {
-    "status": "BLOCKED_ON_COMPLETE_POINT_IN_TIME_CALENDAR",
-    "latest_receipt": "V9_CP70_XAU_NEWS_PREANNOUNCEMENT_AUDIT.json"
+    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+    "prereg": "V9_CP72_XAU_YIELD_CONFIRMATION_PREREG.json",
+    "terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json"
   },
   "proxy_screens": [
     {
@@ -1447,6 +1470,20 @@
         "DATED_PREANNOUNCEMENT_DIFFERS": 3,
         "AMBIGUOUS_OR_MISSING_NEXT_RELEASE": 4
       }
+    },
+    "xau_eur_priced_residual": {
+      "status": "CAUSAL_SHADOW_TERMINAL_NO_PROMOTION",
+      "prereg": "V9_CP71_XAU_EUR_RESIDUAL_PREREG.json",
+      "terminal": "V9_CP71_XAU_EUR_RESIDUAL_TERMINAL.json"
+    },
+    "archived_target_reconciliation": {
+      "status": "TRACKED_ARCHIVE_CLASSIFIED",
+      "audit": "V9_CP71_TEN_BILLION_ARCHIVE_TARGET_AUDIT.json"
+    },
+    "xau_vintage_confirmation": {
+      "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+      "prereg": "V9_CP72_XAU_YIELD_CONFIRMATION_PREREG.json",
+      "terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json"
     }
   }
 }

@@ -131,7 +131,10 @@ sealed partial class Simulation
             if (allowed != followsTrend)
                 seed.RecordXauEvidenceOverride(allowed);
             bool preserved = seed.PreserveV4SwingRouter && ResearchXau.IsRoutedSwing(signal.Origin);
-            if (!allowed && !preserved && !vintageIncumbent && !seed.Cp17bNativeIntake)
+            if (vintageIncumbent && seed.XauVintageConfirmation)
+                seed.RecordXauVintagePriceVote(allowed);
+            bool replacesPriceVote = vintageIncumbent && !seed.XauVintageConfirmation;
+            if (!allowed && !preserved && !replacesPriceVote && !seed.Cp17bNativeIntake)
             {
                 seed.RecordXauRegimeReject();
                 return null;
@@ -190,7 +193,7 @@ sealed partial class Simulation
         var signal = (X.Signal)point.Signal;
         DateTime at = intent.SignalTime;
         UnifiedXauVintageContext.YieldMove move = new(-signal.Side, at);
-        bool actualVintage = xauVintage != null && signal.Origin == EntryFamilies.Incumbent;
+        bool actualVintage = xauVintage != null && !seed.XauVintageConfirmation && signal.Origin == EntryFamilies.Incumbent;
         if (actualVintage && !xauVintage!.TryDirection(at, signal.Side, seed.XauVintageCalendar, out move))
             return false;
         double delta = actualVintage ? move.BasisPoints / 100d : move.BasisPoints;

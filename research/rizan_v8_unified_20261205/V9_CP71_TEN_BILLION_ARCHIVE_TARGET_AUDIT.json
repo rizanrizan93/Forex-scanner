@@ -1,0 +1,120 @@
+{
+  "scope": "Tracked research JSON in the specified checkpoint. Recognized terminal balance fields and target literals only. Raw and archived replay branches are not counted as a complete universe.",
+  "checkpoint_tree": "c673c96fd212ea9e0f393d70f1f45d9ef3c0d762",
+  "target_usd": 10000000000,
+  "parsed_json": 540,
+  "unreadable_json": [
+    "research/v8_native_10b/RESULTS_V8.json"
+  ],
+  "matching_fields": 82,
+  "groups": [
+    {
+      "path": "research/8962_full_b1_freeze_20261130/FREEZE_LOCK.json",
+      "source_sha256": "7c7109d78331a401ddae8f99e58ec3975447b67df93c68c54ceaa290787e931f",
+      "status": "FROZEN_RESEARCH_B1_ONLY",
+      "classification": "CONFIGURED_TARGET",
+      "matching_fields": 1,
+      "highest": [
+        "next_research/target_full_balance_usd",
+        10000000000
+      ]
+    },
+    {
+      "path": "research/fixed_basket_replication/freeze_r66_handoff_20261129/R66_PAIRED_INHERITED_PEAK_MC_20261129.json",
+      "source_sha256": "7c0ff9747a7b7c4161034f76c9ee32577ccb0013094c6a4c4f45e1ad52e0a4b0",
+      "status": "PAIRED_CONDITIONAL_CLOSED_CASH_MC_NOT_NATIVE",
+      "classification": "CONDITIONAL_LEDGER_PROJECTION",
+      "matching_fields": 62,
+      "highest": [
+        "rows/0/balance",
+        92131490701401.31
+      ]
+    },
+    {
+      "path": "research/r1_r66_native_recovery_20261129/CHECKPOINT_20261129.json",
+      "source_sha256": "2a9685c4798c06532baec04dab2d79ad4d261b8a4e7278bd60b9fb78f4db6662",
+      "status": "RESEARCH_NOT_PROMOTED",
+      "classification": "CONFIGURED_TARGET",
+      "matching_fields": 1,
+      "highest": [
+        "target/balance",
+        10000000000
+      ]
+    },
+    {
+      "path": "research/r9_r10_local/ALGO_R13_QUARTERLY_EVIDENCE.json",
+      "source_sha256": "c3ce094570e3037033e42acf0ac1fbbeb030fd09042dba52cf6ebb2a0947df81",
+      "status": "RESEARCH_ONLY_FIXED_BASKET_SCREENING_NOT_NATIVE",
+      "classification": "FIXED_LEDGER_SCREENING",
+      "matching_fields": 6,
+      "highest": [
+        "profiles/0/cost1/balance",
+        20300333723153.62
+      ]
+    },
+    {
+      "path": "research/r9_r10_local/R12_BTC_STRESS_GUARD.json",
+      "source_sha256": "4d99cca0e887d01546a6ec599dbea27785efa90db4a087908db36fdc0fce2c22",
+      "status": "R12_SCREENING_ONLY_NOT_NATIVE_NOT_LIVE",
+      "classification": "FIXED_LEDGER_SCREENING",
+      "matching_fields": 4,
+      "highest": [
+        "profiles/0/cost1/balance",
+        23331572862852.293
+      ]
+    },
+    {
+      "path": "research/r9_r10_local/R9_FROZEN_PROFILES.json",
+      "source_sha256": "09429bebb4ccc341819b2e0f97745f7b4ccdccfe07d1556d59c36b502932f6a1",
+      "status": "FROZEN_SCREENING_ONLY_NOT_NATIVE_NOT_LIVE",
+      "classification": "FIXED_LEDGER_SCREENING",
+      "matching_fields": 8,
+      "highest": [
+        "profiles/3/cost1/endingBalanceUSD",
+        102720206210.24275
+      ]
+    }
+  ],
+  "archived_v4": {
+    "source_commit": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+    "source_file": "research/8962_equity_capacity_v4_20261201/SESSION_RESUME_TERMINAL_AUDIT_CHECKPOINT.json",
+    "paired_audit": {
+      "B1": {
+        "commit": "2ece9d37c86440d408883c2288c6c4b5511dbea1",
+        "balance": 2889121804.3127027,
+        "dd": 51.939758844627946,
+        "mc_p95": 67.59259975518016
+      },
+      "B2": {
+        "commit": "812f54b9595eb26fd3e633397fdf079b41f9a0dd",
+        "balance": 2441364966.2162995,
+        "dd": 58.893400931121555,
+        "mc_p95": 74.174268991831
+      }
+    },
+    "qualification": "Archived native benchmark with both Monte Carlo P95 above 60%."
+  },
+  "legacy_v8_companion_table": {
+    "path": "research/v8_native_10b/NATIVE_RESULTS_V8.csv",
+    "source_sha256": "bc682ec311d8af8e35369801279fa732178e8f937516100bd6b1a6f705421cc4",
+    "rows": 18,
+    "highest_finished": {
+      "Candidate": "V7_R1_CAP_LOCK",
+      "Path": "B",
+      "Cost": "1",
+      "InitialUSD": "100",
+      "EndingUSD": "1914512335.8534427",
+      "FloatingDDPct": "58.90845697509444",
+      "ClosedDDPct": "52.940241207153704",
+      "PF": "2.1298555443553426",
+      "Baskets": "1040",
+      "OrderRequests": "215557",
+      "MinEquity": "98.87999999999957",
+      "MaxMarginPct": "54.158353769919735",
+      "MaxOpenRiskPct": "27.25866144930653",
+      "Status": "B1_IMPROVEMENT_ROBUSTNESS_PENDING"
+    },
+    "target_passes": 0,
+    "reason": "The companion JSON includes captured output truncation text and is not valid JSON."
+  }
+}
