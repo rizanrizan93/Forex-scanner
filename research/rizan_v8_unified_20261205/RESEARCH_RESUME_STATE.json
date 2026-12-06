@@ -19,7 +19,7 @@
     "current_batch": "CP53_FRICTION_AWARE_RECOVERY_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
-    "last_batch_status": "NATIVE_BLOCKED_CANONICAL_INPUT_AND_DOTNET_MISSING"
+    "last_batch_status": "CP56_RUNTIME_RECOVERED_CANONICAL_FEEDS_AND_V8_BUILD_PENDING"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -152,5 +152,13 @@
     "illustrative_cp38_state_units": 897,
     "qualification": "Synthetic positive paired evidence and artificial unit cost/risk/margin, not market data. Prototype not connected to native replay. Thresholds research-only, not validated.",
     "next": "Port policy to C# behind isolated experiment flag and reconcile all hardcoded freeze and halt gates, preflight and post-fill. Use canonical input hashes and original CP17B risk-index evidence. Compare control with alternative governor and headroom separately. No production edits."
+  },
+  "latest_research_recovery": {
+    "file": "NATIVE_RUNTIME_AND_BTC_ALPHA_SCREEN_20261206.json",
+    "status": "ACTUAL_NONCANONICAL_MARKET_SCREEN_AND_NATIVE_FIXTURES_NO_FINANCIAL_PROMOTION",
+    "archive": "RIZAN_BTC_ALPHA_SCREEN_20261206.zip",
+    "canonical_feeds_pending": true,
+    "native_runtime_restored": "Archived CP56 self-contained; current V8 build still blocked on SDK",
+    "source_priority": "Original CP17B and UNCAPPED40 structural growth restoration remains P0; BTC Donchian candidates only secondary research donors."
   }
 }

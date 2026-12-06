@@ -1,0 +1,221 @@
+{
+  "status": "ACTUAL_NONCANONICAL_MARKET_SCREEN_AND_NATIVE_FIXTURES_NO_FINANCIAL_PROMOTION",
+  "parent": "b8974fde4ecc8ebe93b1b189a4952bc5c22fba9d",
+  "native_runtime": {
+    "artifact_id": 15823998352,
+    "workflow_run": 47300261785,
+    "zip_sha256": "1701141315d3363d687d761de3d26cabd91fac545d1c5806d248f327d78700fb",
+    "dll_sha256": "9a0919ef42904910d397a6902e6486657f86e6d91179b20a7b2bcf5e0bbb1110",
+    "manifest_checks": 187,
+    "manifest_pass": true,
+    "executed_flags": [
+      "--cp51-selftest",
+      "--early-risk-selftest",
+      "--adaptive-growth-selftest",
+      "--v3-selftest",
+      "--cp34b-selftest"
+    ],
+    "all_pass": true,
+    "scope": "CP56 archived self-contained runtime, not current V8 DLL; no .NET SDK or native financial replay"
+  },
+  "market": {
+    "private_input": "Two user-owned RIZAN_BTC_RAW_20261113_PART_1/2 archives",
+    "sha256": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504",
+    "expected_canonical_sha256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51",
+    "canonical_match": false,
+    "rows": 4096800,
+    "period": [
+      "2019-01-01T00:00:00",
+      "2026-10-15T23:59:00"
+    ],
+    "duplicates": 0,
+    "missing_minutes": 0
+  },
+  "screen": {
+    "legacy_family_configs": 120,
+    "legacy_positive_train_and_validation_paired": 0,
+    "new_family_configs": 72,
+    "cost_arms": 2,
+    "training": "2019–2022; exclude training events whose maximum horizon crosses 2023",
+    "validation": "2023–2026-10-15, historical reused period, not prospective OOS",
+    "model": "OHLC treated as bid, modeled 0.05% spread, 0.01% slippage, 0.05% fee per side; scaled by cost; adverse stop-first. Initial screen overlapping independent events; robustness one open trade per family, not shared wallet, adverse daily notional holding charge, no broker tariff certification.",
+    "selection": "Freeze geometry by maximum worst-cost training mean R before inspecting validation; new family choice exploratory on already-studied data. No promotion.",
+    "candidates": [
+      {
+        "family": "H4_DONCHIAN20",
+        "stop_atr": 1.5,
+        "target_R": 8,
+        "hold_hours": 168,
+        "overlap_validation_R": [
+          0.42524189710630605,
+          0.3043612137530676
+        ],
+        "nonoverlap_validation": [
+          {
+            "cost": 1,
+            "carry": 0,
+            "n": 137,
+            "R": 0.2703086373992419,
+            "PF": 1.3691626166740436
+          },
+          {
+            "cost": 2,
+            "carry": 0,
+            "n": 139,
+            "R": 0.12381455354496629,
+            "PF": 1.1653572989924994
+          },
+          {
+            "cost": 2,
+            "carry": 0.0005,
+            "n": 139,
+            "R": 0.051803142162173535,
+            "PF": 1.0658609950913536
+          },
+          {
+            "cost": 4,
+            "carry": 0.001,
+            "n": 140,
+            "R": -0.15654171606387074,
+            "PF": 0.8085118499128874
+          }
+        ]
+      },
+      {
+        "family": "H4_DONCHIAN40",
+        "stop_atr": 1.5,
+        "target_R": 8,
+        "hold_hours": 168,
+        "overlap_validation_R": [
+          0.4670108621531423,
+          0.3620290744779962
+        ],
+        "nonoverlap_validation": [
+          {
+            "cost": 1,
+            "carry": 0,
+            "n": 102,
+            "R": 0.16920854753595244,
+            "PF": 1.2260892120814242
+          },
+          {
+            "cost": 2,
+            "carry": 0,
+            "n": 102,
+            "R": 0.0992341885033552,
+            "PF": 1.1324875461100958
+          },
+          {
+            "cost": 2,
+            "carry": 0.0005,
+            "n": 102,
+            "R": 0.0341564493392623,
+            "PF": 1.0438353660985873
+          },
+          {
+            "cost": 4,
+            "carry": 0.001,
+            "n": 103,
+            "R": -0.17242141321382035,
+            "PF": 0.785583456719004
+          }
+        ]
+      },
+      {
+        "family": "D1_DONCHIAN20",
+        "stop_atr": 1.5,
+        "target_R": 8,
+        "hold_hours": 336,
+        "overlap_validation_R": [
+          0.22800349995862315,
+          0.18183571965714782
+        ],
+        "nonoverlap_validation": [
+          {
+            "cost": 1,
+            "carry": 0,
+            "n": 43,
+            "R": 0.18926282587430637,
+            "PF": 1.3014529719082744
+          },
+          {
+            "cost": 2,
+            "carry": 0,
+            "n": 43,
+            "R": 0.15722521804036343,
+            "PF": 1.2504683395931655
+          },
+          {
+            "cost": 2,
+            "carry": 0.0005,
+            "n": 43,
+            "R": 0.07308984680568675,
+            "PF": 1.1109826981529265
+          },
+          {
+            "cost": 4,
+            "carry": 0.001,
+            "n": 43,
+            "R": -0.06281529098277767,
+            "PF": 0.9089460381750769
+          }
+        ]
+      },
+      {
+        "family": "D1_DONCHIAN40",
+        "stop_atr": 1.5,
+        "target_R": 5,
+        "hold_hours": 336,
+        "overlap_validation_R": [
+          0.17107443489824609,
+          0.12278079152343291
+        ],
+        "nonoverlap_validation": [
+          {
+            "cost": 1,
+            "carry": 0,
+            "n": 38,
+            "R": 0.24676929624889185,
+            "PF": 1.4263090013524606
+          },
+          {
+            "cost": 2,
+            "carry": 0,
+            "n": 38,
+            "R": 0.16393149100682383,
+            "PF": 1.270962821000522
+          },
+          {
+            "cost": 2,
+            "carry": 0.0005,
+            "n": 38,
+            "R": 0.0802434925747628,
+            "PF": 1.1265028028483883
+          },
+          {
+            "cost": 4,
+            "carry": 0.001,
+            "n": 38,
+            "R": -0.05602596552854991,
+            "PF": 0.9157508974492174
+          }
+        ]
+      }
+    ]
+  },
+  "archive": {
+    "name": "RIZAN_BTC_ALPHA_SCREEN_20261206.zip",
+    "sha256": "28ae58de9a488112fb76c8785784fe25103e1ba118b4c7d1c50e7f6948b3bf6e",
+    "files": {
+      "btc_screen.py": "0c28705d31073fcc853d9c3db1f2ace21d2cb471bb4f210b14c97b8f4fedc824",
+      "btc_trend_screen.py": "89c96d30756924508e6260a87360c08092d2c2496496b7e74f8ff6ce897a2ba6",
+      "btc_trend_robustness.py": "31b2f42eef177a2690deabf940fd668f58c224d4666f87f89252bdc1d83c2c93",
+      "btc_screen.json": "23bde4da074c11fb3a7f5529c08f8d7ab92ed6435ed946fb1174d74c61ebef63",
+      "btc_trend_screen.json": "67ef7e8d54d67beac51b10c636c513d7921ee26e1a9bbf0bf6606d96dadf8255",
+      "btc_trend_robustness.json": "38c04d8187f5c0cfd2cac19999e637c3075ae35dfac3f549b34b0b0c6c0574f9"
+    },
+    "availability": "User-downloadable chat archive only; private raw market excluded. Copy scripts to /tmp and restore verified BTC feed to /tmp/rizan-input/BTCUSD_M1.csv for reproduction."
+  },
+  "next": "Restore exact XAU/EUR/BTC canonical feeds and SDK via Work or authorized private storage; build current V8; port structural recovery policy as opt-in experiment and compare original CP17B/UNCAPPED40 productive execution; add the new BTC donors only if incremental shared-wallet growth passes. No new verified terminal equity, MC or deployment.",
+  "production_changes": false
+}
