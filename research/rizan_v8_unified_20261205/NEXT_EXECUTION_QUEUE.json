@@ -123,6 +123,18 @@
       "candidate": "Protected favorable XAU continuation add",
       "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
       "dependency": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json"
+    },
+    {
+      "order": 21,
+      "candidate": "Exact CP17B historical ledger attribution and continuous native budget ablations",
+      "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP76_CP17B_NATIVE_BUDGET_TERMINAL.json"
+    },
+    {
+      "order": 22,
+      "candidate": "Reversible CP17B native XAU veto on matured paired losses",
+      "status": "PREREGISTERED",
+      "dependency": "V9_CP77_CP17B_PAIRED_LOSS_PREREG.json"
     }
   ],
   "avoid_repeating": [
@@ -156,6 +168,7 @@
     "CP72 unconditional price-and-yield intersection on the same incumbent and risk authority",
     "The same CP73 XAU balance-step expansion without changing source affordability under existing risk",
     "The same CP74 range reclaim grid on the unchanged cost model",
-    "CP75 identical +1R stop tightening and half-budget extra queue on native incumbent XAU"
+    "CP75 identical +1R stop tightening and half-budget extra queue on native incumbent XAU",
+    "Standalone CP17B native XAU/BTC budget restoration with unchanged unified entry and seed risk policy. Full adoption improved both terminal balances but stopped all late baskets and failed Monte Carlo."
   ]
 }

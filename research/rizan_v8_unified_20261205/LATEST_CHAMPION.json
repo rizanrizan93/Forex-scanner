@@ -166,7 +166,13 @@
     "cp72_vintage_confirmation_terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json",
     "cp73_child_capacity_terminal": "V9_CP73_XAU_CHILD_CAPACITY_TERMINAL.json",
     "cp74_range_reclaim_terminal": "V9_CP74_RANGE_RECLAIM_TERMINAL.json",
-    "cp75_protected_add_terminal": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json"
+    "cp75_protected_add_terminal": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json",
+    "cp76_native_budget": {
+      "prereg": "V9_CP76_CP17B_NATIVE_BUDGET_PREREG.json",
+      "terminal": "V9_CP76_CP17B_NATIVE_BUDGET_TERMINAL.json",
+      "promotion": false,
+      "historical_cp17b_receipts_reproduced_byte_exact": true
+    }
   },
   "native_development_references": {
     "v7_cp13b": {

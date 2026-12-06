@@ -512,5 +512,14 @@
     "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
     "prereg": "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json",
     "terminal": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json"
+  },
+  "cp76_cp17b_native_budget": {
+    "prereg": "V9_CP76_CP17B_NATIVE_BUDGET_PREREG.json",
+    "terminal": "V9_CP76_CP17B_NATIVE_BUDGET_TERMINAL.json",
+    "modes": [
+      "headroom",
+      "full"
+    ],
+    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
   }
 }

@@ -1386,6 +1386,72 @@
       "raw_receipt_sha256": "f0b2f413eb887f465f482bd463feb032fa309521f677c460502362c7a10d99b2",
       "runtime_sha256": "24370227b92b9d960ca97651aa5d503c7d600774b99a4056a822c8cc6157b1c2",
       "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489"
+    },
+    {
+      "arm": "legacy-cp17b-adaptive",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/legacy-cp17b-adaptive_B1.json",
+      "end_usd": 4685910.295050044,
+      "wider_spread": false,
+      "raw_receipt_sha256": "44861c0c5ef1d7286881d881d3654f7e34020ef04b5d10c36c5a3749de8043fb",
+      "runtime_sha256": "c3a9a1d2ba732d78cc542df4a41b40dba102b32aa1f6b199ff595a9a523ec463",
+      "profile_sha256": "3b1a1033f9531376d9bdbbed68bdb6eace876cdaad65bc125d2f234d273fdcab"
+    },
+    {
+      "arm": "legacy-cp17b-adaptive",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/legacy-cp17b-adaptive_B2.json",
+      "end_usd": 1216118.7755587685,
+      "wider_spread": false,
+      "raw_receipt_sha256": "5de39adc96dc6df8f5ac7b6a25dd115d32b548ff0ee82e31eee34ae05b081373",
+      "runtime_sha256": "c3a9a1d2ba732d78cc542df4a41b40dba102b32aa1f6b199ff595a9a523ec463",
+      "profile_sha256": "3b1a1033f9531376d9bdbbed68bdb6eace876cdaad65bc125d2f234d273fdcab"
+    },
+    {
+      "arm": "v9-cp17b-budget-headroom",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-cp17b-budget-headroom_B1.json",
+      "end_usd": 48537.78973156142,
+      "wider_spread": false,
+      "raw_receipt_sha256": "cb8bc46a0adfd9641099bc77f3048042392593f3b0e88cbfb82196c12c53c70c",
+      "runtime_sha256": "943e9efc2a745a4ee3023ce441bb470d3fd2ddc5b365628eff2606bc8c9e461d",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-cp17b-budget-full",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-cp17b-budget-full_B1.json",
+      "end_usd": 52822.41581577214,
+      "wider_spread": false,
+      "raw_receipt_sha256": "49d1564a15557aedb0e971ab5c3ba901a5f713c1b234f3368c3bc3d486c95238",
+      "runtime_sha256": "943e9efc2a745a4ee3023ce441bb470d3fd2ddc5b365628eff2606bc8c9e461d",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-cp17b-budget-headroom",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-cp17b-budget-headroom_B2.json",
+      "end_usd": 8299.347684216547,
+      "wider_spread": false,
+      "raw_receipt_sha256": "5071300f0e7a9e1a0c04bb28235bcc479b10081a759993849bdfd5c6de0e61ee",
+      "runtime_sha256": "943e9efc2a745a4ee3023ce441bb470d3fd2ddc5b365628eff2606bc8c9e461d",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-cp17b-budget-full",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-cp17b-budget-full_B2.json",
+      "end_usd": 8861.959289480073,
+      "wider_spread": false,
+      "raw_receipt_sha256": "4a2cb8ede97064d35f378a1247f7ee20d4fb12d7ad8bfa3d656256ed9404ca01",
+      "runtime_sha256": "943e9efc2a745a4ee3023ce441bb470d3fd2ddc5b365628eff2606bc8c9e461d",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
     }
   ],
   "failed_attempts": [

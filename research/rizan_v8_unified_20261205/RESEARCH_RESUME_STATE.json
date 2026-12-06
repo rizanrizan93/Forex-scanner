@@ -2,7 +2,7 @@
   "status": "PAUSED WITH REPRODUCIBLE CHECKPOINT",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Verify the latest Git branch head and use the tracked experiment receipts and input manifests in this directory.",
-  "last_financial_checkpoint": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json",
+  "last_financial_checkpoint": "V9_CP76_CP17B_NATIVE_BUDGET_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -15,7 +15,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json",
+    "current_batch": "V9_CP77_CP17B_PAIRED_LOSS_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
     "last_batch_status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
@@ -75,7 +75,9 @@
       "V9_CP61": "0fe474a95e405597cc96729b913c88b73f74fc6d2f14b91c32228ee517a7fc56",
       "V9_CP62": "17848e034ec5f2485c7a9908d2af74ce60493b8effd9c22c2b011a2277603075",
       "V9_CP63": "17848e034ec5f2485c7a9908d2af74ce60493b8effd9c22c2b011a2277603075",
-      "V9_CP65": "5b1828e056a742307c6496fc8b234f7335a665a73656681faaa6dc63dd71d9a4"
+      "V9_CP65": "5b1828e056a742307c6496fc8b234f7335a665a73656681faaa6dc63dd71d9a4",
+      "V9_CP76": "943e9efc2a745a4ee3023ce441bb470d3fd2ddc5b365628eff2606bc8c9e461d",
+      "V9_CP76_REBUILT_LEGACY": "c3a9a1d2ba732d78cc542df4a41b40dba102b32aa1f6b199ff595a9a523ec463"
     }
   },
   "cache_manifest": {
@@ -200,7 +202,7 @@
       "scope": "Complete canonical financial run agrees with physically truncated and regenerated native and SOURCE15 data before December 30, 2020 UTC. Independent prospective and broker validation remain open."
     }
   },
-  "previous_verified_remote_checkpoint": "e74e382925860605aac98eed654a76c7cce1f315",
+  "previous_verified_remote_checkpoint": "c21cb064e4f14057ddc4014312fb1f90c99c7038",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -249,7 +251,8 @@
     "cp72_vintage_confirmation_terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json",
     "cp73_child_capacity_terminal": "V9_CP73_XAU_CHILD_CAPACITY_TERMINAL.json",
     "cp74_range_reclaim_terminal": "V9_CP74_RANGE_RECLAIM_TERMINAL.json",
-    "cp75_protected_add_terminal": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json"
+    "cp75_protected_add_terminal": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json",
+    "cp76_cp17b_native_budget_terminal": "V9_CP76_CP17B_NATIVE_BUDGET_TERMINAL.json"
   },
   "target_status": "INCOMPLETE",
   "original_native_development_references": {
