@@ -2,9 +2,9 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "Late-period opportunity displacement and contract breadth audit of V4, UNCAPPED40 and CP38",
-      "status": "READY",
-      "dependency": "Use saved ledgers and chronological evidence. Keep CP38 as the risk challenger and CP35 as the stress leader. Measure displaced native opportunities before adding another single module."
+      "candidate": "CP42 potential risk recovery and CP43 native basket breadth",
+      "status": "NATIVE_EXECUTION",
+      "dependency": "Compare with existing CP38 receipts and use CP41 matched-event evidence."
     },
     {
       "order": 2,

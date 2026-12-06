@@ -60,9 +60,9 @@ def apply(tree):
     rewrite(native / "V5ReplayGate.cs", [
         (" readonly OrderAuthority authority;", """ readonly OrderAuthority authority;
  readonly bool unifiedHeadroom = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
-     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence" or "growth-static08" or "growth-fast10" or "btc-recovered-low" or "xau-matured-edge" or "cross-module-rank" or "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank";
+     is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence" or "growth-static08" or "growth-fast10" or "btc-recovered-low" or "xau-matured-edge" or "cross-module-rank" or "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank" or "rank-minlot-recovery" or "rank-defensive-edge";
  readonly bool adaptiveUnifiedHeadroom =
-     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank";"""),
+     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank" or "rank-minlot-recovery" or "rank-defensive-edge";"""),
         (" readonly string cp33DynamicFactor;", """ readonly string cp33DynamicFactor;
  readonly string? unifiedRecipe=Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") switch{
    "growth-static08"=>"STATIC08",
@@ -88,7 +88,7 @@ def apply(tree):
   return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput"""),
         ("   decimal safeCapital=seed?capital-(decimal)(volume*costUnit):capital;",
          """   double desiredVolume=volume;
-   if(seed&&unifiedHeadroom){
+   if(seed&&unifiedHeadroom&&!minimumRecovery){
     var mark=View(now,a,positions,symbols,pending,feeFactor).Account;
     desiredVolume=UnifiedHeadroom.LimitUnits(mark.Equity,authority.RiskState.Peak,
         mark.OpenRisk+mark.ReservedRisk,costUnit,(double)riskUnit,s.VolumeInUnitsStep,volume,adaptiveUnifiedHeadroom);

@@ -563,16 +563,16 @@
     }
   ],
   "current_batch": {
-    "prereg": "CP40_R8_QUALIFIED_PRIORITY_PREREG.json",
+    "status": "NATIVE_EXECUTION",
+    "prereg": "CP42_RECOVERY_PREREG.json",
     "arms": [
-      "r8-qualified-rank"
+      "rank-minlot-recovery",
+      "rank-defensive-edge"
     ],
     "costs": [
       1,
       2
-    ],
-    "status": "NATIVE_TERMINAL",
-    "terminal": "CP40_TERMINAL.json"
+    ]
   },
   "proxy_screens": [
     {
@@ -594,5 +594,6 @@
   ],
   "controller_path_pilots": [
     "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json"
-  ]
+  ],
+  "edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json"
 }

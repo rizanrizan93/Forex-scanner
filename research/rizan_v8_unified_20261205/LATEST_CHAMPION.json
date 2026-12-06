@@ -96,5 +96,6 @@
     "name": "r8-qualified-rank",
     "terminal": "CP40_TERMINAL.json",
     "status": "REJECTED"
-  }
+  },
+  "latest_edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json"
 }

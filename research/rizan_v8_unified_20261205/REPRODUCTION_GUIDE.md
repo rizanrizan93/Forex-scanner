@@ -81,3 +81,9 @@ CP40 uses the same hashed R8 tape with `r8-qualified-rank`. It admits R8 only af
 CP38 has two completed native causal diagnostics at normal cost. Use a physically truncated `--variant prefix` run and a separate `--variant shock --shock-start 2016-01-01` run under the original CP38 DLL. Compare closed orders, cash and sampled equity strictly before the documented dates. The 2016 shock changes the ending balance while preserving its incoming financial history. Use `CP38_NATIVE_CAUSAL_VALIDATION.json` for exact counts and hashes.
 
 CP40 is terminal at both costs. Its source-pinned R8 tape generates positive direct R8 P&L inside both tested wallets, while the shared-wallet results regress against CP38. The receipt archive listed in the resume file includes manifest-verified raw replays and pilot metadata for the current research session.
+
+## CP41 and CP42
+
+Run `python audit_edge_recovery.py --runs <original run parent> --out CP41_EDGE_RECOVERY_AUDIT.json` against the original CP35/36/38/40 raw ledgers. It verifies each raw receipt SHA-256 first. Legacy benchmarks use the archived evidence already retained by the project. Treat unique or overlapping fills as observed outcomes of different bankroll paths.
+
+Use `rank-minlot-recovery` and `rank-defensive-edge` under the same canonical work parent as CP38. Run both costs with the ordinary CP56 runner. CP42 admits only an exactly normalized minimum lot under a fully flat book and a conservative validation of the original CP13B budget. It separately tests a prospective-evidence filter for ordinary SOURCE15 trades once defensive drawdown is reached. Verify the complete replay with `audit_results.py`.

@@ -1,0 +1,9 @@
+{
+  "control": "CP38 rank-with-headroom",
+  "arms": {
+    "rank-minlot-recovery": "Keep all CP38 rules. If a flat SOURCE15 wallet would be rounded below one lot by the projected-room throttle between drawdowns of 30% and 45%, offer exactly one lot only with at least 16 matured paired shadows and positive uncertainty-adjusted paired geometric growth. The original CP13B 20% remaining-room envelope and final authority gate both apply.",
+    "rank-defensive-edge": "Keep the same recovery route and additionally require matured positive paired geometric evidence for ordinary SOURCE15 intents once drawdown is at least 30%. Test prevention of further risk-budget decay. No new filter on native BTC or XAU baskets."
+  },
+  "shared_constraints": "No peak or equity reset; no change to hard governor, final margin and stressed loss checks, basket contract, fees or hold-allocation controls. Recompute affordability after send delay. Return a rejected reservation if any requirement fails.",
+  "evaluation": "Run canonical native paired costs and both Monte Carlo methods. Measure settlements after 2018, recovery order fills, recovery attribution, terminal remaining room and largest stale periods. Do not promote a candidate with a failed mandatory gate."
+}

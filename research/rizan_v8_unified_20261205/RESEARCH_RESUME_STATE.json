@@ -14,10 +14,10 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP40_TERMINAL.json",
+    "current_batch": "CP42_RECOVERY_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
-    "last_batch_status": "NATIVE_TERMINAL"
+    "last_batch_status": "NATIVE_EXECUTION"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -55,7 +55,8 @@
       "CP37": "b22e59ab77041a093e5ad2f3a8a9284f7d33913e537a97dbc4b8318a36395037",
       "CP38": "aa36fe6bb82a280bb8fe78039f4aa9c27a7b16b1ac3370a3dee7d0bfa31dd214",
       "CP39": "ef0b7f9cf835f94ccd4b48595e6f0b4748a517499c56af4df9ccf5e2bf980f4b",
-      "CP40": "c061906e4f0f9d8df1d80612bb3a3558932d5125f88b323fc66883f8a1476df2"
+      "CP40": "c061906e4f0f9d8df1d80612bb3a3558932d5125f88b323fc66883f8a1476df2",
+      "CP42": "f2297bd3c249ed1ff37f53082829ab937b86fec2ffa0ce7d9bc3672ab8353add"
     }
   },
   "cache_manifest": {
@@ -98,7 +99,8 @@
       "CP27_PATH_A_DIAGNOSTIC.json",
       "CP34_NATIVE_CAUSAL_VALIDATION.json",
       "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json",
-      "CP38_NATIVE_CAUSAL_VALIDATION.json"
+      "CP38_NATIVE_CAUSAL_VALIDATION.json",
+      "CP41_EDGE_RECOVERY_AUDIT.json"
     ],
     "outstanding": [
       "Walk-forward and independent prospective data. Historical native prefix tests do not qualify as independent validation.",
@@ -107,5 +109,5 @@
       "FP Markets broker execution, real tick data and capacity evidence. No certified data or independent records were available in this research environment."
     ]
   },
-  "previous_verified_remote_checkpoint": "3523f1ec8e09f880eaab78b5664c69cf4cad93ad"
+  "previous_verified_remote_checkpoint": "b5db89d5024a8b0b45a17b2dec4982e5bc50b72a"
 }

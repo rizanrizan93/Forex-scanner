@@ -343,5 +343,11 @@
     "status": "NATIVE_TESTED_PORTFOLIO_REGRESSION",
     "prereg": "CP40_R8_QUALIFIED_PRIORITY_PREREG.json",
     "terminal": "CP40_TERMINAL.json"
+  },
+  "cp42_risk_recovery": {
+    "status": "REPLAYING",
+    "prereg": "CP42_RECOVERY_PREREG.json",
+    "control": "CP38",
+    "archived_recovery": "CP13B"
   }
 }
