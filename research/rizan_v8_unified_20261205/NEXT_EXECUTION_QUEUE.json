@@ -2,15 +2,15 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "Native XAU portfolio contribution and evidence-qualified participation",
-      "status": "NATIVE_EXECUTION",
-      "dependency": "V9_CP58_NATIVE_XAU_ATTRIBUTION_PREREG.json"
-    },
-    {
-      "order": 2,
       "candidate": "Recover the archived XAU direction filter with point-in-time observations and known scheduled news",
       "status": "BLOCKED_ON_VINTAGE_INPUTS",
       "dependency": "CP33B provenance report reproduces flags from revised lagged histories. Timestamped as-of yield vintages and calendar publication/revision records are needed for prospective admission."
+    },
+    {
+      "order": 2,
+      "candidate": "Native XAU portfolio contribution and evidence-qualified participation",
+      "status": "PAIRED_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json"
     },
     {
       "order": 3,
@@ -46,6 +46,7 @@
     "CP50 transplant of overlapping V4 seed contracts alone or with original nominal risk indices.",
     "V9 CP55 stack removal or expanded internal headroom with unchanged alpha",
     "V9 CP56 exact CP17B sizing transplant or indiscriminately widening native XAU intake in the V8 wallet",
-    "V9 CP57 recovered 10512 archived variant selection without a new source-alpha hypothesis"
+    "V9 CP57 recovered 10512 archived variant selection without a new source-alpha hypothesis",
+    "V9 CP58 native XAU removal or identical fixed paired-evidence admission thresholds"
   ]
 }

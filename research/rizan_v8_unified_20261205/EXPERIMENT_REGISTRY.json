@@ -1045,6 +1045,50 @@
       "raw_receipt_sha256": "155d8537e2755642a7782ffb8c7008a842db335551965d22b4a071ebc1fde82f",
       "runtime_sha256": "7cfb60296ea125432bdc4ac32daab8786c5981bb72043d60aef8cfcaf7a5932e",
       "profile_sha256": "bc0387ed5a989408ff09630d7737187a889bd9ad59ea31f2a4b7ee64e05efaaa"
+    },
+    {
+      "arm": "v9-xau-off-control",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-off-control_B1.json",
+      "end_usd": 39017.55805559637,
+      "wider_spread": false,
+      "raw_receipt_sha256": "8a1634f7a1bfd0977a8d63bc292713e23a6e9ca4b68a48f3bce638f3bbfcdd3d",
+      "runtime_sha256": "629d13e4f7eac0f28d27bab20cffaf88b7d3fe3281db920195cbd5ef0885cc1f",
+      "profile_sha256": "e380fae8fd0adda3afe7fef37d240217fedfd9be8dd75b89e70e56fe00a560a2"
+    },
+    {
+      "arm": "v9-xau-off-control",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-off-control_B2.json",
+      "end_usd": 28925.714854105812,
+      "wider_spread": false,
+      "raw_receipt_sha256": "633f0e23c1049f4c9223b049cb3f85d1e998cc27ae98c1ebdeb0323ec10a37a8",
+      "runtime_sha256": "629d13e4f7eac0f28d27bab20cffaf88b7d3fe3281db920195cbd5ef0885cc1f",
+      "profile_sha256": "e380fae8fd0adda3afe7fef37d240217fedfd9be8dd75b89e70e56fe00a560a2"
+    },
+    {
+      "arm": "v9-xau-qualified",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-qualified_B1.json",
+      "end_usd": 34745.65879897498,
+      "wider_spread": false,
+      "raw_receipt_sha256": "3cc4a67a129db386c282fed29b540e4ed80b39f5358c81917a559dcb53d9c23a",
+      "runtime_sha256": "629d13e4f7eac0f28d27bab20cffaf88b7d3fe3281db920195cbd5ef0885cc1f",
+      "profile_sha256": "7b98cd518cb8ca172e1f0829beb5dcaac5e04cc7176eada43f93e67869a67b7c"
+    },
+    {
+      "arm": "v9-xau-qualified",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-qualified_B2.json",
+      "end_usd": 24399.490367831702,
+      "wider_spread": false,
+      "raw_receipt_sha256": "1b182fc0918c3972978dadea7654d4ca6951ed9ffdac516708abfad6239c56e0",
+      "runtime_sha256": "629d13e4f7eac0f28d27bab20cffaf88b7d3fe3281db920195cbd5ef0885cc1f",
+      "profile_sha256": "7b98cd518cb8ca172e1f0829beb5dcaac5e04cc7176eada43f93e67869a67b7c"
     }
   ],
   "failed_attempts": [
@@ -1135,10 +1179,11 @@
     "original_10512": "V9_CP57_10512_GEOMETRY_TERMINAL.json",
     "matched_event_diagnostic": "V9_NATIVE_MATCHED_ATTRIBUTION.json",
     "native_attribution_challengers": {
-      "status": "NATIVE_EXECUTION",
+      "status": "PAIRED_TERMINAL_NO_PROMOTION",
       "prereg": "V9_CP58_NATIVE_XAU_ATTRIBUTION_PREREG.json",
       "runtime_sha256": "629d13e4f7eac0f28d27bab20cffaf88b7d3fe3281db920195cbd5ef0885cc1f",
-      "selftest_passed": 30
+      "selftest_passed": 30,
+      "terminal": "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
-  "status": "INCOMPLETE",
+  "status": "PAUSED WITH REPRODUCIBLE CHECKPOINT",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
-  "last_financial_checkpoint": "V9_CP57_10512_GEOMETRY_TERMINAL.json",
+  "last_financial_checkpoint": "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -15,10 +15,10 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP58_NATIVE_XAU_ATTRIBUTION_PREREG.json",
+    "current_batch": "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
-    "last_batch_status": "NATIVE_EXECUTION"
+    "last_batch_status": "PAIRED_TERMINAL_NO_PROMOTION"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -68,7 +68,8 @@
       "CP53": "92db13b4c67b731eee358d81dd1b85f168f8144b5a3d8477bac3be9aa6e6fd28",
       "V9_CP55": "4e06e21bcf7a732f6e11c3f4ef87a894ddf1e1807e17f3323ca150e60c29c53c",
       "V9_CP56": "74a1c6a9302679302ac2f32f73af23d77e574d34b1b61cedb69abf9e037413c8",
-      "V9_CP57": "7cfb60296ea125432bdc4ac32daab8786c5981bb72043d60aef8cfcaf7a5932e"
+      "V9_CP57": "7cfb60296ea125432bdc4ac32daab8786c5981bb72043d60aef8cfcaf7a5932e",
+      "V9_CP58": "629d13e4f7eac0f28d27bab20cffaf88b7d3fe3281db920195cbd5ef0885cc1f"
     }
   },
   "cache_manifest": {
@@ -95,7 +96,17 @@
       "availability": "Downloadable while this research workspace is retained. Exact native runs and audited summaries are reproducible from the source pins and input hashes."
     },
     "cp17b_donor": "V9_CP56_SOURCE15_DONOR_MANIFEST.json. Run prepare_v9_cp17b.py from verified canonical and source15 inputs.",
-    "10512_geometry": "V9_CP57_10512_GEOMETRY_MANIFEST.json. Run prepare_v9_10512.py against verified data. Freeze decoder, no historical admission mask."
+    "10512_geometry": "V9_CP57_10512_GEOMETRY_MANIFEST.json. Run prepare_v9_10512.py against verified data. Freeze decoder, no historical admission mask.",
+    "v9_raw_financial_archive": {
+      "name": "RIZAN_V9_CP55_CP58_NATIVE_RECEIPTS.zip",
+      "bytes": 21778798,
+      "sha256": "7b45f5155453c206b485b92bc4fff714137815279ee538bfb26909598ede7d87",
+      "members": 443,
+      "native_receipts": 20,
+      "includes": "Raw wallet receipts, profiles, exact compiled C# source and runtime, two derived seed tapes, SHA256SUMS.",
+      "availability": "Downloadable from the active workspace only. The private retention upload was rejected due to quota. GitHub contains replicateable sources, audited summaries and checksum anchors. No raw market data or raw execution logs published.",
+      "expires": "Workspace retention, no fixed expiry supplied"
+    }
   },
   "random_seeds": {
     "sampled_equity": "20261205 + block + 1000 * cost; blocks 12/24/48/96",
@@ -120,12 +131,15 @@
       "CP51_REGENERATED_CAUSAL_VALIDATION.json",
       "CP51_WIDER_SPREAD_TERMINAL.json",
       "CP51_CONTROLLER_PATHS_PARTIAL.json",
-      "CP54_ROLLING_SELECTION_DIAGNOSTIC.json"
+      "CP54_ROLLING_SELECTION_DIAGNOSTIC.json",
+      "V9_NATIVE_MATCHED_ATTRIBUTION.json",
+      "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json"
     ],
     "outstanding": [
       "Independent prospective data and a prospective frozen selection policy. CP54 is a historical rolling diagnostic.",
       "Preregistered 200 native paths per cost for the chosen candidate, and broader market path validation in addition to fixed-OHLC intraminute tests.",
-      "Certified broker execution and independently verified FP Markets capacity."
+      "Certified broker execution and independently verified FP Markets capacity.",
+      "Original yield and news direction filter needs verified release and calendar vintages. The historical flag audit does not establish availability."
     ],
     "source15_exact_fixed_configuration": "CP48_SOURCE15_FIXED_POLICY.json",
     "cp51_model_path_plan": "CP51_DOWNSIDE_VALIDATION_PREREG.json",
@@ -138,7 +152,7 @@
       "scope": "Modeled intraminute paths. Wider quote gate already fails on CP49. Retain the partial path manifest and defer the thousands of seconds of extra compute until a growth candidate passes broader stress."
     }
   },
-  "previous_verified_remote_checkpoint": "c033b1c132f39bc072226ed8aa022fc45f104f68",
+  "previous_verified_remote_checkpoint": "44f43b42cc88490dd5bbe0a58c9626f3abe30e3a",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -173,5 +187,7 @@
     "financial_control": "CP49",
     "previous_runtime_blocker": "RESOLVED",
     "native_attribution": "V9_NATIVE_MATCHED_ATTRIBUTION.json"
-  }
+  },
+  "target_status": "INCOMPLETE",
+  "pause_reason": "All CP55–CP58 lanes are terminal. Further legacy XAU attribution requires point-in-time yield releases and known-as-of economic calendars. Independent prospective and broker execution data and a materially improved paired-growth candidate are outstanding."
 }

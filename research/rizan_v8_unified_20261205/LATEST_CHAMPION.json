@@ -137,11 +137,17 @@
   },
   "latest_edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json",
   "v9_research": {
-    "state": "ACTIVE",
+    "state": "PAUSED WITH REPRODUCIBLE CHECKPOINT",
     "eligible_final_champion": null,
     "structural_ablation": "V9_CP55_STRUCTURAL_TERMINALS.json",
     "original_cp17b": "V9_CP56_SOURCE15_DONOR_TERMINAL.json",
     "original_10512": "V9_CP57_10512_GEOMETRY_TERMINAL.json",
-    "active_prereg": "V9_CP58_NATIVE_XAU_ATTRIBUTION_PREREG.json"
+    "native_xau_terminal": "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json",
+    "nominal_stress_factorial_control": {
+      "candidate": "v9-xau-off-control",
+      "end_usd": 28925.714854105812,
+      "receipt": "receipts/v9-xau-off-control_B2.json",
+      "qualification": "Highest V8/V9 terminal nominal stress balance in the research directory. Experimental control only, normal regime MC fails and normal balance regresses."
+    }
   }
 }
