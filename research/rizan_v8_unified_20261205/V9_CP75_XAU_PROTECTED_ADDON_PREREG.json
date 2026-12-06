@@ -1,0 +1,11 @@
+{
+  "status": "PREREGISTERED_BEFORE_NATIVE_REPLAY",
+  "control": "CP63 v9-xau-displacement-full with unchanged initial child sizing and no calendar transition",
+  "hypothesis": "CP73 shows every larger initial XAU child proposal was constrained by current authority. Test one continuation add only after favorable price action has reduced existing risk to stop, under the original portfolio and broker constraints.",
+  "rules": "Use the admitted incumbent native XAU basket only, after the initial queue is settled and before any native add. Eligible once in the original 90-minute add window, when a fully completed M5 closes at least 1 initial R favorable and the current executable quote still confirms. Move common absolute SL from -1R to -0.25R. Require all existing stop updates to acknowledge before proposing the add. Preserve TP, expiry and the original whole-basket exposure journal.",
+  "arms": {
+    "protect": "Tighten the protective stop and close further add eligibility for this basket. Usual original lifecycle before the trigger.",
+    "scale": "Apply the identical protection, then open one staged add queue. Bound initial requested additional stopped loss by half the gross stop-risk relief across actual existing units, including original execution charges and normalized child size. Preserve unused overall and stage risk budgets, live portfolio cap, headroom, margin, broker request size, fill validation and original expiry. At most one new favorable add stage per basket. Never re-add after the stop tightens."
+  },
+  "evaluation": "Complete native 2012–2026 for both fees and both modes. Compare normal and 2x to CP63 and compare scale with protect to identify marginal child effect. Separate original fills, actual accepted children and stages from requests. Require both fee paths to improve growth with all risk and frequency tests before wider-quote and forward validation. Internal rule available throughout the entire tape and after future operation."
+}
