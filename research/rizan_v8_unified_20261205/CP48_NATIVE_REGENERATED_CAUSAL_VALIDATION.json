@@ -1,0 +1,82 @@
+{
+  "status": "PASS_NATIVE_CAUSAL_MODEL_DIAGNOSTIC",
+  "scope": "CP38 native cost 1. Regenerates SOURCE15 and native strategy signals from altered or truncated data with frozen policies.",
+  "limits": "Historical research parameter choices still require independent prospective validation and walk-forward optimization under a prospectively frozen selection policy.",
+  "canonical_native_sha256": "ca19f65ee8f5abf82b44cde9b416111514343ad18f2cfc28005b606e821544b9",
+  "variants": {
+    "prefix": {
+      "status": "PASS",
+      "signal_boundary_utc": "2021-01-01T00:00:00+00:00",
+      "financial_comparison_strictly_before_utc": "2020-12-30T00:00:00+00:00",
+      "signal_tapes": {
+        "source15_symbol0.bin": {
+          "prefix_rows": 3213,
+          "full_rows": 5193,
+          "regenerated_rows": 3213,
+          "full_tape_sha256": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+          "regenerated_sha256": "984ee9363478727f56fad6f7c7f4ba87ba9618c46d3ff99d9e1d4b23acd4eaeb"
+        },
+        "source15_symbol1.bin": {
+          "prefix_rows": 2381,
+          "full_rows": 4150,
+          "regenerated_rows": 2381,
+          "full_tape_sha256": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207",
+          "regenerated_sha256": "f2c880026f1327f7752330a82f733e180ad060ab13941d2b01f2bf4f25dc5b12"
+        }
+      },
+      "financial_prefix": {
+        "OrderLedger": 2521,
+        "CashLedger": 54306,
+        "EquityCurve": 8389
+      },
+      "native_runtime_sha256": "aa36fe6bb82a280bb8fe78039f4aa9c27a7b16b1ac3370a3dee7d0bfa31dd214",
+      "native_profile_sha256": "358f5994e403fb71295bc55f7d1d683ab9cc22bab1d6d542312aba3065d9a851",
+      "native_raw_receipt_sha256": "1f00990e3fbcea44b1dcb7d3ddecc8fe7ed98ddca7758c430a9583c52e9abc40",
+      "runtime_market_inputs": {
+        "xau_2012_2026.csv": "78bacc6f6f076a9b51c6a8aea1399fb25e92de29433825c6fd981c8ab831d943",
+        "eur_2012_2026.csv": "795d1e7560dc82f28502eaac791c07cd081ede191e0b5aa61ac037334d20fd9d",
+        "BTCUSD_M1.csv": "7721c3ba7bf628ace7cb475bd34d33e7fe989a636922a1827cb4c11884678c84"
+      },
+      "canonical_end": 96234.06396338908,
+      "variant_end": 96263.42873237871,
+      "variant_end_differs": true
+    },
+    "shock": {
+      "status": "PASS",
+      "signal_boundary_utc": "2016-01-01T00:00:00+00:00",
+      "financial_comparison_strictly_before_utc": "2015-12-30T00:00:00+00:00",
+      "signal_tapes": {
+        "source15_symbol0.bin": {
+          "prefix_rows": 1032,
+          "full_rows": 5193,
+          "regenerated_rows": 5112,
+          "full_tape_sha256": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+          "regenerated_sha256": "d7f14d8ca5a7a4b6a248b8cd8dc302474487c2fea76fca581e83516f971309a3"
+        },
+        "source15_symbol1.bin": {
+          "prefix_rows": 944,
+          "full_rows": 4150,
+          "regenerated_rows": 4159,
+          "full_tape_sha256": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207",
+          "regenerated_sha256": "e8423ec1f471fab2139db4dac07a659d58f00b230e0677add6e6fdd0ccf1afa1"
+        }
+      },
+      "financial_prefix": {
+        "OrderLedger": 1156,
+        "CashLedger": 2173,
+        "EquityCurve": 3746
+      },
+      "native_runtime_sha256": "aa36fe6bb82a280bb8fe78039f4aa9c27a7b16b1ac3370a3dee7d0bfa31dd214",
+      "native_profile_sha256": "95316ab426c0f8f7f2a0afd70acec1ae398111cb3814b361782f578c65dc5cab",
+      "native_raw_receipt_sha256": "5a9f55b7e90d197417446820d634509cdf25c616ced1b0b6c9967278cb6d9ad4",
+      "runtime_market_inputs": {
+        "xau_2012_2026.csv": "6fbb631cc0f9372b31c9f940d4d4d609005827b89681f4832358e070e0b87980",
+        "eur_2012_2026.csv": "8e74a9f1b4a371a5e44180267b2b9ce1128371e14f73c06c7df72d9c9d914f06",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "canonical_end": 96234.06396338908,
+      "variant_end": 54953.05351050722,
+      "variant_end_differs": true
+    }
+  }
+}

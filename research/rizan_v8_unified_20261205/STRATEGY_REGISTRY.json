@@ -364,5 +364,9 @@
   "cp45_compounding": {
     "status": "NATIVE_EXECUTION",
     "prereg": "CP45_COMPOUNDING_PREREG.json"
+  },
+  "cp46_xau_sparse_regime": {
+    "prereg": "CP46_REGIME_BREADTH_PREREG.json",
+    "status": "NATIVE_EXECUTION"
   }
 }

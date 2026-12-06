@@ -95,3 +95,7 @@ CP43 tests original native XAU staged basket restart under the CP13B minimum-chi
 Use the original pinned CP51 allocator via `rank-cp51-compound`. Use `rank-occupancy-only` for occupancy priority on the CP38 sizing control. The opt-in `--wider-spread` cost-2 run doubles the native XAU, EUR and BTC bid-ask widths. Put its summary in a separate directory from the default fee pair.
 
 CP48 uses `--regenerate-source15` on a separate physical prefix or shock run. The fixed archived filter flags first reproduced both canonical SOURCE15 tapes byte-for-byte. The 2016 market shock regenerates them and lets the original C# routers rebuild their signal caches from the physical market variant. This tests the modeled generator and admission pipeline in the historical dataset.
+
+To reproduce the completed CP48 diagnostic, use `audit_regenerated_source15.py` with the original CP38 canonical run, the verified original SOURCE15 directory, and the two newly regenerated physical variants. It checks the tape prefixes, the three financial sequences, and that the shock changes the terminal wallet.
+
+To test the CP46 sparse regime prior use `rank-pooled-regime` with both ordinary fees. CP46 uses exact-bucket precedence and can fall back to the same family and side only while exact-bucket evidence is sparse.

@@ -59,7 +59,8 @@
       "CP42": "f2297bd3c249ed1ff37f53082829ab937b86fec2ffa0ce7d9bc3672ab8353add",
       "CP43": "8672a2011dd9f1ab5794a516b97d85472a4615c86d892d79b00e1ede15db8852",
       "CP44": "0f1a789033da0009aa18604b9e972b6dc46f436083047278059e2a4f6fe3b33c",
-      "CP45": "baa1d45b4f3f4b9aa454b842e4e69968cc6159ea79c6c899cc15c5ea68d538c8"
+      "CP45": "baa1d45b4f3f4b9aa454b842e4e69968cc6159ea79c6c899cc15c5ea68d538c8",
+      "CP46": "8f9df8fb7c66ed21a4e4348d71e3770ec19ef944b7d5f06300593aa77f6f5dd3"
     }
   },
   "cache_manifest": {
@@ -103,7 +104,8 @@
       "CP34_NATIVE_CAUSAL_VALIDATION.json",
       "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json",
       "CP38_NATIVE_CAUSAL_VALIDATION.json",
-      "CP41_EDGE_RECOVERY_AUDIT.json"
+      "CP41_EDGE_RECOVERY_AUDIT.json",
+      "CP48_NATIVE_REGENERATED_CAUSAL_VALIDATION.json"
     ],
     "outstanding": [
       "Walk-forward and independent prospective data. Historical native prefix tests do not qualify as independent validation.",
@@ -113,5 +115,5 @@
     ],
     "source15_exact_fixed_configuration": "CP48_SOURCE15_FIXED_POLICY.json"
   },
-  "previous_verified_remote_checkpoint": "d1030f0412983d041fb2a3382d9dd7fc6c0a63e6"
+  "previous_verified_remote_checkpoint": "6fcf26e40838b5b1eb82f250d6721297ad9ef416"
 }

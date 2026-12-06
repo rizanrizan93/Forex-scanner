@@ -12,6 +12,7 @@ sealed class UnifiedXauEdge
         bool? allow;
 
         public bool? Allow => allow;
+        public int Count => score.Count;
 
         public (double Score, int Count) RankAtRisk(double risk) =>
             (score.Count == Window ? score.Score(risk) : 0, score.Count);
@@ -48,17 +49,27 @@ sealed class UnifiedXauEdge
 
     readonly Evidence[] pairs;
     readonly Dictionary<Key, State> history = new();
+    readonly Dictionary<(string Family, int Side), State>? pooled;
     int cursor;
 
-    public UnifiedXauEdge(IEnumerable<Evidence> input)
+    public UnifiedXauEdge(IEnumerable<Evidence> input, bool poolByFamily = false)
     {
+        if (poolByFamily)
+            pooled = new();
         pairs = input.OrderBy(x => x.Available).ThenBy(x => x.Entry).ToArray();
     }
 
     public (double Score, int Count) RankAtRisk(Key contract, double risk) =>
         history.TryGetValue(contract, out var entry) ? entry.RankAtRisk(risk) : (0, 0);
 
-    public bool Allows(Key contract, DateTime decision, bool fallback)
+    public (double Score, int Count) RankPooledAtRisk(Key contract, double risk) =>
+        pooled != null && pooled.TryGetValue((contract.Family,contract.Side),out var entry)
+          ? entry.RankAtRisk(risk) : (0, 0);
+
+    public bool Allows(Key contract, DateTime decision, bool fallback) =>
+        Allows(contract, decision, fallback, out _);
+
+    public bool Allows(Key contract, DateTime decision, bool fallback, out bool fromPool)
     {
         while (cursor < pairs.Length && pairs[cursor].Available < decision)
         {
@@ -66,7 +77,22 @@ sealed class UnifiedXauEdge
             if (!history.TryGetValue(item.Contract, out var state))
                 history[item.Contract] = state = new State();
             state.Observe(item);
+            if (pooled != null)
+            {
+                var k=(item.Contract.Family,item.Contract.Side);
+                if (!pooled.TryGetValue(k,out var shared))
+                    pooled[k] = shared = new State();
+                shared.Observe(item);
+            }
         }
-        return history.TryGetValue(contract, out var available) ? available.Allow ?? fallback : fallback;
+        fromPool = false;
+        history.TryGetValue(contract, out var exact);
+        if (exact?.Allow is bool local)
+            return local;
+        if (!fallback && (exact?.Count ?? 0) < 32 && pooled != null &&
+            pooled.TryGetValue((contract.Family,contract.Side),out var prior) &&
+            prior.Allow == true && prior.RankAtRisk(.02).Score > 0)
+            fromPool = true;
+        return fallback || fromPool;
     }
 }

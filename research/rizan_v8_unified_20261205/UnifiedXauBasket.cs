@@ -32,7 +32,7 @@ sealed partial class Simulation
         if (seed.XauRegimeEnabled)
             xauRegimes = AdaptiveGrowthBrain.UnifiedMarketHistory(xd);
         if (seed.XauEdgeEnabled)
-            xauEdge = new(AdaptiveGrowthBrain.UnifiedXauEvidence(xd, xt, xauRegimes!));
+            xauEdge = new(AdaptiveGrowthBrain.UnifiedXauEvidence(xd, xt, xauRegimes!), seed.PooledRegimeEnabled);
     }
 
     bool OwnsXauBasketOrder(string symbol, string label)
@@ -73,13 +73,16 @@ sealed partial class Simulation
             at <= (DateTime)leg.State.LastSignalUtc || at <= (DateTime)leg.State.LastRealExitUtc)
             return null;
 
+        bool fromPool = false;
         if (xauRegimes != null)
         {
             while (xauRegimeCursor < xauRegimes.Length && xauRegimes[xauRegimeCursor].Available <= decision)
                 currentXauRegime = xauRegimes[xauRegimeCursor++].Regime;
             bool followsTrend = currentXauRegime == signal.Side;
             bool allowed = xauEdge?.Allows(new(signal.Origin, signal.Side, currentXauRegime),
-                decision, followsTrend) ?? followsTrend;
+                decision, followsTrend, out fromPool) ?? followsTrend;
+            if (fromPool)
+                seed.RecordXauPooledAdmission();
             if (allowed != followsTrend)
                 seed.RecordXauEvidenceOverride(allowed);
             if (!allowed)
@@ -115,9 +118,10 @@ sealed partial class Simulation
 
         var geometry = new SeedGeometry(basket.Entry, basket.Stop, basket.Target, basket.ExitUtc,
             oneChildRisk, Math.Abs(symbol.Ask - symbol.Bid), signal.Side);
+        var contract = new UnifiedXauEdge.Key(signal.Origin, signal.Side, currentXauRegime);
+        double rankRisk = (cap / unit) * oneChildRisk / Math.Min(host.Account.Balance, host.Account.Equity);
         var (score, count) = seed.EvidenceRankEnabled && xauEdge != null
-            ? xauEdge.RankAtRisk(new(signal.Origin, signal.Side, currentXauRegime),
-                (cap / unit) * oneChildRisk / Math.Min(host.Account.Balance, host.Account.Equity))
+            ? fromPool ? xauEdge.RankPooledAtRisk(contract, rankRisk) : xauEdge.RankAtRisk(contract, rankRisk)
             : (0d, 0);
         return new(new(1, 0), 0, 0, 0, 0, at, decision, geometry,
             symbol.GetEstimatedMargin(signal.Side > 0 ? TradeType.Buy : TradeType.Sell, cap),

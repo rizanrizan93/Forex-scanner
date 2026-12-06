@@ -21,8 +21,8 @@
     {
       "order": 4,
       "candidate": "CP48 regenerated SOURCE15 native prefix and future perturbation",
-      "status": "NATIVE_EXECUTION",
-      "dependency": "Exact canonical fixed policy verified; validate complete market-to-financial prefix."
+      "status": "PASS_MODELED_CAUSAL_DIAGNOSTIC",
+      "dependency": "CP48 receipt verifies regenerated raw signals and native financial prefixes."
     }
   ],
   "avoid_repeating": [

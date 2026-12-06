@@ -712,5 +712,10 @@
   "controller_path_pilots": [
     "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json"
   ],
-  "edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json"
+  "edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json",
+  "regenerated_source15_validation": "CP48_NATIVE_REGENERATED_CAUSAL_VALIDATION.json",
+  "parallel_batches": {
+    "cp46": "NATIVE_EXECUTION",
+    "cp47": "QUEUED_WIDER_QUOTED_SPREAD"
+  }
 }

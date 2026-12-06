@@ -1,0 +1,8 @@
+{
+  "control": "CP38 rank-with-headroom",
+  "arm": "rank-pooled-regime",
+  "hypothesis": "CP41 found only 29 executed native XAU signal minutes after 2018 in the normal wallet. Independent origin-side-regime buckets wait for 32 outcomes and otherwise rely on the completed-day direction gate. A fixed family-side pooled prior may keep productive rotation and compression opportunities available with fewer initial observations in the exact regime.",
+  "change": "Only when the exact origin-side-regime bucket contains fewer than 32 completed paired outcomes and the usual trend fallback would reject, allow an XAU proposal if the same original signal family and side across all observed regimes has 32 matured pairs with both recent and full-window geometric drift positive. Require the pooled uncertainty-adjusted score positive at a fixed 2% normalized evidence scale. Never override a populated direct bucket. Use the chosen bucket's score at feasible size for proposal ranking.",
+  "scope": "Same XAU native candles, geometry, entry checks, staged child ownership, stop, target, schedule, shared capacity and hard risk. No new instruments, no order if minimum lot cannot be funded, no historical admission list.",
+  "evaluation": "Paired canonical native full period, both MC methods, additional proposal count and post-2018 XAU admissions. Conditional risk and source performance remain modeled."
+}
