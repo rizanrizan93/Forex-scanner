@@ -1,0 +1,14 @@
+{
+  "status": "PREREGISTERED_BEFORE_REPLAY",
+  "base_checkpoint": "e1e654c595082416eeab05d4083c518941de83c8",
+  "control": "CP49 rank-xau-downside-guard",
+  "source": "Original V4 XAU H2 compression, H4 sweep and H4 trend breakout. CP56 pins the original mature-shadow router and basket execution contracts.",
+  "observed_defect": "Unified CP58 still inherits ResearchXau's 2018 warm-up start and hard 2019 eligibility threshold for the three XAU swing families. This contradicts continuous opportunity availability and mechanically suppresses all their 2012–2018 opportunities. After routing, the same opportunities face the separate V8 regime gate.",
+  "arms": {
+    "v9-v4-swing-calendar-free": "Warm up from the first available canonical bar and remove the 2019 calendar gate for three XAU swing families. Preserve original mature-shadow routing, native contracts and V8 secondary regime gate.",
+    "v9-v4-swing-original-router": "Same source as the calendar-free arm. For these three routed families, use the inherited V4 mature-shadow decision as the admission input in place of the secondary V8 regime veto. Preserve V8 secondary gate for all other XAU families and preserve ranking, shared wallet sizing, broker rules and exits for all intents."
+  },
+  "validation": "Native paired path B full cut, cash and order reconciliation, both Monte Carlo metrics. Attribute first approved and filled swing signals, realized native P&L, net wallet compounding and rejection evidence. Independently regenerate original XAU router decisions on physical M1 prefixes and compare the decision array prefix.",
+  "risk": "No historical input admission flags, future candles, account resets, added capital, forced handoff or hard/internal risk limit edits. Keep the original V4 router cost shadow and distinguish it from financial fees and alternate-path replay.",
+  "promotion": "Improve both wallet balances with a material gain and satisfy all required paired risk/frequency criteria before broader validation."
+}
