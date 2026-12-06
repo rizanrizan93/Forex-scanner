@@ -1,5 +1,5 @@
 {
-  "status": "PAUSED WITH REPRODUCIBLE CHECKPOINT",
+  "status": "INCOMPLETE",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint": "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json",
@@ -15,10 +15,10 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json",
+    "current_batch": "V9_CP59_V4_SWING_RECOVERY_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
-    "last_batch_status": "PAIRED_TERMINAL_NO_PROMOTION"
+    "last_batch_status": "NATIVE_EXECUTION"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -69,7 +69,8 @@
       "V9_CP55": "4e06e21bcf7a732f6e11c3f4ef87a894ddf1e1807e17f3323ca150e60c29c53c",
       "V9_CP56": "74a1c6a9302679302ac2f32f73af23d77e574d34b1b61cedb69abf9e037413c8",
       "V9_CP57": "7cfb60296ea125432bdc4ac32daab8786c5981bb72043d60aef8cfcaf7a5932e",
-      "V9_CP58": "629d13e4f7eac0f28d27bab20cffaf88b7d3fe3281db920195cbd5ef0885cc1f"
+      "V9_CP58": "629d13e4f7eac0f28d27bab20cffaf88b7d3fe3281db920195cbd5ef0885cc1f",
+      "V9_CP59": "8618db8aaeceaa80aed57ef9e719c818cba97fb4c40b88f1039b066b5df28f31"
     }
   },
   "cache_manifest": {
@@ -152,7 +153,7 @@
       "scope": "Modeled intraminute paths. Wider quote gate already fails on CP49. Retain the partial path manifest and defer the thousands of seconds of extra compute until a growth candidate passes broader stress."
     }
   },
-  "previous_verified_remote_checkpoint": "44f43b42cc88490dd5bbe0a58c9626f3abe30e3a",
+  "previous_verified_remote_checkpoint": "336111d688b2eeae48568267d15807179a652148",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -188,6 +189,5 @@
     "previous_runtime_blocker": "RESOLVED",
     "native_attribution": "V9_NATIVE_MATCHED_ATTRIBUTION.json"
   },
-  "target_status": "INCOMPLETE",
-  "pause_reason": "All CP55–CP58 lanes are terminal. Further legacy XAU attribution requires point-in-time yield releases and known-as-of economic calendars. Independent prospective and broker execution data and a materially improved paired-growth candidate are outstanding."
+  "target_status": "INCOMPLETE"
 }

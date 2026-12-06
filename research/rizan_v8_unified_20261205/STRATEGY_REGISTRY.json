@@ -418,5 +418,16 @@
     "controls": "CP49 shared portfolio authority and SOURCE15 evidence unchanged.",
     "historical_xau_direction_status": "The exact archived observed flags were reproduced in pinned CP33B for 1,371 source events from lagged yields and scheduled news. The original availability estimate does not establish vintage data or the then-known events.",
     "terminal": "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json"
+  },
+  "v9_v4_swing_source_recovery": {
+    "status": "CANDIDATE_NATIVE_RESEARCH",
+    "prereg": "V9_CP59_V4_SWING_RECOVERY_PREREG.json",
+    "families": [
+      "XAU_H2_COMPRESS32",
+      "XAU_H4_SWEEP16_D1",
+      "XAU_H4_TREND24_D1"
+    ],
+    "source": "CP56-pinned V4 ResearchXau.cs, ResearchShadowRouter.cs and native EntryFamilies.cs contracts.",
+    "scope": "Single wallet with continuous opportunity generation and both native risk authorities inherited from CP49."
   }
 }

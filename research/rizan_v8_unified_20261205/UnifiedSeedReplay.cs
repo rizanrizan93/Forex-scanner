@@ -1,6 +1,6 @@
 using cAlgo.API;
 
-enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence, GrowthStatic08, GrowthFast10, BtcRecoveredLow, XauMaturedEdge, CrossModuleRank, DrawdownHeadroom, RankWithHeadroom, R8CausalSweep, R8QualifiedRank, RankMinlotRecovery, RankDefensiveEdge, RankXauNativeRecovery, RankJointBudget, RankOccupancy, RankCp51Compound, RankOccupancyOnly, RankPooledRegime, RankXauDownsideGuard, RankV4Contract, RankV4ContractRisk, RankXauIntermarket, RankFrictionAware, V9Structural, V9Cp17bDonor, V9Cp17bNative, V9ArchivedGeometry, V9XauOffControl, V9XauQualified }
+enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence, GrowthStatic08, GrowthFast10, BtcRecoveredLow, XauMaturedEdge, CrossModuleRank, DrawdownHeadroom, RankWithHeadroom, R8CausalSweep, R8QualifiedRank, RankMinlotRecovery, RankDefensiveEdge, RankXauNativeRecovery, RankJointBudget, RankOccupancy, RankCp51Compound, RankOccupancyOnly, RankPooledRegime, RankXauDownsideGuard, RankV4Contract, RankV4ContractRisk, RankXauIntermarket, RankFrictionAware, V9Structural, V9Cp17bDonor, V9Cp17bNative, V9ArchivedGeometry, V9XauOffControl, V9XauQualified, V9SwingCalendarFree, V9SwingOriginalRouter }
 
 readonly record struct ModuleKey(int Symbol, int Family);
 readonly record struct SeedGeometry(
@@ -121,6 +121,8 @@ sealed partial class SeedController
     bool UnifiedRecoveryExperiment => unifiedArm is UnifiedArm.RankMinlotRecovery or UnifiedArm.RankDefensiveEdge;
 
     public bool Cp17bNativeIntake => unifiedArm == UnifiedArm.V9Cp17bNative;
+    public bool PreserveV4SwingRouter => unifiedArm == UnifiedArm.V9SwingOriginalRouter;
+    bool RecoverV4Swing => unifiedArm is UnifiedArm.V9SwingCalendarFree or UnifiedArm.V9SwingOriginalRouter;
     public bool XauOffControl => unifiedArm == UnifiedArm.V9XauOffControl;
     public bool QualifiedXauIntake => unifiedArm == UnifiedArm.V9XauQualified;
     bool ArchivedGeometry => unifiedArm == UnifiedArm.V9ArchivedGeometry;
@@ -130,7 +132,7 @@ sealed partial class SeedController
     public bool IntermarketXauEnabled => unifiedArm == UnifiedArm.RankXauIntermarket;
     public bool PooledRegimeEnabled => unifiedArm is UnifiedArm.RankPooledRegime or UnifiedArm.RankXauIntermarket;
     bool RankOccupancyEnabled => unifiedArm is UnifiedArm.RankOccupancy or UnifiedArm.RankOccupancyOnly;
-    bool InheritRankHeadroom => ArchivedGeometry || Cp17bRiskTape || XauOffControl || QualifiedXauIntake ||
+    bool InheritRankHeadroom => ArchivedGeometry || Cp17bRiskTape || XauOffControl || QualifiedXauIntake || RecoverV4Swing ||
         UnifiedRecoveryExperiment || NativeXauRecoveryEnabled || PooledRegimeEnabled ||
         unifiedArm is UnifiedArm.RankJointBudget or UnifiedArm.RankOccupancy or UnifiedArm.RankCp51Compound or UnifiedArm.RankOccupancyOnly or UnifiedArm.RankXauDownsideGuard or UnifiedArm.RankV4Contract or UnifiedArm.RankV4ContractRisk or UnifiedArm.RankFrictionAware or UnifiedArm.V9Structural;
 
@@ -219,6 +221,8 @@ sealed partial class SeedController
             "v9-10512-causal" => UnifiedArm.V9ArchivedGeometry,
             "v9-xau-off-control" => UnifiedArm.V9XauOffControl,
             "v9-xau-qualified" => UnifiedArm.V9XauQualified,
+            "v9-v4-swing-calendar-free" => UnifiedArm.V9SwingCalendarFree,
+            "v9-v4-swing-original-router" => UnifiedArm.V9SwingOriginalRouter,
             "v9-headroom" or "v9-governor" or "v9-unified-budget" or "v9-evidence-recovery" or "v9-fast-recovery" => UnifiedArm.V9Structural,
             "fixed-headroom" => UnifiedArm.FixedHeadroom,
             _ => throw new ArgumentException("UNKNOWN_UNIFIED_RESEARCH_ARM")
@@ -689,10 +693,18 @@ sealed partial class SeedController
             halted = true;
     }
 
+    readonly Dictionary<long, string> routedSwingBaskets = new();
+    public void RecordRoutedSwingBasket(DateTime signal, string family)
+    {
+        if (RecoverV4Swing)
+            routedSwingBaskets.Add(signal.Ticks, family);
+    }
+
     public object? UnifiedAudit() => !UnifiedEnabled ? null : new
     {
         Arm = unifiedArm.ToString(), maximumPositions, switches,
         UnresolvedOwners = owners.Count, UnsettledShadows = shadows.Count,
-        Counters = unifiedCounters
+        Counters = unifiedCounters,
+        RoutedSwingBaskets = RecoverV4Swing ? routedSwingBaskets : null
     };
 }

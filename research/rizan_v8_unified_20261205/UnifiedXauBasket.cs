@@ -103,7 +103,8 @@ sealed partial class Simulation
                 seed.RecordXauPooledAdmission();
             if (allowed != followsTrend)
                 seed.RecordXauEvidenceOverride(allowed);
-            if (!allowed && !seed.Cp17bNativeIntake)
+            bool preserved = seed.PreserveV4SwingRouter && ResearchXau.IsRoutedSwing(signal.Origin);
+            if (!allowed && !preserved && !seed.Cp17bNativeIntake)
             {
                 seed.RecordXauRegimeReject();
                 return null;
@@ -173,6 +174,8 @@ sealed partial class Simulation
             return false;
         leg.Tracked = leg.Basket;
         unifiedXauBasketTimes.Add(at.Ticks);
+        if (ResearchXau.IsRoutedSwing(signal.Origin))
+            seed.RecordRoutedSwingBasket(at, signal.Origin);
         return true;
     }
 }

@@ -1184,6 +1184,12 @@
       "runtime_sha256": "629d13e4f7eac0f28d27bab20cffaf88b7d3fe3281db920195cbd5ef0885cc1f",
       "selftest_passed": 30,
       "terminal": "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json"
+    },
+    "v4_swing_source_recovery": {
+      "status": "NATIVE_EXECUTION",
+      "prereg": "V9_CP59_V4_SWING_RECOVERY_PREREG.json",
+      "runtime_sha256": "8618db8aaeceaa80aed57ef9e719c818cba97fb4c40b88f1039b066b5df28f31",
+      "selftest_passed": 30
     }
   }
 }
