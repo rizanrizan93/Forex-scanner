@@ -1,0 +1,218 @@
+{
+  "status": "COMPUTED_RECEIPT_AND_SOURCE_DIAGNOSTIC_NOT_NATIVE_REPLAY",
+  "parent": "f246a072ad3d4e77ec9aed202af5d6744bc53d79",
+  "source_files": [
+    "CP41_EDGE_RECOVERY_AUDIT.json",
+    "CP49_TERMINAL.json",
+    "CP52_INTERMARKET_TERMINAL.json",
+    "CP45_TERMINAL.json",
+    "UnifiedHeadroom.cs"
+  ],
+  "method": "Recompute terminal drawdown and upper bound on sizing numerator from UnifiedHeadroom.LimitUnits with zero reserved/open risk; actual admissible volume also depends on price, stop, fees, granularity, authority and margin. This is a counterfactual flat account diagnostic, not a trade or replay.",
+  "formula": "room=max(0,equity-0.55*peak); fraction=0.5-0.38*clamp((drawdown-0.15)/0.25,0,1); numerator=room*fraction",
+  "rows": [
+    {
+      "arm": "rank-with-headroom",
+      "cost": 1,
+      "equity": 96234.06396338908,
+      "peak": 174929.9104473502,
+      "dd_pct": 44.98707298409481,
+      "late_return_pct": -0.010965435895005093,
+      "flat_zero_reserve_room_usd": 22.61321734645753,
+      "flat_size_budget_numerator_usd": 2.7135860815749036,
+      "flat_size_budget_pct_equity": 0.0028197770828916153,
+      "days_marked_dd40": 1948,
+      "orders_per_basket": 1.1844462540716612
+    },
+    {
+      "arm": "cross-module-rank",
+      "cost": 1,
+      "equity": 100615.18084852684,
+      "peak": 182930.66763155907,
+      "dd_pct": 44.998188575369966,
+      "late_return_pct": -0.0013169533961798763,
+      "flat_zero_reserve_room_usd": 3.3136511693446664,
+      "flat_size_budget_numerator_usd": 0.39763814032135997,
+      "flat_size_budget_pct_equity": 0.0003952069031411794,
+      "days_marked_dd40": 1857,
+      "orders_per_basket": 1.1170921198668147
+    },
+    {
+      "arm": "drawdown-headroom",
+      "cost": 1,
+      "equity": 95506.19157917435,
+      "peak": 173606.95926313894,
+      "dd_pct": 44.98711803689043,
+      "late_return_pct": -0.012294384144306836,
+      "flat_zero_reserve_room_usd": 22.363984447933035,
+      "flat_size_budget_numerator_usd": 2.683678133751964,
+      "flat_size_budget_pct_equity": 0.002809951993036182,
+      "days_marked_dd40": 1955,
+      "orders_per_basket": 1.1575289575289576
+    },
+    {
+      "arm": "r8-qualified-rank",
+      "cost": 1,
+      "equity": 78344.89945188818,
+      "peak": 142404.14536840058,
+      "dd_pct": 44.98411598257246,
+      "late_return_pct": -0.013621468523616898,
+      "flat_zero_reserve_room_usd": 22.619499267850188,
+      "flat_size_budget_numerator_usd": 2.714339912142022,
+      "flat_size_budget_pct_equity": 0.00346460322386259,
+      "days_marked_dd40": 2006,
+      "orders_per_basket": 1.1758732737611697
+    },
+    {
+      "arm": "rank-with-headroom",
+      "cost": 2,
+      "equity": 13767.158039852618,
+      "peak": 24991.044105268844,
+      "dd_pct": 44.911633216036385,
+      "late_return_pct": -0.05969564150286599,
+      "flat_zero_reserve_room_usd": 22.08378195475234,
+      "flat_size_budget_numerator_usd": 2.6500538345702807,
+      "flat_size_budget_pct_equity": 0.01924909866581767,
+      "days_marked_dd40": 1895,
+      "orders_per_basket": 1.1489001692047378
+    },
+    {
+      "arm": "cross-module-rank",
+      "cost": 2,
+      "equity": 19313.631321973364,
+      "peak": 35108.03278948247,
+      "dd_pct": 44.987999077637674,
+      "late_return_pct": -0.01545066942154616,
+      "flat_zero_reserve_room_usd": 4.213287758000661,
+      "flat_size_budget_numerator_usd": 0.5055945309600792,
+      "flat_size_budget_pct_equity": 0.0026178118580158353,
+      "days_marked_dd40": 1882,
+      "orders_per_basket": 1.131792629606496
+    },
+    {
+      "arm": "drawdown-headroom",
+      "cost": 2,
+      "equity": 9733.138934587005,
+      "peak": 17656.32107895155,
+      "dd_pct": 44.87447928102037,
+      "late_return_pct": -0.08440609132263077,
+      "flat_zero_reserve_room_usd": 22.162341163651945,
+      "flat_size_budget_numerator_usd": 2.6594809396382333,
+      "flat_size_budget_pct_equity": 0.02732398003883092,
+      "days_marked_dd40": 1891,
+      "orders_per_basket": 1.137891737891738
+    },
+    {
+      "arm": "r8-qualified-rank",
+      "cost": 2,
+      "equity": 9360.455668798739,
+      "peak": 16979.442605268705,
+      "dd_pct": 44.87183185922606,
+      "late_return_pct": -0.08846705952769707,
+      "flat_zero_reserve_room_usd": 21.762235900951055,
+      "flat_size_budget_numerator_usd": 2.6114683081141266,
+      "flat_size_budget_pct_equity": 0.027898944244978897,
+      "days_marked_dd40": 1942,
+      "orders_per_basket": 1.141396933560477
+    }
+  ],
+  "orders_per_basket": {
+    "v4": 172.8787772312017,
+    "static08": 111.35888378664782,
+    "uncapped40": 51.33473980309423,
+    "cp38": 1.1844462540716612
+  },
+  "cp45_activation": [
+    {
+      "arm": "rank-cp51-compound",
+      "cost": 1,
+      "calls": 4367,
+      "accelerations": 0,
+      "recovery_fills": 0
+    },
+    {
+      "arm": "rank-cp51-compound",
+      "cost": 2,
+      "calls": 3213,
+      "accelerations": 0,
+      "recovery_fills": 0
+    },
+    {
+      "arm": "rank-occupancy-only",
+      "cost": 1,
+      "calls": 0,
+      "accelerations": 0,
+      "recovery_fills": 0
+    },
+    {
+      "arm": "rank-occupancy-only",
+      "cost": 2,
+      "calls": 0,
+      "accelerations": 0,
+      "recovery_fills": 0
+    }
+  ],
+  "cp52_vs_cp49": [
+    {
+      "cost": 1,
+      "terminal_return_delta_pct": -2.1012027127040978,
+      "post_2018_return_pct": -0.10202772120115888
+    },
+    {
+      "cost": 2,
+      "terminal_return_delta_pct": -3.3287861392429896,
+      "post_2018_return_pct": -0.03802911595117697
+    }
+  ],
+  "donor_priority": {
+    "source15_adapt_cp17b": [
+      {
+        "arm": "SOURCE15_ADAPT",
+        "cost": 1,
+        "balance": 4685910.295050044,
+        "dd": 42.245788159343206,
+        "mc": 52.333121236171586,
+        "daily_mc_worst": 53.75560503799076,
+        "margin": 44.634913989583296,
+        "baskets": 1917,
+        "pf": 1.7531813441951054,
+        "handoff": "2014-09-30T11:00:25Z",
+        "handoff_balance": 2662.0884999996006,
+        "year2018": 1909.0992710523367,
+        "receipt": "44861c0c5ef1d7286881d881d3654f7e34020ef04b5d10c36c5a3749de8043fb",
+        "growth_assets": {
+          "XAU": 3769020.4198154868,
+          "EUR": -94849.23321093369,
+          "BTC": 1009077.019945461
+        }
+      },
+      {
+        "arm": "SOURCE15_ADAPT",
+        "cost": 2,
+        "balance": 1216118.7755587685,
+        "dd": 37.39667925819413,
+        "mc": 58.712201161494335,
+        "daily_mc_worst": 59.66571350278972,
+        "margin": 44.2281039012569,
+        "baskets": 2111,
+        "pf": 1.660647815513367,
+        "handoff": "2016-03-30T15:50:00Z",
+        "handoff_balance": 2616.515000000835,
+        "year2018": 1933.6184473699025,
+        "receipt": "5de39adc96dc6df8f5ac7b6a25dd115d32b548ff0ee82e31eee34ae05b081373",
+        "growth_assets": {
+          "XAU": 1041335.4110710167,
+          "EUR": -25580.513815732043,
+          "BTC": 197747.36330349927
+        }
+      }
+    ],
+    "uncapped40": "Use original basket sizing/exits and paired capacity as reference; archived admissions excluded."
+  },
+  "next_hypothesis": {
+    "name": "Reversible native recovery plus adaptive risk governor",
+    "description": "First measure event-level reasons and proposed versus executable units, including duplicate sizing reductions and untriggered growth. Research-only alternate internal governor schedules may be screened against hard user limits; no change to production or high-water marks, and no promotion without native paired replay, spread stress, MC, prefix and prospective tests. Compare CP17B original adaptive mechanism without handoff, not only CP38 variants. Preserve CP53 preregistered execution as unfinished."
+  },
+  "blocker": "Canonical private market cache not mounted or found in recent Library metadata or exact Drive search; local .NET runtime unavailable. No new native replay, no new financial result.",
+  "production_changes": false
+}
