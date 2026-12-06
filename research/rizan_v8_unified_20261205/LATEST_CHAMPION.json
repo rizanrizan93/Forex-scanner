@@ -164,5 +164,110 @@
     "cp71_residual_screen": "V9_CP71_XAU_EUR_RESIDUAL_TERMINAL.json",
     "cp71_archive_audit": "V9_CP71_TEN_BILLION_ARCHIVE_TARGET_AUDIT.json",
     "cp72_vintage_confirmation_terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json"
+  },
+  "native_development_references": {
+    "v7_cp13b": {
+      "candidate": "CP13B Minimum-Lot Recovery",
+      "receipt": "research/rizan_v7_20261204/V7_CP13B_PAIRED_RECOVERY_TERMINAL_20261205.json",
+      "receipt_commit": "a9a986d8eab997c10465a5e633fff3470e0daf81",
+      "source_sha256": "55d8fe4f00fd569d2969c4f8af09c011e08c0a3d9e5890b9bf87070419615220",
+      "initial_usd": 100,
+      "cutoff_utc": "2026-11-13T03:00:00Z",
+      "evidence": "Paired continuous native modeled replay",
+      "qualification": "High normal-cost growth and traceable minimum-lot recovery. Sampled Monte Carlo fails in both runs, with a material terminal regression at 2x costs. Original handoff, historic strategy-family selection and unresolved broker capacity constrain promotion.",
+      "costs": [
+        {
+          "cost": 1,
+          "balance_usd": 24070799.148540396,
+          "floating_dd_pct": 43.00093002825326,
+          "sampled_mc_p95_pct": 63.41930167016629,
+          "margin_pct": 40.57810531690229,
+          "baskets": 2555,
+          "baskets_per_calendar_month": 14.273743016759777,
+          "native_receipt_sha256": "a5a96548bc845c58bf4c214dc63e4f2f10b7632eaba2b9ad1f6c508dd8e9dbe0"
+        },
+        {
+          "cost": 2,
+          "balance_usd": 30182.84716296078,
+          "floating_dd_pct": 43.38908214268367,
+          "sampled_mc_p95_pct": 66.81769960606363,
+          "margin_pct": 41.673355214304806,
+          "baskets": 2155,
+          "baskets_per_calendar_month": 12.039106145251397,
+          "native_receipt_sha256": "8fcd69b8d23917e8ab63342d98e3f6143240340944824a58d6383fc16d2203f1"
+        }
+      ]
+    },
+    "v7_cp17b": {
+      "candidate": "CP17B SOURCE15 Adaptive",
+      "receipt": "research/rizan_v7_20261204/V7_CP17_SOURCE15_ADAPTIVE_RISK_TERMINAL_20261205.json",
+      "receipt_commit": "a9a986d8eab997c10465a5e633fff3470e0daf81",
+      "source_sha256": "76c4caa9457825461446683145e91eba7f7f2b59a03fe1daee9b0e9a5b6517d6",
+      "initial_usd": 100,
+      "cutoff_utc": "2026-11-13T03:00:00Z",
+      "evidence": "Paired continuous native modeled replay",
+      "qualification": "Both historical modeled costs pass sampled and supplementary daily Monte Carlo. Original handoff and historic strategy-family selection remain, full independent prospective validation and broker capacity are outstanding. Both runs miss 15 baskets per calendar month.",
+      "costs": [
+        {
+          "cost": 1,
+          "balance_usd": 4685910.295050044,
+          "floating_dd_pct": 42.245788159343206,
+          "sampled_mc_p95_pct": 52.333121236171586,
+          "margin_pct": 44.634913989583296,
+          "baskets": 1917,
+          "baskets_per_calendar_month": 10.70949720670391,
+          "native_receipt_sha256": "44861c0c5ef1d7286881d881d3654f7e34020ef04b5d10c36c5a3749de8043fb",
+          "supplementary_daily_mc_p95_pct": 53.75560503799076
+        },
+        {
+          "cost": 2,
+          "balance_usd": 1216118.7755587685,
+          "floating_dd_pct": 37.39667925819413,
+          "sampled_mc_p95_pct": 58.712201161494335,
+          "margin_pct": 44.2281039012569,
+          "baskets": 2111,
+          "baskets_per_calendar_month": 11.793296089385475,
+          "native_receipt_sha256": "5de39adc96dc6df8f5ac7b6a25dd115d32b548ff0ee82e31eee34ae05b081373",
+          "supplementary_daily_mc_p95_pct": 59.66571350278972
+        }
+      ]
+    },
+    "v5_cp57": {
+      "candidate": "V5 CP57 SOURCE15",
+      "receipt": "research/rizan_v5_20261202/CP57_MAXIMUM_GROWTH_RECOVERY_COMPLETE_20261204.json",
+      "receipt_commit": "46c0a465414748ca221b7886e19253bac311bfc0",
+      "source_sha256": "905a22eaa58282df9eeabef6c9e426497657508d8d0b71af11598dbbc927b0cc",
+      "initial_usd": 100,
+      "cutoff_utc": "2026-11-13T03:00:00Z",
+      "evidence": "Paired continuous native modeled replay",
+      "qualification": "Original higher normal-cost SOURCE15 control with sampled Monte Carlo passing both costs. Historic admission, independent prospective validation and broker capacity remain open. Both runs miss 15 baskets per calendar month.",
+      "costs": [
+        {
+          "cost": 1,
+          "balance_usd": 4810805.801869881,
+          "floating_dd_pct": 42.657431472397676,
+          "sampled_mc_p95_pct": 54.39558566026423,
+          "margin_pct": 44.216920991177886,
+          "baskets": 1923,
+          "baskets_per_calendar_month": 10.743016759776536,
+          "native_receipt_sha256": "712d2747c8b50ce66a826f9adf93575d5baf6cfedc58c4cd8f63b834e6a1f45c"
+        },
+        {
+          "cost": 2,
+          "balance_usd": 876923.8751946398,
+          "floating_dd_pct": 39.24795137813982,
+          "sampled_mc_p95_pct": 59.44084368636163,
+          "margin_pct": 44.09966527418826,
+          "baskets": 1956,
+          "baskets_per_calendar_month": 10.927374301675977,
+          "native_receipt_sha256": "aef1fce28030635f15381796ae27cf4e4905bcddd9cc78fa6cc67b641093efdd"
+        }
+      ]
+    },
+    "unified_evidence": {
+      "risk_annotation_and_intake_trial": "V9_CP56_SOURCE15_DONOR_TERMINAL.json",
+      "minimum_lot_recovery_trial": "CP42_TERMINAL.json",
+      "priority": "Reuse the original economic contracts, native basket lifecycle and recovery as development foundations. A partial component transplant does not establish financial parity with the original wallet."
+    }
   }
 }

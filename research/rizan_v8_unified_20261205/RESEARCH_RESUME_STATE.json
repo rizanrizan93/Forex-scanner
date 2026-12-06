@@ -195,7 +195,7 @@
       "audit": "V9_CP70_XAU_NEWS_PREANNOUNCEMENT_AUDIT.json"
     }
   },
-  "previous_verified_remote_checkpoint": "87c121fec1670ab0a663fc0fe476c6b663cb37cd",
+  "previous_verified_remote_checkpoint": "a9a986d8eab997c10465a5e633fff3470e0daf81",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -243,5 +243,14 @@
     "cp71_residual_terminal": "V9_CP71_XAU_EUR_RESIDUAL_TERMINAL.json",
     "cp72_vintage_confirmation_terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json"
   },
-  "target_status": "INCOMPLETE"
+  "target_status": "INCOMPLETE",
+  "original_native_development_references": {
+    "registry": "LATEST_CHAMPION.json",
+    "keys": [
+      "v7_cp13b",
+      "v7_cp17b",
+      "v5_cp57"
+    ],
+    "scope": "Original continuous paired native modeled wallets, with explicit promotion limitations distinct from the unified branch."
+  }
 }
