@@ -1,43 +1,49 @@
 {
   "queue": [
     {
-      "candidate": "Original SMC250 H1 compression donor in continuous wallet",
+      "candidate": "Original native R12 growth recipe and settled-basket guard",
       "status": "NATIVE_EXECUTION",
-      "dependency": "V9_CP60_SMC250_DONOR_PREREG.json",
+      "dependency": "V9_CP61_R12_COMPOUNDING_PREREG.json",
       "order": 1
+    },
+    {
+      "candidate": "Original SMC250 H1 compression donor in continuous wallet",
+      "status": "PAIRED_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP60_SMC250_DONOR_TERMINAL.json",
+      "order": 2
     },
     {
       "candidate": "Restore continuous V4 XAU swing source alpha and audit the double admission decision",
       "status": "PAIRED_TERMINAL_NO_PROMOTION",
       "dependency": "V9_CP59_V4_SWING_RECOVERY_TERMINAL.json",
-      "order": 2
+      "order": 3
     },
     {
-      "order": 3,
+      "order": 4,
       "candidate": "Recover the archived XAU direction filter with point-in-time observations and known scheduled news",
       "status": "BLOCKED_ON_VINTAGE_INPUTS",
       "dependency": "CP33B provenance report reproduces flags from revised lagged histories. Timestamped as-of yield vintages and calendar publication/revision records are needed for prospective admission. Direct vintage retrieval and the search of connected Drive files did not produce the required data."
     },
     {
-      "order": 4,
+      "order": 5,
       "candidate": "Native XAU portfolio contribution and evidence-qualified participation",
       "status": "PAIRED_TERMINAL_NO_PROMOTION",
       "dependency": "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json"
     },
     {
-      "order": 5,
+      "order": 6,
       "candidate": "CP47 doubled modeled spreads and market-path ensemble",
       "status": "PARTIAL_SEEDED_PATHS_AND_WIDER_STRESS_FAIL",
       "dependency": "Retain four CP51 paths and prioritize a candidate that clears all quote stress gates before completing preregistered 200 seed pairs."
     },
     {
-      "order": 6,
+      "order": 7,
       "candidate": "Independent prospective and demonstrated broker capacity",
       "status": "BLOCKED_ON_INPUTS_AND_CANDIDATE",
       "dependency": "An independent market holdout and verified FP Markets execution and capacity records."
     },
     {
-      "order": 7,
+      "order": 8,
       "candidate": "CP48 regenerated SOURCE15 native prefix and future perturbation",
       "status": "PASS_MODELED_CAUSAL_DIAGNOSTIC",
       "dependency": "CP48 receipt verifies regenerated raw signals and native financial prefixes."
@@ -60,6 +66,7 @@
     "V9 CP56 exact CP17B sizing transplant or indiscriminately widening native XAU intake in the V8 wallet",
     "V9 CP57 recovered 10512 archived variant selection without a new source-alpha hypothesis",
     "V9 CP58 native XAU removal or identical fixed paired-evidence admission thresholds",
-    "V9 CP59 relaxing only the source calendar and secondary regime gate on the 3 original XAU V4 swing families."
+    "V9 CP59 relaxing only the source calendar and secondary regime gate on the 3 original XAU V4 swing families.",
+    "V9 CP60 inserting the 531-signal SMC250 bootstrap with unchanged selector and competing positions."
   ]
 }

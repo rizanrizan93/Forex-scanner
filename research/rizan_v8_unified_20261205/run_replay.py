@@ -21,7 +21,7 @@ SIGNALS = {
     "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207",
 }
 V4_SWING_ARMS = ("v9-v4-swing-calendar-free", "v9-v4-swing-original-router")
-ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "r8-qualified-rank", "rank-minlot-recovery", "rank-defensive-edge", "rank-xau-native-recovery", "rank-joint-budget", "rank-occupancy", "rank-cp51-compound", "rank-occupancy-only", "rank-pooled-regime", "rank-xau-downside-guard", "rank-v4-contract", "rank-v4-contract-risk", "rank-xau-intermarket", "rank-friction-aware", "v9-headroom", "v9-governor", "v9-unified-budget", "v9-evidence-recovery", "v9-fast-recovery", "v9-cp17b-donor", "v9-cp17b-native", "v9-10512-causal", "v9-xau-off-control", "v9-xau-qualified", "legacy") + V4_SWING_ARMS + ("v9-smc250",)
+ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "r8-qualified-rank", "rank-minlot-recovery", "rank-defensive-edge", "rank-xau-native-recovery", "rank-joint-budget", "rank-occupancy", "rank-cp51-compound", "rank-occupancy-only", "rank-pooled-regime", "rank-xau-downside-guard", "rank-v4-contract", "rank-v4-contract-risk", "rank-xau-intermarket", "rank-friction-aware", "v9-headroom", "v9-governor", "v9-unified-budget", "v9-evidence-recovery", "v9-fast-recovery", "v9-cp17b-donor", "v9-cp17b-native", "v9-10512-causal", "v9-xau-off-control", "v9-xau-qualified", "legacy") + V4_SWING_ARMS + ("v9-smc250", "v9-r12-growth")
 
 
 def digest(path):
@@ -77,6 +77,9 @@ def run(args):
         fields = ("Sl","Tp","Hold","Risk") if args.arm == "rank-v4-contract-risk" else ("Sl","Tp","Hold")
         for row in modules:
             row.update({field:source[row["Id"]][field] for field in fields})
+    if args.arm == "v9-r12-growth":
+        recipe = json.loads((HERE/"V9_CP61_R12_GROWTH_RECIPE.json").read_text())
+        profile[0].update(recipe["parameters"], EarlyRiskLimit=1e100)
     archived = None
     if args.archived_geometry:
         archived = json.loads((args.archived_geometry/"manifest.json").read_text())
@@ -185,7 +188,7 @@ def run(args):
     )
     if args.arm != "legacy":
         env["RESEARCH_V8_UNIFIED"] = args.arm
-    if args.arm in V4_SWING_ARMS:
+    if args.arm in (*V4_SWING_ARMS, "v9-r12-growth"):
         env["RESEARCH_ROUTER_AUDIT_DIR"] = str(args.output / "router-audit")
     if args.wider_spread:
         env["RESEARCH_V8_SPREAD_X2"] = "1"

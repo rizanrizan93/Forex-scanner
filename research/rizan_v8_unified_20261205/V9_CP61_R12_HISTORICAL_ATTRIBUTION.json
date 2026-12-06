@@ -1,0 +1,116 @@
+{
+  "scope": "Archived normal-cost model with historical handoff and recorded limit breaches",
+  "source_commit": "c2471333ded56e00007ae3ac83624a82cb77afe8",
+  "path": "research/r1_r66_native_recovery_20261129/smc250_r12_cost1_verified.json.gz",
+  "archive_sha256": "d32217e1b61e26760ade79c69655bc22a359ca8cb383e078d2b21df0e84fb270",
+  "handoff_balance": 251.4085000000378,
+  "handoff_at": "2017-12-29T18:00:00Z",
+  "ending_balance": 1134326932.9466522,
+  "max_margin_pct": 53.18479007540656,
+  "baskets_per_month": 6.692737430167598,
+  "xau_native_pnl_fraction": 0.9721786970710079,
+  "annual": [
+    {
+      "year": 2012,
+      "ending_balance": 114.43400000000366,
+      "baskets": 18
+    },
+    {
+      "year": 2013,
+      "ending_balance": 135.85750000000627,
+      "baskets": 10
+    },
+    {
+      "year": 2014,
+      "ending_balance": 129.03500000001134,
+      "baskets": 23
+    },
+    {
+      "year": 2015,
+      "ending_balance": 183.0955000000164,
+      "baskets": 28
+    },
+    {
+      "year": 2016,
+      "ending_balance": 181.6640000000226,
+      "baskets": 25
+    },
+    {
+      "year": 2017,
+      "ending_balance": 251.4085000000378,
+      "baskets": 37
+    },
+    {
+      "year": 2018,
+      "ending_balance": 227.79300000002053,
+      "baskets": 10
+    },
+    {
+      "year": 2019,
+      "ending_balance": 5990.464181549088,
+      "baskets": 108
+    },
+    {
+      "year": 2020,
+      "ending_balance": 58934.83958933271,
+      "baskets": 150
+    },
+    {
+      "year": 2021,
+      "ending_balance": 160289.59941273523,
+      "baskets": 141
+    },
+    {
+      "year": 2022,
+      "ending_balance": 1357477.824863704,
+      "baskets": 126
+    },
+    {
+      "year": 2023,
+      "ending_balance": 9550810.557795404,
+      "baskets": 113
+    },
+    {
+      "year": 2024,
+      "ending_balance": 69756020.22906704,
+      "baskets": 160
+    },
+    {
+      "year": 2025,
+      "ending_balance": 356430256.6160938,
+      "baskets": 146
+    },
+    {
+      "year": 2026,
+      "ending_balance": 1134326932.9466522,
+      "baskets": 103
+    }
+  ],
+  "by_symbol_and_origin": {
+    "BTCUSD/BTC_H4_BREAK40_ALL": {
+      "baskets": 87,
+      "net_pnl_usd": 8932613.963715091,
+      "virtual_children": 372
+    },
+    "BTCUSD/INCUMBENT": {
+      "baskets": 83,
+      "net_pnl_usd": 10196126.726393983,
+      "virtual_children": 583
+    },
+    "EURUSD/GUARD47": {
+      "baskets": 277,
+      "net_pnl_usd": 12429558.341253188,
+      "virtual_children": 49263270
+    },
+    "XAUUSD/GUARD47": {
+      "baskets": 610,
+      "net_pnl_usd": 1102768382.5067592,
+      "virtual_children": 194531010
+    },
+    "XAUUSD/SEED": {
+      "baskets": 141,
+      "net_pnl_usd": 151.4085000000384,
+      "virtual_children": 141
+    }
+  }
+}

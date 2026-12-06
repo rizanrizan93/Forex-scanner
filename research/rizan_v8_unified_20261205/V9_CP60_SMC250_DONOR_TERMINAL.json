@@ -1,0 +1,161 @@
+{
+  "status": "PAIRED_TERMINAL_NO_PROMOTION",
+  "control": "rank-xau-downside-guard",
+  "prereg": "V9_CP60_SMC250_DONOR_PREREG.json",
+  "rows": [
+    {
+      "arm": "v9-smc250",
+      "cost": 1,
+      "receipt": "receipts/v9-smc250_B1.json",
+      "ending_balance": 71400.58030290759,
+      "floating_dd_pct": 44.98258077720091,
+      "sampled_equity_worst_p95": 61.199760695097474,
+      "daily_regime_worst_p95": 59.14855802577195,
+      "margin_max_pct": 37.18982571741493,
+      "baskets": 2709,
+      "avg_baskets_per_calendar_month": 15.134078212290502,
+      "pf": 1.2045780055218394,
+      "cash_reconciliation_residual_usd": -2.750311978161335e-09,
+      "raw_receipt_sha256": "3cd2fb21c5fbb28fcc6fb9c816c2c58001b422ccc043c7d48ecb47c6d9880728",
+      "runtime_sha256": "e58162570f47b052bd28e3fd350739a6759c9173b4cc7523bafaf0e4cf3155a3",
+      "profile_sha256": "ca4d1f979afcabc510ac4fc1715509525a7984e9c38e9a3399837a18639d885f",
+      "target_gap_usd": 9999928599.419697,
+      "end_2018": 71412.45060524282,
+      "native_last_order_exit": "2026-11-09T07:00:40Z",
+      "numeric_risk_pass": false,
+      "frequency_pass": true,
+      "growth_vs_cp49_pct": -28.872903720436803,
+      "source_attribution": {
+        "realized_fills": {
+          "SMC250_XAU_H1_COMPRESSION": {
+            "first_fill_utc": "2012-07-03T07:00:02Z",
+            "baskets": 112,
+            "orders": 112,
+            "net_pnl_usd": 918.5155000009191,
+            "early_net_pnl_usd": 918.5155000009191,
+            "notional_usd": 7764299.543
+          }
+        }
+      },
+      "matched_vs_cp49": {
+        "common_in_control": {
+          "events": 2537,
+          "orders": 2935,
+          "pnl_usd": 87631.64793537039,
+          "cumulative_entry_notional_usd": 554692231.2201357,
+          "pnl_divided_by_entry_notional": 0.00015798246848096347
+        },
+        "common_in_challenger": {
+          "events": 2537,
+          "orders": 2941,
+          "pnl_usd": 70672.24001079875,
+          "cumulative_entry_notional_usd": 355450147.8263221,
+          "pnl_divided_by_entry_notional": 0.00019882461842533878
+        },
+        "control_only": {
+          "events": 270,
+          "orders": 376,
+          "pnl_usd": 12652.852540042935,
+          "cumulative_entry_notional_usd": 11242678.642526198,
+          "pnl_divided_by_entry_notional": 0.0011254304194182566
+        },
+        "challenger_only": {
+          "events": 172,
+          "orders": 190,
+          "pnl_usd": 628.3402921060888,
+          "cumulative_entry_notional_usd": 9972190.136157895,
+          "pnl_divided_by_entry_notional": 6.300925709667395e-05
+        },
+        "common_events_with_different_volume": 1792,
+        "control_only_overlapping_new_held_symbol": {
+          "events": 26,
+          "orders": 30,
+          "pnl_usd": 5562.727500000245,
+          "cumulative_entry_notional_usd": 1836038.3730000001,
+          "pnl_divided_by_entry_notional": 0.003029744683882075
+        },
+        "matched_size_and_geometry_delta_usd": -16959.407924571642,
+        "changed_event_net_delta_usd": -12024.512247936847
+      },
+      "wider_spread": false
+    },
+    {
+      "arm": "v9-smc250",
+      "cost": 2,
+      "receipt": "receipts/v9-smc250_B2.json",
+      "ending_balance": 11699.898145114686,
+      "floating_dd_pct": 44.89751572943934,
+      "sampled_equity_worst_p95": 61.058852788769414,
+      "daily_regime_worst_p95": 60.500469865767506,
+      "margin_max_pct": 31.424520830679803,
+      "baskets": 1877,
+      "avg_baskets_per_calendar_month": 10.486033519553073,
+      "pf": 1.1938510789478767,
+      "cash_reconciliation_residual_usd": -2.9103830456733704e-10,
+      "raw_receipt_sha256": "10e99b31988cc07a334479cfd4e5f909bf168b6f0001ebf9025e2bef21ba9dfd",
+      "runtime_sha256": "e58162570f47b052bd28e3fd350739a6759c9173b4cc7523bafaf0e4cf3155a3",
+      "profile_sha256": "ca4d1f979afcabc510ac4fc1715509525a7984e9c38e9a3399837a18639d885f",
+      "target_gap_usd": 9999988300.101854,
+      "end_2018": 11708.645447376328,
+      "native_last_order_exit": "2026-07-22T07:30:33Z",
+      "numeric_risk_pass": false,
+      "frequency_pass": false,
+      "growth_vs_cp49_pct": -50.80889952518597,
+      "source_attribution": {
+        "realized_fills": {
+          "SMC250_XAU_H1_COMPRESSION": {
+            "first_fill_utc": "2012-07-03T07:00:02Z",
+            "baskets": 101,
+            "orders": 101,
+            "net_pnl_usd": -24.7999999997323,
+            "early_net_pnl_usd": -24.7999999997323,
+            "notional_usd": 1301994.406
+          }
+        }
+      },
+      "matched_vs_cp49": {
+        "common_in_control": {
+          "events": 1757,
+          "orders": 2036,
+          "pnl_usd": 23094.363048930405,
+          "cumulative_entry_notional_usd": 110293566.55607277,
+          "pnl_divided_by_entry_notional": 0.00020938993787266214
+        },
+        "common_in_challenger": {
+          "events": 1757,
+          "orders": 2007,
+          "pnl_usd": 11642.655645114099,
+          "cumulative_entry_notional_usd": 56730538.71210798,
+          "pnl_divided_by_entry_notional": 0.000205227306304941
+        },
+        "control_only": {
+          "events": 141,
+          "orders": 149,
+          "pnl_usd": 590.2200000002564,
+          "cumulative_entry_notional_usd": 1389849.19,
+          "pnl_divided_by_entry_notional": 0.0004246647796371752
+        },
+        "challenger_only": {
+          "events": 120,
+          "orders": 127,
+          "pnl_usd": -42.757499999702716,
+          "cumulative_entry_notional_usd": 1611698.4359999998,
+          "pnl_divided_by_entry_notional": -2.652946670707244e-05
+        },
+        "common_events_with_different_volume": 1297,
+        "control_only_overlapping_new_held_symbol": {
+          "events": 12,
+          "orders": 15,
+          "pnl_usd": 1246.9665000000787,
+          "cumulative_entry_notional_usd": 348959.971,
+          "pnl_divided_by_entry_notional": 0.0035733797673890757
+        },
+        "matched_size_and_geometry_delta_usd": -11451.707403816306,
+        "changed_event_net_delta_usd": -632.9774999999592
+      },
+      "wider_spread": false
+    }
+  ],
+  "source_checkpoint": "371b251470b04e00c4e3a0ffc81013bd4edb85b8",
+  "decision": "The exact compression donor was active, produced positive direct normal P&L and negative direct doubled-cost P&L, and lowered both total wallet balances. Its historical aggregate result was chiefly native XAU compounding, as the original ledger attribution shows."
+}

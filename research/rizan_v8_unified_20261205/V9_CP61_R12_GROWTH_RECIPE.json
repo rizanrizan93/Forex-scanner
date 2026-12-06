@@ -1,0 +1,16 @@
+{
+  "source": "c2471333ded56e00007ae3ac83624a82cb77afe8",
+  "path": "research/r1_r66_native_recovery_20261129/native_runs/core2012/smc_hybrid_b1/profiles.json",
+  "original_profile_sha256": "90aab98b71430a353aae69c75fb978dbb66dc295acc0cd6c42afad9794f1e8c2",
+  "parameters": {
+    "GrowthRisk": 12,
+    "XauRisk": 1.25,
+    "EurRisk": 0.65,
+    "BtcBatchOrders": 16,
+    "BtcBatchRisk": 0.015,
+    "EarlyRiskMask": 7,
+    "EarlyRiskLook": 6,
+    "EarlyRiskThreshold": 0.5,
+    "EarlyRiskFactor": 0.6
+  }
+}

@@ -432,9 +432,16 @@
     "terminal": "V9_CP59_V4_SWING_RECOVERY_TERMINAL.json"
   },
   "v9_smc250_donor": {
-    "status": "CANDIDATE_NATIVE_RESEARCH",
+    "status": "PAIRED_TERMINAL_NO_PROMOTION",
     "prereg": "V9_CP60_SMC250_DONOR_PREREG.json",
     "manifest": "V9_CP60_SMC250_DONOR_MANIFEST.json",
-    "strategy": "Original XAU H1 compression_break32 with H1 trend agreement, exact original raw tape and distinct bracket geometry."
+    "strategy": "Original XAU H1 compression_break32 with H1 trend agreement, exact original raw tape and distinct bracket geometry.",
+    "terminal": "V9_CP60_SMC250_DONOR_TERMINAL.json"
+  },
+  "v9_r12_native_growth": {
+    "status": "CANDIDATE_NATIVE_RESEARCH",
+    "prereg": "V9_CP61_R12_COMPOUNDING_PREREG.json",
+    "historical_attribution": "V9_CP61_R12_HISTORICAL_ATTRIBUTION.json",
+    "source_recipe": "V9_CP61_R12_GROWTH_RECIPE.json"
   }
 }

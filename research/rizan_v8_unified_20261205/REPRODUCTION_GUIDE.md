@@ -141,3 +141,7 @@ Build from this checkpoint using the ordinary CP56 overlay. Run `v9-v4-swing-cal
 Run `prepare_v9_smc250.py --inputs <canonical> --source15 <verified SOURCE15> --output <new directory>`. It extracts the original aggregation and generator from the pinned donor commit. The raw tape must match the frozen 531-row SHA-256 and the 271-row physical 2019 prefix. Run `v9-smc250 --smc250-tape <generated directory>` with both costs. The dedicated donor keeps its own original daily attempt limit and uses shared CP49 capacity, original SOURCE15 modules, ranked admission, and no historical $250 handoff rule.
 
 Run `audit_v9_donors.py CP59 --runs <canonical runs> --prefix <physical prefix run> --output <receipt>` against the audited native receipts to reconcile V4 routing, fills and the financial prefix. Run the same audit with `CP60` and the SMC250 pair to attribute donor fills.
+
+## V9 CP61 original R12 native growth settings
+
+Run `audit_v9_donors.py R12_HISTORY --output <attribution>` to verify and attribute the pinned original SMC250/R12 ledger. Run `v9-r12-growth` with the CP61 build and both costs against the same canonical/source15 inputs. Verify the independent `--early-risk-selftest` and `--unified-selftest` before replay. After auditable terminal receipts are generated, use `audit_v9_donors.py CP61 --runs <canonical runs> --output <terminal>` to compare with the calendar-free CP59 control and the existing CP49 paired benchmark.

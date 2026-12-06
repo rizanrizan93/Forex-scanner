@@ -1133,6 +1133,28 @@
       "raw_receipt_sha256": "ecf1557aa22e83a769fa52f8082ac049f8ecf62d782890569573ded9021893d2",
       "runtime_sha256": "8618db8aaeceaa80aed57ef9e719c818cba97fb4c40b88f1039b066b5df28f31",
       "profile_sha256": "38b133052b40ba3af856a9f45019ab6cdc26800c9c70cf82101436a92ab0943f"
+    },
+    {
+      "arm": "v9-smc250",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-smc250_B1.json",
+      "end_usd": 71400.58030290759,
+      "wider_spread": false,
+      "raw_receipt_sha256": "3cd2fb21c5fbb28fcc6fb9c816c2c58001b422ccc043c7d48ecb47c6d9880728",
+      "runtime_sha256": "e58162570f47b052bd28e3fd350739a6759c9173b4cc7523bafaf0e4cf3155a3",
+      "profile_sha256": "ca4d1f979afcabc510ac4fc1715509525a7984e9c38e9a3399837a18639d885f"
+    },
+    {
+      "arm": "v9-smc250",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-smc250_B2.json",
+      "end_usd": 11699.898145114686,
+      "wider_spread": false,
+      "raw_receipt_sha256": "10e99b31988cc07a334479cfd4e5f909bf168b6f0001ebf9025e2bef21ba9dfd",
+      "runtime_sha256": "e58162570f47b052bd28e3fd350739a6759c9173b4cc7523bafaf0e4cf3155a3",
+      "profile_sha256": "ca4d1f979afcabc510ac4fc1715509525a7984e9c38e9a3399837a18639d885f"
     }
   ],
   "failed_attempts": [
@@ -1237,11 +1259,20 @@
       "terminal": "V9_CP59_V4_SWING_RECOVERY_TERMINAL.json"
     },
     "smc250_donor": {
-      "status": "NATIVE_EXECUTION",
+      "status": "PAIRED_TERMINAL_NO_PROMOTION",
       "prereg": "V9_CP60_SMC250_DONOR_PREREG.json",
       "manifest": "V9_CP60_SMC250_DONOR_MANIFEST.json",
       "runtime_sha256": "e58162570f47b052bd28e3fd350739a6759c9173b4cc7523bafaf0e4cf3155a3",
-      "selftest_passed": 30
+      "selftest_passed": 30,
+      "terminal": "V9_CP60_SMC250_DONOR_TERMINAL.json"
+    },
+    "r12_native_growth": {
+      "prereg": "V9_CP61_R12_COMPOUNDING_PREREG.json",
+      "status": "NATIVE_EXECUTION",
+      "historical_attribution": "V9_CP61_R12_HISTORICAL_ATTRIBUTION.json",
+      "runtime_sha256": "0fe474a95e405597cc96729b913c88b73f74fc6d2f14b91c32228ee517a7fc56",
+      "early_risk_selftest_pass": true,
+      "unified_selftest_pass": 30
     }
   }
 }

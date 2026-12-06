@@ -2,10 +2,13 @@
 import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+import gzip
+import hashlib
 import json
 import math
 from pathlib import Path
 import re
+import subprocess
 
 from audit_edge_recovery import START, digest
 from audit_v9_growth import compare
@@ -15,6 +18,7 @@ from validate_native import load, prefix_equal
 
 HERE = Path(__file__).resolve().parent
 BASE = "rank-xau-downside-guard"
+R12_BASE = "v9-v4-swing-calendar-free"
 PREFIX = datetime(2021, 1, 1, tzinfo=timezone.utc)
 FINANCIAL_PREFIX = datetime(2020, 12, 30, tzinfo=timezone.utc)
 
@@ -115,22 +119,70 @@ def prefix_report(full, prefix):
             "regenerated_source15":md["regenerated_source15"]}
 
 
+def historical_r12():
+    pin = "c2471333ded56e00007ae3ac83624a82cb77afe8"
+    file = "research/r1_r66_native_recovery_20261129/smc250_r12_cost1_verified.json.gz"
+    blob = subprocess.check_output(["git","-C",str(HERE),"show",f"{pin}:{file}"])
+    sha = hashlib.sha256(blob).hexdigest()
+    if sha != "d32217e1b61e26760ade79c69655bc22a359ca8cb383e078d2b21df0e84fb270":
+        raise ValueError("Historical SMC250/R12 evidence hash mismatch")
+    data = json.loads(gzip.decompress(blob))
+    grouped = defaultdict(list)
+    for item in data["ledger"]:
+        grouped[f'{item["Symbol"]}/{item["Origin"]}'].append(item)
+    contribution = {name: {"baskets":len(rows), "net_pnl_usd":math.fsum(r["Pnl"] for r in rows),
+                           "virtual_children":sum(r["AcceptedChildren"] for r in rows)}
+                    for name,rows in sorted(grouped.items())}
+    summary = data["summary"]
+    if abs(math.fsum(v["net_pnl_usd"] for v in contribution.values()) - summary["TradingPnl"]) > .001:
+        raise ValueError("Historical ledger reconciliation failed")
+    return {"scope":"Archived normal-cost model with historical handoff and recorded limit breaches",
+            "source_commit":pin,"path":file,"archive_sha256":sha,
+            "handoff_balance":data["seed_audit"]["GraduationBalance"],
+            "handoff_at":data["seed_audit"]["GraduatedUtc"],
+            "ending_balance":summary["EndingBalance"],"max_margin_pct":summary["MaxObservedMarginPct"],
+            "baskets_per_month":data["monthly_mean"],
+            "xau_native_pnl_fraction":contribution["XAUUSD/GUARD47"]["net_pnl_usd"]/summary["TradingPnl"],
+            "annual":[{"year":r["Year"],"ending_balance":r["End"],"baskets":r["Baskets"]} for r in data["annual"]],
+            "by_symbol_and_origin":contribution}
+
+
 def write_terminal(args):
+    if args.batch == "R12_HISTORY":
+        result = historical_r12()
+    else:
+        result = native_terminal(args)
+    args.output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+
+
+def native_terminal(args):
+    arms, prereg = {
+       "CP59": (V4_SWING_ARMS,"V9_CP59_V4_SWING_RECOVERY_PREREG.json"),
+       "CP60": (("v9-smc250",),"V9_CP60_SMC250_DONOR_PREREG.json"),
+       "CP61": (("v9-r12-growth",),"V9_CP61_R12_COMPOUNDING_PREREG.json")
+    }[args.batch]
     base_by_cost = {cost:terminal(args.runs,BASE,cost)[1] for cost in (1,2)}
-    arms = V4_SWING_ARMS if args.batch == "CP59" else ("v9-smc250",)
-    prereg = "V9_CP59_V4_SWING_RECOVERY_PREREG.json" if args.batch == "CP59" else "V9_CP60_SMC250_DONOR_PREREG.json"
     rows = [row(args.runs,arm,cost,base_by_cost[cost]) for arm in arms for cost in (1,2)]
-    result = {"status":"PAIRED_NATIVE_TERMINAL", "control":BASE,"prereg":prereg,"rows":rows}
+    result = {"status":"PAIRED_NATIVE_TERMINAL","control":BASE,"prereg":prereg,"rows":rows}
+    if args.batch == "CP61":
+        result["causal_calendar_free_control"] = R12_BASE
+        for item in rows:
+            cost = item["cost"]
+            control = terminal(args.runs,R12_BASE,cost)[2]["ending_balance"]
+            item["growth_vs_calendar_free_pct"] = 100*(item["ending_balance"]/control - 1)
     if args.prefix:
         full = args.runs/"v9-v4-swing-original-router-B1"
         result["physical_prefix"] = prefix_report(full, args.prefix)
-    args.output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+    return result
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("batch", choices=("CP59","CP60"))
-    p.add_argument("--runs", type=Path, required=True)
+    p.add_argument("batch", choices=("CP59","CP60","CP61","R12_HISTORY"))
+    p.add_argument("--runs", type=Path)
     p.add_argument("--prefix", type=Path)
     p.add_argument("--output", type=Path, required=True)
-    write_terminal(p.parse_args())
+    args = p.parse_args()
+    if args.batch != "R12_HISTORY" and args.runs is None:
+        p.error("--runs is required for native audits")
+    write_terminal(args)
