@@ -420,7 +420,7 @@
     "terminal": "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json"
   },
   "v9_v4_swing_source_recovery": {
-    "status": "CANDIDATE_NATIVE_RESEARCH",
+    "status": "PAIRED_TERMINAL_NO_PROMOTION",
     "prereg": "V9_CP59_V4_SWING_RECOVERY_PREREG.json",
     "families": [
       "XAU_H2_COMPRESS32",
@@ -428,6 +428,13 @@
       "XAU_H4_TREND24_D1"
     ],
     "source": "CP56-pinned V4 ResearchXau.cs, ResearchShadowRouter.cs and native EntryFamilies.cs contracts.",
-    "scope": "Single wallet with continuous opportunity generation and both native risk authorities inherited from CP49."
+    "scope": "Single wallet with continuous opportunity generation and both native risk authorities inherited from CP49.",
+    "terminal": "V9_CP59_V4_SWING_RECOVERY_TERMINAL.json"
+  },
+  "v9_smc250_donor": {
+    "status": "CANDIDATE_NATIVE_RESEARCH",
+    "prereg": "V9_CP60_SMC250_DONOR_PREREG.json",
+    "manifest": "V9_CP60_SMC250_DONOR_MANIFEST.json",
+    "strategy": "Original XAU H1 compression_break32 with H1 trend agreement, exact original raw tape and distinct bracket geometry."
   }
 }

@@ -135,3 +135,9 @@ The private `RIZAN_V9_CP55_CP58_NATIVE_RECEIPTS.zip` contains the twenty native 
 ## V9 CP59 original V4 swing source recovery
 
 Build from this checkpoint using the ordinary CP56 overlay. Run `v9-v4-swing-calendar-free` and `v9-v4-swing-original-router` at costs 1 and 2. Their XAU routing receipts are under each run's `router-audit/xau_router.json`. Their financially prepared baskets are tagged via the tick-to-origin map in the unified receipt. The canonical minute data, CP49 limits and ranked competition are identical. Use a separate output parent and `--variant prefix --regenerate-source15` on the original-router arm for the physical source and native prefix diagnostic.
+
+## V9 CP60 original SMC250 compression donor
+
+Run `prepare_v9_smc250.py --inputs <canonical> --source15 <verified SOURCE15> --output <new directory>`. It extracts the original aggregation and generator from the pinned donor commit. The raw tape must match the frozen 531-row SHA-256 and the 271-row physical 2019 prefix. Run `v9-smc250 --smc250-tape <generated directory>` with both costs. The dedicated donor keeps its own original daily attempt limit and uses shared CP49 capacity, original SOURCE15 modules, ranked admission, and no historical $250 handoff rule.
+
+Run `audit_v9_donors.py CP59 --runs <canonical runs> --prefix <physical prefix run> --output <receipt>` against the audited native receipts to reconcile V4 routing, fills and the financial prefix. Run the same audit with `CP60` and the SMC250 pair to attribute donor fills.

@@ -21,7 +21,7 @@ SIGNALS = {
     "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207",
 }
 V4_SWING_ARMS = ("v9-v4-swing-calendar-free", "v9-v4-swing-original-router")
-ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "r8-qualified-rank", "rank-minlot-recovery", "rank-defensive-edge", "rank-xau-native-recovery", "rank-joint-budget", "rank-occupancy", "rank-cp51-compound", "rank-occupancy-only", "rank-pooled-regime", "rank-xau-downside-guard", "rank-v4-contract", "rank-v4-contract-risk", "rank-xau-intermarket", "rank-friction-aware", "v9-headroom", "v9-governor", "v9-unified-budget", "v9-evidence-recovery", "v9-fast-recovery", "v9-cp17b-donor", "v9-cp17b-native", "v9-10512-causal", "v9-xau-off-control", "v9-xau-qualified", "legacy") + V4_SWING_ARMS
+ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "r8-qualified-rank", "rank-minlot-recovery", "rank-defensive-edge", "rank-xau-native-recovery", "rank-joint-budget", "rank-occupancy", "rank-cp51-compound", "rank-occupancy-only", "rank-pooled-regime", "rank-xau-downside-guard", "rank-v4-contract", "rank-v4-contract-risk", "rank-xau-intermarket", "rank-friction-aware", "v9-headroom", "v9-governor", "v9-unified-budget", "v9-evidence-recovery", "v9-fast-recovery", "v9-cp17b-donor", "v9-cp17b-native", "v9-10512-causal", "v9-xau-off-control", "v9-xau-qualified", "legacy") + V4_SWING_ARMS + ("v9-smc250",)
 
 
 def digest(path):
@@ -108,6 +108,18 @@ def run(args):
                 not manifest["prefix_exact"] or r8.stat().st_size % 40):
             raise ValueError("Expected the verified, causal R8 tape")
         profile[0]["Seed"]["Modules"].append({"Id": 17, "Sl": 2, "Tp": 3, "Hold": 3, "Risk": 3})
+    smc250 = None
+    if args.smc250_tape:
+        manifest = json.loads((args.smc250_tape / "manifest.json").read_text())
+        smc250 = args.smc250_tape / "v9_smc250_xau.bin"
+        if (manifest["canonical_xau_sha256"] != CANONICAL["xau_2012_2026.csv"]
+                or manifest["source15_xau_sha256"] != SIGNALS["source15_symbol1.bin"]
+                or manifest["raw_sha256"] != "f85d51a3d5a86b0fa731f3d94b28e9f50715c0b9a7863259d2a3afdcc2985a58"
+                or not manifest["physical_prefix_exact"]
+                or manifest["rows"] != 531 or smc250.stat().st_size != 40 * manifest["rows"]
+                or digest(smc250) != manifest["encoded_sha256"]):
+            raise ValueError("Expected the exact V9 SMC250 raw donor")
+        profile[0]["Seed"]["Modules"].append(manifest["contract"])
     if args.variant == "prefix":
         profile[0]["EndYear"] = 2020
     args.output.mkdir(parents=True)
@@ -130,7 +142,7 @@ def run(args):
     for symbol in (0, 1):
         source = source_directory / f"source15_symbol{symbol}.bin"
         target = seed / f"base40057_symbol{symbol}.bin"
-        extra = r8 if symbol == 0 else None
+        extra = r8 if symbol == 0 else smc250
         if args.variant != "prefix" and not extra:
             shutil.copyfile(source, target)
             continue
@@ -194,6 +206,8 @@ def run(args):
         **({"archived_geometry_manifest_sha256": digest(args.archived_geometry/"manifest.json")} if archived else {}),
         **({"cp17b_annotation_manifest_sha256": digest(args.cp17b_tape/"manifest.json")} if cp17b else {}),
         **({"regenerated_source15": regenerated} if regenerated else {}),
+        **({"smc250_tape_sha256": digest(smc250),
+            "augmented_seed_xau_sha256": digest(seed / "base40057_symbol1.bin")} if smc250 else {}),
         **({"r8_tape_sha256": digest(r8),
             "augmented_seed_sha256": digest(seed / "base40057_symbol0.bin")} if r8 else {}),
         "control_variables": {key: value for key, value in env.items() if key.startswith("RESEARCH_")},
@@ -223,11 +237,14 @@ if __name__ == "__main__":
                         help="Regenerate the fixed SOURCE15 signals for a physical prefix or shock.")
     parser.add_argument("--archived-geometry", type=Path, help="Preregistered normalized archive geometry tape")
     parser.add_argument("--cp17b-tape", type=Path, help="Pinned CP17B risk annotation produced by prepare_v9_cp17b.py")
+    parser.add_argument("--smc250-tape", type=Path, help="Verified tape produced by prepare_v9_smc250.py")
     parser.add_argument("--r8-tape", type=Path, help="Directory produced by prepare_r8_sweep.py")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if (args.arm in ("r8-causal-sweep", "r8-qualified-rank")) != bool(args.r8_tape):
         parser.error("--r8-tape is required only for the R8 arms")
+    if (args.arm == "v9-smc250") != bool(args.smc250_tape):
+        parser.error("--smc250-tape is required only by v9-smc250")
     if args.wider_spread and (args.cost != 2 or args.arm == "legacy"):
         parser.error("Wider modeled spread is registered for the unified cost-2 scenario")
     if (args.arm in ("v9-cp17b-donor","v9-cp17b-native")) != bool(args.cp17b_tape):

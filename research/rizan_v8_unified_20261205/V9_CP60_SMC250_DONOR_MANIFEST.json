@@ -1,0 +1,23 @@
+{
+  "source_commit": "c2471333ded56e00007ae3ac83624a82cb77afe8",
+  "source_file_sha256": {
+    "r1_seed_research.py": "4dbef075bfa97c5d969b0c3d329798f2a328302fbba17829e255c15261e945bf",
+    "smc_session_screen.py": "8a656fe4951cf5e4d03ce4fb471b80af601f0e627cedd603d10dc54ff1d48836"
+  },
+  "canonical_xau_sha256": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+  "source15_xau_sha256": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207",
+  "raw_sha256": "f85d51a3d5a86b0fa731f3d94b28e9f50715c0b9a7863259d2a3afdcc2985a58",
+  "raw_historical_exact": true,
+  "rows": 531,
+  "prefix_rows": 271,
+  "physical_prefix_exact": true,
+  "source15_same_time_and_side": 233,
+  "encoded_sha256": "b38f4600d87be50d9b534a6e422321c3b20fc23062eeee2e413de31e6600d084",
+  "contract": {
+    "Id": 18,
+    "Sl": 2,
+    "Tp": 3,
+    "Hold": 3,
+    "Risk": 3
+  }
+}

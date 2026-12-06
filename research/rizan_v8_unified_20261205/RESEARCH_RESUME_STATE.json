@@ -2,7 +2,7 @@
   "status": "INCOMPLETE",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
-  "last_financial_checkpoint": "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json",
+  "last_financial_checkpoint": "V9_CP59_V4_SWING_RECOVERY_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -15,7 +15,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP59_V4_SWING_RECOVERY_PREREG.json",
+    "current_batch": "V9_CP60_SMC250_DONOR_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
     "last_batch_status": "NATIVE_EXECUTION"
@@ -70,7 +70,8 @@
       "V9_CP56": "74a1c6a9302679302ac2f32f73af23d77e574d34b1b61cedb69abf9e037413c8",
       "V9_CP57": "7cfb60296ea125432bdc4ac32daab8786c5981bb72043d60aef8cfcaf7a5932e",
       "V9_CP58": "629d13e4f7eac0f28d27bab20cffaf88b7d3fe3281db920195cbd5ef0885cc1f",
-      "V9_CP59": "8618db8aaeceaa80aed57ef9e719c818cba97fb4c40b88f1039b066b5df28f31"
+      "V9_CP59": "8618db8aaeceaa80aed57ef9e719c818cba97fb4c40b88f1039b066b5df28f31",
+      "V9_CP60": "e58162570f47b052bd28e3fd350739a6759c9173b4cc7523bafaf0e4cf3155a3"
     }
   },
   "cache_manifest": {
@@ -107,7 +108,8 @@
       "includes": "Raw wallet receipts, profiles, exact compiled C# source and runtime, two derived seed tapes, SHA256SUMS.",
       "availability": "Downloadable from the active workspace only. The private retention upload was rejected due to quota. GitHub contains replicateable sources, audited summaries and checksum anchors. No raw market data or raw execution logs published.",
       "expires": "Workspace retention, no fixed expiry supplied"
-    }
+    },
+    "smc250_donor": "V9_CP60_SMC250_DONOR_MANIFEST.json"
   },
   "random_seeds": {
     "sampled_equity": "20261205 + block + 1000 * cost; blocks 12/24/48/96",
@@ -134,7 +136,8 @@
       "CP51_CONTROLLER_PATHS_PARTIAL.json",
       "CP54_ROLLING_SELECTION_DIAGNOSTIC.json",
       "V9_NATIVE_MATCHED_ATTRIBUTION.json",
-      "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json"
+      "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json",
+      "V9_CP59_V4_SWING_RECOVERY_TERMINAL.json"
     ],
     "outstanding": [
       "Independent prospective data and a prospective frozen selection policy. CP54 is a historical rolling diagnostic.",
@@ -153,7 +156,7 @@
       "scope": "Modeled intraminute paths. Wider quote gate already fails on CP49. Retain the partial path manifest and defer the thousands of seconds of extra compute until a growth candidate passes broader stress."
     }
   },
-  "previous_verified_remote_checkpoint": "336111d688b2eeae48568267d15807179a652148",
+  "previous_verified_remote_checkpoint": "42bc5945204f26ba1bf1370ac0e3f7e26f2f419e",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",

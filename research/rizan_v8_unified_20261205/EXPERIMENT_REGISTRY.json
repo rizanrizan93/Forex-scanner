@@ -1089,6 +1089,50 @@
       "raw_receipt_sha256": "1b182fc0918c3972978dadea7654d4ca6951ed9ffdac516708abfad6239c56e0",
       "runtime_sha256": "629d13e4f7eac0f28d27bab20cffaf88b7d3fe3281db920195cbd5ef0885cc1f",
       "profile_sha256": "7b98cd518cb8ca172e1f0829beb5dcaac5e04cc7176eada43f93e67869a67b7c"
+    },
+    {
+      "arm": "v9-v4-swing-calendar-free",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-v4-swing-calendar-free_B1.json",
+      "end_usd": 95399.74963588602,
+      "wider_spread": false,
+      "raw_receipt_sha256": "eff253ac0d26bc99c26004e8f6101fa6098585d64527273de2353a4e1cf2fb20",
+      "runtime_sha256": "8618db8aaeceaa80aed57ef9e719c818cba97fb4c40b88f1039b066b5df28f31",
+      "profile_sha256": "ad49e70ce70e3a801c0b4eecbd6ef9e17c2e9d93d9feab7bfcafa997d867e696"
+    },
+    {
+      "arm": "v9-v4-swing-calendar-free",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-v4-swing-calendar-free_B2.json",
+      "end_usd": 19839.41093533802,
+      "wider_spread": false,
+      "raw_receipt_sha256": "b46af07e895705d2211d8bce88de6cf74f21c12fe7f65015687835aa7fb218a1",
+      "runtime_sha256": "8618db8aaeceaa80aed57ef9e719c818cba97fb4c40b88f1039b066b5df28f31",
+      "profile_sha256": "ad49e70ce70e3a801c0b4eecbd6ef9e17c2e9d93d9feab7bfcafa997d867e696"
+    },
+    {
+      "arm": "v9-v4-swing-original-router",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-v4-swing-original-router_B1.json",
+      "end_usd": 74239.8031702644,
+      "wider_spread": false,
+      "raw_receipt_sha256": "e1ea806d9a3b1f55913c3ac4d749fe9351f9e81aad17462d95c10af66e92da92",
+      "runtime_sha256": "8618db8aaeceaa80aed57ef9e719c818cba97fb4c40b88f1039b066b5df28f31",
+      "profile_sha256": "38b133052b40ba3af856a9f45019ab6cdc26800c9c70cf82101436a92ab0943f"
+    },
+    {
+      "arm": "v9-v4-swing-original-router",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-v4-swing-original-router_B2.json",
+      "end_usd": 16417.912022609882,
+      "wider_spread": false,
+      "raw_receipt_sha256": "ecf1557aa22e83a769fa52f8082ac049f8ecf62d782890569573ded9021893d2",
+      "runtime_sha256": "8618db8aaeceaa80aed57ef9e719c818cba97fb4c40b88f1039b066b5df28f31",
+      "profile_sha256": "38b133052b40ba3af856a9f45019ab6cdc26800c9c70cf82101436a92ab0943f"
     }
   ],
   "failed_attempts": [
@@ -1186,9 +1230,17 @@
       "terminal": "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json"
     },
     "v4_swing_source_recovery": {
-      "status": "NATIVE_EXECUTION",
+      "status": "PAIRED_TERMINAL_NO_PROMOTION",
       "prereg": "V9_CP59_V4_SWING_RECOVERY_PREREG.json",
       "runtime_sha256": "8618db8aaeceaa80aed57ef9e719c818cba97fb4c40b88f1039b066b5df28f31",
+      "selftest_passed": 30,
+      "terminal": "V9_CP59_V4_SWING_RECOVERY_TERMINAL.json"
+    },
+    "smc250_donor": {
+      "status": "NATIVE_EXECUTION",
+      "prereg": "V9_CP60_SMC250_DONOR_PREREG.json",
+      "manifest": "V9_CP60_SMC250_DONOR_MANIFEST.json",
+      "runtime_sha256": "e58162570f47b052bd28e3fd350739a6759c9173b4cc7523bafaf0e4cf3155a3",
       "selftest_passed": 30
     }
   }
