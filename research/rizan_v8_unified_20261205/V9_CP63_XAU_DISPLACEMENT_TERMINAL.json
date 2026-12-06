@@ -1,0 +1,281 @@
+{
+  "status": "PAIRED_TERMINAL_NO_PROMOTION",
+  "control": "rank-xau-downside-guard",
+  "prereg": "V9_CP63_XAU_DISPLACEMENT_PREREG.json",
+  "rows": [
+    {
+      "arm": "v9-xau-displacement-full",
+      "cost": 1,
+      "receipt": "receipts/v9-xau-displacement-full_B1.json",
+      "ending_balance": 79753.07933848839,
+      "floating_dd_pct": 44.98442048602712,
+      "sampled_equity_worst_p95": 61.46540881022783,
+      "daily_regime_worst_p95": 60.754306517605286,
+      "margin_max_pct": 32.267993592233786,
+      "baskets": 2993,
+      "avg_baskets_per_calendar_month": 16.720670391061454,
+      "pf": 1.1753549052988304,
+      "cash_reconciliation_residual_usd": -1.4115357771515846e-09,
+      "raw_receipt_sha256": "5ae12ee0461e49da04fa66fd2dbb481472b97ae56dccbff4bda554460c64fcb9",
+      "runtime_sha256": "17848e034ec5f2485c7a9908d2af74ce60493b8effd9c22c2b011a2277603075",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489",
+      "target_gap_usd": 9999920246.920662,
+      "end_2018": 80902.94239471163,
+      "native_last_order_exit": "2026-11-09T07:00:40Z",
+      "numeric_risk_pass": false,
+      "frequency_pass": true,
+      "growth_vs_cp49_pct": -20.552397072474427,
+      "source_attribution": {
+        "realized_fills": {
+          "XAU_H1_DISPLACEMENT": {
+            "first_fill_utc": "2012-08-23T13:00:04Z",
+            "baskets": 117,
+            "orders": 560,
+            "net_pnl_usd": -22876.644165787075,
+            "early_net_pnl_usd": -21079.731947366236,
+            "held_past_original_daily_cutoff_orders": 11,
+            "different_entry_exit_utc_day_orders": 11,
+            "max_holding_minutes": 1919.9333333333334,
+            "swap_usd": -278.0,
+            "notional_usd": 18590527.035863157
+          },
+          "XAU_H2_COMPRESS32": {
+            "first_fill_utc": "2012-10-31T12:00:04Z",
+            "baskets": 1,
+            "orders": 1,
+            "net_pnl_usd": -1.0499999999997818,
+            "early_net_pnl_usd": -1.0499999999997818,
+            "held_past_original_daily_cutoff_orders": 0,
+            "different_entry_exit_utc_day_orders": 0,
+            "max_holding_minutes": 478.93333333333334,
+            "swap_usd": 0.0,
+            "notional_usd": 1720.86
+          },
+          "XAU_H4_SWEEP16_D1": {
+            "first_fill_utc": "2014-03-20T16:00:04Z",
+            "baskets": 2,
+            "orders": 6,
+            "net_pnl_usd": -57.77599999999933,
+            "early_net_pnl_usd": -57.77599999999933,
+            "held_past_original_daily_cutoff_orders": 0,
+            "different_entry_exit_utc_day_orders": 0,
+            "max_holding_minutes": 478.93333333333334,
+            "swap_usd": 0.0,
+            "notional_usd": 65088.956
+          },
+          "XAU_H4_TREND24_D1": {
+            "first_fill_utc": "2012-08-27T04:00:04Z",
+            "baskets": 14,
+            "orders": 46,
+            "net_pnl_usd": -1563.8694999998402,
+            "early_net_pnl_usd": -1563.8694999998402,
+            "held_past_original_daily_cutoff_orders": 4,
+            "different_entry_exit_utc_day_orders": 0,
+            "max_holding_minutes": 1080.9333333333334,
+            "swap_usd": 0.0,
+            "notional_usd": 1402080.346
+          }
+        },
+        "raw": 1159,
+        "raw_before_2019": 406,
+        "selected": 322,
+        "selected_before_2019": 71,
+        "causes": {
+          "LOW_RISK_PROBATION": 15,
+          "EDGE_BELOW_THRESHOLD": 707,
+          "POSITIVE_SHADOW_EDGE": 312,
+          "VOLATILITY_STRESS": 123,
+          "MISSING_ENTRY_BAR": 2
+        },
+        "prepared_native_baskets": 134,
+        "merged_noncolliding": 292,
+        "causal_router_sha256": "24b86026dbe2fa983a06f80cbc03626d12d7d9743481641d7ae4618258449b64",
+        "h1_displacement": {
+          "raw": 1709,
+          "raw_before_2019": 707
+        }
+      },
+      "matched_vs_cp49": {
+        "common_in_control": {
+          "events": 2731,
+          "orders": 3178,
+          "pnl_usd": 95808.56664909891,
+          "cumulative_entry_notional_usd": 541652074.7328987,
+          "pnl_divided_by_entry_notional": 0.00017688211883309845
+        },
+        "common_in_challenger": {
+          "events": 2731,
+          "orders": 3036,
+          "pnl_usd": 104971.80622865065,
+          "cumulative_entry_notional_usd": 437993253.2809285,
+          "pnl_divided_by_entry_notional": 0.00023966534973387323
+        },
+        "control_only": {
+          "events": 76,
+          "orders": 133,
+          "pnl_usd": 4475.933826314422,
+          "cumulative_entry_notional_usd": 24282835.12976316,
+          "pnl_divided_by_entry_notional": 0.00018432500992556373
+        },
+        "challenger_only": {
+          "events": 262,
+          "orders": 705,
+          "pnl_usd": -25318.726890163678,
+          "cumulative_entry_notional_usd": 20275690.33995803,
+          "pnl_divided_by_entry_notional": -0.0012487232969950795
+        },
+        "common_events_with_different_volume": 1798,
+        "control_only_overlapping_new_held_symbol": {
+          "events": 27,
+          "orders": 48,
+          "pnl_usd": -11799.516605262314,
+          "cumulative_entry_notional_usd": 9003246.533894738,
+          "pnl_divided_by_entry_notional": -0.0013105846386456696
+        },
+        "matched_size_and_geometry_delta_usd": 9163.239579551737,
+        "changed_event_net_delta_usd": -29794.6607164781
+      },
+      "growth_vs_calendar_free_pct": -16.401164947619428,
+      "wider_spread": false
+    },
+    {
+      "arm": "v9-xau-displacement-full",
+      "cost": 2,
+      "receipt": "receipts/v9-xau-displacement-full_B2.json",
+      "ending_balance": 13437.600583226164,
+      "floating_dd_pct": 44.90399624366276,
+      "sampled_equity_worst_p95": 60.888296463097255,
+      "daily_regime_worst_p95": 58.598703697272235,
+      "margin_max_pct": 25.252056216235385,
+      "baskets": 2019,
+      "avg_baskets_per_calendar_month": 11.279329608938548,
+      "pf": 1.2102970617457698,
+      "cash_reconciliation_residual_usd": -3.510649548843503e-10,
+      "raw_receipt_sha256": "91348012be89486d71bc8bf611abf2b0bfd505a5dddf234e1e9d7373cdcbad69",
+      "runtime_sha256": "17848e034ec5f2485c7a9908d2af74ce60493b8effd9c22c2b011a2277603075",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489",
+      "target_gap_usd": 9999986562.399416,
+      "end_2018": 13444.123263165964,
+      "native_last_order_exit": "2026-09-07T20:00:00Z",
+      "numeric_risk_pass": false,
+      "frequency_pass": false,
+      "growth_vs_cp49_pct": -43.50289615932221,
+      "source_attribution": {
+        "realized_fills": {
+          "XAU_H1_DISPLACEMENT": {
+            "first_fill_utc": "2012-08-23T13:00:04Z",
+            "baskets": 97,
+            "orders": 316,
+            "net_pnl_usd": -2718.3704157890484,
+            "early_net_pnl_usd": -2713.7033157890487,
+            "held_past_original_daily_cutoff_orders": 0,
+            "different_entry_exit_utc_day_orders": 0,
+            "max_holding_minutes": 479.93333333333334,
+            "swap_usd": 0.0,
+            "notional_usd": 2119933.5928210528
+          },
+          "XAU_H2_COMPRESS32": {
+            "first_fill_utc": "2012-10-31T12:00:04Z",
+            "baskets": 1,
+            "orders": 1,
+            "net_pnl_usd": -1.2099999999996909,
+            "early_net_pnl_usd": -1.2099999999996909,
+            "held_past_original_daily_cutoff_orders": 0,
+            "different_entry_exit_utc_day_orders": 0,
+            "max_holding_minutes": 478.93333333333334,
+            "swap_usd": 0.0,
+            "notional_usd": 1720.9099999999999
+          },
+          "XAU_H4_SWEEP16_D1": {
+            "first_fill_utc": "2016-09-12T12:00:04Z",
+            "baskets": 1,
+            "orders": 3,
+            "net_pnl_usd": -11.258999999999187,
+            "early_net_pnl_usd": -11.258999999999187,
+            "held_past_original_daily_cutoff_orders": 0,
+            "different_entry_exit_utc_day_orders": 0,
+            "max_holding_minutes": 478.93333333333334,
+            "swap_usd": 0.0,
+            "notional_usd": 9299.208999999999
+          },
+          "XAU_H4_TREND24_D1": {
+            "first_fill_utc": "2016-04-11T04:00:04Z",
+            "baskets": 12,
+            "orders": 31,
+            "net_pnl_usd": -83.15299999997778,
+            "early_net_pnl_usd": -83.15299999997778,
+            "held_past_original_daily_cutoff_orders": 3,
+            "different_entry_exit_utc_day_orders": 0,
+            "max_holding_minutes": 1080.9333333333334,
+            "swap_usd": 0.0,
+            "notional_usd": 115961.665
+          }
+        },
+        "raw": 1159,
+        "raw_before_2019": 406,
+        "selected": 322,
+        "selected_before_2019": 71,
+        "causes": {
+          "LOW_RISK_PROBATION": 15,
+          "EDGE_BELOW_THRESHOLD": 707,
+          "POSITIVE_SHADOW_EDGE": 312,
+          "VOLATILITY_STRESS": 123,
+          "MISSING_ENTRY_BAR": 2
+        },
+        "prepared_native_baskets": 111,
+        "merged_noncolliding": 292,
+        "causal_router_sha256": "24b86026dbe2fa983a06f80cbc03626d12d7d9743481641d7ae4618258449b64",
+        "h1_displacement": {
+          "raw": 1709,
+          "raw_before_2019": 707
+        }
+      },
+      "matched_vs_cp49": {
+        "common_in_control": {
+          "events": 1691,
+          "orders": 1946,
+          "pnl_usd": 26521.58515156169,
+          "cumulative_entry_notional_usd": 107323489.6311254,
+          "pnl_divided_by_entry_notional": 0.0002471181774159348
+        },
+        "common_in_challenger": {
+          "events": 1691,
+          "orders": 1901,
+          "pnl_usd": 16127.466326692998,
+          "cumulative_entry_notional_usd": 55101678.643476404,
+          "pnl_divided_by_entry_notional": 0.0002926855719050287
+        },
+        "control_only": {
+          "events": 207,
+          "orders": 239,
+          "pnl_usd": -2837.002102631026,
+          "cumulative_entry_notional_usd": 4359926.114947368,
+          "pnl_divided_by_entry_notional": -0.0006506995824779644
+        },
+        "challenger_only": {
+          "events": 328,
+          "orders": 577,
+          "pnl_usd": -2789.865743467187,
+          "cumulative_entry_notional_usd": 2715704.5724195507,
+          "pnl_divided_by_entry_notional": -0.0010273082616573284
+        },
+        "common_events_with_different_volume": 1285,
+        "control_only_overlapping_new_held_symbol": {
+          "events": 18,
+          "orders": 45,
+          "pnl_usd": -2436.331552631274,
+          "cumulative_entry_notional_usd": 1916053.9209473685,
+          "pnl_divided_by_entry_notional": -0.0012715360074139568
+        },
+        "matched_size_and_geometry_delta_usd": -10394.11882486869,
+        "changed_event_net_delta_usd": 47.13635916383919
+      },
+      "growth_vs_calendar_free_pct": -32.26814734054897,
+      "wider_spread": false
+    }
+  ],
+  "causal_calendar_free_control": "v9-v4-swing-calendar-free",
+  "decision": "Removing the year gate added 707 raw H1 displacement signals before 2019. This sleeve had negative realized P&L at both costs and lowered the whole wallet.",
+  "executing_source": "CP62 and CP63 opt-in overlays and runner recorded in the commit containing this receipt",
+  "initial_launcher_check": "First Python launch failed before loading any data due to an undefined arm tuple name. Corrected the arm declaration, then ran all four terminals without restarts."
+}

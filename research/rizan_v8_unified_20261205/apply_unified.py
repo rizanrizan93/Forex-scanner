@@ -2,6 +2,7 @@
 import argparse
 from pathlib import Path
 import shutil
+import subprocess
 
 HERE = Path(__file__).resolve().parent
 
@@ -57,16 +58,40 @@ def apply(tree):
     rewrite(native / "ResearchXau.cs", [
         (" public static Tape Generate(Data data){", """ internal static bool CalendarFree =>
   Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
-   is "v9-v4-swing-calendar-free" or "v9-v4-swing-original-router" or "v9-r12-growth";
+   is "v9-v4-swing-calendar-free" or "v9-v4-swing-original-router" or "v9-r12-growth"
+      or "v9-xau-swing-hold" or "v9-xau-displacement-full" or "v9-xau-d1-756-regime";
+ internal static bool DisplacementFull=>Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")=="v9-xau-displacement-full";
+ internal static bool SwingHold=>Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")=="v9-xau-swing-hold";
+ internal static bool HoldsOvernight(string origin)=>SwingHold&&IsRoutedSwing(origin);
+ internal static bool AuditedOrigin(string origin)=>IsRoutedSwing(origin)||(DisplacementFull&&origin==EntryFamilies.XauDisplacement);
  internal static bool IsRoutedSwing(string origin) =>
   origin is EntryFamilies.XauH2Compress32 or EntryFamilies.XauH4Sweep16 or EntryFamilies.XauH4Trend24;
  public static Tape Generate(Data data){"""),
+        ("  bool h2=Environment.GetEnvironmentVariable", """  if(DisplacementFull)
+   Console.WriteLine("XAU_H1_DISPLACEMENT_ALL="+sig.Count+" PRE2019="+sig.Count(x=>x.Key.Year<2019));
+  bool h2=Environment.GetEnvironmentVariable"""),
         ("r.At>=new DateTime(2018,1,1,0,0,0,DateTimeKind.Utc)",
          "CalendarFree||r.At>=new DateTime(2018,1,1,0,0,0,DateTimeKind.Utc)"),
         ("if(i<look||at.Year<2019||b.Count!=tf",
          "if(i<look||(!CalendarFree&&at.Year<2019)||b.Count!=tf"),
         ("||b.Count<180||at.Year<2019||at.DayOfWeek",
          "||b.Count<180||(!CalendarFree&&at.Year<2019)||at.DayOfWeek"),
+    ])
+    rewrite(tree / "source/EntryFamilies.cs", [
+        ("||at.Year<2019||at.Hour<5", """||
+#if REPLAY
+           (!global::ResearchXau.DisplacementFull&&at.Year<2019)
+#else
+           at.Year<2019
+#endif
+           ||at.Hour<5"""),
+    ])
+    rewrite(tree / "source/xau/FrozenCore.cs", [
+        ("if(exit>daily)exit=daily;", """if(exit>daily
+#if REPLAY
+           &&!global::ResearchXau.HoldsOvernight(signal.Origin)
+#endif
+        )exit=daily;"""),
     ])
     rewrite(native / "ApiStubs.cs", [
         (" protected TradeResult ExecuteMarketOrder(TradeType side,string symbol,double volume,string label,double sl,double tp,string comment){",
@@ -90,14 +115,14 @@ def apply(tree):
  internal DateTime QualifiedXauRecoveryUntil { get; set; }
  long unifiedXauRecoverySizes, unifiedXauRecoveryAdmitted, unifiedJointBudgetAttempts;
  readonly bool unifiedXauDownside =
-     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "rank-xau-downside-guard" or "rank-xau-intermarket" or "rank-friction-aware" or "v9-cp17b-donor" or "v9-cp17b-native" or "v9-10512-causal" or "v9-xau-off-control" or "v9-xau-qualified" or "v9-v4-swing-calendar-free" or "v9-v4-swing-original-router" or "v9-smc250" or "v9-r12-growth";
+     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "rank-xau-downside-guard" or "rank-xau-intermarket" or "rank-friction-aware" or "v9-cp17b-donor" or "v9-cp17b-native" or "v9-10512-causal" or "v9-xau-off-control" or "v9-xau-qualified" or "v9-v4-swing-calendar-free" or "v9-v4-swing-original-router" or "v9-smc250" or "v9-r12-growth" or "v9-xau-swing-hold" or "v9-xau-displacement-full" or "v9-xau-d1-756-regime";
  long unifiedXauDownsideChecks, unifiedXauDownsideReductions;
  readonly bool unifiedJointBudget =
      Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "rank-joint-budget" or "rank-occupancy";
  bool unifiedHeadroom => structural.Active || adaptiveUnifiedHeadroom || Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
      is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence" or "growth-static08" or "growth-fast10" or "btc-recovered-low" or "xau-matured-edge" or "cross-module-rank";
  bool adaptiveUnifiedHeadroom => structural.Active ||
-     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank" or "rank-minlot-recovery" or "rank-defensive-edge" or "rank-xau-native-recovery" or "rank-joint-budget" or "rank-occupancy" or "rank-cp51-compound" or "rank-occupancy-only" or "rank-pooled-regime" or "rank-xau-downside-guard" or "rank-v4-contract" or "rank-v4-contract-risk" or "rank-xau-intermarket" or "rank-friction-aware" or "v9-cp17b-donor" or "v9-cp17b-native" or "v9-10512-causal" or "v9-xau-off-control" or "v9-xau-qualified" or "v9-v4-swing-calendar-free" or "v9-v4-swing-original-router" or "v9-smc250" or "v9-r12-growth";"""),
+     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank" or "rank-minlot-recovery" or "rank-defensive-edge" or "rank-xau-native-recovery" or "rank-joint-budget" or "rank-occupancy" or "rank-cp51-compound" or "rank-occupancy-only" or "rank-pooled-regime" or "rank-xau-downside-guard" or "rank-v4-contract" or "rank-v4-contract-risk" or "rank-xau-intermarket" or "rank-friction-aware" or "v9-cp17b-donor" or "v9-cp17b-native" or "v9-10512-causal" or "v9-xau-off-control" or "v9-xau-qualified" or "v9-v4-swing-calendar-free" or "v9-v4-swing-original-router" or "v9-smc250" or "v9-r12-growth" or "v9-xau-swing-hold" or "v9-xau-displacement-full" or "v9-xau-d1-756-regime";"""),
         (" readonly string cp33DynamicFactor;", """ readonly string cp33DynamicFactor;
  readonly string? unifiedRecipe=Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") switch{
    "growth-static08"=>"STATIC08",
@@ -226,6 +251,11 @@ def apply(tree):
     public double Cap("""),
     ])
     rewrite(native / "AdaptiveGrowthBrain.cs", [
+        ("int Hold);", "int Hold,bool Overnight=false);"),
+        ("if(!btc){var dailyClose=", "if(!btc&&!a.Overnight){var dailyClose="),
+        ("*cost:0;\n    return (r.At.AddMinutes(1)", """*cost:
+     a.Overnight?Math.Max(0,r.Roll-first.Roll)*cost:0;
+    return (r.At.AddMinutes(1)"""),
         (" static List<Market> MarketHistory(Data d){",
          """ internal static (DateTime Available,int Regime)[] UnifiedMarketHistory(Data data) =>
   MarketHistory(data).Select(row=>(row.Available,row.Regime)).ToArray();
@@ -236,7 +266,8 @@ def apply(tree):
   var signals = tape.Signals.Values.Select(v => (X.Signal)v.Signal).ToDictionary(v => v.AtUtc);
   var ideas = signals.Values.Select(v => {
    var contract = EntryFamilies.XauContract(RP.X(X.FrozenContract.Xau),v.Origin,v.Side);
-   return new Idea(v.AtUtc,v.Side,v.Atr,v.Anchor,contract.StopAtrMultiplier,contract.TargetR,contract.HoldMinutes);
+   return new Idea(v.AtUtc,v.Side,v.Atr,v.Anchor,contract.StopAtrMultiplier,contract.TargetR,
+       contract.HoldMinutes,ResearchXau.HoldsOvernight(v.Origin));
   });
   int cursor = 0, regime = 0;
   var keys = new Dictionary<DateTime, UnifiedXauEdge.Key>();
@@ -368,7 +399,11 @@ def apply(tree):
 #endif
     private void QueueStage(int stage,double fill)"""),
     ])
-    for filename in ("UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs", "UnifiedXauBasket.cs", "UnifiedBtcBasket.cs", "UnifiedEurBasket.cs", "UnifiedHeadroom.cs", "UnifiedXauEdge.cs", "UnifiedIntraminutePath.cs", "StructuralRecovery.cs"):
+    d1_path = "research/8962_equity_capacity_v4_20261201/HandoffGate/D1HandoffGate.cs"
+    d1_pin = "cf614945f66a515cdf964b294b068dad2a2ce08c"
+    d1 = subprocess.check_output(["git", "-C", str(HERE), "show", f"{d1_pin}:{d1_path}"])
+    (native/"D1HandoffGate.cs").write_bytes(d1)
+    for filename in ("UnifiedXauD1Context.cs", "UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs", "UnifiedXauBasket.cs", "UnifiedBtcBasket.cs", "UnifiedEurBasket.cs", "UnifiedHeadroom.cs", "UnifiedXauEdge.cs", "UnifiedIntraminutePath.cs", "StructuralRecovery.cs"):
         shutil.copy2(HERE / filename, native / filename)
 
 

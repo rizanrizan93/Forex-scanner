@@ -1,8 +1,8 @@
 {
-  "status": "PAUSED WITH REPRODUCIBLE CHECKPOINT",
+  "status": "INCOMPLETE",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
-  "last_financial_checkpoint": "V9_CP61_R12_COMPOUNDING_TERMINAL.json",
+  "last_financial_checkpoint": "V9_CP63_XAU_DISPLACEMENT_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -15,10 +15,10 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP61_R12_COMPOUNDING_TERMINAL.json",
+    "current_batch": "V9_CP65_XAU_D1_756_REGIME_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
-    "last_batch_status": "PAIRED_TERMINAL_NO_PROMOTION"
+    "last_batch_status": "NATIVE_EXECUTION"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -72,7 +72,10 @@
       "V9_CP58": "629d13e4f7eac0f28d27bab20cffaf88b7d3fe3281db920195cbd5ef0885cc1f",
       "V9_CP59": "8618db8aaeceaa80aed57ef9e719c818cba97fb4c40b88f1039b066b5df28f31",
       "V9_CP60": "e58162570f47b052bd28e3fd350739a6759c9173b4cc7523bafaf0e4cf3155a3",
-      "V9_CP61": "0fe474a95e405597cc96729b913c88b73f74fc6d2f14b91c32228ee517a7fc56"
+      "V9_CP61": "0fe474a95e405597cc96729b913c88b73f74fc6d2f14b91c32228ee517a7fc56",
+      "V9_CP62": "17848e034ec5f2485c7a9908d2af74ce60493b8effd9c22c2b011a2277603075",
+      "V9_CP63": "17848e034ec5f2485c7a9908d2af74ce60493b8effd9c22c2b011a2277603075",
+      "V9_CP65": "5b1828e056a742307c6496fc8b234f7335a665a73656681faaa6dc63dd71d9a4"
     }
   },
   "cache_manifest": {
@@ -148,7 +151,10 @@
       "V9_NATIVE_MATCHED_ATTRIBUTION.json",
       "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json",
       "V9_CP59_V4_SWING_RECOVERY_TERMINAL.json",
-      "V9_CP61_R12_COMPOUNDING_TERMINAL.json"
+      "V9_CP61_R12_COMPOUNDING_TERMINAL.json",
+      "V9_CP62_XAU_SWING_HOLD_TERMINAL.json",
+      "V9_CP63_XAU_DISPLACEMENT_TERMINAL.json",
+      "V9_CP64_XAU_SWING_ALPHA_TERMINAL.json"
     ],
     "outstanding": [
       "Independent prospective data and a prospective frozen selection policy. CP54 is a historical rolling diagnostic.",
@@ -167,7 +173,7 @@
       "scope": "Modeled intraminute paths. Wider quote gate already fails on CP49. Retain the partial path manifest and defer the thousands of seconds of extra compute until a growth candidate passes broader stress."
     }
   },
-  "previous_verified_remote_checkpoint": "ae52c4d05d49b6b00fa00e16baa9593930589439",
+  "previous_verified_remote_checkpoint": "af26bdfe3bd5d324baef8f1e22cdc24238cef6eb",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -203,6 +209,5 @@
     "previous_runtime_blocker": "RESOLVED",
     "native_attribution": "V9_NATIVE_MATCHED_ATTRIBUTION.json"
   },
-  "target_status": "INCOMPLETE",
-  "pause_reason": "All new paired replay lanes are terminal. Original V4 swing opportunities, exact SMC250 compression and the transferred R12 recipe do not recover the archived growth. The remaining high-priority original-growth hypothesis requires historical point-in-time yield vintages and published economic schedules. Independent prospective data and actual broker execution/capacity evidence remain outstanding."
+  "target_status": "INCOMPLETE"
 }

@@ -145,3 +145,9 @@ Run `audit_v9_donors.py CP59 --runs <canonical runs> --prefix <physical prefix r
 ## V9 CP61 original R12 native growth settings
 
 Run `audit_v9_donors.py R12_HISTORY --output <attribution>` to verify and attribute the pinned original SMC250/R12 ledger. Run `v9-r12-growth` with the CP61 build and both costs against the same canonical/source15 inputs. Verify the independent `--early-risk-selftest` and `--unified-selftest` before replay. After auditable terminal receipts are generated, use `audit_v9_donors.py CP61 --runs <canonical runs> --output <terminal>` to compare with the calendar-free CP59 control and the existing CP49 paired benchmark.
+
+## V9 CP62–CP65 XAU native duration, source continuity and regime
+
+Run `v9-xau-swing-hold`, `v9-xau-displacement-full` or `v9-xau-d1-756-regime` under the canonical paired-cost configuration with the current research overlay. The first tests the original multi-day holding windows with native rollover and an aligned secondary evidence horizon. The second changes the source activation of the original H1 displacement family. The third imports the exact frozen V4 closed-day D1_756 kernel and applies it reversibly to the native XAU incumbent only. The unified self-test checks the warmup, prefix consistency and expiry of its availability window. Run `audit_v9_donors.py CP62`, `CP63` or `CP65` to reconcile the corresponding pair. Hold deadlines execute against the next available modeled quote when a market gap prevents a timely execution.
+
+For independent alpha screening, run `screen_v9_xau_swing_alpha.py --input <canonical XAU CSV> --output <diagnostic>` with NumPy, pandas and Numba. The online selector requires fully matured costs 1×, 2×, and 2× with widened quotes before training. The raw signal and selection prefixes are recomputed from truncated data. The receipt contains shadow outcomes only.

@@ -12,13 +12,13 @@ import subprocess
 
 from audit_edge_recovery import START, digest
 from audit_v9_growth import compare
-from run_replay import V4_SWING_ARMS
+from run_replay import V4_SWING_ARMS, XAU_RECOVERY_ARMS
 from validate_native import load, prefix_equal
 
 
 HERE = Path(__file__).resolve().parent
 BASE = "rank-xau-downside-guard"
-R12_BASE = "v9-v4-swing-calendar-free"
+V4_CALENDAR_FREE = "v9-v4-swing-calendar-free"
 PREFIX = datetime(2021, 1, 1, tzinfo=timezone.utc)
 FINANCIAL_PREFIX = datetime(2020, 12, 30, tzinfo=timezone.utc)
 
@@ -62,12 +62,21 @@ def source_activity(run, data, summary, smc):
     for family, orders in sorted(actual.items()):
         baskets = {o["Label"].split("|")[1] for o in orders}
         early = [o for o in orders if datetime.fromisoformat(o["EntryTime"]).year < 2019]
+        bounds = [(datetime.fromisoformat(o["EntryTime"]),datetime.fromisoformat(o["ClosingTime"]))
+                  for o in orders]
         fills[family] = {
             "first_fill_utc": min(o["EntryTime"] for o in orders),
             "baskets": len(baskets),
             "orders": len(orders),
             "net_pnl_usd": math.fsum(o["NetProfit"] for o in orders),
             "early_net_pnl_usd": math.fsum(o["NetProfit"] for o in early),
+            "held_past_original_daily_cutoff_orders":sum(
+                closing > entry.replace(hour=19,minute=59,second=0,microsecond=0)
+                for entry,closing in bounds),
+            "different_entry_exit_utc_day_orders":sum(
+                closing.date()!=entry.date() for entry,closing in bounds),
+            "max_holding_minutes":max((closing-entry).total_seconds()/60 for entry,closing in bounds),
+            "swap_usd":math.fsum(o.get("Swap",0) for o in orders),
             "notional_usd": math.fsum(o["EntryPrice"] * o["VolumeInUnits"] for o in orders),
         }
     result = {"realized_fills": fills}
@@ -82,6 +91,11 @@ def source_activity(run, data, summary, smc):
                       merged_noncolliding=int(re.search(r"XAU_SWING_NATIVE_NONCOLLIDING=(\d+)",
                                                (run/"native.log").read_text()).group(1)),
                       causal_router_sha256=digest(route_file))
+        if summary["arm"] == XAU_RECOVERY_ARMS[1]:
+            raw = re.search(r"XAU_H1_DISPLACEMENT_ALL=(\d+) PRE2019=(\d+)",(run/"native.log").read_text())
+            if raw is None:
+                raise ValueError("Missing H1 displacement telemetry")
+            result["h1_displacement"] = {"raw":int(raw[1]),"raw_before_2019":int(raw[2])}
     return result
 
 
@@ -159,16 +173,18 @@ def native_terminal(args):
     arms, prereg = {
        "CP59": (V4_SWING_ARMS,"V9_CP59_V4_SWING_RECOVERY_PREREG.json"),
        "CP60": (("v9-smc250",),"V9_CP60_SMC250_DONOR_PREREG.json"),
-       "CP61": (("v9-r12-growth",),"V9_CP61_R12_COMPOUNDING_PREREG.json")
+       "CP61": (("v9-r12-growth",),"V9_CP61_R12_COMPOUNDING_PREREG.json"),
+       "CP62": ((XAU_RECOVERY_ARMS[0],),"V9_CP62_XAU_SWING_HOLD_PREREG.json"),
+       "CP63": ((XAU_RECOVERY_ARMS[1],),"V9_CP63_XAU_DISPLACEMENT_PREREG.json")
     }[args.batch]
     base_by_cost = {cost:terminal(args.runs,BASE,cost)[1] for cost in (1,2)}
     rows = [row(args.runs,arm,cost,base_by_cost[cost]) for arm in arms for cost in (1,2)]
     result = {"status":"PAIRED_NATIVE_TERMINAL","control":BASE,"prereg":prereg,"rows":rows}
-    if args.batch == "CP61":
-        result["causal_calendar_free_control"] = R12_BASE
+    if args.batch in ("CP61","CP62","CP63"):
+        result["causal_calendar_free_control"] = V4_CALENDAR_FREE
         for item in rows:
             cost = item["cost"]
-            control = terminal(args.runs,R12_BASE,cost)[2]["ending_balance"]
+            control = terminal(args.runs,V4_CALENDAR_FREE,cost)[2]["ending_balance"]
             item["growth_vs_calendar_free_pct"] = 100*(item["ending_balance"]/control - 1)
     if args.prefix:
         full = args.runs/"v9-v4-swing-original-router-B1"
@@ -178,7 +194,7 @@ def native_terminal(args):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("batch", choices=("CP59","CP60","CP61","R12_HISTORY"))
+    p.add_argument("batch", choices=("CP59","CP60","CP61","CP62","CP63","R12_HISTORY"))
     p.add_argument("--runs", type=Path)
     p.add_argument("--prefix", type=Path)
     p.add_argument("--output", type=Path, required=True)

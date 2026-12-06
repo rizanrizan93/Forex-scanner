@@ -103,7 +103,16 @@ static class UnifiedReplaySelfTest
             "structural allocator cannot override latched halt");
         Check(!RecoveryFits(3, .50, .55, reserved with { Equity = 474 }, dd48 with { Drawdown = .49 }),
             "structural safety floor survives projected adverse execution");
-        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=30");
+        var asc = Enumerable.Range(0, 810).Select(i =>
+            new Row(at.Date.AddDays(i).AddMinutes(1), 100+i, 100+i, 100+i, 100+i, .2, 0, false, false)).ToArray();
+        var d1 = new UnifiedXauD1Context(asc);
+        var d1Prefix = new UnifiedXauD1Context(asc.Take(800));
+        Check(!d1.Allowed(at.Date.AddDays(756).AddHours(12)), "D1 history warmup is required");
+        Check(d1.Allowed(at.Date.AddDays(757)) && d1Prefix.Allowed(at.Date.AddDays(757)),
+            "D1 breakout becomes available after the daily close in full and prefix fixtures");
+        var d1Gap = new UnifiedXauD1Context(asc.Take(800).Append(asc[809]));
+        Check(!d1Gap.Allowed(at.Date.AddDays(802)), "D1 admission expires on the next UTC date");
+        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=33");
     }
 
     static void Check(bool condition, string name)

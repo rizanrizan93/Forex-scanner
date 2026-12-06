@@ -444,5 +444,24 @@
     "historical_attribution": "V9_CP61_R12_HISTORICAL_ATTRIBUTION.json",
     "source_recipe": "V9_CP61_R12_GROWTH_RECIPE.json",
     "terminal": "V9_CP61_R12_COMPOUNDING_TERMINAL.json"
+  },
+  "xau_swing_expiry_parity": {
+    "status": "PAIRED_TERMINAL_NO_PROMOTION",
+    "terminal": "V9_CP62_XAU_SWING_HOLD_TERMINAL.json",
+    "prereg": "V9_CP62_XAU_SWING_HOLD_PREREG.json"
+  },
+  "xau_h1_displacement_early": {
+    "status": "PAIRED_TERMINAL_NO_PROMOTION",
+    "terminal": "V9_CP63_XAU_DISPLACEMENT_TERMINAL.json",
+    "prereg": "V9_CP63_XAU_DISPLACEMENT_PREREG.json"
+  },
+  "v9_xau_multi_horizon": {
+    "status": "SCREEN_REJECTED",
+    "terminal": "V9_CP64_XAU_SWING_ALPHA_TERMINAL.json"
+  },
+  "v9_v4_d1_756_regime": {
+    "status": "NATIVE_EXECUTION",
+    "prereg": "V9_CP65_XAU_D1_756_REGIME_PREREG.json",
+    "pinned_kernel": "cf614945f66a515cdf964b294b068dad2a2ce08c:research/8962_equity_capacity_v4_20261201/HandoffGate/D1HandoffGate.cs"
   }
 }

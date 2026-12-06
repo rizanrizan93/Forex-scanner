@@ -7,6 +7,7 @@ sealed partial class Simulation
     Leg? unifiedXauLeg;
     (DateTime Available, int Regime)[]? xauRegimes;
     UnifiedXauEdge? xauEdge;
+    UnifiedXauD1Context? xauD1;
     (DateTime Available, int Regime)[]? xauEurConfirmation;
     int xauEurCursor, lastEurRegime;
     int xauRegimeCursor;
@@ -35,6 +36,8 @@ sealed partial class Simulation
             xauRegimes = AdaptiveGrowthBrain.UnifiedMarketHistory(xd);
         if (seed.IntermarketXauEnabled)
             xauEurConfirmation = AdaptiveGrowthBrain.UnifiedMarketHistory(ed);
+        if (seed.D1RecoveryContext)
+            xauD1 = new(xd.Rows);
         if (seed.XauEdgeEnabled)
             xauEdge = new(AdaptiveGrowthBrain.UnifiedXauEvidence(xd, xt, xauRegimes!),
                 seed.PooledRegimeEnabled || seed.QualifiedXauIntake);
@@ -77,6 +80,14 @@ sealed partial class Simulation
         if (signal.AtUtc > decision || decision >= at.AddMinutes(1) ||
             at <= (DateTime)leg.State.LastSignalUtc || at <= (DateTime)leg.State.LastRealExitUtc)
             return null;
+
+        if (xauD1 != null && signal.Origin == EntryFamilies.Incumbent)
+        {
+            bool d1Eligible = signal.Side > 0 && xauD1.Allowed(decision);
+            seed.RecordD1GrowthAdmission(d1Eligible);
+            if (!d1Eligible)
+                return null;
+        }
 
         bool fromPool = false;
         if (xauRegimes != null)
@@ -174,7 +185,7 @@ sealed partial class Simulation
             return false;
         leg.Tracked = leg.Basket;
         unifiedXauBasketTimes.Add(at.Ticks);
-        if (ResearchXau.IsRoutedSwing(signal.Origin))
+        if (ResearchXau.AuditedOrigin(signal.Origin))
             seed.RecordRoutedSwingBasket(at, signal.Origin);
         return true;
     }

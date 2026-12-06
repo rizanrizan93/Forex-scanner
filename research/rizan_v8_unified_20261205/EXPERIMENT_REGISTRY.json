@@ -1177,6 +1177,50 @@
       "raw_receipt_sha256": "2997158082b8237ce42a149bb38d25272b60a0ce0b1fb0fb6a5d7d0a3ce79404",
       "runtime_sha256": "0fe474a95e405597cc96729b913c88b73f74fc6d2f14b91c32228ee517a7fc56",
       "profile_sha256": "68d224426c9b6db22cce9983d81f5aff190b68c3868f87133069ca620df93f08"
+    },
+    {
+      "arm": "v9-xau-swing-hold",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-swing-hold_B1.json",
+      "end_usd": 76861.02782406696,
+      "wider_spread": false,
+      "raw_receipt_sha256": "3c28b9db09a4c5d71669bc1a5ca17fc23d1811c8da2b7c21cfbbc043ea05de0c",
+      "runtime_sha256": "17848e034ec5f2485c7a9908d2af74ce60493b8effd9c22c2b011a2277603075",
+      "profile_sha256": "2dc5dc230bb4e8140917dcc626ef1ebf24a0f18be5f5a489302e913f5726f3df"
+    },
+    {
+      "arm": "v9-xau-swing-hold",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-swing-hold_B2.json",
+      "end_usd": 19839.45886471639,
+      "wider_spread": false,
+      "raw_receipt_sha256": "1fd095c7df35189eceb4e91287311c2ca1ed13896a403f54d77f64fcd4d37843",
+      "runtime_sha256": "17848e034ec5f2485c7a9908d2af74ce60493b8effd9c22c2b011a2277603075",
+      "profile_sha256": "2dc5dc230bb4e8140917dcc626ef1ebf24a0f18be5f5a489302e913f5726f3df"
+    },
+    {
+      "arm": "v9-xau-displacement-full",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-displacement-full_B1.json",
+      "end_usd": 79753.07933848839,
+      "wider_spread": false,
+      "raw_receipt_sha256": "5ae12ee0461e49da04fa66fd2dbb481472b97ae56dccbff4bda554460c64fcb9",
+      "runtime_sha256": "17848e034ec5f2485c7a9908d2af74ce60493b8effd9c22c2b011a2277603075",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489"
+    },
+    {
+      "arm": "v9-xau-displacement-full",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-displacement-full_B2.json",
+      "end_usd": 13437.600583226164,
+      "wider_spread": false,
+      "raw_receipt_sha256": "91348012be89486d71bc8bf611abf2b0bfd505a5dddf234e1e9d7373cdcbad69",
+      "runtime_sha256": "17848e034ec5f2485c7a9908d2af74ce60493b8effd9c22c2b011a2277603075",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489"
     }
   ],
   "failed_attempts": [
@@ -1296,6 +1340,25 @@
       "early_risk_selftest_pass": true,
       "unified_selftest_pass": 30,
       "terminal": "V9_CP61_R12_COMPOUNDING_TERMINAL.json"
+    },
+    "xau_swing_expiry_parity": {
+      "status": "PAIRED_TERMINAL_NO_PROMOTION",
+      "terminal": "V9_CP62_XAU_SWING_HOLD_TERMINAL.json"
+    },
+    "xau_h1_displacement_early": {
+      "status": "PAIRED_TERMINAL_NO_PROMOTION",
+      "terminal": "V9_CP63_XAU_DISPLACEMENT_TERMINAL.json"
+    },
+    "independent_xau_multi_horizon": {
+      "status": "PAIRED_SHADOW_NO_NATIVE_PROMOTION",
+      "terminal": "V9_CP64_XAU_SWING_ALPHA_TERMINAL.json",
+      "contracts": 224
+    },
+    "v4_d1_756_regime": {
+      "status": "NATIVE_EXECUTION",
+      "prereg": "V9_CP65_XAU_D1_756_REGIME_PREREG.json",
+      "runtime_sha256": "5b1828e056a742307c6496fc8b234f7335a665a73656681faaa6dc63dd71d9a4",
+      "selftests": 33
     }
   }
 }

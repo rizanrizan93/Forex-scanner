@@ -1,6 +1,6 @@
 using cAlgo.API;
 
-enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence, GrowthStatic08, GrowthFast10, BtcRecoveredLow, XauMaturedEdge, CrossModuleRank, DrawdownHeadroom, RankWithHeadroom, R8CausalSweep, R8QualifiedRank, RankMinlotRecovery, RankDefensiveEdge, RankXauNativeRecovery, RankJointBudget, RankOccupancy, RankCp51Compound, RankOccupancyOnly, RankPooledRegime, RankXauDownsideGuard, RankV4Contract, RankV4ContractRisk, RankXauIntermarket, RankFrictionAware, V9Structural, V9Cp17bDonor, V9Cp17bNative, V9ArchivedGeometry, V9XauOffControl, V9XauQualified, V9SwingCalendarFree, V9SwingOriginalRouter, V9Smc250, V9R12Growth }
+enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence, GrowthStatic08, GrowthFast10, BtcRecoveredLow, XauMaturedEdge, CrossModuleRank, DrawdownHeadroom, RankWithHeadroom, R8CausalSweep, R8QualifiedRank, RankMinlotRecovery, RankDefensiveEdge, RankXauNativeRecovery, RankJointBudget, RankOccupancy, RankCp51Compound, RankOccupancyOnly, RankPooledRegime, RankXauDownsideGuard, RankV4Contract, RankV4ContractRisk, RankXauIntermarket, RankFrictionAware, V9Structural, V9Cp17bDonor, V9Cp17bNative, V9ArchivedGeometry, V9XauOffControl, V9XauQualified, V9SwingCalendarFree, V9SwingOriginalRouter, V9Smc250, V9R12Growth, V9SwingHold, V9DisplacementFull, V9D1756 }
 
 readonly record struct ModuleKey(int Symbol, int Family);
 readonly record struct SeedGeometry(
@@ -121,9 +121,10 @@ sealed partial class SeedController
     bool UnifiedRecoveryExperiment => unifiedArm is UnifiedArm.RankMinlotRecovery or UnifiedArm.RankDefensiveEdge;
 
     public bool Cp17bNativeIntake => unifiedArm == UnifiedArm.V9Cp17bNative;
+    public bool D1RecoveryContext => unifiedArm == UnifiedArm.V9D1756;
     public bool PreserveV4SwingRouter => unifiedArm == UnifiedArm.V9SwingOriginalRouter;
     bool Smc250Donor => unifiedArm == UnifiedArm.V9Smc250;
-    bool RecoverV4Swing => unifiedArm is UnifiedArm.V9SwingCalendarFree or UnifiedArm.V9SwingOriginalRouter or UnifiedArm.V9R12Growth;
+    bool RecoverV4Swing => unifiedArm is UnifiedArm.V9SwingCalendarFree or UnifiedArm.V9SwingOriginalRouter or UnifiedArm.V9R12Growth or UnifiedArm.V9SwingHold or UnifiedArm.V9DisplacementFull or UnifiedArm.V9D1756;
     public bool XauOffControl => unifiedArm == UnifiedArm.V9XauOffControl;
     public bool QualifiedXauIntake => unifiedArm == UnifiedArm.V9XauQualified;
     bool ArchivedGeometry => unifiedArm == UnifiedArm.V9ArchivedGeometry;
@@ -156,6 +157,8 @@ sealed partial class SeedController
         Bump(allow ? "XauPairedEdgeRestored" : "XauPairedEdgeDeclined");
     public void RecordXauIntermarketReject() => Bump("XauSparseRegimeIntermarketRejected");
     public void RecordXauPooledAdmission() => Bump("XauSparseRegimePooledAdmission");
+    public void RecordD1GrowthAdmission(bool allowed) =>
+        Bump(allowed ? "D1756IncumbentAllowed" : "D1756IncumbentRejected");
     public void RecordXauRegimeReject() => Bump("XauMarketRegimeRejected");
     public Func<bool>? BtcBasketPending { get; set; }
     public Func<string, string, bool>? OwnsBtcBasketOrder { get; set; }
@@ -226,6 +229,9 @@ sealed partial class SeedController
             "v9-v4-swing-original-router" => UnifiedArm.V9SwingOriginalRouter,
             "v9-smc250" => UnifiedArm.V9Smc250,
             "v9-r12-growth" => UnifiedArm.V9R12Growth,
+            "v9-xau-swing-hold" => UnifiedArm.V9SwingHold,
+            "v9-xau-displacement-full" => UnifiedArm.V9DisplacementFull,
+            "v9-xau-d1-756-regime" => UnifiedArm.V9D1756,
             "v9-headroom" or "v9-governor" or "v9-unified-budget" or "v9-evidence-recovery" or "v9-fast-recovery" => UnifiedArm.V9Structural,
             "fixed-headroom" => UnifiedArm.FixedHeadroom,
             _ => throw new ArgumentException("UNKNOWN_UNIFIED_RESEARCH_ARM")
