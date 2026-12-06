@@ -81,6 +81,13 @@ static class UnifiedReplaySelfTest
             "XAU loss veto borrows only from the same family and side when local evidence is sparse");
         Check(!pairedLoss.HasMaturedPairedLoss(sparseRegime, at.AddHours(65)),
             "XAU loss veto reverses when the matured paired window improves");
+        Check(UnifiedXauEdge.DirectionAligned(1, 3, 1, true) &&
+              UnifiedXauEdge.DirectionAligned(-1, 3, -1, true) &&
+              !UnifiedXauEdge.DirectionAligned(-1, 3, 1, true),
+            "XAU volatile direction preserves both trends without allowing countertrend fallback");
+        Check(!UnifiedXauEdge.DirectionAligned(1, 3, 1, false) &&
+              !UnifiedXauEdge.DirectionAligned(1, 0, 1, true),
+            "XAU volatile direction leaves disabled and range behavior unchanged");
         var priority = prefix.RankAtRisk(xauContract, .02);
         Check(priority.Count == 32 && priority.Score > 0 &&
             SeedController.Rank(new[] { ranked[0] with { GrowthScore = priority.Score },

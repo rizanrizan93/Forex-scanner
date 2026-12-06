@@ -5,18 +5,19 @@ using X = Rizan.Portfolio.Xau;
 sealed partial class Simulation
 {
     Leg? unifiedXauLeg;
-    (DateTime Available, int Regime)[]? xauRegimes;
+    (DateTime Available, int Regime, int TrendDirection)[]? xauRegimes;
     UnifiedXauEdge? xauEdge;
     UnifiedXauD1Context? xauD1;
     UnifiedXauVintageContext? xauVintage;
-    (DateTime Available, int Regime)[]? xauEurConfirmation;
+    (DateTime Available, int Regime, int TrendDirection)[]? xauEurConfirmation;
     int xauEurCursor, lastEurRegime;
     int xauRegimeCursor;
-    int currentXauRegime;
+    int currentXauRegime, currentXauTrendDirection;
     readonly string? xauChildScaling = Environment.GetEnvironmentVariable("RESEARCH_XAU_CHILD_SCALING");
     readonly string? xauProtectedAdd = Environment.GetEnvironmentVariable("RESEARCH_XAU_PROTECTED_ADD");
     readonly bool cp17bXauPairedLoss = Environment.GetEnvironmentVariable("RESEARCH_CP17B_XAU_PAIRED_LOSS") == "1";
     readonly bool auditCp78Xau = Environment.GetEnvironmentVariable("RESEARCH_CP78_XAU_TRACE") == "1";
+    readonly bool preserveVolatileDirection = Environment.GetEnvironmentVariable("RESEARCH_CP79_XAU_DIRECTION") == "1";
     readonly Dictionary<long, XauDecisionTrace> cp78XauDecisions = new();
     readonly HashSet<long> unifiedXauBasketTimes = new();
 
@@ -51,6 +52,8 @@ sealed partial class Simulation
         string? arm = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED");
         if (auditCp78Xau && (arm != "v9-cp17b-donor" || cp17bXauPairedLoss))
             throw new InvalidOperationException("CP78_XAU_TRACE_SCOPE");
+        if (preserveVolatileDirection && (arm != "v9-cp17b-donor" || cp17bXauPairedLoss || auditCp78Xau))
+            throw new InvalidOperationException("CP79_XAU_DIRECTION_SCOPE");
         if (cp17bXauPairedLoss && arm != "v9-cp17b-donor")
             throw new InvalidOperationException("CP17B_XAU_PAIRED_LOSS_SCOPE");
         if (xauChildScaling != null && (xauChildScaling is not ("capacity" or "paired") ||
@@ -178,8 +181,14 @@ sealed partial class Simulation
         if (xauRegimes != null)
         {
             while (xauRegimeCursor < xauRegimes.Length && xauRegimes[xauRegimeCursor].Available <= decision)
-                currentXauRegime = xauRegimes[xauRegimeCursor++].Regime;
-            bool followsTrend = currentXauRegime == signal.Side;
+            {
+                var state = xauRegimes[xauRegimeCursor++];
+                currentXauRegime = state.Regime;
+                currentXauTrendDirection = state.TrendDirection;
+            }
+            bool followsTrend = UnifiedXauEdge.DirectionAligned(
+                signal.Side, currentXauRegime, currentXauTrendDirection, preserveVolatileDirection);
+            bool volatileFallback = followsTrend && currentXauRegime == 3;
             var key = new UnifiedXauEdge.Key(signal.Origin, signal.Side, currentXauRegime);
             if (cp17bXauPairedLoss)
             {
@@ -192,6 +201,8 @@ sealed partial class Simulation
                 ? xauEdge!.Qualified(key, decision, out fromPool)
                 : xauEdge?.Allows(key, decision, followsTrend, out fromPool,
                                   usePool: !cp17bXauPairedLoss) ?? followsTrend;
+            if (volatileFallback)
+                seed.RecordCp79VolatileTrend(allowed);
             if (fromPool && xauEurConfirmation != null)
             {
                 while (xauEurCursor < xauEurConfirmation.Length &&

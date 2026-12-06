@@ -1,0 +1,8 @@
+{
+  "checkpoint": "V9_CP79_XAU_VOLATILE_DIRECTION",
+  "hypothesis": "The unified market filter masks both bullish and bearish direction when the volatility classifier is stressed. Retaining the concurrent trend can preserve productive native XAU exposure through regime changes without reverting to indiscriminate intake.",
+  "motivation": "CP78 assigned 437 normal-cost and 440 double-cost late historical CP17B XAU baskets to the unified regime first rejection, and 237 and 244 to minimum volume. That attribution does not identify all regime rejections as volatility-driven. The test targets the specific directional information loss in MarketHistory.",
+  "intervention": "For daily regime 3 only, use the existing completed-day EMA trend divided by ATR to determine directional agreement at the same +0.50/-0.50 cutoffs. Keep the regime-3 evidence cohort, including established paired overrides and vetoes, and leave the range and ordinary trend behavior unchanged. No historical fills or P&L enter the policy.",
+  "control": "CP56 exact v9-cp17b-donor on the same pinned SOURCE15, bootstrap sizing, basket contracts, shared wallet, risk limits, path B and canonical cutoff. All other CP76 and CP77 experiments are disabled.",
+  "evaluation": "Compile deterministic tests, then run native calendar-continuous cost 1x and 2x. Report early balance, annual return, longest underwater interval, realized basket activity, sampled and daily-regime Monte Carlo and normal risk gates. Improvement must clear both costs and all risk/activity gates before wider, prefix and prospective validation."
+}

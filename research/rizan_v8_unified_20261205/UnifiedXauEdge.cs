@@ -4,6 +4,9 @@ sealed class UnifiedXauEdge
     internal readonly record struct Evidence(
         Key Contract, DateTime Entry, DateTime Available, double Normal, double Stress);
 
+    internal static bool DirectionAligned(int side, int regime, int trend, bool preserveVolatileDirection) =>
+        side == regime || preserveVolatileDirection && regime == 3 && side == trend;
+
     sealed class State
     {
         const int Window = 32;

@@ -295,12 +295,13 @@ def apply(tree):
      a.Overnight?Math.Max(0,r.Roll-first.Roll)*cost:0;
     return (r.At.AddMinutes(1)"""),
         (" static List<Market> MarketHistory(Data d){",
-         """ internal static (DateTime Available,int Regime)[] UnifiedMarketHistory(Data data) =>
-  MarketHistory(data).Select(row=>(row.Available,row.Regime)).ToArray();
+         """ internal static (DateTime Available,int Regime,int TrendDirection)[] UnifiedMarketHistory(Data data) =>
+  MarketHistory(data).Select(row=>(row.Available,row.Regime,
+      row.Trend>.5?1:row.Trend<-.5?-1:0)).ToArray();
 
 
  internal static IEnumerable<UnifiedXauEdge.Evidence> UnifiedXauEvidence(Data data, Tape tape,
-     (DateTime Available, int Regime)[] market) {
+     (DateTime Available, int Regime, int TrendDirection)[] market) {
   var signals = tape.Signals.Values.Select(v => (X.Signal)v.Signal).ToDictionary(v => v.AtUtc);
   var ideas = signals.Values.Select(v => {
    var contract = EntryFamilies.XauContract(RP.X(X.FrozenContract.Xau),v.Origin,v.Side);

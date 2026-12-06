@@ -171,6 +171,8 @@ sealed partial class SeedController
     public void RecordXauRegimeReject() => Bump("XauMarketRegimeRejected");
     public void RecordCp17bXauPairedLoss(bool blocked) =>
         Bump(blocked ? "Cp17bXauPairedLossBlocked" : "Cp17bXauPairedLossClear");
+    public void RecordCp79VolatileTrend(bool allowed) =>
+        Bump(allowed ? "Cp79VolatileTrendAllowed" : "Cp79VolatileTrendRejected");
     public void RecordXauExpandedChildren(string status) => Bump("XauExpandedChildren" + status);
     public void RecordXauProtectedAdd(string status, int count)
     {
