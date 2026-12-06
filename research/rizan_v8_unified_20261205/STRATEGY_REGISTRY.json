@@ -372,9 +372,10 @@
     "terminal": "CP46_TERMINAL.json"
   },
   "cp49_xau_downside_guard": {
-    "status": "NATIVE_EXECUTION",
+    "status": "NATIVE_TERMINAL_CANONICAL_RISK_PASS",
     "prereg": "CP49_XAU_DOWNSIDE_ALLOCATION_PREREG.json",
-    "attribution": "CP49_PRE_DRAWDOWN_ATTRIBUTION.json"
+    "attribution": "CP49_PRE_DRAWDOWN_ATTRIBUTION.json",
+    "terminal": "CP49_TERMINAL.json"
   },
   "cp50_frozen_geometry": {
     "status": "NATIVE_EXECUTION",

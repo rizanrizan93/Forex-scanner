@@ -2,15 +2,15 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "CP49 defensive XAU allocation and CP50 original contract geometry",
+      "candidate": "CP50 frozen contract geometry and CP51 validation of new stress leader",
       "status": "NATIVE_EXECUTION",
       "dependency": "Compare with existing CP38 receipts and use CP41 matched-event evidence."
     },
     {
       "order": 2,
       "candidate": "CP47 doubled modeled spreads and market-path ensemble",
-      "status": "WIDER_SPREAD_TERMINAL_ENSEMBLE_PENDING",
-      "dependency": "Separate CP47 validation protocol remains necessary for controller-in-loop risk."
+      "status": "QUALIFICATION_PENDING",
+      "dependency": "CP51 preregistered native paths require 200 per cost. Resume from audited exact seed indices."
     },
     {
       "order": 3,

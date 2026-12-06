@@ -61,12 +61,12 @@
       "cost": 1
     },
     "stress": {
-      "name": "cross-module-rank",
-      "normal_end_usd": 100615.18084852684,
-      "stress_end_usd": 19313.631321973364,
-      "receipt": "receipts/cross-module-rank_B1.json",
-      "stress_receipt": "receipts/cross-module-rank_B2.json",
-      "qualification": "Highest V8 stress endpoint through CP40. Both MC measures fail; normal endpoint is below CP34."
+      "name": "rank-xau-downside-guard",
+      "normal_end_usd": 100384.50047541583,
+      "stress_end_usd": 23784.583048929886,
+      "receipt": "receipts/rank-xau-downside-guard_B1.json",
+      "stress_receipt": "receipts/rank-xau-downside-guard_B2.json",
+      "qualification": "Canonical numeric pass in both fees; highest V8 stress among verified candidates so far. Wider quotes and full prospective and path validation remain in progress."
     },
     "early_growth_stress": {
       "name": "cross-module-rank",
@@ -82,6 +82,22 @@
       "qualification": "Highest stress endpoint through CP34; both sampled and regime MC still fail."
     },
     "growth_risk_challenger": {
+      "name": "rank-xau-downside-guard",
+      "normal_end_usd": 100384.50047541583,
+      "stress_end_usd": 23784.583048929886,
+      "receipt": "receipts/rank-xau-downside-guard_B1.json",
+      "stress_receipt": "receipts/rank-xau-downside-guard_B2.json",
+      "qualification": "Canonical numeric pass in both fees; highest V8 stress among verified candidates so far. Wider quotes and full prospective and path validation remain in progress."
+    },
+    "prior_stress_cp35": {
+      "name": "cross-module-rank",
+      "normal_end_usd": 100615.18084852684,
+      "stress_end_usd": 19313.631321973364,
+      "receipt": "receipts/cross-module-rank_B1.json",
+      "stress_receipt": "receipts/cross-module-rank_B2.json",
+      "qualification": "Highest V8 stress endpoint through CP40. Both MC measures fail; normal endpoint is below CP34."
+    },
+    "prior_growth_risk_cp38": {
       "name": "rank-with-headroom",
       "normal_end_usd": 96234.06396338908,
       "stress_end_usd": 13767.158039852618,
@@ -99,9 +115,9 @@
     "qualification": "Paired archived comparison, stress MC 61.6454%."
   },
   "last_challenger": {
-    "name": "rank-pooled-regime",
-    "terminal": "CP46_TERMINAL.json",
-    "status": "REJECTED"
+    "name": "rank-xau-downside-guard",
+    "terminal": "CP49_TERMINAL.json",
+    "status": "CANONICAL_RISK_PASS"
   },
   "latest_edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json"
 }

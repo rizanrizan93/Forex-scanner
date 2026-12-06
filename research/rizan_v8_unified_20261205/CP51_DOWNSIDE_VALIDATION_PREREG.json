@@ -1,0 +1,14 @@
+{
+  "subject": "CP49 rank-xau-downside-guard, terminal canonical path B",
+  "stress": "Run cost 2 and XAU, EUR and BTC quoted widths doubled, as in CP47. Compare against both paired canonical CP49 and CP47 wide-spread controls. No seeded path in the wide-spread primary scenario.",
+  "causality": "Replay CP49 cost 1 from two independently built market fixtures. Reuse verified physical truncation and the active 2016 OHLC perturbation to regenerate the raw SOURCE15 tape and rebuild native router caches. Reconcile both original incoming financial sequences and preserve measured shock displacements.",
+  "controller_path_seed_ensemble": {
+    "seed_start": 2026120701,
+    "target_generators_per_cost": 200,
+    "initial_batch_per_cost": 2,
+    "progress_rule": "Retain each terminal path and resume only missing seed-cost pairs, with exact input and runtime pins.",
+    "model": "Both arms receive the same pseudorandom intraminute ordering seeds with original M1 candle endpoints. This covers modeled intraminute execution sensitivity; independent market paths and broker evidence remain separately required.",
+    "qualification": "Keep original resampling methods and wider-quote stress separate. No P95 qualification with less than 200 paths per cost, and require a one-sided exact 95% upper breach rate under 5% at 60% drawdown.",
+    "seed_mapping": "For index i in [0,200), seed is the unsigned integer from the first 8 big-endian bytes of SHA-256 over ASCII RIZAN-CP51:{seed_start+i}. Separated seed values avoid neighboring minute shifting."
+  }
+}

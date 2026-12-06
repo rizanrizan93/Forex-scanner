@@ -1,0 +1,101 @@
+{
+  "status": "NATIVE_TERMINAL",
+  "source_checkpoint": "e639f870f4eee8143ff28ee88303558572a92df4",
+  "prereg": "CP49_XAU_DOWNSIDE_ALLOCATION_PREREG.json",
+  "control": "CP38",
+  "decision": "Improve both canonical endpoints relative to CP38 and set a new canonical V8 stress record. Both original modeled MC methods pass at both fees. Wider spread, end-to-end causal diagnostics and controller-in-loop path qualification remain required.",
+  "rows": [
+    {
+      "arm": "rank-xau-downside-guard",
+      "cost": 1,
+      "receipt": "receipts/rank-xau-downside-guard_B1.json",
+      "ending_balance": 100384.50047541583,
+      "floating_dd_pct": 44.987603390175295,
+      "sampled_equity_worst_p95": 59.87469970217251,
+      "daily_regime_worst_p95": 59.187653153885755,
+      "margin_max_pct": 37.1574728703823,
+      "baskets": 2807,
+      "pf": 1.183381523615698,
+      "cash_reconciliation_residual_usd": -2.5029294192790985e-09,
+      "raw_receipt_sha256": "927567d90b50f40e02db5285f967282080663a912562c51788b83f443a4679df",
+      "runtime_sha256": "2d7e97c1014117408e0c6e6d70877ecbbfe79e5c9033570917e68c7b1d0df626",
+      "profile_sha256": "1e1f8023966dcb729875fd0a627dd728d05cec6edcaf93fe5006913f2a654320",
+      "target_gap_usd": 9999899615.499525,
+      "headroom_at_end": 22.62085568944167,
+      "end_2018": 100488.40113154512,
+      "last_exit": "2026-11-09T07:00:40Z",
+      "post_2018_baskets": 716,
+      "maximum_positions": 47,
+      "recovery_fills": 0,
+      "native_xau_recovery_admissions": 0,
+      "distinct_occupancy_ranks": 0,
+      "cp51_caps": {
+        "Calls": 0,
+        "Accelerated": 0,
+        "Rejected": 0,
+        "Settlements": {
+          "XAUUSD": 117,
+          "BTCUSD": 30
+        }
+      },
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 1702,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 4,
+        "RISK_OR_MARGIN_BUDGET": 25,
+        "GROWTH_ENVELOPE_CHANGED": 11,
+        "CP33E_POST_COST_SYMBOL_STRESS": 1,
+        "POST_FILL_STRESS": 1,
+        "UNIFIED_FREEZE_HEADROOM": 1036
+      },
+      "wider_spread": false,
+      "numeric_risk_pass": true,
+      "xau_downside_cap_checks": 4354,
+      "xau_downside_cap_reductions": 3301
+    },
+    {
+      "arm": "rank-xau-downside-guard",
+      "cost": 2,
+      "receipt": "receipts/rank-xau-downside-guard_B2.json",
+      "ending_balance": 23784.583048929886,
+      "floating_dd_pct": 44.948931998133006,
+      "sampled_equity_worst_p95": 58.95317755165183,
+      "daily_regime_worst_p95": 59.469270075048755,
+      "margin_max_pct": 24.355367822546437,
+      "baskets": 1898,
+      "pf": 1.2075111620936039,
+      "cash_reconciliation_residual_usd": 7.785274647176266e-10,
+      "raw_receipt_sha256": "46c57709d2111837fb25aca23ae5482ca8d3c7f43b78bcfe2f85bd470b1a78a4",
+      "runtime_sha256": "2d7e97c1014117408e0c6e6d70877ecbbfe79e5c9033570917e68c7b1d0df626",
+      "profile_sha256": "1e1f8023966dcb729875fd0a627dd728d05cec6edcaf93fe5006913f2a654320",
+      "target_gap_usd": 9999976215.41695,
+      "headroom_at_end": 22.063716030123032,
+      "end_2018": 23793.834052646318,
+      "last_exit": "2026-07-22T07:30:33Z",
+      "post_2018_baskets": 196,
+      "maximum_positions": 30,
+      "recovery_fills": 0,
+      "native_xau_recovery_admissions": 0,
+      "distinct_occupancy_ranks": 0,
+      "cp51_caps": {
+        "Calls": 0,
+        "Accelerated": 0,
+        "Rejected": 0,
+        "Settlements": {
+          "XAUUSD": 81,
+          "BTCUSD": 17
+        }
+      },
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 2403,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 6,
+        "RISK_OR_MARGIN_BUDGET": 25,
+        "GROWTH_ENVELOPE_CHANGED": 4,
+        "UNIFIED_FREEZE_HEADROOM": 1671
+      },
+      "wider_spread": false,
+      "numeric_risk_pass": true,
+      "xau_downside_cap_checks": 3060,
+      "xau_downside_cap_reductions": 1892
+    }
+  ]
+}

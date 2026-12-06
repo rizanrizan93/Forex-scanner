@@ -3,7 +3,7 @@
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint_commit": null,
-  "last_financial_checkpoint": "CP47_WIDER_SPREAD_TERMINAL.json",
+  "last_financial_checkpoint": "CP49_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -14,7 +14,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP49_XAU_DOWNSIDE_ALLOCATION_PREREG.json",
+    "current_batch": "CP51_DOWNSIDE_VALIDATION_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
     "last_batch_status": "NATIVE_EXECUTION"
@@ -115,7 +115,8 @@
       "Full controller-in-loop market-path risk validation. Four controller-in-loop sensitivity paths passed through native execution; only two per cost.",
       "FP Markets broker execution, real tick data and capacity evidence. No certified data or independent records were available in this research environment."
     ],
-    "source15_exact_fixed_configuration": "CP48_SOURCE15_FIXED_POLICY.json"
+    "source15_exact_fixed_configuration": "CP48_SOURCE15_FIXED_POLICY.json",
+    "cp51_model_path_plan": "CP51_DOWNSIDE_VALIDATION_PREREG.json"
   },
-  "previous_verified_remote_checkpoint": "993b59124c0115e6e0bf53850521e97032008d10"
+  "previous_verified_remote_checkpoint": "e639f870f4eee8143ff28ee88303558572a92df4"
 }
