@@ -1,0 +1,10 @@
+{
+ "status": "PREREGISTERED_BEFORE_REPLAY",
+ "control": "CP49 rank-xau-downside-guard",
+ "hypothesis": "The $1.134B historical SMC250/R12 lineage contains a tested H1 XAU compression signal missing as a distinct contract in the continuous selector. Test its exact source and bracket as a concurrent alpha donor while holding the common wallet, other signal families and risk unchanged.",
+ "source_commit": "c2471333ded56e00007ae3ac83624a82cb77afe8",
+ "donor": "SMC250 base3003, compression_break32 H1, H1 trend alignment, 1.25 ATR/4R/240 minute, original nominal risk index 3. Preserve existing SOURCE15. Count exact collisions before replay and use independent shared-intent ranking.",
+ "historical_scope": "The archived $1.134B uses a post-hoc $250 capital handoff and lacks a qualifying cost-2 result. Exclude the handoff and do not impute the growth sleeve's archived return to this raw signal.",
+ "risk": "Same $100 continuous wallet, drawdown, allocation and risk limits as CP49. Existing realized risk sizing and per-symbol caps apply.",
+ "promotion": "Require paired growth improvement, reconciled native terminal evidence, acceptable frequency, drawdown, margin and both MC methods. Compare source prefix and exact historical raw tape before native replay."
+}
