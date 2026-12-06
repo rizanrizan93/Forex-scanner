@@ -145,8 +145,14 @@
     {
       "order": 24,
       "candidate": "Keep trend direction independent from high-volatility classification",
-      "status": "PREREGISTERED",
-      "dependency": "V9_CP79_XAU_VOLATILE_DIRECTION_PREREG.json"
+      "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP79_XAU_VOLATILE_DIRECTION_TERMINAL.json"
+    },
+    {
+      "order": 25,
+      "candidate": "Preserve pre-drawdown growth capacity with independently tested causal recovery and strategy allocation",
+      "status": "READY_FOR_PREREGISTRATION",
+      "dependency": "CP78 shows two separate admission and minimum-volume blockers at both costs. Causal admission needs predictive evidence beyond CP79 direction fallback. Risk changes need tested preservation of high-water mark and limits."
     }
   ],
   "avoid_repeating": [
@@ -182,6 +188,7 @@
     "The same CP74 range reclaim grid on the unchanged cost model",
     "CP75 identical +1R stop tightening and half-budget extra queue on native incumbent XAU",
     "Standalone CP17B native XAU/BTC budget restoration with unchanged unified entry and seed risk policy. Full adoption improved both terminal balances but stopped all late baskets and failed Monte Carlo.",
-    "CP77 same family-side 32-outcome paired-loss veto with unchanged bootstrap or sizing. It activates but does not improve both paired wallets."
+    "CP77 same family-side 32-outcome paired-loss veto with unchanged bootstrap or sizing. It activates but does not improve both paired wallets.",
+    "CP79 same threshold direction fallback during XAU volatility stress with unchanged evidence or risk budget. It reduced ending balances in both costs."
   ]
 }

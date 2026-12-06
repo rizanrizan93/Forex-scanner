@@ -177,6 +177,11 @@
       "prereg": "V9_CP77_CP17B_PAIRED_LOSS_PREREG.json",
       "terminal": "V9_CP77_CP17B_PAIRED_LOSS_TERMINAL.json",
       "promotion": false
+    },
+    "cp79_xau_volatile_direction": {
+      "prereg": "V9_CP79_XAU_VOLATILE_DIRECTION_PREREG.json",
+      "terminal": "V9_CP79_XAU_VOLATILE_DIRECTION_TERMINAL.json",
+      "promotion": false
     }
   },
   "native_development_references": {

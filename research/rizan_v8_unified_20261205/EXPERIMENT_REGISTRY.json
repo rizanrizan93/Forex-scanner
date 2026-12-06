@@ -1492,6 +1492,28 @@
       "receipt": "V9_CP78_XAU_MATCHED_ROUTING_TERMINAL.json",
       "raw_receipt_sha256": "6b8e567830d247dc86bba04d1c28e572bb724e4746995929d7e83f362f623703",
       "runtime_sha256": "8ef7eaba28bab203396bfc1461c96517f22dd2b4d8ed39bcfa84c213c409b8d6"
+    },
+    {
+      "arm": "v9-xau-volatile-direction",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-volatile-direction_B1.json",
+      "end_usd": 29397.800557598595,
+      "wider_spread": false,
+      "raw_receipt_sha256": "0b415e423bb089aad630f107d62fc00646ac3573f1bcad6170d559b8beac470c",
+      "runtime_sha256": "ca9fab150d2f62b632cabb43f93e9e86711e37981f2d0c31e66c45eb86a52b5a",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-xau-volatile-direction",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-volatile-direction_B2.json",
+      "end_usd": 6048.029562701804,
+      "wider_spread": false,
+      "raw_receipt_sha256": "39d531f798ba9eac2fa992fc21150f1a828c681bb131c9799cb4d66b31838657",
+      "runtime_sha256": "ca9fab150d2f62b632cabb43f93e9e86711e37981f2d0c31e66c45eb86a52b5a",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
     }
   ],
   "failed_attempts": [

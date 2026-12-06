@@ -128,6 +128,8 @@ For CP77, build the unified DLL with the paired-loss source from commit `c21cb06
 
 For CP78, build at `1422352dbfd795d6dcaaed03472289cc90af69f2` and run canonical CP56 donor costs 1 and 2 with `--cp78-xau-trace` in `B1` and `B2` directories. The native run emits a `receipt.json.cp78_xau.json` sidecar. From the checkpoint containing the audit script, use `audit_cp78_xau_funnel.py --legacy <CP76 legacy output parent> --traces <CP78 trace output parent> --output V9_CP78_XAU_MATCHED_ROUTING_TERMINAL.json`. It requires exact financial hashes for each historical and traced control replay.
 
+For CP79, build at `37106b0ca503e84f4ff87bde2d30dd679a44b6e9` and run the native self-test. Run the same canonical pair with `--cp79-xau-direction` in place of the trace switch. Use `audit_results.py` to generate the paired receipts, then `audit_cp79_volatile_direction.py --runs <CP79 output parent> --controls <CP78 trace output parent> --receipts <CP79 audited receipts> --runtime <CP79 DLL> --output V9_CP79_XAU_VOLATILE_DIRECTION_TERMINAL.json`.
+
 For CP57, run `prepare_v9_10512.py --inputs ... --source15 ... --output ...` and compare the committed manifest. The archive's verified restore code maps each expanded identifier to an economic family and original bracket variant. No stored admission code is imported. Use `v9-10512-causal --archived-geometry <generated output>` on both costs. Regenerated input prefixes of both donors were checked before native financial execution.
 
 ## V9 CP58 native XAU attribution
