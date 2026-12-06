@@ -152,6 +152,7 @@ sealed partial class SeedController
     bool PersistenceExperiment => InheritRankHeadroom || unifiedArm is UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
     public Func<bool>? EurBasketBusy { get; set; }
     public Func<bool>? EurBasketPending { get; set; }
+    public Action<DateTime, string>? XauAllocationAudit { get; set; }
     public Func<string, string, bool>? OwnsEurBasketOrder { get; set; }
     public Func<string, string, bool>? IsCurrentEurBasketOrder { get; set; }
     bool UseShadowEvidence => !FixedOrder || SeedSizingExperiment;
@@ -359,6 +360,8 @@ sealed partial class SeedController
             if (!XauBasketEnabled)
                 throw new InvalidOperationException("UNIFIED_UNRECONCILED_WALLET");
             Bump("BasketTransportNotReady");
+            if (basket.HasValue)
+                XauAllocationAudit?.Invoke(at, "transport-not-ready");
             return;
         }
         double reference = Math.Min(host.Account.Balance, host.Account.Equity);
@@ -539,6 +542,8 @@ sealed partial class SeedController
             if (owners.Count > 0 && (!ConcurrentPositions || owners.Values.Any(o => o.Module.Symbol == symbol)))
             {
                 Bump("OwnershipConflict");
+                if (intent.XauBasket)
+                    XauAllocationAudit?.Invoke(at, "seed-ownership-conflict");
                 continue;
             }
             if (BtcBasketPending?.Invoke() == true ||
@@ -547,11 +552,18 @@ sealed partial class SeedController
                 (EurBasketBusy?.Invoke() == true && (symbol == 0 || EurBasketPending?.Invoke() == true)))
             {
                 Bump("BasketOwnershipConflict");
+                if (intent.XauBasket)
+                    XauAllocationAudit?.Invoke(at, "basket-ownership-conflict");
                 continue;
             }
             if (intent.XauBasket || intent.BtcBasket || intent.EurBasket)
             {
-                if (!halted && host.Server.TimeInUtc < at.AddMinutes(1) && commitBasket!(intent))
+                bool eligible = !halted && host.Server.TimeInUtc < at.AddMinutes(1);
+                bool committed = eligible && commitBasket!(intent);
+                if (intent.XauBasket)
+                    XauAllocationAudit?.Invoke(at,
+                        committed ? "prepared" : !eligible ? "halted-or-expired" : "commit-refused");
+                if (committed)
                     Bump(intent.XauBasket ? "XauBasketsPrepared" :
                         intent.BtcBasket ? "BtcBasketRequests" : "EurBasketsPrepared");
                 continue;

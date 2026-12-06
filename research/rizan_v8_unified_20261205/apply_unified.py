@@ -49,7 +49,8 @@ def apply(tree):
          "else seed.Enter(at);if(seed.GrowthEnabled)"),
         ('if(V5ReplayGate.Enabled)File.WriteAllText(args[2]+".v5_gate.json",JsonSerializer.Serialize(engine.V5Audit()));',
          'if(V5ReplayGate.Enabled)File.WriteAllText(args[2]+".v5_gate.json",JsonSerializer.Serialize(engine.V5Audit()));'
-         'if(engine.UnifiedAudit() is object unifiedAudit)File.WriteAllText(args[2]+".unified.json",JsonSerializer.Serialize(unifiedAudit));'),
+         'if(engine.UnifiedAudit() is object unifiedAudit)File.WriteAllText(args[2]+".unified.json",JsonSerializer.Serialize(unifiedAudit));'
+         'if(engine.Cp78XauAudit() is object cp78)File.WriteAllText(args[2]+".cp78_xau.json",JsonSerializer.Serialize(cp78));'),
         ("if(l.IsXau&&l.Basket!=null&&(!AdaptiveGrowthBrain.Enabled",
          "if(!seed.XauBasketEnabled&&l.IsXau&&l.Basket!=null&&(!AdaptiveGrowthBrain.Enabled"),
         ("    if(l.IsXau&&l.Basket!=null&&ix>0){dynamic b=l.Basket!;",

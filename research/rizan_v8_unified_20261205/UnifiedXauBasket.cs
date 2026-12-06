@@ -16,11 +16,41 @@ sealed partial class Simulation
     readonly string? xauChildScaling = Environment.GetEnvironmentVariable("RESEARCH_XAU_CHILD_SCALING");
     readonly string? xauProtectedAdd = Environment.GetEnvironmentVariable("RESEARCH_XAU_PROTECTED_ADD");
     readonly bool cp17bXauPairedLoss = Environment.GetEnvironmentVariable("RESEARCH_CP17B_XAU_PAIRED_LOSS") == "1";
+    readonly bool auditCp78Xau = Environment.GetEnvironmentVariable("RESEARCH_CP78_XAU_TRACE") == "1";
+    readonly Dictionary<long, XauDecisionTrace> cp78XauDecisions = new();
     readonly HashSet<long> unifiedXauBasketTimes = new();
+
+    sealed record XauDecisionTrace(string Stage, double Equity, double UsedMargin,
+        int OpenPositions, double RequestedUnits, double ApprovedUnits, string? Allocation = null);
+
+    UnifiedTradeIntent? TraceXauRejection(DateTime at, string reason, double requested = 0, double approved = 0)
+    {
+        TraceXauDecision(at, reason, requested, approved);
+        return null;
+    }
+
+    void TraceXauDecision(DateTime at, string stage, double requested, double approved)
+    {
+        if (auditCp78Xau)
+            cp78XauDecisions.Add(at.Ticks, new(stage, host.Account.Equity,
+                host.Account.Margin, host.Positions.Count, requested, approved));
+    }
+
+    public object? Cp78XauAudit() => !auditCp78Xau ? null : new
+    {
+        Signals = xt.Signals.ToDictionary(p => p.Key.Ticks, p =>
+        {
+            var signal = (X.Signal)p.Value.Signal;
+            return new { signal.Side, signal.Origin };
+        }),
+        Decisions = cp78XauDecisions,
+    };
 
     void ConfigureUnifiedBasket()
     {
         string? arm = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED");
+        if (auditCp78Xau && (arm != "v9-cp17b-donor" || cp17bXauPairedLoss))
+            throw new InvalidOperationException("CP78_XAU_TRACE_SCOPE");
         if (cp17bXauPairedLoss && arm != "v9-cp17b-donor")
             throw new InvalidOperationException("CP17B_XAU_PAIRED_LOSS_SCOPE");
         if (xauChildScaling != null && (xauChildScaling is not ("capacity" or "paired") ||
@@ -46,6 +76,9 @@ sealed partial class Simulation
             !string.IsNullOrEmpty((string)unifiedXauLeg.State.PendingLabel);
         seed.OwnsXauBasketOrder = OwnsXauBasketOrder;
         seed.IsCurrentXauBasketOrder = IsCurrentXauBasketOrder;
+        if (auditCp78Xau)
+            seed.XauAllocationAudit = (at, outcome) =>
+                cp78XauDecisions[at.Ticks] = cp78XauDecisions[at.Ticks] with { Allocation = outcome };
         host.UnifiedSeedOwner = seed.OwnsSeedPosition;
         if (seed.BtcBasketEnabled)
             ConfigureUnifiedBtcBasket();
@@ -107,24 +140,29 @@ sealed partial class Simulation
     UnifiedTradeIntent? ProposeUnifiedBasket(DateTime at, bool xauMarket)
     {
         var leg = unifiedXauLeg;
-        if (seed.XauOffControl || leg == null || !xauMarket || leg.Basket != null || leg.Acks.Count != 0 ||
-            (bool)leg.State.Quarantined || host.Positions.Any(p => p.SymbolName == leg.Symbol))
+        if (seed.XauOffControl || leg == null || !xt.Signals.TryGetValue(at, out var point))
             return null;
-        if (!xt.Signals.TryGetValue(at, out var point))
-            return null;
+        if (!xauMarket)
+            return TraceXauRejection(at, "market-unavailable");
+        if (leg.Basket != null || leg.Acks.Count != 0)
+            return TraceXauRejection(at, "native-basket-busy");
+        if ((bool)leg.State.Quarantined)
+            return TraceXauRejection(at, "quarantined");
+        if (host.Positions.Any(p => p.SymbolName == leg.Symbol))
+            return TraceXauRejection(at, "xau-owned");
 
         var signal = (X.Signal)point.Signal;
         var decision = host.Server.TimeInUtc;
         if (signal.AtUtc > decision || decision >= at.AddMinutes(1) ||
             at <= (DateTime)leg.State.LastSignalUtc || at <= (DateTime)leg.State.LastRealExitUtc)
-            return null;
+            return TraceXauRejection(at, "signal-clock-or-exit");
 
         if (xauD1 != null && signal.Origin == EntryFamilies.Incumbent)
         {
             bool d1Eligible = signal.Side > 0 && xauD1.Allowed(decision);
             seed.RecordD1GrowthAdmission(d1Eligible);
             if (!d1Eligible)
-                return null;
+                return TraceXauRejection(at, "d1-filter");
         }
 
         bool vintageIncumbent = xauVintage != null && signal.Origin == EntryFamilies.Incumbent;
@@ -133,7 +171,7 @@ sealed partial class Simulation
             bool admitted = xauVintage!.TryDirection(at, signal.Side, seed.XauVintageCalendar, out _);
             seed.RecordXauVintageAdmission(admitted);
             if (!admitted)
-                return null;
+                return TraceXauRejection(at, "vintage-filter");
         }
 
         bool fromPool = false;
@@ -148,7 +186,7 @@ sealed partial class Simulation
                 bool blocked = xauEdge!.HasMaturedPairedLoss(key, decision);
                 seed.RecordCp17bXauPairedLoss(blocked);
                 if (blocked)
-                    return null;
+                    return TraceXauRejection(at, "paired-loss-veto");
             }
             bool allowed = seed.QualifiedXauIntake
                 ? xauEdge!.Qualified(key, decision, out fromPool)
@@ -162,7 +200,7 @@ sealed partial class Simulation
                 if (lastEurRegime != signal.Side)
                 {
                     seed.RecordXauIntermarketReject();
-                    return null;
+                    return TraceXauRejection(at, "intermarket-filter");
                 }
             }
             if (allowed && fromPool)
@@ -176,14 +214,14 @@ sealed partial class Simulation
             if (!allowed && !preserved && !replacesPriceVote && !seed.Cp17bNativeIntake)
             {
                 seed.RecordXauRegimeReject();
-                return null;
+                return TraceXauRejection(at, "market-regime-filter");
             }
         }
 
         var robot = (X.RizanRobot)leg.Context;
         var basket = robot.PreviewUnifiedBasket(signal, decision);
         if (basket == null && xauChildScaling == null || basket != null && basket.ExitUtc <= decision)
-            return null;
+            return TraceXauRejection(at, basket == null ? "native-preview-refused" : "native-preview-expired");
 
         var symbol = host.Symbols.GetSymbol(leg.Symbol);
         double unit = robot.UnifiedChildUnits;
@@ -232,7 +270,7 @@ sealed partial class Simulation
             }
         }
         if (basket == null || cap < symbol.VolumeInUnitsMin)
-            return null;
+            return TraceXauRejection(at, "below-volume-minimum", (basket?.InitialWanted ?? 0) * unit, cap);
 
         double oneChildRisk = ChildRisk(basket);
         var geometry = new SeedGeometry(basket.Entry, basket.Stop, basket.Target, basket.ExitUtc,
@@ -241,6 +279,7 @@ sealed partial class Simulation
         var (score, count) = seed.EvidenceRankEnabled && xauEdge != null
             ? fromPool ? xauEdge.RankPooledAtRisk(contract, rankRisk) : xauEdge.RankAtRisk(contract, rankRisk)
             : (0d, 0);
+        TraceXauDecision(at, "proposed", basket.InitialWanted * unit, cap);
         return new(new(1, 0), 0, 0, 0, 0, at, decision, geometry,
             symbol.GetEstimatedMargin(signal.Side > 0 ? TradeType.Buy : TradeType.Sell, cap),
             (cap / unit) * oneChildRisk * 1.5, cap, score, count, XauBasket: true, ExpandedXauChildren: expanded);

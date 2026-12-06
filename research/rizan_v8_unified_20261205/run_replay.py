@@ -220,6 +220,8 @@ def run(args):
         env["RESEARCH_CP17B_NATIVE_BUDGET"] = args.cp17b_native_budget
     if args.cp17b_xau_paired_loss:
         env["RESEARCH_CP17B_XAU_PAIRED_LOSS"] = "1"
+    if args.cp78_xau_trace:
+        env["RESEARCH_CP78_XAU_TRACE"] = "1"
     if args.wider_spread:
         env["RESEARCH_V8_SPREAD_X2"] = "1"
     if args.path_seed is not None:
@@ -297,6 +299,8 @@ if __name__ == "__main__":
                                  help="Preregistered CP76 growth sizing ablation on the CP56 donor")
     xau_experiments.add_argument("--cp17b-xau-paired-loss", action="store_true",
                                  help="Preregistered CP77 pooled paired loss veto on the CP56 donor")
+    xau_experiments.add_argument("--cp78-xau-trace", action="store_true",
+                                 help="Trace native XAU entry, allocation and volume on the CP56 donor")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if (args.xau_child_scaling or args.xau_protected_add) and args.arm != "v9-xau-displacement-full":
@@ -315,7 +319,7 @@ if __name__ == "__main__":
         parser.error("--cp17b-tape is required for the V9 donor arms and optional for the legacy control")
     if args.arm == "legacy" and args.cp17b_tape and (args.variant != "canonical" or args.path != "B"):
         parser.error("The legacy CP17B attribution control requires canonical path B")
-    if (args.cp17b_native_budget or args.cp17b_xau_paired_loss) and args.arm != "v9-cp17b-donor":
+    if (args.cp17b_native_budget or args.cp17b_xau_paired_loss or args.cp78_xau_trace) and args.arm != "v9-cp17b-donor":
         parser.error("CP17B modifiers require the CP56 donor control")
     if (args.arm == "v9-10512-causal") != bool(args.archived_geometry):
         parser.error("--archived-geometry belongs to the preregistered V9 geometry arm")
