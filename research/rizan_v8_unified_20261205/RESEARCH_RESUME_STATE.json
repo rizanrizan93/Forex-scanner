@@ -15,7 +15,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP77_CP17B_PAIRED_LOSS_PREREG.json",
+    "current_batch": "V9_CP79_XAU_VOLATILE_DIRECTION_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
     "last_batch_status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
@@ -78,7 +78,8 @@
       "V9_CP65": "5b1828e056a742307c6496fc8b234f7335a665a73656681faaa6dc63dd71d9a4",
       "V9_CP76": "943e9efc2a745a4ee3023ce441bb470d3fd2ddc5b365628eff2606bc8c9e461d",
       "V9_CP76_REBUILT_LEGACY": "c3a9a1d2ba732d78cc542df4a41b40dba102b32aa1f6b199ff595a9a523ec463",
-      "V9_CP77": "fb50409d3a78b9711910885a472460575df4b258af810e7e96d6976b3e5f11a3"
+      "V9_CP77": "fb50409d3a78b9711910885a472460575df4b258af810e7e96d6976b3e5f11a3",
+      "V9_CP78": "8ef7eaba28bab203396bfc1461c96517f22dd2b4d8ed39bcfa84c213c409b8d6"
     }
   },
   "cache_manifest": {
@@ -203,7 +204,7 @@
       "scope": "Complete canonical financial run agrees with physically truncated and regenerated native and SOURCE15 data before December 30, 2020 UTC. Independent prospective and broker validation remain open."
     }
   },
-  "previous_verified_remote_checkpoint": "ed077388ec1084ed2b16b99e5a2826ea563b3fde",
+  "previous_verified_remote_checkpoint": "1422352dbfd795d6dcaaed03472289cc90af69f2",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -254,7 +255,8 @@
     "cp74_range_reclaim_terminal": "V9_CP74_RANGE_RECLAIM_TERMINAL.json",
     "cp75_protected_add_terminal": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json",
     "cp76_cp17b_native_budget_terminal": "V9_CP76_CP17B_NATIVE_BUDGET_TERMINAL.json",
-    "cp77_cp17b_paired_loss_terminal": "V9_CP77_CP17B_PAIRED_LOSS_TERMINAL.json"
+    "cp77_cp17b_paired_loss_terminal": "V9_CP77_CP17B_PAIRED_LOSS_TERMINAL.json",
+    "cp78_xau_matched_routing_terminal": "V9_CP78_XAU_MATCHED_ROUTING_TERMINAL.json"
   },
   "target_status": "INCOMPLETE",
   "original_native_development_references": {

@@ -1,0 +1,411 @@
+{
+  "status": "PAIRED_NATIVE_MATCHED_ATTRIBUTION_COMPLETE",
+  "prereg": "V9_CP78_XAU_MATCHED_ROUTING_PREREG.json",
+  "canonical_inputs": {
+    "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+    "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+    "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+  },
+  "financial_change": false,
+  "notes": "Raw financial control SHA and legacy raw SHA are exact matches. Historical P&L per blocking stage is descriptive, not a counterfactual estimate or causal admission input. 2026 ends at the canonical cutoff.",
+  "rows": [
+    {
+      "cost": 1,
+      "legacy_raw_sha256": "44861c0c5ef1d7286881d881d3654f7e34020ef04b5d10c36c5a3749de8043fb",
+      "traced_control_raw_sha256": "5cf4f634c14e9cab129eac5202bb17e7cd2d659c9ade48bb170b0e38a78d0deb",
+      "trace_sha256": "b2084d60d13e1e1f30b93e1a6ca1dc263be4b4c76e794b241e1d94a50cd24245",
+      "runtime_sha256": "8ef7eaba28bab203396bfc1461c96517f22dd2b4d8ed39bcfa84c213c409b8d6",
+      "evaluated_source_signals": 3708,
+      "total_source_signals": 3708,
+      "legacy_growth": {
+        "annual_close_usd": {
+          "2012": 360.7539999999922,
+          "2013": 1395.4994999998728,
+          "2014": 2247.283526315363,
+          "2015": 1734.3285263153693,
+          "2016": 1780.7958421048647,
+          "2017": 1813.2959999996406,
+          "2018": 1909.0992710523367,
+          "2019": 4610.589865152636,
+          "2020": 16860.840008295712,
+          "2021": 34394.80434323473,
+          "2022": 109438.92990947746,
+          "2023": 239932.48359348314,
+          "2024": 813691.326910592,
+          "2025": 2112035.8976761666,
+          "2026": 4685910.295050044
+        },
+        "annual_return_pct": {
+          "2012": 260.7539999999922,
+          "2013": 286.8285590734692,
+          "2014": 61.037931315315255,
+          "2015": -22.825557789810013,
+          "2016": 2.6792683787665306,
+          "2017": 1.8250355895014447,
+          "2018": 5.28337739964766,
+          "2019": 141.50603036012788,
+          "2020": 265.698110251182,
+          "2021": 103.99223482526448,
+          "2022": 218.18448163669663,
+          "2023": 119.23869667945728,
+          "2024": 239.13345734762066,
+          "2025": 159.5622968841397,
+          "2026": 121.86698153217294
+        },
+        "end_2018_usd": 1909.0992710523367,
+        "end_2026_usd": 4685910.295050044,
+        "growth_multiple_through_2018": 19.090992710523366,
+        "growth_multiple_after_2018": 2454.5136893101785,
+        "nonpositive_years": 1,
+        "longest_run_nonpositive_years": 1,
+        "longest_observed_underwater_days": 1681.0615972222222,
+        "longest_days_without_basket_close": 40.08136574074074
+      },
+      "unified_growth": {
+        "annual_close_usd": {
+          "2012": 659.5709999999945,
+          "2013": 3481.4641052627817,
+          "2014": 6889.166605261804,
+          "2015": 37895.283605258745,
+          "2016": 54934.99286840442,
+          "2017": 49757.24181577225,
+          "2018": 48823.4835789301,
+          "2019": 48654.44842445136,
+          "2020": 48639.3095400073,
+          "2021": 48637.150540007315,
+          "2022": 48637.46372308348,
+          "2023": 48636.871223083486,
+          "2024": 48629.981223083494,
+          "2025": 48629.981223083494,
+          "2026": 48628.635223083504
+        },
+        "annual_return_pct": {
+          "2012": 559.5709999999945,
+          "2013": 427.837655879778,
+          "2014": 97.8813050189931,
+          "2015": 450.07065116287225,
+          "2016": 44.96525066454726,
+          "2017": -9.425232956770124,
+          "2018": -1.8766278088713562,
+          "2019": -0.3462169064718079,
+          "2020": -0.031115108554902182,
+          "2021": -0.004438796562700187,
+          "2022": 0.0006439174019989835,
+          "2023": -0.0012181967451341258,
+          "2024": -0.014166207296495426,
+          "2025": 0.0,
+          "2026": -0.00276783985133644
+        },
+        "end_2018_usd": 48823.4835789301,
+        "end_2026_usd": 48628.635223083504,
+        "growth_multiple_through_2018": 488.234835789301,
+        "growth_multiple_after_2018": 0.9960091263145614,
+        "nonpositive_years": 9,
+        "longest_run_nonpositive_years": 5,
+        "longest_observed_underwater_days": 3877.9900462962964,
+        "longest_days_without_basket_close": 578.0968634259259
+      },
+      "through_2018": {
+        "legacy_filled_baskets": 175,
+        "unified_filled_baskets": 82,
+        "first_blocking_stage": {
+          "market-regime-filter": {
+            "legacy_filled_baskets": 125,
+            "legacy_realized_pnl_usd": -122.36930789456227,
+            "legacy_median_first_volume": 4,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 49435.29334208802,
+            "unified_median_initial_volume_requested": 0,
+            "unified_median_initial_volume_approved": 0
+          },
+          "matched-fill": {
+            "legacy_filled_baskets": 22,
+            "legacy_realized_pnl_usd": -156.1984999999734,
+            "legacy_median_first_volume": 5.0,
+            "matched_unified_median_first_volume": 81.5,
+            "unified_median_equity_at_decision": 44676.208105252335,
+            "unified_median_initial_volume_requested": 871.0,
+            "unified_median_initial_volume_approved": 91.5
+          },
+          "xau-owned": {
+            "legacy_filled_baskets": 22,
+            "legacy_realized_pnl_usd": -261.24384210522885,
+            "legacy_median_first_volume": 5.0,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 49149.72809208803,
+            "unified_median_initial_volume_requested": 0.0,
+            "unified_median_initial_volume_approved": 0.0
+          },
+          "native-preview-refused": {
+            "legacy_filled_baskets": 5,
+            "legacy_realized_pnl_usd": -15.687499999992756,
+            "legacy_median_first_volume": 3,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 59797.69997366956,
+            "unified_median_initial_volume_requested": 0,
+            "unified_median_initial_volume_approved": 0
+          },
+          "native-basket-busy": {
+            "legacy_filled_baskets": 1,
+            "legacy_realized_pnl_usd": -18.737999999995246,
+            "legacy_median_first_volume": 6,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 57259.46686840408,
+            "unified_median_initial_volume_requested": 0,
+            "unified_median_initial_volume_approved": 0
+          }
+        }
+      },
+      "after_2018": {
+        "legacy_filled_baskets": 688,
+        "unified_filled_baskets": 23,
+        "first_blocking_stage": {
+          "market-regime-filter": {
+            "legacy_filled_baskets": 437,
+            "legacy_realized_pnl_usd": 2698579.5436577755,
+            "legacy_median_first_volume": 216,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 48637.46372308348,
+            "unified_median_initial_volume_requested": 0,
+            "unified_median_initial_volume_approved": 0
+          },
+          "below-volume-minimum": {
+            "legacy_filled_baskets": 237,
+            "legacy_realized_pnl_usd": 1071200.9007945543,
+            "legacy_median_first_volume": 790,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 48634.12822308349,
+            "unified_median_initial_volume_requested": 948,
+            "unified_median_initial_volume_approved": 0
+          },
+          "matched-fill": {
+            "legacy_filled_baskets": 6,
+            "legacy_realized_pnl_usd": 67.5545000000106,
+            "legacy_median_first_volume": 10.5,
+            "matched_unified_median_first_volume": 1.0,
+            "unified_median_equity_at_decision": 48700.05999120188,
+            "unified_median_initial_volume_requested": 787.5,
+            "unified_median_initial_volume_approved": 1.0
+          },
+          "xau-owned": {
+            "legacy_filled_baskets": 5,
+            "legacy_realized_pnl_usd": 160.99986315791182,
+            "legacy_median_first_volume": 20,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 48705.63871539875,
+            "unified_median_initial_volume_requested": 0,
+            "unified_median_initial_volume_approved": 0
+          },
+          "native-basket-busy": {
+            "legacy_filled_baskets": 2,
+            "legacy_realized_pnl_usd": -175.4198499999893,
+            "legacy_median_first_volume": 18.5,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 48744.70112949161,
+            "unified_median_initial_volume_requested": 0.0,
+            "unified_median_initial_volume_approved": 0.0
+          },
+          "native-preview-refused": {
+            "legacy_filled_baskets": 1,
+            "legacy_realized_pnl_usd": -238.92200000000108,
+            "legacy_median_first_volume": 27,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 48650.731943581304,
+            "unified_median_initial_volume_requested": 0,
+            "unified_median_initial_volume_approved": 0
+          }
+        }
+      }
+    },
+    {
+      "cost": 2,
+      "legacy_raw_sha256": "5de39adc96dc6df8f5ac7b6a25dd115d32b548ff0ee82e31eee34ae05b081373",
+      "traced_control_raw_sha256": "6b8e567830d247dc86bba04d1c28e572bb724e4746995929d7e83f362f623703",
+      "trace_sha256": "9862a9f9aecb6e09c5bbda3f66172167a4cba7b80a960373f43d0251c89a60dc",
+      "runtime_sha256": "8ef7eaba28bab203396bfc1461c96517f22dd2b4d8ed39bcfa84c213c409b8d6",
+      "evaluated_source_signals": 3708,
+      "total_source_signals": 3708,
+      "legacy_growth": {
+        "annual_close_usd": {
+          "2012": 166.46850000001953,
+          "2013": 307.1345000000937,
+          "2014": 542.9720000002309,
+          "2015": 1335.6845000006617,
+          "2016": 2387.5924736852285,
+          "2017": 2023.6144473697198,
+          "2018": 1933.6184473699025,
+          "2019": 3657.5186399816907,
+          "2020": 10663.40598559303,
+          "2021": 19065.875442013174,
+          "2022": 51675.98957095627,
+          "2023": 86403.74987167305,
+          "2024": 245075.33239302656,
+          "2025": 589242.9027346259,
+          "2026": 1216118.7755587685
+        },
+        "annual_return_pct": {
+          "2012": 66.46850000001953,
+          "2013": 84.50007058395892,
+          "2014": 76.78639162974699,
+          "2015": 145.99509735310363,
+          "2016": 78.75422479515525,
+          "2017": -15.244562475677093,
+          "2018": -4.447289853894521,
+          "2019": 89.1541035387115,
+          "2020": 191.5475499981706,
+          "2021": 78.79723859123845,
+          "2022": 171.0391648583003,
+          "2023": 67.20289362438258,
+          "2024": 183.63969475516137,
+          "2025": 140.43337898636764,
+          "2026": 106.38666497549067
+        },
+        "end_2018_usd": 1933.6184473699025,
+        "end_2026_usd": 1216118.7755587685,
+        "growth_multiple_through_2018": 19.336184473699024,
+        "growth_multiple_after_2018": 628.9342022015392,
+        "nonpositive_years": 2,
+        "longest_run_nonpositive_years": 2,
+        "longest_observed_underwater_days": 1096.66875,
+        "longest_days_without_basket_close": 49.14849537037037
+      },
+      "unified_growth": {
+        "annual_close_usd": {
+          "2012": 580.451500000093,
+          "2013": 2547.2422368429097,
+          "2014": 2462.633736843628,
+          "2015": 6488.178236845202,
+          "2016": 9214.422026321588,
+          "2017": 8369.235500006014,
+          "2018": 8350.321078953399,
+          "2019": 8356.997356297094,
+          "2020": 8352.190528985931,
+          "2021": 8349.615528985938,
+          "2022": 8349.204655442303,
+          "2023": 8349.26515544231,
+          "2024": 8343.019155442316,
+          "2025": 8343.019155442316,
+          "2026": 8341.983655442318
+        },
+        "annual_return_pct": {
+          "2012": 480.451500000093,
+          "2013": 338.83808325803307,
+          "2014": -3.3215725923321227,
+          "2015": 163.4650106418642,
+          "2016": 42.01863281120324,
+          "2017": -9.172431259402325,
+          "2018": -0.22599938850570434,
+          "2019": 0.0799523429167559,
+          "2020": -0.05751859317677521,
+          "2021": -0.030830235386236637,
+          "2022": -0.004920867819702135,
+          "2023": 0.000724619918934799,
+          "2024": -0.07480897879883486,
+          "2025": 0.0,
+          "2026": -0.012411574044179918
+        },
+        "end_2018_usd": 8350.321078953399,
+        "end_2026_usd": 8341.983655442318,
+        "growth_multiple_through_2018": 83.50321078953398,
+        "growth_multiple_after_2018": 0.9990015445595146,
+        "nonpositive_years": 9,
+        "longest_run_nonpositive_years": 3,
+        "longest_observed_underwater_days": 3877.9900462962964,
+        "longest_days_without_basket_close": 578.096875
+      },
+      "through_2018": {
+        "legacy_filled_baskets": 121,
+        "unified_filled_baskets": 77,
+        "first_blocking_stage": {
+          "market-regime-filter": {
+            "legacy_filled_baskets": 95,
+            "legacy_realized_pnl_usd": -199.507184210139,
+            "legacy_median_first_volume": 9,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 8369.235500006014,
+            "unified_median_initial_volume_requested": 0,
+            "unified_median_initial_volume_approved": 0
+          },
+          "matched-fill": {
+            "legacy_filled_baskets": 10,
+            "legacy_realized_pnl_usd": -228.87647368414827,
+            "legacy_median_first_volume": 13.0,
+            "matched_unified_median_first_volume": 13.0,
+            "unified_median_equity_at_decision": 9024.082026321432,
+            "unified_median_initial_volume_requested": 176.0,
+            "unified_median_initial_volume_approved": 15.0
+          },
+          "xau-owned": {
+            "legacy_filled_baskets": 8,
+            "legacy_realized_pnl_usd": 101.59600000002649,
+            "legacy_median_first_volume": 10.0,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 9447.290026321396,
+            "unified_median_initial_volume_requested": 0.0,
+            "unified_median_initial_volume_approved": 0.0
+          },
+          "native-preview-refused": {
+            "legacy_filled_baskets": 5,
+            "legacy_realized_pnl_usd": -90.9644473683837,
+            "legacy_median_first_volume": 14,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 10104.962526321102,
+            "unified_median_initial_volume_requested": 0,
+            "unified_median_initial_volume_approved": 0
+          },
+          "below-volume-minimum": {
+            "legacy_filled_baskets": 2,
+            "legacy_realized_pnl_usd": -15.258999999992646,
+            "legacy_median_first_volume": 8.5,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 8349.907078953396,
+            "unified_median_initial_volume_requested": 162.0,
+            "unified_median_initial_volume_approved": 0.0
+          },
+          "native-basket-busy": {
+            "legacy_filled_baskets": 1,
+            "legacy_realized_pnl_usd": -58.598499999986814,
+            "legacy_median_first_volume": 23,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 9444.219526321474,
+            "unified_median_initial_volume_requested": 0,
+            "unified_median_initial_volume_approved": 0
+          }
+        }
+      },
+      "after_2018": {
+        "legacy_filled_baskets": 685,
+        "unified_filled_baskets": 3,
+        "first_blocking_stage": {
+          "market-regime-filter": {
+            "legacy_filled_baskets": 440,
+            "legacy_realized_pnl_usd": 770711.5696473598,
+            "legacy_median_first_volume": 89.0,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 8349.26515544231,
+            "unified_median_initial_volume_requested": 0.0,
+            "unified_median_initial_volume_approved": 0.0
+          },
+          "below-volume-minimum": {
+            "legacy_filled_baskets": 244,
+            "legacy_realized_pnl_usd": 271285.33402891894,
+            "legacy_median_first_volume": 239.0,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 8347.211092214126,
+            "unified_median_initial_volume_requested": 161.5,
+            "unified_median_initial_volume_approved": 0.0
+          },
+          "native-preview-refused": {
+            "legacy_filled_baskets": 1,
+            "legacy_realized_pnl_usd": -169.88299999999845,
+            "legacy_median_first_volume": 19,
+            "matched_unified_median_first_volume": null,
+            "unified_median_equity_at_decision": 8363.714667055838,
+            "unified_median_initial_volume_requested": 0,
+            "unified_median_initial_volume_approved": 0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -138,9 +138,15 @@
     },
     {
       "order": 23,
-      "candidate": "Recover original CP17B XAU admission using verified decision-time inputs",
-      "status": "READY_FOR_MATCHED_ORDER_ATTRIBUTION",
-      "dependency": "CP76 original and unified raw order ledgers plus CP68-CP70 vintage-input audit. Use exact entry-minute overlap and match modeled fill size separately. A financial challenger requires a preregistered point-in-time entry hypothesis."
+      "candidate": "Matched first native XAU admission, ownership, and volume blocker",
+      "status": "PAIRED_NATIVE_MATCHED_ATTRIBUTION_COMPLETE",
+      "dependency": "V9_CP78_XAU_MATCHED_ROUTING_TERMINAL.json"
+    },
+    {
+      "order": 24,
+      "candidate": "Keep trend direction independent from high-volatility classification",
+      "status": "PREREGISTERED",
+      "dependency": "V9_CP79_XAU_VOLATILE_DIRECTION_PREREG.json"
     }
   ],
   "avoid_repeating": [

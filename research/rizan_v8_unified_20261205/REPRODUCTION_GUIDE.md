@@ -126,6 +126,8 @@ CP76 uses the same verified CP17B tapes and canonical M1 cutoff. Build `prepare_
 
 For CP77, build the unified DLL with the paired-loss source from commit `c21cb064e4f14057ddc4014312fb1f90c99c7038`, run the native self-test, and use the same CP56 donor control inputs. Add `--cp17b-xau-paired-loss` instead of the CP76 budget modifier and use `B1` and `B2` directories. Generate the two audit receipts with `audit_results.py`. Run `audit_cp17b_paired_loss.py --runs <CP77 output parent> --legacy <CP76 rebuilt legacy parent> --controls <CP56 output parent> --receipts <new audit outputs> --runtime <CP77 DLL> --output V9_CP77_CP17B_PAIRED_LOSS_TERMINAL.json` to check provenance and join actual growth fill sizes to the compared wallets.
 
+For CP78, build at `1422352dbfd795d6dcaaed03472289cc90af69f2` and run canonical CP56 donor costs 1 and 2 with `--cp78-xau-trace` in `B1` and `B2` directories. The native run emits a `receipt.json.cp78_xau.json` sidecar. From the checkpoint containing the audit script, use `audit_cp78_xau_funnel.py --legacy <CP76 legacy output parent> --traces <CP78 trace output parent> --output V9_CP78_XAU_MATCHED_ROUTING_TERMINAL.json`. It requires exact financial hashes for each historical and traced control replay.
+
 For CP57, run `prepare_v9_10512.py --inputs ... --source15 ... --output ...` and compare the committed manifest. The archive's verified restore code maps each expanded identifier to an economic family and original bracket variant. No stored admission code is imported. Use `v9-10512-causal --archived-geometry <generated output>` on both costs. Regenerated input prefixes of both donors were checked before native financial execution.
 
 ## V9 CP58 native XAU attribution

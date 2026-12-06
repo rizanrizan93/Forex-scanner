@@ -1474,6 +1474,24 @@
       "raw_receipt_sha256": "8f19f018553bc19587daca2decd3b15ec7ad256389deaccef3918aee33228b4e",
       "runtime_sha256": "fb50409d3a78b9711910885a472460575df4b258af810e7e96d6976b3e5f11a3",
       "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-cp78-xau-trace",
+      "cost": 1,
+      "status": "PAIRED_NATIVE_MATCHED_ATTRIBUTION_COMPLETE",
+      "end_usd": 48628.635223083504,
+      "receipt": "V9_CP78_XAU_MATCHED_ROUTING_TERMINAL.json",
+      "raw_receipt_sha256": "5cf4f634c14e9cab129eac5202bb17e7cd2d659c9ade48bb170b0e38a78d0deb",
+      "runtime_sha256": "8ef7eaba28bab203396bfc1461c96517f22dd2b4d8ed39bcfa84c213c409b8d6"
+    },
+    {
+      "arm": "v9-cp78-xau-trace",
+      "cost": 2,
+      "status": "PAIRED_NATIVE_MATCHED_ATTRIBUTION_COMPLETE",
+      "end_usd": 8341.983655442318,
+      "receipt": "V9_CP78_XAU_MATCHED_ROUTING_TERMINAL.json",
+      "raw_receipt_sha256": "6b8e567830d247dc86bba04d1c28e572bb724e4746995929d7e83f362f623703",
+      "runtime_sha256": "8ef7eaba28bab203396bfc1461c96517f22dd2b4d8ed39bcfa84c213c409b8d6"
     }
   ],
   "failed_attempts": [
