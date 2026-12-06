@@ -775,7 +775,7 @@
           ]
         ],
         "longest_calendar_gap_between_exit_days": 2537,
-        "observed_equity_days_dd_at_least_40": 1867,
+        "observed_equity_days_dd_at_least_40": 1857,
         "observed_equity_days_dd_at_least_40_without_exit": 1645,
         "observed_dd_pctiles_are_not_reason_coded": true,
         "exposure": {
@@ -1037,7 +1037,7 @@
           ]
         ],
         "longest_calendar_gap_between_exit_days": 134,
-        "observed_equity_days_dd_at_least_40": 1956,
+        "observed_equity_days_dd_at_least_40": 1955,
         "observed_equity_days_dd_at_least_40_without_exit": 1224,
         "observed_dd_pctiles_are_not_reason_coded": true,
         "exposure": {
@@ -1299,7 +1299,7 @@
           ]
         ],
         "longest_calendar_gap_between_exit_days": 148,
-        "observed_equity_days_dd_at_least_40": 2041,
+        "observed_equity_days_dd_at_least_40": 2006,
         "observed_equity_days_dd_at_least_40_without_exit": 1321,
         "observed_dd_pctiles_are_not_reason_coded": true,
         "exposure": {
@@ -1566,7 +1566,7 @@
           ]
         ],
         "longest_calendar_gap_between_exit_days": 578,
-        "observed_equity_days_dd_at_least_40": 1927,
+        "observed_equity_days_dd_at_least_40": 1895,
         "observed_equity_days_dd_at_least_40_without_exit": 1614,
         "observed_dd_pctiles_are_not_reason_coded": true,
         "exposure": {
@@ -1828,8 +1828,8 @@
           ]
         ],
         "longest_calendar_gap_between_exit_days": 2537,
-        "observed_equity_days_dd_at_least_40": 2096,
-        "observed_equity_days_dd_at_least_40_without_exit": 1718,
+        "observed_equity_days_dd_at_least_40": 1882,
+        "observed_equity_days_dd_at_least_40_without_exit": 1711,
         "observed_dd_pctiles_are_not_reason_coded": true,
         "exposure": {
           "maximum_simultaneous_positions": 10,
@@ -2089,7 +2089,7 @@
           ]
         ],
         "longest_calendar_gap_between_exit_days": 578,
-        "observed_equity_days_dd_at_least_40": 1923,
+        "observed_equity_days_dd_at_least_40": 1891,
         "observed_equity_days_dd_at_least_40_without_exit": 1620,
         "observed_dd_pctiles_are_not_reason_coded": true,
         "exposure": {
@@ -2342,7 +2342,7 @@
           ]
         ],
         "longest_calendar_gap_between_exit_days": 634,
-        "observed_equity_days_dd_at_least_40": 1969,
+        "observed_equity_days_dd_at_least_40": 1942,
         "observed_equity_days_dd_at_least_40_without_exit": 1674,
         "observed_dd_pctiles_are_not_reason_coded": true,
         "exposure": {

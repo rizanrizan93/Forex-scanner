@@ -3,7 +3,7 @@
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint_commit": null,
-  "last_financial_checkpoint": "CP44_TERMINAL.json",
+  "last_financial_checkpoint": "CP46_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -14,7 +14,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP45_COMPOUNDING_PREREG.json",
+    "current_batch": "CP49_XAU_DOWNSIDE_ALLOCATION_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
     "last_batch_status": "NATIVE_EXECUTION"
@@ -60,7 +60,8 @@
       "CP43": "8672a2011dd9f1ab5794a516b97d85472a4615c86d892d79b00e1ede15db8852",
       "CP44": "0f1a789033da0009aa18604b9e972b6dc46f436083047278059e2a4f6fe3b33c",
       "CP45": "baa1d45b4f3f4b9aa454b842e4e69968cc6159ea79c6c899cc15c5ea68d538c8",
-      "CP46": "8f9df8fb7c66ed21a4e4348d71e3770ec19ef944b7d5f06300593aa77f6f5dd3"
+      "CP46": "8f9df8fb7c66ed21a4e4348d71e3770ec19ef944b7d5f06300593aa77f6f5dd3",
+      "CP49": "2d7e97c1014117408e0c6e6d70877ecbbfe79e5c9033570917e68c7b1d0df626"
     }
   },
   "cache_manifest": {
@@ -115,5 +116,5 @@
     ],
     "source15_exact_fixed_configuration": "CP48_SOURCE15_FIXED_POLICY.json"
   },
-  "previous_verified_remote_checkpoint": "6fcf26e40838b5b1eb82f250d6721297ad9ef416"
+  "previous_verified_remote_checkpoint": "a365f1e951416eb723f3099edb442f6d2754ea22"
 }

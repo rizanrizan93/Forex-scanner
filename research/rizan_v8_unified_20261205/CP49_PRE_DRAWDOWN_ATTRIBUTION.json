@@ -1,0 +1,45 @@
+{
+  "scope": "Observed control order ledger after the peak, no attribution of causation.",
+  "rows": [
+    {
+      "cost": 1,
+      "receipt_sha256": "ca19f65ee8f5abf82b44cde9b416111514343ad18f2cfc28005b606e821544b9",
+      "peak_at": "2016-03-31T14:14:20+00:00",
+      "peak_equity": 174929.9104473502,
+      "settled_by_instrument_next_95_calendar_days": {
+        "EURUSD": {
+          "orders": 63,
+          "net_pnl": -12157.207500013876
+        },
+        "XAUUSD": {
+          "orders": 51,
+          "net_pnl": -26103.34599999458
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "net_pnl": 0.0
+        }
+      }
+    },
+    {
+      "cost": 2,
+      "receipt_sha256": "1c0f4c8935fb187610cfec6731327bbfd76ec557d185753e1d1689c2a657b98e",
+      "peak_at": "2016-03-31T14:14:20+00:00",
+      "peak_equity": 24991.044105268844,
+      "settled_by_instrument_next_95_calendar_days": {
+        "EURUSD": {
+          "orders": 63,
+          "net_pnl": -2212.5319999989597
+        },
+        "XAUUSD": {
+          "orders": 54,
+          "net_pnl": -4066.85499999895
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "net_pnl": 0.0
+        }
+      }
+    }
+  ]
+}

@@ -99,3 +99,5 @@ CP48 uses `--regenerate-source15` on a separate physical prefix or shock run. Th
 To reproduce the completed CP48 diagnostic, use `audit_regenerated_source15.py` with the original CP38 canonical run, the verified original SOURCE15 directory, and the two newly regenerated physical variants. It checks the tape prefixes, the three financial sequences, and that the shock changes the terminal wallet.
 
 To test the CP46 sparse regime prior use `rank-pooled-regime` with both ordinary fees. CP46 uses exact-bucket precedence and can fall back to the same family and side only while exact-bucket evidence is sparse.
+
+CP49 `rank-xau-downside-guard` is a dedicated reversible cap for native XAU baskets during deterioration. Run on the canonical tapes with both ordinary fees. Its hypothesis was preregistered after the original CP38 settled order ledger was attributed by instrument in the 95 days following the actual high-water mark. The 95-day interval is for research reporting. The entry rule uses the current governor mark and strictly settled basket outcomes.

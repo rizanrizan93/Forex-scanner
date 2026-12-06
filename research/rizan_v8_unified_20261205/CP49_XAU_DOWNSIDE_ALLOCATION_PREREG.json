@@ -1,0 +1,8 @@
+{
+  "control": "CP38 rank-with-headroom",
+  "arm": "rank-xau-downside-guard",
+  "hypothesis": "The same EUR entry set the 2016 high-water in both CP38 paths, but actual XAU settlements accounted for the larger subsequent 95-day loss in both paths. Native minimum-child access after room is depleted did not recover growth. Test a reversible allocation reduction for XAU earlier in drawdown when its already settled native basket evidence is negative.",
+  "single_change": "Keep the exact CP38 source, entry, priority, lifecycle, and headroom. For native XAU only, when authority drawdown is at least 15% and the last 12 and last 24 observed native XAU basket log contributions are both negative on average, halve the normal XAU stressed symbol budget to 2%. Count observations strictly earlier than the sizing event using the existing CP51 settlement journal. Re-evaluate the same rule after immediate execution costs. No other instrument or SOURCE15 mode is filtered.",
+  "safety": "Risk caps are only reduced. No reset, timing phase, order protection change or new trade when any authority check rejects. The same ready queue and initial allocation mechanisms continue.",
+  "evaluation": "Paired full native deterministic path B. Compare both cash endpoints, 2016-equivalent drawdown durations without time-based eligibility, path-specific symbol breadth, authority utilization, and both mandatory Monte Carlo methods."
+}

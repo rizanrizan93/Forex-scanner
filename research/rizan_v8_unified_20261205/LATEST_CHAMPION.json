@@ -97,8 +97,8 @@
     "qualification": "Paired archived comparison, stress MC 61.6454%."
   },
   "last_challenger": {
-    "name": "r8-qualified-rank",
-    "terminal": "CP40_TERMINAL.json",
+    "name": "rank-pooled-regime",
+    "terminal": "CP46_TERMINAL.json",
     "status": "REJECTED"
   },
   "latest_edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json"

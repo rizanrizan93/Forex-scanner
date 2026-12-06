@@ -362,11 +362,18 @@
     "terminal": "CP44_TERMINAL.json"
   },
   "cp45_compounding": {
-    "status": "NATIVE_EXECUTION",
-    "prereg": "CP45_COMPOUNDING_PREREG.json"
+    "status": "NATIVE_TERMINAL_NO_PROMOTION",
+    "prereg": "CP45_COMPOUNDING_PREREG.json",
+    "terminal": "CP45_TERMINAL.json"
   },
   "cp46_xau_sparse_regime": {
     "prereg": "CP46_REGIME_BREADTH_PREREG.json",
-    "status": "NATIVE_EXECUTION"
+    "status": "NATIVE_TERMINAL_NO_PROMOTION",
+    "terminal": "CP46_TERMINAL.json"
+  },
+  "cp49_xau_downside_guard": {
+    "status": "NATIVE_EXECUTION",
+    "prereg": "CP49_XAU_DOWNSIDE_ALLOCATION_PREREG.json",
+    "attribution": "CP49_PRE_DRAWDOWN_ATTRIBUTION.json"
   }
 }

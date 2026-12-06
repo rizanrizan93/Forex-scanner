@@ -1,0 +1,98 @@
+{
+  "status": "NATIVE_TERMINAL",
+  "source_checkpoint": "a365f1e951416eb723f3099edb442f6d2754ea22",
+  "control": "CP38",
+  "prereg": "CP46_REGIME_BREADTH_PREREG.json",
+  "decision": "Pooled fallback activated 46 times in both fee arms. Both sampled-equity tails exceed 60%; stressed regime MC still fails. Preserve CP38.",
+  "rows": [
+    {
+      "arm": "rank-pooled-regime",
+      "cost": 1,
+      "receipt": "receipts/rank-pooled-regime_B1.json",
+      "ending_balance": 90263.97193487945,
+      "floating_dd_pct": 44.986354542841326,
+      "sampled_equity_worst_p95": 60.058295198312415,
+      "daily_regime_worst_p95": 59.05875682340108,
+      "margin_max_pct": 33.40234434359317,
+      "baskets": 2437,
+      "pf": 1.2121577145214943,
+      "cash_reconciliation_residual_usd": -2.444721758365631e-09,
+      "raw_receipt_sha256": "e374657e3eac366c696ebed339c3073731bf875e3b943763d0e004d74e6b59e5",
+      "runtime_sha256": "8f9df8fb7c66ed21a4e4348d71e3770ec19ef944b7d5f06300593aa77f6f5dd3",
+      "profile_sha256": "761a862414b58c7f2345a6443fb60d83ea4788bf2d4fef6836dee9544e737d90",
+      "target_gap_usd": 9999909736.028065,
+      "headroom_at_end": 22.388866467110347,
+      "end_2018": 90274.75778944905,
+      "last_exit": "2026-11-09T07:00:40Z",
+      "post_2018_baskets": 610,
+      "maximum_positions": 65,
+      "recovery_fills": 0,
+      "native_xau_recovery_admissions": 0,
+      "distinct_occupancy_ranks": 0,
+      "cp51_caps": {
+        "Calls": 0,
+        "Accelerated": 0,
+        "Rejected": 0,
+        "Settlements": {
+          "XAUUSD": 110,
+          "BTCUSD": 26
+        }
+      },
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 2132,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 4,
+        "RISK_OR_MARGIN_BUDGET": 25,
+        "GROWTH_ENVELOPE_CHANGED": 10,
+        "POST_FILL_STRESS": 4,
+        "UNIFIED_FREEZE_HEADROOM": 1144
+      },
+      "wider_spread": false,
+      "numeric_risk_pass": false,
+      "pooled_sparse_admissions": 46
+    },
+    {
+      "arm": "rank-pooled-regime",
+      "cost": 2,
+      "receipt": "receipts/rank-pooled-regime_B2.json",
+      "ending_balance": 14004.935855642037,
+      "floating_dd_pct": 44.91298572808033,
+      "sampled_equity_worst_p95": 60.24734256121146,
+      "daily_regime_worst_p95": 60.121495258013546,
+      "margin_max_pct": 24.355367822546437,
+      "baskets": 1793,
+      "pf": 1.2060211759196302,
+      "cash_reconciliation_residual_usd": -2.3646862246096134e-10,
+      "raw_receipt_sha256": "c448fb01b8f1b8f4e0e11311cefd15d54a9cc7d2a6f5a97c55e32ff89ea38a34",
+      "runtime_sha256": "8f9df8fb7c66ed21a4e4348d71e3770ec19ef944b7d5f06300593aa77f6f5dd3",
+      "profile_sha256": "761a862414b58c7f2345a6443fb60d83ea4788bf2d4fef6836dee9544e737d90",
+      "target_gap_usd": 9999985995.064144,
+      "headroom_at_end": 22.12189774426588,
+      "end_2018": 14013.15915790368,
+      "last_exit": "2026-07-22T07:30:33Z",
+      "post_2018_baskets": 195,
+      "maximum_positions": 24,
+      "recovery_fills": 0,
+      "native_xau_recovery_admissions": 0,
+      "distinct_occupancy_ranks": 0,
+      "cp51_caps": {
+        "Calls": 0,
+        "Accelerated": 0,
+        "Rejected": 0,
+        "Settlements": {
+          "XAUUSD": 86,
+          "BTCUSD": 17
+        }
+      },
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 2482,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 6,
+        "RISK_OR_MARGIN_BUDGET": 24,
+        "GROWTH_ENVELOPE_CHANGED": 2,
+        "UNIFIED_FREEZE_HEADROOM": 1738
+      },
+      "wider_spread": false,
+      "numeric_risk_pass": false,
+      "pooled_sparse_admissions": 46
+    }
+  ]
+}

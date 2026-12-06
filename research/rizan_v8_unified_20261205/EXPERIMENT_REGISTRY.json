@@ -649,6 +649,72 @@
       "raw_receipt_sha256": "7e9b843869b8cc1812babc64457bda5ec615a46b883809240ab0782a2819b56d",
       "runtime_sha256": "0f1a789033da0009aa18604b9e972b6dc46f436083047278059e2a4f6fe3b33c",
       "profile_sha256": "38d88950a1057dd88a84a6d1f71958c49e0c7673f72f5e38aa0a171bae7b5432"
+    },
+    {
+      "arm": "rank-cp51-compound",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-cp51-compound_B1.json",
+      "end_usd": 96234.06396338908,
+      "wider_spread": false,
+      "raw_receipt_sha256": "4a0ca1299280fd153a9a50009ed1fb476089f1a70cd60779edc13e00add744d0",
+      "runtime_sha256": "baa1d45b4f3f4b9aa454b842e4e69968cc6159ea79c6c899cc15c5ea68d538c8",
+      "profile_sha256": "e6748c43abbc1c25e495c732aca9f840020a7754e858eb0e8d6cc9ed1726309a"
+    },
+    {
+      "arm": "rank-cp51-compound",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-cp51-compound_B2.json",
+      "end_usd": 13767.158039852618,
+      "wider_spread": false,
+      "raw_receipt_sha256": "e3db5758a74b484ab0cbbaa4cebb85b26b28b23abed728439487b78b9e0681c2",
+      "runtime_sha256": "baa1d45b4f3f4b9aa454b842e4e69968cc6159ea79c6c899cc15c5ea68d538c8",
+      "profile_sha256": "e6748c43abbc1c25e495c732aca9f840020a7754e858eb0e8d6cc9ed1726309a"
+    },
+    {
+      "arm": "rank-occupancy-only",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-occupancy-only_B1.json",
+      "end_usd": 96234.06396338908,
+      "wider_spread": false,
+      "raw_receipt_sha256": "5bf6ae01bf7ad132df1edcdf8399bfeefcefff3bac5e9e7369da8701f6513fe2",
+      "runtime_sha256": "baa1d45b4f3f4b9aa454b842e4e69968cc6159ea79c6c899cc15c5ea68d538c8",
+      "profile_sha256": "e8690fee5efcae6b9ec660e0bf9527e833b9278b71261dbee63cd91cbeb9558d"
+    },
+    {
+      "arm": "rank-occupancy-only",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-occupancy-only_B2.json",
+      "end_usd": 13767.158039852618,
+      "wider_spread": false,
+      "raw_receipt_sha256": "443ae1c86406b3afcbddd6ffe77bcc078dac32fd82c108f5f377b3c7b721c2d3",
+      "runtime_sha256": "baa1d45b4f3f4b9aa454b842e4e69968cc6159ea79c6c899cc15c5ea68d538c8",
+      "profile_sha256": "e8690fee5efcae6b9ec660e0bf9527e833b9278b71261dbee63cd91cbeb9558d"
+    },
+    {
+      "arm": "rank-pooled-regime",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-pooled-regime_B1.json",
+      "end_usd": 90263.97193487945,
+      "wider_spread": false,
+      "raw_receipt_sha256": "e374657e3eac366c696ebed339c3073731bf875e3b943763d0e004d74e6b59e5",
+      "runtime_sha256": "8f9df8fb7c66ed21a4e4348d71e3770ec19ef944b7d5f06300593aa77f6f5dd3",
+      "profile_sha256": "761a862414b58c7f2345a6443fb60d83ea4788bf2d4fef6836dee9544e737d90"
+    },
+    {
+      "arm": "rank-pooled-regime",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-pooled-regime_B2.json",
+      "end_usd": 14004.935855642037,
+      "wider_spread": false,
+      "raw_receipt_sha256": "c448fb01b8f1b8f4e0e11311cefd15d54a9cc7d2a6f5a97c55e32ff89ea38a34",
+      "runtime_sha256": "8f9df8fb7c66ed21a4e4348d71e3770ec19ef944b7d5f06300593aa77f6f5dd3",
+      "profile_sha256": "761a862414b58c7f2345a6443fb60d83ea4788bf2d4fef6836dee9544e737d90"
     }
   ],
   "failed_attempts": [
@@ -678,14 +744,13 @@
   ],
   "current_batch": {
     "status": "NATIVE_EXECUTION",
-    "prereg": "CP45_COMPOUNDING_PREREG.json",
+    "prereg": "CP49_XAU_DOWNSIDE_ALLOCATION_PREREG.json",
     "costs": [
       1,
       2
     ],
     "arms": [
-      "rank-cp51-compound",
-      "rank-occupancy-only"
+      "rank-xau-downside-guard"
     ]
   },
   "proxy_screens": [
@@ -707,7 +772,9 @@
     "CP40_TERMINAL.json",
     "CP42_TERMINAL.json",
     "CP43_TERMINAL.json",
-    "CP44_TERMINAL.json"
+    "CP44_TERMINAL.json",
+    "CP45_TERMINAL.json",
+    "CP46_TERMINAL.json"
   ],
   "controller_path_pilots": [
     "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json"
@@ -715,7 +782,6 @@
   "edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json",
   "regenerated_source15_validation": "CP48_NATIVE_REGENERATED_CAUSAL_VALIDATION.json",
   "parallel_batches": {
-    "cp46": "NATIVE_EXECUTION",
-    "cp47": "QUEUED_WIDER_QUOTED_SPREAD"
+    "cp47": "NATIVE_EXECUTION_WIDER_QUOTED_SPREAD"
   }
 }

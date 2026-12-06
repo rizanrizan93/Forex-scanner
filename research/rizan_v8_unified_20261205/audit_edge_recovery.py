@@ -101,7 +101,8 @@ def summarize(data, receipt):
     obs = data["EquityCurve"]
     last = sorted({datetime.fromisoformat(t["ClosingTime"]).date() for t in data["OrderLedger"]})
     bounds = [START.date(), *last, CUTOFF.date()]
-    dd_days = {datetime.fromisoformat(r["At"]).date() for r in obs if r["DD"] >= 40}
+    dd_days = {datetime.fromisoformat(r["At"]).date() for r in obs
+               if r["Peak"] > 0 and 1 - r["Equity"] / r["Peak"] >= .40}
     post_late = events(data, LATE)
     by_symbol = defaultdict(list)
     for key, v in post_late.items():

@@ -2,14 +2,14 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "CP45 isolated occupancy and original CP51 compound allocation",
+      "candidate": "CP49 downside XAU allocation from strictly matured native settlements",
       "status": "NATIVE_EXECUTION",
       "dependency": "Compare with existing CP38 receipts and use CP41 matched-event evidence."
     },
     {
       "order": 2,
-      "candidate": "Spread stress and larger native controller path ensemble",
-      "status": "PENDING",
+      "candidate": "CP47 doubled modeled spreads and market-path ensemble",
+      "status": "NATIVE_EXECUTION_WIDER_SPREAD_ONLY",
       "dependency": "Preregister path dimensions and widen quoted spread as an additional scenario. Pilot receipts must remain separate from P95 validation."
     },
     {
@@ -34,6 +34,8 @@
     "CP32 fixed STATIC08 and FAST10 recipes with unchanged parameters",
     "CP33 isolated CP34B BTC router with unchanged LOW allocation/priority",
     "Unqualified addition of R8 under CP39, which regressed paired wallet growth despite positive module P&L.",
-    "Adding R8 unchanged or adding only its positive paired-evidence gate. CP39 and CP40 both exhibit positive direct attribution and paired wallet regression."
+    "Adding R8 unchanged or adding only its positive paired-evidence gate. CP39 and CP40 both exhibit positive direct attribution and paired wallet regression.",
+    "CP45 fixed occupancy formula and original CP51 cap activation under unchanged CP38",
+    "CP46 sparse regime pool with unchanged evidence rule"
   ]
 }

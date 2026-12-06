@@ -68,12 +68,15 @@ def apply(tree):
         (" readonly OrderAuthority authority;", """ readonly OrderAuthority authority;
  internal DateTime QualifiedXauRecoveryUntil { get; set; }
  long unifiedXauRecoverySizes, unifiedXauRecoveryAdmitted, unifiedJointBudgetAttempts;
+ readonly bool unifiedXauDownside =
+     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")=="rank-xau-downside-guard";
+ long unifiedXauDownsideChecks, unifiedXauDownsideReductions;
  readonly bool unifiedJointBudget =
      Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "rank-joint-budget" or "rank-occupancy";
  bool unifiedHeadroom => adaptiveUnifiedHeadroom || Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
      is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence" or "growth-static08" or "growth-fast10" or "btc-recovered-low" or "xau-matured-edge" or "cross-module-rank";
  readonly bool adaptiveUnifiedHeadroom =
-     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank" or "rank-minlot-recovery" or "rank-defensive-edge" or "rank-xau-native-recovery" or "rank-joint-budget" or "rank-occupancy" or "rank-cp51-compound" or "rank-occupancy-only" or "rank-pooled-regime";"""),
+     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank" or "rank-minlot-recovery" or "rank-defensive-edge" or "rank-xau-native-recovery" or "rank-joint-budget" or "rank-occupancy" or "rank-cp51-compound" or "rank-occupancy-only" or "rank-pooled-regime" or "rank-xau-downside-guard";"""),
         (" readonly string cp33DynamicFactor;", """ readonly string cp33DynamicFactor;
  readonly string? unifiedRecipe=Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") switch{
    "growth-static08"=>"STATIC08",
@@ -83,15 +86,23 @@ def apply(tree):
  double GrowthMargin(double equity)=>unifiedRecipe!=null?.40:CP52Margin&&equity>=1000?.44:.50;"""),
         ("  adaptiveCapCalls++;", """  if(unifiedRecipe!=null)
    cap=CP33DynamicSymbol.Cap(unifiedRecipe,authority.RiskState,equity);
+  if(unifiedXauDownside&&symbol=="XAUUSD"){
+   unifiedXauDownsideChecks++;
+   double latestDd=authority.RiskState.Peak>0?1-equity/authority.RiskState.Peak:0;
+   if(Math.Max(authority.RiskState.Drawdown,latestDd)>=.15&&hyper?.HasPersistentLoss(symbol,at)==true){
+    cap=Math.Min(cap,.02);
+    unifiedXauDownsideReductions++;
+   }
+  }
   adaptiveCapCalls++;"""),
-        ('cp33DynamicFactor=="CONTROL"&&!CP52Cap?growthConfig:','cp33DynamicFactor=="CONTROL"&&!CP52Cap&&unifiedRecipe==null?growthConfig:'),
+        ('cp33DynamicFactor=="CONTROL"&&!CP52Cap?growthConfig:','cp33DynamicFactor=="CONTROL"&&!CP52Cap&&unifiedRecipe==null&&!unifiedXauDownside?growthConfig:'),
         ('  if(CP52Margin&&v.Account.Equity>=1000)effective=effective with{MarginCap=Math.Min(effective.MarginCap,.44)};',
          '  effective=effective with{MarginCap=Math.Min(effective.MarginCap,GrowthMargin(v.Account.Equity))};'),
         ('if(growth&&(CP33EExposure.IsNew(cp33DynamicFactor)||(CP52Cap&&a.Equity>=1000)))',
-         'if(growth&&(unifiedRecipe!=null||CP33EExposure.IsNew(cp33DynamicFactor)||(CP52Cap&&a.Equity>=1000)))'),
+         'if(growth&&(unifiedRecipe!=null||unifiedXauDownside&&symbol=="XAUUSD"||CP33EExposure.IsNew(cp33DynamicFactor)||(CP52Cap&&a.Equity>=1000)))'),
         ('postCapital*(growth&&CP52Margin&&a.Equity>=1000?.44:.5)',
          'postCapital*(growth?GrowthMargin(a.Equity):.5)'),
-        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,unifiedXauRecoverySizes,unifiedXauRecoveryAdmitted,unifiedJointBudgetAttempts,adaptiveCapCalls'),
+        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,unifiedXauRecoverySizes,unifiedXauRecoveryAdmitted,unifiedJointBudgetAttempts,unifiedXauDownsideChecks,unifiedXauDownsideReductions,adaptiveCapCalls'),
         ("  return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput",
          """  if(unifiedHeadroom){
     double requested=desired;
@@ -141,6 +152,17 @@ def apply(tree):
    admittedVolume=volume;if(volume<requestedVolume)resized++;"""),
         ("safeCapital*.5m:capital*.5m,1),growth);",
          "safeCapital*.5m:capital*.5m,1),growth||minimumRecovery);"),
+    ])
+    rewrite(native / "CP51Allocator.cs", [
+        ("    public double Cap(", """    internal bool HasPersistentLoss(string symbol, DateTime at)
+    {
+        if(!history.TryGetValue(symbol,out var h))
+            return false;
+        var v=h.Where(x=>x.Available<at).TakeLast(24).ToArray();
+        return v.Length==24 && v.Average(x=>x.LogContribution)<0 &&
+            v.TakeLast(12).Average(x=>x.LogContribution)<0;
+    }
+    public double Cap("""),
     ])
     rewrite(native / "AdaptiveGrowthBrain.cs", [
         (" static List<Market> MarketHistory(Data d){",
