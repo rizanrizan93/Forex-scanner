@@ -116,13 +116,18 @@ sealed partial class Simulation
         double unit = robot.UnifiedChildUnits;
         double oneChildRisk = basket.InitialRiskAllocation / basket.InitialWanted;
         var gate = host.V5Gate!;
-        if (seed.NativeXauRecoveryEnabled && xauEdge != null)
+        if ((seed.NativeXauRecoveryEnabled || seed.StructuralMode) && xauEdge != null)
         {
             var (edge, matured) = xauEdge.RankAtRisk(
                 new(signal.Origin, signal.Side, currentXauRegime),
                 oneChildRisk / Math.Min(host.Account.Balance, host.Account.Equity));
             if (matured >= 16 && edge > 0)
-                gate.QualifiedXauRecoveryUntil = at.AddMinutes(1);
+            {
+                if (seed.NativeXauRecoveryEnabled)
+                    gate.QualifiedXauRecoveryUntil = at.AddMinutes(1);
+                if (seed.StructuralMode)
+                    gate.StructuralXauEvidenceUntil = at.AddMinutes(1);
+            }
         }
 
         double cap = gate.Preflight(decision, host.Account, host.Positions, host.Symbols,

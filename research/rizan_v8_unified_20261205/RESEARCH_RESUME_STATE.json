@@ -2,8 +2,7 @@
   "status": "INCOMPLETE",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
-  "last_financial_checkpoint_commit": "f246a072ad3d4e77ec9aed202af5d6744bc53d79",
-  "last_financial_checkpoint": "CP52_INTERMARKET_TERMINAL.json",
+  "last_financial_checkpoint": "CP53_FRICTION_AWARE_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -16,10 +15,10 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP53_FRICTION_AWARE_RECOVERY_PREREG.json",
+    "current_batch": "V9_CP55_STRUCTURAL_ABLATION_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
-    "last_batch_status": "CP56_RUNTIME_RECOVERED_CANONICAL_FEEDS_AND_V8_BUILD_PENDING"
+    "last_batch_status": "NATIVE_EXECUTION"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -66,7 +65,8 @@
       "CP49": "2d7e97c1014117408e0c6e6d70877ecbbfe79e5c9033570917e68c7b1d0df626",
       "CP50": "bff8694de823796d041d48eecc8123bab5c6175518109aef8b19b8bc3cac3269",
       "CP52": "8edecbc665b1feb0aea02f02bd6d7c42d926fce4cab42404805958e96210ee22",
-      "CP53": "92db13b4c67b731eee358d81dd1b85f168f8144b5a3d8477bac3be9aa6e6fd28"
+      "CP53": "92db13b4c67b731eee358d81dd1b85f168f8144b5a3d8477bac3be9aa6e6fd28",
+      "V9_CP55": "4e06e21bcf7a732f6e11c3f4ef87a894ddf1e1807e17f3323ca150e60c29c53c"
     }
   },
   "cache_manifest": {
@@ -134,7 +134,7 @@
       "scope": "Modeled intraminute paths. Wider quote gate already fails on CP49. Retain the partial path manifest and defer the thousands of seconds of extra compute until a growth candidate passes broader stress."
     }
   },
-  "previous_verified_remote_checkpoint": "a9774766ca5f9ca59f8e439e119b7181e347ee52",
+  "previous_verified_remote_checkpoint": "aac68dbfcc00682a5aaa2a4e703e543c8ab68b0f",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -160,5 +160,13 @@
     "canonical_feeds_pending": true,
     "native_runtime_restored": "Archived CP56 self-contained; current V8 build still blocked on SDK",
     "source_priority": "Original CP17B and UNCAPPED40 structural growth restoration remains P0; BTC Donchian candidates only secondary research donors."
+  },
+  "v9_environment": {
+    "canonical_hashes_match": true,
+    "source15_hashes_match": true,
+    "dotnet_sdk": "8.0.428",
+    "canonical_cutoff": "2026-11-13T03:00:00Z",
+    "financial_control": "CP49",
+    "previous_runtime_blocker": "RESOLVED"
   }
 }

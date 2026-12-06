@@ -1,0 +1,13 @@
+{
+  "baseline": "CP49 canonical paths already recorded. CP53 receipts imported independently.",
+  "risk_limits": "Immutable outer gates floating DD <60%, sampled and daily P95 <60%, <=50% margin, 1:200, shared $100, minimum lot, no equity or high-water reset. All internal governor alternatives are isolated research arms.",
+  "arms": {
+    "v9-headroom": "Original internal 45% freeze and 50% halt. At DD >=30% replace fractional headroom with one step-normalized allocation to the 52% of high-water loss floor and the existing 35% defensive risk and margin budgets.",
+    "v9-governor": "Internal freeze 50% and halt 55%, original projected headroom and defensive penalties. Isolates changing the governor without increasing the headroom allotted.",
+    "v9-unified-budget": "Both revised governor and single structural sizing budget. At DD >=30%, mark-to-stop cost and 1.5x risk preserve >=47% of high-water; margin and portfolio limits keep the 35% defense. Revalidate with actual quote before reservation is submitted.",
+    "v9-evidence-recovery": "Unified budget only for strictly matured positive paired confidence. Other requests retain the old fractional headroom, including no additional budget above its original floor. Evidence uses SOURCE15 paired shadow or the original native XAU paired family at signal time.",
+    "v9-fast-recovery": "Evidence recovery plus original native FAST10 budget rule before DD 30%. During the structural zone native symbol budget cannot exceed 4%. Native staged basket entry, ownership, stops and exits are unchanged."
+  },
+  "prediction": "The governor-only arm can remain stuck at the old headroom limit. A single projected risk budget should restore meaningful eligible exposure above minimum lots. Report actual event-level activation by symbol and admission stage, not merely sizing evaluations.",
+  "audit": "Check requested versus normalized and admitted volume, defenses, reserved exposure and post-cost marks. Reconcile all canonical fills. Apply both cost arms, both mandatory model MCs, and 15 baskets/month as a separate hard gate. A candidate can merit further validation only if its geometric growth improves materially."
+}

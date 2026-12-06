@@ -1,6 +1,6 @@
 using cAlgo.API;
 
-enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence, GrowthStatic08, GrowthFast10, BtcRecoveredLow, XauMaturedEdge, CrossModuleRank, DrawdownHeadroom, RankWithHeadroom, R8CausalSweep, R8QualifiedRank, RankMinlotRecovery, RankDefensiveEdge, RankXauNativeRecovery, RankJointBudget, RankOccupancy, RankCp51Compound, RankOccupancyOnly, RankPooledRegime, RankXauDownsideGuard, RankV4Contract, RankV4ContractRisk, RankXauIntermarket, RankFrictionAware }
+enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence, GrowthStatic08, GrowthFast10, BtcRecoveredLow, XauMaturedEdge, CrossModuleRank, DrawdownHeadroom, RankWithHeadroom, R8CausalSweep, R8QualifiedRank, RankMinlotRecovery, RankDefensiveEdge, RankXauNativeRecovery, RankJointBudget, RankOccupancy, RankCp51Compound, RankOccupancyOnly, RankPooledRegime, RankXauDownsideGuard, RankV4Contract, RankV4ContractRisk, RankXauIntermarket, RankFrictionAware, V9Structural }
 
 readonly record struct ModuleKey(int Symbol, int Family);
 readonly record struct SeedGeometry(
@@ -11,7 +11,7 @@ readonly record struct UnifiedTradeIntent(
     ModuleKey Module, int SlIndex, int TpIndex, int HoldIndex, int RiskIndex,
     DateTime SignalTime, DateTime DecisionTime, SeedGeometry Geometry,
     double EstimatedMargin, double EstimatedStressedLoss, double RequestedUnits,
-    double GrowthScore, int MaturedSamples, bool Recovery = false, bool XauBasket = false, bool BtcBasket = false, bool EurBasket = false);
+    double GrowthScore, int MaturedSamples, bool Recovery = false, bool XauBasket = false, bool BtcBasket = false, bool EurBasket = false, bool StructuralEvidence = false);
 
 sealed class PairedGrowthEvidence
 {
@@ -120,12 +120,13 @@ sealed partial class SeedController
 
     bool UnifiedRecoveryExperiment => unifiedArm is UnifiedArm.RankMinlotRecovery or UnifiedArm.RankDefensiveEdge;
 
+    public bool StructuralMode => unifiedArm == UnifiedArm.V9Structural;
     public bool NativeXauRecoveryEnabled => unifiedArm == UnifiedArm.RankXauNativeRecovery;
     public bool IntermarketXauEnabled => unifiedArm == UnifiedArm.RankXauIntermarket;
     public bool PooledRegimeEnabled => unifiedArm is UnifiedArm.RankPooledRegime or UnifiedArm.RankXauIntermarket;
     bool RankOccupancyEnabled => unifiedArm is UnifiedArm.RankOccupancy or UnifiedArm.RankOccupancyOnly;
     bool InheritRankHeadroom => UnifiedRecoveryExperiment || NativeXauRecoveryEnabled || PooledRegimeEnabled ||
-        unifiedArm is UnifiedArm.RankJointBudget or UnifiedArm.RankOccupancy or UnifiedArm.RankCp51Compound or UnifiedArm.RankOccupancyOnly or UnifiedArm.RankXauDownsideGuard or UnifiedArm.RankV4Contract or UnifiedArm.RankV4ContractRisk or UnifiedArm.RankFrictionAware;
+        unifiedArm is UnifiedArm.RankJointBudget or UnifiedArm.RankOccupancy or UnifiedArm.RankCp51Compound or UnifiedArm.RankOccupancyOnly or UnifiedArm.RankXauDownsideGuard or UnifiedArm.RankV4Contract or UnifiedArm.RankV4ContractRisk or UnifiedArm.RankFrictionAware or UnifiedArm.V9Structural;
 
     public bool UnifiedEnabled => unifiedArm != UnifiedArm.Off;
     public bool XauBasketEnabled => InheritRankHeadroom || unifiedArm is UnifiedArm.XauBasketFixed or UnifiedArm.XauBasketConcurrent or UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
@@ -207,6 +208,7 @@ sealed partial class SeedController
             "rank-v4-contract-risk" => UnifiedArm.RankV4ContractRisk,
             "rank-xau-intermarket" => UnifiedArm.RankXauIntermarket,
             "rank-friction-aware" => UnifiedArm.RankFrictionAware,
+            "v9-headroom" or "v9-governor" or "v9-unified-budget" or "v9-evidence-recovery" or "v9-fast-recovery" => UnifiedArm.V9Structural,
             "fixed-headroom" => UnifiedArm.FixedHeadroom,
             _ => throw new ArgumentException("UNKNOWN_UNIFIED_RESEARCH_ARM")
         };
@@ -458,7 +460,9 @@ sealed partial class SeedController
                 score += .0005;
 
             intents.Add(new(key, module.Sl, module.Tp, module.Hold, riskIndex, at, decision,
-                plan, marginPerUnit * volume, 1.5 * plan.PerRisk * volume, volume, score, observations, recovery));
+                plan, marginPerUnit * volume, 1.5 * plan.PerRisk * volume, volume, score, observations, recovery,
+                StructuralEvidence: StructuralMode && observations >= 16 &&
+                    evidence[key].Score(volume * plan.PerRisk / reference) > 0));
         }
 
         if (intents.Count > 1)
@@ -574,6 +578,8 @@ sealed partial class SeedController
         TradeResult result;
         host.UnifiedAbsoluteStop = g.Stop;
         host.UnifiedMinimumRecovery = intent.Recovery;
+        if (StructuralMode)
+            host.V5Gate!.StructuralSeedEvidence = intent.StructuralEvidence;
         try
         {
             result = host.Send(side, sym.Name, intent.RequestedUnits, label,
@@ -583,6 +589,8 @@ sealed partial class SeedController
         {
             host.UnifiedAbsoluteStop = null;
             host.UnifiedMinimumRecovery = false;
+            if (StructuralMode)
+                host.V5Gate!.StructuralSeedEvidence = false;
         }
 
         if (!result.IsSuccessful || result.Position == null)

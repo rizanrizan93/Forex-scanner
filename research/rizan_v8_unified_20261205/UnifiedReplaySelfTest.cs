@@ -80,7 +80,22 @@ static class UnifiedReplaySelfTest
             !choices.SequenceEqual(Enumerable.Range(0, 128)
                 .Select(m => UnifiedIntraminutePath.LowFirst((ulong)m, 2026120602))),
             "market minute ordering varies by minute and seed");
-        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=21");
+        var reserved = new Rizan.V5.AccountSnapshot(new DateTimeOffset(at), 520, 520, 10, 0, 20, 1,
+            0, 0, true, true, true);
+        var dd48 = new Rizan.V5.RiskState(1000, .48, false, reserved.At);
+        bool RecoveryFits(double units, double freeze, double halt,
+            Rizan.V5.AccountSnapshot a, Rizan.V5.RiskState state) =>
+            StructuralRecovery.Fits(a, state, units, 1, .1, 5, 1, .04, .50, freeze, halt);
+        Check(RecoveryFits(3, .50, .55, reserved, dd48), "structural budget activates at DD 48 with reserved risk and margin");
+        Check(!RecoveryFits(3, .45, .50, reserved, dd48), "original governor still freezes at DD 45");
+        Check(!RecoveryFits(4, .50, .55, reserved, dd48), "structural portfolio max cannot override symbol risk");
+        Check(!RecoveryFits(3, .50, .55, reserved with { ReservedMargin = 80 }, dd48),
+            "structural quote sizing charges reserved margin");
+        Check(!RecoveryFits(3, .50, .55, reserved, dd48 with { Halted = true }),
+            "structural allocator cannot override latched halt");
+        Check(!RecoveryFits(3, .50, .55, reserved with { Equity = 474 }, dd48 with { Drawdown = .49 }),
+            "structural safety floor survives projected adverse execution");
+        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=27");
     }
 
     static void Check(bool condition, string name)

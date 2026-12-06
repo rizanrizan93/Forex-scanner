@@ -61,15 +61,14 @@
       "cost": 1
     },
     "stress": {
-      "name": "rank-xau-downside-guard",
-      "normal_end_usd": 100384.50047541583,
-      "stress_end_usd": 23784.583048929886,
-      "receipt": "receipts/rank-xau-downside-guard_B1.json",
-      "stress_receipt": "receipts/rank-xau-downside-guard_B2.json",
-      "qualification": "Canonical paired modeled numeric pass and end-to-end regenerated causal diagnostic pass. Wider quoted width fails both prescribed MC methods. No prospective promotion.",
-      "quote_stress_receipt": "receipts/wide-spread/rank-xau-downside-guard_B2.json",
-      "quote_stress_end_usd": 1673.1907950023328,
-      "causal_validation": "CP51_REGENERATED_CAUSAL_VALIDATION.json"
+      "name": "rank-friction-aware",
+      "normal_end_usd": 100384.39814854765,
+      "stress_end_usd": 24648.729548542542,
+      "normal_receipt": "receipts/rank-friction-aware_B1.json",
+      "stress_receipt": "receipts/rank-friction-aware_B2.json",
+      "quote_stress_receipt": "receipts/wide-spread/rank-friction-aware_B2.json",
+      "quote_stress_end_usd": 1884.9456932536064,
+      "qualification": "Canonical risk gates pass for both fees; doubled quote widths fail sampled and regime Monte Carlo. No production or prospective promotion."
     },
     "early_growth_stress": {
       "name": "cross-module-rank",
@@ -111,6 +110,17 @@
       "stress_receipt": "receipts/rank-with-headroom_B2.json",
       "qualification": "Sampled MC passes in both and regime MC passes only in normal. Stress regime P95 is 60.21028%.",
       "causal_validation": "CP48_NATIVE_REGENERATED_CAUSAL_VALIDATION.json"
+    },
+    "prior_canonical_stress_cp49": {
+      "name": "rank-xau-downside-guard",
+      "normal_end_usd": 100384.50047541583,
+      "stress_end_usd": 23784.583048929886,
+      "receipt": "receipts/rank-xau-downside-guard_B1.json",
+      "stress_receipt": "receipts/rank-xau-downside-guard_B2.json",
+      "qualification": "Canonical paired modeled numeric pass and end-to-end regenerated causal diagnostic pass. Wider quoted width fails both prescribed MC methods. No prospective promotion.",
+      "quote_stress_receipt": "receipts/wide-spread/rank-xau-downside-guard_B2.json",
+      "quote_stress_end_usd": 1673.1907950023328,
+      "causal_validation": "CP51_REGENERATED_CAUSAL_VALIDATION.json"
     }
   },
   "static08_reference": {

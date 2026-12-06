@@ -390,7 +390,13 @@
     "terminal": "CP52_INTERMARKET_TERMINAL.json"
   },
   "cp53_friction_aware": {
+    "status": "CANONICAL_NUMERIC_PASS_WIDE_FAIL",
+    "prereg": "CP53_FRICTION_AWARE_RECOVERY_PREREG.json",
+    "terminal": "CP53_FRICTION_AWARE_TERMINAL.json"
+  },
+  "v9_cp55_structural_sizing": {
     "status": "NATIVE_EXECUTION",
-    "prereg": "CP53_FRICTION_AWARE_RECOVERY_PREREG.json"
+    "prereg": "V9_CP55_STRUCTURAL_ABLATION_PREREG.json",
+    "selftest_checks": 27
   }
 }

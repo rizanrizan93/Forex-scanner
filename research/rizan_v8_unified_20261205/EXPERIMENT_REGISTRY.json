@@ -836,6 +836,39 @@
       "raw_receipt_sha256": "5653c78caf041d9406ac8816c965940cd2da5484941b0e6ce77b770d03a9461f",
       "runtime_sha256": "8edecbc665b1feb0aea02f02bd6d7c42d926fce4cab42404805958e96210ee22",
       "profile_sha256": "b66fb0f739d7a08b8e9311c8967d4028b760b11c6092a54ae43ea6c3621cf800"
+    },
+    {
+      "arm": "rank-friction-aware",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-friction-aware_B1.json",
+      "end_usd": 100384.39814854765,
+      "wider_spread": false,
+      "raw_receipt_sha256": "bf20a1ba80bec7dedab251b32c8b91f6a2d30b969606f0b1d4b98ef9e14c272e",
+      "runtime_sha256": "92db13b4c67b731eee358d81dd1b85f168f8144b5a3d8477bac3be9aa6e6fd28",
+      "profile_sha256": "49c178c2decbdc8876322fa5644d481105fd916004139121f1d9e18eccfddf46"
+    },
+    {
+      "arm": "rank-friction-aware",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-friction-aware_B2.json",
+      "end_usd": 24648.729548542542,
+      "wider_spread": false,
+      "raw_receipt_sha256": "6e7ebc67270ee8103488cce9e7bbd8a38bb919e3d365ebdd953c104a82e6d4ea",
+      "runtime_sha256": "92db13b4c67b731eee358d81dd1b85f168f8144b5a3d8477bac3be9aa6e6fd28",
+      "profile_sha256": "49c178c2decbdc8876322fa5644d481105fd916004139121f1d9e18eccfddf46"
+    },
+    {
+      "arm": "rank-friction-aware",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/wide-spread/rank-friction-aware_B2.json",
+      "end_usd": 1884.9456932536064,
+      "wider_spread": true,
+      "raw_receipt_sha256": "9b9cc102843dce3334c2b630baa361e6f4d9788f7ff40185ad1527cbbfa148d9",
+      "runtime_sha256": "92db13b4c67b731eee358d81dd1b85f168f8144b5a3d8477bac3be9aa6e6fd28",
+      "profile_sha256": "49c178c2decbdc8876322fa5644d481105fd916004139121f1d9e18eccfddf46"
     }
   ],
   "failed_attempts": [
@@ -861,19 +894,26 @@
     {
       "stage": "CP45 first local build",
       "reason": "Flag registration omitted headroom activation for new arms. Cancelled before terminal and corrected before evaluating any result."
+    },
+    {
+      "stage": "CP44 interpretation correction",
+      "reason": "The archived native V5 proposal kept growth||minimumRecovery. In its joint seed arm the governor could scale the already tier-normalized quantity again. Do not interpret CP44 as a clean single-budget test."
     }
   ],
   "current_batch": {
     "status": "NATIVE_EXECUTION",
-    "prereg": "CP53_FRICTION_AWARE_RECOVERY_PREREG.json",
+    "prereg": "V9_CP55_STRUCTURAL_ABLATION_PREREG.json",
     "arms": [
-      "rank-friction-aware"
+      "v9-headroom",
+      "v9-governor",
+      "v9-unified-budget",
+      "v9-evidence-recovery",
+      "v9-fast-recovery"
     ],
     "costs": [
       1,
       2
-    ],
-    "extra": "widened quoted spread cost-2"
+    ]
   },
   "proxy_screens": [
     {
@@ -899,7 +939,8 @@
     "CP46_TERMINAL.json",
     "CP49_TERMINAL.json",
     "CP50_TERMINAL.json",
-    "CP52_INTERMARKET_TERMINAL.json"
+    "CP52_INTERMARKET_TERMINAL.json",
+    "CP53_FRICTION_AWARE_TERMINAL.json"
   ],
   "controller_path_pilots": [
     "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json",

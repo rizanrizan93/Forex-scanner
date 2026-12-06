@@ -115,3 +115,7 @@ CP52 `rank-xau-intermarket` adds strict completed EURUSD daily direction confirm
 CP53 `rank-friction-aware` isolates a causal defense conditional on observed quote friction relative to stop distance and current drawdown. Compare both ordinary costs and a separately stored cost-2 widened-spread scenario against CP49.
 
 Run `python audit_rolling_selection.py --receipts receipts --output CP54_ROLLING_SELECTION_DIAGNOSTIC.json` to reproduce the chronological held-forward checks of independently continued native wallets. Each fold reports the continuation of its own native wallet. No concatenated terminal wealth or new production switching policy is created.
+
+## V9 CP55
+
+V9 port uses an opt-in native recovery sizing path with the existing order authority. Verify canonical input and SOURCE15 hashes before building. The five arm names in `V9_CP55_STRUCTURAL_ABLATION_PREREG.json` each accept normal and cost-2 replay. Run the native self-test first. The CP49 financial receipts serve as the already-reconciled control. The native V5 gate records approved structural admissions by symbol and counts those after the original freeze. Its one-budget request uses the existing budget envelope explicitly before revalidating immediate costs and risk on the normalized request. CP53's previously interrupted receipts were found terminal and verified without rerunning.

@@ -66,6 +66,13 @@ def apply(tree):
     ])
     rewrite(native / "V5ReplayGate.cs", [
         (" readonly OrderAuthority authority;", """ readonly OrderAuthority authority;
+ readonly StructuralRecovery structural = new();
+ internal bool StructuralSeedEvidence { get; set; }
+ internal DateTime StructuralXauEvidenceUntil { get; set; }
+ long structuralChecks, structuralApproved, structuralAboveLegacyFreeze;
+ readonly Dictionary<string,long> structuralApprovalsBySymbol=new();
+ bool HasStructuralEvidence(string symbol,DateTime at,bool seed)=>seed?StructuralSeedEvidence:
+     symbol=="XAUUSD"&&at<StructuralXauEvidenceUntil;
  internal DateTime QualifiedXauRecoveryUntil { get; set; }
  long unifiedXauRecoverySizes, unifiedXauRecoveryAdmitted, unifiedJointBudgetAttempts;
  readonly bool unifiedXauDownside =
@@ -73,9 +80,9 @@ def apply(tree):
  long unifiedXauDownsideChecks, unifiedXauDownsideReductions;
  readonly bool unifiedJointBudget =
      Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "rank-joint-budget" or "rank-occupancy";
- bool unifiedHeadroom => adaptiveUnifiedHeadroom || Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
+ bool unifiedHeadroom => structural.Active || adaptiveUnifiedHeadroom || Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
      is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence" or "growth-static08" or "growth-fast10" or "btc-recovered-low" or "xau-matured-edge" or "cross-module-rank";
- readonly bool adaptiveUnifiedHeadroom =
+ bool adaptiveUnifiedHeadroom => structural.Active ||
      Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank" or "rank-minlot-recovery" or "rank-defensive-edge" or "rank-xau-native-recovery" or "rank-joint-budget" or "rank-occupancy" or "rank-cp51-compound" or "rank-occupancy-only" or "rank-pooled-regime" or "rank-xau-downside-guard" or "rank-v4-contract" or "rank-v4-contract-risk" or "rank-xau-intermarket" or "rank-friction-aware";"""),
         (" readonly string cp33DynamicFactor;", """ readonly string cp33DynamicFactor;
  readonly string? unifiedRecipe=Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") switch{
@@ -86,7 +93,9 @@ def apply(tree):
  double GrowthMargin(double equity)=>unifiedRecipe!=null?.40:CP52Margin&&equity>=1000?.44:.50;"""),
         ("  adaptiveCapCalls++;", """  if(unifiedRecipe!=null)
    cap=CP33DynamicSymbol.Cap(unifiedRecipe,authority.RiskState,equity);
-  if(unifiedXauDownside&&symbol=="XAUUSD"){
+  if(structural.Mode==StructuralRecoveryMode.Fast)
+   cap=authority.RiskState.Drawdown<.30?CP39Policy.Cap("STATIC08_FAST10",authority.RiskState.Drawdown):Math.Min(.04,cap);
+  if((unifiedXauDownside||structural.Active)&&symbol=="XAUUSD"){
    unifiedXauDownsideChecks++;
    double latestDd=authority.RiskState.Peak>0?1-equity/authority.RiskState.Peak:0;
    if(Math.Max(authority.RiskState.Drawdown,latestDd)>=.15&&hyper?.HasPersistentLoss(symbol,at)==true){
@@ -95,16 +104,25 @@ def apply(tree):
    }
   }
   adaptiveCapCalls++;"""),
-        ('cp33DynamicFactor=="CONTROL"&&!CP52Cap?growthConfig:','cp33DynamicFactor=="CONTROL"&&!CP52Cap&&unifiedRecipe==null&&!unifiedXauDownside?growthConfig:'),
+        ('cp33DynamicFactor=="CONTROL"&&!CP52Cap?growthConfig:','cp33DynamicFactor=="CONTROL"&&!CP52Cap&&unifiedRecipe==null&&!unifiedXauDownside&&!structural.Active?growthConfig:'),
         ('  if(CP52Margin&&v.Account.Equity>=1000)effective=effective with{MarginCap=Math.Min(effective.MarginCap,.44)};',
          '  effective=effective with{MarginCap=Math.Min(effective.MarginCap,GrowthMargin(v.Account.Equity))};'),
         ('if(growth&&(CP33EExposure.IsNew(cp33DynamicFactor)||(CP52Cap&&a.Equity>=1000)))',
-         'if(growth&&(unifiedRecipe!=null||unifiedXauDownside&&symbol=="XAUUSD"||CP33EExposure.IsNew(cp33DynamicFactor)||(CP52Cap&&a.Equity>=1000)))'),
+         'if(growth&&(unifiedRecipe!=null||(unifiedXauDownside||structural.Active)&&symbol=="XAUUSD"||CP33EExposure.IsNew(cp33DynamicFactor)||(CP52Cap&&a.Equity>=1000)))'),
         ('postCapital*(growth&&CP52Margin&&a.Equity>=1000?.44:.5)',
          'postCapital*(growth?GrowthMargin(a.Equity):.5)'),
-        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,unifiedXauRecoverySizes,unifiedXauRecoveryAdmitted,unifiedJointBudgetAttempts,unifiedXauDownsideChecks,unifiedXauDownsideReductions,adaptiveCapCalls'),
+        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,unifiedXauRecoverySizes,unifiedXauRecoveryAdmitted,unifiedJointBudgetAttempts,unifiedXauDownsideChecks,unifiedXauDownsideReductions,structuralMode=structural.Mode.ToString(),structuralFreeze=structural.Freeze,structuralHalt=structural.Halt,structuralChecks,structuralApproved,structuralAboveLegacyFreeze,structuralApprovalsBySymbol,adaptiveCapCalls'),
+        ("authority=new(new RiskConfig(SingleBasketLimit:", "authority=new(new RiskConfig(FreezeDD:structural.Freeze,HaltDD:structural.Halt,SingleBasketLimit:"),
+        ("positions.Count(p=>p.SymbolName==symbol)),cp34aHeadroom);",
+         "positions.Count(p=>p.SymbolName==symbol)),cp34aHeadroom,structural.Freeze);"),
         ("  return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput",
-         """  if(unifiedHeadroom){
+         """  bool singleBudget=structural.Applies(authority.RiskState,HasStructuralEvidence(symbol,v.Account.At.UtcDateTime,false));
+  if(singleBudget)
+    return structural.Limit(v.Account,authority.RiskState,Math.Min(desired,s.VolumeInUnitsMax),
+       s.VolumeInUnitsMin,step,riskUnit,costUnit,s.Ask/s.Leverage,
+       positions.Where(p=>p.SymbolName==symbol).Sum(p=>PositionRisk(p,symbols,feeFactor)),
+       effectiveCap,effective.MarginCap);
+  if(unifiedHeadroom){
     double requested=desired;
     desired=UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,
         v.Account.OpenRisk+v.Account.ReservedRisk,costUnit,riskUnit,step,desired,adaptiveUnifiedHeadroom);
@@ -121,7 +139,19 @@ def apply(tree):
   return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput"""),
         ("   decimal safeCapital=seed?capital-(decimal)(volume*costUnit):capital;",
          """   double desiredVolume=volume;
-   if(seed&&unifiedHeadroom&&!minimumRecovery){
+   bool singleBudget=structural.Applies(authority.RiskState,HasStructuralEvidence(symbol,at,seed));
+   double structuralCap=seed?Math.Min(.04,cap):cap;
+   double structuralMargin=growth?GrowthMargin(a.Equity):.5;
+   if(singleBudget)structuralChecks++;
+   if(singleBudget&&seed){
+    var mark=View(now,a,positions,symbols,pending,feeFactor).Account;
+    desiredVolume=structural.Limit(mark,authority.RiskState,Math.Min(volume,s.VolumeInUnitsMax),
+        s.VolumeInUnitsMin,s.VolumeInUnitsStep,(double)riskUnit,costUnit,s.Ask/s.Leverage,
+        positions.Where(p=>p.SymbolName==symbol).Sum(p=>PositionRisk(p,symbols,feeFactor)),
+        structuralCap,structuralMargin);
+    if(desiredVolume<s.VolumeInUnitsMin)return Deny("STRUCTURAL_MINIMUM_OR_BUDGET");
+   }
+   else if(seed&&unifiedHeadroom&&!minimumRecovery){
     var mark=View(now,a,positions,symbols,pending,feeFactor).Account;
     desiredVolume=UnifiedHeadroom.LimitUnits(mark.Equity,authority.RiskState.Peak,
         mark.OpenRisk+mark.ReservedRisk,costUnit,(double)riskUnit,s.VolumeInUnitsStep,volume,adaptiveUnifiedHeadroom);
@@ -144,14 +174,31 @@ def apply(tree):
            authority.RiskState.Peak,positions.Count,volume*costUnit,volume*(double)riskUnit)))
        return Deny("UNIFIED_MINIMUM_RECOVERY_BUDGET");
    var proposal=new OrderProposal"""),
+        ('   if(!authority.MarkSubmitted(id,now))', """   if(singleBudget&&!StructuralRecovery.Fits(v.Account,authority.RiskState,volume,
+       (double)riskUnit,costUnit,(double)result.Plan.IncrementalMargin/volume,
+       positions.Where(p=>p.SymbolName==symbol).Sum(p=>PositionRisk(p,symbols,feeFactor)),
+       Math.Min(structuralCap,cap),structuralMargin,structural.Freeze,structural.Halt)){
+    authority.ConfirmRejected(id,false);return Deny("STRUCTURAL_POST_COST_BUDGET");
+   }
+   if(!authority.MarkSubmitted(id,now))"""),
         ("   admittedVolume=volume;if(volume<requestedVolume)resized++;", """   if(growth&&symbol=="XAUUSD"&&at<QualifiedXauRecoveryUntil&&volume==s.VolumeInUnitsMin&&
        UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,
            v.Account.OpenRisk+v.Account.ReservedRisk,costUnit,(double)riskUnit,s.VolumeInUnitsStep,volume,
            adaptiveUnifiedHeadroom)<s.VolumeInUnitsMin)
       unifiedXauRecoveryAdmitted++;
+   if(singleBudget){
+     structuralApproved++;
+     structuralApprovalsBySymbol[symbol]=structuralApprovalsBySymbol.GetValueOrDefault(symbol)+1;
+     if(authority.RiskState.Drawdown>=.45)structuralAboveLegacyFreeze++;
+   }
    admittedVolume=volume;if(volume<requestedVolume)resized++;"""),
         ("safeCapital*.5m:capital*.5m,1),growth);",
-         "safeCapital*.5m:capital*.5m,1),growth||minimumRecovery);"),
+         "safeCapital*.5m:capital*.5m,1),growth||minimumRecovery||singleBudget);"),
+    ])
+    rewrite(native / "GrowthEnvelope.cs", [
+        ("bool protectFreezeHeadroom=false){", "bool protectFreezeHeadroom=false,double freezeDrawdown=.45){"),
+        ("state.Drawdown>=.45||", "state.Drawdown>=freezeDrawdown||"),
+        ("if(dd>=.45)return 0;", "if(dd>=freezeDrawdown)return 0;"),
     ])
     rewrite(native / "CP51Allocator.cs", [
         ("    public double Cap(", """    internal bool HasPersistentLoss(string symbol, DateTime at)
@@ -307,7 +354,7 @@ def apply(tree):
 #endif
     private void QueueStage(int stage,double fill)"""),
     ])
-    for filename in ("UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs", "UnifiedXauBasket.cs", "UnifiedBtcBasket.cs", "UnifiedEurBasket.cs", "UnifiedHeadroom.cs", "UnifiedXauEdge.cs", "UnifiedIntraminutePath.cs"):
+    for filename in ("UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs", "UnifiedXauBasket.cs", "UnifiedBtcBasket.cs", "UnifiedEurBasket.cs", "UnifiedHeadroom.cs", "UnifiedXauEdge.cs", "UnifiedIntraminutePath.cs", "StructuralRecovery.cs"):
         shutil.copy2(HERE / filename, native / filename)
 
 
