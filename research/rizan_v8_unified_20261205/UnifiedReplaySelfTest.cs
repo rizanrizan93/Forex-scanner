@@ -71,6 +71,16 @@ static class UnifiedReplaySelfTest
             "XAU qualification can borrow mature evidence from the same family and side");
         Check(!xauQualification.Qualified(xauContract, at.AddHours(65), out pooled) && !pooled,
             "XAU qualification uses mature local evidence and reverses when paired edge turns negative");
+        var lossesThenWins = Enumerable.Range(1, 64).Select(i => new UnifiedXauEdge.Evidence(
+            xauContract, at.AddHours(i - 1), at.AddHours(i), i <= 32 ? -1 : 2, i <= 32 ? -1 : 2));
+        var pairedLoss = new UnifiedXauEdge(lossesThenWins, poolByFamily: true);
+        Check(!pairedLoss.HasMaturedPairedLoss(sparseRegime, at.AddHours(32)),
+            "XAU loss veto excludes evidence available at the exact decision");
+        Check(pairedLoss.HasMaturedPairedLoss(sparseRegime, after32) &&
+              !pairedLoss.HasMaturedPairedLoss(sparseRegime with { Side = -1 }, after32),
+            "XAU loss veto borrows only from the same family and side when local evidence is sparse");
+        Check(!pairedLoss.HasMaturedPairedLoss(sparseRegime, at.AddHours(65)),
+            "XAU loss veto reverses when the matured paired window improves");
         var priority = prefix.RankAtRisk(xauContract, .02);
         Check(priority.Count == 32 && priority.Score > 0 &&
             SeedController.Rank(new[] { ranked[0] with { GrowthScore = priority.Score },

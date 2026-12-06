@@ -1,0 +1,8 @@
+{
+  "checkpoint": "V9_CP77_CP17B_PAIRED_LOSS",
+  "motivation": "Both rebuilt CP17B legacy cost paths matched archived receipts byte for byte. Native XAU lost money through 2018 in both, then contributed $3,769,594.66 and $1,041,827.02 after 2018. The unified donor lost on early XAU GUARD47 at 1x despite a strongly productive EUR bootstrap. CP76's original native budget returned no late baskets at 2x in either arm.",
+  "hypothesis": "A reversible veto for unreliable XAU native exposure will preserve sufficient equity headroom for the profitable SOURCE15 bootstrap and later XAU and BTC growth. Adapt with matured same-family-and-side observations when the current regime is sparse.",
+  "intervention": "Use the existing rolling 32 paired shadow outcomes and uncertainty-aware negative evidence calculation on risk fraction 0.02. Block only when both normal and stressed log growth have negative upper bounds. The exact regime takes precedence once it has 32 observations. A sparse regime can borrow the same family and direction's 32 latest matured observations. Positive pooled evidence does not create new admissions. Only evidence strictly before the decision can contribute; no calendar or balance trigger.",
+  "control": "V9 CP56 v9-cp17b-donor with identical 9343 SOURCE15 decisions, native XAU/BTC source, headroom, caps, canonical data and canonical path B. CP76 modifiers disabled.",
+  "evaluation": "$100 shared wallet, normal/2x native replay, compare early and late wallet growth, exposure counts, rejection reasons, cash reconciliation, sampled-equity and daily-regime MC. Promotion requires paired improvement and all hard gates. If the veto never activates, label unchanged control parity."
+}

@@ -15,11 +15,14 @@ sealed partial class Simulation
     int currentXauRegime;
     readonly string? xauChildScaling = Environment.GetEnvironmentVariable("RESEARCH_XAU_CHILD_SCALING");
     readonly string? xauProtectedAdd = Environment.GetEnvironmentVariable("RESEARCH_XAU_PROTECTED_ADD");
+    readonly bool cp17bXauPairedLoss = Environment.GetEnvironmentVariable("RESEARCH_CP17B_XAU_PAIRED_LOSS") == "1";
     readonly HashSet<long> unifiedXauBasketTimes = new();
 
     void ConfigureUnifiedBasket()
     {
         string? arm = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED");
+        if (cp17bXauPairedLoss && arm != "v9-cp17b-donor")
+            throw new InvalidOperationException("CP17B_XAU_PAIRED_LOSS_SCOPE");
         if (xauChildScaling != null && (xauChildScaling is not ("capacity" or "paired") ||
             arm != "v9-xau-displacement-full"))
             throw new InvalidOperationException("UNIFIED_XAU_CHILD_SCALING_SCOPE");
@@ -62,7 +65,7 @@ sealed partial class Simulation
             xauD1 = new(xd.Rows);
         if (seed.XauEdgeEnabled)
             xauEdge = new(AdaptiveGrowthBrain.UnifiedXauEvidence(xd, xt, xauRegimes!),
-                seed.PooledRegimeEnabled || seed.QualifiedXauIntake);
+                seed.PooledRegimeEnabled || seed.QualifiedXauIntake || cp17bXauPairedLoss);
     }
 
     void ManageProtectedXau(Leg leg, int currentIndex, DateTime completedAt, DateTime now)
@@ -140,9 +143,17 @@ sealed partial class Simulation
                 currentXauRegime = xauRegimes[xauRegimeCursor++].Regime;
             bool followsTrend = currentXauRegime == signal.Side;
             var key = new UnifiedXauEdge.Key(signal.Origin, signal.Side, currentXauRegime);
+            if (cp17bXauPairedLoss)
+            {
+                bool blocked = xauEdge!.HasMaturedPairedLoss(key, decision);
+                seed.RecordCp17bXauPairedLoss(blocked);
+                if (blocked)
+                    return null;
+            }
             bool allowed = seed.QualifiedXauIntake
                 ? xauEdge!.Qualified(key, decision, out fromPool)
-                : xauEdge?.Allows(key, decision, followsTrend, out fromPool) ?? followsTrend;
+                : xauEdge?.Allows(key, decision, followsTrend, out fromPool,
+                                  usePool: !cp17bXauPairedLoss) ?? followsTrend;
             if (fromPool && xauEurConfirmation != null)
             {
                 while (xauEurCursor < xauEurConfirmation.Length &&

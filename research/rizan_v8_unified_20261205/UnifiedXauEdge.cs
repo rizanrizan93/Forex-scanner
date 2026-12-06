@@ -13,6 +13,7 @@ sealed class UnifiedXauEdge
 
         public bool? Allow => allow;
         public int Count => score.Count;
+        public bool PersistentlyNegative => score.PersistentNegative(.02);
 
         public (double Score, int Count) RankAtRisk(double risk) =>
             (score.Count == Window ? score.Score(risk) : 0, score.Count);
@@ -98,14 +99,25 @@ sealed class UnifiedXauEdge
     public bool Allows(Key contract, DateTime decision, bool fallback) =>
         Allows(contract, decision, fallback, out _);
 
-    public bool Allows(Key contract, DateTime decision, bool fallback, out bool fromPool)
+    public bool HasMaturedPairedLoss(Key contract, DateTime decision)
+    {
+        SettleBefore(decision);
+        if (history.TryGetValue(contract, out var exact) && exact.Count == 32)
+            return exact.PersistentlyNegative;
+
+        return pooled != null &&
+               pooled.TryGetValue((contract.Family, contract.Side), out var prior) &&
+               prior.PersistentlyNegative;
+    }
+
+    public bool Allows(Key contract, DateTime decision, bool fallback, out bool fromPool, bool usePool = true)
     {
         SettleBefore(decision);
         fromPool = false;
         history.TryGetValue(contract, out var exact);
         if (exact?.Allow is bool local)
             return local;
-        if (!fallback && (exact?.Count ?? 0) < 32 && pooled != null &&
+        if (usePool && !fallback && (exact?.Count ?? 0) < 32 && pooled != null &&
             pooled.TryGetValue((contract.Family,contract.Side),out var prior) &&
             prior.Allow == true && prior.RankAtRisk(.02).Score > 0)
             fromPool = true;
