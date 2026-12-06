@@ -112,7 +112,22 @@ static class UnifiedReplaySelfTest
             "D1 breakout becomes available after the daily close in full and prefix fixtures");
         var d1Gap = new UnifiedXauD1Context(asc.Take(800).Append(asc[809]));
         Check(!d1Gap.Allowed(at.Date.AddDays(802)), "D1 admission expires on the next UTC date");
-        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=33");
+        // Federal Reserve H.15, 2014-09-15, closing two dates in the weekly release.
+        // Nominal 2.54 -> 2.62 and real 0.42 -> 0.49, available after next NY midnight.
+        var context = new UnifiedXauVintageContext(new[] {
+            "decision_utc,dfii10_delta_bp,dgs10_delta_bp,dfii10_available_utc,dgs10_available_utc,yield_buy_allowed,yield_sell_allowed,known_news_window",
+            "2014-09-16T04:00:00Z,,,,,False,False,",
+            "2014-09-16T04:01:00Z,7,8,2014-09-16T04:00:00Z,2014-09-16T04:00:00Z,False,True,",
+            "2014-09-16T04:02:00Z,7,8,2014-09-16T04:00:00Z,2014-09-16T04:00:00Z,False,True,False"
+        });
+        var exactRelease = new DateTime(2014,9,16,4,0,0,DateTimeKind.Utc);
+        Check(!context.TryDirection(exactRelease,-1,false,out _), "No yield direction at the exact availability instant");
+        Check(context.TryDirection(exactRelease.AddMinutes(1),-1,false,out var move) && move.BasisPoints==8,
+            "Original sell-side yield rule uses available nominal yields");
+        Check(!context.TryDirection(exactRelease.AddMinutes(1),1,false,out _) &&
+            !context.TryDirection(exactRelease.AddMinutes(1),-1,true,out _), "Wrong direction and unknown calendar are denied");
+        Check(context.TryDirection(exactRelease.AddMinutes(2),-1,true,out _), "Known no-news window is admitted");
+        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=37");
     }
 
     static void Check(bool condition, string name)

@@ -1221,6 +1221,28 @@
       "raw_receipt_sha256": "91348012be89486d71bc8bf611abf2b0bfd505a5dddf234e1e9d7373cdcbad69",
       "runtime_sha256": "17848e034ec5f2485c7a9908d2af74ce60493b8effd9c22c2b011a2277603075",
       "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489"
+    },
+    {
+      "arm": "v9-xau-d1-756-regime",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-d1-756-regime_B1.json",
+      "end_usd": 38338.720266500444,
+      "wider_spread": false,
+      "raw_receipt_sha256": "19b484c6180052d0010c3e583231856ab3092f58307e94de7a18d8c65e0fb32a",
+      "runtime_sha256": "5b1828e056a742307c6496fc8b234f7335a665a73656681faaa6dc63dd71d9a4",
+      "profile_sha256": "c05b89f74b1dfbe000b69a336f3ab4dd54090584b68fb4dbac73f3009fe6481a"
+    },
+    {
+      "arm": "v9-xau-d1-756-regime",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-d1-756-regime_B2.json",
+      "end_usd": 23130.483466801834,
+      "wider_spread": false,
+      "raw_receipt_sha256": "1cb22324c6098bd75111ae4f20d5aa231b27d3550652919a3cca726bc220004f",
+      "runtime_sha256": "5b1828e056a742307c6496fc8b234f7335a665a73656681faaa6dc63dd71d9a4",
+      "profile_sha256": "c05b89f74b1dfbe000b69a336f3ab4dd54090584b68fb4dbac73f3009fe6481a"
     }
   ],
   "failed_attempts": [
@@ -1250,18 +1272,25 @@
     {
       "stage": "CP44 interpretation correction",
       "reason": "The archived native V5 proposal kept growth||minimumRecovery. In its joint seed arm the governor could scale the already tier-normalized quantity again. Do not interpret CP44 as a clean single-budget test."
+    },
+    {
+      "stage": "CP67 unordered raw cache",
+      "reason": "One cache block started 2019 after the preceding block ended in 2026. The original traversal let late outcomes into the second block. The 2023 physical prefix rejected it.",
+      "resolution": "V9_CP66_CP67_XAU_INCUMBENT_TERMINAL.json"
     }
   ],
   "current_batch": {
-    "status": "NATIVE_EXECUTION",
-    "prereg": "V9_CP57_10512_CAUSAL_GEOMETRY_PREREG.json",
+    "status": "BLOCKED_ON_VERIFIED_VINTAGE_INPUTS",
+    "prereg": "V9_CP68_XAU_VINTAGE_ADMISSION_PREREG.json",
     "arms": [
-      "v9-10512-causal"
+      "v9-xau-vintage-yield",
+      "v9-xau-vintage-yield-news"
     ],
     "costs": [
       1,
       2
-    ]
+    ],
+    "validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json"
   },
   "proxy_screens": [
     {
@@ -1355,10 +1384,22 @@
       "contracts": 224
     },
     "v4_d1_756_regime": {
-      "status": "NATIVE_EXECUTION",
+      "status": "PAIRED_TERMINAL_NO_PROMOTION",
       "prereg": "V9_CP65_XAU_D1_756_REGIME_PREREG.json",
       "runtime_sha256": "5b1828e056a742307c6496fc8b234f7335a665a73656681faaa6dc63dd71d9a4",
-      "selftests": 33
+      "selftests": 33,
+      "terminal": "V9_CP65_XAU_D1_756_REGIME_TERMINAL.json"
+    },
+    "xau_incumbent_attribution": {
+      "status": "HISTORICAL_ATTRIBUTION_AND_CAUSAL_SHADOW_TERMINAL",
+      "prereg": "V9_CP66_CP67_XAU_INCUMBENT_PREREG.json",
+      "terminal": "V9_CP66_CP67_XAU_INCUMBENT_TERMINAL.json"
+    },
+    "xau_vintage_admission": {
+      "status": "BLOCKED_ON_VERIFIED_VINTAGE_INPUTS",
+      "prereg": "V9_CP68_XAU_VINTAGE_ADMISSION_PREREG.json",
+      "validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json",
+      "runtime_sha256": "114e7f20ebbcf4f82169fcf2d90415808d083536f0f4f23970dc4c7bc1496ad3"
     }
   }
 }

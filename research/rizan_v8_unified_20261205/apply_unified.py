@@ -59,7 +59,7 @@ def apply(tree):
         (" public static Tape Generate(Data data){", """ internal static bool CalendarFree =>
   Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
    is "v9-v4-swing-calendar-free" or "v9-v4-swing-original-router" or "v9-r12-growth"
-      or "v9-xau-swing-hold" or "v9-xau-displacement-full" or "v9-xau-d1-756-regime";
+      or "v9-xau-swing-hold" or "v9-xau-displacement-full" or "v9-xau-d1-756-regime" or "v9-xau-vintage-yield" or "v9-xau-vintage-yield-news";
  internal static bool DisplacementFull=>Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")=="v9-xau-displacement-full";
  internal static bool SwingHold=>Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")=="v9-xau-swing-hold";
  internal static bool HoldsOvernight(string origin)=>SwingHold&&IsRoutedSwing(origin);
@@ -115,14 +115,14 @@ def apply(tree):
  internal DateTime QualifiedXauRecoveryUntil { get; set; }
  long unifiedXauRecoverySizes, unifiedXauRecoveryAdmitted, unifiedJointBudgetAttempts;
  readonly bool unifiedXauDownside =
-     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "rank-xau-downside-guard" or "rank-xau-intermarket" or "rank-friction-aware" or "v9-cp17b-donor" or "v9-cp17b-native" or "v9-10512-causal" or "v9-xau-off-control" or "v9-xau-qualified" or "v9-v4-swing-calendar-free" or "v9-v4-swing-original-router" or "v9-smc250" or "v9-r12-growth" or "v9-xau-swing-hold" or "v9-xau-displacement-full" or "v9-xau-d1-756-regime";
+     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "rank-xau-downside-guard" or "rank-xau-intermarket" or "rank-friction-aware" or "v9-cp17b-donor" or "v9-cp17b-native" or "v9-10512-causal" or "v9-xau-off-control" or "v9-xau-qualified" or "v9-v4-swing-calendar-free" or "v9-v4-swing-original-router" or "v9-smc250" or "v9-r12-growth" or "v9-xau-swing-hold" or "v9-xau-displacement-full" or "v9-xau-d1-756-regime" or "v9-xau-vintage-yield" or "v9-xau-vintage-yield-news";
  long unifiedXauDownsideChecks, unifiedXauDownsideReductions;
  readonly bool unifiedJointBudget =
      Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "rank-joint-budget" or "rank-occupancy";
  bool unifiedHeadroom => structural.Active || adaptiveUnifiedHeadroom || Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
      is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence" or "growth-static08" or "growth-fast10" or "btc-recovered-low" or "xau-matured-edge" or "cross-module-rank";
  bool adaptiveUnifiedHeadroom => structural.Active ||
-     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank" or "rank-minlot-recovery" or "rank-defensive-edge" or "rank-xau-native-recovery" or "rank-joint-budget" or "rank-occupancy" or "rank-cp51-compound" or "rank-occupancy-only" or "rank-pooled-regime" or "rank-xau-downside-guard" or "rank-v4-contract" or "rank-v4-contract-risk" or "rank-xau-intermarket" or "rank-friction-aware" or "v9-cp17b-donor" or "v9-cp17b-native" or "v9-10512-causal" or "v9-xau-off-control" or "v9-xau-qualified" or "v9-v4-swing-calendar-free" or "v9-v4-swing-original-router" or "v9-smc250" or "v9-r12-growth" or "v9-xau-swing-hold" or "v9-xau-displacement-full" or "v9-xau-d1-756-regime";"""),
+     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank" or "rank-minlot-recovery" or "rank-defensive-edge" or "rank-xau-native-recovery" or "rank-joint-budget" or "rank-occupancy" or "rank-cp51-compound" or "rank-occupancy-only" or "rank-pooled-regime" or "rank-xau-downside-guard" or "rank-v4-contract" or "rank-v4-contract-risk" or "rank-xau-intermarket" or "rank-friction-aware" or "v9-cp17b-donor" or "v9-cp17b-native" or "v9-10512-causal" or "v9-xau-off-control" or "v9-xau-qualified" or "v9-v4-swing-calendar-free" or "v9-v4-swing-original-router" or "v9-smc250" or "v9-r12-growth" or "v9-xau-swing-hold" or "v9-xau-displacement-full" or "v9-xau-d1-756-regime" or "v9-xau-vintage-yield" or "v9-xau-vintage-yield-news";"""),
         (" readonly string cp33DynamicFactor;", """ readonly string cp33DynamicFactor;
  readonly string? unifiedRecipe=Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") switch{
    "growth-static08"=>"STATIC08",
@@ -403,7 +403,7 @@ def apply(tree):
     d1_pin = "cf614945f66a515cdf964b294b068dad2a2ce08c"
     d1 = subprocess.check_output(["git", "-C", str(HERE), "show", f"{d1_pin}:{d1_path}"])
     (native/"D1HandoffGate.cs").write_bytes(d1)
-    for filename in ("UnifiedXauD1Context.cs", "UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs", "UnifiedXauBasket.cs", "UnifiedBtcBasket.cs", "UnifiedEurBasket.cs", "UnifiedHeadroom.cs", "UnifiedXauEdge.cs", "UnifiedIntraminutePath.cs", "StructuralRecovery.cs"):
+    for filename in ("UnifiedXauVintageContext.cs", "UnifiedXauD1Context.cs", "UnifiedSeedReplay.cs", "UnifiedReplaySelfTest.cs", "UnifiedXauBasket.cs", "UnifiedBtcBasket.cs", "UnifiedEurBasket.cs", "UnifiedHeadroom.cs", "UnifiedXauEdge.cs", "UnifiedIntraminutePath.cs", "StructuralRecovery.cs"):
         shutil.copy2(HERE / filename, native / filename)
 
 

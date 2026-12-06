@@ -1,0 +1,302 @@
+{
+  "classification": "HISTORICAL_COHORTS_AND_CAUSAL_SHADOW_SCREEN_NO_NATIVE",
+  "raw_opportunities": 2468,
+  "no_exact_market_timestamp": 3,
+  "raw_cache_adjacency_reversals": 1,
+  "chronologically_sorted_before_scoring": true,
+  "scenarios": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "archived_flags_used_for_training": false,
+  "tape_sha256": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+  "input_sha256": {
+    "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+    "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5"
+  },
+  "scope_of_prefix": "Physically truncated market prices and frozen raw-candidate prefix",
+  "source_sha256": "481c64eab09ec64444cb2e66c8e56c500705fa354cb4514678ce3e8570406e89",
+  "archived_read_only": {
+    "archived_flag_true": {
+      "full": [
+        {
+          "n": 1267,
+          "profit_factor": 1.0947122128152142,
+          "sum_r": 64.80788256624746,
+          "log_growth_at_one_percent": 0.5151570451927339
+        },
+        {
+          "n": 1267,
+          "profit_factor": 0.969615745483075,
+          "sum_r": -21.15623059371717,
+          "log_growth_at_one_percent": -0.3307117193924547
+        },
+        {
+          "n": 1267,
+          "profit_factor": 0.9004222720026999,
+          "sum_r": -71.16155658934426,
+          "log_growth_at_one_percent": -0.828026923434914
+        }
+      ],
+      "2012_to_2018": [
+        {
+          "n": 475,
+          "profit_factor": 0.764841518188645,
+          "sum_r": -71.36186757664115,
+          "log_growth_at_one_percent": -0.7590737486749137
+        },
+        {
+          "n": 475,
+          "profit_factor": 0.6438649449913142,
+          "sum_r": -110.48136426784336,
+          "log_growth_at_one_percent": -1.1445004372320007
+        },
+        {
+          "n": 475,
+          "profit_factor": 0.5650862205155701,
+          "sum_r": -139.0224729668954,
+          "log_growth_at_one_percent": -1.42787600409974
+        }
+      ],
+      "2019_to_2026": [
+        {
+          "n": 792,
+          "profit_factor": 1.357590294373167,
+          "sum_r": 136.16975014288863,
+          "log_growth_at_one_percent": 1.2742307938676476
+        },
+        {
+          "n": 792,
+          "profit_factor": 1.2313726696839973,
+          "sum_r": 89.32513367412619,
+          "log_growth_at_one_percent": 0.8137887178395459
+        },
+        {
+          "n": 792,
+          "profit_factor": 1.171809352228598,
+          "sum_r": 67.86091637755113,
+          "log_growth_at_one_percent": 0.5998490806648263
+        }
+      ]
+    },
+    "archived_flag_false": {
+      "full": [
+        {
+          "n": 1198,
+          "profit_factor": 0.7925992900014619,
+          "sum_r": -152.3575828372508,
+          "log_growth_at_one_percent": -1.6368449833941552
+        },
+        {
+          "n": 1198,
+          "profit_factor": 0.6873321919578262,
+          "sum_r": -234.73698025968412,
+          "log_growth_at_one_percent": -2.4483756980656883
+        },
+        {
+          "n": 1198,
+          "profit_factor": 0.6321664034656301,
+          "sum_r": -282.259940809673,
+          "log_growth_at_one_percent": -2.920600948103405
+        }
+      ],
+      "2012_to_2018": [
+        {
+          "n": 378,
+          "profit_factor": 0.7923182919935741,
+          "sum_r": -51.096448716044634,
+          "log_growth_at_one_percent": -0.5510718892470263
+        },
+        {
+          "n": 378,
+          "profit_factor": 0.6517852683344652,
+          "sum_r": -88.20328454011359,
+          "log_growth_at_one_percent": -0.9164568802420376
+        },
+        {
+          "n": 378,
+          "profit_factor": 0.583305309154361,
+          "sum_r": -108.31678355171243,
+          "log_growth_at_one_percent": -1.1162066831737794
+        }
+      ],
+      "2019_to_2026": [
+        {
+          "n": 820,
+          "profit_factor": 0.7927407933624829,
+          "sum_r": -101.26113412120614,
+          "log_growth_at_one_percent": -1.085773094147129
+        },
+        {
+          "n": 820,
+          "profit_factor": 0.7054325391919335,
+          "sum_r": -146.53369571957057,
+          "log_growth_at_one_percent": -1.5319188178236507
+        },
+        {
+          "n": 820,
+          "profit_factor": 0.6571973782926903,
+          "sum_r": -173.94315725796065,
+          "log_growth_at_one_percent": -1.8043942649296254
+        }
+      ]
+    }
+  },
+  "independent_price_models": {
+    "xau": {
+      "signals": 57,
+      "prefix_decisions_matched": {
+        "2016-01-01T00:00:00+00:00": 0,
+        "2023-01-01T00:00:00+00:00": 4
+      },
+      "stats": {
+        "full": [
+          {
+            "n": 47,
+            "profit_factor": 0.6134234507971125,
+            "sum_r": -10.19576878207501,
+            "log_growth_at_one_percent": -0.10432965982293449
+          },
+          {
+            "n": 47,
+            "profit_factor": 0.5746567678618457,
+            "sum_r": -11.242543492225153,
+            "log_growth_at_one_percent": -0.114720191550653
+          },
+          {
+            "n": 47,
+            "profit_factor": 0.5555890413363067,
+            "sum_r": -11.774191035080964,
+            "log_growth_at_one_percent": -0.12001213969059399
+          }
+        ],
+        "2012_to_2018": [
+          {
+            "n": 1,
+            "profit_factor": null,
+            "sum_r": 0.22337455125660174,
+            "log_growth_at_one_percent": 0.0022312544120253216
+          },
+          {
+            "n": 1,
+            "profit_factor": null,
+            "sum_r": 0.1037229116503747,
+            "log_growth_at_one_percent": 0.001036691566060199
+          },
+          {
+            "n": 1,
+            "profit_factor": 0.0,
+            "sum_r": -0.012120425080594521,
+            "log_growth_at_one_percent": -0.00012121159663474946
+          }
+        ],
+        "2019_to_2026": [
+          {
+            "n": 46,
+            "profit_factor": 0.6049541175815207,
+            "sum_r": -10.419143333331615,
+            "log_growth_at_one_percent": -0.10656091423495981
+          },
+          {
+            "n": 46,
+            "profit_factor": 0.570732581264866,
+            "sum_r": -11.346266403875529,
+            "log_growth_at_one_percent": -0.1157568831167132
+          },
+          {
+            "n": 46,
+            "profit_factor": 0.5558433282028873,
+            "sum_r": -11.762070610000368,
+            "log_growth_at_one_percent": -0.11989092809395924
+          }
+        ]
+      },
+      "passes_native_trial_gate": false
+    },
+    "xau_eur": {
+      "signals": 36,
+      "prefix_decisions_matched": {
+        "2016-01-01T00:00:00+00:00": 0,
+        "2023-01-01T00:00:00+00:00": 7
+      },
+      "stats": {
+        "full": [
+          {
+            "n": 31,
+            "profit_factor": 0.9420653660770175,
+            "sum_r": -1.181845076878223,
+            "log_growth_at_one_percent": -0.015616475427313092
+          },
+          {
+            "n": 31,
+            "profit_factor": 0.9080451354145772,
+            "sum_r": -1.8786043972975663,
+            "log_growth_at_one_percent": -0.022437316052104025
+          },
+          {
+            "n": 31,
+            "profit_factor": 0.8990382205746104,
+            "sum_r": -2.0660890148482336,
+            "log_growth_at_one_percent": -0.024297472914548767
+          }
+        ],
+        "2012_to_2018": [
+          {
+            "n": 1,
+            "profit_factor": 0.0,
+            "sum_r": -0.9999999999999493,
+            "log_growth_at_one_percent": -0.010050335853500889
+          },
+          {
+            "n": 1,
+            "profit_factor": 0.0,
+            "sum_r": -1.0,
+            "log_growth_at_one_percent": -0.01005033585350145
+          },
+          {
+            "n": 1,
+            "profit_factor": 0.0,
+            "sum_r": -1.0,
+            "log_growth_at_one_percent": -0.01005033585350145
+          }
+        ],
+        "2019_to_2026": [
+          {
+            "n": 30,
+            "profit_factor": 0.9906263634921498,
+            "sum_r": -0.18184507687827223,
+            "log_growth_at_one_percent": -0.005566139573812211
+          },
+          {
+            "n": 30,
+            "profit_factor": 0.9547801922545986,
+            "sum_r": -0.8786043972975681,
+            "log_growth_at_one_percent": -0.012386980198602581
+          },
+          {
+            "n": 30,
+            "profit_factor": 0.9452278498690808,
+            "sum_r": -1.0660890148482347,
+            "log_growth_at_one_percent": -0.014247137061047317
+          }
+        ]
+      },
+      "passes_native_trial_gate": false
+    }
+  },
+  "decision": "No native promotion. Neither chronological price model qualifies across costs. Historical labels were only used for raw opportunity attribution.",
+  "invalid_attempt": {
+    "reason": "One cache block started 2019 after the preceding block ended in 2026. The original traversal let late outcomes into the second block. The 2023 physical prefix rejected it.",
+    "corrected": "Sort the raw decision timestamps, enforce monotonicity before evaluation and rerun the two requested prefixes."
+  }
+}

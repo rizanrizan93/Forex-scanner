@@ -20,9 +20,11 @@ SIGNALS = {
     "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
     "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207",
 }
+FROZEN_XAU_TAPE = "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e"
 XAU_RECOVERY_ARMS = ("v9-xau-swing-hold", "v9-xau-displacement-full")
 V4_SWING_ARMS = ("v9-v4-swing-calendar-free", "v9-v4-swing-original-router")
-ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "r8-qualified-rank", "rank-minlot-recovery", "rank-defensive-edge", "rank-xau-native-recovery", "rank-joint-budget", "rank-occupancy", "rank-cp51-compound", "rank-occupancy-only", "rank-pooled-regime", "rank-xau-downside-guard", "rank-v4-contract", "rank-v4-contract-risk", "rank-xau-intermarket", "rank-friction-aware", "v9-headroom", "v9-governor", "v9-unified-budget", "v9-evidence-recovery", "v9-fast-recovery", "v9-cp17b-donor", "v9-cp17b-native", "v9-10512-causal", "v9-xau-off-control", "v9-xau-qualified", "legacy") + V4_SWING_ARMS + XAU_RECOVERY_ARMS + ("v9-smc250", "v9-r12-growth", "v9-xau-d1-756-regime")
+XAU_VINTAGE_ARMS = ("v9-xau-vintage-yield", "v9-xau-vintage-yield-news")
+ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "r8-qualified-rank", "rank-minlot-recovery", "rank-defensive-edge", "rank-xau-native-recovery", "rank-joint-budget", "rank-occupancy", "rank-cp51-compound", "rank-occupancy-only", "rank-pooled-regime", "rank-xau-downside-guard", "rank-v4-contract", "rank-v4-contract-risk", "rank-xau-intermarket", "rank-friction-aware", "v9-headroom", "v9-governor", "v9-unified-budget", "v9-evidence-recovery", "v9-fast-recovery", "v9-cp17b-donor", "v9-cp17b-native", "v9-10512-causal", "v9-xau-off-control", "v9-xau-qualified", "legacy") + V4_SWING_ARMS + XAU_RECOVERY_ARMS + XAU_VINTAGE_ARMS + ("v9-smc250", "v9-r12-growth", "v9-xau-d1-756-regime")
 
 
 def digest(path):
@@ -65,6 +67,20 @@ def market_inputs(args):
 def run(args):
     verify(args.inputs, CANONICAL)
     verify(args.source15, SIGNALS)
+    vintage_context_hash = None
+    if args.xau_vintage_context:
+        manifest_path = args.xau_vintage_context.with_suffix(".manifest.json")
+        manifest = json.loads(manifest_path.read_text())
+        vintage_context_hash = digest(args.xau_vintage_context)
+        if (manifest["kind"] != "POINT_IN_TIME_INPUT_TRANSFORMATION_NOT_NATIVE"
+                or manifest["output_sha256"] != vintage_context_hash
+                or set(manifest["inputs_sha256"]) != {"DGS10", "DFII10"}):
+            raise ValueError("Verify the source and output hashes for the vintage context")
+        if args.variant == "canonical" and manifest["decision_sha256"] != FROZEN_XAU_TAPE:
+            raise ValueError("A canonical vintage run requires the full verified incumbent tape")
+        if args.arm == XAU_VINTAGE_ARMS[1] and not (
+            manifest.get("news_sha256") and manifest.get("calendar_coverage_utc")):
+            raise ValueError("This arm requires verified calendar input coverage")
     profile = json.loads((V7 / "cp17/source15/profile.json").read_text())
     if args.arm != "legacy":
         profile[0]["Id"] = "V8_SOURCE15_" + args.arm.upper()
@@ -191,6 +207,8 @@ def run(args):
         env["RESEARCH_V8_UNIFIED"] = args.arm
     if args.arm in (*V4_SWING_ARMS, *XAU_RECOVERY_ARMS, "v9-r12-growth", "v9-xau-d1-756-regime"):
         env["RESEARCH_ROUTER_AUDIT_DIR"] = str(args.output / "router-audit")
+    if args.xau_vintage_context:
+        env["RESEARCH_XAU_VINTAGE_CONTEXT"] = str(args.xau_vintage_context.resolve())
     if args.wider_spread:
         env["RESEARCH_V8_SPREAD_X2"] = "1"
     if args.path_seed is not None:
@@ -210,6 +228,8 @@ def run(args):
         **({"archived_geometry_manifest_sha256": digest(args.archived_geometry/"manifest.json")} if archived else {}),
         **({"cp17b_annotation_manifest_sha256": digest(args.cp17b_tape/"manifest.json")} if cp17b else {}),
         **({"regenerated_source15": regenerated} if regenerated else {}),
+        **({"xau_vintage_context_sha256": vintage_context_hash,
+            "xau_vintage_manifest_sha256": digest(manifest_path)} if vintage_context_hash else {}),
         **({"smc250_tape_sha256": digest(smc250),
             "augmented_seed_xau_sha256": digest(seed / "base40057_symbol1.bin")} if smc250 else {}),
         **({"r8_tape_sha256": digest(r8),
@@ -243,12 +263,15 @@ if __name__ == "__main__":
     parser.add_argument("--cp17b-tape", type=Path, help="Pinned CP17B risk annotation produced by prepare_v9_cp17b.py")
     parser.add_argument("--smc250-tape", type=Path, help="Verified tape produced by prepare_v9_smc250.py")
     parser.add_argument("--r8-tape", type=Path, help="Directory produced by prepare_r8_sweep.py")
+    parser.add_argument("--xau-vintage-context", type=Path, help="Verified point-in-time ALFRED context CSV")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if (args.arm in ("r8-causal-sweep", "r8-qualified-rank")) != bool(args.r8_tape):
         parser.error("--r8-tape is required only for the R8 arms")
     if (args.arm == "v9-smc250") != bool(args.smc250_tape):
         parser.error("--smc250-tape is required only by v9-smc250")
+    if (args.arm in XAU_VINTAGE_ARMS) != bool(args.xau_vintage_context):
+        parser.error("--xau-vintage-context is required only by the vintage arms")
     if args.wider_spread and (args.cost != 2 or args.arm == "legacy"):
         parser.error("Wider modeled spread is registered for the unified cost-2 scenario")
     if (args.arm in ("v9-cp17b-donor","v9-cp17b-native")) != bool(args.cp17b_tape):

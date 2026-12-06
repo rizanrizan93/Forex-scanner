@@ -2,15 +2,17 @@
   "queue": [
     {
       "candidate": "Reversible completed-day D1_756 XAU incumbent admission",
-      "status": "NATIVE_EXECUTION",
-      "dependency": "V9_CP65_XAU_D1_756_REGIME_PREREG.json",
+      "status": "PAIRED_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP65_XAU_D1_756_REGIME_TERMINAL.json",
       "order": 1
     },
     {
       "order": 2,
       "candidate": "Recover the archived XAU direction filter with point-in-time observations and known scheduled news",
-      "status": "BLOCKED_ON_VINTAGE_INPUTS",
-      "dependency": "CP33B provenance report reproduces flags from revised lagged histories. Timestamped as-of yield vintages and calendar publication/revision records are needed for prospective admission. Direct vintage retrieval and the search of connected Drive files did not produce the required data. Prioritize native incumbent XAU entry decisions and basket allocation. Original R12 archive shows XAU native profit share 97.22%, maximum observed margin 53.18%, and ending 2018 equity $227.79."
+      "status": "BLOCKED_ON_VERIFIED_VINTAGE_INPUTS",
+      "dependency": "Obtain complete DFII10 and DGS10 real-time periods. Unblock the yield-only arm first. The news overlay additionally requires as-of announcement and revision timestamps with independently verified coverage.",
+      "prereg": "V9_CP68_XAU_VINTAGE_ADMISSION_PREREG.json",
+      "validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json"
     },
     {
       "candidate": "Original native R12 growth recipe and settled-basket guard",
@@ -71,6 +73,12 @@
       "status": "TERMINAL_NO_PROMOTION",
       "dependency": "V9_CP64_XAU_SWING_ALPHA_TERMINAL.json",
       "order": 12
+    },
+    {
+      "order": 13,
+      "candidate": "Archived XAU cohorts and price-only causal admission",
+      "status": "SHADOW_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP66_CP67_XAU_INCUMBENT_TERMINAL.json"
     }
   ],
   "avoid_repeating": [
@@ -95,6 +103,8 @@
     "V9 CP61 transplanting R12 basket risk and settlement throttle alone under the same XAU admission stream.",
     "CP62 lifting only the daily close on the three V4 XAU swing families",
     "CP63 removing H1 displacement year-gating with no new direction filter",
-    "CP64 224-contract XAU multi-horizon price-only search with the same online qualification rule"
+    "CP64 224-contract XAU multi-horizon price-only search with the same online qualification rule",
+    "CP65 exact D1_756 scope and unchanged risk parameters",
+    "CP67 nearest-neighbor XAU/EUR admission with the same feature and target definitions"
   ]
 }

@@ -1,0 +1,82 @@
+{
+  "status": "BUILD_AND_DISABLED_CONTROL_COMPLETE",
+  "prereg": "V9_CP68_XAU_VINTAGE_ADMISSION_PREREG.json",
+  "runtime_sha256": "114e7f20ebbcf4f82169fcf2d90415808d083536f0f4f23970dc4c7bc1496ad3",
+  "sdk": "8.0.428",
+  "source_sha256": {
+    "UnifiedXauVintageContext.cs": "8a622f9b97c2b8a4e029e8455f3d0c4f46b7fcf704d32483b227bb0951d526f5",
+    "UnifiedSeedReplay.cs": "043be2f9b9f8e0e9404c944c088fad7e864cdd6f7d97754feba993081b74d6b6",
+    "UnifiedXauBasket.cs": "e455c7b4e04a8722a889ef1ad69546bca38d609006caa0730100f956bab13ae6",
+    "UnifiedReplaySelfTest.cs": "be5714e258419ce5a82deeaccc413d4f180f477c8c1b3301336a703ade42dde8",
+    "run_replay.py": "2a08757e0fd103d29d31391533618e0ffea8224090381dc19f91f5dfc23cb530",
+    "fetch_v9_alfred.py": "4b31b29e52a9b62c43723075e0507c233f4d68ec50d6e66ea2ff731f42741868",
+    "prepare_v9_xau_point_in_time.py": "68f42537c6c0bdab6487b5eabb7e980fef1678e816f510aa7f24fa6266826c4d"
+  },
+  "native_unified_selftest": {
+    "exit_code": 0,
+    "cases_passed": 37
+  },
+  "python_input_selftest": {
+    "exit_code": 0,
+    "checks": [
+      "New York DST",
+      "strict release precedence and prefix",
+      "withdrawals and gaps",
+      "calendar revisions"
+    ]
+  },
+  "official_small_fixture": {
+    "url": "https://www.federalreserve.gov/releases/h15/20140915/",
+    "scope": "Manually transcribed single H.15 issue in ALFRED-shaped test fixture. Input availability diagnostic.",
+    "input_manifest_sha256": "5433fb9aa292152ead0bb3abcc7c01e533ba53baa2ea5530925bc6f0de712a25",
+    "exported_sha256": "f7b616fe377d88b6b87cd2c0058adb10d902235b1ee8657b4eb04ce0fc828fba",
+    "probes": [
+      {
+        "decision_utc": "2014-09-16T03:59:00Z",
+        "available": false
+      },
+      {
+        "decision_utc": "2014-09-16T04:00:00Z",
+        "available": false
+      },
+      {
+        "decision_utc": "2014-09-16T04:01:00Z",
+        "available": true,
+        "dfii10_delta_bp": 7,
+        "dgs10_delta_bp": 8,
+        "buy_allowed": false,
+        "sell_allowed": true
+      }
+    ],
+    "native_canonical_guard": "Rejected at run configuration before native replay. The full verified decision tape hash is required."
+  },
+  "disabled_control": {
+    "canonical_run": "v9-v4-swing-calendar-free-B1",
+    "cost": 1,
+    "raw_payload_equal": true,
+    "items_equal": {
+      "OrderLedger": 3326,
+      "CashLedger": 64209,
+      "EquityCurve": 12435,
+      "Annual": 15
+    },
+    "original_runtime_sha256": "8618db8aaeceaa80aed57ef9e719c818cba97fb4c40b88f1039b066b5df28f31",
+    "profile_sha256": "ad49e70ce70e3a801c0b4eecbd6ef9e17c2e9d93d9feab7bfcafa997d867e696",
+    "original_raw_receipt_sha256": "eff253ac0d26bc99c26004e8f6101fa6098585d64527273de2353a4e1cf2fb20",
+    "cp68_raw_receipt_sha256": "eff253ac0d26bc99c26004e8f6101fa6098585d64527273de2353a4e1cf2fb20",
+    "checkpoint_receipt": "receipts/v9-v4-swing-calendar-free_B1.json"
+  },
+  "full_native_arms_run": [],
+  "managed_api_credential_present": false,
+  "api_export_exit_code_without_credential": 2,
+  "outstanding": [
+    "Complete official point-in-time history for DFII10 and DGS10",
+    "Verified historical release and revision calendar for the news arm",
+    "Financial, stress and end-to-end causal runs using the newly acquired inputs"
+  ],
+  "public_alfred_access": {
+    "download_form_page": "GET successful, shows real-time-period CSV download for DFII10",
+    "download_form_post": "HTTP 503 for requested sample vintage dates",
+    "graph_csv": "HTTP 503 for individual and grouped test dates"
+  }
+}

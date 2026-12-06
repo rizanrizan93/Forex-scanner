@@ -1,5 +1,5 @@
 {
-  "checkpoint_basis": "e9ea3cb97f71f366b44a3081808254528d444b55",
+  "checkpoint_basis": "Latest research branch head",
   "promotion_scope": "Separate classes; archived admissions and limited latest engine scope remain explicit.",
   "highest_growth": {
     "candidate": "V4 freeze",
@@ -131,13 +131,13 @@
     "qualification": "Paired archived comparison, stress MC 61.6454%."
   },
   "last_challenger": {
-    "name": "rank-xau-intermarket",
-    "terminal": "CP52_INTERMARKET_TERMINAL.json",
-    "status": "NOT_PROMOTED_LOWER_GROWTH"
+    "name": "v9-xau-d1-756-regime",
+    "terminal": "V9_CP65_XAU_D1_756_REGIME_TERMINAL.json",
+    "status": "PAIRED_TERMINAL_NO_PROMOTION"
   },
   "latest_edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json",
   "v9_research": {
-    "state": "ACTIVE",
+    "state": "INCOMPLETE",
     "eligible_final_champion": null,
     "structural_ablation": "V9_CP55_STRUCTURAL_TERMINALS.json",
     "original_cp17b": "V9_CP56_SOURCE15_DONOR_TERMINAL.json",
@@ -155,6 +155,9 @@
     "r12_terminal": "V9_CP61_R12_COMPOUNDING_TERMINAL.json",
     "xau_swing_expiry_terminal": "V9_CP62_XAU_SWING_HOLD_TERMINAL.json",
     "xau_displacement_terminal": "V9_CP63_XAU_DISPLACEMENT_TERMINAL.json",
-    "xau_swing_shadow": "V9_CP64_XAU_SWING_ALPHA_TERMINAL.json"
+    "xau_swing_shadow": "V9_CP64_XAU_SWING_ALPHA_TERMINAL.json",
+    "xau_reversible_d1": "V9_CP65_XAU_D1_756_REGIME_TERMINAL.json",
+    "xau_incumbent_attribution": "V9_CP66_CP67_XAU_INCUMBENT_TERMINAL.json",
+    "xau_vintage_admission_validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json"
   }
 }

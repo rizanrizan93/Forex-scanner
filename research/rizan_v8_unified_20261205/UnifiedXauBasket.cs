@@ -8,6 +8,7 @@ sealed partial class Simulation
     (DateTime Available, int Regime)[]? xauRegimes;
     UnifiedXauEdge? xauEdge;
     UnifiedXauD1Context? xauD1;
+    UnifiedXauVintageContext? xauVintage;
     (DateTime Available, int Regime)[]? xauEurConfirmation;
     int xauEurCursor, lastEurRegime;
     int xauRegimeCursor;
@@ -36,6 +37,12 @@ sealed partial class Simulation
             xauRegimes = AdaptiveGrowthBrain.UnifiedMarketHistory(xd);
         if (seed.IntermarketXauEnabled)
             xauEurConfirmation = AdaptiveGrowthBrain.UnifiedMarketHistory(ed);
+        if (seed.XauVintageEnabled)
+        {
+            string context = Environment.GetEnvironmentVariable("RESEARCH_XAU_VINTAGE_CONTEXT")
+                ?? throw new InvalidOperationException("Verified XAU vintage context is required");
+            xauVintage = new(File.ReadLines(context));
+        }
         if (seed.D1RecoveryContext)
             xauD1 = new(xd.Rows);
         if (seed.XauEdgeEnabled)
@@ -89,6 +96,15 @@ sealed partial class Simulation
                 return null;
         }
 
+        bool vintageIncumbent = xauVintage != null && signal.Origin == EntryFamilies.Incumbent;
+        if (vintageIncumbent)
+        {
+            bool admitted = xauVintage!.TryDirection(at, signal.Side, seed.XauVintageCalendar, out _);
+            seed.RecordXauVintageAdmission(admitted);
+            if (!admitted)
+                return null;
+        }
+
         bool fromPool = false;
         if (xauRegimes != null)
         {
@@ -115,7 +131,7 @@ sealed partial class Simulation
             if (allowed != followsTrend)
                 seed.RecordXauEvidenceOverride(allowed);
             bool preserved = seed.PreserveV4SwingRouter && ResearchXau.IsRoutedSwing(signal.Origin);
-            if (!allowed && !preserved && !seed.Cp17bNativeIntake)
+            if (!allowed && !preserved && !vintageIncumbent && !seed.Cp17bNativeIntake)
             {
                 seed.RecordXauRegimeReject();
                 return null;
@@ -173,11 +189,16 @@ sealed partial class Simulation
             return false;
         var signal = (X.Signal)point.Signal;
         DateTime at = intent.SignalTime;
+        UnifiedXauVintageContext.YieldMove move = new(-signal.Side, at);
+        bool actualVintage = xauVintage != null && signal.Origin == EntryFamilies.Incumbent;
+        if (actualVintage && !xauVintage!.TryDirection(at, signal.Side, seed.XauVintageCalendar, out move))
+            return false;
+        double delta = actualVintage ? move.BasisPoints / 100d : move.BasisPoints;
         leg.Set("_snapshot", new X.ExternalSnapshot
         {
             ProducedUtc = at, CoverageFromUtc = at.AddMinutes(-30), CoverageToUtc = at.AddMinutes(495),
-            ForexFactoryOk = true, BlsOk = true, Dgs10 = new() { Delta = -signal.Side, AvailableUtc = at },
-            Dfii10 = new() { Delta = -signal.Side, AvailableUtc = at }
+            ForexFactoryOk = true, BlsOk = true, Dgs10 = !actualVintage || signal.Side < 0 ? new() { Delta = delta, AvailableUtc = move.AvailableUtc } : null,
+            Dfii10 = !actualVintage || signal.Side > 0 ? new() { Delta = delta, AvailableUtc = move.AvailableUtc } : null
         });
         leg.EntryBalance = host.Account.Balance;
         leg.Call("PrepareBasket", signal, host.Server.TimeInUtc);

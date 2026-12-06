@@ -7,14 +7,13 @@ import math
 from pathlib import Path
 
 from audit_edge_recovery import LATE, START, aggregate, digest, events, load_native, match, read, summarize
-from run_replay import CANONICAL
+from run_replay import CANONICAL, FROZEN_XAU_TAPE
 
 
 HERE = Path(__file__).resolve().parent
 BASE = "rank-xau-downside-guard"
 CORE = ("v9-cp17b-donor", "v9-cp17b-native", "v9-10512-causal")
 NATIVE_XAU = ("v9-xau-off-control", "v9-xau-qualified")
-FROZEN_XAU_TAPE = "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e"
 
 
 def archive_flag_audit(canonical, tape):

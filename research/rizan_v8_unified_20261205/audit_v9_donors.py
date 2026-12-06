@@ -175,17 +175,22 @@ def native_terminal(args):
        "CP60": (("v9-smc250",),"V9_CP60_SMC250_DONOR_PREREG.json"),
        "CP61": (("v9-r12-growth",),"V9_CP61_R12_COMPOUNDING_PREREG.json"),
        "CP62": ((XAU_RECOVERY_ARMS[0],),"V9_CP62_XAU_SWING_HOLD_PREREG.json"),
-       "CP63": ((XAU_RECOVERY_ARMS[1],),"V9_CP63_XAU_DISPLACEMENT_PREREG.json")
+       "CP63": ((XAU_RECOVERY_ARMS[1],),"V9_CP63_XAU_DISPLACEMENT_PREREG.json"),
+       "CP65": (("v9-xau-d1-756-regime",),"V9_CP65_XAU_D1_756_REGIME_PREREG.json")
     }[args.batch]
     base_by_cost = {cost:terminal(args.runs,BASE,cost)[1] for cost in (1,2)}
     rows = [row(args.runs,arm,cost,base_by_cost[cost]) for arm in arms for cost in (1,2)]
     result = {"status":"PAIRED_NATIVE_TERMINAL","control":BASE,"prereg":prereg,"rows":rows}
-    if args.batch in ("CP61","CP62","CP63"):
+    if args.batch in ("CP61","CP62","CP63","CP65"):
         result["causal_calendar_free_control"] = V4_CALENDAR_FREE
         for item in rows:
             cost = item["cost"]
             control = terminal(args.runs,V4_CALENDAR_FREE,cost)[2]["ending_balance"]
             item["growth_vs_calendar_free_pct"] = 100*(item["ending_balance"]/control - 1)
+            if args.batch == "CP65":
+                counters = json_read(HERE/item["receipt"])["unified"]["Counters"]
+                item["d1_context"] = {key:counters.get(key,0)
+                    for key in ("D1756IncumbentAllowed","D1756IncumbentRejected")}
     if args.prefix:
         full = args.runs/"v9-v4-swing-original-router-B1"
         result["physical_prefix"] = prefix_report(full, args.prefix)
@@ -194,7 +199,7 @@ def native_terminal(args):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("batch", choices=("CP59","CP60","CP61","CP62","CP63","R12_HISTORY"))
+    p.add_argument("batch", choices=("CP59","CP60","CP61","CP62","CP63","CP65","R12_HISTORY"))
     p.add_argument("--runs", type=Path)
     p.add_argument("--prefix", type=Path)
     p.add_argument("--output", type=Path, required=True)

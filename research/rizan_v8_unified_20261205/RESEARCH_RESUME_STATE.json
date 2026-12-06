@@ -1,8 +1,8 @@
 {
-  "status": "INCOMPLETE",
+  "status": "PAUSED WITH REPRODUCIBLE CHECKPOINT",
   "branch": "research/rizan-v8-unified-causal-20261205",
-  "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
-  "last_financial_checkpoint": "V9_CP63_XAU_DISPLACEMENT_TERMINAL.json",
+  "resolve_checkpoint": "Verify the latest Git branch head and use the tracked experiment receipts and input manifests in this directory.",
+  "last_financial_checkpoint": "V9_CP65_XAU_D1_756_REGIME_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -15,10 +15,10 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP65_XAU_D1_756_REGIME_PREREG.json",
+    "current_batch": "V9_CP68_XAU_VINTAGE_ADMISSION_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
-    "last_batch_status": "NATIVE_EXECUTION"
+    "last_batch_status": "BLOCKED_ON_VERIFIED_VINTAGE_INPUTS"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -122,6 +122,11 @@
       "native_terminals": 8,
       "physical_prefix_additional_native_run": 1,
       "availability": "Workspace download; persistent private quota rejected upload. GitHub contains the reproducible source, tested configuration and compact terminal evidence."
+    },
+    "cp68_raw_incumbent": {
+      "file": "fresh_xau_tape.json",
+      "sha256": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+      "scope": "Full frozen raw CP59 native incumbent candidate cache, sorted only at ingestion"
     }
   },
   "random_seeds": {
@@ -171,9 +176,13 @@
       "runtime_median_s": 79.17947506904602,
       "estimated_remaining_native_process_hours": 8.709742257595062,
       "scope": "Modeled intraminute paths. Wider quote gate already fails on CP49. Retain the partial path manifest and defer the thousands of seconds of extra compute until a growth candidate passes broader stress."
+    },
+    "cp68": {
+      "control_parity": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json",
+      "required": "Vintage inputs, paired and widened native costs with complete pipeline causality, independent prospective validation and broker capacity"
     }
   },
-  "previous_verified_remote_checkpoint": "af26bdfe3bd5d324baef8f1e22cdc24238cef6eb",
+  "previous_verified_remote_checkpoint": "12f56cfa472b2d6e6a4d8be98a394b77ec0a5a32",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -207,7 +216,10 @@
     "canonical_cutoff": "2026-11-13T03:00:00Z",
     "financial_control": "CP49",
     "previous_runtime_blocker": "RESOLVED",
-    "native_attribution": "V9_NATIVE_MATCHED_ATTRIBUTION.json"
+    "native_attribution": "V9_NATIVE_MATCHED_ATTRIBUTION.json",
+    "cp68_runtime_sha256": "114e7f20ebbcf4f82169fcf2d90415808d083536f0f4f23970dc4c7bc1496ad3",
+    "cp68_input_validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json",
+    "cp66_cp67_terminal": "V9_CP66_CP67_XAU_INCUMBENT_TERMINAL.json"
   },
   "target_status": "INCOMPLETE"
 }
