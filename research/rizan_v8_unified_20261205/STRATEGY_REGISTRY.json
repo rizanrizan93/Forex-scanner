@@ -509,7 +509,8 @@
     "terminal": "V9_CP74_RANGE_RECLAIM_TERMINAL.json"
   },
   "v9_xau_protected_add": {
-    "status": "NATIVE_EXECUTION",
-    "prereg": "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json"
+    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+    "prereg": "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json",
+    "terminal": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json"
   }
 }

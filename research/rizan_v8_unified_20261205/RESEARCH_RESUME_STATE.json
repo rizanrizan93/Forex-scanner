@@ -1,8 +1,8 @@
 {
-  "status": "ACTIVE RESEARCH",
+  "status": "PAUSED WITH REPRODUCIBLE CHECKPOINT",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Verify the latest Git branch head and use the tracked experiment receipts and input manifests in this directory.",
-  "last_financial_checkpoint": "V9_CP73_XAU_CHILD_CAPACITY_TERMINAL.json",
+  "last_financial_checkpoint": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -18,7 +18,7 @@
     "current_batch": "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
-    "last_batch_status": "NATIVE_EXECUTION"
+    "last_batch_status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -193,9 +193,14 @@
       "status": "PARTIAL_DATED_NEWS_EVIDENCE",
       "required": "Complete as-of BLS release revision and cancellation timeline and FOMC times. Final annual calendars only scope the source search.",
       "audit": "V9_CP70_XAU_NEWS_PREANNOUNCEMENT_AUDIT.json"
+    },
+    "cp75": {
+      "status": "PASS_NORMAL_COST_PHYSICAL_PREFIX",
+      "terminal": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json",
+      "scope": "Complete canonical financial run agrees with physically truncated and regenerated native and SOURCE15 data before December 30, 2020 UTC. Independent prospective and broker validation remain open."
     }
   },
-  "previous_verified_remote_checkpoint": "8b467f381bc656a7d43ad6ff0b5857326ac302c1",
+  "previous_verified_remote_checkpoint": "e74e382925860605aac98eed654a76c7cce1f315",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -243,7 +248,8 @@
     "cp71_residual_terminal": "V9_CP71_XAU_EUR_RESIDUAL_TERMINAL.json",
     "cp72_vintage_confirmation_terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json",
     "cp73_child_capacity_terminal": "V9_CP73_XAU_CHILD_CAPACITY_TERMINAL.json",
-    "cp74_range_reclaim_terminal": "V9_CP74_RANGE_RECLAIM_TERMINAL.json"
+    "cp74_range_reclaim_terminal": "V9_CP74_RANGE_RECLAIM_TERMINAL.json",
+    "cp75_protected_add_terminal": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json"
   },
   "target_status": "INCOMPLETE",
   "original_native_development_references": {

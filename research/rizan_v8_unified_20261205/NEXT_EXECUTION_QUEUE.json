@@ -121,8 +121,8 @@
     {
       "order": 20,
       "candidate": "Protected favorable XAU continuation add",
-      "status": "NATIVE_EXECUTION",
-      "dependency": "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json"
+      "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json"
     }
   ],
   "avoid_repeating": [
@@ -155,6 +155,7 @@
     "CP71 residual fade and momentum with unchanged hourly features, execution and costs",
     "CP72 unconditional price-and-yield intersection on the same incumbent and risk authority",
     "The same CP73 XAU balance-step expansion without changing source affordability under existing risk",
-    "The same CP74 range reclaim grid on the unchanged cost model"
+    "The same CP74 range reclaim grid on the unchanged cost model",
+    "CP75 identical +1R stop tightening and half-budget extra queue on native incumbent XAU"
   ]
 }

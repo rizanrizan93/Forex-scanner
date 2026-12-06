@@ -1342,6 +1342,50 @@
       "raw_receipt_sha256": "91348012be89486d71bc8bf611abf2b0bfd505a5dddf234e1e9d7373cdcbad69",
       "runtime_sha256": "d1efa30e47aea0490fc6e37d7b6b48e66b15875553f6844bad29bb1e44a3e538",
       "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489"
+    },
+    {
+      "arm": "v9-xau-protected-protect",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-protected-protect_B1.json",
+      "end_usd": 60570.93646612585,
+      "wider_spread": false,
+      "raw_receipt_sha256": "a5f537e7550850e72de7b182a389c00a0dd3f6facc0781058a065f2531eae758",
+      "runtime_sha256": "24370227b92b9d960ca97651aa5d503c7d600774b99a4056a822c8cc6157b1c2",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489"
+    },
+    {
+      "arm": "v9-xau-protected-protect",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-protected-protect_B2.json",
+      "end_usd": 10499.522267435323,
+      "wider_spread": false,
+      "raw_receipt_sha256": "db85af7f354f4350d5a32f39d0251f6b2ea9e9afb008dd27c62b0b3f1f9f2390",
+      "runtime_sha256": "24370227b92b9d960ca97651aa5d503c7d600774b99a4056a822c8cc6157b1c2",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489"
+    },
+    {
+      "arm": "v9-xau-protected-scale",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-protected-scale_B1.json",
+      "end_usd": 60570.93646612585,
+      "wider_spread": false,
+      "raw_receipt_sha256": "3b463ff477426fdfd16aaaf8b368defd509ac75ef3d622c73ad94aff8fc104dd",
+      "runtime_sha256": "24370227b92b9d960ca97651aa5d503c7d600774b99a4056a822c8cc6157b1c2",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489"
+    },
+    {
+      "arm": "v9-xau-protected-scale",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-protected-scale_B2.json",
+      "end_usd": 12863.206872700135,
+      "wider_spread": false,
+      "raw_receipt_sha256": "f0b2f413eb887f465f482bd463feb032fa309521f677c460502362c7a10d99b2",
+      "runtime_sha256": "24370227b92b9d960ca97651aa5d503c7d600774b99a4056a822c8cc6157b1c2",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489"
     }
   ],
   "failed_attempts": [
@@ -1389,8 +1433,9 @@
     }
   ],
   "current_batch": {
-    "status": "NATIVE_EXECUTION",
-    "prereg": "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json"
+    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+    "prereg": "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json",
+    "terminal": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json"
   },
   "proxy_screens": [
     {
@@ -1543,6 +1588,12 @@
       "status": "CAUSAL_SHADOW_TERMINAL_NO_PROMOTION",
       "prereg": "V9_CP74_RANGE_RECLAIM_PREREG.json",
       "terminal": "V9_CP74_RANGE_RECLAIM_TERMINAL.json"
+    },
+    "xau_protected_continuation": {
+      "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+      "prereg": "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json",
+      "terminal": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json",
+      "routing_correction": "V9_CP75_NATIVE_ROUTING_CORRECTION.json"
     }
   }
 }

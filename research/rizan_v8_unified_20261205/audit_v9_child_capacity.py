@@ -73,6 +73,7 @@ def main():
     if disabled != controls[1][0] or disabled_sha!=controls[1][1]["raw_receipt_sha256"]:
         raise ValueError("Optional research code changed disabled-control execution")
     rows = []
+    protected_orders = {}
     runtime = digest(args.runtime)
     for mode in modes:
         for cost in (1,2):
@@ -108,6 +109,15 @@ def main():
             if protected and mode=="scale":
                 protect = next(r for r in rows if r["arm"]==f"{stem}-protect" and r["cost"]==cost)
                 row["versus_protect_end_pct"] = 100*(row["ending_balance"]/protect["ending_balance"]-1)
+                def key(order):
+                    return order["EntryTime"],order["SymbolName"],order["Label"]
+                old = {key(order) for order in protected_orders[cost]}
+                first = min((z for z in candidate["OrderLedger"] if key(z) not in old),key=key,default=None)
+                if first:
+                    row["first_order_absent_from_protect_control"] = {k:first[k] for k in
+                        ("EntryTime","ClosingTime","SymbolName","VolumeInUnits","NetProfit")}
+            elif protected:
+                protected_orders[cost] = candidate["OrderLedger"]
             rows.append(row)
     eligible = []
     for mode in modes:

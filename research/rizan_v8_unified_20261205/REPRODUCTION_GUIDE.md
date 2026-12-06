@@ -189,3 +189,5 @@ Run `screen_v9_range_reclaim.py --xau <canonical XAU CSV> --output <terminal>`. 
 ## V9 CP75 protected continuation
 
 Run `run_replay.py v9-xau-displacement-full <cost> --xau-protected-add protect` followed by `--xau-protected-add scale`. Use `protect-B1`, `protect-B2`, `scale-B1`, `scale-B2`, and `control-B1` without the modifier. Build an isolated CP75 runtime and run the unified self-test. The same `audit_results.py` and `audit_v9_child_capacity.py --experiment cp75` commands verify native accounting and compare both variants. Keep the triggered protection acknowledgements, additional orders, accepted virtual children and realized basket results distinct.
+
+The CP75 routing correction records the discarded timer-based implementation. For the financial physical prefix, run the normal-fee scale variant with `--variant prefix --regenerate-source15` under a fresh output parent without the full-run XAU or EUR tape caches. Pass the resulting directory as `--physical-prefix` to the child-capacity audit. The audit checks the three truncated market hashes, the regenerated SOURCE15 manifest and the native financial records before December 30, 2020 UTC.

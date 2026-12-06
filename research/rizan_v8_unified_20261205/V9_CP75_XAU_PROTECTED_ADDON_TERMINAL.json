@@ -1,0 +1,510 @@
+{
+  "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+  "prereg": "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json",
+  "control": "v9-xau-displacement-full",
+  "cutoff": "2026-11-13T03:00:00Z",
+  "runtime_sha256": "24370227b92b9d960ca97651aa5d503c7d600774b99a4056a822c8cc6157b1c2",
+  "disabled_control_raw_exact": true,
+  "disabled_control_raw_sha256": "5ae12ee0461e49da04fa66fd2dbb481472b97ae56dccbff4bda554460c64fcb9",
+  "wider_stress_eligible": [],
+  "rows": [
+    {
+      "ending_balance": 60570.93646612585,
+      "floating_dd_pct": 44.9796260992645,
+      "sampled_equity_worst_p95": 62.14761850134688,
+      "daily_regime_worst_p95": 61.2014506559788,
+      "margin_max_pct": 37.203267616654664,
+      "baskets": 2816,
+      "avg_baskets_per_calendar_month": 15.731843575418994,
+      "pf": 1.180277223605757,
+      "raw_receipt_sha256": "a5f537e7550850e72de7b182a389c00a0dd3f6facc0781058a065f2531eae758",
+      "runtime_sha256": "24370227b92b9d960ca97651aa5d503c7d600774b99a4056a822c8cc6157b1c2",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489",
+      "cash_reconciliation_residual_usd": -1.8189894035458565e-09,
+      "target_gap_usd": 9999939429.063534,
+      "arm": "v9-xau-protected-protect",
+      "cost": 1,
+      "wider_spread": false,
+      "receipt": "receipts/v9-xau-protected-protect_B1.json",
+      "end_2018": 60635.092342085154,
+      "versus_cp63_end_pct": -24.051915025060786,
+      "versus_cp63_end_2018_pct": -25.05205552814519,
+      "gates": {
+        "floating_dd": true,
+        "margin": true,
+        "sampled_mc": false,
+        "regime_mc": false,
+        "frequency": true
+      },
+      "xau_modeled_activity": {
+        "full": {
+          "native_orders": 1025,
+          "native_baskets": 216,
+          "positive_baskets": 68,
+          "net_pnl_usd": -14193.91348947041,
+          "total_child_units": 22429.0,
+          "max_child_per_filled_order": 801,
+          "avg_child_per_filled_order": 21.881951219512196,
+          "median_child_per_filled_order": 4,
+          "mean_child_per_first_filled_order": 70.25462962962963
+        },
+        "2012_to_2018": {
+          "native_orders": 901,
+          "native_baskets": 196,
+          "positive_baskets": 65,
+          "net_pnl_usd": -14058.243157891478,
+          "total_child_units": 22303.0,
+          "max_child_per_filled_order": 801,
+          "avg_child_per_filled_order": 24.753607103218645,
+          "median_child_per_filled_order": 5,
+          "mean_child_per_first_filled_order": 77.31632653061224
+        },
+        "2019_to_2026": {
+          "native_orders": 124,
+          "native_baskets": 20,
+          "positive_baskets": 3,
+          "net_pnl_usd": -135.67033157893118,
+          "total_child_units": 126.0,
+          "max_child_per_filled_order": 2,
+          "avg_child_per_filled_order": 1.0161290322580645,
+          "median_child_per_filled_order": 1.0,
+          "mean_child_per_first_filled_order": 1.05
+        }
+      },
+      "cp63_xau_modeled_activity": {
+        "full": {
+          "native_orders": 972,
+          "native_baskets": 224,
+          "positive_baskets": 74,
+          "net_pnl_usd": -23651.389071047903,
+          "total_child_units": 31761.0,
+          "max_child_per_filled_order": 1080,
+          "avg_child_per_filled_order": 32.675925925925924,
+          "median_child_per_filled_order": 9.0,
+          "mean_child_per_first_filled_order": 94.92857142857143
+        },
+        "2012_to_2018": {
+          "native_orders": 756,
+          "native_baskets": 195,
+          "positive_baskets": 69,
+          "net_pnl_usd": -21851.578605258645,
+          "total_child_units": 30202.0,
+          "max_child_per_filled_order": 1080,
+          "avg_child_per_filled_order": 39.94973544973545,
+          "median_child_per_filled_order": 11.0,
+          "mean_child_per_first_filled_order": 107.64102564102564
+        },
+        "2019_to_2026": {
+          "native_orders": 216,
+          "native_baskets": 29,
+          "positive_baskets": 5,
+          "net_pnl_usd": -1799.8104657892584,
+          "total_child_units": 1559.0,
+          "max_child_per_filled_order": 54,
+          "avg_child_per_filled_order": 7.217592592592593,
+          "median_child_per_filled_order": 1.0,
+          "mean_child_per_first_filled_order": 9.448275862068966
+        }
+      },
+      "counters": {
+        "XauProtectedAddClosedBarChecks": 9105,
+        "XauProtectedAddProtected": 19
+      }
+    },
+    {
+      "ending_balance": 10499.522267435323,
+      "floating_dd_pct": 44.88548879685227,
+      "sampled_equity_worst_p95": 62.45466743878131,
+      "daily_regime_worst_p95": 58.90891158021405,
+      "margin_max_pct": 25.223030006790626,
+      "baskets": 2019,
+      "avg_baskets_per_calendar_month": 11.279329608938548,
+      "pf": 1.1966334299892314,
+      "raw_receipt_sha256": "db85af7f354f4350d5a32f39d0251f6b2ea9e9afb008dd27c62b0b3f1f9f2390",
+      "runtime_sha256": "24370227b92b9d960ca97651aa5d503c7d600774b99a4056a822c8cc6157b1c2",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489",
+      "cash_reconciliation_residual_usd": -3.728928277269006e-10,
+      "target_gap_usd": 9999989500.477732,
+      "arm": "v9-xau-protected-protect",
+      "cost": 2,
+      "wider_spread": false,
+      "receipt": "receipts/v9-xau-protected-protect_B2.json",
+      "end_2018": 10508.141447375128,
+      "versus_cp63_end_pct": -21.86460519937149,
+      "versus_cp63_end_2018_pct": -21.838402983367466,
+      "gates": {
+        "floating_dd": true,
+        "margin": true,
+        "sampled_mc": false,
+        "regime_mc": true,
+        "frequency": false
+      },
+      "xau_modeled_activity": {
+        "full": {
+          "native_orders": 638,
+          "native_baskets": 192,
+          "positive_baskets": 60,
+          "net_pnl_usd": -2824.030352630836,
+          "total_child_units": 3289.0,
+          "max_child_per_filled_order": 125,
+          "avg_child_per_filled_order": 5.155172413793103,
+          "median_child_per_filled_order": 2.0,
+          "mean_child_per_first_filled_order": 10.963541666666666
+        },
+        "2012_to_2018": {
+          "native_orders": 622,
+          "native_baskets": 181,
+          "positive_baskets": 58,
+          "net_pnl_usd": -2824.1825526308403,
+          "total_child_units": 3273.0,
+          "max_child_per_filled_order": 125,
+          "avg_child_per_filled_order": 5.262057877813505,
+          "median_child_per_filled_order": 2.0,
+          "mean_child_per_first_filled_order": 11.569060773480663
+        },
+        "2019_to_2026": {
+          "native_orders": 16,
+          "native_baskets": 11,
+          "positive_baskets": 2,
+          "net_pnl_usd": 0.15220000000392808,
+          "total_child_units": 16.0,
+          "max_child_per_filled_order": 1,
+          "avg_child_per_filled_order": 1,
+          "median_child_per_filled_order": 1.0,
+          "mean_child_per_first_filled_order": 1
+        }
+      },
+      "cp63_xau_modeled_activity": {
+        "full": {
+          "native_orders": 653,
+          "native_baskets": 194,
+          "positive_baskets": 63,
+          "net_pnl_usd": -4268.580036841072,
+          "total_child_units": 4335.0,
+          "max_child_per_filled_order": 259,
+          "avg_child_per_filled_order": 6.638591117917305,
+          "median_child_per_filled_order": 2,
+          "mean_child_per_first_filled_order": 14.706185567010309
+        },
+        "2012_to_2018": {
+          "native_orders": 637,
+          "native_baskets": 183,
+          "positive_baskets": 61,
+          "net_pnl_usd": -4268.732236841076,
+          "total_child_units": 4319.0,
+          "max_child_per_filled_order": 259,
+          "avg_child_per_filled_order": 6.78021978021978,
+          "median_child_per_filled_order": 2,
+          "mean_child_per_first_filled_order": 15.530054644808743
+        },
+        "2019_to_2026": {
+          "native_orders": 16,
+          "native_baskets": 11,
+          "positive_baskets": 2,
+          "net_pnl_usd": 0.15220000000392808,
+          "total_child_units": 16.0,
+          "max_child_per_filled_order": 1,
+          "avg_child_per_filled_order": 1,
+          "median_child_per_filled_order": 1.0,
+          "mean_child_per_first_filled_order": 1
+        }
+      },
+      "counters": {
+        "XauProtectedAddClosedBarChecks": 8004,
+        "XauProtectedAddProtected": 18
+      }
+    },
+    {
+      "ending_balance": 60570.93646612585,
+      "floating_dd_pct": 44.9796260992645,
+      "sampled_equity_worst_p95": 62.14761850134688,
+      "daily_regime_worst_p95": 61.2014506559788,
+      "margin_max_pct": 37.203267616654664,
+      "baskets": 2816,
+      "avg_baskets_per_calendar_month": 15.731843575418994,
+      "pf": 1.180277223605757,
+      "raw_receipt_sha256": "3b463ff477426fdfd16aaaf8b368defd509ac75ef3d622c73ad94aff8fc104dd",
+      "runtime_sha256": "24370227b92b9d960ca97651aa5d503c7d600774b99a4056a822c8cc6157b1c2",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489",
+      "cash_reconciliation_residual_usd": -1.8189894035458565e-09,
+      "target_gap_usd": 9999939429.063534,
+      "arm": "v9-xau-protected-scale",
+      "cost": 1,
+      "wider_spread": false,
+      "receipt": "receipts/v9-xau-protected-scale_B1.json",
+      "end_2018": 60635.092342085154,
+      "versus_cp63_end_pct": -24.051915025060786,
+      "versus_cp63_end_2018_pct": -25.05205552814519,
+      "gates": {
+        "floating_dd": true,
+        "margin": true,
+        "sampled_mc": false,
+        "regime_mc": false,
+        "frequency": true
+      },
+      "xau_modeled_activity": {
+        "full": {
+          "native_orders": 1025,
+          "native_baskets": 216,
+          "positive_baskets": 68,
+          "net_pnl_usd": -14193.91348947041,
+          "total_child_units": 22429.0,
+          "max_child_per_filled_order": 801,
+          "avg_child_per_filled_order": 21.881951219512196,
+          "median_child_per_filled_order": 4,
+          "mean_child_per_first_filled_order": 70.25462962962963
+        },
+        "2012_to_2018": {
+          "native_orders": 901,
+          "native_baskets": 196,
+          "positive_baskets": 65,
+          "net_pnl_usd": -14058.243157891478,
+          "total_child_units": 22303.0,
+          "max_child_per_filled_order": 801,
+          "avg_child_per_filled_order": 24.753607103218645,
+          "median_child_per_filled_order": 5,
+          "mean_child_per_first_filled_order": 77.31632653061224
+        },
+        "2019_to_2026": {
+          "native_orders": 124,
+          "native_baskets": 20,
+          "positive_baskets": 3,
+          "net_pnl_usd": -135.67033157893118,
+          "total_child_units": 126.0,
+          "max_child_per_filled_order": 2,
+          "avg_child_per_filled_order": 1.0161290322580645,
+          "median_child_per_filled_order": 1.0,
+          "mean_child_per_first_filled_order": 1.05
+        }
+      },
+      "cp63_xau_modeled_activity": {
+        "full": {
+          "native_orders": 972,
+          "native_baskets": 224,
+          "positive_baskets": 74,
+          "net_pnl_usd": -23651.389071047903,
+          "total_child_units": 31761.0,
+          "max_child_per_filled_order": 1080,
+          "avg_child_per_filled_order": 32.675925925925924,
+          "median_child_per_filled_order": 9.0,
+          "mean_child_per_first_filled_order": 94.92857142857143
+        },
+        "2012_to_2018": {
+          "native_orders": 756,
+          "native_baskets": 195,
+          "positive_baskets": 69,
+          "net_pnl_usd": -21851.578605258645,
+          "total_child_units": 30202.0,
+          "max_child_per_filled_order": 1080,
+          "avg_child_per_filled_order": 39.94973544973545,
+          "median_child_per_filled_order": 11.0,
+          "mean_child_per_first_filled_order": 107.64102564102564
+        },
+        "2019_to_2026": {
+          "native_orders": 216,
+          "native_baskets": 29,
+          "positive_baskets": 5,
+          "net_pnl_usd": -1799.8104657892584,
+          "total_child_units": 1559.0,
+          "max_child_per_filled_order": 54,
+          "avg_child_per_filled_order": 7.217592592592593,
+          "median_child_per_filled_order": 1.0,
+          "mean_child_per_first_filled_order": 9.448275862068966
+        }
+      },
+      "counters": {
+        "XauProtectedAddClosedBarChecks": 9105,
+        "XauProtectedAddProtected": 19,
+        "XauProtectedAddAddQueue": 18,
+        "XauProtectedAddRequestedVirtualChildren": 538
+      },
+      "versus_protect_end_pct": 0.0
+    },
+    {
+      "ending_balance": 12863.206872700135,
+      "floating_dd_pct": 44.899789460283436,
+      "sampled_equity_worst_p95": 61.71632627232074,
+      "daily_regime_worst_p95": 59.91392679059877,
+      "margin_max_pct": 25.223030006790626,
+      "baskets": 2088,
+      "avg_baskets_per_calendar_month": 11.664804469273744,
+      "pf": 1.1952455375635065,
+      "raw_receipt_sha256": "f0b2f413eb887f465f482bd463feb032fa309521f677c460502362c7a10d99b2",
+      "runtime_sha256": "24370227b92b9d960ca97651aa5d503c7d600774b99a4056a822c8cc6157b1c2",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489",
+      "cash_reconciliation_residual_usd": -3.346940502524376e-10,
+      "target_gap_usd": 9999987136.793127,
+      "arm": "v9-xau-protected-scale",
+      "cost": 2,
+      "wider_spread": false,
+      "receipt": "receipts/v9-xau-protected-scale_B2.json",
+      "end_2018": 12870.228552639937,
+      "versus_cp63_end_pct": -4.274525849823441,
+      "versus_cp63_end_2018_pct": -4.268740320898246,
+      "gates": {
+        "floating_dd": true,
+        "margin": true,
+        "sampled_mc": false,
+        "regime_mc": true,
+        "frequency": false
+      },
+      "xau_modeled_activity": {
+        "full": {
+          "native_orders": 669,
+          "native_baskets": 193,
+          "positive_baskets": 62,
+          "net_pnl_usd": -3697.650247367487,
+          "total_child_units": 4094.0,
+          "max_child_per_filled_order": 153,
+          "avg_child_per_filled_order": 6.119581464872945,
+          "median_child_per_filled_order": 2,
+          "mean_child_per_first_filled_order": 13.803108808290155
+        },
+        "2012_to_2018": {
+          "native_orders": 654,
+          "native_baskets": 183,
+          "positive_baskets": 60,
+          "net_pnl_usd": -3701.2474473674906,
+          "total_child_units": 4079.0,
+          "max_child_per_filled_order": 153,
+          "avg_child_per_filled_order": 6.2370030581039755,
+          "median_child_per_filled_order": 2.0,
+          "mean_child_per_first_filled_order": 14.502732240437158
+        },
+        "2019_to_2026": {
+          "native_orders": 15,
+          "native_baskets": 10,
+          "positive_baskets": 2,
+          "net_pnl_usd": 3.5972000000039737,
+          "total_child_units": 15.0,
+          "max_child_per_filled_order": 1,
+          "avg_child_per_filled_order": 1,
+          "median_child_per_filled_order": 1,
+          "mean_child_per_first_filled_order": 1
+        }
+      },
+      "cp63_xau_modeled_activity": {
+        "full": {
+          "native_orders": 653,
+          "native_baskets": 194,
+          "positive_baskets": 63,
+          "net_pnl_usd": -4268.580036841072,
+          "total_child_units": 4335.0,
+          "max_child_per_filled_order": 259,
+          "avg_child_per_filled_order": 6.638591117917305,
+          "median_child_per_filled_order": 2,
+          "mean_child_per_first_filled_order": 14.706185567010309
+        },
+        "2012_to_2018": {
+          "native_orders": 637,
+          "native_baskets": 183,
+          "positive_baskets": 61,
+          "net_pnl_usd": -4268.732236841076,
+          "total_child_units": 4319.0,
+          "max_child_per_filled_order": 259,
+          "avg_child_per_filled_order": 6.78021978021978,
+          "median_child_per_filled_order": 2,
+          "mean_child_per_first_filled_order": 15.530054644808743
+        },
+        "2019_to_2026": {
+          "native_orders": 16,
+          "native_baskets": 11,
+          "positive_baskets": 2,
+          "net_pnl_usd": 0.15220000000392808,
+          "total_child_units": 16.0,
+          "max_child_per_filled_order": 1,
+          "avg_child_per_filled_order": 1,
+          "median_child_per_filled_order": 1.0,
+          "mean_child_per_first_filled_order": 1
+        }
+      },
+      "counters": {
+        "XauProtectedAddClosedBarChecks": 8107,
+        "XauProtectedAddProtected": 18,
+        "XauProtectedAddAddQueue": 16,
+        "XauProtectedAddRequestedVirtualChildren": 93,
+        "XauProtectedAddFilledOrders": 1,
+        "XauProtectedAddFilledVirtualChildren": 1
+      },
+      "versus_protect_end_pct": 22.51230622745448,
+      "first_order_absent_from_protect_control": {
+        "EntryTime": "2014-05-28T13:30:04Z",
+        "ClosingTime": "2014-05-28T19:59:00Z",
+        "SymbolName": "XAUUSD",
+        "VolumeInUnits": 1,
+        "NetProfit": 2.4420000000001254
+      }
+    }
+  ],
+  "physical_prefix": {
+    "cost": 1,
+    "scope": "Physically truncated market feeds and regenerated modeled SOURCE15 and native source tapes",
+    "financial_cutoff_utc": "2020-12-30T00:00:00+00:00",
+    "rows_equal": {
+      "OrderLedger": 3263,
+      "CashLedger": 55430,
+      "EquityCurve": 9967
+    },
+    "prefix_sha256": "829be4e39b55de915a83675163dd1f3cf62c72aa8203985776a69a08b1772a4a",
+    "full_sha256": "3b463ff477426fdfd16aaaf8b368defd509ac75ef3d622c73ad94aff8fc104dd",
+    "source15": {
+      "geometry_commit": "64f4b0a992ec99d2c441b7e804a39bff5e2e3e34",
+      "cutoff": "2021-01-01T00:00:00+00:00",
+      "fixed_filter_flags": {
+        "0": {
+          "2": false,
+          "3": false,
+          "6": false,
+          "7": true,
+          "9": false,
+          "13": null,
+          "14": null,
+          "15": null,
+          "16": null
+        },
+        "1": {
+          "1": null,
+          "4": false,
+          "8": true,
+          "10": null,
+          "11": null,
+          "12": null
+        }
+      },
+      "exact_archived_source15": false,
+      "derived_signal_hashes": {
+        "source15_symbol0.bin": {
+          "rows": 3213,
+          "sha256": "984ee9363478727f56fad6f7c7f4ba87ba9618c46d3ff99d9e1d4b23acd4eaeb"
+        },
+        "source15_symbol1.bin": {
+          "rows": 2381,
+          "sha256": "f2c880026f1327f7752330a82f733e180ad060ab13941d2b01f2bf4f25dc5b12"
+        }
+      }
+    },
+    "physical_input_sha256": {
+      "xau_2012_2026.csv": "78bacc6f6f076a9b51c6a8aea1399fb25e92de29433825c6fd981c8ab831d943",
+      "eur_2012_2026.csv": "795d1e7560dc82f28502eaac791c07cd081ede191e0b5aa61ac037334d20fd9d",
+      "BTCUSD_M1.csv": "7721c3ba7bf628ace7cb475bd34d33e7fe989a636922a1827cb4c11884678c84"
+    }
+  },
+  "source_checkpoint": "e74e382925860605aac98eed654a76c7cce1f315",
+  "routing_correction": "V9_CP75_NATIVE_ROUTING_CORRECTION.json",
+  "decision": "Protected add materialized in only one modeled order at cost 2 and zero at cost 1. The scale variant improves on the stop-only test under doubled fees but regresses from the same-arm CP63 control at both costs and fails mandatory risk and frequency gates. Earlier balance and late compounding remain unresolved.",
+  "diagnostic_normal_wallet_windows": {
+    "scope": "Observed values in independent receipts. Dates are reporting windows and never controller inputs.",
+    "cp63": {
+      "end_2018": 80902.94239471163,
+      "end_2026": 79753.07933848839,
+      "later_multiple": 0.9857871293405713
+    },
+    "v7_cp17b": {
+      "end_2018": 1909.0992710523367,
+      "end_2026": 4685910.295050044,
+      "later_multiple": 2454.5136893101785,
+      "qualification": "Archived native modeled benchmark with original handoff and historical family selection."
+    }
+  },
+  "audit_sha256": "0e0c92b83a2773ffa2e247bec9dfaa42a81c0d623bd9d7a2ddfea786a72a63ba"
+}
