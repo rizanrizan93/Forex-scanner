@@ -1,0 +1,9 @@
+{
+  "status": "PREREGISTERED_BEFORE_NATIVE_REPLAY",
+  "arm": "v9-xau-vintage-confirm",
+  "control": "CP59 v9-v4-swing-calendar-free, matched by cost and quote width",
+  "secondary_control": "CP68 v9-xau-vintage-yield replaces the incumbent native XAU price veto. The late measured raw vintage-only cohort was negative at 2x costs and wider quotes.",
+  "hypothesis": "Use the same verified CP68 yield availability as an additional incumbent XAU confirmation while retaining the CP59 directional price and matured evidence decisions. Require both votes. This avoids introducing the negatively attributed extra trades accepted by the replacement gate while testing macro information as a strict filter.",
+  "isolation": "Only incumbent native XAU proposals can be rejected by the extra macro test. Leave competing candidates, original CP59 snapshot at commit, data, cutoff, capital, allocations, execution and shared hard risk controller untouched. No calendar or archive admission flags are read.",
+  "validation": "Compile and run unified self-test, then run complete native normal and 2x fees. Reconcile orders, cash and annual continuity. Report the added gate's admission counters and existing risk, growth and frequency checks. Proceed to actual widened-quote and full point-in-time validation only if both normal and 2x improve growth over CP59 and pass numeric risk and 15 baskets/month. No promotion from summary or proxy."
+}
