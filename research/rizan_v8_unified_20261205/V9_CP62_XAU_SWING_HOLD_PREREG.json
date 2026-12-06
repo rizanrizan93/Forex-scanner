@@ -1,0 +1,10 @@
+{
+ "status": "PREREGISTERED_BEFORE_REPLAY",
+ "source_checkpoint": "3109685fa19e6dc9b29ac25c2ac503cba668011f",
+ "control": "CP59 v9-v4-swing-calendar-free",
+ "observed_mismatch": "The routed historical H2/H4 swing contracts declare 1,440, 2,880 and 4,320 minute expiries, but native basket construction always caps XAU exit at 19:59 UTC on the signal date. The V4 router shadows use multi-day holding.",
+ "variant": "v9-xau-swing-hold",
+ "hypothesis": "Allow the registered native maximum holding time only for the three original routed XAU swing contracts. Align V9's secondary paired shadow horizon with realized execution and include modeled cumulative rollover. Preserve the original V4 router, native bracket parameters and continuous ranked admission.",
+ "risk": "Original fixed fees/quote stress, CP49 authority, margin caps, leverage and no reset. Retain observed bid/ask path, stop handling, modeled rollover and expiry closure at an available quote. Potential gap risk and future financing beyond the current stop-based preflight remain to be assessed before any promotion.",
+ "procedure": "Normal and 2x canonical native replay, sampled and regime MC, cash ledger and native fills beyond original session cutoff. Compare both costs with the existing CP59 calendar-free control. Promotion requires material net portfolio growth and all risk/frequency and causal gates."
+}

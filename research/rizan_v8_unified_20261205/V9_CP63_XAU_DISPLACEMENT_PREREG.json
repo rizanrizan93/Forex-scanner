@@ -1,0 +1,10 @@
+{
+ "status": "PREREGISTERED_BEFORE_REPLAY",
+ "source_checkpoint": "3109685fa19e6dc9b29ac25c2ac503cba668011f",
+ "control": "CP59 v9-v4-swing-calendar-free",
+ "observed_mismatch": "The original XAU H1 displacement family has a separate at.Year<2019 entry restriction inside EntryFamilies.XauEvaluate. The prior CP59 recovery addressed only the XAU H2/H4 family restrictions.",
+ "variant": "v9-xau-displacement-full",
+ "hypothesis": "Restore the distinct completed-hour displacement origin continuously. Its prior 12R long and 2R short brackets represent materially different directional payoff geometry. Isolate its previously suppressed opportunities without varying sizing or the swing overnight contract.",
+ "procedure": "Native paired replay, signal and receipt hash verification, shared wallet cash reconciliation, and expiry, frequency, risk and growth assessment against the CP59 control.",
+ "risk": "No change to macro or calendar eligibility used by other modules, no portfolio gate relaxation, no source selection by future outcomes and no production edits. The isolated H1 displacement family uses its exact original chronological indicators and existing simulated same-day execution."
+}
