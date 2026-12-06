@@ -1,0 +1,9 @@
+{
+  "status": "PREREGISTERED_BEFORE_SCREENING",
+  "hypothesis": "Part of the measured CP68 vintage yield shortfall may arise from changing the original donor's stabilization delay together with its historical source and news rules. Preserve the original two-US-federal-business-day observation floor while requiring actual verified ALFRED availability, and change no other input from the yield-only CP68 arm.",
+  "provenance": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b:research/rizan_v5_20261202/CP33B_XAU_MACRO_PROVENANCE_ACTUAL_20261203.json",
+  "treatment": "Use the later of the true conservative ALFRED New York next-midnight availability and New York midnight two standard US federal business days after the observation date. Apply the same timing floor to withdrawn vintages. This is an information-availability rule and does not switch strategies by year.",
+  "control": "CP68 ALFRED yield-only with no extra observation floor. Same denominator, shadow stop-and-target contract, no traditional news calendar, no historical direction flags in policy and same canonical opportunity tape.",
+  "native_trial_gate": "Require the matched widest-stress shadow sum in initial-risk units to improve against CP68 in both diagnostic periods. Also require late diagnostic widest-stress PF at least 1.10 with at least 100 selected opportunities. This is a screen of overlapping raw opportunities. A pass triggers paired modeled execution and is not financial or independent proof.",
+  "integrity": "Require identical physical vintage prefixes and invariance to future-yield perturbation at the CP68 dates. Preserve the hard portfolio risk, instrument, frequency and no-deposit criteria. No changes to broker or production workspaces."
+}
