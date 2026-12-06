@@ -1,0 +1,428 @@
+{
+  "canonical": {
+    "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+    "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+    "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+  },
+  "original_source15": {
+    "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+    "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+  },
+  "frozen_source_commit": "64f4b0a992ec99d2c441b7e804a39bff5e2e3e34",
+  "decoder": "research/phase10m_10512_permanent_freeze/restore_10512.py",
+  "shadow_sha256": "d4f66e5c42a70ef57900bb4c37e7e71dd418b34000ec03c17ce0a6bf23583627",
+  "physical_prefix_exact": true,
+  "catalog": [
+    {
+      "family": 1,
+      "frozen_id": null,
+      "contract": {
+        "Id": 2100,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 3
+      }
+    },
+    {
+      "family": 2,
+      "frozen_id": null,
+      "contract": {
+        "Id": 2200,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 0
+      }
+    },
+    {
+      "family": 3,
+      "frozen_id": null,
+      "contract": {
+        "Id": 2300,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 4,
+      "frozen_id": null,
+      "contract": {
+        "Id": 2400,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 3
+      }
+    },
+    {
+      "family": 6,
+      "frozen_id": null,
+      "contract": {
+        "Id": 2600,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 0
+      }
+    },
+    {
+      "family": 7,
+      "frozen_id": null,
+      "contract": {
+        "Id": 2700,
+        "Sl": 2,
+        "Tp": 4,
+        "Hold": 3,
+        "Risk": 0
+      }
+    },
+    {
+      "family": 8,
+      "frozen_id": null,
+      "contract": {
+        "Id": 2800,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 0
+      }
+    },
+    {
+      "family": 9,
+      "frozen_id": null,
+      "contract": {
+        "Id": 2900,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 1
+      }
+    },
+    {
+      "family": 10,
+      "frozen_id": null,
+      "contract": {
+        "Id": 3000,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 11,
+      "frozen_id": null,
+      "contract": {
+        "Id": 3100,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 12,
+      "frozen_id": null,
+      "contract": {
+        "Id": 3200,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 13,
+      "frozen_id": null,
+      "contract": {
+        "Id": 3300,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 14,
+      "frozen_id": null,
+      "contract": {
+        "Id": 3400,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 15,
+      "frozen_id": null,
+      "contract": {
+        "Id": 3500,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 16,
+      "frozen_id": null,
+      "contract": {
+        "Id": 3600,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 7,
+      "frozen_id": 26,
+      "contract": {
+        "Id": 2702,
+        "Sl": 2,
+        "Tp": 4,
+        "Hold": 3,
+        "Risk": 1
+      }
+    },
+    {
+      "family": 9,
+      "frozen_id": 33,
+      "contract": {
+        "Id": 2901,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 0
+      }
+    },
+    {
+      "family": 6,
+      "frozen_id": 21,
+      "contract": {
+        "Id": 2601,
+        "Sl": 1,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 0
+      }
+    },
+    {
+      "family": 2,
+      "frozen_id": 6,
+      "contract": {
+        "Id": 2202,
+        "Sl": 1,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 1
+      }
+    },
+    {
+      "family": 6,
+      "frozen_id": 23,
+      "contract": {
+        "Id": 2603,
+        "Sl": 1,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 9,
+      "frozen_id": 35,
+      "contract": {
+        "Id": 2903,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 2,
+      "frozen_id": 5,
+      "contract": {
+        "Id": 2201,
+        "Sl": 1,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 0
+      }
+    },
+    {
+      "family": 10,
+      "frozen_id": 39,
+      "contract": {
+        "Id": 3003,
+        "Sl": 2,
+        "Tp": 4,
+        "Hold": 3,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 11,
+      "frozen_id": 43,
+      "contract": {
+        "Id": 3103,
+        "Sl": 2,
+        "Tp": 4,
+        "Hold": 3,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 12,
+      "frozen_id": 47,
+      "contract": {
+        "Id": 3203,
+        "Sl": 2,
+        "Tp": 3,
+        "Hold": 3,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 1,
+      "frozen_id": 3,
+      "contract": {
+        "Id": 2103,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 1,
+      "frozen_id": 1,
+      "contract": {
+        "Id": 2101,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 0
+      }
+    },
+    {
+      "family": 4,
+      "frozen_id": 15,
+      "contract": {
+        "Id": 2403,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 8,
+      "frozen_id": 31,
+      "contract": {
+        "Id": 2803,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 8,
+      "frozen_id": 30,
+      "contract": {
+        "Id": 2802,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 1
+      }
+    },
+    {
+      "family": 14,
+      "frozen_id": 55,
+      "contract": {
+        "Id": 3403,
+        "Sl": 2,
+        "Tp": 4,
+        "Hold": 3,
+        "Risk": 2
+      }
+    },
+    {
+      "family": 15,
+      "frozen_id": 57,
+      "contract": {
+        "Id": 3501,
+        "Sl": 2,
+        "Tp": 5,
+        "Hold": 4,
+        "Risk": 0
+      }
+    },
+    {
+      "family": 16,
+      "frozen_id": 62,
+      "contract": {
+        "Id": 3602,
+        "Sl": 2,
+        "Tp": 4,
+        "Hold": 3,
+        "Risk": 1
+      }
+    }
+  ],
+  "tapes": {
+    "source15_symbol0.bin": {
+      "rows": 5193,
+      "transitions": 29,
+      "choices": {
+        "2700": 1141,
+        "2900": 25,
+        "2600": 896,
+        "3400": 65,
+        "2200": 300,
+        "3300": 301,
+        "3500": 77,
+        "3600": 43,
+        "2300": 77,
+        "2601": 364,
+        "3501": 759,
+        "2603": 24,
+        "2201": 271,
+        "2903": 56,
+        "3403": 161,
+        "2702": 51,
+        "3602": 170,
+        "2901": 412
+      },
+      "prefix_rows": 1032,
+      "sha256": "d8a335e3ea177e0d2913fdc792e2ff2f4ef51c0fbe5050348c4bdce08b541122"
+    },
+    "source15_symbol1.bin": {
+      "rows": 4150,
+      "transitions": 44,
+      "choices": {
+        "2800": 1397,
+        "3000": 164,
+        "3100": 426,
+        "3200": 175,
+        "2100": 170,
+        "2400": 44,
+        "3103": 705,
+        "2101": 286,
+        "3203": 214,
+        "3003": 474,
+        "2403": 40,
+        "2803": 55
+      },
+      "prefix_rows": 944,
+      "sha256": "23453ca3f89f7c4150e516caa4df5d911536105220e32d602bcb37dbd19db78b"
+    }
+  }
+}

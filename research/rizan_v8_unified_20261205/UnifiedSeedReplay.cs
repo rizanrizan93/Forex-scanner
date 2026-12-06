@@ -1,6 +1,6 @@
 using cAlgo.API;
 
-enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence, GrowthStatic08, GrowthFast10, BtcRecoveredLow, XauMaturedEdge, CrossModuleRank, DrawdownHeadroom, RankWithHeadroom, R8CausalSweep, R8QualifiedRank, RankMinlotRecovery, RankDefensiveEdge, RankXauNativeRecovery, RankJointBudget, RankOccupancy, RankCp51Compound, RankOccupancyOnly, RankPooledRegime, RankXauDownsideGuard, RankV4Contract, RankV4ContractRisk, RankXauIntermarket, RankFrictionAware, V9Structural }
+enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence, GrowthStatic08, GrowthFast10, BtcRecoveredLow, XauMaturedEdge, CrossModuleRank, DrawdownHeadroom, RankWithHeadroom, R8CausalSweep, R8QualifiedRank, RankMinlotRecovery, RankDefensiveEdge, RankXauNativeRecovery, RankJointBudget, RankOccupancy, RankCp51Compound, RankOccupancyOnly, RankPooledRegime, RankXauDownsideGuard, RankV4Contract, RankV4ContractRisk, RankXauIntermarket, RankFrictionAware, V9Structural, V9Cp17bDonor, V9Cp17bNative, V9ArchivedGeometry }
 
 readonly record struct ModuleKey(int Symbol, int Family);
 readonly record struct SeedGeometry(
@@ -120,12 +120,15 @@ sealed partial class SeedController
 
     bool UnifiedRecoveryExperiment => unifiedArm is UnifiedArm.RankMinlotRecovery or UnifiedArm.RankDefensiveEdge;
 
+    public bool Cp17bNativeIntake => unifiedArm == UnifiedArm.V9Cp17bNative;
+    bool ArchivedGeometry => unifiedArm == UnifiedArm.V9ArchivedGeometry;
+    bool Cp17bRiskTape => unifiedArm is UnifiedArm.V9Cp17bDonor or UnifiedArm.V9Cp17bNative;
     public bool StructuralMode => unifiedArm == UnifiedArm.V9Structural;
     public bool NativeXauRecoveryEnabled => unifiedArm == UnifiedArm.RankXauNativeRecovery;
     public bool IntermarketXauEnabled => unifiedArm == UnifiedArm.RankXauIntermarket;
     public bool PooledRegimeEnabled => unifiedArm is UnifiedArm.RankPooledRegime or UnifiedArm.RankXauIntermarket;
     bool RankOccupancyEnabled => unifiedArm is UnifiedArm.RankOccupancy or UnifiedArm.RankOccupancyOnly;
-    bool InheritRankHeadroom => UnifiedRecoveryExperiment || NativeXauRecoveryEnabled || PooledRegimeEnabled ||
+    bool InheritRankHeadroom => ArchivedGeometry || Cp17bRiskTape || UnifiedRecoveryExperiment || NativeXauRecoveryEnabled || PooledRegimeEnabled ||
         unifiedArm is UnifiedArm.RankJointBudget or UnifiedArm.RankOccupancy or UnifiedArm.RankCp51Compound or UnifiedArm.RankOccupancyOnly or UnifiedArm.RankXauDownsideGuard or UnifiedArm.RankV4Contract or UnifiedArm.RankV4ContractRisk or UnifiedArm.RankFrictionAware or UnifiedArm.V9Structural;
 
     public bool UnifiedEnabled => unifiedArm != UnifiedArm.Off;
@@ -208,6 +211,9 @@ sealed partial class SeedController
             "rank-v4-contract-risk" => UnifiedArm.RankV4ContractRisk,
             "rank-xau-intermarket" => UnifiedArm.RankXauIntermarket,
             "rank-friction-aware" => UnifiedArm.RankFrictionAware,
+            "v9-cp17b-donor" => UnifiedArm.V9Cp17bDonor,
+            "v9-cp17b-native" => UnifiedArm.V9Cp17bNative,
+            "v9-10512-causal" => UnifiedArm.V9ArchivedGeometry,
             "v9-headroom" or "v9-governor" or "v9-unified-budget" or "v9-evidence-recovery" or "v9-fast-recovery" => UnifiedArm.V9Structural,
             "fixed-headroom" => UnifiedArm.FixedHeadroom,
             _ => throw new ArgumentException("UNKNOWN_UNIFIED_RESEARCH_ARM")
@@ -347,7 +353,9 @@ sealed partial class SeedController
             if (!sym.MarketHours.IsOpened(decision))
                 continue;
             var module = modules[point.Trend >> 8];
-            var key = new ModuleKey(point.Symbol, module.Id);
+            int family = ArchivedGeometry ? (module.Id - 2000) / 100 :
+                Cp17bRiskTape ? (module.Id - 1000) / 10 : module.Id;
+            var key = new ModuleKey(point.Symbol, family);
             var geometry = Geometry(point, module, sym.Bid, sym.Ask, friction);
             if (geometry == null)
                 continue;
@@ -365,7 +373,9 @@ sealed partial class SeedController
                 }
             }
 
-            var (riskIndex, score, observations) = SelectRisk(key, module.Risk, scale);
+            var (riskIndex, score, observations) = (Cp17bRiskTape || ArchivedGeometry)
+                ? (module.Risk, 0d, evidence.TryGetValue(key, out var known) ? known.Count : 0)
+                : SelectRisk(key, module.Risk, scale);
             if (unifiedArm == UnifiedArm.R8QualifiedRank && module.Id == 17 &&
                 (observations < 16 || !(evidence[key].Score(Risks[riskIndex] * scale) > 0)))
             {
@@ -373,7 +383,7 @@ sealed partial class SeedController
                 continue;
             }
 
-            if (PersistenceExperiment && evidence.TryGetValue(key, out var persisted) &&
+            if (!Cp17bRiskTape && !ArchivedGeometry && PersistenceExperiment && evidence.TryGetValue(key, out var persisted) &&
                 persisted.PersistentNegative(Risks[riskIndex] * scale))
             {
                 Bump("PersistentPairedNegativeRejected");

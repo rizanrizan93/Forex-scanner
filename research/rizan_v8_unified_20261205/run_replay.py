@@ -20,7 +20,7 @@ SIGNALS = {
     "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
     "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207",
 }
-ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "r8-qualified-rank", "rank-minlot-recovery", "rank-defensive-edge", "rank-xau-native-recovery", "rank-joint-budget", "rank-occupancy", "rank-cp51-compound", "rank-occupancy-only", "rank-pooled-regime", "rank-xau-downside-guard", "rank-v4-contract", "rank-v4-contract-risk", "rank-xau-intermarket", "rank-friction-aware", "v9-headroom", "v9-governor", "v9-unified-budget", "v9-evidence-recovery", "v9-fast-recovery", "legacy")
+ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "r8-qualified-rank", "rank-minlot-recovery", "rank-defensive-edge", "rank-xau-native-recovery", "rank-joint-budget", "rank-occupancy", "rank-cp51-compound", "rank-occupancy-only", "rank-pooled-regime", "rank-xau-downside-guard", "rank-v4-contract", "rank-v4-contract-risk", "rank-xau-intermarket", "rank-friction-aware", "v9-headroom", "v9-governor", "v9-unified-budget", "v9-evidence-recovery", "v9-fast-recovery", "v9-cp17b-donor", "v9-cp17b-native", "v9-10512-causal", "legacy")
 
 
 def digest(path):
@@ -76,6 +76,27 @@ def run(args):
         fields = ("Sl","Tp","Hold","Risk") if args.arm == "rank-v4-contract-risk" else ("Sl","Tp","Hold")
         for row in modules:
             row.update({field:source[row["Id"]][field] for field in fields})
+    archived = None
+    if args.archived_geometry:
+        archived = json.loads((args.archived_geometry/"manifest.json").read_text())
+        if (archived["canonical"] != CANONICAL or archived["original_source15"] != SIGNALS
+                or not archived["physical_prefix_exact"]
+                or sum(r["rows"] for r in archived["tapes"].values()) != 9343):
+            raise ValueError("Expected the hashed original 10512 causal geometry transformation")
+        verify(args.archived_geometry, {k:v["sha256"] for k,v in archived["tapes"].items()})
+        profile[0]["Seed"]["Modules"] = [row["contract"] for row in archived["catalog"]]
+    cp17b = None
+    if args.cp17b_tape:
+        cp17b = json.loads((args.cp17b_tape / "manifest.json").read_text())
+        if (cp17b["canonical"] != CANONICAL or cp17b["original_source15"] != SIGNALS
+                or not cp17b["physical_prefix_exact"]
+                or sum(row["reduced"] for row in cp17b["tapes"].values()) != 3321):
+            raise ValueError("Expected the exact CP17B annotation")
+        verify(args.cp17b_tape, {k:v["sha256"] for k,v in cp17b["tapes"].items()})
+        modules = profile[0]["Seed"]["Modules"]
+        profile[0]["Seed"]["Modules"] = [
+            dict(m, Id=1000 + 10*m["Id"] + r, Risk=r)
+            for m in modules for r in range(m["Risk"]+1)]
     r8 = None
     if args.arm in ("r8-causal-sweep", "r8-qualified-rank"):
         manifest = json.loads((args.r8_tape / "manifest.json").read_text())
@@ -92,7 +113,7 @@ def run(args):
     args.output = args.output.resolve()
     inputs = market_inputs(args)
     regenerated = None
-    source_directory = args.source15
+    source_directory = args.archived_geometry or args.cp17b_tape or args.source15
     if args.regenerate_source15:
         from regenerate_source15 import regenerate
         fixed = json.loads((HERE / "CP48_SOURCE15_FIXED_POLICY.json").read_text())
@@ -167,6 +188,8 @@ def run(args):
         if args.variant != "canonical" else CANONICAL,
         "profile_sha256": digest(args.output / "profile.json"), "inputs": CANONICAL,
         "source15": SIGNALS,
+        **({"archived_geometry_manifest_sha256": digest(args.archived_geometry/"manifest.json")} if archived else {}),
+        **({"cp17b_annotation_manifest_sha256": digest(args.cp17b_tape/"manifest.json")} if cp17b else {}),
         **({"regenerated_source15": regenerated} if regenerated else {}),
         **({"r8_tape_sha256": digest(r8),
             "augmented_seed_sha256": digest(seed / "base40057_symbol0.bin")} if r8 else {}),
@@ -195,6 +218,8 @@ if __name__ == "__main__":
     parser.add_argument("--wider-spread", action="store_true", help="Opt-in native doubled quoted widths.")
     parser.add_argument("--regenerate-source15", action="store_true",
                         help="Regenerate the fixed SOURCE15 signals for a physical prefix or shock.")
+    parser.add_argument("--archived-geometry", type=Path, help="Preregistered normalized archive geometry tape")
+    parser.add_argument("--cp17b-tape", type=Path, help="Pinned CP17B risk annotation produced by prepare_v9_cp17b.py")
     parser.add_argument("--r8-tape", type=Path, help="Directory produced by prepare_r8_sweep.py")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -202,6 +227,12 @@ if __name__ == "__main__":
         parser.error("--r8-tape is required only for the R8 arms")
     if args.wider_spread and (args.cost != 2 or args.arm == "legacy"):
         parser.error("Wider modeled spread is registered for the unified cost-2 scenario")
+    if (args.arm in ("v9-cp17b-donor","v9-cp17b-native")) != bool(args.cp17b_tape):
+        parser.error("--cp17b-tape belongs to the two preregistered V9 donor arms")
+    if (args.arm == "v9-10512-causal") != bool(args.archived_geometry):
+        parser.error("--archived-geometry belongs to the preregistered V9 geometry arm")
+    if args.regenerate_source15 and (args.cp17b_tape or args.archived_geometry):
+        parser.error("Donor tape variants require independent regeneration of the CP17B annotation")
     if args.regenerate_source15 and (args.variant == "canonical" or args.r8_tape):
         parser.error("Source regeneration applies to SOURCE15-only physical variants")
     if args.path_seed is not None and (args.arm == "legacy" or not 0 <= args.path_seed < 2**64):

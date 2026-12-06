@@ -1,0 +1,10 @@
+{
+  "control": "CP49 rank-xau-downside-guard",
+  "donor": "CP17B SOURCE15 adaptive tape rules and original SOURCE15 contracts. All 9,343 underlying signals retained and 3,321 exact risk reductions recomputed with the original paired matured event ordering.",
+  "arms": {
+    "v9-cp17b-donor": "Replace the overlapping seed controller's sizing and data-availability choice with exact CP17B annotated risks. Do not apply a second seed sizing reduction or V8 persistence veto. Keep economic family identity and shared competition credit from strictly matured evidence. Native XAU and BTC eligibility remains the same as CP49.",
+    "v9-cp17b-native": "Same holdings, risk annotations and ownership with continuous eligible native XAU raw contracts. Remove the V8 direction-admission rule for the native XAU donor and keep precursor signal birth, working basket, exits and all risk checks. Compare this explicitly as broad native intake, not replica of archived BuyOk/SellOk or a retrospective strategy list."
+  },
+  "design": "No restored full-history admissions, capital threshold or irreversible wallet handoff. The archived native staged basket and original signal prices are used within a common account authority. The generated risk tapes contain only risk choices based on strictly earlier outcomes.",
+  "evaluation": "Reconcile ordinary and doubled-cost continuous balances, 2018 cut, economic XAU/BTC growth, risk, frequency and both model MCs. Attribute normal bootstrap separately from growth of late native baskets."
+}

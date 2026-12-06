@@ -135,5 +135,10 @@
     "terminal": "CP52_INTERMARKET_TERMINAL.json",
     "status": "NOT_PROMOTED_LOWER_GROWTH"
   },
-  "latest_edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json"
+  "latest_edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json",
+  "v9_research": {
+    "state": "ACTIVE",
+    "eligible_final_champion": null,
+    "structural_ablation": "V9_CP55_STRUCTURAL_TERMINALS.json"
+  }
 }

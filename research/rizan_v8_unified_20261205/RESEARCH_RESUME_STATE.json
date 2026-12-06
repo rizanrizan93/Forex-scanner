@@ -2,7 +2,7 @@
   "status": "INCOMPLETE",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
-  "last_financial_checkpoint": "CP53_FRICTION_AWARE_TERMINAL.json",
+  "last_financial_checkpoint": "V9_CP55_STRUCTURAL_TERMINALS.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -15,7 +15,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP55_STRUCTURAL_ABLATION_PREREG.json",
+    "current_batch": "V9_CP57_10512_CAUSAL_GEOMETRY_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
     "last_batch_status": "NATIVE_EXECUTION"
@@ -66,7 +66,9 @@
       "CP50": "bff8694de823796d041d48eecc8123bab5c6175518109aef8b19b8bc3cac3269",
       "CP52": "8edecbc665b1feb0aea02f02bd6d7c42d926fce4cab42404805958e96210ee22",
       "CP53": "92db13b4c67b731eee358d81dd1b85f168f8144b5a3d8477bac3be9aa6e6fd28",
-      "V9_CP55": "4e06e21bcf7a732f6e11c3f4ef87a894ddf1e1807e17f3323ca150e60c29c53c"
+      "V9_CP55": "4e06e21bcf7a732f6e11c3f4ef87a894ddf1e1807e17f3323ca150e60c29c53c",
+      "V9_CP56": "74a1c6a9302679302ac2f32f73af23d77e574d34b1b61cedb69abf9e037413c8",
+      "V9_CP57": "7cfb60296ea125432bdc4ac32daab8786c5981bb72043d60aef8cfcaf7a5932e"
     }
   },
   "cache_manifest": {
@@ -91,7 +93,9 @@
       "bytes": 25837720,
       "members": 176,
       "availability": "Downloadable while this research workspace is retained. Exact native runs and audited summaries are reproducible from the source pins and input hashes."
-    }
+    },
+    "cp17b_donor": "V9_CP56_SOURCE15_DONOR_MANIFEST.json. Run prepare_v9_cp17b.py from verified canonical and source15 inputs.",
+    "10512_geometry": "V9_CP57_10512_GEOMETRY_MANIFEST.json. Run prepare_v9_10512.py against verified data. Freeze decoder, no historical admission mask."
   },
   "random_seeds": {
     "sampled_equity": "20261205 + block + 1000 * cost; blocks 12/24/48/96",
@@ -134,7 +138,7 @@
       "scope": "Modeled intraminute paths. Wider quote gate already fails on CP49. Retain the partial path manifest and defer the thousands of seconds of extra compute until a growth candidate passes broader stress."
     }
   },
-  "previous_verified_remote_checkpoint": "aac68dbfcc00682a5aaa2a4e703e543c8ab68b0f",
+  "previous_verified_remote_checkpoint": "3cdc1595864148046450700efd5373aa40088637",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",

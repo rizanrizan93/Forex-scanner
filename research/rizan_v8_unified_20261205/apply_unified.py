@@ -76,14 +76,14 @@ def apply(tree):
  internal DateTime QualifiedXauRecoveryUntil { get; set; }
  long unifiedXauRecoverySizes, unifiedXauRecoveryAdmitted, unifiedJointBudgetAttempts;
  readonly bool unifiedXauDownside =
-     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "rank-xau-downside-guard" or "rank-xau-intermarket" or "rank-friction-aware";
+     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "rank-xau-downside-guard" or "rank-xau-intermarket" or "rank-friction-aware" or "v9-cp17b-donor" or "v9-cp17b-native" or "v9-10512-causal";
  long unifiedXauDownsideChecks, unifiedXauDownsideReductions;
  readonly bool unifiedJointBudget =
      Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "rank-joint-budget" or "rank-occupancy";
  bool unifiedHeadroom => structural.Active || adaptiveUnifiedHeadroom || Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")
      is "fixed-headroom" or "three-asset-headroom" or "three-asset-regime" or "three-asset-sizing" or "three-asset-compound" or "three-asset-eur" or "three-asset-persistence" or "growth-static08" or "growth-fast10" or "btc-recovered-low" or "xau-matured-edge" or "cross-module-rank";
  bool adaptiveUnifiedHeadroom => structural.Active ||
-     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank" or "rank-minlot-recovery" or "rank-defensive-edge" or "rank-xau-native-recovery" or "rank-joint-budget" or "rank-occupancy" or "rank-cp51-compound" or "rank-occupancy-only" or "rank-pooled-regime" or "rank-xau-downside-guard" or "rank-v4-contract" or "rank-v4-contract-risk" or "rank-xau-intermarket" or "rank-friction-aware";"""),
+     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "drawdown-headroom" or "rank-with-headroom" or "r8-causal-sweep" or "r8-qualified-rank" or "rank-minlot-recovery" or "rank-defensive-edge" or "rank-xau-native-recovery" or "rank-joint-budget" or "rank-occupancy" or "rank-cp51-compound" or "rank-occupancy-only" or "rank-pooled-regime" or "rank-xau-downside-guard" or "rank-v4-contract" or "rank-v4-contract-risk" or "rank-xau-intermarket" or "rank-friction-aware" or "v9-cp17b-donor" or "v9-cp17b-native" or "v9-10512-causal";"""),
         (" readonly string cp33DynamicFactor;", """ readonly string cp33DynamicFactor;
  readonly string? unifiedRecipe=Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") switch{
    "growth-static08"=>"STATIC08",

@@ -1,0 +1,8 @@
+{
+  "control": "CP49 running the canonical SOURCE15 set and native baskets",
+  "arm": "v9-10512-causal",
+  "hypothesis": "Frozen 10512 selects multiple original exit and risk contracts per economic family. Earlier CP50 matched raw and expanded numeric IDs directly, so it does not test the verified 10512 family mapping. Correct that source identity and let a causal controller choose from original contracts.",
+  "mapping": "Use the verified 10512 profile and original restore decoder expandedId = 4*(rawFamily-1)+slot. Retain all original SOURCE15 raw opportunities. Ignore every historical admission code, historical state and calendar switch.",
+  "decision": "The incumbent is the SOURCE15 original contract. Use at least 24 matured paired normal/stress counterfactual returns, last 64 per contract. Select by worst-cost mean log growth less one standard error. Switch only when the challenger exceeds the incumbent by 0.001 log-growth units. All outcomes are credited only after both variants close strictly before a new intent. Do not choose an admission mask. Validate physical prefix and exact original signal geometry.",
+  "execution": "Use unchanged CP49 native staged basket lifecycle, shared capacity, growth authority, no handoff and original hard gates. Use one continuous wallet and comparison under both normal and stressed execution costs."
+}

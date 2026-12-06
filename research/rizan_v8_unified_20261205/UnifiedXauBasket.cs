@@ -100,7 +100,7 @@ sealed partial class Simulation
                 seed.RecordXauPooledAdmission();
             if (allowed != followsTrend)
                 seed.RecordXauEvidenceOverride(allowed);
-            if (!allowed)
+            if (!allowed && !seed.Cp17bNativeIntake)
             {
                 seed.RecordXauRegimeReject();
                 return null;

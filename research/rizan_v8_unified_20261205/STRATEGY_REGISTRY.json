@@ -395,8 +395,21 @@
     "terminal": "CP53_FRICTION_AWARE_TERMINAL.json"
   },
   "v9_cp55_structural_sizing": {
-    "status": "NATIVE_EXECUTION",
+    "status": "PAIRED_TERMINAL",
     "prereg": "V9_CP55_STRUCTURAL_ABLATION_PREREG.json",
-    "selftest_checks": 27
+    "selftest_checks": 27,
+    "terminal": "V9_CP55_STRUCTURAL_TERMINALS.json"
+  },
+  "v9_cp56_original_risk_donor": {
+    "status": "NATIVE_EXECUTION",
+    "manifest": "V9_CP56_SOURCE15_DONOR_MANIFEST.json",
+    "prereg": "V9_CP56_CAUSAL_DONOR_PREREG.json",
+    "parent": "V7 CP17B SOURCE15_ADAPT"
+  },
+  "v9_cp57_geometry_donor": {
+    "status": "NATIVE_EXECUTION",
+    "manifest": "V9_CP57_10512_GEOMETRY_MANIFEST.json",
+    "prereg": "V9_CP57_10512_CAUSAL_GEOMETRY_PREREG.json",
+    "parent": "Maximum Growth 10512"
   }
 }

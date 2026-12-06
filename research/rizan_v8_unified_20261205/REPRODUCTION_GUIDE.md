@@ -119,3 +119,7 @@ Run `python audit_rolling_selection.py --receipts receipts --output CP54_ROLLING
 ## V9 CP55
 
 V9 port uses an opt-in native recovery sizing path with the existing order authority. Verify canonical input and SOURCE15 hashes before building. The five arm names in `V9_CP55_STRUCTURAL_ABLATION_PREREG.json` each accept normal and cost-2 replay. Run the native self-test first. The CP49 financial receipts serve as the already-reconciled control. The native V5 gate records approved structural admissions by symbol and counts those after the original freeze. Its one-budget request uses the existing budget envelope explicitly before revalidating immediate costs and risk on the normalized request. CP53's previously interrupted receipts were found terminal and verified without rerunning.
+
+For CP56, run `prepare_v9_cp17b.py --inputs ... --source15 ... --output ...` against verified canonical data. Validate the two hashes and 3,321 risk annotations in the committed manifest before invoking `v9-cp17b-donor` and `v9-cp17b-native` with `--cp17b-tape <generated output>`. The old handoff marker is not used.
+
+For CP57, run `prepare_v9_10512.py --inputs ... --source15 ... --output ...` and compare the committed manifest. The archive's verified restore code maps each expanded identifier to an economic family and original bracket variant. No stored admission code is imported. Use `v9-10512-causal --archived-geometry <generated output>` on both costs. Regenerated input prefixes of both donors were checked before native financial execution.
