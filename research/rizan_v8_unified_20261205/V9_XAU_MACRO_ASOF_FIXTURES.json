@@ -1,0 +1,129 @@
+{
+  "classification": "Point-in-time input validation fixture; passes 9 reference lookup checks with and without physical truncation of future versions. Does not test production/native builder or portfolio. No change to reference, gate, or LIVE.",
+  "source_checkpoint": "dfd039d2a7875fac8dde66633ab4a6f5cb4d6287",
+  "original_rule": {
+    "buy": "DFII10 delta <= 0",
+    "sell": "DGS10 delta >= 0",
+    "maximum_age_days": 7,
+    "legacy_lag_us_business_days": 2,
+    "known_event_window_minutes": [
+      -30,
+      495
+    ],
+    "missing_input": "Fail closed; fixture null means unresolved, never proof of no scheduled news."
+  },
+  "timing_policy": "Known minute-level publication can enter at recorded UTC time; date-only data assumed available at next midnight in America/New_York for this fixture. Null availability may not enter. This is a conservative fixture convention, not a recovered intraday timestamp.",
+  "sources": {
+    "DGS10": "https://www.federalreserve.gov/feeds/h15.html",
+    "FOMC_initial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20110325a.htm",
+    "FOMC_revision": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20120516b.htm",
+    "NFP_schedule": "https://www.bls.gov/bls/updated_release_schedule.htm",
+    "NFP_release": "https://www.bls.gov/news.release/archives/empsit_10222013.htm"
+  },
+  "cautions": [
+    "The Fed corrected the Jan 14 observation on Jan 15. The legacy +2 business-day lag would make it eligible Jan 16 at 05:00Z. This sample cannot demonstrate leakage under that lag; it detects eager publication-date use. The source does not establish the intraday times of either version.",
+    "The 2012 FOMC fixture verifies available calendar dates, not a known meeting time. Do not invent UTC event times to evaluate the exclusion window.",
+    "BLS shows the original Oct 4 and revised Oct 22 dates, but this archive does not timestamp the revision's first publication; do not infer it from the updated schedule's last modified stamp or the embargoed result's release stamp. The release fixture is not a schedule revision. Confirm the legacy event mapping before integration.",
+    "Need equivalent DFII10 vintage evidence, complete schedule revision coverage and a native physical/prefix input test before a trade-based comparison."
+  ],
+  "versions": [
+    {
+      "key": "DGS10:2014-01-14",
+      "v": 2.77,
+      "available": null,
+      "order": 0
+    },
+    {
+      "key": "DGS10:2014-01-14",
+      "v": 2.88,
+      "available": "2014-01-16T05:00:00Z",
+      "order": 1
+    },
+    {
+      "key": "FOMC:2012-09",
+      "v": [
+        "2012-09-12"
+      ],
+      "available": "2011-03-26T04:00:00Z",
+      "order": 0
+    },
+    {
+      "key": "FOMC:2012-09",
+      "v": [
+        "2012-09-12",
+        "2012-09-13"
+      ],
+      "available": "2012-05-17T04:00:00Z",
+      "order": 1
+    },
+    {
+      "key": "NFP:2013-09:archived-revision",
+      "v": "2013-10-22T12:30:00Z",
+      "available": null,
+      "order": 1
+    },
+    {
+      "key": "NFP:2013-09:release",
+      "v": "2013-10-22T12:30:00Z",
+      "available": "2013-10-22T12:30:00Z",
+      "order": 0
+    }
+  ],
+  "checks_columns": [
+    "key",
+    "decision_utc",
+    "expected_visible_value_or_null"
+  ],
+  "checks": [
+    [
+      "DGS10:2014-01-14",
+      "2014-01-14T23:59:00Z",
+      null
+    ],
+    [
+      "DGS10:2014-01-14",
+      "2014-01-16T04:59:00Z",
+      null
+    ],
+    [
+      "DGS10:2014-01-14",
+      "2014-01-16T05:00:00Z",
+      2.88
+    ],
+    [
+      "FOMC:2012-09",
+      "2012-05-17T03:59:00Z",
+      [
+        "2012-09-12"
+      ]
+    ],
+    [
+      "FOMC:2012-09",
+      "2012-05-17T04:00:00Z",
+      [
+        "2012-09-12",
+        "2012-09-13"
+      ]
+    ],
+    [
+      "NFP:2013-09:archived-revision",
+      "2013-10-04T12:00:00Z",
+      null
+    ],
+    [
+      "NFP:2013-09:archived-revision",
+      "2013-10-22T12:29:00Z",
+      null
+    ],
+    [
+      "NFP:2013-09:release",
+      "2013-10-22T12:29:00Z",
+      null
+    ],
+    [
+      "NFP:2013-09:release",
+      "2013-10-22T12:30:00Z",
+      "2013-10-22T12:30:00Z"
+    ]
+  ]
+}
