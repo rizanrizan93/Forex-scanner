@@ -1,0 +1,7 @@
+{
+  "scope": "Historical rolling evaluation of challenger ranking on completed native wallets. This is not a new live calendar switch or a new stitched replay.",
+  "arms": ["rank-with-headroom", "rank-defensive-edge", "rank-xau-downside-guard", "rank-xau-intermarket"],
+  "train": "For each complete calendar year 2015-2025, use the three immediately preceding complete calendar years. Calculate each continuous wallet's cumulative balance return between those two historical endpoints at each cost. Rank by worst paired log growth; deterministic tie break by name. Exclude any candidate with annual equity drawdown >=60% during training.",
+  "validation": "Report the following year's continuation returns on both of that candidate's own native wallets and the observed cross-candidate dispersions. No candidate optimization inside test intervals. Do not sum or splice separate account balances or describe the historical fold result as an independent holdout.",
+  "launch_decision": "Archive diagnostics for the researched ranking. An independent prospective test requires date-frozen strategy selection and independent market observations and separately verified execution capacity."
+}

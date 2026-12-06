@@ -111,3 +111,7 @@ CP49 is the canonical V8 stress leader. CP51 validates its wider-spread robustne
 CP51 uses the same CP49 runtime, verifies identical modeled financial prefixes after regenerating both signal families, and separately runs doubled quoted widths. The CP51 wide stress result fails the two resampling gates. The path manifest records conditional intraminute results independently from this additional spread scenario.
 
 CP52 `rank-xau-intermarket` adds strict completed EURUSD daily direction confirmation only for otherwise rejected sparse native XAU signals. The CP49 modeled risk authority and no-reset controller are retained. Run both ordinary cost arms before proposing promotion.
+
+CP53 `rank-friction-aware` isolates a causal defense conditional on observed quote friction relative to stop distance and current drawdown. Compare both ordinary costs and a separately stored cost-2 widened-spread scenario against CP49.
+
+Run `python audit_rolling_selection.py --receipts receipts --output CP54_ROLLING_SELECTION_DIAGNOSTIC.json` to reproduce the chronological held-forward checks of independently continued native wallets. Each fold reports the continuation of its own native wallet. No concatenated terminal wealth or new production switching policy is created.

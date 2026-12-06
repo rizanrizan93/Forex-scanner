@@ -1,0 +1,135 @@
+{
+  "status": "PARTIAL_ENSEMBLE_NO_TAIL_QUALIFICATION",
+  "scope": "Intraminute execution Monte Carlo conditional on fixed canonical OHLC; controller re-executed.",
+  "prereg": "CP51_DOWNSIDE_VALIDATION_PREREG.json",
+  "seed_start": 2026120701,
+  "required_per_cost": 200,
+  "cost": {
+    "1": {
+      "completed_paths": 2,
+      "drawdown_ge60": 0,
+      "one_sided_exact_95_breach_upper": 0.7763932022500235,
+      "empirical_dd_p95": null,
+      "highest_floating_dd_pct": 44.9853663531283,
+      "minimum_balance": 80365.47985957026,
+      "maximum_balance": 108630.31270515252,
+      "qualification": false
+    },
+    "2": {
+      "completed_paths": 2,
+      "drawdown_ge60": 0,
+      "one_sided_exact_95_breach_upper": 0.7763932022500235,
+      "empirical_dd_p95": null,
+      "highest_floating_dd_pct": 44.95242105751611,
+      "minimum_balance": 20666.897591116376,
+      "maximum_balance": 25588.10403954377,
+      "qualification": false
+    }
+  },
+  "rows": [
+    {
+      "index": 0,
+      "native_elapsed_seconds": 88.39121532440186,
+      "arm": "rank-xau-downside-guard",
+      "seed": 17270676779462004003,
+      "cost": 1,
+      "ending_balance": 80365.47985957026,
+      "floating_dd_pct": 44.984836796581845,
+      "margin_max_pct": 33.27933862205852,
+      "profit_factor": 1.1900247476443884,
+      "baskets": 2756,
+      "actual_cutoff": "2026-11-13T03:00:00Z",
+      "cash_reconciliation_residual_usd": -2.6338966563344e-09,
+      "runtime_sha256": "2d7e97c1014117408e0c6e6d70877ecbbfe79e5c9033570917e68c7b1d0df626",
+      "profile_sha256": "1e1f8023966dcb729875fd0a627dd728d05cec6edcaf93fe5006913f2a654320",
+      "raw_receipt_sha256": "6e1211f0af34896ee0fea96dedd78ce566d2aee182f4b95f32499bd5d813800e",
+      "canonical_inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "source15_signal_hashes": {
+        "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+        "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+      }
+    },
+    {
+      "index": 0,
+      "native_elapsed_seconds": 69.96773481369019,
+      "arm": "rank-xau-downside-guard",
+      "seed": 17270676779462004003,
+      "cost": 2,
+      "ending_balance": 25588.10403954377,
+      "floating_dd_pct": 44.95242105751611,
+      "margin_max_pct": 31.38252678256019,
+      "profit_factor": 1.2114971669176582,
+      "baskets": 1863,
+      "actual_cutoff": "2026-11-13T03:00:00Z",
+      "cash_reconciliation_residual_usd": 7.421476766467094e-10,
+      "runtime_sha256": "2d7e97c1014117408e0c6e6d70877ecbbfe79e5c9033570917e68c7b1d0df626",
+      "profile_sha256": "1e1f8023966dcb729875fd0a627dd728d05cec6edcaf93fe5006913f2a654320",
+      "raw_receipt_sha256": "78e73b8d5f85b093055c9450bf0856eab2657ea248a163c88bad6d52a9ee0a49",
+      "canonical_inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "source15_signal_hashes": {
+        "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+        "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+      }
+    },
+    {
+      "index": 1,
+      "native_elapsed_seconds": 99.38619184494019,
+      "arm": "rank-xau-downside-guard",
+      "seed": 265549395507165713,
+      "cost": 1,
+      "ending_balance": 108630.31270515252,
+      "floating_dd_pct": 44.9853663531283,
+      "margin_max_pct": 37.17158317376874,
+      "profit_factor": 1.187792623024508,
+      "baskets": 2940,
+      "actual_cutoff": "2026-11-13T03:00:00Z",
+      "cash_reconciliation_residual_usd": -2.561137080192566e-09,
+      "runtime_sha256": "2d7e97c1014117408e0c6e6d70877ecbbfe79e5c9033570917e68c7b1d0df626",
+      "profile_sha256": "1e1f8023966dcb729875fd0a627dd728d05cec6edcaf93fe5006913f2a654320",
+      "raw_receipt_sha256": "f541ab5afaa99452bbdb8b2d6ba3e91482e0cbd8bfef872510bbd634ed292ecf",
+      "canonical_inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "source15_signal_hashes": {
+        "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+        "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+      }
+    },
+    {
+      "index": 1,
+      "native_elapsed_seconds": 69.06556272506714,
+      "arm": "rank-xau-downside-guard",
+      "seed": 265549395507165713,
+      "cost": 2,
+      "ending_balance": 20666.897591116376,
+      "floating_dd_pct": 44.941760991125754,
+      "margin_max_pct": 31.34603873852543,
+      "profit_factor": 1.205977031002375,
+      "baskets": 1787,
+      "actual_cutoff": "2026-11-13T03:00:00Z",
+      "cash_reconciliation_residual_usd": 6.475602276623249e-10,
+      "runtime_sha256": "2d7e97c1014117408e0c6e6d70877ecbbfe79e5c9033570917e68c7b1d0df626",
+      "profile_sha256": "1e1f8023966dcb729875fd0a627dd728d05cec6edcaf93fe5006913f2a654320",
+      "raw_receipt_sha256": "a20fddea80c80c4b5a7f00ef506b38335a5f156305f9ba0033b7870691dd688a",
+      "canonical_inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "source15_signal_hashes": {
+        "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+        "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+      }
+    }
+  ]
+}

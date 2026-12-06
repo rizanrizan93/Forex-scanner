@@ -385,7 +385,12 @@
     "terminal": "CP50_TERMINAL.json"
   },
   "cp52_xau_intermarket": {
+    "status": "CANONICAL_NUMERIC_PASS_LOWER_GROWTH",
+    "prereg": "CP52_INTERMARKET_ADMISSION_PREREG.json",
+    "terminal": "CP52_INTERMARKET_TERMINAL.json"
+  },
+  "cp53_friction_aware": {
     "status": "NATIVE_EXECUTION",
-    "prereg": "CP52_INTERMARKET_ADMISSION_PREREG.json"
+    "prereg": "CP53_FRICTION_AWARE_RECOVERY_PREREG.json"
   }
 }

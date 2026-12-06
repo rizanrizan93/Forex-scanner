@@ -2,15 +2,15 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "CP52 revive evidence-supported XAU with completed EURUSD direction",
+      "candidate": "CP53 isolate friction-aware growth defense across standard and wider quotes",
       "status": "NATIVE_EXECUTION",
       "dependency": "Compare with existing CP38 receipts and use CP41 matched-event evidence."
     },
     {
       "order": 2,
       "candidate": "CP47 doubled modeled spreads and market-path ensemble",
-      "status": "WIDER_SPREAD_FAIL_PATH_INITIAL_BATCH",
-      "dependency": "Full planned conditional tail validation remains pending; preserve failed CP51 wider gate."
+      "status": "PARTIAL_SEEDED_PATHS_AND_WIDER_STRESS_FAIL",
+      "dependency": "Retain four CP51 paths and prioritize a candidate that clears all quote stress gates before completing preregistered 200 seed pairs."
     },
     {
       "order": 3,

@@ -3,7 +3,7 @@
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint_commit": null,
-  "last_financial_checkpoint": "CP51_WIDER_SPREAD_TERMINAL.json",
+  "last_financial_checkpoint": "CP52_INTERMARKET_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -14,7 +14,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP52_INTERMARKET_ADMISSION_PREREG.json",
+    "current_batch": "CP53_FRICTION_AWARE_RECOVERY_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
     "last_batch_status": "NATIVE_EXECUTION"
@@ -63,7 +63,8 @@
       "CP46": "8f9df8fb7c66ed21a4e4348d71e3770ec19ef944b7d5f06300593aa77f6f5dd3",
       "CP49": "2d7e97c1014117408e0c6e6d70877ecbbfe79e5c9033570917e68c7b1d0df626",
       "CP50": "bff8694de823796d041d48eecc8123bab5c6175518109aef8b19b8bc3cac3269",
-      "CP52": "8edecbc665b1feb0aea02f02bd6d7c42d926fce4cab42404805958e96210ee22"
+      "CP52": "8edecbc665b1feb0aea02f02bd6d7c42d926fce4cab42404805958e96210ee22",
+      "CP53": "92db13b4c67b731eee358d81dd1b85f168f8144b5a3d8477bac3be9aa6e6fd28"
     }
   },
   "cache_manifest": {
@@ -111,16 +112,25 @@
       "CP48_NATIVE_REGENERATED_CAUSAL_VALIDATION.json",
       "CP47_WIDER_SPREAD_TERMINAL.json",
       "CP51_REGENERATED_CAUSAL_VALIDATION.json",
-      "CP51_WIDER_SPREAD_TERMINAL.json"
+      "CP51_WIDER_SPREAD_TERMINAL.json",
+      "CP51_CONTROLLER_PATHS_PARTIAL.json",
+      "CP54_ROLLING_SELECTION_DIAGNOSTIC.json"
     ],
     "outstanding": [
-      "Walk-forward and independent prospective data. Historical native prefix tests do not qualify as independent validation.",
-      "Full controller-in-loop market-path risk validation. Four controller-in-loop sensitivity paths passed through native execution; only two per cost.",
-      "FP Markets broker execution, real tick data and capacity evidence. No certified data or independent records were available in this research environment."
+      "Independent prospective data and a prospective frozen selection policy. CP54 is a historical rolling diagnostic.",
+      "Preregistered 200 native paths per cost for the chosen candidate, and broader market path validation in addition to fixed-OHLC intraminute tests.",
+      "Certified broker execution and independently verified FP Markets capacity."
     ],
     "source15_exact_fixed_configuration": "CP48_SOURCE15_FIXED_POLICY.json",
     "cp51_model_path_plan": "CP51_DOWNSIDE_VALIDATION_PREREG.json",
-    "cp49_matched_attribution": "CP49_MATCHED_PORTFOLIO_ATTRIBUTION.json"
+    "cp49_matched_attribution": "CP49_MATCHED_PORTFOLIO_ATTRIBUTION.json",
+    "cp51_path_budget": {
+      "paths_complete": 4,
+      "paths_missing": 396,
+      "runtime_median_s": 79.17947506904602,
+      "estimated_remaining_native_process_hours": 8.709742257595062,
+      "scope": "Modeled intraminute paths. Wider quote gate already fails on CP49. Retain the partial path manifest and defer the thousands of seconds of extra compute until a growth candidate passes broader stress."
+    }
   },
-  "previous_verified_remote_checkpoint": "5669e112a254195446a8027e60f26396a87c1ad8"
+  "previous_verified_remote_checkpoint": "a9774766ca5f9ca59f8e439e119b7181e347ee52"
 }

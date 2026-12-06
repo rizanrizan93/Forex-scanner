@@ -1,0 +1,8 @@
+{
+  "control": "CP49 rank-xau-downside-guard and its recorded CP51 wide spread arm",
+  "arm": "rank-friction-aware",
+  "hypothesis": "CP49 pass on both standard modeled costs did not survive extra quote width, whereas the broad CP42 defensive SOURCE15 veto preserved the modeled risk gates at a large growth cost. Test a narrow gate limited to SOURCE15 trades whose executable spread and cost already consume a large fraction of the stop under drawdown.",
+  "change": "When current high-water drawdown is at least 25% and estimated round-trip cost exceeds one third of the absolute executable stop distance, keep SOURCE15 permission only with at least 16 fully matured normal/stress observations and positive uncertainty-adjusted paired geometric return at currently planned risk. Use observed quote and modeled fill costs at the decision. Never use scenario labels, calendar years or future returns. All ordinary cheaper entries, native XAU and native BTC retain CP49 rules.",
+  "checks": ["canonical normal","canonical cost 2","cost 2 and quoted spread 2x"],
+  "evaluation": "Full native replay and both resampling methods in every arm. Inspect growth after 2018 and the dollar impact of quote spread. Require improved risk without promotion if any mandatory gate fails."
+}

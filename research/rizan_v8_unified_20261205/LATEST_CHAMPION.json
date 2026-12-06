@@ -121,9 +121,9 @@
     "qualification": "Paired archived comparison, stress MC 61.6454%."
   },
   "last_challenger": {
-    "name": "rank-v4-contract",
-    "terminal": "CP50_TERMINAL.json",
-    "status": "REJECTED"
+    "name": "rank-xau-intermarket",
+    "terminal": "CP52_INTERMARKET_TERMINAL.json",
+    "status": "NOT_PROMOTED_LOWER_GROWTH"
   },
   "latest_edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json"
 }

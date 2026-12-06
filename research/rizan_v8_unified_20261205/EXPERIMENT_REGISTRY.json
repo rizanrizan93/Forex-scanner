@@ -814,6 +814,28 @@
       "raw_receipt_sha256": "3d43e50bc477a765ec6accb9f16c1e4f4af5449d43db26cfa920f77eab897e26",
       "runtime_sha256": "2d7e97c1014117408e0c6e6d70877ecbbfe79e5c9033570917e68c7b1d0df626",
       "profile_sha256": "1e1f8023966dcb729875fd0a627dd728d05cec6edcaf93fe5006913f2a654320"
+    },
+    {
+      "arm": "rank-xau-intermarket",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-xau-intermarket_B1.json",
+      "end_usd": 98275.21862829193,
+      "wider_spread": false,
+      "raw_receipt_sha256": "73971412d24e0479caf17dd6009d5fffea8df9e1155cb94d75cc4ab477ef61c2",
+      "runtime_sha256": "8edecbc665b1feb0aea02f02bd6d7c42d926fce4cab42404805958e96210ee22",
+      "profile_sha256": "b66fb0f739d7a08b8e9311c8967d4028b760b11c6092a54ae43ea6c3621cf800"
+    },
+    {
+      "arm": "rank-xau-intermarket",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-xau-intermarket_B2.json",
+      "end_usd": 22992.84514512037,
+      "wider_spread": false,
+      "raw_receipt_sha256": "5653c78caf041d9406ac8816c965940cd2da5484941b0e6ce77b770d03a9461f",
+      "runtime_sha256": "8edecbc665b1feb0aea02f02bd6d7c42d926fce4cab42404805958e96210ee22",
+      "profile_sha256": "b66fb0f739d7a08b8e9311c8967d4028b760b11c6092a54ae43ea6c3621cf800"
     }
   ],
   "failed_attempts": [
@@ -843,14 +865,15 @@
   ],
   "current_batch": {
     "status": "NATIVE_EXECUTION",
-    "prereg": "CP52_INTERMARKET_ADMISSION_PREREG.json",
+    "prereg": "CP53_FRICTION_AWARE_RECOVERY_PREREG.json",
     "arms": [
-      "rank-xau-intermarket"
+      "rank-friction-aware"
     ],
     "costs": [
       1,
       2
-    ]
+    ],
+    "extra": "widened quoted spread cost-2"
   },
   "proxy_screens": [
     {
@@ -875,16 +898,15 @@
     "CP45_TERMINAL.json",
     "CP46_TERMINAL.json",
     "CP49_TERMINAL.json",
-    "CP50_TERMINAL.json"
+    "CP50_TERMINAL.json",
+    "CP52_INTERMARKET_TERMINAL.json"
   ],
   "controller_path_pilots": [
-    "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json"
+    "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json",
+    "CP51_CONTROLLER_PATHS_PARTIAL.json"
   ],
   "edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json",
   "regenerated_source15_validation": "CP48_NATIVE_REGENERATED_CAUSAL_VALIDATION.json",
-  "parallel_batches": {
-    "cp51": "WIDER_SPREAD_FAIL_CAUSAL_DIAGNOSTICS_PASS_INITIAL_PATHS_RUNNING"
-  },
   "wider_spread_terminals": [
     "CP47_WIDER_SPREAD_TERMINAL.json",
     "CP51_WIDER_SPREAD_TERMINAL.json"
