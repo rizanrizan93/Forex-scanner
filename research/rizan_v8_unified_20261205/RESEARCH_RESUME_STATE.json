@@ -2,11 +2,13 @@
   "status": "INCOMPLETE",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
-  "last_financial_checkpoint_commit": null,
+  "last_financial_checkpoint_commit": "f246a072ad3d4e77ec9aed202af5d6744bc53d79",
   "last_financial_checkpoint": "CP52_INTERMARKET_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
+      1000000,
+      10000000,
       100000000,
       500000000,
       1000000000,
@@ -17,7 +19,7 @@
     "current_batch": "CP53_FRICTION_AWARE_RECOVERY_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
-    "last_batch_status": "NATIVE_EXECUTION"
+    "last_batch_status": "CP53_NATIVE_PENDING_INPUTS"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -132,5 +134,11 @@
       "scope": "Modeled intraminute paths. Wider quote gate already fails on CP49. Retain the partial path manifest and defer the thousands of seconds of extra compute until a growth candidate passes broader stress."
     }
   },
-  "previous_verified_remote_checkpoint": "a9774766ca5f9ca59f8e439e119b7181e347ee52"
+  "previous_verified_remote_checkpoint": "a9774766ca5f9ca59f8e439e119b7181e347ee52",
+  "latest_structural_diagnostic": {
+    "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
+    "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
+    "status": "RECEIPT_COMPUTATION_ONLY",
+    "next": "Restore verified canonical inputs and .NET 8; finish CP53 if available, then test original CP17B adaptive basket mechanics and reversible recovery under hard user risk constraints. No new native terminal."
+  }
 }
