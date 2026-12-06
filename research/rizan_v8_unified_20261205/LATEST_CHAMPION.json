@@ -49,7 +49,9 @@
       "stress_end_usd": 2191.756699284257,
       "receipt": "receipts/rank-defensive-edge_B1.json",
       "stress_receipt": "receipts/rank-defensive-edge_B2.json",
-      "qualification": "Both ordinary modeled cost arms pass floating DD, margin, sampled MC and regime MC. Lower growth; wider stress and prospective pending."
+      "qualification": "Modeled numerical risk passes at ordinary paired costs and doubled quoted spread cost-2. Limited growth; controller-in-loop tail and independent validation pending.",
+      "wide_spread_receipt": "receipts/wide-spread/rank-defensive-edge_B2.json",
+      "wide_spread_stress_end_usd": 651.1405875736065
     },
     "prospective": null,
     "early_growth": {

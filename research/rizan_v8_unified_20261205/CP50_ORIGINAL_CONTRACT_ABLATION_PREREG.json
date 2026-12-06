@@ -1,0 +1,11 @@
+{
+  "control": "CP38 rank-with-headroom",
+  "source": "Frozen incumbent V4 FULL_B1_PROFILE.json, blob 327ecbe75daa5170b621ab6bb02db5471f5e0542, sha256 a423771dbf12cec790c864a9e41a66a7636388ec6eed79b09486ba28a4283748",
+  "hypothesis": "CP41 shows a large change in assets and exposure, and V4 and SOURCE15 use different bracket/holding choices on the overlapping family ids. Test original source-aligned contracts to separate exit geometry from sizing and admissions.",
+  "arms": {
+    "rank-v4-contract": "Replace only stop, target, and hold fields for the overlapping verified family ids in the original SOURCE15 profile. Keep the current CP38 source tape, adaptive ranking, exposure sizing and risk.",
+    "rank-v4-contract-risk": "Use the same recovered V4 geometry plus its original per-family nominal risk indices under the unchanged CP38 sizing and hard authority."
+  },
+  "limits": "Compare overlapping family ids only. Scope excludes the rest of the original 44-module set and the archived selected admissions, balance gate, and handoff. Changes geometry, realized history and thus subsequent decisions. Evidence is research with shared canonical historical inputs.",
+  "evaluation": "Native normal and fee stress, both MC methods, return and capacity before and after 2018, strict margin control. If replacing exact geometry regresses, leave original tracked files and champion unchanged."
+}

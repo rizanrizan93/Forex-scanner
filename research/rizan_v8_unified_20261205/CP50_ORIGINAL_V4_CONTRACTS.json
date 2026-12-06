@@ -1,0 +1,220 @@
+{
+  "original_archive_commit": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+  "original_sha256": "a423771dbf12cec790c864a9e41a66a7636388ec6eed79b09486ba28a4283748",
+  "original_path": "research/8962_incumbent_intelligence_20261201/FULL_B1_PROFILE.json",
+  "scope": "SOURCE15 shared family ids only",
+  "source15": [
+    {
+      "Id": 1,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 3
+    },
+    {
+      "Id": 2,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 0
+    },
+    {
+      "Id": 3,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 2
+    },
+    {
+      "Id": 4,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 3
+    },
+    {
+      "Id": 6,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 0
+    },
+    {
+      "Id": 7,
+      "Sl": 2,
+      "Tp": 4,
+      "Hold": 3,
+      "Risk": 0
+    },
+    {
+      "Id": 8,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 0
+    },
+    {
+      "Id": 9,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 1
+    },
+    {
+      "Id": 10,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 2
+    },
+    {
+      "Id": 11,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 2
+    },
+    {
+      "Id": 12,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 2
+    },
+    {
+      "Id": 13,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 2
+    },
+    {
+      "Id": 14,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 2
+    },
+    {
+      "Id": 15,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 2
+    },
+    {
+      "Id": 16,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 2
+    }
+  ],
+  "original_geometry_and_risk": [
+    {
+      "Id": 1,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 0
+    },
+    {
+      "Id": 2,
+      "Sl": 2,
+      "Tp": 4,
+      "Hold": 3,
+      "Risk": 2
+    },
+    {
+      "Id": 3,
+      "Sl": 2,
+      "Tp": 4,
+      "Hold": 3,
+      "Risk": 2
+    },
+    {
+      "Id": 4,
+      "Sl": 2,
+      "Tp": 3,
+      "Hold": 3,
+      "Risk": 2
+    },
+    {
+      "Id": 6,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 0
+    },
+    {
+      "Id": 7,
+      "Sl": 1,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 0
+    },
+    {
+      "Id": 8,
+      "Sl": 2,
+      "Tp": 4,
+      "Hold": 3,
+      "Risk": 2
+    },
+    {
+      "Id": 9,
+      "Sl": 1,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 1
+    },
+    {
+      "Id": 10,
+      "Sl": 1,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 3
+    },
+    {
+      "Id": 11,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 2
+    },
+    {
+      "Id": 12,
+      "Sl": 2,
+      "Tp": 4,
+      "Hold": 3,
+      "Risk": 3
+    },
+    {
+      "Id": 13,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 0
+    },
+    {
+      "Id": 14,
+      "Sl": 2,
+      "Tp": 4,
+      "Hold": 3,
+      "Risk": 1
+    },
+    {
+      "Id": 15,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 2
+    },
+    {
+      "Id": 16,
+      "Sl": 2,
+      "Tp": 5,
+      "Hold": 4,
+      "Risk": 2
+    }
+  ]
+}

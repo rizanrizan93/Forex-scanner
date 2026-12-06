@@ -20,7 +20,7 @@ SIGNALS = {
     "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
     "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207",
 }
-ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "r8-qualified-rank", "rank-minlot-recovery", "rank-defensive-edge", "rank-xau-native-recovery", "rank-joint-budget", "rank-occupancy", "rank-cp51-compound", "rank-occupancy-only", "rank-pooled-regime", "rank-xau-downside-guard", "legacy")
+ARMS = ("fixed", "adaptive", "persistent", "concurrent", "configuration", "fixed-recovery", "configuration-recovery", "configuration-mean", "xau-basket-fixed", "xau-basket-concurrent", "three-asset-basket", "fixed-headroom", "three-asset-headroom", "three-asset-regime", "three-asset-sizing", "three-asset-compound", "three-asset-eur", "three-asset-persistence", "growth-static08", "growth-fast10", "btc-recovered-low", "xau-matured-edge", "cross-module-rank", "drawdown-headroom", "rank-with-headroom", "r8-causal-sweep", "r8-qualified-rank", "rank-minlot-recovery", "rank-defensive-edge", "rank-xau-native-recovery", "rank-joint-budget", "rank-occupancy", "rank-cp51-compound", "rank-occupancy-only", "rank-pooled-regime", "rank-xau-downside-guard", "rank-v4-contract", "rank-v4-contract-risk", "legacy")
 
 
 def digest(path):
@@ -67,6 +67,15 @@ def run(args):
     if args.arm != "legacy":
         profile[0]["Id"] = "V8_SOURCE15_" + args.arm.upper()
         profile[0]["Seed"].update(SeedOnly=True, HandoffEquity=1e100)
+    if args.arm in ("rank-v4-contract", "rank-v4-contract-risk"):
+        contract_data = json.loads((HERE / "CP50_ORIGINAL_V4_CONTRACTS.json").read_text())
+        modules = profile[0]["Seed"]["Modules"]
+        if modules != contract_data["source15"]:
+            raise ValueError("Expected the preregistered source-aligned module contracts")
+        source = {row["Id"]:row for row in contract_data["original_geometry_and_risk"]}
+        fields = ("Sl","Tp","Hold","Risk") if args.arm == "rank-v4-contract-risk" else ("Sl","Tp","Hold")
+        for row in modules:
+            row.update({field:source[row["Id"]][field] for field in fields})
     r8 = None
     if args.arm in ("r8-causal-sweep", "r8-qualified-rank"):
         manifest = json.loads((args.r8_tape / "manifest.json").read_text())

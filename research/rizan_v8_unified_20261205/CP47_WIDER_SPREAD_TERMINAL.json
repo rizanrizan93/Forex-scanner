@@ -1,0 +1,92 @@
+{
+  "status": "NATIVE_TERMINAL_WIDE_SPREAD",
+  "source_checkpoint": "993b59124c0115e6e0bf53850521e97032008d10",
+  "prereg": "CP47_WIDER_SPREAD_PREREG.json",
+  "decision": "Wider-spread CP38 loses most cash and fails both MC methods. CP42 defensive passes numeric risk again at a much smaller balance. Full controller-in-loop protocol remains pending.",
+  "rows": [
+    {
+      "arm": "rank-with-headroom",
+      "cost": 2,
+      "receipt": "receipts/wide-spread/rank-with-headroom_B2.json",
+      "ending_balance": 1867.3894615411155,
+      "floating_dd_pct": 44.31187964152228,
+      "sampled_equity_worst_p95": 63.44897560181615,
+      "daily_regime_worst_p95": 66.50110763045653,
+      "margin_max_pct": 23.49476239505513,
+      "baskets": 1657,
+      "pf": 1.15358142798401,
+      "cash_reconciliation_residual_usd": -6.275513442233205e-11,
+      "raw_receipt_sha256": "a9de1377204b93ad92656ebfabf71a41deb4e18bda2719d93bb4c2d9375f92e6",
+      "runtime_sha256": "baa1d45b4f3f4b9aa454b842e4e69968cc6159ea79c6c899cc15c5ea68d538c8",
+      "profile_sha256": "95316ab426c0f8f7f2a0afd70acec1ae398111cb3814b361782f578c65dc5cab",
+      "target_gap_usd": 9999998132.610538,
+      "headroom_at_end": 23.074736540242384,
+      "end_2018": 1878.6348157917673,
+      "last_exit": "2026-07-22T07:30:33Z",
+      "post_2018_baskets": 182,
+      "maximum_positions": 9,
+      "recovery_fills": 0,
+      "native_xau_recovery_admissions": 0,
+      "distinct_occupancy_ranks": 0,
+      "cp51_caps": {
+        "Calls": 0,
+        "Accelerated": 0,
+        "Rejected": 0,
+        "Settlements": {
+          "XAUUSD": 46,
+          "BTCUSD": 17
+        }
+      },
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 2483,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 11,
+        "RISK_OR_MARGIN_BUDGET": 18,
+        "UNIFIED_FREEZE_HEADROOM": 1369
+      },
+      "wider_spread": true,
+      "numeric_risk_pass": false
+    },
+    {
+      "arm": "rank-defensive-edge",
+      "cost": 2,
+      "receipt": "receipts/wide-spread/rank-defensive-edge_B2.json",
+      "ending_balance": 651.1405875736065,
+      "floating_dd_pct": 41.49689075258927,
+      "sampled_equity_worst_p95": 55.52513097767074,
+      "daily_regime_worst_p95": 59.75400591383833,
+      "margin_max_pct": 23.49476239505513,
+      "baskets": 754,
+      "pf": 1.2510924734159101,
+      "cash_reconciliation_residual_usd": -2.467004378559068e-11,
+      "raw_receipt_sha256": "6e25b70162eac81f03b4eefd135255ed57b1bb6fd4bb8d2698948a30b78a0acd",
+      "runtime_sha256": "baa1d45b4f3f4b9aa454b842e4e69968cc6159ea79c6c899cc15c5ea68d538c8",
+      "profile_sha256": "6cd7d973aa370d861ee8a7c75f5ce81674b3e915d11e6fa947bb5a440cb2029a",
+      "target_gap_usd": 9999999348.859413,
+      "headroom_at_end": 93.97601257349118,
+      "end_2018": 602.4675000003465,
+      "last_exit": "2026-05-22T18:20:00Z",
+      "post_2018_baskets": 226,
+      "maximum_positions": 4,
+      "recovery_fills": 61,
+      "native_xau_recovery_admissions": 0,
+      "distinct_occupancy_ranks": 0,
+      "cp51_caps": {
+        "Calls": 0,
+        "Accelerated": 0,
+        "Rejected": 0,
+        "Settlements": {
+          "XAUUSD": 120,
+          "BTCUSD": 46
+        }
+      },
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 331,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 11,
+        "RISK_OR_MARGIN_BUDGET": 12,
+        "UNIFIED_FREEZE_HEADROOM": 3
+      },
+      "wider_spread": true,
+      "numeric_risk_pass": true
+    }
+  ]
+}

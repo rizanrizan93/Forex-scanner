@@ -101,3 +101,7 @@ To reproduce the completed CP48 diagnostic, use `audit_regenerated_source15.py` 
 To test the CP46 sparse regime prior use `rank-pooled-regime` with both ordinary fees. CP46 uses exact-bucket precedence and can fall back to the same family and side only while exact-bucket evidence is sparse.
 
 CP49 `rank-xau-downside-guard` is a dedicated reversible cap for native XAU baskets during deterioration. Run on the canonical tapes with both ordinary fees. Its hypothesis was preregistered after the original CP38 settled order ledger was attributed by instrument in the 95 days following the actual high-water mark. The 95-day interval is for research reporting. The entry rule uses the current governor mark and strictly settled basket outcomes.
+
+The CP47 doubled-width receipts are recorded under `receipts/wide-spread`. Keep them separate from canonical paired costs when comparing or reproducing the result.
+
+CP50 uses the source-aligned overlapping family contracts in `CP50_ORIGINAL_V4_CONTRACTS.json`. Use `rank-v4-contract` to isolate original bracket geometry and holding duration. Use `rank-v4-contract-risk` to add the original nominal risk indices under the identical hard authority. Both use exactly the canonical SOURCE15 tape and data hashes.

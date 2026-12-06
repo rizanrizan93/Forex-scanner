@@ -375,5 +375,10 @@
     "status": "NATIVE_EXECUTION",
     "prereg": "CP49_XAU_DOWNSIDE_ALLOCATION_PREREG.json",
     "attribution": "CP49_PRE_DRAWDOWN_ATTRIBUTION.json"
+  },
+  "cp50_frozen_geometry": {
+    "status": "NATIVE_EXECUTION",
+    "prereg": "CP50_ORIGINAL_CONTRACT_ABLATION_PREREG.json",
+    "contracts": "CP50_ORIGINAL_V4_CONTRACTS.json"
   }
 }
