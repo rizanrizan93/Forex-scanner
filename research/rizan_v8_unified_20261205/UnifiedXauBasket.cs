@@ -7,6 +7,8 @@ sealed partial class Simulation
     Leg? unifiedXauLeg;
     (DateTime Available, int Regime)[]? xauRegimes;
     UnifiedXauEdge? xauEdge;
+    (DateTime Available, int Regime)[]? xauEurConfirmation;
+    int xauEurCursor, lastEurRegime;
     int xauRegimeCursor;
     int currentXauRegime;
     readonly HashSet<long> unifiedXauBasketTimes = new();
@@ -31,6 +33,8 @@ sealed partial class Simulation
             ConfigureUnifiedEurBasket();
         if (seed.XauRegimeEnabled)
             xauRegimes = AdaptiveGrowthBrain.UnifiedMarketHistory(xd);
+        if (seed.IntermarketXauEnabled)
+            xauEurConfirmation = AdaptiveGrowthBrain.UnifiedMarketHistory(ed);
         if (seed.XauEdgeEnabled)
             xauEdge = new(AdaptiveGrowthBrain.UnifiedXauEvidence(xd, xt, xauRegimes!), seed.PooledRegimeEnabled);
     }
@@ -81,6 +85,17 @@ sealed partial class Simulation
             bool followsTrend = currentXauRegime == signal.Side;
             bool allowed = xauEdge?.Allows(new(signal.Origin, signal.Side, currentXauRegime),
                 decision, followsTrend, out fromPool) ?? followsTrend;
+            if (fromPool && xauEurConfirmation != null)
+            {
+                while (xauEurCursor < xauEurConfirmation.Length &&
+                    xauEurConfirmation[xauEurCursor].Available <= decision)
+                    lastEurRegime = xauEurConfirmation[xauEurCursor++].Regime;
+                if (lastEurRegime != signal.Side)
+                {
+                    seed.RecordXauIntermarketReject();
+                    return null;
+                }
+            }
             if (fromPool)
                 seed.RecordXauPooledAdmission();
             if (allowed != followsTrend)

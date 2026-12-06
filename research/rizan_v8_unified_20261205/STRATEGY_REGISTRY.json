@@ -372,15 +372,20 @@
     "terminal": "CP46_TERMINAL.json"
   },
   "cp49_xau_downside_guard": {
-    "status": "NATIVE_TERMINAL_CANONICAL_RISK_PASS",
+    "status": "CANONICAL_NUMERIC_PASS_WIDER_STRESS_FAIL",
     "prereg": "CP49_XAU_DOWNSIDE_ALLOCATION_PREREG.json",
     "attribution": "CP49_PRE_DRAWDOWN_ATTRIBUTION.json",
-    "terminal": "CP49_TERMINAL.json"
+    "terminal": "CP49_TERMINAL.json",
+    "full_spread_receipt": "CP51_WIDER_SPREAD_TERMINAL.json"
   },
   "cp50_frozen_geometry": {
     "status": "NATIVE_TERMINAL_REJECTED",
     "prereg": "CP50_ORIGINAL_CONTRACT_ABLATION_PREREG.json",
     "contracts": "CP50_ORIGINAL_V4_CONTRACTS.json",
     "terminal": "CP50_TERMINAL.json"
+  },
+  "cp52_xau_intermarket": {
+    "status": "NATIVE_EXECUTION",
+    "prereg": "CP52_INTERMARKET_ADMISSION_PREREG.json"
   }
 }

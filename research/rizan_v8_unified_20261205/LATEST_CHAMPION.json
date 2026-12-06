@@ -66,7 +66,10 @@
       "stress_end_usd": 23784.583048929886,
       "receipt": "receipts/rank-xau-downside-guard_B1.json",
       "stress_receipt": "receipts/rank-xau-downside-guard_B2.json",
-      "qualification": "Canonical numeric pass in both fees; highest V8 stress among verified candidates so far. Wider quotes and full prospective and path validation remain in progress."
+      "qualification": "Canonical paired modeled numeric pass and end-to-end regenerated causal diagnostic pass. Wider quoted width fails both prescribed MC methods. No prospective promotion.",
+      "quote_stress_receipt": "receipts/wide-spread/rank-xau-downside-guard_B2.json",
+      "quote_stress_end_usd": 1673.1907950023328,
+      "causal_validation": "CP51_REGENERATED_CAUSAL_VALIDATION.json"
     },
     "early_growth_stress": {
       "name": "cross-module-rank",
@@ -87,7 +90,10 @@
       "stress_end_usd": 23784.583048929886,
       "receipt": "receipts/rank-xau-downside-guard_B1.json",
       "stress_receipt": "receipts/rank-xau-downside-guard_B2.json",
-      "qualification": "Canonical numeric pass in both fees; highest V8 stress among verified candidates so far. Wider quotes and full prospective and path validation remain in progress."
+      "qualification": "Canonical paired modeled numeric pass and end-to-end regenerated causal diagnostic pass. Wider quoted width fails both prescribed MC methods. No prospective promotion.",
+      "quote_stress_receipt": "receipts/wide-spread/rank-xau-downside-guard_B2.json",
+      "quote_stress_end_usd": 1673.1907950023328,
+      "causal_validation": "CP51_REGENERATED_CAUSAL_VALIDATION.json"
     },
     "prior_stress_cp35": {
       "name": "cross-module-rank",

@@ -1,0 +1,51 @@
+{
+  "status": "NATIVE_TERMINAL_WIDE_SPREAD_RISK_FAIL",
+  "source_checkpoint": "5669e112a254195446a8027e60f26396a87c1ad8",
+  "prereg": "CP51_DOWNSIDE_VALIDATION_PREREG.json",
+  "control": "CP49 ordinary cost-2 and CP47 widened comparator",
+  "decision": "CP49 fails both sampled and daily-regime Monte Carlo with actively doubled quote width. Preserve canonical growth challenger and retain canonical plus wide risk categories separately.",
+  "rows": [
+    {
+      "arm": "rank-xau-downside-guard",
+      "cost": 2,
+      "receipt": "receipts/wide-spread/rank-xau-downside-guard_B2.json",
+      "ending_balance": 1673.1907950023328,
+      "floating_dd_pct": 44.23192756371777,
+      "sampled_equity_worst_p95": 63.2975163294627,
+      "daily_regime_worst_p95": 66.06525455574227,
+      "margin_max_pct": 23.49476239505513,
+      "baskets": 1669,
+      "pf": 1.1452803500303828,
+      "cash_reconciliation_residual_usd": -5.32054400537163e-11,
+      "raw_receipt_sha256": "3d43e50bc477a765ec6accb9f16c1e4f4af5449d43db26cfa920f77eab897e26",
+      "runtime_sha256": "2d7e97c1014117408e0c6e6d70877ecbbfe79e5c9033570917e68c7b1d0df626",
+      "profile_sha256": "1e1f8023966dcb729875fd0a627dd728d05cec6edcaf93fe5006913f2a654320",
+      "target_gap_usd": 9999998326.809204,
+      "headroom_at_end": 23.044220001520898,
+      "end_2018": 1683.7165000021766,
+      "last_exit": "2026-07-22T07:30:33Z",
+      "post_2018_baskets": 134,
+      "maximum_positions": 5,
+      "recovery_fills": 0,
+      "native_xau_recovery_admissions": 0,
+      "distinct_occupancy_ranks": 0,
+      "cp51_caps": {
+        "Calls": 0,
+        "Accelerated": 0,
+        "Rejected": 0,
+        "Settlements": {
+          "XAUUSD": 46,
+          "BTCUSD": 14
+        }
+      },
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 2369,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 11,
+        "RISK_OR_MARGIN_BUDGET": 18,
+        "UNIFIED_FREEZE_HEADROOM": 1411
+      },
+      "wider_spread": true,
+      "numeric_risk_pass": false
+    }
+  ]
+}

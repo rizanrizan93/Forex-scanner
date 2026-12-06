@@ -14,11 +14,19 @@ def records_before(raw, date):
     return [raw[i:i+40] for i in range(0,len(raw),40) if struct.unpack_from("<q",raw,i)[0] < minute]
 
 
-def audit_variant(reference, variant_dir, signals, boundary, compare, variant):
+def audit_variant(reference, reference_dir, variant_dir, signals, boundary, compare, variant):
     data, receipt_sha = load(variant_dir)
     run = json.loads((variant_dir / "run.json").read_text())
-    if run["variant"] != variant:
-        raise ValueError(f"Wrong variant in {variant_dir}")
+    reference_run = json.loads((reference_dir / "run.json").read_text())
+    controls = lambda case: {k:v for k,v in case["control_variables"].items() if k != "RESEARCH_CONFIGS"}
+    baseline_profile = json.loads((reference_dir / "profile.json").read_text())
+    comparison_profile = json.loads((variant_dir / "profile.json").read_text())
+    if variant == "prefix":
+        baseline_profile[0]["EndYear"] = 2020
+    if (run["variant"] != variant or controls(run) != controls(reference_run) or
+            comparison_profile != baseline_profile or any(run[key] != reference_run[key] for key in
+            ("arm", "cost", "runtime_sha256"))):
+        raise ValueError(f"Incomparable scenario in {variant_dir}")
     metadata = run["regenerated_source15"]
     tapes = {}
     for name in SIGNALS:
@@ -51,13 +59,14 @@ if __name__ == "__main__":
     args=p.parse_args()
     verify(args.signals,SIGNALS)
     full,full_sha=load(args.canonical)
+    reference_run=json.loads((args.canonical / "run.json").read_text())
     days=(("prefix","2021-01-01","2020-12-30"),("shock","2016-01-01","2015-12-30"))
     result={
         "status":"PASS_NATIVE_CAUSAL_MODEL_DIAGNOSTIC",
-        "scope":"CP38 native cost 1. Regenerates SOURCE15 and native strategy signals from altered or truncated data with frozen policies.",
+        "scope":f'{reference_run["arm"]} native cost {reference_run["cost"]}. Regenerates SOURCE15 and native strategy signals from altered or truncated data with frozen policies.',
         "limits":"Historical research parameter choices still require independent prospective validation and walk-forward optimization under a prospectively frozen selection policy.",
         "canonical_native_sha256":full_sha,
-        "variants":{kind:audit_variant(full,getattr(args,kind),args.signals,
+        "variants":{kind:audit_variant(full,args.canonical,getattr(args,kind),args.signals,
             datetime.fromisoformat(boundary+"T00:00:00+00:00"),
             datetime.fromisoformat(compare+"T00:00:00+00:00"),kind)
             for kind,boundary,compare in days}

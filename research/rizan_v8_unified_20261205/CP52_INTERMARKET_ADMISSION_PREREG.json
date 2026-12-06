@@ -1,0 +1,8 @@
+{
+  "control": "CP49 rank-xau-downside-guard",
+  "arm": "rank-xau-intermarket",
+  "hypothesis": "The unconditional sparse-regime pooled prior in CP46 admitted more native XAU ideas and weakened the normal paired result. Test a more specific intermarket confirmation before an otherwise discarded XAU opportunity can compete. Maintain CP49 downside cap, which separately improved stress survival.",
+  "single_change": "Use the already tested CP46 pool only for an otherwise ineligible sparse XAU family-side-regime bucket. Require the most recent completed EURUSD daily market-intelligence regime to have the same signed direction as the XAU idea. Opt-in fallback only. Already approved XAU trades and all SOURCE15 and BTC trades keep CP49 admission.",
+  "rationale": "EURUSD alignment is an observed cross-market USD-side proxy in these two quoted instruments. The input is derived from completed buckets with the original regime kernel. Ignore unconfirmed, unavailable and shock-labeled direction values. No economic news timestamp or exchange feed assumption.",
+  "evaluation": "Run both native cost arms and both canonical MC tests. Quantify intermarket confirmations, denials, and post-2018 compounded change. Keep portfolio priority, native custody, sizing, risk, exit and pricing untouched from CP49."
+}

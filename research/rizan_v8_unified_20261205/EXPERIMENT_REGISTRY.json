@@ -803,6 +803,17 @@
       "raw_receipt_sha256": "dde93489f20f6ffc88709f44d24df18748afc5800880e6f0282ab2d7a18cae67",
       "runtime_sha256": "bff8694de823796d041d48eecc8123bab5c6175518109aef8b19b8bc3cac3269",
       "profile_sha256": "73d726cce29761bf6b069a4ce0028bf2505ebfa3bd515d95d7ef17f0def61050"
+    },
+    {
+      "arm": "rank-xau-downside-guard",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/wide-spread/rank-xau-downside-guard_B2.json",
+      "end_usd": 1673.1907950023328,
+      "wider_spread": true,
+      "raw_receipt_sha256": "3d43e50bc477a765ec6accb9f16c1e4f4af5449d43db26cfa920f77eab897e26",
+      "runtime_sha256": "2d7e97c1014117408e0c6e6d70877ecbbfe79e5c9033570917e68c7b1d0df626",
+      "profile_sha256": "1e1f8023966dcb729875fd0a627dd728d05cec6edcaf93fe5006913f2a654320"
     }
   ],
   "failed_attempts": [
@@ -832,12 +843,13 @@
   ],
   "current_batch": {
     "status": "NATIVE_EXECUTION",
-    "prereg": "CP51_DOWNSIDE_VALIDATION_PREREG.json",
-    "validation": [
-      "regenerated prefix",
-      "regenerated market shock",
-      "doubled quoted width",
-      "seeded paths"
+    "prereg": "CP52_INTERMARKET_ADMISSION_PREREG.json",
+    "arms": [
+      "rank-xau-intermarket"
+    ],
+    "costs": [
+      1,
+      2
     ]
   },
   "proxy_screens": [
@@ -871,10 +883,10 @@
   "edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json",
   "regenerated_source15_validation": "CP48_NATIVE_REGENERATED_CAUSAL_VALIDATION.json",
   "parallel_batches": {
-    "cp50": "TERMINAL_NO_PROMOTION",
-    "cp51": "NATIVE_EXECUTION"
+    "cp51": "WIDER_SPREAD_FAIL_CAUSAL_DIAGNOSTICS_PASS_INITIAL_PATHS_RUNNING"
   },
   "wider_spread_terminals": [
-    "CP47_WIDER_SPREAD_TERMINAL.json"
+    "CP47_WIDER_SPREAD_TERMINAL.json",
+    "CP51_WIDER_SPREAD_TERMINAL.json"
   ]
 }

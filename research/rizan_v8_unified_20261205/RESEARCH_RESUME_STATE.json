@@ -3,7 +3,7 @@
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint_commit": null,
-  "last_financial_checkpoint": "CP50_TERMINAL.json",
+  "last_financial_checkpoint": "CP51_WIDER_SPREAD_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -14,7 +14,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "CP51_DOWNSIDE_VALIDATION_PREREG.json",
+    "current_batch": "CP52_INTERMARKET_ADMISSION_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
     "last_batch_status": "NATIVE_EXECUTION"
@@ -62,7 +62,8 @@
       "CP45": "baa1d45b4f3f4b9aa454b842e4e69968cc6159ea79c6c899cc15c5ea68d538c8",
       "CP46": "8f9df8fb7c66ed21a4e4348d71e3770ec19ef944b7d5f06300593aa77f6f5dd3",
       "CP49": "2d7e97c1014117408e0c6e6d70877ecbbfe79e5c9033570917e68c7b1d0df626",
-      "CP50": "bff8694de823796d041d48eecc8123bab5c6175518109aef8b19b8bc3cac3269"
+      "CP50": "bff8694de823796d041d48eecc8123bab5c6175518109aef8b19b8bc3cac3269",
+      "CP52": "8edecbc665b1feb0aea02f02bd6d7c42d926fce4cab42404805958e96210ee22"
     }
   },
   "cache_manifest": {
@@ -108,7 +109,9 @@
       "CP38_NATIVE_CAUSAL_VALIDATION.json",
       "CP41_EDGE_RECOVERY_AUDIT.json",
       "CP48_NATIVE_REGENERATED_CAUSAL_VALIDATION.json",
-      "CP47_WIDER_SPREAD_TERMINAL.json"
+      "CP47_WIDER_SPREAD_TERMINAL.json",
+      "CP51_REGENERATED_CAUSAL_VALIDATION.json",
+      "CP51_WIDER_SPREAD_TERMINAL.json"
     ],
     "outstanding": [
       "Walk-forward and independent prospective data. Historical native prefix tests do not qualify as independent validation.",
@@ -119,5 +122,5 @@
     "cp51_model_path_plan": "CP51_DOWNSIDE_VALIDATION_PREREG.json",
     "cp49_matched_attribution": "CP49_MATCHED_PORTFOLIO_ATTRIBUTION.json"
   },
-  "previous_verified_remote_checkpoint": "2094edcd192b67eab9808b724bf92659d2e1c985"
+  "previous_verified_remote_checkpoint": "5669e112a254195446a8027e60f26396a87c1ad8"
 }

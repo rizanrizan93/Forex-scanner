@@ -1,6 +1,6 @@
 using cAlgo.API;
 
-enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence, GrowthStatic08, GrowthFast10, BtcRecoveredLow, XauMaturedEdge, CrossModuleRank, DrawdownHeadroom, RankWithHeadroom, R8CausalSweep, R8QualifiedRank, RankMinlotRecovery, RankDefensiveEdge, RankXauNativeRecovery, RankJointBudget, RankOccupancy, RankCp51Compound, RankOccupancyOnly, RankPooledRegime, RankXauDownsideGuard, RankV4Contract, RankV4ContractRisk }
+enum UnifiedArm { Off, Fixed, Adaptive, Persistent, Concurrent, Configuration, FixedRecovery, ConfigurationRecovery, ConfigurationMean, XauBasketFixed, XauBasketConcurrent, ThreeAssetBasket, FixedHeadroom, ThreeAssetHeadroom, ThreeAssetRegime, ThreeAssetSizing, ThreeAssetCompound, ThreeAssetEur, ThreeAssetPersistence, GrowthStatic08, GrowthFast10, BtcRecoveredLow, XauMaturedEdge, CrossModuleRank, DrawdownHeadroom, RankWithHeadroom, R8CausalSweep, R8QualifiedRank, RankMinlotRecovery, RankDefensiveEdge, RankXauNativeRecovery, RankJointBudget, RankOccupancy, RankCp51Compound, RankOccupancyOnly, RankPooledRegime, RankXauDownsideGuard, RankV4Contract, RankV4ContractRisk, RankXauIntermarket }
 
 readonly record struct ModuleKey(int Symbol, int Family);
 readonly record struct SeedGeometry(
@@ -121,7 +121,8 @@ sealed partial class SeedController
     bool UnifiedRecoveryExperiment => unifiedArm is UnifiedArm.RankMinlotRecovery or UnifiedArm.RankDefensiveEdge;
 
     public bool NativeXauRecoveryEnabled => unifiedArm == UnifiedArm.RankXauNativeRecovery;
-    public bool PooledRegimeEnabled => unifiedArm == UnifiedArm.RankPooledRegime;
+    public bool IntermarketXauEnabled => unifiedArm == UnifiedArm.RankXauIntermarket;
+    public bool PooledRegimeEnabled => unifiedArm is UnifiedArm.RankPooledRegime or UnifiedArm.RankXauIntermarket;
     bool RankOccupancyEnabled => unifiedArm is UnifiedArm.RankOccupancy or UnifiedArm.RankOccupancyOnly;
     bool InheritRankHeadroom => UnifiedRecoveryExperiment || NativeXauRecoveryEnabled || PooledRegimeEnabled ||
         unifiedArm is UnifiedArm.RankJointBudget or UnifiedArm.RankOccupancy or UnifiedArm.RankCp51Compound or UnifiedArm.RankOccupancyOnly or UnifiedArm.RankXauDownsideGuard or UnifiedArm.RankV4Contract or UnifiedArm.RankV4ContractRisk;
@@ -143,6 +144,7 @@ sealed partial class SeedController
     public bool EvidenceRankEnabled => InheritRankHeadroom || unifiedArm is UnifiedArm.CrossModuleRank or UnifiedArm.RankWithHeadroom or UnifiedArm.R8QualifiedRank;
     public void RecordXauEvidenceOverride(bool allow) =>
         Bump(allow ? "XauPairedEdgeRestored" : "XauPairedEdgeDeclined");
+    public void RecordXauIntermarketReject() => Bump("XauSparseRegimeIntermarketRejected");
     public void RecordXauPooledAdmission() => Bump("XauSparseRegimePooledAdmission");
     public void RecordXauRegimeReject() => Bump("XauMarketRegimeRejected");
     public Func<bool>? BtcBasketPending { get; set; }
@@ -203,6 +205,7 @@ sealed partial class SeedController
             "rank-xau-downside-guard" => UnifiedArm.RankXauDownsideGuard,
             "rank-v4-contract" => UnifiedArm.RankV4Contract,
             "rank-v4-contract-risk" => UnifiedArm.RankV4ContractRisk,
+            "rank-xau-intermarket" => UnifiedArm.RankXauIntermarket,
             "fixed-headroom" => UnifiedArm.FixedHeadroom,
             _ => throw new ArgumentException("UNKNOWN_UNIFIED_RESEARCH_ARM")
         };

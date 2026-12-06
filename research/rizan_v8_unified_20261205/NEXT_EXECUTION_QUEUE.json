@@ -2,15 +2,15 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "CP51 validate CP49 under regenerated pipeline and wider costs",
+      "candidate": "CP52 revive evidence-supported XAU with completed EURUSD direction",
       "status": "NATIVE_EXECUTION",
       "dependency": "Compare with existing CP38 receipts and use CP41 matched-event evidence."
     },
     {
       "order": 2,
       "candidate": "CP47 doubled modeled spreads and market-path ensemble",
-      "status": "QUALIFICATION_PENDING",
-      "dependency": "CP51 preregistered native paths require 200 per cost. Resume from audited exact seed indices."
+      "status": "WIDER_SPREAD_FAIL_PATH_INITIAL_BATCH",
+      "dependency": "Full planned conditional tail validation remains pending; preserve failed CP51 wider gate."
     },
     {
       "order": 3,
