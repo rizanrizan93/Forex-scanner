@@ -2,7 +2,7 @@
   "status": "INCOMPLETE",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
-  "last_financial_checkpoint": "V9_CP55_STRUCTURAL_TERMINALS.json",
+  "last_financial_checkpoint": "V9_CP57_10512_GEOMETRY_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -15,7 +15,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP57_10512_CAUSAL_GEOMETRY_PREREG.json",
+    "current_batch": "V9_CP58_NATIVE_XAU_ATTRIBUTION_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
     "last_batch_status": "NATIVE_EXECUTION"
@@ -138,7 +138,7 @@
       "scope": "Modeled intraminute paths. Wider quote gate already fails on CP49. Retain the partial path manifest and defer the thousands of seconds of extra compute until a growth candidate passes broader stress."
     }
   },
-  "previous_verified_remote_checkpoint": "3cdc1595864148046450700efd5373aa40088637",
+  "previous_verified_remote_checkpoint": "c033b1c132f39bc072226ed8aa022fc45f104f68",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -171,6 +171,7 @@
     "dotnet_sdk": "8.0.428",
     "canonical_cutoff": "2026-11-13T03:00:00Z",
     "financial_control": "CP49",
-    "previous_runtime_blocker": "RESOLVED"
+    "previous_runtime_blocker": "RESOLVED",
+    "native_attribution": "V9_NATIVE_MATCHED_ATTRIBUTION.json"
   }
 }

@@ -66,10 +66,7 @@ sealed class UnifiedXauEdge
         pooled != null && pooled.TryGetValue((contract.Family,contract.Side),out var entry)
           ? entry.RankAtRisk(risk) : (0, 0);
 
-    public bool Allows(Key contract, DateTime decision, bool fallback) =>
-        Allows(contract, decision, fallback, out _);
-
-    public bool Allows(Key contract, DateTime decision, bool fallback, out bool fromPool)
+    void SettleBefore(DateTime decision)
     {
         while (cursor < pairs.Length && pairs[cursor].Available < decision)
         {
@@ -85,6 +82,25 @@ sealed class UnifiedXauEdge
                 shared.Observe(item);
             }
         }
+    }
+
+    public bool Qualified(Key contract, DateTime decision, out bool fromPool)
+    {
+        SettleBefore(decision);
+        var (score, count) = RankAtRisk(contract, .02);
+        fromPool = count < 32;
+        if (fromPool)
+            (score, count) = RankPooledAtRisk(contract, .02);
+        fromPool = fromPool && count == 32;
+        return count == 32 && score > 0;
+    }
+
+    public bool Allows(Key contract, DateTime decision, bool fallback) =>
+        Allows(contract, decision, fallback, out _);
+
+    public bool Allows(Key contract, DateTime decision, bool fallback, out bool fromPool)
+    {
+        SettleBefore(decision);
         fromPool = false;
         history.TryGetValue(contract, out var exact);
         if (exact?.Allow is bool local)

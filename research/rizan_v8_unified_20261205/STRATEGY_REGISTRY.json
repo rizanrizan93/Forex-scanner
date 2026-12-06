@@ -411,5 +411,11 @@
     "manifest": "V9_CP57_10512_GEOMETRY_MANIFEST.json",
     "prereg": "V9_CP57_10512_CAUSAL_GEOMETRY_PREREG.json",
     "parent": "Maximum Growth 10512"
+  },
+  "v9_native_xau_attribution": {
+    "status": "NATIVE_EXECUTION",
+    "prereg": "V9_CP58_NATIVE_XAU_ATTRIBUTION_PREREG.json",
+    "controls": "CP49 shared portfolio authority and SOURCE15 evidence unchanged.",
+    "historical_xau_direction_status": "The exact archived observed flags were reproduced in pinned CP33B for 1,371 source events from lagged yields and scheduled news. The original availability estimate does not establish vintage data or the then-known events."
   }
 }

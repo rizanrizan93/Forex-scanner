@@ -123,3 +123,9 @@ V9 port uses an opt-in native recovery sizing path with the existing order autho
 For CP56, run `prepare_v9_cp17b.py --inputs ... --source15 ... --output ...` against verified canonical data. Validate the two hashes and 3,321 risk annotations in the committed manifest before invoking `v9-cp17b-donor` and `v9-cp17b-native` with `--cp17b-tape <generated output>`. The old handoff marker is not used.
 
 For CP57, run `prepare_v9_10512.py --inputs ... --source15 ... --output ...` and compare the committed manifest. The archive's verified restore code maps each expanded identifier to an economic family and original bracket variant. No stored admission code is imported. Use `v9-10512-causal --archived-geometry <generated output>` on both costs. Regenerated input prefixes of both donors were checked before native financial execution.
+
+## V9 CP58 native XAU attribution
+
+Run `v9-xau-off-control` and `v9-xau-qualified` at cost 1 and cost 2 with the same canonical inputs, SOURCE15 tapes, and common CP49 authority. Use the native self-test to check strict outcome maturity, sparse-regime pooling and reversal before the paired runs. The first arm is a factorial control. The second arm applies its paired evidence rule only to native XAU basket admission. SOURCE15 XAU and BTC remain in both.
+
+Run `audit_v9_growth.py --runs <run parent> --canonical-xau <verified canonical XAU CSV> --base-xau-tape <canonical run parent's fresh_xau_tape.json> --out <file>` against verified JSON summaries and the matching raw receipt archives. Add `--include-cp58` once both pairs are terminal. The CSV direction flags are read by this audit only. The historical macro recipe and availability limits are in `CP33B_XAU_MACRO_PROVENANCE_ACTUAL_20261203.json` at the pinned donor commit. Replay eligibility still excludes those flags.

@@ -36,7 +36,8 @@ sealed partial class Simulation
         if (seed.IntermarketXauEnabled)
             xauEurConfirmation = AdaptiveGrowthBrain.UnifiedMarketHistory(ed);
         if (seed.XauEdgeEnabled)
-            xauEdge = new(AdaptiveGrowthBrain.UnifiedXauEvidence(xd, xt, xauRegimes!), seed.PooledRegimeEnabled);
+            xauEdge = new(AdaptiveGrowthBrain.UnifiedXauEvidence(xd, xt, xauRegimes!),
+                seed.PooledRegimeEnabled || seed.QualifiedXauIntake);
     }
 
     bool OwnsXauBasketOrder(string symbol, string label)
@@ -65,7 +66,7 @@ sealed partial class Simulation
     UnifiedTradeIntent? ProposeUnifiedBasket(DateTime at, bool xauMarket)
     {
         var leg = unifiedXauLeg;
-        if (leg == null || !xauMarket || leg.Basket != null || leg.Acks.Count != 0 ||
+        if (seed.XauOffControl || leg == null || !xauMarket || leg.Basket != null || leg.Acks.Count != 0 ||
             (bool)leg.State.Quarantined || host.Positions.Any(p => p.SymbolName == leg.Symbol))
             return null;
         if (!xt.Signals.TryGetValue(at, out var point))
@@ -83,8 +84,10 @@ sealed partial class Simulation
             while (xauRegimeCursor < xauRegimes.Length && xauRegimes[xauRegimeCursor].Available <= decision)
                 currentXauRegime = xauRegimes[xauRegimeCursor++].Regime;
             bool followsTrend = currentXauRegime == signal.Side;
-            bool allowed = xauEdge?.Allows(new(signal.Origin, signal.Side, currentXauRegime),
-                decision, followsTrend, out fromPool) ?? followsTrend;
+            var key = new UnifiedXauEdge.Key(signal.Origin, signal.Side, currentXauRegime);
+            bool allowed = seed.QualifiedXauIntake
+                ? xauEdge!.Qualified(key, decision, out fromPool)
+                : xauEdge?.Allows(key, decision, followsTrend, out fromPool) ?? followsTrend;
             if (fromPool && xauEurConfirmation != null)
             {
                 while (xauEurCursor < xauEurConfirmation.Length &&
@@ -96,7 +99,7 @@ sealed partial class Simulation
                     return null;
                 }
             }
-            if (fromPool)
+            if (allowed && fromPool)
                 seed.RecordXauPooledAdmission();
             if (allowed != followsTrend)
                 seed.RecordXauEvidenceOverride(allowed);

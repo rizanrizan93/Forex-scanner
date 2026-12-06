@@ -2,24 +2,30 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "Exact original CP17B risk and causal recovered 10512 economic geometry",
+      "candidate": "Native XAU portfolio contribution and evidence-qualified participation",
       "status": "NATIVE_EXECUTION",
-      "dependency": "Compare with existing CP38 receipts and use CP41 matched-event evidence."
+      "dependency": "V9_CP58_NATIVE_XAU_ATTRIBUTION_PREREG.json"
     },
     {
       "order": 2,
+      "candidate": "Recover the archived XAU direction filter with point-in-time observations and known scheduled news",
+      "status": "BLOCKED_ON_VINTAGE_INPUTS",
+      "dependency": "CP33B provenance report reproduces flags from revised lagged histories. Timestamped as-of yield vintages and calendar publication/revision records are needed for prospective admission."
+    },
+    {
+      "order": 3,
       "candidate": "CP47 doubled modeled spreads and market-path ensemble",
       "status": "PARTIAL_SEEDED_PATHS_AND_WIDER_STRESS_FAIL",
       "dependency": "Retain four CP51 paths and prioritize a candidate that clears all quote stress gates before completing preregistered 200 seed pairs."
     },
     {
-      "order": 3,
+      "order": 4,
       "candidate": "Independent prospective and demonstrated broker capacity",
       "status": "BLOCKED_ON_INPUTS_AND_CANDIDATE",
       "dependency": "An independent market holdout and verified FP Markets execution and capacity records."
     },
     {
-      "order": 4,
+      "order": 5,
       "candidate": "CP48 regenerated SOURCE15 native prefix and future perturbation",
       "status": "PASS_MODELED_CAUSAL_DIAGNOSTIC",
       "dependency": "CP48 receipt verifies regenerated raw signals and native financial prefixes."
@@ -37,6 +43,9 @@
     "Adding R8 unchanged or adding only its positive paired-evidence gate. CP39 and CP40 both exhibit positive direct attribution and paired wallet regression.",
     "CP45 fixed occupancy formula and original CP51 cap activation under unchanged CP38",
     "CP46 sparse regime pool with unchanged evidence rule",
-    "CP50 transplant of overlapping V4 seed contracts alone or with original nominal risk indices."
+    "CP50 transplant of overlapping V4 seed contracts alone or with original nominal risk indices.",
+    "V9 CP55 stack removal or expanded internal headroom with unchanged alpha",
+    "V9 CP56 exact CP17B sizing transplant or indiscriminately widening native XAU intake in the V8 wallet",
+    "V9 CP57 recovered 10512 archived variant selection without a new source-alpha hypothesis"
   ]
 }

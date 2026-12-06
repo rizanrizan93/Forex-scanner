@@ -63,6 +63,14 @@ static class UnifiedReplaySelfTest
         Check(!xauEdge.Allows(xauContract with { Regime = 3 }, after32, false),
             "XAU regime evidence stays isolated");
         Check(!xauEdge.Allows(xauContract, at.AddHours(65), true), "XAU stress evidence reverses allocation");
+        var xauQualification = new UnifiedXauEdge(matured, poolByFamily: true);
+        var sparseRegime = xauContract with { Regime = 3 };
+        Check(!xauQualification.Qualified(sparseRegime, at.AddHours(32), out _),
+            "XAU qualification excludes evidence closed exactly at decision time");
+        Check(xauQualification.Qualified(sparseRegime, after32, out bool pooled) && pooled,
+            "XAU qualification can borrow mature evidence from the same family and side");
+        Check(!xauQualification.Qualified(xauContract, at.AddHours(65), out pooled) && !pooled,
+            "XAU qualification uses mature local evidence and reverses when paired edge turns negative");
         var priority = prefix.RankAtRisk(xauContract, .02);
         Check(priority.Count == 32 && priority.Score > 0 &&
             SeedController.Rank(new[] { ranked[0] with { GrowthScore = priority.Score },
@@ -95,7 +103,7 @@ static class UnifiedReplaySelfTest
             "structural allocator cannot override latched halt");
         Check(!RecoveryFits(3, .50, .55, reserved with { Equity = 474 }, dd48 with { Drawdown = .49 }),
             "structural safety floor survives projected adverse execution");
-        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=27");
+        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=30");
     }
 
     static void Check(bool condition, string name)
