@@ -1,0 +1,10 @@
+{
+ "status": "PREREGISTERED_BEFORE_REPLAY",
+ "control": "CP59 v9-v4-swing-calendar-free, with CP49 as secondary frozen comparison",
+ "hypothesis": "The archived SMC250/R12 wallet's billion-dollar result is dominated by native growth baskets after modest start-up equity. Transplant its original native risk and batch sizing inputs and its settlement-based loss throttle into the calendar-free shared wallet to test the active compounding mechanism.",
+ "source_commit": "c2471333ded56e00007ae3ac83624a82cb77afe8",
+ "historical_archive_sha256": "d32217e1b61e26760ade79c69655bc22a359ca8cb383e078d2b21df0e84fb270",
+ "profile": "Copy original R12 GrowthRisk, XauRisk, EurRisk, BtcBatchOrders, BtcBatchRisk, and EarlyRiskMask/Look/Threshold/Factor. Use a finite maximum sentinel to keep the settlement throttle available at all tested balances. The old $250 handoff, equity-dependent eligibility masks, revised macro flags, original margin overshoot, and any zero-cost replay are excluded.",
+ "risk": "Retain common CP49 shared authority, selector and broker limits; only smaller or equal native recipe exposure and causal realized settlement feedback. EUR remains SOURCE15. No capital reset or strategy switch.",
+ "evaluation": "Execute both native costs and record annual balances, both Monte Carlo methods, margin, floating drawdown, frequency, provenance and ledger. Verify the archived P&L attribution and keep its historical qualification separate."
+}
