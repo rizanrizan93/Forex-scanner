@@ -521,5 +521,10 @@
       "full"
     ],
     "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
+  },
+  "cp77_cp17b_paired_loss": {
+    "prereg": "V9_CP77_CP17B_PAIRED_LOSS_PREREG.json",
+    "terminal": "V9_CP77_CP17B_PAIRED_LOSS_TERMINAL.json",
+    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
   }
 }

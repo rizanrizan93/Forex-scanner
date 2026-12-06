@@ -172,6 +172,11 @@
       "terminal": "V9_CP76_CP17B_NATIVE_BUDGET_TERMINAL.json",
       "promotion": false,
       "historical_cp17b_receipts_reproduced_byte_exact": true
+    },
+    "cp77_paired_loss": {
+      "prereg": "V9_CP77_CP17B_PAIRED_LOSS_PREREG.json",
+      "terminal": "V9_CP77_CP17B_PAIRED_LOSS_TERMINAL.json",
+      "promotion": false
     }
   },
   "native_development_references": {

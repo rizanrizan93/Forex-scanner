@@ -1,0 +1,379 @@
+{
+  "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+  "prereg": "V9_CP77_CP17B_PAIRED_LOSS_PREREG.json",
+  "exposure_scope": "Native broker volume units grouped by symbol, covering orders closed from 2019 to cutoff. Virtual child multiplicity is not counted as executed order count.",
+  "rows": [
+    {
+      "arm": "v9-cp17b-xau-paired-loss",
+      "cost": 1,
+      "ending_balance": 40890.85341862036,
+      "floating_dd_pct": 44.97590504341214,
+      "margin_max_pct": 37.11545307760307,
+      "pf": 1.1816947084125209,
+      "baskets": 2626,
+      "avg_baskets_per_calendar_month": 14.670391061452515,
+      "sampled_equity_worst_p95": 63.194042638505785,
+      "daily_regime_worst_p95": 63.02804871602723,
+      "raw_receipt_sha256": "4797a7ea011fa511e1f43be2a889d6a01edb0cf955be10cf90d120bd1cb8aa56",
+      "runtime_sha256": "fb50409d3a78b9711910885a472460575df4b258af810e7e96d6976b3e5f11a3",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec",
+      "cash_reconciliation_residual_usd": -1.5497789718210697e-09,
+      "receipt": "receipts/v9-cp17b-xau-paired-loss_B1.json",
+      "annual_balance": {
+        "2012": 660.0104999999933,
+        "2013": 3436.785105262794,
+        "2014": 6549.027789472375,
+        "2015": 29610.51778946997,
+        "2016": 46183.05742103874,
+        "2017": 41829.10644735395,
+        "2018": 41037.2898420909,
+        "2019": 40937.93048217164,
+        "2020": 40901.52773554416,
+        "2021": 40899.36873554417,
+        "2022": 40899.681918620336,
+        "2023": 40899.089418620344,
+        "2024": 40892.19941862035,
+        "2025": 40892.19941862035,
+        "2026": 40890.85341862036
+      },
+      "end_2018": 41037.2898420909,
+      "early": {
+        "start_usd": 100,
+        "end_usd": 41037.2898420909,
+        "growth_multiple": 410.372898420909,
+        "baskets": 2169,
+        "sleeves": {
+          "EURUSD/SEED": {
+            "baskets": 1161,
+            "net_usd": 36589.70549997345,
+            "pf": 1.3184248806791703,
+            "profit_pct_of_window_opening_balance": 36589.70549997345,
+            "accepted_children": 1161
+          },
+          "XAUUSD/GUARD47": {
+            "baskets": 77,
+            "net_usd": -3792.1981578933214,
+            "pf": 0.7755667635969875,
+            "profit_pct_of_window_opening_balance": -3792.1981578933214,
+            "accepted_children": 10286
+          },
+          "XAUUSD/SEED": {
+            "baskets": 931,
+            "net_usd": 8139.782500010605,
+            "pf": 1.0886071108683197,
+            "profit_pct_of_window_opening_balance": 8139.782500010606,
+            "accepted_children": 931
+          }
+        }
+      },
+      "late": {
+        "start_usd": 41037.2898420909,
+        "end_usd": 40890.85341862036,
+        "growth_multiple": 0.9964316253818414,
+        "baskets": 457,
+        "sleeves": {
+          "BTCUSD/BTC_H4_BREAK40_ALL": {
+            "baskets": 7,
+            "net_usd": 11.887825658483333,
+            "pf": 4.820142080262573,
+            "profit_pct_of_window_opening_balance": 0.02896834977218767,
+            "accepted_children": 7
+          },
+          "BTCUSD/BTC_H4_BULL_COMPRESS32": {
+            "baskets": 5,
+            "net_usd": 5.154879149038699,
+            "pf": 1.7949457472626924,
+            "profit_pct_of_window_opening_balance": 0.012561451228564006,
+            "accepted_children": 5
+          },
+          "BTCUSD/INCUMBENT": {
+            "baskets": 14,
+            "net_usd": 83.21241382591585,
+            "pf": 15.808601565156371,
+            "profit_pct_of_window_opening_balance": 0.20277268344501398,
+            "accepted_children": 14
+          },
+          "EURUSD/SEED": {
+            "baskets": 358,
+            "net_usd": -21.98450000013311,
+            "pf": 0.9391833200545329,
+            "profit_pct_of_window_opening_balance": -0.05357200751981475,
+            "accepted_children": 358
+          },
+          "XAUUSD/GUARD47": {
+            "baskets": 20,
+            "net_usd": -205.84189210523846,
+            "pf": 0.4708456450751405,
+            "profit_pct_of_window_opening_balance": -0.5015971885504771,
+            "accepted_children": 211
+          },
+          "XAUUSD/SEED": {
+            "baskets": 53,
+            "net_usd": -18.865149999988635,
+            "pf": 0.7204071515326147,
+            "profit_pct_of_window_opening_balance": -0.045970750194714693,
+            "accepted_children": 53
+          }
+        }
+      },
+      "peak_equity": 74314.44978946379,
+      "last_exit": "2026-07-22T07:30:34Z",
+      "headroom_to_45_pct_at_end_usd": 17.906034415274917,
+      "late_observed_equity_days": 1581,
+      "late_days_closed_at_dd_40_pct_or_more": 1581,
+      "max_positions": 48,
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 1855,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 4,
+        "RISK_OR_MARGIN_BUDGET": 23,
+        "POST_FILL_STRESS": 5,
+        "GROWTH_ENVELOPE_CHANGED": 13,
+        "UNIFIED_FREEZE_HEADROOM": 1773
+      },
+      "budget_calls": 0,
+      "downside_reductions": 2637,
+      "gates": {
+        "floating_dd": true,
+        "margin": true,
+        "sampled_mc": false,
+        "regime_mc": false,
+        "frequency": false
+      },
+      "veto_checks": 3551,
+      "vetoes": 493,
+      "vs_donor_control_pct": -15.911986361464036,
+      "late_native_filled_exposure": {
+        "historical_cp17b": {
+          "BTCUSD": {
+            "filled_orders": 206,
+            "total_volume_units": 1815.3700000000001,
+            "median_units_per_order": 2.495,
+            "max_units_per_order": 90
+          },
+          "EURUSD": {
+            "filled_orders": 2387,
+            "total_volume_units": 1998175000.0,
+            "median_units_per_order": 337000,
+            "max_units_per_order": 1800000
+          },
+          "XAUUSD": {
+            "filled_orders": 2375,
+            "total_volume_units": 807371.0,
+            "median_units_per_order": 38,
+            "max_units_per_order": 1800
+          }
+        },
+        "unified_donor_control": {
+          "BTCUSD": {
+            "filled_orders": 25,
+            "total_volume_units": 0.5599999999999999,
+            "median_units_per_order": 0.01,
+            "max_units_per_order": 0.12
+          },
+          "XAUUSD": {
+            "filled_orders": 192,
+            "total_volume_units": 218.0,
+            "median_units_per_order": 1.0,
+            "max_units_per_order": 3
+          }
+        },
+        "unified_cp77": {
+          "BTCUSD": {
+            "filled_orders": 26,
+            "total_volume_units": 0.57,
+            "median_units_per_order": 0.01,
+            "max_units_per_order": 0.13
+          },
+          "XAUUSD": {
+            "filled_orders": 183,
+            "total_volume_units": 211.0,
+            "median_units_per_order": 1,
+            "max_units_per_order": 3
+          }
+        }
+      }
+    },
+    {
+      "arm": "v9-cp17b-xau-paired-loss",
+      "cost": 2,
+      "ending_balance": 8520.549177739498,
+      "floating_dd_pct": 44.856767711179195,
+      "margin_max_pct": 30.822994752677783,
+      "pf": 1.1897230056139962,
+      "baskets": 1908,
+      "avg_baskets_per_calendar_month": 10.659217877094973,
+      "sampled_equity_worst_p95": 61.66126201747895,
+      "daily_regime_worst_p95": 61.920429611178974,
+      "raw_receipt_sha256": "8f19f018553bc19587daca2decd3b15ec7ad256389deaccef3918aee33228b4e",
+      "runtime_sha256": "fb50409d3a78b9711910885a472460575df4b258af810e7e96d6976b3e5f11a3",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec",
+      "cash_reconciliation_residual_usd": -2.637534635141492e-10,
+      "receipt": "receipts/v9-cp17b-xau-paired-loss_B2.json",
+      "annual_balance": {
+        "2012": 584.4320000000912,
+        "2013": 2582.6095000008104,
+        "2014": 2490.395500001332,
+        "2015": 6540.1845000028925,
+        "2016": 9362.228289479266,
+        "2017": 8548.356157900525,
+        "2018": 8528.595078953174,
+        "2019": 8537.93733461064,
+        "2020": 8530.756051283111,
+        "2021": 8528.181051283118,
+        "2022": 8527.770177739483,
+        "2023": 8527.83067773949,
+        "2024": 8521.584677739496,
+        "2025": 8521.584677739496,
+        "2026": 8520.549177739498
+      },
+      "end_2018": 8528.595078953174,
+      "early": {
+        "start_usd": 100,
+        "end_usd": 8528.595078953174,
+        "growth_multiple": 85.28595078953174,
+        "baskets": 1613,
+        "sleeves": {
+          "EURUSD/SEED": {
+            "baskets": 867,
+            "net_usd": 7017.68100000247,
+            "pf": 1.3138883807267425,
+            "profit_pct_of_window_opening_balance": 7017.68100000247,
+            "accepted_children": 867
+          },
+          "XAUUSD/GUARD47": {
+            "baskets": 73,
+            "net_usd": -993.7624210522422,
+            "pf": 0.705158527983097,
+            "profit_pct_of_window_opening_balance": -993.7624210522422,
+            "accepted_children": 1805
+          },
+          "XAUUSD/SEED": {
+            "baskets": 673,
+            "net_usd": 2404.676500002926,
+            "pf": 1.1301751868632381,
+            "profit_pct_of_window_opening_balance": 2404.676500002926,
+            "accepted_children": 673
+          }
+        }
+      },
+      "late": {
+        "start_usd": 8528.595078953174,
+        "end_usd": 8520.549177739498,
+        "growth_multiple": 0.9990565971136873,
+        "baskets": 295,
+        "sleeves": {
+          "BTCUSD/BTC_H4_BREAK40_ALL": {
+            "baskets": 5,
+            "net_usd": 7.903363742869712,
+            "pf": 3.620088702374427,
+            "profit_pct_of_window_opening_balance": 0.09266899963832959,
+            "accepted_children": 5
+          },
+          "BTCUSD/BTC_H4_BULL_COMPRESS32": {
+            "baskets": 5,
+            "net_usd": -1.2317009192673178,
+            "pf": 0.7451869637754454,
+            "profit_pct_of_window_opening_balance": -0.01444201428095588,
+            "accepted_children": 5
+          },
+          "BTCUSD/INCUMBENT": {
+            "baskets": 13,
+            "net_usd": 41.26643596243809,
+            "pf": 14.992127857944133,
+            "profit_pct_of_window_opening_balance": 0.4838597164059905,
+            "accepted_children": 13
+          },
+          "EURUSD/SEED": {
+            "baskets": 270,
+            "net_usd": -45.93699999996134,
+            "pf": 0.7167407644924216,
+            "profit_pct_of_window_opening_balance": -0.5386232969756583,
+            "accepted_children": 270
+          },
+          "XAUUSD/GUARD47": {
+            "baskets": 2,
+            "net_usd": -10.046999999999098,
+            "pf": 0.0,
+            "profit_pct_of_window_opening_balance": -0.11780369342182789,
+            "accepted_children": 4
+          }
+        }
+      },
+      "peak_equity": 15451.66800000382,
+      "last_exit": "2026-07-22T07:30:33Z",
+      "headroom_to_45_pct_at_end_usd": 22.131777737396988,
+      "late_observed_equity_days": 1572,
+      "late_days_closed_at_dd_40_pct_or_more": 1572,
+      "max_positions": 19,
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 2765,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 4,
+        "RISK_OR_MARGIN_BUDGET": 23,
+        "GROWTH_ENVELOPE_CHANGED": 4,
+        "UNIFIED_FREEZE_HEADROOM": 1874
+      },
+      "budget_calls": 0,
+      "downside_reductions": 1776,
+      "gates": {
+        "floating_dd": true,
+        "margin": true,
+        "sampled_mc": false,
+        "regime_mc": false,
+        "frequency": false
+      },
+      "veto_checks": 3611,
+      "vetoes": 503,
+      "vs_donor_control_pct": 2.1405642791050505,
+      "late_native_filled_exposure": {
+        "historical_cp17b": {
+          "BTCUSD": {
+            "filled_orders": 185,
+            "total_volume_units": 490.54,
+            "median_units_per_order": 1.18,
+            "max_units_per_order": 30.91
+          },
+          "EURUSD": {
+            "filled_orders": 1644,
+            "total_volume_units": 584408000.0,
+            "median_units_per_order": 23000.0,
+            "max_units_per_order": 1800000
+          },
+          "XAUUSD": {
+            "filled_orders": 2313,
+            "total_volume_units": 244815.0,
+            "median_units_per_order": 17,
+            "max_units_per_order": 1800
+          }
+        },
+        "unified_donor_control": {
+          "BTCUSD": {
+            "filled_orders": 21,
+            "total_volume_units": 0.24,
+            "median_units_per_order": 0.01,
+            "max_units_per_order": 0.02
+          },
+          "XAUUSD": {
+            "filled_orders": 4,
+            "total_volume_units": 4.0,
+            "median_units_per_order": 1.0,
+            "max_units_per_order": 1
+          }
+        },
+        "unified_cp77": {
+          "BTCUSD": {
+            "filled_orders": 23,
+            "total_volume_units": 0.26,
+            "median_units_per_order": 0.01,
+            "max_units_per_order": 0.02
+          },
+          "XAUUSD": {
+            "filled_orders": 4,
+            "total_volume_units": 4.0,
+            "median_units_per_order": 1.0,
+            "max_units_per_order": 1
+          }
+        }
+      }
+    }
+  ]
+}

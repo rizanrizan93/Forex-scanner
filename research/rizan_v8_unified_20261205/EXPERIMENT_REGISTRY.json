@@ -1452,6 +1452,28 @@
       "raw_receipt_sha256": "4a2cb8ede97064d35f378a1247f7ee20d4fb12d7ad8bfa3d656256ed9404ca01",
       "runtime_sha256": "943e9efc2a745a4ee3023ce441bb470d3fd2ddc5b365628eff2606bc8c9e461d",
       "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-cp17b-xau-paired-loss",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-cp17b-xau-paired-loss_B1.json",
+      "end_usd": 40890.85341862036,
+      "wider_spread": false,
+      "raw_receipt_sha256": "4797a7ea011fa511e1f43be2a889d6a01edb0cf955be10cf90d120bd1cb8aa56",
+      "runtime_sha256": "fb50409d3a78b9711910885a472460575df4b258af810e7e96d6976b3e5f11a3",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-cp17b-xau-paired-loss",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-cp17b-xau-paired-loss_B2.json",
+      "end_usd": 8520.549177739498,
+      "wider_spread": false,
+      "raw_receipt_sha256": "8f19f018553bc19587daca2decd3b15ec7ad256389deaccef3918aee33228b4e",
+      "runtime_sha256": "fb50409d3a78b9711910885a472460575df4b258af810e7e96d6976b3e5f11a3",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
     }
   ],
   "failed_attempts": [

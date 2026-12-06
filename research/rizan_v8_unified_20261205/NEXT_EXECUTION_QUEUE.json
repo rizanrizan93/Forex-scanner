@@ -133,8 +133,14 @@
     {
       "order": 22,
       "candidate": "Reversible CP17B native XAU veto on matured paired losses",
-      "status": "PREREGISTERED",
-      "dependency": "V9_CP77_CP17B_PAIRED_LOSS_PREREG.json"
+      "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP77_CP17B_PAIRED_LOSS_TERMINAL.json"
+    },
+    {
+      "order": 23,
+      "candidate": "Recover original CP17B XAU admission using verified decision-time inputs",
+      "status": "READY_FOR_MATCHED_ORDER_ATTRIBUTION",
+      "dependency": "CP76 original and unified raw order ledgers plus CP68-CP70 vintage-input audit. Use exact entry-minute overlap and match modeled fill size separately. A financial challenger requires a preregistered point-in-time entry hypothesis."
     }
   ],
   "avoid_repeating": [
@@ -169,6 +175,7 @@
     "The same CP73 XAU balance-step expansion without changing source affordability under existing risk",
     "The same CP74 range reclaim grid on the unchanged cost model",
     "CP75 identical +1R stop tightening and half-budget extra queue on native incumbent XAU",
-    "Standalone CP17B native XAU/BTC budget restoration with unchanged unified entry and seed risk policy. Full adoption improved both terminal balances but stopped all late baskets and failed Monte Carlo."
+    "Standalone CP17B native XAU/BTC budget restoration with unchanged unified entry and seed risk policy. Full adoption improved both terminal balances but stopped all late baskets and failed Monte Carlo.",
+    "CP77 same family-side 32-outcome paired-loss veto with unchanged bootstrap or sizing. It activates but does not improve both paired wallets."
   ]
 }
