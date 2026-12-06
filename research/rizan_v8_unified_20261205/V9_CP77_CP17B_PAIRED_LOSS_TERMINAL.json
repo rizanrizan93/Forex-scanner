@@ -2,6 +2,7 @@
   "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
   "prereg": "V9_CP77_CP17B_PAIRED_LOSS_PREREG.json",
   "exposure_scope": "Native broker volume units grouped by symbol, covering orders closed from 2019 to cutoff. Virtual child multiplicity is not counted as executed order count.",
+  "matched_signal_scope": "Unique filled native XAU baskets keyed by original signal ticks from the owned order label and side, from 2019 to cutoff. Descriptive fill overlap does not isolate admission from available risk budget.",
   "rows": [
     {
       "arm": "v9-cp17b-xau-paired-loss",
@@ -191,6 +192,13 @@
             "max_units_per_order": 3
           }
         }
+      },
+      "late_native_xau_matched_filled_signal": {
+        "historical_cp17b": 688,
+        "unified_donor_control": 23,
+        "unified_cp77": 20,
+        "historical_and_control": 6,
+        "historical_and_cp77": 5
       }
     },
     {
@@ -373,6 +381,13 @@
             "max_units_per_order": 1
           }
         }
+      },
+      "late_native_xau_matched_filled_signal": {
+        "historical_cp17b": 685,
+        "unified_donor_control": 3,
+        "unified_cp77": 2,
+        "historical_and_control": 0,
+        "historical_and_cp77": 0
       }
     }
   ]

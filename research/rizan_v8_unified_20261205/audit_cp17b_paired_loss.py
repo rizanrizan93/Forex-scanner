@@ -1,6 +1,8 @@
 """Verify the CP77 replay pair and attribute actual native growth order sizes."""
 import argparse
 from collections import defaultdict
+from datetime import date
+import json
 from math import fsum
 from pathlib import Path
 from statistics import median
@@ -10,6 +12,7 @@ from run_replay import CANONICAL, digest
 from validate_native import load
 
 ARM = "v9-cp17b-xau-paired-loss"
+LATE_START_TICKS = (date(2019, 1, 1) - date(1, 1, 1)).days * 864_000_000_000
 
 
 def late_order_sizes(native):
@@ -23,7 +26,14 @@ def late_order_sizes(native):
 
 
 def report(runs, legacy, controls, receipts, runtime):
-    import json
+    def xau_signals(native):
+        signals = set()
+        for order in native["OrderLedger"]:
+            if order["SymbolName"] == "XAUUSD" and order["Label"].startswith("RZXRC1|"):
+                ticks = int(order["Label"].split("|")[1])
+                if ticks >= LATE_START_TICKS:
+                    signals.add((ticks, order["Side"]))
+        return signals
 
     rows = []
     archived = read(HERE / "V9_CP76_CP17B_NATIVE_BUDGET_TERMINAL.json")["historical_legacy"]
@@ -44,6 +54,7 @@ def report(runs, legacy, controls, receipts, runtime):
             raise ValueError(f"Invalid CP77 replay provenance for cost={cost}")
         counters = record["unified"]["Counters"]
         entry = row(native, record)
+        historical_signals, prior_signals, candidate_signals = map(xau_signals, (old, prior, native))
         entry.update(
             veto_checks=counters.get("Cp17bXauPairedLossClear", 0) + counters.get("Cp17bXauPairedLossBlocked", 0),
             vetoes=counters.get("Cp17bXauPairedLossBlocked", 0),
@@ -51,6 +62,12 @@ def report(runs, legacy, controls, receipts, runtime):
             late_native_filled_exposure={
                 "historical_cp17b": late_order_sizes(old), "unified_donor_control": late_order_sizes(prior),
                 "unified_cp77": late_order_sizes(native)},
+            late_native_xau_matched_filled_signal={
+                "historical_cp17b": len(historical_signals), "unified_donor_control": len(prior_signals),
+                "unified_cp77": len(candidate_signals),
+                "historical_and_control": len(historical_signals & prior_signals),
+                "historical_and_cp77": len(historical_signals & candidate_signals),
+            },
         )
         rows.append(entry)
     eligible = all(r["vs_donor_control_pct"] > 0 and all(r["gates"].values()) for r in rows)
@@ -58,6 +75,7 @@ def report(runs, legacy, controls, receipts, runtime):
         "status": "PAIRED_ELIGIBLE_FOR_FOLLOW_UP" if eligible else "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
         "prereg": "V9_CP77_CP17B_PAIRED_LOSS_PREREG.json",
         "exposure_scope": "Native broker volume units grouped by symbol, covering orders closed from 2019 to cutoff. Virtual child multiplicity is not counted as executed order count.",
+        "matched_signal_scope": "Unique filled native XAU baskets keyed by original signal ticks from the owned order label and side, from 2019 to cutoff. Descriptive fill overlap does not isolate admission from available risk budget.",
         "rows": rows,
     }, indent=2, allow_nan=False) + "\n"
 
