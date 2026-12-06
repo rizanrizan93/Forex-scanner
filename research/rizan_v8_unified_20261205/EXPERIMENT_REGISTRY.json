@@ -1318,9 +1318,8 @@
     }
   ],
   "current_batch": {
-    "status": "CP69_TERMINAL_NO_NATIVE_PROMOTION",
-    "prereg": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_PREREG.json",
-    "terminal": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_TERMINAL.json"
+    "status": "BLOCKED_ON_COMPLETE_POINT_IN_TIME_CALENDAR",
+    "latest_receipt": "V9_CP70_XAU_NEWS_PREANNOUNCEMENT_AUDIT.json"
   },
   "proxy_screens": [
     {
@@ -1438,6 +1437,16 @@
       "status": "CAUSAL_SHADOW_TERMINAL_NO_NATIVE_PROMOTION",
       "prereg": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_PREREG.json",
       "terminal": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_TERMINAL.json"
+    },
+    "xau_bls_announcement_evidence": {
+      "status": "PARTIAL_SOURCE_AUDIT",
+      "index": "V9_CP70_XAU_NEWS_ARCHIVE_SCOPE.json",
+      "receipt": "V9_CP70_XAU_NEWS_PREANNOUNCEMENT_AUDIT.json",
+      "counts": {
+        "DATED_PREANNOUNCEMENT_MATCH": 98,
+        "DATED_PREANNOUNCEMENT_DIFFERS": 3,
+        "AMBIGUOUS_OR_MISSING_NEXT_RELEASE": 4
+      }
     }
   }
 }

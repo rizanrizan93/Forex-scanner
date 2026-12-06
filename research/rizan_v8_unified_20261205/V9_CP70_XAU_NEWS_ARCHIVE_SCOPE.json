@@ -1,0 +1,739 @@
+{
+  "status": "HISTORICAL_SEARCH_INDEX_ONLY",
+  "scope": "Final archive schedule dates are leads for locating earlier announcements. No archive-derived decision mask or native replay.",
+  "raw_tape_sha256": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+  "vintage_context_sha256": "0f48b0a89bf513dfa474a5b5aaa081da9430ac669f3d4ce46e09ad6d57ed4ae0",
+  "original_opportunities": 2468,
+  "yield_eligible": 1452,
+  "final_archived_events": 776,
+  "events_with_eligible_windows": {
+    "JOLTS": 27,
+    "PPI": 22,
+    "NFP": 27,
+    "CPI": 20,
+    "ECI": 9
+  },
+  "possible_impacted_opportunities": 138,
+  "possible_impacted_2019_onward": 76,
+  "archive_pages": [
+    {
+      "url": "https://www.bls.gov/schedule/2012/home.htm",
+      "source_sha256": "a8caf0a81ffe0616c3694c807fc8d174f10fc6fc5dd4395c008bb141b2b3dbd3",
+      "rows": 52
+    },
+    {
+      "url": "https://www.bls.gov/schedule/2013/home.htm",
+      "source_sha256": "4bb2f4ed7a5a8de975d46d9a5a1b561707086e18ba45ae8620da74ee3abe05f3",
+      "rows": 52
+    },
+    {
+      "url": "https://www.bls.gov/schedule/2014/home.htm",
+      "source_sha256": "698624af0b27f10c9dbecbf24c1f02c1fb05e89feb359c93c155dbcba0c9af2c",
+      "rows": 52
+    },
+    {
+      "url": "https://www.bls.gov/schedule/2015/home.htm",
+      "source_sha256": "33d0ef6c5e66c425819ac53f3f0b1dcd080176956f7d1493ff4b879085105074",
+      "rows": 52
+    },
+    {
+      "url": "https://www.bls.gov/schedule/2016/home.htm",
+      "source_sha256": "d83dd05f2178a5591d97c96df035abfc48dfd74814e9286088b55b284aa2664c",
+      "rows": 52
+    },
+    {
+      "url": "https://www.bls.gov/schedule/2017/home.htm",
+      "source_sha256": "ae37665ad873ea7b60e8dfe81bed803eab4ac9ab8796450bf69a7490532b59c9",
+      "rows": 52
+    },
+    {
+      "url": "https://www.bls.gov/schedule/2018/home.htm",
+      "source_sha256": "81c313d8a323c1ade1de36861a5bfe8cea60069528507741af17982e024ab743",
+      "rows": 52
+    },
+    {
+      "url": "https://www.bls.gov/schedule/2019/home.htm",
+      "source_sha256": "777f0a2efc69bc9b054b6059379e47519bd603c904f029e5449f1f158d7b4fa0",
+      "rows": 52
+    },
+    {
+      "url": "https://www.bls.gov/schedule/2020/home.htm",
+      "source_sha256": "4f4b2382b807fb0f09d40f3b43f43061183d6d21397d4640aa51bbe8caaa3f00",
+      "rows": 52
+    },
+    {
+      "url": "https://www.bls.gov/schedule/2021/home.htm",
+      "source_sha256": "bc5a792dde213459fe87ca79328a2eedc2a10f1f31906677ffe62df90098c29e",
+      "rows": 52
+    },
+    {
+      "url": "https://www.bls.gov/schedule/2022/home.htm",
+      "source_sha256": "b925782c7504acec4735038ea7d07e7ed2b29294f0519d9c567b3d7dd91d02eb",
+      "rows": 52
+    },
+    {
+      "url": "https://www.bls.gov/schedule/2023/home.htm",
+      "source_sha256": "2d270d7a69254aa6884a48f3fc92d5da5c4ead0bc34899f50657194790c648aa",
+      "rows": 52
+    },
+    {
+      "url": "https://www.bls.gov/schedule/2024/home.htm",
+      "source_sha256": "12cc7630f721914af33fff1650f2d98bd4b2d8b0b4651c6068a20d99602ce869",
+      "rows": 52
+    },
+    {
+      "url": "https://www.bls.gov/schedule/2025/home.htm",
+      "source_sha256": "06d24544c67e6e244455e47995672022201f515e77cdc55b85fdb1e2ca395be1",
+      "rows": 47
+    },
+    {
+      "url": "https://www.bls.gov/schedule/2026/home.htm",
+      "source_sha256": "eb3610c58bbc1dedd252addf99f5d218c524be6330bc46daf6de72760640d19e",
+      "rows": 53
+    }
+  ],
+  "windows_requiring_publication_proof": [
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for November 2011",
+      "reported_event_utc": "2012-01-10T15:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for December 2011",
+      "reported_event_utc": "2012-01-18T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for January 2012",
+      "reported_event_utc": "2012-02-03T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for January 2012",
+      "reported_event_utc": "2012-02-17T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for April 2012",
+      "reported_event_utc": "2012-06-19T14:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for June 2012",
+      "reported_event_utc": "2012-07-06T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for July 2012",
+      "reported_event_utc": "2012-09-11T14:00:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for December 2012",
+      "reported_event_utc": "2013-01-04T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for December 2012",
+      "reported_event_utc": "2013-01-15T13:30:00+00:00",
+      "candidate_count": 3
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for April 2013",
+      "reported_event_utc": "2013-05-03T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for April 2013",
+      "reported_event_utc": "2013-05-15T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for April 2013",
+      "reported_event_utc": "2013-05-16T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for June 2013",
+      "reported_event_utc": "2013-07-16T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for August 2013",
+      "reported_event_utc": "2013-10-24T14:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for February 2014",
+      "reported_event_utc": "2014-04-08T14:00:00+00:00",
+      "candidate_count": 3
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for March 2014",
+      "reported_event_utc": "2014-04-11T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Third Quarter 2014",
+      "reported_event_utc": "2014-10-31T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for October 2014",
+      "reported_event_utc": "2014-11-18T13:30:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for October 2014",
+      "reported_event_utc": "2014-11-20T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for December 2014",
+      "reported_event_utc": "2015-01-09T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for November 2014",
+      "reported_event_utc": "2015-01-13T15:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for January 2015",
+      "reported_event_utc": "2015-02-06T13:30:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for December 2014",
+      "reported_event_utc": "2015-02-10T15:00:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for February 2015",
+      "reported_event_utc": "2015-03-06T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for March 2015",
+      "reported_event_utc": "2015-05-12T14:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for April 2015",
+      "reported_event_utc": "2015-05-14T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for May 2015",
+      "reported_event_utc": "2015-06-12T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for July 2015",
+      "reported_event_utc": "2015-08-19T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for August 2015",
+      "reported_event_utc": "2015-10-16T14:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for January 2016",
+      "reported_event_utc": "2016-02-19T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for First Quarter 2016",
+      "reported_event_utc": "2016-04-29T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for April 2016",
+      "reported_event_utc": "2016-05-06T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for March 2016",
+      "reported_event_utc": "2016-05-10T14:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for June 2016",
+      "reported_event_utc": "2016-08-10T14:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Third Quarter 2016",
+      "reported_event_utc": "2016-10-28T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for October 2016",
+      "reported_event_utc": "2016-11-04T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for October 2016",
+      "reported_event_utc": "2016-11-16T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for November 2016",
+      "reported_event_utc": "2016-12-02T13:30:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for December 2016",
+      "reported_event_utc": "2017-01-06T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for December 2016",
+      "reported_event_utc": "2017-01-13T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for March 2017",
+      "reported_event_utc": "2017-04-13T12:30:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for April 2017",
+      "reported_event_utc": "2017-06-06T14:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for July 2017",
+      "reported_event_utc": "2017-08-11T12:30:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for November 2017",
+      "reported_event_utc": "2017-12-13T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for February 2018",
+      "reported_event_utc": "2018-03-13T12:30:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for March 2018",
+      "reported_event_utc": "2018-05-08T14:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for June 2018",
+      "reported_event_utc": "2018-07-12T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for November 2018",
+      "reported_event_utc": "2018-12-07T13:30:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for November 2018",
+      "reported_event_utc": "2018-12-11T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for December 2018",
+      "reported_event_utc": "2019-01-11T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for January 2019",
+      "reported_event_utc": "2019-02-01T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for December 2018",
+      "reported_event_utc": "2019-02-12T15:00:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for January 2019",
+      "reported_event_utc": "2019-02-14T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for January 2019",
+      "reported_event_utc": "2019-03-15T14:00:00+00:00",
+      "candidate_count": 3
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for March 2019",
+      "reported_event_utc": "2019-04-05T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Second Quarter 2019",
+      "reported_event_utc": "2019-07-31T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for June 2019",
+      "reported_event_utc": "2019-08-06T14:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for November 2019",
+      "reported_event_utc": "2019-12-11T13:30:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for October 2019",
+      "reported_event_utc": "2019-12-17T15:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for November 2019",
+      "reported_event_utc": "2020-01-17T15:00:00+00:00",
+      "candidate_count": 3
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Fourth Quarter 2019",
+      "reported_event_utc": "2020-01-31T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for January 2020",
+      "reported_event_utc": "2020-02-19T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for August 2020",
+      "reported_event_utc": "2020-09-10T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for September 2020",
+      "reported_event_utc": "2020-10-13T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for October 2020",
+      "reported_event_utc": "2020-11-06T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for September 2020",
+      "reported_event_utc": "2020-11-10T15:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for November 2020",
+      "reported_event_utc": "2020-12-04T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for November 2020",
+      "reported_event_utc": "2020-12-11T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for December 2020",
+      "reported_event_utc": "2021-01-08T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for December 2020",
+      "reported_event_utc": "2021-02-09T15:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for February 2021",
+      "reported_event_utc": "2021-03-05T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for April 2021",
+      "reported_event_utc": "2021-05-07T12:30:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for April 2021",
+      "reported_event_utc": "2021-05-12T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for April 2021",
+      "reported_event_utc": "2021-06-08T14:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for May 2021",
+      "reported_event_utc": "2021-06-15T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for June 2021",
+      "reported_event_utc": "2021-07-02T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for July 2021",
+      "reported_event_utc": "2021-08-06T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for September 2021",
+      "reported_event_utc": "2021-10-14T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for November 2021",
+      "reported_event_utc": "2021-12-10T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for December 2021",
+      "reported_event_utc": "2022-01-07T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Fourth Quarter 2021",
+      "reported_event_utc": "2022-01-28T13:30:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for June 2022",
+      "reported_event_utc": "2022-08-02T14:00:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for November 2022",
+      "reported_event_utc": "2022-12-09T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for January 2023",
+      "reported_event_utc": "2023-03-08T15:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for August 2023",
+      "reported_event_utc": "2023-09-14T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for November 2023",
+      "reported_event_utc": "2024-01-03T15:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for December 2023",
+      "reported_event_utc": "2024-01-30T15:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Fourth Quarter 2023",
+      "reported_event_utc": "2024-01-31T13:30:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for January 2024",
+      "reported_event_utc": "2024-02-02T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for February 2024",
+      "reported_event_utc": "2024-03-08T13:30:00+00:00",
+      "candidate_count": 3
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for February 2024",
+      "reported_event_utc": "2024-04-02T14:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for March 2024",
+      "reported_event_utc": "2024-04-05T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Second Quarter 2024",
+      "reported_event_utc": "2024-07-31T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for July 2024",
+      "reported_event_utc": "2024-08-02T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for July 2024",
+      "reported_event_utc": "2024-08-14T12:30:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for August 2024",
+      "reported_event_utc": "2024-10-01T14:00:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for October 2024",
+      "reported_event_utc": "2024-11-14T13:30:00+00:00",
+      "candidate_count": 2
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for December 2024",
+      "reported_event_utc": "2025-01-15T13:30:00+00:00",
+      "candidate_count": 3
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for July 2025",
+      "reported_event_utc": "2025-08-12T12:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for August 2025",
+      "reported_event_utc": "2025-09-10T12:30:00+00:00",
+      "candidate_count": 3
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for November 2025",
+      "reported_event_utc": "2026-01-14T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Fourth Quarter 2025",
+      "reported_event_utc": "2026-02-10T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for January 2026",
+      "reported_event_utc": "2026-02-11T13:30:00+00:00",
+      "candidate_count": 3
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for January 2026",
+      "reported_event_utc": "2026-02-13T13:30:00+00:00",
+      "candidate_count": 1
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for September 2026",
+      "reported_event_utc": "2026-10-14T12:30:00+00:00",
+      "candidate_count": 1
+    }
+  ],
+  "fomc_revision_example": {
+    "meeting": "July 2012 FOMC",
+    "source_initial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20110325a.htm",
+    "initial_announcement_day": "2011-03-25",
+    "initial_local_meeting_last_day": "2012-07-31",
+    "source_initial_sha256": "562e9cc9377258238168909f3b03e83aedace4995ed2ed8c98df84a35620bbd1",
+    "source_revision": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20120516b.htm",
+    "revision_announcement_day": "2012-05-16",
+    "revised_local_meeting_last_day": "2012-08-01",
+    "source_revision_sha256": "3ea61c4d67a3406059e4b7c375b62c02b8f9b49cb669b36a97ab8e1271139e8e",
+    "coverage": "Published tentative meeting date revision. Complete timestamped statement schedule still pending."
+  }
+}

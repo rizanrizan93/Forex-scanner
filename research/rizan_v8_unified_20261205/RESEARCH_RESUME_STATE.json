@@ -15,10 +15,10 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_PREREG.json",
+    "current_batch": "V9_CP70_XAU_NEWS_PREANNOUNCEMENT_AUDIT.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
-    "last_batch_status": "CP69_CAUSAL_SHADOW_TERMINAL_NO_NATIVE_PROMOTION"
+    "last_batch_status": "PARTIAL_DATED_NEWS_EVIDENCE"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -188,9 +188,14 @@
       "input_audit": "V9_CP68_XAU_VINTAGE_TRANSFORM_CAUSAL.json",
       "terminal": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json",
       "required": "Verified news schedule and revision coverage for next ablation, independent prospective validation and actual broker capacity"
+    },
+    "cp70": {
+      "status": "PARTIAL_DATED_NEWS_EVIDENCE",
+      "required": "Complete as-of BLS release revision and cancellation timeline and FOMC times. Final annual calendars only scope the source search.",
+      "audit": "V9_CP70_XAU_NEWS_PREANNOUNCEMENT_AUDIT.json"
     }
   },
-  "previous_verified_remote_checkpoint": "f8a8669d7cd846f7d8b79fb2dc7b598d0a0e65c5",
+  "previous_verified_remote_checkpoint": "6f483b9c16129ad6acc4da71c0004e661acbf347",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -231,7 +236,9 @@
     "cp68_official_data": "V9_CP68_ALFRED_SOURCE_MANIFEST.json",
     "cp68_compiled_data": "V9_CP68_XAU_VINTAGE_CONTEXT_MANIFEST.json",
     "cp68_terminal": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json",
-    "cp69_terminal": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_TERMINAL.json"
+    "cp69_terminal": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_TERMINAL.json",
+    "cp70_news_search_index": "V9_CP70_XAU_NEWS_ARCHIVE_SCOPE.json",
+    "cp70_news_preannouncement_audit": "V9_CP70_XAU_NEWS_PREANNOUNCEMENT_AUDIT.json"
   },
   "target_status": "INCOMPLETE"
 }

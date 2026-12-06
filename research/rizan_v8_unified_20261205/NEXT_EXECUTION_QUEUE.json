@@ -10,9 +10,11 @@
       "order": 2,
       "candidate": "Archived XAU as-of announcement calendar alongside verified ALFRED yields",
       "status": "BLOCKED_ON_VERIFIED_POINT_IN_TIME_CALENDAR",
-      "dependency": "Yield data recovered and CP68 yield-only and CP69 timing cases are terminal. Require release schedules, revisions and cancellations that could be known at each decision. Do not substitute revised outcome dates or canonical buy_ok and sell_ok flags.",
+      "dependency": "Follow the CP70 predecessor publication audit. Resolve three divergent and four unresolved BLS cases with dated schedule editions. Include canceled original event windows absent from the final index and obtain FOMC statement release times and revisions. Verify full coverage before running CP68 news.",
       "prereg": "V9_CP68_XAU_VINTAGE_ADMISSION_PREREG.json",
-      "validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json"
+      "validation": "V9_CP68_XAU_VINTAGE_INPUT_VALIDATION.json",
+      "scope": "V9_CP70_XAU_NEWS_ARCHIVE_SCOPE.json",
+      "publication_audit": "V9_CP70_XAU_NEWS_PREANNOUNCEMENT_AUDIT.json"
     },
     {
       "candidate": "Original native R12 growth recipe and settled-basket guard",

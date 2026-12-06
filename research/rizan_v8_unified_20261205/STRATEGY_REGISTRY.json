@@ -480,7 +480,8 @@
     ],
     "scope": "Opt-in reversal of the secondary price veto for the source-verified incumbent only. Strict point-in-time release, same CP59/CP49 authority and other modules.",
     "terminal": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json",
-    "news_status": "BLOCKED_ON_VERIFIED_POINT_IN_TIME_CALENDAR"
+    "news_status": "BLOCKED_ON_VERIFIED_POINT_IN_TIME_CALENDAR",
+    "news_source_audit": "V9_CP70_XAU_NEWS_PREANNOUNCEMENT_AUDIT.json"
   },
   "v9_xau_original_yield_timing": {
     "status": "SHADOW_TERMINAL_NO_PROMOTION",

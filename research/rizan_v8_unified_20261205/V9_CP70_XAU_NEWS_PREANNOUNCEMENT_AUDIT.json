@@ -1,0 +1,1688 @@
+{
+  "status": "PARTIAL_DATED_ANNOUNCEMENT_SOURCE_AUDIT",
+  "scope_manifest_sha256": "ad1b90bb9bca04b3a821b300ad0995850727b06f3d5a057194fb2bd069d9a7d5",
+  "counts": {
+    "DATED_PREANNOUNCEMENT_MATCH": 98,
+    "DATED_PREANNOUNCEMENT_DIFFERS": 3,
+    "AMBIGUOUS_OR_MISSING_NEXT_RELEASE": 4
+  },
+  "events": [
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for November 2011",
+      "reported_event_utc": "2012-01-10T15:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_12132011.htm",
+        "sha256": "ae378018bd5265e250a91a52e1c447f25fc0e3575067b8375f9d41fd3a5fd791",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2011-12-13T15:00:00+00:00",
+        "conservative_available_utc": "2011-12-14T05:00:00+00:00",
+        "scheduled_utc": [
+          "2012-01-10T15:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for December 2011",
+      "reported_event_utc": "2012-01-18T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_12152011.htm",
+        "sha256": "b94f04ff9b07107dc168adc901b8ac32033b957fb89767bb51d43f2d84fb315e",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2011-12-15T13:30:00+00:00",
+        "conservative_available_utc": "2011-12-16T05:00:00+00:00",
+        "scheduled_utc": [
+          "2012-01-18T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for January 2012",
+      "reported_event_utc": "2012-02-03T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_01062012.htm",
+        "sha256": "6741dc13920ed9a5efd9a13dab58b3de1fbb0be56c216877ff9a3a46740bea33",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2012-01-06T13:30:00+00:00",
+        "conservative_available_utc": "2012-01-07T05:00:00+00:00",
+        "scheduled_utc": [
+          "2012-02-03T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for January 2012",
+      "reported_event_utc": "2012-02-17T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_01192012.htm",
+        "sha256": "e87b35c451311f9d133236c0527de9007562c57823638f000288a6bb428d69b0",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2012-01-19T13:30:00+00:00",
+        "conservative_available_utc": "2012-01-20T05:00:00+00:00",
+        "scheduled_utc": [
+          "2012-02-17T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for April 2012",
+      "reported_event_utc": "2012-06-19T14:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_05082012.htm",
+        "sha256": "b0eaf161b06e2338f24fea380ff66aa9f69ebf83bde6707edf6d9a80efc941be",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2012-05-08T14:00:00+00:00",
+        "conservative_available_utc": "2012-05-09T04:00:00+00:00",
+        "scheduled_utc": [
+          "2012-06-19T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for June 2012",
+      "reported_event_utc": "2012-07-06T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_06012012.htm",
+        "sha256": "2fef27684103efb2425a5857bd3eed88561ce8a441b5a7940723dd96fc1c6c7e",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2012-06-01T12:30:00+00:00",
+        "conservative_available_utc": "2012-06-02T04:00:00+00:00",
+        "scheduled_utc": [
+          "2012-07-06T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for July 2012",
+      "reported_event_utc": "2012-09-11T14:00:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_08072012.htm",
+        "sha256": "6b0111ba56f1064e3e17c1bd84ba935b9b13a4c089188a740b91283b40850132",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2012-08-07T14:00:00+00:00",
+        "conservative_available_utc": "2012-08-08T04:00:00+00:00",
+        "scheduled_utc": [
+          "2012-09-11T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for December 2012",
+      "reported_event_utc": "2013-01-04T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_12072012.htm",
+        "sha256": "6471bdc8f8f2504e44c7cfa9c9d2c92111a18d0da9eeb65b88bf0a848a0cbdc7",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2012-12-07T13:30:00+00:00",
+        "conservative_available_utc": "2012-12-08T05:00:00+00:00",
+        "scheduled_utc": [
+          "2013-01-04T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for December 2012",
+      "reported_event_utc": "2013-01-15T13:30:00+00:00",
+      "candidate_count": 3,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_12132012.htm",
+        "sha256": "547c5dd1e565e60f8183fa2707f008b76c6b4e4a7ab72dbe924bd0ea81b07025",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2012-12-13T13:30:00+00:00",
+        "conservative_available_utc": "2012-12-14T05:00:00+00:00",
+        "scheduled_utc": [
+          "2013-01-15T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for April 2013",
+      "reported_event_utc": "2013-05-03T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_04052013.htm",
+        "sha256": "91f65028090431caa088f03cbfac12163adfc2611f50a879711d27347ed36186",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2013-04-05T12:30:00+00:00",
+        "conservative_available_utc": "2013-04-06T04:00:00+00:00",
+        "scheduled_utc": [
+          "2013-05-03T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for April 2013",
+      "reported_event_utc": "2013-05-15T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_04122013.htm",
+        "sha256": "748a20ad05c5b38e038a4de2c100563641966009e18ff78213776ef9c0267aa1",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2013-04-12T12:30:00+00:00",
+        "conservative_available_utc": "2013-04-13T04:00:00+00:00",
+        "scheduled_utc": [
+          "2013-05-15T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for April 2013",
+      "reported_event_utc": "2013-05-16T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_04162013.htm",
+        "sha256": "eff0b1c52b698167fcf891fe6fda2fba1807a9f5963ebb4ff91f32b5b05fd6a6",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2013-04-16T12:30:00+00:00",
+        "conservative_available_utc": "2013-04-17T04:00:00+00:00",
+        "scheduled_utc": [
+          "2013-05-16T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for June 2013",
+      "reported_event_utc": "2013-07-16T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_06182013.htm",
+        "sha256": "cbd2aaf95d288d951b04c6abccce396200393e7b91fff13f374c237036510081",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2013-06-18T12:30:00+00:00",
+        "conservative_available_utc": "2013-06-19T04:00:00+00:00",
+        "scheduled_utc": [
+          "2013-07-16T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for August 2013",
+      "reported_event_utc": "2013-10-24T14:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_09102013.htm",
+        "sha256": "006138c12bc8882c16581164966ebc62b35dfebb2822e133f2cae2d3f031574a",
+        "status": "DATED_PREANNOUNCEMENT_DIFFERS",
+        "predecessor_release_utc": "2013-09-10T14:00:00+00:00",
+        "conservative_available_utc": "2013-09-11T04:00:00+00:00",
+        "scheduled_utc": [
+          "2013-10-08T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for February 2014",
+      "reported_event_utc": "2014-04-08T14:00:00+00:00",
+      "candidate_count": 3,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_03112014.htm",
+        "sha256": "9f4cb0f72f343280b517c53e020adf15f53e452eda3426a5df961ec17ad7597d",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2014-03-11T14:00:00+00:00",
+        "conservative_available_utc": "2014-03-12T04:00:00+00:00",
+        "scheduled_utc": [
+          "2014-04-08T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for March 2014",
+      "reported_event_utc": "2014-04-11T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_03142014.htm",
+        "sha256": "4ad62efa0f74603144bd6131497f46e1ef50b37066eca05e0d746548db09286b",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2014-03-14T12:30:00+00:00",
+        "conservative_available_utc": "2014-03-15T04:00:00+00:00",
+        "scheduled_utc": [
+          "2014-04-11T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Third Quarter 2014",
+      "reported_event_utc": "2014-10-31T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/eci_07312014.htm",
+        "sha256": "ba2cc16f6f446dcadbb9bdd9ea472f4f92139c182ace03c68dc07a5ebbdc775d",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2014-07-31T12:30:00+00:00",
+        "conservative_available_utc": "2014-08-01T04:00:00+00:00",
+        "scheduled_utc": [
+          "2014-10-31T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for October 2014",
+      "reported_event_utc": "2014-11-18T13:30:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_10152014.htm",
+        "sha256": "8c3337a81e35f9f116b389b207d9b38b3f1942b4e45595981e327ee20da1ce29",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2014-10-15T12:30:00+00:00",
+        "conservative_available_utc": "2014-10-16T04:00:00+00:00",
+        "scheduled_utc": [
+          "2014-11-18T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for October 2014",
+      "reported_event_utc": "2014-11-20T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_10222014.htm",
+        "sha256": "7be376332e19c27ddc750aec26236e8c8c9c1052d96bf2f03a6245298694e6f2",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2014-10-22T12:30:00+00:00",
+        "conservative_available_utc": "2014-10-23T04:00:00+00:00",
+        "scheduled_utc": [
+          "2014-11-20T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for December 2014",
+      "reported_event_utc": "2015-01-09T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_12052014.htm",
+        "sha256": "670fd24cf73967201bfefac8d5499f6f99ec67e0209dac49b71f77e68c6f0e43",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2014-12-05T13:30:00+00:00",
+        "conservative_available_utc": "2014-12-06T05:00:00+00:00",
+        "scheduled_utc": [
+          "2015-01-09T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for November 2014",
+      "reported_event_utc": "2015-01-13T15:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_12092014.htm",
+        "sha256": "cf29a6755dd39d6a16d746dbf53d6aa3903609e960c93d398603daf671d9310e",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2014-12-09T15:00:00+00:00",
+        "conservative_available_utc": "2014-12-10T05:00:00+00:00",
+        "scheduled_utc": [
+          "2015-01-13T15:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for January 2015",
+      "reported_event_utc": "2015-02-06T13:30:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_01092015.htm",
+        "sha256": "f2a3f96956c8eb28a6d878658d01789188f4192fd5e69c5a1565590c119caae9",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2015-01-09T13:30:00+00:00",
+        "conservative_available_utc": "2015-01-10T05:00:00+00:00",
+        "scheduled_utc": [
+          "2015-02-06T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for December 2014",
+      "reported_event_utc": "2015-02-10T15:00:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_01132015.htm",
+        "sha256": "676f08cd444364d9331b3f9151743902b45be2366711fff805439b8e361f609c",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2015-01-13T15:00:00+00:00",
+        "conservative_available_utc": "2015-01-14T05:00:00+00:00",
+        "scheduled_utc": [
+          "2015-02-10T15:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for February 2015",
+      "reported_event_utc": "2015-03-06T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_02062015.htm",
+        "sha256": "d0be2c039be253f24fafffd9d73b08ee05d5441c1aff1402257beb7929217167",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2015-02-06T13:30:00+00:00",
+        "conservative_available_utc": "2015-02-07T05:00:00+00:00",
+        "scheduled_utc": [
+          "2015-03-06T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for March 2015",
+      "reported_event_utc": "2015-05-12T14:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_04072015.htm",
+        "sha256": "9ae164f87adf748ab7d37001019f677b37bb0b70cb5cd06a4e2b39de45aa0488",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2015-04-07T14:00:00+00:00",
+        "conservative_available_utc": "2015-04-08T04:00:00+00:00",
+        "scheduled_utc": [
+          "2015-05-12T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for April 2015",
+      "reported_event_utc": "2015-05-14T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_04142015.htm",
+        "sha256": "156a38cc89e3d2e60da4575bda2245938dd185893df134db00cc00e212b93e8d",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2015-04-14T12:30:00+00:00",
+        "conservative_available_utc": "2015-04-15T04:00:00+00:00",
+        "scheduled_utc": [
+          "2015-05-14T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for May 2015",
+      "reported_event_utc": "2015-06-12T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_05142015.htm",
+        "sha256": "fbced0376140e3139b53f5a074c2d8d726e3f38467a9d2aea02c7ed75112b444",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2015-05-14T12:30:00+00:00",
+        "conservative_available_utc": "2015-05-15T04:00:00+00:00",
+        "scheduled_utc": [
+          "2015-06-12T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for July 2015",
+      "reported_event_utc": "2015-08-19T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_07172015.htm",
+        "sha256": "2f1bfdd911d786ee5caad8b315bf6598a9e33679d8d3e777a78931fb3a6a2498",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2015-07-17T12:30:00+00:00",
+        "conservative_available_utc": "2015-07-18T04:00:00+00:00",
+        "scheduled_utc": [
+          "2015-08-19T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for August 2015",
+      "reported_event_utc": "2015-10-16T14:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_09092015.htm",
+        "sha256": "8e320657f38ac1f0565ac3a3f73d874486e689bfa513cdddb0f3815df3d355ab",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2015-09-09T14:00:00+00:00",
+        "conservative_available_utc": "2015-09-10T04:00:00+00:00",
+        "scheduled_utc": [
+          "2015-10-16T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for January 2016",
+      "reported_event_utc": "2016-02-19T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_01202016.htm",
+        "sha256": "3aacb7fb001ca524ac974a65281a953c7264e320bb30825058aab61e3ce3a976",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2016-01-20T13:30:00+00:00",
+        "conservative_available_utc": "2016-01-21T05:00:00+00:00",
+        "scheduled_utc": [
+          "2016-02-19T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for First Quarter 2016",
+      "reported_event_utc": "2016-04-29T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/eci_01292016.htm",
+        "sha256": "01b73c733487a92b1038f7b034991c70ae3423a7ebb5610940e94ab918b03c4b",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2016-01-29T13:30:00+00:00",
+        "conservative_available_utc": "2016-01-30T05:00:00+00:00",
+        "scheduled_utc": [
+          "2016-04-29T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for April 2016",
+      "reported_event_utc": "2016-05-06T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_04012016.htm",
+        "sha256": "ae817f6d91c3e1b8351dc22900fb0e715a92481a281627da361f291fe14833a9",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2016-04-01T12:30:00+00:00",
+        "conservative_available_utc": "2016-04-02T04:00:00+00:00",
+        "scheduled_utc": [
+          "2016-05-06T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for March 2016",
+      "reported_event_utc": "2016-05-10T14:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_04052016.htm",
+        "sha256": "f7c4140d7abca749b32b1afc690fd791c25f18498cb18d43055d83f80ba71a92",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2016-04-05T14:00:00+00:00",
+        "conservative_available_utc": "2016-04-06T04:00:00+00:00",
+        "scheduled_utc": [
+          "2016-05-10T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for June 2016",
+      "reported_event_utc": "2016-08-10T14:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_07122016.htm",
+        "sha256": "4c6c22034fb8745c271309e4700815eaff9df69b989a66e9e3e91474aa386851",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2016-07-12T14:00:00+00:00",
+        "conservative_available_utc": "2016-07-13T04:00:00+00:00",
+        "scheduled_utc": [
+          "2016-08-10T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Third Quarter 2016",
+      "reported_event_utc": "2016-10-28T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/eci_07292016.htm",
+        "sha256": "b2bd10abf68b296450c26a4a99e3f955722bf4e9cf84682f94f6c4d9b53ad405",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2016-07-29T12:30:00+00:00",
+        "conservative_available_utc": "2016-07-30T04:00:00+00:00",
+        "scheduled_utc": [
+          "2016-10-28T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for October 2016",
+      "reported_event_utc": "2016-11-04T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_10072016.htm",
+        "sha256": "45de713b7e984956bc37fe12c92d6c55d551582c594d51da9867c3c1288b3ddd",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2016-10-07T12:30:00+00:00",
+        "conservative_available_utc": "2016-10-08T04:00:00+00:00",
+        "scheduled_utc": [
+          "2016-11-04T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for October 2016",
+      "reported_event_utc": "2016-11-16T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_10142016.htm",
+        "sha256": "10ce02a049c655ecfbbd08d47fe10fccec8c7e4ba872533081945fdef2e6ffb2",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2016-10-14T12:30:00+00:00",
+        "conservative_available_utc": "2016-10-15T04:00:00+00:00",
+        "scheduled_utc": [
+          "2016-11-16T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for November 2016",
+      "reported_event_utc": "2016-12-02T13:30:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_11042016.htm",
+        "sha256": "cbe3324eef7ee2ecc04b487cc9a49ea2ca05f0798ea58b3a1230062c56b2a16b",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2016-11-04T12:30:00+00:00",
+        "conservative_available_utc": "2016-11-05T04:00:00+00:00",
+        "scheduled_utc": [
+          "2016-12-02T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for December 2016",
+      "reported_event_utc": "2017-01-06T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_12022016.htm",
+        "sha256": "a631a9a061742d8252eb48cb75fe5b39c46d19078067a2dd6c666fffa323e870",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2016-12-02T13:30:00+00:00",
+        "conservative_available_utc": "2016-12-03T05:00:00+00:00",
+        "scheduled_utc": [
+          "2017-01-06T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for December 2016",
+      "reported_event_utc": "2017-01-13T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_12142016.htm",
+        "sha256": "f834d367a3ced80a27c4180345d5953da427f6aa763ce48153a975fa54bb3f3b",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2016-12-14T13:30:00+00:00",
+        "conservative_available_utc": "2016-12-15T05:00:00+00:00",
+        "scheduled_utc": [
+          "2017-01-13T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for March 2017",
+      "reported_event_utc": "2017-04-13T12:30:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_03142017.htm",
+        "sha256": "67b63ae5c11a1975cbb36382cb0c1ca3a7182538673aa72d8c05116231296301",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2017-03-14T12:30:00+00:00",
+        "conservative_available_utc": "2017-03-15T04:00:00+00:00",
+        "scheduled_utc": [
+          "2017-04-13T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for April 2017",
+      "reported_event_utc": "2017-06-06T14:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_05092017.htm",
+        "sha256": "4dc4c0ad3906135d2f2f2432c5fb93055098fc04c04e9418d88f368d4b41677a",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2017-05-09T14:00:00+00:00",
+        "conservative_available_utc": "2017-05-10T04:00:00+00:00",
+        "scheduled_utc": [
+          "2017-06-06T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for July 2017",
+      "reported_event_utc": "2017-08-11T12:30:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_07142017.htm",
+        "sha256": "ea1f8588cff02775b40b286234f00f3109d96260b5b7b562bc956d8bb72990e4",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2017-07-14T12:30:00+00:00",
+        "conservative_available_utc": "2017-07-15T04:00:00+00:00",
+        "scheduled_utc": [
+          "2017-08-11T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for November 2017",
+      "reported_event_utc": "2017-12-13T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_11152017.htm",
+        "sha256": "bd4a0ce0d4f1fc08386cd8d988b0bc5379281f6ffb97c9adb6c66e11339f32bc",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2017-11-15T13:30:00+00:00",
+        "conservative_available_utc": "2017-11-16T05:00:00+00:00",
+        "scheduled_utc": [
+          "2017-12-13T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for February 2018",
+      "reported_event_utc": "2018-03-13T12:30:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_02142018.htm",
+        "sha256": "4ba90302d1e3224eac31f83ae00db146dd7d986b619146130521cb638d707760",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2018-02-14T13:30:00+00:00",
+        "conservative_available_utc": "2018-02-15T05:00:00+00:00",
+        "scheduled_utc": [
+          "2018-03-13T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for March 2018",
+      "reported_event_utc": "2018-05-08T14:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_04132018.htm",
+        "sha256": "d6cb019ac08bf652c62ef7119d78bf945ce4564ddc507b4c6d6a54ae154b6972",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2018-04-13T14:00:00+00:00",
+        "conservative_available_utc": "2018-04-14T04:00:00+00:00",
+        "scheduled_utc": [
+          "2018-05-08T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for June 2018",
+      "reported_event_utc": "2018-07-12T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_06122018.htm",
+        "sha256": "5159913dff0172b304f82be2c76606def8cb095b7679f057855548985348b041",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2018-06-12T12:30:00+00:00",
+        "conservative_available_utc": "2018-06-13T04:00:00+00:00",
+        "scheduled_utc": [
+          "2018-07-12T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for November 2018",
+      "reported_event_utc": "2018-12-07T13:30:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_11022018.htm",
+        "sha256": "e2f1e9ee3f9e09448d416398a1c4a1f7d745866bc7797b70a82fb8f4d143c822",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2018-11-02T12:30:00+00:00",
+        "conservative_available_utc": "2018-11-03T04:00:00+00:00",
+        "scheduled_utc": [
+          "2018-12-07T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for November 2018",
+      "reported_event_utc": "2018-12-11T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_11092018.htm",
+        "sha256": "dc19492039612669e87d575b0b0016a58d589a62ab7f2bbb2a4a5d221a0684a5",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2018-11-09T13:30:00+00:00",
+        "conservative_available_utc": "2018-11-10T05:00:00+00:00",
+        "scheduled_utc": [
+          "2018-12-11T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for December 2018",
+      "reported_event_utc": "2019-01-11T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_12122018.htm",
+        "sha256": "60012292dd7b3077447fbad8c01b7d8c75e243782f936e1bc43d262c19d9a2c3",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2018-12-12T13:30:00+00:00",
+        "conservative_available_utc": "2018-12-13T05:00:00+00:00",
+        "scheduled_utc": [
+          "2019-01-11T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for January 2019",
+      "reported_event_utc": "2019-02-01T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_01042019.htm",
+        "sha256": "c8ff411a4bfc2977c73c248db145408dd1d6d507e9480baddce44d8ff63f26a5",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2019-01-04T13:30:00+00:00",
+        "conservative_available_utc": "2019-01-05T05:00:00+00:00",
+        "scheduled_utc": [
+          "2019-02-01T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for December 2018",
+      "reported_event_utc": "2019-02-12T15:00:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_01082019.htm",
+        "sha256": "4a92360abcde28514cd63a612c67c104d66f2d340ab178f1ffb23a4c8cfe7b7b",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2019-01-08T15:00:00+00:00",
+        "conservative_available_utc": "2019-01-09T05:00:00+00:00",
+        "scheduled_utc": [
+          "2019-02-12T15:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for January 2019",
+      "reported_event_utc": "2019-02-14T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_01152019.htm",
+        "sha256": "574f88807a911ea4b4164552decee3001cc0e9048782afb31358f49d1ada15e9",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2019-01-15T13:30:00+00:00",
+        "conservative_available_utc": "2019-01-16T05:00:00+00:00",
+        "scheduled_utc": [
+          "2019-02-14T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for January 2019",
+      "reported_event_utc": "2019-03-15T14:00:00+00:00",
+      "candidate_count": 3,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_02122019.htm",
+        "sha256": "5dace62b937a74c75b787976a2b18a6d69d5725dff4b733e320028d3a40699a2",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2019-02-12T15:00:00+00:00",
+        "conservative_available_utc": "2019-02-13T05:00:00+00:00",
+        "scheduled_utc": [
+          "2019-03-15T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for March 2019",
+      "reported_event_utc": "2019-04-05T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_03082019.htm",
+        "sha256": "24bc0c2554e25fa08b2751c969fe533705632209541bce0a553925815bc34d42",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2019-03-08T13:30:00+00:00",
+        "conservative_available_utc": "2019-03-09T05:00:00+00:00",
+        "scheduled_utc": [
+          "2019-04-05T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Second Quarter 2019",
+      "reported_event_utc": "2019-07-31T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/eci_04302019.htm",
+        "sha256": "29d21edbc2bee65da2f8f0da55d6e247bf367ecdb9187d9c75e6bbb0955e064a",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2019-04-30T12:30:00+00:00",
+        "conservative_available_utc": "2019-05-01T04:00:00+00:00",
+        "scheduled_utc": [
+          "2019-07-31T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for June 2019",
+      "reported_event_utc": "2019-08-06T14:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_07092019.htm",
+        "sha256": "52e3457f97b64409e415d647eb9fa8fe1651934d120d499dc995452d620d71a4",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2019-07-09T14:00:00+00:00",
+        "conservative_available_utc": "2019-07-10T04:00:00+00:00",
+        "scheduled_utc": [
+          "2019-08-06T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for November 2019",
+      "reported_event_utc": "2019-12-11T13:30:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_11132019.htm",
+        "sha256": "bee29a38a7f365532edfb8c269e3ff423080b38611851d1aebc1ebcf4fb8fcb0",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2019-11-13T13:30:00+00:00",
+        "conservative_available_utc": "2019-11-14T05:00:00+00:00",
+        "scheduled_utc": [
+          "2019-12-11T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for October 2019",
+      "reported_event_utc": "2019-12-17T15:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_11052019.htm",
+        "sha256": "265c6c6c831f4a45939e3455da1d43a456ca91ee101f722c3e2e0bfc0eea9f48",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2019-11-05T15:00:00+00:00",
+        "conservative_available_utc": "2019-11-06T05:00:00+00:00",
+        "scheduled_utc": [
+          "2019-12-17T15:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for November 2019",
+      "reported_event_utc": "2020-01-17T15:00:00+00:00",
+      "candidate_count": 3,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_12172019.htm",
+        "sha256": "e6755ab8e965b70bfd60ac4e0d72dc273200568aea1f857e67dfeca6007a7cec",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2019-12-17T15:00:00+00:00",
+        "conservative_available_utc": "2019-12-18T05:00:00+00:00",
+        "scheduled_utc": [
+          "2020-01-17T15:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Fourth Quarter 2019",
+      "reported_event_utc": "2020-01-31T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/eci_10312019.htm",
+        "sha256": "17f2153886d77904a38e49022ddfce6d6f8c42f1fa40ea1155542b37a0d481ed",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2019-10-31T12:30:00+00:00",
+        "conservative_available_utc": "2019-11-01T04:00:00+00:00",
+        "scheduled_utc": [
+          "2020-01-31T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for January 2020",
+      "reported_event_utc": "2020-02-19T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_01152020.htm",
+        "sha256": "0418e84b3c9f09e59f1e91c1bdc619a143e18d84c914cc90d0e782959e69c038",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2020-01-15T13:30:00+00:00",
+        "conservative_available_utc": "2020-01-16T05:00:00+00:00",
+        "scheduled_utc": [
+          "2020-02-19T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for August 2020",
+      "reported_event_utc": "2020-09-10T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_08112020.htm",
+        "sha256": "79ef8a820125d3955c5de5e9dac5514712428a6457664d2793a4e2ade27d9944",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2020-08-11T12:30:00+00:00",
+        "conservative_available_utc": "2020-08-12T04:00:00+00:00",
+        "scheduled_utc": [
+          "2020-09-10T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for September 2020",
+      "reported_event_utc": "2020-10-13T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_09112020.htm",
+        "sha256": "939b1c46f108938a601cb8ac6a3f9dc3e2c9212a49c6e9f92a6ea73dd63a427f",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2020-09-11T12:30:00+00:00",
+        "conservative_available_utc": "2020-09-12T04:00:00+00:00",
+        "scheduled_utc": [
+          "2020-10-13T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for October 2020",
+      "reported_event_utc": "2020-11-06T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_10022020.htm",
+        "sha256": "9d5525417141b3a3619c63699e37db51a2a7e8fff20838554e140f0bc27c1d61",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2020-10-02T12:30:00+00:00",
+        "conservative_available_utc": "2020-10-03T04:00:00+00:00",
+        "scheduled_utc": [
+          "2020-11-06T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for September 2020",
+      "reported_event_utc": "2020-11-10T15:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_10062020.htm",
+        "sha256": "36d3840d581dae5f0f1a912bf4fe5dc6decc1a1f44786d69f37e23f4710fd2a1",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2020-10-06T14:00:00+00:00",
+        "conservative_available_utc": "2020-10-07T04:00:00+00:00",
+        "scheduled_utc": [
+          "2020-11-10T15:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for November 2020",
+      "reported_event_utc": "2020-12-04T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_11062020.htm",
+        "sha256": "5c689af898594e5c6b8a38eb96d4ec80cc56f9b36b22d493fb2e7fc11604c7c8",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2020-11-06T13:30:00+00:00",
+        "conservative_available_utc": "2020-11-07T05:00:00+00:00",
+        "scheduled_utc": [
+          "2020-12-04T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for November 2020",
+      "reported_event_utc": "2020-12-11T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_11132020.htm",
+        "sha256": "386fff3bcb8abee95cf880bc5c58aa08e826e679b692b6dda7f3990bc968db11",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2020-11-13T13:30:00+00:00",
+        "conservative_available_utc": "2020-11-14T05:00:00+00:00",
+        "scheduled_utc": [
+          "2020-12-11T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for December 2020",
+      "reported_event_utc": "2021-01-08T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_12042020.htm",
+        "sha256": "1065a3e4f3342e06d9d14fa64bb4b9c69781335c3ae37797076aadcd5d75142b",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2020-12-04T13:30:00+00:00",
+        "conservative_available_utc": "2020-12-05T05:00:00+00:00",
+        "scheduled_utc": [
+          "2021-01-08T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for December 2020",
+      "reported_event_utc": "2021-02-09T15:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_01122021.htm",
+        "sha256": "2085aee9531cf9006b14aeda2036fb9e06b4a3ae3987009da471fbb0c3dfc018",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2021-01-12T15:00:00+00:00",
+        "conservative_available_utc": "2021-01-13T05:00:00+00:00",
+        "scheduled_utc": [
+          "2021-02-09T15:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for February 2021",
+      "reported_event_utc": "2021-03-05T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_02052021.htm",
+        "sha256": "c786730d66a045c1cf11cd2a04f540829dc9cd493197bd3b9b71f3a30ee2fd24",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2021-02-05T13:30:00+00:00",
+        "conservative_available_utc": "2021-02-06T05:00:00+00:00",
+        "scheduled_utc": [
+          "2021-03-05T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for April 2021",
+      "reported_event_utc": "2021-05-07T12:30:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_04022021.htm",
+        "sha256": "258d579ab8c80ff47a84632a217deff32bb42ab3cd7fddba755cdf2724caecb8",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2021-04-02T12:30:00+00:00",
+        "conservative_available_utc": "2021-04-03T04:00:00+00:00",
+        "scheduled_utc": [
+          "2021-05-07T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for April 2021",
+      "reported_event_utc": "2021-05-12T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_04132021.htm",
+        "sha256": "e872fc58057c81c1c21677c8675d726a013f18fec33febe9bea6aff6de1a6b8d",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2021-04-13T12:30:00+00:00",
+        "conservative_available_utc": "2021-04-14T04:00:00+00:00",
+        "scheduled_utc": [
+          "2021-05-12T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for April 2021",
+      "reported_event_utc": "2021-06-08T14:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_05112021.htm",
+        "sha256": "8343d16d3585d66806ab1589e2f8bebaab8da6ed3e4924515903dd9bdd784d6f",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2021-05-11T14:00:00+00:00",
+        "conservative_available_utc": "2021-05-12T04:00:00+00:00",
+        "scheduled_utc": [
+          "2021-06-08T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for May 2021",
+      "reported_event_utc": "2021-06-15T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_05132021.htm",
+        "sha256": "0b1826461c61caa566f09f0f7dc882a59d8b96863e4385f6ecb6c2740be2f41e",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2021-05-13T12:30:00+00:00",
+        "conservative_available_utc": "2021-05-14T04:00:00+00:00",
+        "scheduled_utc": [
+          "2021-06-15T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for June 2021",
+      "reported_event_utc": "2021-07-02T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_06042021.htm",
+        "sha256": "f8d2f9ab3abb4e6dea888656c1328ae7621c19cc9515db86c4385126c3b1d2ba",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2021-06-04T12:30:00+00:00",
+        "conservative_available_utc": "2021-06-05T04:00:00+00:00",
+        "scheduled_utc": [
+          "2021-07-02T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for July 2021",
+      "reported_event_utc": "2021-08-06T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_07022021.htm",
+        "sha256": "a543a4f0ae79d5ef5d60edd4095e764c503a892ec44c2e511b57ee15177f03b0",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2021-07-02T12:30:00+00:00",
+        "conservative_available_utc": "2021-07-03T04:00:00+00:00",
+        "scheduled_utc": [
+          "2021-08-06T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for September 2021",
+      "reported_event_utc": "2021-10-14T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_09102021.htm",
+        "sha256": "436cacd856684d9288546767c03c6dde11825d58ed63e70d71f383f36bd7f2a0",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2021-09-10T12:30:00+00:00",
+        "conservative_available_utc": "2021-09-11T04:00:00+00:00",
+        "scheduled_utc": [
+          "2021-10-14T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for November 2021",
+      "reported_event_utc": "2021-12-10T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_11102021.htm",
+        "sha256": "d29b0a14a9d8c329cc51a85b7338e0dd37bc953c545824d2906647121ecb07ce",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2021-11-10T13:30:00+00:00",
+        "conservative_available_utc": "2021-11-11T05:00:00+00:00",
+        "scheduled_utc": [
+          "2021-12-10T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for December 2021",
+      "reported_event_utc": "2022-01-07T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_12032021.htm",
+        "sha256": "004490e7f951a4207ce4fcc69cfdda2e82dc23132956163c76412eac6c16ec7c",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2021-12-03T13:30:00+00:00",
+        "conservative_available_utc": "2021-12-04T05:00:00+00:00",
+        "scheduled_utc": [
+          "2022-01-07T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Fourth Quarter 2021",
+      "reported_event_utc": "2022-01-28T13:30:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/eci_10292021.htm",
+        "sha256": "f92cee07fa84f486628779663545fe00fc5e714bdf8dff558e50736841abafa4",
+        "status": "AMBIGUOUS_OR_MISSING_NEXT_RELEASE",
+        "predecessor_release_utc": "2021-10-29T12:30:00+00:00",
+        "conservative_available_utc": "2021-10-30T04:00:00+00:00",
+        "scheduled_utc": []
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for June 2022",
+      "reported_event_utc": "2022-08-02T14:00:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_07062022.htm",
+        "sha256": "c38480ff066ff45e7265479df937f116284660b76a08f020dc5bef14eb23b6fc",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2022-07-06T14:00:00+00:00",
+        "conservative_available_utc": "2022-07-07T04:00:00+00:00",
+        "scheduled_utc": [
+          "2022-08-02T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for November 2022",
+      "reported_event_utc": "2022-12-09T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_11152022.htm",
+        "sha256": "59b5a767676340f2c9787a27be10f9c3a43a87327783b68fb2d7e1aecae57731",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2022-11-15T13:30:00+00:00",
+        "conservative_available_utc": "2022-11-16T05:00:00+00:00",
+        "scheduled_utc": [
+          "2022-12-09T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for January 2023",
+      "reported_event_utc": "2023-03-08T15:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_02012023.htm",
+        "sha256": "b7b68214fd3ceaf46f0c8ac3179c1c451cfd2ab0c80a006eac0920d0dc1d57c3",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2023-02-01T15:00:00+00:00",
+        "conservative_available_utc": "2023-02-02T05:00:00+00:00",
+        "scheduled_utc": [
+          "2023-03-08T15:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for August 2023",
+      "reported_event_utc": "2023-09-14T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_08112023.htm",
+        "sha256": "06838e44c66b13d97ac749c0f48a7be006995ad8aeeb635bbe3772e040fd035a",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2023-08-11T12:30:00+00:00",
+        "conservative_available_utc": "2023-08-12T04:00:00+00:00",
+        "scheduled_utc": [
+          "2023-09-14T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for November 2023",
+      "reported_event_utc": "2024-01-03T15:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_12052023.htm",
+        "sha256": "89a905296aec7dd0ad99166010f504ec5c2970f2884c2c956a19965f3799dea1",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2023-12-05T15:00:00+00:00",
+        "conservative_available_utc": "2023-12-06T05:00:00+00:00",
+        "scheduled_utc": [
+          "2024-01-03T15:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for December 2023",
+      "reported_event_utc": "2024-01-30T15:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_01032024.htm",
+        "sha256": "b5f09111eb7037fff2e7ea64060fba840af90af6f510dbe786e8ba9a519fa6d9",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2024-01-03T15:00:00+00:00",
+        "conservative_available_utc": "2024-01-04T05:00:00+00:00",
+        "scheduled_utc": [
+          "2024-01-30T15:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Fourth Quarter 2023",
+      "reported_event_utc": "2024-01-31T13:30:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/eci_10312023.htm",
+        "sha256": "f318325de11219f2c7af4cec4b423817ebcfb89f90030eedb28d5747be35b37b",
+        "status": "AMBIGUOUS_OR_MISSING_NEXT_RELEASE",
+        "predecessor_release_utc": "2023-10-31T12:30:00+00:00",
+        "conservative_available_utc": "2023-11-01T04:00:00+00:00",
+        "scheduled_utc": []
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for January 2024",
+      "reported_event_utc": "2024-02-02T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_01052024.htm",
+        "sha256": "03f6989c9f2e874f40fa83eec3d3632e8702500367e39448ca43c91f48a9bdac",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2024-01-05T13:30:00+00:00",
+        "conservative_available_utc": "2024-01-06T05:00:00+00:00",
+        "scheduled_utc": [
+          "2024-02-02T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for February 2024",
+      "reported_event_utc": "2024-03-08T13:30:00+00:00",
+      "candidate_count": 3,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_02022024.htm",
+        "sha256": "404f294d0040b0d7dc54338d4d51fa4589921604087ab66b713884b37a93efb9",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2024-02-02T13:30:00+00:00",
+        "conservative_available_utc": "2024-02-03T05:00:00+00:00",
+        "scheduled_utc": [
+          "2024-03-08T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for February 2024",
+      "reported_event_utc": "2024-04-02T14:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_03062024.htm",
+        "sha256": "67090b3c0f682aca93b5e7aa75694af52080dcdebada2cca546f4fe2d6c2ff44",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2024-03-06T15:00:00+00:00",
+        "conservative_available_utc": "2024-03-07T05:00:00+00:00",
+        "scheduled_utc": [
+          "2024-04-02T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for March 2024",
+      "reported_event_utc": "2024-04-05T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_03082024.htm",
+        "sha256": "bc0dbef20ea52026c6f87824b98910cadf2fca7ff896e6f878fb775957e7d8e9",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2024-03-08T13:30:00+00:00",
+        "conservative_available_utc": "2024-03-09T05:00:00+00:00",
+        "scheduled_utc": [
+          "2024-04-05T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Second Quarter 2024",
+      "reported_event_utc": "2024-07-31T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/eci_04302024.htm",
+        "sha256": "6e40c9df5f6d215a93153925e9b463ae27983029b937863b37fbfb67f28098ce",
+        "status": "AMBIGUOUS_OR_MISSING_NEXT_RELEASE",
+        "predecessor_release_utc": "2024-04-30T12:30:00+00:00",
+        "conservative_available_utc": "2024-05-01T04:00:00+00:00",
+        "scheduled_utc": []
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for July 2024",
+      "reported_event_utc": "2024-08-02T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_07052024.htm",
+        "sha256": "741127f51b82032563c0344a274e048dbbcab8d136904be6f4e810f76ff69b51",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2024-07-05T12:30:00+00:00",
+        "conservative_available_utc": "2024-07-06T04:00:00+00:00",
+        "scheduled_utc": [
+          "2024-08-02T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for July 2024",
+      "reported_event_utc": "2024-08-14T12:30:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_07112024.htm",
+        "sha256": "24a6d185d0292b9992a5e1308a8855451231d47c990ce4d7364eed976bd0c439",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2024-07-11T12:30:00+00:00",
+        "conservative_available_utc": "2024-07-12T04:00:00+00:00",
+        "scheduled_utc": [
+          "2024-08-14T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "JOLTS",
+      "release_title": "Job Openings and Labor Turnover Survey for August 2024",
+      "reported_event_utc": "2024-10-01T14:00:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/jolts_09042024.htm",
+        "sha256": "de6ae227433fe533e0c2056fd7ba413e57dde5e6ce61af331d9d34b41f21f68a",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2024-09-04T14:00:00+00:00",
+        "conservative_available_utc": "2024-09-05T04:00:00+00:00",
+        "scheduled_utc": [
+          "2024-10-01T14:00:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for October 2024",
+      "reported_event_utc": "2024-11-14T13:30:00+00:00",
+      "candidate_count": 2,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_10112024.htm",
+        "sha256": "ccce10bbb115599a374215586cd99c4dc9de15dbc5cad9458476914a9ae9842b",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2024-10-11T12:30:00+00:00",
+        "conservative_available_utc": "2024-10-12T04:00:00+00:00",
+        "scheduled_utc": [
+          "2024-11-14T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for December 2024",
+      "reported_event_utc": "2025-01-15T13:30:00+00:00",
+      "candidate_count": 3,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_12112024.htm",
+        "sha256": "c285ff86594acd46027b617c599089a9d3620c7c76ce64cd50233ea493112a87",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2024-12-11T13:30:00+00:00",
+        "conservative_available_utc": "2024-12-12T05:00:00+00:00",
+        "scheduled_utc": [
+          "2025-01-15T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for July 2025",
+      "reported_event_utc": "2025-08-12T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_07152025.htm",
+        "sha256": "70607caccbe598e9b323f28b7216dad237b3d4f1a3bab429d26c049e4ed06a17",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2025-07-15T12:30:00+00:00",
+        "conservative_available_utc": "2025-07-16T04:00:00+00:00",
+        "scheduled_utc": [
+          "2025-08-12T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for August 2025",
+      "reported_event_utc": "2025-09-10T12:30:00+00:00",
+      "candidate_count": 3,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_08142025.htm",
+        "sha256": "860424332f425b0aa6c94b3ee12bddd3ef2c68fead23b063a0266cb94b57a723",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2025-08-14T12:30:00+00:00",
+        "conservative_available_utc": "2025-08-15T04:00:00+00:00",
+        "scheduled_utc": [
+          "2025-09-10T12:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "PPI",
+      "release_title": "Producer Price Index for November 2025",
+      "reported_event_utc": "2026-01-14T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/ppi_11252025.htm",
+        "sha256": "fff3c27b933622cd182d8df46644989914fda6849809f8bef5941cb6bd271119",
+        "status": "AMBIGUOUS_OR_MISSING_NEXT_RELEASE",
+        "predecessor_release_utc": "2025-11-25T13:30:00+00:00",
+        "conservative_available_utc": "2025-11-26T05:00:00+00:00",
+        "scheduled_utc": []
+      }
+    },
+    {
+      "type": "ECI",
+      "release_title": "Employment Cost Index for Fourth Quarter 2025",
+      "reported_event_utc": "2026-02-10T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/eci_12102025.htm",
+        "sha256": "51ab4c0e562852e322ca76f56d6bf8670c3f87b7310a44e34d4fc4c1092369ef",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2025-12-10T13:30:00+00:00",
+        "conservative_available_utc": "2025-12-11T05:00:00+00:00",
+        "scheduled_utc": [
+          "2026-02-10T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "NFP",
+      "release_title": "Employment Situation for January 2026",
+      "reported_event_utc": "2026-02-11T13:30:00+00:00",
+      "candidate_count": 3,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+        "sha256": "50165466fad055c056ed0b3a9f883af6e1a8061502e50fe4e1883113616dfb39",
+        "status": "DATED_PREANNOUNCEMENT_DIFFERS",
+        "predecessor_release_utc": "2026-01-09T13:30:00+00:00",
+        "conservative_available_utc": "2026-01-10T05:00:00+00:00",
+        "scheduled_utc": [
+          "2026-02-06T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for January 2026",
+      "reported_event_utc": "2026-02-13T13:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_01132026.htm",
+        "sha256": "68869c06462b5a44dbce009914ab5ddb36ecdf1a6dd605870d807d434dbbe24b",
+        "status": "DATED_PREANNOUNCEMENT_DIFFERS",
+        "predecessor_release_utc": "2026-01-13T13:30:00+00:00",
+        "conservative_available_utc": "2026-01-14T05:00:00+00:00",
+        "scheduled_utc": [
+          "2026-02-11T13:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "type": "CPI",
+      "release_title": "Consumer Price Index for September 2026",
+      "reported_event_utc": "2026-10-14T12:30:00+00:00",
+      "candidate_count": 1,
+      "publication_evidence": {
+        "url": "https://www.bls.gov/news.release/archives/cpi_09112026.htm",
+        "sha256": "f99c9c508daaf3771623a8c1c3aa46c317635096c13f66eface035bdaeba3de3",
+        "status": "DATED_PREANNOUNCEMENT_MATCH",
+        "predecessor_release_utc": "2026-09-11T12:30:00+00:00",
+        "conservative_available_utc": "2026-09-12T04:00:00+00:00",
+        "scheduled_utc": [
+          "2026-10-14T12:30:00+00:00"
+        ]
+      }
+    }
+  ],
+  "qualification": "Positive source proof only. Original dates that were subsequently revised can be absent from the final calendar index. Complete schedule revision and cancellation coverage, and FOMC clock times, remain separately required.",
+  "source_code_sha256": {
+    "audit_v9_news_archive_scope.py": "267a49b15721dec5ab13101e19e9f20dee5b1e4b210ca0fd8caad560369bd6fb",
+    "verify_v9_bls_preannouncements.py": "587d33f79e2cbf50e1424329710acfada48703d35a88057667f7e4e35b1db9e8"
+  }
+}
