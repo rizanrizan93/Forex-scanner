@@ -1,0 +1,18 @@
+{
+  "checkpoint": "V9_CP76_CP17B_NATIVE_BUDGET",
+  "research_base_remote_commit": "de3129e110f820a4190d6f010d9f98ab6609b37e",
+  "question": "Does CP17B's original native sizing restore portfolio growth when coupled with its matured SOURCE15 risk annotations and continuous unified admission?",
+  "historical_attribution_control": "Rebuild CP56 baseline and run original CP17B profile and annotated tapes. Legacy balance-triggered handoff and original admission remain for retrospective comparison only. Compare archived ending balances and ledger metrics before attribution.",
+  "unified_control": "V9 CP56 v9-cp17b-donor, which retains all 9343 SOURCE15 signals and the 3321 CP17B matured-evidence risk reductions.",
+  "arms": {
+    "headroom": "Use the existing native CP17B GrowthEnvelope directly for XAUUSD and BTCUSD native growth sizing. Remove the additional unified projected headroom pre-sizer for those baskets only, both preflight and execution recheck.",
+    "full": "Headroom arm plus the original CP17B XAU stressed-risk cap policy. Omit unified-only reduction to 2% following recent realized loss; retain the original 4% maximum per symbol and original drawdown scaling."
+  },
+  "unchanged": [
+    "Continuous $100 shared wallet, 1:200 modeled leverage, path B and canonical M1 cutoff",
+    "SOURCE15 risk annotations, seed headroom, signal generation, basket geometry, and competition rules",
+    "No handoff or date-based selection in challenger; original portfolio risk authority, 45% freeze and 50% latch, reservations, post-fill checks and 50% outer margin cap",
+    "Native 4% per-symbol and 10% aggregate growth stressed-risk budget, native drawdown scale and CP52 margin limits"
+  ],
+  "selection": "End balance must improve in both cost paths versus CP56 donor and meet all hard risk and activity gates before follow-up promotion validation. Compare 2012-2018 vs 2019-cutoff only for reporting. Report settled basket count, net PnL, profit factor and realized contribution divided by beginning window balance per sleeve, peak and headroom, annual closes, path metrics and cash reconciliation. No legacy results qualify the unified challenger."
+}

@@ -21,6 +21,7 @@ SIGNALS = {
     "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207",
 }
 FROZEN_XAU_TAPE = "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e"
+CP17B_LEGACY_PROFILE = "3b1a1033f9531376d9bdbbed68bdb6eace876cdaad65bc125d2f234d273fdcab"
 XAU_RECOVERY_ARMS = ("v9-xau-swing-hold", "v9-xau-displacement-full")
 V4_SWING_ARMS = ("v9-v4-swing-calendar-free", "v9-v4-swing-original-router")
 XAU_VINTAGE_ARMS = ("v9-xau-vintage-yield", "v9-xau-vintage-yield-news", "v9-xau-vintage-confirm")
@@ -176,6 +177,8 @@ def run(args):
                                if struct.unpack_from("<q", records, i)[0] < cut_minute)
         target.write_bytes(records)
     (args.output / "profile.json").write_text(json.dumps(profile, indent=2) + "\n")
+    if args.arm == "legacy" and cp17b and digest(args.output / "profile.json") != CP17B_LEGACY_PROFILE:
+        raise ValueError("Legacy CP17B profile differs from the archived terminal")
     (args.output / "macro_off.json").write_text("[]\n")
     env = {key: value for key, value in os.environ.items()
            if not key.startswith("RESEARCH_") and key != "BTC_SIGNAL_CACHE"}
@@ -213,6 +216,8 @@ def run(args):
         env["RESEARCH_XAU_CHILD_SCALING"] = args.xau_child_scaling
     if args.xau_protected_add:
         env["RESEARCH_XAU_PROTECTED_ADD"] = args.xau_protected_add
+    if args.cp17b_native_budget:
+        env["RESEARCH_CP17B_NATIVE_BUDGET"] = args.cp17b_native_budget
     if args.wider_spread:
         env["RESEARCH_V8_SPREAD_X2"] = "1"
     if args.path_seed is not None:
@@ -226,6 +231,10 @@ def run(args):
         recorded_arm = f"v9-xau-children-{args.xau_child_scaling}"
     if args.xau_protected_add:
         recorded_arm = f"v9-xau-protected-{args.xau_protected_add}"
+    if args.cp17b_native_budget:
+        recorded_arm = f"v9-cp17b-budget-{args.cp17b_native_budget}"
+    if args.arm == "legacy" and cp17b:
+        recorded_arm = "legacy-cp17b-adaptive"
     (args.output / "run.json").write_text(json.dumps({
         "arm": recorded_arm,
         "cost": args.cost, "variant": args.variant,
@@ -280,6 +289,8 @@ if __name__ == "__main__":
                                  help="Preregistered CP63 child-capacity ablation")
     xau_experiments.add_argument("--xau-protected-add", choices=("protect", "scale"),
                                  help="Preregistered CP63 protected continuation ablation")
+    xau_experiments.add_argument("--cp17b-native-budget", choices=("headroom", "full"),
+                                 help="Preregistered CP76 growth sizing ablation on the CP56 donor")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if (args.xau_child_scaling or args.xau_protected_add) and args.arm != "v9-xau-displacement-full":
@@ -292,8 +303,14 @@ if __name__ == "__main__":
         parser.error("--xau-vintage-context is required only by the vintage arms")
     if args.wider_spread and (args.cost != 2 or args.arm == "legacy"):
         parser.error("Wider modeled spread is registered for the unified cost-2 scenario")
-    if (args.arm in ("v9-cp17b-donor","v9-cp17b-native")) != bool(args.cp17b_tape):
-        parser.error("--cp17b-tape belongs to the two preregistered V9 donor arms")
+    cp17b_arms = ("v9-cp17b-donor", "v9-cp17b-native")
+    if (args.arm in cp17b_arms and not args.cp17b_tape
+            or args.cp17b_tape and args.arm not in (*cp17b_arms, "legacy")):
+        parser.error("--cp17b-tape is required for the V9 donor arms and optional for the legacy control")
+    if args.arm == "legacy" and args.cp17b_tape and (args.variant != "canonical" or args.path != "B"):
+        parser.error("The legacy CP17B attribution control requires canonical path B")
+    if args.cp17b_native_budget and args.arm != "v9-cp17b-donor":
+        parser.error("--cp17b-native-budget requires the CP56 donor control")
     if (args.arm == "v9-10512-causal") != bool(args.archived_geometry):
         parser.error("--archived-geometry belongs to the preregistered V9 geometry arm")
     if args.regenerate_source15 and (args.cp17b_tape or args.archived_geometry):

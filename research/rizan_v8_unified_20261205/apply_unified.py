@@ -143,6 +143,12 @@ def apply(tree):
      symbol=="XAUUSD"&&at<StructuralXauEvidenceUntil;
  internal DateTime QualifiedXauRecoveryUntil { get; set; }
  long unifiedXauRecoverySizes, unifiedXauRecoveryAdmitted, unifiedJointBudgetAttempts;
+ readonly string? cp17bNativeBudget =
+     Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")=="v9-cp17b-donor" ?
+     Environment.GetEnvironmentVariable("RESEARCH_CP17B_NATIVE_BUDGET") : null;
+ bool UseCp17bNativeHeadroom(string symbol) =>
+     cp17bNativeBudget is "headroom" or "full" && symbol is "XAUUSD" or "BTCUSD";
+ long cp17bNativeBudgetCalls;
  readonly bool unifiedXauDownside =
      Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") is "rank-xau-downside-guard" or "rank-xau-intermarket" or "rank-friction-aware" or "v9-cp17b-donor" or "v9-cp17b-native" or "v9-10512-causal" or "v9-xau-off-control" or "v9-xau-qualified" or "v9-v4-swing-calendar-free" or "v9-v4-swing-original-router" or "v9-smc250" or "v9-r12-growth" or "v9-xau-swing-hold" or "v9-xau-displacement-full" or "v9-xau-d1-756-regime" or "v9-xau-vintage-yield" or "v9-xau-vintage-yield-news";
  long unifiedXauDownsideChecks, unifiedXauDownsideReductions;
@@ -163,7 +169,7 @@ def apply(tree):
    cap=CP33DynamicSymbol.Cap(unifiedRecipe,authority.RiskState,equity);
   if(structural.Mode==StructuralRecoveryMode.Fast)
    cap=authority.RiskState.Drawdown<.30?CP39Policy.Cap("STATIC08_FAST10",authority.RiskState.Drawdown):Math.Min(.04,cap);
-  if((unifiedXauDownside||structural.Active)&&symbol=="XAUUSD"){
+  if((unifiedXauDownside||structural.Active)&&symbol=="XAUUSD"&&cp17bNativeBudget!="full"){
    unifiedXauDownsideChecks++;
    double latestDd=authority.RiskState.Peak>0?1-equity/authority.RiskState.Peak:0;
    if(Math.Max(authority.RiskState.Drawdown,latestDd)>=.15&&hyper?.HasPersistentLoss(symbol,at)==true){
@@ -179,7 +185,7 @@ def apply(tree):
          'if(growth&&(unifiedRecipe!=null||(unifiedXauDownside||structural.Active)&&symbol=="XAUUSD"||CP33EExposure.IsNew(cp33DynamicFactor)||(CP52Cap&&a.Equity>=1000)))'),
         ('postCapital*(growth&&CP52Margin&&a.Equity>=1000?.44:.5)',
          'postCapital*(growth?GrowthMargin(a.Equity):.5)'),
-        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,unifiedXauRecoverySizes,unifiedXauRecoveryAdmitted,unifiedJointBudgetAttempts,unifiedXauDownsideChecks,unifiedXauDownsideReductions,structuralMode=structural.Mode.ToString(),structuralFreeze=structural.Freeze,structuralHalt=structural.Halt,structuralChecks,structuralApproved,structuralAboveLegacyFreeze,structuralApprovalsBySymbol,adaptiveCapCalls'),
+        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,unifiedXauRecoverySizes,unifiedXauRecoveryAdmitted,unifiedJointBudgetAttempts,unifiedXauDownsideChecks,unifiedXauDownsideReductions,cp17bNativeBudget,cp17bNativeBudgetCalls,structuralMode=structural.Mode.ToString(),structuralFreeze=structural.Freeze,structuralHalt=structural.Halt,structuralChecks,structuralApproved,structuralAboveLegacyFreeze,structuralApprovalsBySymbol,adaptiveCapCalls'),
         ("authority=new(new RiskConfig(SingleBasketLimit:", "authority=new(new RiskConfig(FreezeDD:structural.Freeze,HaltDD:structural.Halt,SingleBasketLimit:"),
         ("positions.Count(p=>p.SymbolName==symbol)),cp34aHeadroom);",
          "positions.Count(p=>p.SymbolName==symbol)),cp34aHeadroom,structural.Freeze);"),
@@ -190,7 +196,9 @@ def apply(tree):
        s.VolumeInUnitsMin,step,riskUnit,costUnit,s.Ask/s.Leverage,
        positions.Where(p=>p.SymbolName==symbol).Sum(p=>PositionRisk(p,symbols,feeFactor)),
        effectiveCap,effective.MarginCap);
-  if(unifiedHeadroom){
+  bool cp17bBudget=UseCp17bNativeHeadroom(symbol);
+  if(cp17bBudget)cp17bNativeBudgetCalls++;
+  if(unifiedHeadroom&&!cp17bBudget){
     double requested=desired;
     desired=UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,
         v.Account.OpenRisk+v.Account.ReservedRisk,costUnit,riskUnit,step,desired,adaptiveUnifiedHeadroom);
