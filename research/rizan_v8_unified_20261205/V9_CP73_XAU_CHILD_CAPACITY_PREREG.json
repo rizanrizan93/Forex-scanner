@@ -1,0 +1,11 @@
+{
+  "status": "PREREGISTERED_BEFORE_NATIVE_REPLAY",
+  "control": "CP63 v9-xau-displacement-full, with all V4 XAU signal families eligible by the same availability rules from the start of the tape",
+  "mechanism": "The original XAU contract ceilings its desired child count at floor(balance / 51.25) before margin and risk. Compare the original with an opt-in half step at 25.625. Preserve the one-child minimum, current stop, target, timing, drawdown, margin, open exposure, broker position per request, fill check, and original one-wallet controller. The stop distance and remaining risk at each reservation determine which requested children can execute.",
+  "arms": {
+    "capacity": "Consider the larger stage-zero basket only for XAU signals already admitted by CP63. Use it only when the current shared budget admits more children than the normal-sized proposal, including the case where the legacy step cannot produce a candidate and the expanded request is affordable.",
+    "paired": "Apply the same mechanical size alternative only when the last 32 matured paired observations in the same native family, side and regime assign higher positive uncertainty-adjusted geometric growth to the authority-sized alternative than to the ordinary-sized proposal. If evidence is insufficient, retain the ordinary proposal. Outcomes are strictly available before the evaluation."
+  },
+  "scope": "Research-only modifier on the real CP63 arm. No change to which native signal families can compete, to other sleeves, to sizing limits, or to the nominal and 2x cost model. New candidates share the existing opportunity-rank process. Uses the same rules throughout 2012–2026.",
+  "evaluation": "Run both costs for each arm, plus exact CP63 normal-cost ledger parity with the modifier absent. Report annual balances, realized XAU child and order size distributions, activation/blocked count, costs, cash reconciliation, risk measures and basket frequency. Require growth improvement at both costs, early-window growth improvement, mandatory MC/frequency/margin gates and wider quote replay before promotion."
+}
