@@ -1,0 +1,97 @@
+{
+  "checkpoint": "V9_CP80_SOURCE15_CAPACITY_PRESERVATION",
+  "status": "SOURCE_PATCH_UNCOMPILED_NATIVE_REPLAY_PENDING",
+  "parent": "d7c042aae8e98f70e4e7af7a883c848d51b13497",
+  "control": "CP56 donor v9-cp17b-donor; canonical fees 1 and 2; CP76–79 modifiers disabled",
+  "hypothesis": "CP17B donor bypasses adaptive seed risk selection and persistent-negative seed veto while unified baskets continue to compete for the same shared account. Restoring strictly settled seed risk adaptation before headroom is exhausted may improve compounded growth; not proven.",
+  "arms": {
+    "rank": "At 32 matured paired family observations, maximize existing worst-cost penalized log-growth score among risk levels no higher than original tape risk. Keep original at ties; no upward risk.",
+    "veto": "At 32 matured paired family observations, independently apply existing PersistentNegative to original tape risk and reject only if both upper confidence scores are negative. Rank unchanged."
+  },
+  "scope": "SOURCE15 seed only, including EURUSD and XAUUSD. No change to XAU/BTC native basket contracts, global authority, high-water mark, admission geometry, funding or baseline. No calendar switch.",
+  "metrics_from_cp78": [
+    {
+      "cost": 1,
+      "early_legacy": 1909.0992710523367,
+      "early_unified": 48823.4835789301,
+      "late_legacy_multiple": 2454.5136893101785,
+      "late_unified_multiple": 0.9960091263145614,
+      "early_unified_advantage": 25.5740936677523,
+      "legacy_late_xau_baskets": 688,
+      "unified_late_xau_baskets": 23,
+      "market_filter_blocked": 437,
+      "min_volume_blocked": 237,
+      "illustrative_2018_balance_required_at_legacy_late_multiple": 4074126.798946646
+    },
+    {
+      "cost": 2,
+      "early_legacy": 1933.6184473699025,
+      "early_unified": 8350.321078953399,
+      "late_legacy_multiple": 628.9342022015392,
+      "late_unified_multiple": 0.9990015445595146,
+      "early_unified_advantage": 4.318494732149179,
+      "legacy_late_xau_baskets": 685,
+      "unified_late_xau_baskets": 3,
+      "market_filter_blocked": 440,
+      "min_volume_blocked": 244,
+      "illustrative_2018_balance_required_at_legacy_late_multiple": 15899914.434603358
+    }
+  ],
+  "metrics_caution": "Historical multipliers are arithmetic illustrations, not forecasts; no counterfactual concatenation of wallets or P&L.",
+  "reference_checks": {
+    "scope": "Synthetic JavaScript mirror of the decision formula; not C# compile, source parity, or market replay.",
+    "checks": [
+      {
+        "name": "rank_positive",
+        "actual": 3,
+        "expected": 3,
+        "pass": true
+      },
+      {
+        "name": "rank_negative",
+        "actual": 0,
+        "expected": 0,
+        "pass": true
+      },
+      {
+        "name": "veto_negative",
+        "actual": -1,
+        "expected": -1,
+        "pass": true
+      },
+      {
+        "name": "veto_mixed",
+        "actual": 3,
+        "expected": 3,
+        "pass": true
+      },
+      {
+        "name": "no_mature_evidence",
+        "actual": 3,
+        "expected": 3,
+        "pass": true
+      },
+      {
+        "name": "no_upward",
+        "actual": 0,
+        "expected": 0,
+        "pass": true
+      }
+    ]
+  },
+  "validation": [
+    "Verify native build and unified selftest; disabled switch exact control financial parity.",
+    "Run both independent modes at paired fees on the canonical data; record native risk and veto counters by symbol, drawdown before/after 2018, annual growth, baskets, actual sizing and denial funnel.",
+    "Compare with CP56 and CP78 controls; preserve maximum drawdown <60%, both MC P95 <60%, margin <=50%, >=15 baskets/month and one continuous $100 wallet.",
+    "If paired growth improves, validate physical prefix with independently regenerated donor tapes, future shocks, wider quote stress and prospective capacity. No promotion until passed."
+  ],
+  "blockers": [
+    "Private canonical input bundle not mounted in this chat runtime; .NET runtime not available locally.",
+    "C# source and Python runner patched but not compiled or run; no new financial result."
+  ],
+  "commands": [
+    "python prepare_cp56.py <build-dir> --dotnet <dotnet>",
+    "<dotnet> <build-dir>/build/NovemberReplay.dll --unified-selftest",
+    "python run_replay.py v9-cp17b-donor <1-or-2> --cp80-seed-policy <rank-or-veto> --cp17b-tape <verified-tape> --inputs <canonical> --source15 <source15> --dotnet <dotnet> --runtime <dll> --output <unique-dir>"
+  ]
+}

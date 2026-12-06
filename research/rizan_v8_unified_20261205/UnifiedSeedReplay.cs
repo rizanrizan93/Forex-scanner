@@ -133,6 +133,7 @@ sealed partial class SeedController
     public bool QualifiedXauIntake => unifiedArm == UnifiedArm.V9XauQualified;
     bool ArchivedGeometry => unifiedArm == UnifiedArm.V9ArchivedGeometry;
     bool Cp17bRiskTape => unifiedArm is UnifiedArm.V9Cp17bDonor or UnifiedArm.V9Cp17bNative;
+    readonly string? cp80SeedPolicy = Environment.GetEnvironmentVariable("RESEARCH_CP80_SEED_POLICY");
     public bool StructuralMode => unifiedArm == UnifiedArm.V9Structural;
     public bool NativeXauRecoveryEnabled => unifiedArm == UnifiedArm.RankXauNativeRecovery;
     public bool IntermarketXauEnabled => unifiedArm == UnifiedArm.RankXauIntermarket;
@@ -418,6 +419,36 @@ sealed partial class SeedController
             var (riskIndex, score, observations) = (Cp17bRiskTape || ArchivedGeometry)
                 ? (module.Risk, 0d, evidence.TryGetValue(key, out var known) ? known.Count : 0)
                 : SelectRisk(key, module.Risk, scale);
+            // CP80 research-only: preserve future basket capacity by adapting SOURCE15
+            // risk before global drawdown freezes it. Only settled paired outcomes are read.
+            if (unifiedArm == UnifiedArm.V9Cp17bDonor &&
+                (cp80SeedPolicy == "rank" || cp80SeedPolicy == "veto") &&
+                evidence.TryGetValue(key, out var cp80Evidence) && cp80Evidence.Count == 32)
+            {
+                Bump("Cp80SeedMatured:" + point.Symbol);
+                if (cp80SeedPolicy == "veto" &&
+                    cp80Evidence.PersistentNegative(Risks[riskIndex] * scale))
+                {
+                    Bump("Cp80SeedVeto:" + point.Symbol);
+                    continue;
+                }
+                if (cp80SeedPolicy == "rank")
+                {
+                    double best = cp80Evidence.Score(Risks[riskIndex] * scale);
+                    int selected = riskIndex;
+                    for (int option = 0; option < Risks.Length; option++)
+                    {
+                        if (!(Risks[option] < Risks[riskIndex]))
+                            continue;
+                        double next = cp80Evidence.Score(Risks[option] * scale);
+                        if (next > best)
+                            (selected, best) = (option, next);
+                    }
+                    if (selected != riskIndex)
+                        Bump("Cp80SeedRiskReduced:" + point.Symbol);
+                    (riskIndex, score) = (selected, best);
+                }
+            }
             if (unifiedArm == UnifiedArm.R8QualifiedRank && module.Id == 17 &&
                 (observations < 16 || !(evidence[key].Score(Risks[riskIndex] * scale) > 0)))
             {

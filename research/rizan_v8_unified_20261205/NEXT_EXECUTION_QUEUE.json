@@ -151,8 +151,8 @@
     {
       "order": 25,
       "candidate": "Preserve pre-drawdown growth capacity with independently tested causal recovery and strategy allocation",
-      "status": "READY_FOR_PREREGISTRATION",
-      "dependency": "CP78 shows two separate admission and minimum-volume blockers at both costs. Causal admission needs predictive evidence beyond CP79 direction fallback. Risk changes need tested preservation of high-water mark and limits."
+      "status": "SOURCE_PATCH_UNCOMPILED_NATIVE_REPLAY_PENDING",
+      "dependency": "V9_CP80_SOURCE15_CAPACITY_PREREG.json"
     }
   ],
   "avoid_repeating": [
