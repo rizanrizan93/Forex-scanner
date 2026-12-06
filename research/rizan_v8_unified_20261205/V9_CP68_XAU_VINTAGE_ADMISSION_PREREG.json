@@ -1,0 +1,12 @@
+{
+ "status": "PREREGISTERED_PENDING_VERIFIED_POINT_IN_TIME_INPUTS",
+ "control": "CP59 v9-v4-swing-calendar-free",
+ "motivation": "The CP66 read-only attribution separated +67.86R and -173.94R under wider quotes and 2x fees in the late diagnostic window. CP67 price substitutes were too weak or sparse.",
+ "arms": {
+  "v9-xau-vintage-yield": "Replace the secondary V8 price-regime veto for the native incumbent only with first-available direction of DFII10 for buys and DGS10 for sells, holding all other strategies and risks fixed.",
+  "v9-xau-vintage-yield-news": "Same yield admission plus a verified point-in-time announcement/revision calendar for NFP, CPI, PPI, JOLTS, ECI and FOMC, original -30/+495 minute planned-hold window."
+ },
+ "availability": "Use ALFRED observations by real-time period. When only a vintage date is supplied, activate no earlier than the following New York midnight and consume strictly after that instant. Explicitly retire expired or withdrawn observations and disallow stale contexts. For calendar mode require full official publication and revision coverage and fail closed when status is missing.",
+ "promotion": "Execute both canonical costs, compare the frozen no-vintage control, wider execution stress, ledger reconciliation, end-to-end inputs and full controller path validation. No reuse of archived buy_ok/sell_ok as a runtime gate.",
+ "data_blocker": "Both full vintage exports are outstanding. Calendar completeness and observed historical publication/revision timestamps remain outstanding. A miniature official-data fixture and unit tests are input-verification diagnostics only."
+}
