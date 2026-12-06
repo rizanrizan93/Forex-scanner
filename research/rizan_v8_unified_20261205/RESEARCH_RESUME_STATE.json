@@ -19,7 +19,7 @@
     "current_batch": "CP53_FRICTION_AWARE_RECOVERY_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
-    "last_batch_status": "CP53_NATIVE_PENDING_INPUTS"
+    "last_batch_status": "NATIVE_BLOCKED_CANONICAL_INPUT_AND_DOTNET_MISSING"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -140,5 +140,17 @@
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
     "status": "RECEIPT_COMPUTATION_ONLY",
     "next": "Restore verified canonical inputs and .NET 8; finish CP53 if available, then test original CP17B adaptive basket mechanics and reversible recovery under hard user risk constraints. No new native terminal."
+  },
+  "structural_recovery_prototype": {
+    "file": "structural_recovery_feasibility.mjs",
+    "commit": "5396feb9af9449c9c36fdf922271f43173f6d960",
+    "status": "PASS_SYNTHETIC_CONSTRAINT_TEST_NOT_NATIVE_REPLAY",
+    "grid_cases": 31680,
+    "active_cases": 8100,
+    "unit_tests": 8,
+    "initial_boundary_test_failed_then_corrected": "DD threshold floating point tolerance",
+    "illustrative_cp38_state_units": 897,
+    "qualification": "Synthetic positive paired evidence and artificial unit cost/risk/margin, not market data. Prototype not connected to native replay. Thresholds research-only, not validated.",
+    "next": "Port policy to C# behind isolated experiment flag and reconcile all hardcoded freeze and halt gates, preflight and post-fill. Use canonical input hashes and original CP17B risk-index evidence. Compare control with alternative governor and headroom separately. No production edits."
   }
 }
