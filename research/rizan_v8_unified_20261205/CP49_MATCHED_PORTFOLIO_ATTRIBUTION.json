@@ -1,0 +1,170 @@
+{
+  "status": "OBSERVED_NATIVE_EVENT_CONTRAST",
+  "scope": "Common family, symbol, side and signal time. Dollar differences include realized bankroll path and volumes.",
+  "rows": {
+    "1": {
+      "cp38_raw_sha256": "ca19f65ee8f5abf82b44cde9b416111514343ad18f2cfc28005b606e821544b9",
+      "cp49_raw_sha256": "927567d90b50f40e02db5285f967282080663a912562c51788b83f443a4679df",
+      "full_event_contrast": {
+        "common_in_control": {
+          "events": 2418,
+          "orders": 2867,
+          "pnl_usd": 98220.10652557015,
+          "cumulative_entry_notional_usd": 477300357.9376416,
+          "pnl_divided_by_entry_notional": 0.00020578259557559858
+        },
+        "common_in_challenger": {
+          "events": 2418,
+          "orders": 2805,
+          "pnl_usd": 100624.1790133062,
+          "cumulative_entry_notional_usd": 563554314.2370342,
+          "pnl_divided_by_entry_notional": 0.00017855276141313166
+        },
+        "control_only": {
+          "events": 38,
+          "orders": 42,
+          "pnl_usd": -2086.042562183583,
+          "cumulative_entry_notional_usd": 872262.593929184,
+          "pnl_divided_by_entry_notional": -0.0023915304596369537
+        },
+        "challenger_only": {
+          "events": 389,
+          "orders": 506,
+          "pnl_usd": -339.6785378928676,
+          "cumulative_entry_notional_usd": 2380595.62562771,
+          "pnl_divided_by_entry_notional": -0.00014268636564569926
+        },
+        "common_events_with_different_volume": 1208,
+        "control_only_overlapping_new_held_symbol": {
+          "events": 24,
+          "orders": 27,
+          "pnl_usd": -142.64900000005616,
+          "cumulative_entry_notional_usd": 174603.86699999997,
+          "pnl_divided_by_entry_notional": -0.0008169864874759972
+        }
+      },
+      "late_event_contrast": {
+        "common_in_control": {
+          "events": 610,
+          "orders": 639,
+          "pnl_usd": -2.5940796642697244,
+          "cumulative_entry_notional_usd": 806369.5049047865,
+          "pnl_divided_by_entry_notional": -3.2169863176758214e-06
+        },
+        "common_in_challenger": {
+          "events": 610,
+          "orders": 687,
+          "pnl_usd": -143.4507235010769,
+          "cumulative_entry_notional_usd": 1075883.6784552338,
+          "pnl_divided_by_entry_notional": -0.00013333293029135372
+        },
+        "control_only": {
+          "events": 21,
+          "orders": 21,
+          "pnl_usd": -7.959562183561464,
+          "cumulative_entry_notional_usd": 23051.155929184,
+          "pnl_divided_by_entry_notional": -0.0003452999150244015
+        },
+        "challenger_only": {
+          "events": 106,
+          "orders": 205,
+          "pnl_usd": 39.55006737033831,
+          "cumulative_entry_notional_usd": 297374.756522447,
+          "pnl_divided_by_entry_notional": 0.00013299739302973727
+        },
+        "common_events_with_different_volume": 95,
+        "control_only_overlapping_new_held_symbol": {
+          "events": 10,
+          "orders": 10,
+          "pnl_usd": -4.828000000001689,
+          "cumulative_entry_notional_usd": 11500.598,
+          "pnl_divided_by_entry_notional": -0.00041980425713529756
+        }
+      },
+      "cp38_growth_after_2018_usd": -10.553641845894163,
+      "cp49_growth_after_2018_usd": -103.90065612929175
+    },
+    "2": {
+      "cp38_raw_sha256": "1c0f4c8935fb187610cfec6731327bbfd76ec557d185753e1d1689c2a657b98e",
+      "cp49_raw_sha256": "46c57709d2111837fb25aca23ae5482ca8d3c7f43b78bcfe2f85bd470b1a78a4",
+      "full_event_contrast": {
+        "common_in_control": {
+          "events": 1762,
+          "orders": 2026,
+          "pnl_usd": 13820.043039852333,
+          "cumulative_entry_notional_usd": 66958122.62721325,
+          "pnl_divided_by_entry_notional": 0.00020639830535265882
+        },
+        "common_in_challenger": {
+          "events": 1762,
+          "orders": 2044,
+          "pnl_usd": 24161.345048930583,
+          "cumulative_entry_notional_usd": 111247921.77607277,
+          "pnl_divided_by_entry_notional": 0.00021718468680758055
+        },
+        "control_only": {
+          "events": 11,
+          "orders": 11,
+          "pnl_usd": -152.88500000000258,
+          "cumulative_entry_notional_usd": 95821.09,
+          "pnl_divided_by_entry_notional": -0.0015955255779286437
+        },
+        "challenger_only": {
+          "events": 136,
+          "orders": 141,
+          "pnl_usd": -476.7619999999217,
+          "cumulative_entry_notional_usd": 435493.97000000003,
+          "pnl_divided_by_entry_notional": -0.0010947614268916781
+        },
+        "common_events_with_different_volume": 946,
+        "control_only_overlapping_new_held_symbol": {
+          "events": 9,
+          "orders": 9,
+          "pnl_usd": -134.46350000000035,
+          "cumulative_entry_notional_usd": 66612.87599999999,
+          "pnl_divided_by_entry_notional": -0.0020185812124370725
+        }
+      },
+      "late_event_contrast": {
+        "common_in_control": {
+          "events": 195,
+          "orders": 195,
+          "pnl_usd": -8.223302261855705,
+          "cumulative_entry_notional_usd": 208361.49184482,
+          "pnl_divided_by_entry_notional": -3.946651652878412e-05
+        },
+        "common_in_challenger": {
+          "events": 195,
+          "orders": 195,
+          "pnl_usd": -8.536003715896031,
+          "cumulative_entry_notional_usd": 208397.176546452,
+          "pnl_divided_by_entry_notional": -4.0960265668442704e-05
+        },
+        "control_only": {
+          "events": 0,
+          "orders": 0,
+          "pnl_usd": 0.0,
+          "cumulative_entry_notional_usd": 0.0,
+          "pnl_divided_by_entry_notional": null
+        },
+        "challenger_only": {
+          "events": 1,
+          "orders": 1,
+          "pnl_usd": -0.7149999999999013,
+          "cumulative_entry_notional_usd": 1139.451,
+          "pnl_divided_by_entry_notional": -0.0006274951709199442
+        },
+        "common_events_with_different_volume": 1,
+        "control_only_overlapping_new_held_symbol": {
+          "events": 0,
+          "orders": 0,
+          "pnl_usd": 0.0,
+          "cumulative_entry_notional_usd": 0.0,
+          "pnl_divided_by_entry_notional": null
+        }
+      },
+      "cp38_growth_after_2018_usd": -8.223302261641948,
+      "cp49_growth_after_2018_usd": -9.251003716432024
+    }
+  }
+}

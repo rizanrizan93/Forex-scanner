@@ -759,6 +759,50 @@
       "raw_receipt_sha256": "46c57709d2111837fb25aca23ae5482ca8d3c7f43b78bcfe2f85bd470b1a78a4",
       "runtime_sha256": "2d7e97c1014117408e0c6e6d70877ecbbfe79e5c9033570917e68c7b1d0df626",
       "profile_sha256": "1e1f8023966dcb729875fd0a627dd728d05cec6edcaf93fe5006913f2a654320"
+    },
+    {
+      "arm": "rank-v4-contract",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-v4-contract_B1.json",
+      "end_usd": 12435.421339136728,
+      "wider_spread": false,
+      "raw_receipt_sha256": "a31fc8bb90b163c8716970947126fa77c225161df582772bbe9da4d0db4fbfb8",
+      "runtime_sha256": "bff8694de823796d041d48eecc8123bab5c6175518109aef8b19b8bc3cac3269",
+      "profile_sha256": "34166f747f00ea6f447795d727a6bb8ed29a6ef4a97edbdef885627d73151ec6"
+    },
+    {
+      "arm": "rank-v4-contract",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-v4-contract_B2.json",
+      "end_usd": 1718.860442845678,
+      "wider_spread": false,
+      "raw_receipt_sha256": "72b049e1647cb4d37dca4f3d70f7f3b1ba566a5cc65335a27dd84297dd2851c5",
+      "runtime_sha256": "bff8694de823796d041d48eecc8123bab5c6175518109aef8b19b8bc3cac3269",
+      "profile_sha256": "34166f747f00ea6f447795d727a6bb8ed29a6ef4a97edbdef885627d73151ec6"
+    },
+    {
+      "arm": "rank-v4-contract-risk",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-v4-contract-risk_B1.json",
+      "end_usd": 9798.612051533737,
+      "wider_spread": false,
+      "raw_receipt_sha256": "8c3f2ebc4e64f3bd4cfab5c969cbc5f1241144d06502c7625001a671a21551a2",
+      "runtime_sha256": "bff8694de823796d041d48eecc8123bab5c6175518109aef8b19b8bc3cac3269",
+      "profile_sha256": "73d726cce29761bf6b069a4ce0028bf2505ebfa3bd515d95d7ef17f0def61050"
+    },
+    {
+      "arm": "rank-v4-contract-risk",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/rank-v4-contract-risk_B2.json",
+      "end_usd": 136.0048619016346,
+      "wider_spread": false,
+      "raw_receipt_sha256": "dde93489f20f6ffc88709f44d24df18748afc5800880e6f0282ab2d7a18cae67",
+      "runtime_sha256": "bff8694de823796d041d48eecc8123bab5c6175518109aef8b19b8bc3cac3269",
+      "profile_sha256": "73d726cce29761bf6b069a4ce0028bf2505ebfa3bd515d95d7ef17f0def61050"
     }
   ],
   "failed_attempts": [
@@ -818,7 +862,8 @@
     "CP44_TERMINAL.json",
     "CP45_TERMINAL.json",
     "CP46_TERMINAL.json",
-    "CP49_TERMINAL.json"
+    "CP49_TERMINAL.json",
+    "CP50_TERMINAL.json"
   ],
   "controller_path_pilots": [
     "CP37_CONTROLLER_PATH_PILOT_TERMINAL.json"
@@ -826,7 +871,7 @@
   "edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json",
   "regenerated_source15_validation": "CP48_NATIVE_REGENERATED_CAUSAL_VALIDATION.json",
   "parallel_batches": {
-    "cp50": "NATIVE_EXECUTION",
+    "cp50": "TERMINAL_NO_PROMOTION",
     "cp51": "NATIVE_EXECUTION"
   },
   "wider_spread_terminals": [

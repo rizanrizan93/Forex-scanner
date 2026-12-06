@@ -378,8 +378,9 @@
     "terminal": "CP49_TERMINAL.json"
   },
   "cp50_frozen_geometry": {
-    "status": "NATIVE_EXECUTION",
+    "status": "NATIVE_TERMINAL_REJECTED",
     "prereg": "CP50_ORIGINAL_CONTRACT_ABLATION_PREREG.json",
-    "contracts": "CP50_ORIGINAL_V4_CONTRACTS.json"
+    "contracts": "CP50_ORIGINAL_V4_CONTRACTS.json",
+    "terminal": "CP50_TERMINAL.json"
   }
 }

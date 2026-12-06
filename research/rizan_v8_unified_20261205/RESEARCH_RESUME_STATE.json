@@ -3,7 +3,7 @@
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
   "last_financial_checkpoint_commit": null,
-  "last_financial_checkpoint": "CP49_TERMINAL.json",
+  "last_financial_checkpoint": "CP50_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -116,7 +116,8 @@
       "FP Markets broker execution, real tick data and capacity evidence. No certified data or independent records were available in this research environment."
     ],
     "source15_exact_fixed_configuration": "CP48_SOURCE15_FIXED_POLICY.json",
-    "cp51_model_path_plan": "CP51_DOWNSIDE_VALIDATION_PREREG.json"
+    "cp51_model_path_plan": "CP51_DOWNSIDE_VALIDATION_PREREG.json",
+    "cp49_matched_attribution": "CP49_MATCHED_PORTFOLIO_ATTRIBUTION.json"
   },
-  "previous_verified_remote_checkpoint": "e639f870f4eee8143ff28ee88303558572a92df4"
+  "previous_verified_remote_checkpoint": "2094edcd192b67eab9808b724bf92659d2e1c985"
 }

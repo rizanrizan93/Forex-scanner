@@ -2,7 +2,7 @@
   "queue": [
     {
       "order": 1,
-      "candidate": "CP50 frozen contract geometry and CP51 validation of new stress leader",
+      "candidate": "CP51 validate CP49 under regenerated pipeline and wider costs",
       "status": "NATIVE_EXECUTION",
       "dependency": "Compare with existing CP38 receipts and use CP41 matched-event evidence."
     },
@@ -36,6 +36,7 @@
     "Unqualified addition of R8 under CP39, which regressed paired wallet growth despite positive module P&L.",
     "Adding R8 unchanged or adding only its positive paired-evidence gate. CP39 and CP40 both exhibit positive direct attribution and paired wallet regression.",
     "CP45 fixed occupancy formula and original CP51 cap activation under unchanged CP38",
-    "CP46 sparse regime pool with unchanged evidence rule"
+    "CP46 sparse regime pool with unchanged evidence rule",
+    "CP50 transplant of overlapping V4 seed contracts alone or with original nominal risk indices."
   ]
 }
