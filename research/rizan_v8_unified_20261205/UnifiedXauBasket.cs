@@ -13,10 +13,14 @@ sealed partial class Simulation
     int xauEurCursor, lastEurRegime;
     int xauRegimeCursor;
     int currentXauRegime;
+    readonly string? xauChildScaling = Environment.GetEnvironmentVariable("RESEARCH_XAU_CHILD_SCALING");
     readonly HashSet<long> unifiedXauBasketTimes = new();
 
     void ConfigureUnifiedBasket()
     {
+        if (xauChildScaling != null && (xauChildScaling is not ("capacity" or "paired") ||
+            Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") != "v9-xau-displacement-full"))
+            throw new InvalidOperationException("UNIFIED_XAU_CHILD_SCALING_SCOPE");
         if (!seed.XauBasketEnabled)
             return;
         if (MacroDirection.Enabled || CP34BExecution.FullRecovered)
@@ -143,18 +147,21 @@ sealed partial class Simulation
 
         var robot = (X.RizanRobot)leg.Context;
         var basket = robot.PreviewUnifiedBasket(signal, decision);
-        if (basket == null || basket.ExitUtc <= decision)
+        if (basket == null && xauChildScaling == null || basket != null && basket.ExitUtc <= decision)
             return null;
 
         var symbol = host.Symbols.GetSymbol(leg.Symbol);
         double unit = robot.UnifiedChildUnits;
-        double oneChildRisk = basket.InitialRiskAllocation / basket.InitialWanted;
         var gate = host.V5Gate!;
-        if ((seed.NativeXauRecoveryEnabled || seed.StructuralMode) && xauEdge != null)
+        var contract = new UnifiedXauEdge.Key(signal.Origin, signal.Side, currentXauRegime);
+        double capital = Math.Min(host.Account.Balance, host.Account.Equity);
+        double ChildRisk(X.Basket plan) => plan.InitialRiskAllocation / plan.InitialWanted;
+        double Capacity(X.Basket plan) => gate.Preflight(decision, host.Account, host.Positions, host.Symbols,
+            host.PendingOrders.Count, leg.Symbol, plan.InitialWanted * unit, unit, ChildRisk(plan) / unit, cfg.Cost);
+        if (basket != null && (seed.NativeXauRecoveryEnabled || seed.StructuralMode) && xauEdge != null)
         {
             var (edge, matured) = xauEdge.RankAtRisk(
-                new(signal.Origin, signal.Side, currentXauRegime),
-                oneChildRisk / Math.Min(host.Account.Balance, host.Account.Equity));
+                contract, ChildRisk(basket) / capital);
             if (matured >= 16 && edge > 0)
             {
                 if (seed.NativeXauRecoveryEnabled)
@@ -164,22 +171,44 @@ sealed partial class Simulation
             }
         }
 
-        double cap = gate.Preflight(decision, host.Account, host.Positions, host.Symbols,
-            host.PendingOrders.Count, leg.Symbol, basket.InitialWanted * unit,
-            unit, oneChildRisk / unit, cfg.Cost);
-        if (cap < symbol.VolumeInUnitsMin)
+        double cap = basket == null ? 0 : Capacity(basket);
+        bool expanded = false;
+        if (xauChildScaling != null && robot.PreviewUnifiedBasket(signal, decision, expandChildren: true) is X.Basket alternative &&
+            alternative.InitialWanted > (basket?.InitialWanted ?? 0) && alternative.ExitUtc > decision)
+        {
+            seed.RecordXauExpandedChildren("Considered");
+            double extraCapacity = Capacity(alternative);
+            if (extraCapacity <= cap)
+                seed.RecordXauExpandedChildren("BudgetLimited");
+            else
+            {
+                double risk = ChildRisk(alternative) / (unit * capital);
+                var (adaptiveScore, sample) = xauEdge!.RankAtRisk(contract, extraCapacity * risk);
+                double ordinaryScore = cap > 0 ? xauEdge.RankAtRisk(contract, cap * risk).Score : 0;
+                if (xauChildScaling == "capacity" || sample == 32 && adaptiveScore > Math.Max(0, ordinaryScore))
+                {
+                    basket = alternative;
+                    cap = extraCapacity;
+                    expanded = true;
+                    seed.RecordXauExpandedChildren("Selected");
+                }
+                else
+                    seed.RecordXauExpandedChildren("EvidenceLimited");
+            }
+        }
+        if (basket == null || cap < symbol.VolumeInUnitsMin)
             return null;
 
+        double oneChildRisk = ChildRisk(basket);
         var geometry = new SeedGeometry(basket.Entry, basket.Stop, basket.Target, basket.ExitUtc,
             oneChildRisk, Math.Abs(symbol.Ask - symbol.Bid), signal.Side);
-        var contract = new UnifiedXauEdge.Key(signal.Origin, signal.Side, currentXauRegime);
-        double rankRisk = (cap / unit) * oneChildRisk / Math.Min(host.Account.Balance, host.Account.Equity);
+        double rankRisk = (cap / unit) * oneChildRisk / capital;
         var (score, count) = seed.EvidenceRankEnabled && xauEdge != null
             ? fromPool ? xauEdge.RankPooledAtRisk(contract, rankRisk) : xauEdge.RankAtRisk(contract, rankRisk)
             : (0d, 0);
         return new(new(1, 0), 0, 0, 0, 0, at, decision, geometry,
             symbol.GetEstimatedMargin(signal.Side > 0 ? TradeType.Buy : TradeType.Sell, cap),
-            (cap / unit) * oneChildRisk * 1.5, cap, score, count, XauBasket: true);
+            (cap / unit) * oneChildRisk * 1.5, cap, score, count, XauBasket: true, ExpandedXauChildren: expanded);
     }
 
     bool CommitUnifiedBasket(UnifiedTradeIntent intent)
@@ -204,9 +233,14 @@ sealed partial class Simulation
             Dfii10 = !actualVintage || signal.Side > 0 ? new() { Delta = delta, AvailableUtc = move.AvailableUtc } : null
         });
         leg.EntryBalance = host.Account.Balance;
-        leg.Call("PrepareBasket", signal, host.Server.TimeInUtc);
+        if (intent.ExpandedXauChildren)
+            ((X.RizanRobot)leg.Context).PrepareUnifiedExpandedBasket(signal, host.Server.TimeInUtc);
+        else
+            leg.Call("PrepareBasket", signal, host.Server.TimeInUtc);
         if (leg.Basket == null)
             return false;
+        if (intent.ExpandedXauChildren)
+            seed.RecordXauExpandedChildren("Prepared");
         leg.Tracked = leg.Basket;
         unifiedXauBasketTimes.Add(at.Ticks);
         if (ResearchXau.AuditedOrigin(signal.Origin))

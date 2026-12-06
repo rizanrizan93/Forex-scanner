@@ -11,7 +11,8 @@ readonly record struct UnifiedTradeIntent(
     ModuleKey Module, int SlIndex, int TpIndex, int HoldIndex, int RiskIndex,
     DateTime SignalTime, DateTime DecisionTime, SeedGeometry Geometry,
     double EstimatedMargin, double EstimatedStressedLoss, double RequestedUnits,
-    double GrowthScore, int MaturedSamples, bool Recovery = false, bool XauBasket = false, bool BtcBasket = false, bool EurBasket = false, bool StructuralEvidence = false);
+    double GrowthScore, int MaturedSamples, bool Recovery = false, bool XauBasket = false,
+    bool BtcBasket = false, bool EurBasket = false, bool StructuralEvidence = false, bool ExpandedXauChildren = false);
 
 sealed class PairedGrowthEvidence
 {
@@ -167,6 +168,7 @@ sealed partial class SeedController
     public void RecordD1GrowthAdmission(bool allowed) =>
         Bump(allowed ? "D1756IncumbentAllowed" : "D1756IncumbentRejected");
     public void RecordXauRegimeReject() => Bump("XauMarketRegimeRejected");
+    public void RecordXauExpandedChildren(string status) => Bump("XauExpandedChildren" + status);
     public Func<bool>? BtcBasketPending { get; set; }
     public Func<string, string, bool>? OwnsBtcBasketOrder { get; set; }
     public Func<string, string, bool>? IsCurrentBtcBasketOrder { get; set; }

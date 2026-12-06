@@ -209,6 +209,8 @@ def run(args):
         env["RESEARCH_ROUTER_AUDIT_DIR"] = str(args.output / "router-audit")
     if args.xau_vintage_context:
         env["RESEARCH_XAU_VINTAGE_CONTEXT"] = str(args.xau_vintage_context.resolve())
+    if args.xau_child_scaling:
+        env["RESEARCH_XAU_CHILD_SCALING"] = args.xau_child_scaling
     if args.wider_spread:
         env["RESEARCH_V8_SPREAD_X2"] = "1"
     if args.path_seed is not None:
@@ -218,7 +220,9 @@ def run(args):
                str((inputs / "eur_2012_2026.csv").resolve()),
                str(args.output / "receipt.json"), "research", "2012", str(profile[0]["EndYear"])]
     (args.output / "run.json").write_text(json.dumps({
-        "arm": args.arm, "cost": args.cost, "variant": args.variant,
+        "arm": f"v9-xau-children-{args.xau_child_scaling}" if args.xau_child_scaling else args.arm,
+        "cost": args.cost, "variant": args.variant,
+        **({"base_arm": args.arm} if args.xau_child_scaling else {}),
         **({"shock_start": args.shock_start.isoformat()} if args.variant == "shock" else {}),
         "runtime_sha256": digest(args.runtime),
         "runtime_inputs": {name: digest(inputs / name) for name in CANONICAL}
@@ -264,8 +268,12 @@ if __name__ == "__main__":
     parser.add_argument("--smc250-tape", type=Path, help="Verified tape produced by prepare_v9_smc250.py")
     parser.add_argument("--r8-tape", type=Path, help="Directory produced by prepare_r8_sweep.py")
     parser.add_argument("--xau-vintage-context", type=Path, help="Verified point-in-time ALFRED context CSV")
+    parser.add_argument("--xau-child-scaling", choices=("capacity", "paired"),
+                        help="Preregistered CP63 child-capacity ablation")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.xau_child_scaling and args.arm != "v9-xau-displacement-full":
+        parser.error("--xau-child-scaling requires the CP63 v9-xau-displacement-full control")
     if (args.arm in ("r8-causal-sweep", "r8-qualified-rank")) != bool(args.r8_tape):
         parser.error("--r8-tape is required only for the R8 arms")
     if (args.arm == "v9-smc250") != bool(args.smc250_tape):

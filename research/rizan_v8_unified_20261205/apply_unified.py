@@ -87,11 +87,26 @@ def apply(tree):
            ||at.Hour<5"""),
     ])
     rewrite(tree / "source/xau/FrozenCore.cs", [
+        ("public sealed class Basket\n{", """public sealed class Basket
+{
+#if REPLAY
+    internal bool ResearchExpandedChildren { get; set; }
+#endif"""),
         ("if(exit>daily)exit=daily;", """if(exit>daily
 #if REPLAY
            &&!global::ResearchXau.HoldsOvernight(signal.Origin)
 #endif
         )exit=daily;"""),
+    ])
+    rewrite(tree / "source/xau/XauSendReference.cs", [
+        ("  var b=FrozenCore.StartBasket(contract", """#if REPLAY
+  if(template.ResearchExpandedChildren)contract=contract with{BalanceStepUsd=contract.BalanceStepUsd*.5};
+#endif
+  var b=FrozenCore.StartBasket(contract"""),
+        ("  b.Sequence=template.Sequence;return b;", """#if REPLAY
+  b.ResearchExpandedChildren=template.ResearchExpandedChildren;
+#endif
+  b.Sequence=template.Sequence;return b;"""),
     ])
     rewrite(native / "ApiStubs.cs", [
         (" protected TradeResult ExecuteMarketOrder(TradeType side,string symbol,double volume,string label,double sl,double tp,string comment){",
@@ -297,14 +312,29 @@ def apply(tree):
     begin = text.index("        var side=s.Side==1 ? TradeType.Buy : TradeType.Sell;double entry=", text.index("    private void PrepareBasket"))
     end = text.index("        _state.LastSignalUtc=s.AtUtc;Changed();", begin)
     build = text[begin:end].replace("ExecutionContract", "executionContract").replace("        var b=FrozenCore.StartBasket", "        return FrozenCore.StartBasket")
-    text = text[:begin] + "        var b=BuildPreparedBasket(s,now,ExecutionContract);\n" + text[end:]
+    text = text[:begin] + "        var b=BuildPreparedBasket(s,now,ExecutionContract,expandChildren);\n" + text[end:]
+    original_prepare = "    private void PrepareBasket(Signal s,DateTime now)"
+    if text.count(original_prepare) != 1:
+        raise ValueError("XAU prepare anchor mismatch")
+    text = text.replace(original_prepare, """    private void PrepareBasket(Signal s,DateTime now) => PrepareBasketCore(s,now,false);
+    private void PrepareBasketCore(Signal s,DateTime now,bool expandChildren)""")
     needle = "    private void QueueStage(int stage,double fill)"
-    helper = """    private Basket? BuildPreparedBasket(Signal s, DateTime now, FrozenContract executionContract)
+    helper = """    private Basket? BuildPreparedBasket(Signal s, DateTime now, FrozenContract executionContract, bool expandChildren)
     {
-""" + build + """    }
+#if REPLAY
+        if (expandChildren)
+            executionContract = executionContract with { BalanceStepUsd = executionContract.BalanceStepUsd * .5 };
+#endif
+""" + build.replace("        return FrozenCore.StartBasket", "        var basket=FrozenCore.StartBasket") + """#if REPLAY
+        if (basket != null)
+            basket.ResearchExpandedChildren = expandChildren;
+#endif
+        return basket;
+    }
 #if REPLAY
     internal double UnifiedChildUnits => Contract.ChildUnits;
-    internal Basket? PreviewUnifiedBasket(Signal s, DateTime now)
+    internal void PrepareUnifiedExpandedBasket(Signal s, DateTime now) => PrepareBasketCore(s,now,true);
+    internal Basket? PreviewUnifiedBasket(Signal s, DateTime now, bool expandChildren = false)
     {
         if (!Symbol.MarketHours.IsOpened(now) || !EntryFamilies.ValidOrigin(s.Origin) ||
             now<_state.XauResumeUtc || Symbol.Ask-Symbol.Bid>1.5 ||
@@ -313,7 +343,7 @@ def apply(tree):
         var contract = EntryFamilies.XauContract(Contract with {
             RiskFraction=Math.Min(Contract.RiskFraction,RiskCap), Slip=.10, CommissionPerSide=.06
         },s.Origin,s.Side);
-        return BuildPreparedBasket(s,now,contract);
+        return BuildPreparedBasket(s,now,contract,expandChildren);
     }
 #endif
 """

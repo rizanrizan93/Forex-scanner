@@ -1,0 +1,115 @@
+"""Join native CP73 child execution to the verified complete wallet receipts."""
+
+import argparse
+from collections import defaultdict
+import json
+import math
+from pathlib import Path
+from statistics import mean, median
+
+from run_replay import CANONICAL, SIGNALS, digest
+from validate_native import load
+
+
+BASE = "v9-xau-displacement-full"
+MODES = ("capacity", "paired")
+CUTOFF = "2026-11-13T03:00:00Z"
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def xau_activity(native):
+    windows = {"full":[],"2012_to_2018":[],"2019_to_2026":[]}
+    for order in native["OrderLedger"]:
+        if order["SymbolName"]=="XAUUSD" and order["Label"].startswith("RZXRC1|"):
+            windows["full"].append(order)
+            windows["2012_to_2018" if order["EntryTime"][:4]<"2019" else "2019_to_2026"].append(order)
+    report = {}
+    for label, orders in windows.items():
+        grouped = defaultdict(list)
+        for order in orders:
+            grouped[order["Label"].split("|")[1]].append(order)
+        quantities = [o["VolumeInUnits"] for o in orders]
+        first = [min(bucket,key=lambda trade:trade["EntryTime"])["VolumeInUnits"] for bucket in grouped.values()]
+        pnls = [math.fsum(o["NetProfit"] for o in bucket) for bucket in grouped.values()]
+        report[label] = {"native_orders":len(orders),"native_baskets":len(grouped),
+                         "positive_baskets":sum(pnl>0 for pnl in pnls),"net_pnl_usd":math.fsum(pnls),
+                         "total_child_units":math.fsum(quantities),"max_child_per_filled_order":max(quantities,default=0),
+                         "avg_child_per_filled_order":mean(quantities) if quantities else 0,
+                         "median_child_per_filled_order":median(quantities) if quantities else 0,
+                         "mean_child_per_first_filled_order":mean(first) if first else 0}
+    return report
+
+
+def limit_metrics(row):
+    return dict(floating_dd=row["floating_dd_pct"]<60,margin=row["margin_max_pct"]<=50,
+                sampled_mc=row["sampled_equity_worst_p95"]<60,regime_mc=row["daily_regime_worst_p95"]<60,
+                frequency=row["avg_baskets_per_calendar_month"]>=15)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    for name in ("runs","control-runs","receipts","runtime","output"):
+        parser.add_argument(f"--{name}",type=Path,required=True)
+    args = parser.parse_args()
+    controls = {}
+    for c in (1,2):
+        dir_name = args.control_runs/f"{BASE}-B{c}"
+        control,sha = load(dir_name)
+        prior = read(args.receipts/f"{BASE}_B{c}.json")
+        if sha!=prior["raw_receipt_sha256"] or control["Summary"]["ActualCutoff"]!=CUTOFF:
+            raise ValueError("CP63 frozen control receipt mismatch")
+        controls[c] = (control, prior)
+    disabled,disabled_sha = load(args.runs/"control-B1")
+    if disabled != controls[1][0] or disabled_sha!=controls[1][1]["raw_receipt_sha256"]:
+        raise ValueError("Optional CP73 code changed disabled-control execution")
+    rows = []
+    runtime = digest(args.runtime)
+    for mode in MODES:
+        for cost in (1,2):
+            arm = f"v9-xau-children-{mode}"
+            folder = args.runs/f"{mode}-B{cost}"
+            candidate,sha = load(folder)
+            run = read(folder/"run.json")
+            receipt = f"{arm}_B{cost}.json"
+            record = read(args.receipts/receipt)
+            annual = candidate["Annual"]
+            if (run["arm"]!=arm or run["base_arm"]!=BASE or run["cost"]!=cost or run["variant"]!="canonical" or
+                run["runtime_sha256"]!=runtime or record["runtime_sha256"]!=runtime or
+                run["runtime_inputs"]!=CANONICAL or run["source15"]!=SIGNALS or sha!=record["raw_receipt_sha256"] or
+                digest(folder/"profile.json")!=record["profile_sha256"] or
+                candidate["Summary"]["ActualCutoff"]!=CUTOFF or candidate["CashFlows"] or len(annual)!=15 or
+                annual[0]["Start"]!=100 or any(y["Deposits"]!=0 for y in annual) or
+                abs(record["cash_reconciliation_residual_usd"])>1e-6):
+                raise ValueError(f"CP73 provenance or wallet mismatch in {folder}")
+            control, prior = controls[cost]
+            keys = ("ending_balance","floating_dd_pct","sampled_equity_worst_p95","daily_regime_worst_p95",
+                    "margin_max_pct","baskets","avg_baskets_per_calendar_month","pf","raw_receipt_sha256",
+                    "runtime_sha256","profile_sha256","cash_reconciliation_residual_usd","target_gap_usd")
+            row = {k:record[k] for k in keys}
+            early = next(y["End"] for y in annual if y["Year"]==2018)
+            control_early = next(y["End"] for y in control["Annual"] if y["Year"]==2018)
+            row.update(arm=arm,cost=cost,wider_spread=False,receipt="receipts/"+receipt,
+                       end_2018=early,versus_cp63_end_pct=100*(row["ending_balance"]/prior["ending_balance"]-1),
+                       versus_cp63_end_2018_pct=100*(early/control_early-1),gates=limit_metrics(row),
+                       xau_modeled_activity=xau_activity(candidate),cp63_xau_modeled_activity=xau_activity(control),
+                       counters={k:v for k,v in record["unified"]["Counters"].items() if "XauExpandedChildren" in k})
+            rows.append(row)
+    eligible = []
+    for mode in MODES:
+        pair = [r for r in rows if r["arm"]==f"v9-xau-children-{mode}"]
+        if all(r["versus_cp63_end_2018_pct"]>0 and r["versus_cp63_end_pct"]>0 and all(r["gates"].values()) for r in pair):
+            eligible.append(mode)
+    d = dict(status="PAIRED_ELIGIBLE_FOR_WIDER_STRESS" if eligible else "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+             prereg="V9_CP73_XAU_CHILD_CAPACITY_PREREG.json",control=BASE,cutoff=CUTOFF,
+             runtime_sha256=runtime,disabled_control_raw_exact=True,disabled_control_raw_sha256=disabled_sha,
+             wider_stress_eligible=eligible,rows=rows)
+    args.output.write_text(json.dumps(d,indent=2,allow_nan=False)+"\n")
+    print(json.dumps({"status":d["status"],"rows":[{k:r[k] for k in ("arm","cost","end_2018","ending_balance",
+                  "versus_cp63_end_pct","gates","counters")} for r in rows]}))
+
+
+if __name__ == "__main__":
+    main()

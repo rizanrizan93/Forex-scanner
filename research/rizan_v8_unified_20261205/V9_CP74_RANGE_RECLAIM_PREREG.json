@@ -1,0 +1,9 @@
+{
+  "status": "PREREGISTERED_BEFORE_SCREENING",
+  "objective": "Increase the number of economically non-overlapping profitable baskets in observed range-like conditions including years with weak bootstrap growth.",
+  "hypothesis": "A completed short intraday bar that sweeps a known range boundary and closes back inside a low-efficiency range can identify reversible liquidity dislocations. An optional close-location filter distinguishes absorption from weak re-entry.",
+  "signals": "On canonical XAU M1 aggregate complete 30- and 60-minute UTC bars. Reference previous 12 or 24 slots, including at least 90% complete bars. Trade a reclaim only when pre-event 24-slot efficiency <= 0.35. At least 0.10 prior ATR penetration and 0.15 prior ATR re-entry. Mirror buy and sell. The stricter family additionally requires a directional body and a close in the last third of the bar favorable to the entry. Ambiguous two-sided sweeps are skipped. All inputs have closed by the candidate decision.",
+  "contracts": "Stops 1.3 or 1.8 prior ATR, 2 or 3.5R targets, holding period 4 or 8 completed-bar lengths. Open on the first available M1 quote at the decision or next minute only. CP64 native-like shadow bid/ask, stop-first, gap and rollover convention, plus normal, 2x cost and 2x fees with wider quotes. One selected non-overlapping XAU sleeve per cost.",
+  "selection": "Reuse the existing rolling 48-record paired geometric selection, minimum 24 strictly matured triple-cost shadow returns, independently by contract. Diagnostic windows only. Verify independently regenerated 2016 and 2023 raw and online prefixes.",
+  "decision": "Advance to native trial only with at least 180 selected stressed trades, profit factor >= 1.10 in the widened stress case and positive net geometric growth at all 3 costs overall and in both 2012–2018 and 2019–2026 diagnostic windows at wider stress. Do not claim a continuous wallet from normalized shadow outcomes."
+}
