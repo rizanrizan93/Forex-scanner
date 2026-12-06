@@ -137,7 +137,7 @@
   },
   "latest_edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json",
   "v9_research": {
-    "state": "ACTIVE",
+    "state": "PAUSED WITH REPRODUCIBLE CHECKPOINT",
     "eligible_final_champion": null,
     "structural_ablation": "V9_CP55_STRUCTURAL_TERMINALS.json",
     "original_cp17b": "V9_CP56_SOURCE15_DONOR_TERMINAL.json",
@@ -150,8 +150,8 @@
       "qualification": "Highest V8/V9 terminal nominal stress balance in the research directory. Experimental control only, normal regime MC fails and normal balance regresses."
     },
     "v4_swing_terminal": "V9_CP59_V4_SWING_RECOVERY_TERMINAL.json",
-    "smc250_prereg": "V9_CP60_SMC250_DONOR_PREREG.json",
     "smc250_terminal": "V9_CP60_SMC250_DONOR_TERMINAL.json",
-    "r12_attribution": "V9_CP61_R12_HISTORICAL_ATTRIBUTION.json"
+    "r12_attribution": "V9_CP61_R12_HISTORICAL_ATTRIBUTION.json",
+    "r12_terminal": "V9_CP61_R12_COMPOUNDING_TERMINAL.json"
   }
 }

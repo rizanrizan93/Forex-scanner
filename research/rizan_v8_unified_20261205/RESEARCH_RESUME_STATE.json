@@ -1,8 +1,8 @@
 {
-  "status": "INCOMPLETE",
+  "status": "PAUSED WITH REPRODUCIBLE CHECKPOINT",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Use the current Git head for the terminal receipts in this directory.",
-  "last_financial_checkpoint": "V9_CP60_SMC250_DONOR_TERMINAL.json",
+  "last_financial_checkpoint": "V9_CP61_R12_COMPOUNDING_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -15,10 +15,10 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP61_R12_COMPOUNDING_PREREG.json",
+    "current_batch": "V9_CP61_R12_COMPOUNDING_TERMINAL.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
-    "last_batch_status": "NATIVE_EXECUTION"
+    "last_batch_status": "PAIRED_TERMINAL_NO_PROMOTION"
   },
   "champions": "LATEST_CHAMPION.json",
   "reproduction": "REPRODUCTION_GUIDE.md",
@@ -110,7 +110,16 @@
       "availability": "Downloadable from the active workspace only. The private retention upload was rejected due to quota. GitHub contains replicateable sources, audited summaries and checksum anchors. No raw market data or raw execution logs published.",
       "expires": "Workspace retention, no fixed expiry supplied"
     },
-    "smc250_donor": "V9_CP60_SMC250_DONOR_MANIFEST.json"
+    "smc250_donor": "V9_CP60_SMC250_DONOR_MANIFEST.json",
+    "v9_growth_donor_archive": {
+      "name": "RIZAN_V9_CP59_CP61_NATIVE_RECEIPTS.zip",
+      "bytes": 9498350,
+      "members": 81,
+      "sha256": "b4a598c944d6037c5d7d961b8cdaaf558dffabd85abd0e509d29a9f17948a5bf",
+      "native_terminals": 8,
+      "physical_prefix_additional_native_run": 1,
+      "availability": "Workspace download; persistent private quota rejected upload. GitHub contains the reproducible source, tested configuration and compact terminal evidence."
+    }
   },
   "random_seeds": {
     "sampled_equity": "20261205 + block + 1000 * cost; blocks 12/24/48/96",
@@ -138,7 +147,8 @@
       "CP54_ROLLING_SELECTION_DIAGNOSTIC.json",
       "V9_NATIVE_MATCHED_ATTRIBUTION.json",
       "V9_CP58_NATIVE_XAU_ATTRIBUTION_TERMINAL.json",
-      "V9_CP59_V4_SWING_RECOVERY_TERMINAL.json"
+      "V9_CP59_V4_SWING_RECOVERY_TERMINAL.json",
+      "V9_CP61_R12_COMPOUNDING_TERMINAL.json"
     ],
     "outstanding": [
       "Independent prospective data and a prospective frozen selection policy. CP54 is a historical rolling diagnostic.",
@@ -157,7 +167,7 @@
       "scope": "Modeled intraminute paths. Wider quote gate already fails on CP49. Retain the partial path manifest and defer the thousands of seconds of extra compute until a growth candidate passes broader stress."
     }
   },
-  "previous_verified_remote_checkpoint": "302ee0bc601906937ab4c5cdd677f33630935cc8",
+  "previous_verified_remote_checkpoint": "ae52c4d05d49b6b00fa00e16baa9593930589439",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -193,5 +203,6 @@
     "previous_runtime_blocker": "RESOLVED",
     "native_attribution": "V9_NATIVE_MATCHED_ATTRIBUTION.json"
   },
-  "target_status": "INCOMPLETE"
+  "target_status": "INCOMPLETE",
+  "pause_reason": "All new paired replay lanes are terminal. Original V4 swing opportunities, exact SMC250 compression and the transferred R12 recipe do not recover the archived growth. The remaining high-priority original-growth hypothesis requires historical point-in-time yield vintages and published economic schedules. Independent prospective data and actual broker execution/capacity evidence remain outstanding."
 }

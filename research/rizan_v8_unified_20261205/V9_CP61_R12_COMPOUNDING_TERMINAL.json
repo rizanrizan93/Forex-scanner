@@ -1,0 +1,224 @@
+{
+  "status": "PAIRED_TERMINAL_NO_PROMOTION",
+  "control": "rank-xau-downside-guard",
+  "prereg": "V9_CP61_R12_COMPOUNDING_PREREG.json",
+  "rows": [
+    {
+      "arm": "v9-r12-growth",
+      "cost": 1,
+      "receipt": "receipts/v9-r12-growth_B1.json",
+      "ending_balance": 95408.1355105447,
+      "floating_dd_pct": 44.987016150688085,
+      "sampled_equity_worst_p95": 59.875484289593494,
+      "daily_regime_worst_p95": 58.75714956219434,
+      "margin_max_pct": 37.14232628446439,
+      "baskets": 2803,
+      "avg_baskets_per_calendar_month": 15.659217877094973,
+      "pf": 1.1900272611664433,
+      "cash_reconciliation_residual_usd": -2.4301698431372643e-09,
+      "raw_receipt_sha256": "f86fcfcdba8396e36f323f8a4347a3e4b2fd56d56d3750e898e7b86c63818a88",
+      "runtime_sha256": "0fe474a95e405597cc96729b913c88b73f74fc6d2f14b91c32228ee517a7fc56",
+      "profile_sha256": "68d224426c9b6db22cce9983d81f5aff190b68c3868f87133069ca620df93f08",
+      "target_gap_usd": 9999904591.864489,
+      "end_2018": 95508.90944733938,
+      "native_last_order_exit": "2026-11-09T07:00:40Z",
+      "numeric_risk_pass": true,
+      "frequency_pass": true,
+      "growth_vs_cp49_pct": -4.957304107011861,
+      "source_attribution": {
+        "realized_fills": {
+          "XAU_H2_COMPRESS32": {
+            "first_fill_utc": "2012-09-12T10:00:04Z",
+            "baskets": 2,
+            "orders": 2,
+            "net_pnl_usd": -8.539999999999619,
+            "early_net_pnl_usd": -8.539999999999619,
+            "notional_usd": 3464.6939999999995
+          },
+          "XAU_H4_SWEEP16_D1": {
+            "first_fill_utc": "2014-03-20T16:00:04Z",
+            "baskets": 2,
+            "orders": 5,
+            "net_pnl_usd": -70.51699999999913,
+            "early_net_pnl_usd": -70.51699999999913,
+            "notional_usd": 77044.337
+          },
+          "XAU_H4_TREND24_D1": {
+            "first_fill_utc": "2016-04-11T04:00:04Z",
+            "baskets": 11,
+            "orders": 46,
+            "net_pnl_usd": 805.8230000001778,
+            "early_net_pnl_usd": 805.8230000001778,
+            "notional_usd": 2150514.838
+          }
+        },
+        "raw": 1159,
+        "raw_before_2019": 406,
+        "selected": 322,
+        "selected_before_2019": 71,
+        "causes": {
+          "LOW_RISK_PROBATION": 15,
+          "EDGE_BELOW_THRESHOLD": 707,
+          "POSITIVE_SHADOW_EDGE": 312,
+          "VOLATILITY_STRESS": 123,
+          "MISSING_ENTRY_BAR": 2
+        },
+        "prepared_native_baskets": 15,
+        "merged_noncolliding": 297,
+        "causal_router_sha256": "24b86026dbe2fa983a06f80cbc03626d12d7d9743481641d7ae4618258449b64"
+      },
+      "matched_vs_cp49": {
+        "common_in_control": {
+          "events": 2766,
+          "orders": 3241,
+          "pnl_usd": 98685.56327804604,
+          "cumulative_entry_notional_usd": 552037505.0496777,
+          "pnl_divided_by_entry_notional": 0.00017876604827631295
+        },
+        "common_in_challenger": {
+          "events": 2766,
+          "orders": 3252,
+          "pnl_usd": 96551.02107272562,
+          "cumulative_entry_notional_usd": 506551246.16406995,
+          "pnl_divided_by_entry_notional": 0.00019060464623050819
+        },
+        "control_only": {
+          "events": 41,
+          "orders": 70,
+          "pnl_usd": 1598.9371973672905,
+          "cumulative_entry_notional_usd": 13897404.812984211,
+          "pnl_divided_by_entry_notional": 0.00011505293390269663
+        },
+        "challenger_only": {
+          "events": 37,
+          "orders": 76,
+          "pnl_usd": -1242.8855621833472,
+          "cumulative_entry_notional_usd": 2950071.386629184,
+          "pnl_divided_by_entry_notional": -0.000421306944576516
+        },
+        "common_events_with_different_volume": 1508,
+        "control_only_overlapping_new_held_symbol": {
+          "events": 9,
+          "orders": 16,
+          "pnl_usd": -4623.077184210237,
+          "cumulative_entry_notional_usd": 4739601.61031579,
+          "pnl_divided_by_entry_notional": -0.0009754147213867222
+        },
+        "matched_size_and_geometry_delta_usd": -2134.542205320424,
+        "changed_event_net_delta_usd": -2841.822759550638
+      },
+      "growth_vs_calendar_free_pct": 0.008790248077894525,
+      "wider_spread": false
+    },
+    {
+      "arm": "v9-r12-growth",
+      "cost": 2,
+      "receipt": "receipts/v9-r12-growth_B2.json",
+      "ending_balance": 19839.412330074738,
+      "floating_dd_pct": 44.93962767119811,
+      "sampled_equity_worst_p95": 60.165575630642344,
+      "daily_regime_worst_p95": 59.980284987934205,
+      "margin_max_pct": 31.414393709749184,
+      "baskets": 1975,
+      "avg_baskets_per_calendar_month": 11.033519553072626,
+      "pf": 1.2079194843470138,
+      "cash_reconciliation_residual_usd": 7.894414011389017e-10,
+      "raw_receipt_sha256": "2997158082b8237ce42a149bb38d25272b60a0ce0b1fb0fb6a5d7d0a3ce79404",
+      "runtime_sha256": "0fe474a95e405597cc96729b913c88b73f74fc6d2f14b91c32228ee517a7fc56",
+      "profile_sha256": "68d224426c9b6db22cce9983d81f5aff190b68c3868f87133069ca620df93f08",
+      "target_gap_usd": 9999980160.58767,
+      "end_2018": 19849.88739474904,
+      "native_last_order_exit": "2026-07-22T07:30:33Z",
+      "numeric_risk_pass": false,
+      "frequency_pass": false,
+      "growth_vs_cp49_pct": -16.587092196399254,
+      "source_attribution": {
+        "realized_fills": {
+          "XAU_H2_COMPRESS32": {
+            "first_fill_utc": "2012-09-12T10:00:04Z",
+            "baskets": 2,
+            "orders": 2,
+            "net_pnl_usd": -8.859999999999435,
+            "early_net_pnl_usd": -8.859999999999435,
+            "notional_usd": 3464.794
+          },
+          "XAU_H4_SWEEP16_D1": {
+            "first_fill_utc": "2016-09-12T12:00:04Z",
+            "baskets": 1,
+            "orders": 3,
+            "net_pnl_usd": -35.045999999997676,
+            "early_net_pnl_usd": -35.045999999997676,
+            "notional_usd": 29225.746
+          },
+          "XAU_H4_TREND24_D1": {
+            "first_fill_utc": "2016-04-11T04:00:04Z",
+            "baskets": 11,
+            "orders": 34,
+            "net_pnl_usd": -144.90349999994996,
+            "early_net_pnl_usd": -144.90349999994996,
+            "notional_usd": 323371.78099999996
+          }
+        },
+        "raw": 1159,
+        "raw_before_2019": 406,
+        "selected": 322,
+        "selected_before_2019": 71,
+        "causes": {
+          "LOW_RISK_PROBATION": 15,
+          "EDGE_BELOW_THRESHOLD": 707,
+          "POSITIVE_SHADOW_EDGE": 312,
+          "VOLATILITY_STRESS": 123,
+          "MISSING_ENTRY_BAR": 2
+        },
+        "prepared_native_baskets": 14,
+        "merged_noncolliding": 297,
+        "causal_router_sha256": "24b86026dbe2fa983a06f80cbc03626d12d7d9743481641d7ae4618258449b64"
+      },
+      "matched_vs_cp49": {
+        "common_in_control": {
+          "events": 1880,
+          "orders": 2159,
+          "pnl_usd": 24464.503075246237,
+          "cumulative_entry_notional_usd": 109495837.1215991,
+          "pnl_divided_by_entry_notional": 0.00022342861352872732
+        },
+        "common_in_challenger": {
+          "events": 1880,
+          "orders": 2162,
+          "pnl_usd": 19944.191330075464,
+          "cumulative_entry_notional_usd": 92937485.50523105,
+          "pnl_divided_by_entry_notional": 0.00021459792269668077
+        },
+        "control_only": {
+          "events": 18,
+          "orders": 26,
+          "pnl_usd": -779.920026315574,
+          "cumulative_entry_notional_usd": 2187578.6244736845,
+          "pnl_divided_by_entry_notional": -0.0003565220548373282
+        },
+        "challenger_only": {
+          "events": 95,
+          "orders": 125,
+          "pnl_usd": -204.7789999999362,
+          "cumulative_entry_notional_usd": 463051.23,
+          "pnl_divided_by_entry_notional": -0.00044223832425612213
+        },
+        "common_events_with_different_volume": 1385,
+        "control_only_overlapping_new_held_symbol": {
+          "events": 6,
+          "orders": 14,
+          "pnl_usd": -1204.0450263156458,
+          "cumulative_entry_notional_usd": 1053935.7794736843,
+          "pnl_divided_by_entry_notional": -0.0011424273184054187
+        },
+        "matched_size_and_geometry_delta_usd": -4520.311745170773,
+        "changed_event_net_delta_usd": 575.1410263156378
+      },
+      "growth_vs_calendar_free_pct": 7.030131699004016e-06,
+      "wider_spread": false
+    }
+  ],
+  "causal_calendar_free_control": "v9-v4-swing-calendar-free",
+  "source_checkpoint": "ae52c4d05d49b6b00fa00e16baa9593930589439",
+  "decision": "Original native R12 sizing and loss throttle improve the calendar-free control by less than 0.01% at each cost. Both balances remain below CP49. Cost-2 sampled-equity MC and frequency fail. The historical growth magnitude is not recovered by copying risk inputs or signal geometry alone."
+}

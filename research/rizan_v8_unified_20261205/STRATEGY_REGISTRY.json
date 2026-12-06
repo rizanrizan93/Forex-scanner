@@ -439,9 +439,10 @@
     "terminal": "V9_CP60_SMC250_DONOR_TERMINAL.json"
   },
   "v9_r12_native_growth": {
-    "status": "CANDIDATE_NATIVE_RESEARCH",
+    "status": "PAIRED_TERMINAL_NO_PROMOTION",
     "prereg": "V9_CP61_R12_COMPOUNDING_PREREG.json",
     "historical_attribution": "V9_CP61_R12_HISTORICAL_ATTRIBUTION.json",
-    "source_recipe": "V9_CP61_R12_GROWTH_RECIPE.json"
+    "source_recipe": "V9_CP61_R12_GROWTH_RECIPE.json",
+    "terminal": "V9_CP61_R12_COMPOUNDING_TERMINAL.json"
   }
 }

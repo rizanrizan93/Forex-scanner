@@ -1155,6 +1155,28 @@
       "raw_receipt_sha256": "10e99b31988cc07a334479cfd4e5f909bf168b6f0001ebf9025e2bef21ba9dfd",
       "runtime_sha256": "e58162570f47b052bd28e3fd350739a6759c9173b4cc7523bafaf0e4cf3155a3",
       "profile_sha256": "ca4d1f979afcabc510ac4fc1715509525a7984e9c38e9a3399837a18639d885f"
+    },
+    {
+      "arm": "v9-r12-growth",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-r12-growth_B1.json",
+      "end_usd": 95408.1355105447,
+      "wider_spread": false,
+      "raw_receipt_sha256": "f86fcfcdba8396e36f323f8a4347a3e4b2fd56d56d3750e898e7b86c63818a88",
+      "runtime_sha256": "0fe474a95e405597cc96729b913c88b73f74fc6d2f14b91c32228ee517a7fc56",
+      "profile_sha256": "68d224426c9b6db22cce9983d81f5aff190b68c3868f87133069ca620df93f08"
+    },
+    {
+      "arm": "v9-r12-growth",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-r12-growth_B2.json",
+      "end_usd": 19839.412330074738,
+      "wider_spread": false,
+      "raw_receipt_sha256": "2997158082b8237ce42a149bb38d25272b60a0ce0b1fb0fb6a5d7d0a3ce79404",
+      "runtime_sha256": "0fe474a95e405597cc96729b913c88b73f74fc6d2f14b91c32228ee517a7fc56",
+      "profile_sha256": "68d224426c9b6db22cce9983d81f5aff190b68c3868f87133069ca620df93f08"
     }
   ],
   "failed_attempts": [
@@ -1268,11 +1290,12 @@
     },
     "r12_native_growth": {
       "prereg": "V9_CP61_R12_COMPOUNDING_PREREG.json",
-      "status": "NATIVE_EXECUTION",
+      "status": "PAIRED_TERMINAL_NO_PROMOTION",
       "historical_attribution": "V9_CP61_R12_HISTORICAL_ATTRIBUTION.json",
       "runtime_sha256": "0fe474a95e405597cc96729b913c88b73f74fc6d2f14b91c32228ee517a7fc56",
       "early_risk_selftest_pass": true,
-      "unified_selftest_pass": 30
+      "unified_selftest_pass": 30,
+      "terminal": "V9_CP61_R12_COMPOUNDING_TERMINAL.json"
     }
   }
 }
