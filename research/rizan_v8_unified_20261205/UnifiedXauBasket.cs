@@ -14,16 +14,16 @@ sealed partial class Simulation
     int xauRegimeCursor;
     int currentXauRegime;
     readonly string? xauChildScaling = Environment.GetEnvironmentVariable("RESEARCH_XAU_CHILD_SCALING");
+    readonly string? xauProtectedAdd = Environment.GetEnvironmentVariable("RESEARCH_XAU_PROTECTED_ADD");
     readonly HashSet<long> unifiedXauBasketTimes = new();
 
     void ConfigureUnifiedBasket()
     {
-        string? protectedAdd = Environment.GetEnvironmentVariable("RESEARCH_XAU_PROTECTED_ADD");
         string? arm = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED");
         if (xauChildScaling != null && (xauChildScaling is not ("capacity" or "paired") ||
             arm != "v9-xau-displacement-full"))
             throw new InvalidOperationException("UNIFIED_XAU_CHILD_SCALING_SCOPE");
-        if (protectedAdd != null && (protectedAdd is not ("protect" or "scale") ||
+        if (xauProtectedAdd != null && (xauProtectedAdd is not ("protect" or "scale") ||
             arm != "v9-xau-displacement-full" || xauChildScaling != null))
             throw new InvalidOperationException("UNIFIED_XAU_PROTECTED_ADD_SCOPE");
         if (!seed.XauBasketEnabled)
@@ -31,9 +31,10 @@ sealed partial class Simulation
         if (MacroDirection.Enabled || CP34BExecution.FullRecovered)
             throw new InvalidOperationException("UNIFIED_XAU_SCOPE");
         unifiedXauLeg = legs.Single(l => l.IsXau);
-        if (protectedAdd != null && unifiedXauLeg.Context is X.RizanRobot robot)
+        if (xauProtectedAdd != null)
         {
-            robot.ResearchProtectedAddMode = protectedAdd;
+            var robot = (X.RizanRobot)unifiedXauLeg.Context;
+            robot.ResearchProtectedAddMode = xauProtectedAdd;
             robot.ResearchProtectedAddAudit = seed.RecordXauProtectedAdd;
         }
         seed.XauBasketBusy = () => unifiedXauLeg.Basket != null || unifiedXauLeg.Acks.Count != 0;
@@ -62,6 +63,19 @@ sealed partial class Simulation
         if (seed.XauEdgeEnabled)
             xauEdge = new(AdaptiveGrowthBrain.UnifiedXauEvidence(xd, xt, xauRegimes!),
                 seed.PooledRegimeEnabled || seed.QualifiedXauIntake);
+    }
+
+    void ManageProtectedXau(Leg leg, int currentIndex, DateTime completedAt, DateTime now)
+    {
+        if (xauProtectedAdd == null || completedAt.Minute % 5 != 0 || currentIndex < 5 ||
+            (X.Basket?)leg.Basket is not X.Basket basket)
+            return;
+        for (int i=1; i<=5; i++)
+            if (xd.Rows[currentIndex-i].At != completedAt.AddMinutes(-i))
+                return;
+        seed.RecordXauProtectedAdd("ClosedBarChecks",1);
+        var robot = (X.RizanRobot)leg.Context;
+        robot.ResearchProtectWinner(basket,completedAt,xd.Rows[currentIndex-1].Close,now);
     }
 
     bool OwnsXauBasketOrder(string symbol, string label)

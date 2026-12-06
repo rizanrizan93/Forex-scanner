@@ -8,7 +8,7 @@ public abstract partial class RizanRobot
     internal string? ResearchProtectedAddMode { get; set; }
     internal Action<string,int>? ResearchProtectedAddAudit { get; set; }
 
-    void ResearchProtectWinner(Basket basket, IReadOnlyList<Candle> closed, DateTime now)
+    internal void ResearchProtectWinner(Basket basket, DateTime completedAt, double closedBid, DateTime now)
     {
         if (ResearchProtectedAddMode == null || basket.Origin != EntryFamilies.Incumbent ||
             basket.QueueStage >= 0 || basket.NextStage > 1 || basket.Accepted[0] < 1 ||
@@ -16,17 +16,12 @@ public abstract partial class RizanRobot
             now >= basket.AtUtc.AddMinutes(ExecutionContract.AddMinutes))
             return;
 
-        DateTime minute = closed[^1].OpenUtc;
-        if (minute.Minute % 5 != 4 || minute.AddMinutes(1) > now ||
-            minute.AddMinutes(-4) < basket.AtUtc)
+        if (completedAt > now || completedAt.AddMinutes(-5) < basket.AtUtc || !FrozenCore.Finite(closedBid))
             return;
-        for (int i=0; i<5; i++)
-            if (closed[closed.Count-1-i].OpenUtc != minute.AddMinutes(-i))
-                return;
 
         double initialDistance = basket.Side * (basket.Entry - basket.Stop);
         double spread = Symbol.Ask - Symbol.Bid;
-        double closedPrice = closed[^1].Close + (basket.Side < 0 ? spread : 0);
+        double closedPrice = closedBid + (basket.Side < 0 ? spread : 0);
         double executableExit = basket.Side > 0 ? Symbol.Bid : Symbol.Ask;
         if (initialDistance <= 0 || !FrozenCore.Finite(initialDistance) || spread < 0 || spread > 1.5 ||
             basket.Side * (closedPrice - basket.Entry) < initialDistance ||

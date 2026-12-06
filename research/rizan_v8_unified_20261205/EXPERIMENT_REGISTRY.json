@@ -1381,6 +1381,11 @@
       "stage": "CP68 first native cost-2 process",
       "reason": "Worker killed (-9) when three full native replays ran concurrently. Identical retry completed.",
       "resolution": "V9_CP68_XAU_VINTAGE_YIELD_TERMINAL.json"
+    },
+    {
+      "stage": "CP75 first implementation",
+      "reason": "Robot timer path not used in native replay.",
+      "resolution": "V9_CP75_NATIVE_ROUTING_CORRECTION.json"
     }
   ],
   "current_batch": {

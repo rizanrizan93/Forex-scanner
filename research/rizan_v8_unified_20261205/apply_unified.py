@@ -52,6 +52,9 @@ def apply(tree):
          'if(engine.UnifiedAudit() is object unifiedAudit)File.WriteAllText(args[2]+".unified.json",JsonSerializer.Serialize(unifiedAudit));'),
         ("if(l.IsXau&&l.Basket!=null&&(!AdaptiveGrowthBrain.Enabled",
          "if(!seed.XauBasketEnabled&&l.IsXau&&l.Basket!=null&&(!AdaptiveGrowthBrain.Enabled"),
+        ("    if(l.IsXau&&l.Basket!=null&&ix>0){dynamic b=l.Basket!;",
+         "    if(l.IsXau)ManageProtectedXau(l,ix,at,phaseTime);\n"
+         "    if(l.IsXau&&l.Basket!=null&&ix>0){dynamic b=l.Basket!;"),
         (" public object? V5Audit()=>host.V5Gate?.Audit();",
          " public object? V5Audit()=>host.V5Gate?.Audit();\n public object? UnifiedAudit()=>seed.UnifiedAudit();"),
     ])
@@ -321,11 +324,6 @@ def apply(tree):
     robot = tree / "source/xau/RizanRobot.cs"
     rewrite(robot, [
         ("public abstract class RizanRobot :", "public abstract partial class RizanRobot :"),
-        ("                if(Owned.Length>0 && b.QueueStage<0 && b.NextStage<ExecutionContract.Stages && latest.AddMinutes(1)<=b.AtUtc.AddMinutes(ExecutionContract.AddMinutes))",
-         """#if REPLAY
-                ResearchProtectWinner(b,bars,now);
-#endif
-                if(Owned.Length>0 && b.QueueStage<0 && b.NextStage<ExecutionContract.Stages && latest.AddMinutes(1)<=b.AtUtc.AddMinutes(ExecutionContract.AddMinutes))"""),
         ("        XauBatchExecution.Accept(ExecutionContract,b,_state.PendingStage,p.EntryPrice,quantity,Math.Abs(p.Commissions));ClearPending();",
          """        XauBatchExecution.Accept(ExecutionContract,b,_state.PendingStage,p.EntryPrice,quantity,Math.Abs(p.Commissions));
 #if REPLAY

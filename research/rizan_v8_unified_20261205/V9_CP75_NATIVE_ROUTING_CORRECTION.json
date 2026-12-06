@@ -1,0 +1,38 @@
+{
+  "status": "DISCARDED_IMPLEMENTATION_NOT_STRATEGY_EVIDENCE",
+  "prior_source_checkpoint": "2ad956ccc63e7d27c129b18b67e717ae2e330ac0",
+  "cause": "The first implementation invoked the new policy inside the robot timer. The native replay executes ManagePositions and QueueStage through its own minute loop and never calls that timer.",
+  "observations": [
+    {
+      "mode": "protect",
+      "cost": 1,
+      "ending_balance": 79753.07933848839,
+      "receipt_sha256": "5ae12ee0461e49da04fa66fd2dbb481472b97ae56dccbff4bda554460c64fcb9",
+      "raw_control_exact": true
+    },
+    {
+      "mode": "protect",
+      "cost": 2,
+      "ending_balance": 13437.600583226164,
+      "receipt_sha256": "91348012be89486d71bc8bf611abf2b0bfd505a5dddf234e1e9d7373cdcbad69",
+      "raw_control_exact": true
+    },
+    {
+      "mode": "scale",
+      "cost": 1,
+      "ending_balance": 79753.07933848839,
+      "receipt_sha256": "5ae12ee0461e49da04fa66fd2dbb481472b97ae56dccbff4bda554460c64fcb9",
+      "raw_control_exact": true
+    },
+    {
+      "mode": "scale",
+      "cost": 2,
+      "ending_balance": 13437.600583226164,
+      "receipt_sha256": "91348012be89486d71bc8bf611abf2b0bfd505a5dddf234e1e9d7373cdcbad69",
+      "raw_control_exact": true
+    }
+  ],
+  "diagnosis": "All four wallets and raw receipts matched CP63 exactly, with zero protected-add counters.",
+  "corrected": "Invoke the managed policy inside the shared native minute loop only after checking all five preceding XAU M1 bars. Require positive ClosedBarChecks in replay audit.",
+  "corrected_runtime_sha256": "24370227b92b9d960ca97651aa5d503c7d600774b99a4056a822c8cc6157b1c2"
+}

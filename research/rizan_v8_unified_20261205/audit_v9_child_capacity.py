@@ -2,13 +2,14 @@
 
 import argparse
 from collections import defaultdict
+from datetime import datetime
 import json
 import math
 from pathlib import Path
 from statistics import mean, median
 
 from run_replay import CANONICAL, SIGNALS, digest
-from validate_native import load
+from validate_native import load, prefix_equal
 
 
 BASE = "v9-xau-displacement-full"
@@ -53,6 +54,7 @@ def main():
     for name in ("runs","control-runs","receipts","runtime","output"):
         parser.add_argument(f"--{name}",type=Path,required=True)
     parser.add_argument("--experiment",choices=("cp73","cp75"),default="cp73")
+    parser.add_argument("--physical-prefix",type=Path)
     args = parser.parse_args()
     protected = args.experiment=="cp75"
     modes = ("protect","scale") if protected else ("capacity","paired")
@@ -101,6 +103,8 @@ def main():
                        versus_cp63_end_2018_pct=100*(early/control_early-1),gates=limit_metrics(row),
                        xau_modeled_activity=xau_activity(candidate),cp63_xau_modeled_activity=xau_activity(control),
                        counters={k:v for k,v in record["unified"]["Counters"].items() if k.startswith(audit_prefix)})
+            if protected and not row["counters"].get("XauProtectedAddClosedBarChecks"):
+                raise ValueError(f"Protected-add switch never reached the native closed-bar loop in {folder}")
             if protected and mode=="scale":
                 protect = next(r for r in rows if r["arm"]==f"{stem}-protect" and r["cost"]==cost)
                 row["versus_protect_end_pct"] = 100*(row["ending_balance"]/protect["ending_balance"]-1)
@@ -115,6 +119,19 @@ def main():
              prereg=prereg,control=BASE,cutoff=CUTOFF,
              runtime_sha256=runtime,disabled_control_raw_exact=True,disabled_control_raw_sha256=disabled_sha,
              wider_stress_eligible=eligible,rows=rows)
+    if args.physical_prefix:
+        physical, prefix_sha = load(args.physical_prefix)
+        reference, full_sha = load(args.runs/"scale-B1")
+        run = read(args.physical_prefix/"run.json")
+        if (not protected or run["variant"]!="prefix" or run["arm"]!="v9-xau-protected-scale" or
+            run["runtime_sha256"]!=runtime or not run.get("regenerated_source15") or
+            any(run["runtime_inputs"][k]==CANONICAL[k] for k in CANONICAL)):
+            raise ValueError("Expected independently physically truncated and regenerated CP75 inputs")
+        cutoff = datetime.fromisoformat("2020-12-30T00:00:00+00:00")
+        d["physical_prefix"] = dict(cost=1,scope="Physically truncated market feeds and regenerated modeled SOURCE15 and native source tapes",
+                                    financial_cutoff_utc=cutoff.isoformat(),rows_equal=prefix_equal(reference,physical,cutoff),
+                                    prefix_sha256=prefix_sha,full_sha256=full_sha,source15=run["regenerated_source15"],
+                                    physical_input_sha256=run["runtime_inputs"])
     args.output.write_text(json.dumps(d,indent=2,allow_nan=False)+"\n")
     print(json.dumps({"status":d["status"],"rows":[{k:r[k] for k in ("arm","cost","end_2018","ending_balance",
                   "versus_cp63_end_pct","gates","counters")} for r in rows]}))
