@@ -91,12 +91,23 @@ def apply(tree):
 {
 #if REPLAY
     internal bool ResearchExpandedChildren { get; set; }
+    internal double ResearchProtectedStageBudget { get; set; }
 #endif"""),
         ("if(exit>daily)exit=daily;", """if(exit>daily
 #if REPLAY
            &&!global::ResearchXau.HoldsOvernight(signal.Origin)
 #endif
         )exit=daily;"""),
+        ("public static double StageAllocation(FrozenContract c,Basket b,int stage) => stage==0 ? b.InitialRiskAllocation :\n        b.RemainingStageBudget*Math.Pow(stage+1,c.WeightPower)/Enumerable.Range(1,c.Stages-1).Sum(k=>Math.Pow(k+1,c.WeightPower));",
+         """public static double StageAllocation(FrozenContract c,Basket b,int stage)
+    {
+        if (stage==0) return b.InitialRiskAllocation;
+        double usual = b.RemainingStageBudget*Math.Pow(stage+1,c.WeightPower)/Enumerable.Range(1,c.Stages-1).Sum(k=>Math.Pow(k+1,c.WeightPower));
+#if REPLAY
+        if (stage==1 && b.ResearchProtectedStageBudget>0) return Math.Min(usual,b.ResearchProtectedStageBudget);
+#endif
+        return usual;
+    }"""),
     ])
     rewrite(tree / "source/xau/XauSendReference.cs", [
         ("  var b=FrozenCore.StartBasket(contract", """#if REPLAY
@@ -308,6 +319,25 @@ def apply(tree):
 #endif"""),
     ])
     robot = tree / "source/xau/RizanRobot.cs"
+    rewrite(robot, [
+        ("public abstract class RizanRobot :", "public abstract partial class RizanRobot :"),
+        ("                if(Owned.Length>0 && b.QueueStage<0 && b.NextStage<ExecutionContract.Stages && latest.AddMinutes(1)<=b.AtUtc.AddMinutes(ExecutionContract.AddMinutes))",
+         """#if REPLAY
+                ResearchProtectWinner(b,bars,now);
+#endif
+                if(Owned.Length>0 && b.QueueStage<0 && b.NextStage<ExecutionContract.Stages && latest.AddMinutes(1)<=b.AtUtc.AddMinutes(ExecutionContract.AddMinutes))"""),
+        ("        XauBatchExecution.Accept(ExecutionContract,b,_state.PendingStage,p.EntryPrice,quantity,Math.Abs(p.Commissions));ClearPending();",
+         """        XauBatchExecution.Accept(ExecutionContract,b,_state.PendingStage,p.EntryPrice,quantity,Math.Abs(p.Commissions));
+#if REPLAY
+        if (_state.PendingStage==1 && b.ResearchProtectedStageBudget>0)
+        {
+            ResearchProtectedAddAudit?.Invoke("FilledOrders",1);
+            ResearchProtectedAddAudit?.Invoke("FilledVirtualChildren",quantity);
+        }
+#endif
+        ClearPending();"""),
+    ])
+    shutil.copyfile(HERE / "ResearchXauProtectedAdd.cs", robot.with_name("ResearchXauProtectedAdd.cs"))
     text = robot.read_text()
     begin = text.index("        var side=s.Side==1 ? TradeType.Buy : TradeType.Sell;double entry=", text.index("    private void PrepareBasket"))
     end = text.index("        _state.LastSignalUtc=s.AtUtc;Changed();", begin)

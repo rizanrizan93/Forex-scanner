@@ -12,7 +12,6 @@ from validate_native import load
 
 
 BASE = "v9-xau-displacement-full"
-MODES = ("capacity", "paired")
 CUTOFF = "2026-11-13T03:00:00Z"
 
 
@@ -53,7 +52,13 @@ def main():
     parser = argparse.ArgumentParser()
     for name in ("runs","control-runs","receipts","runtime","output"):
         parser.add_argument(f"--{name}",type=Path,required=True)
+    parser.add_argument("--experiment",choices=("cp73","cp75"),default="cp73")
     args = parser.parse_args()
+    protected = args.experiment=="cp75"
+    modes = ("protect","scale") if protected else ("capacity","paired")
+    stem = "v9-xau-protected" if protected else "v9-xau-children"
+    audit_prefix = "XauProtectedAdd" if protected else "XauExpandedChildren"
+    prereg = "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json" if protected else "V9_CP73_XAU_CHILD_CAPACITY_PREREG.json"
     controls = {}
     for c in (1,2):
         dir_name = args.control_runs/f"{BASE}-B{c}"
@@ -64,12 +69,12 @@ def main():
         controls[c] = (control, prior)
     disabled,disabled_sha = load(args.runs/"control-B1")
     if disabled != controls[1][0] or disabled_sha!=controls[1][1]["raw_receipt_sha256"]:
-        raise ValueError("Optional CP73 code changed disabled-control execution")
+        raise ValueError("Optional research code changed disabled-control execution")
     rows = []
     runtime = digest(args.runtime)
-    for mode in MODES:
+    for mode in modes:
         for cost in (1,2):
-            arm = f"v9-xau-children-{mode}"
+            arm = f"{stem}-{mode}"
             folder = args.runs/f"{mode}-B{cost}"
             candidate,sha = load(folder)
             run = read(folder/"run.json")
@@ -83,7 +88,7 @@ def main():
                 candidate["Summary"]["ActualCutoff"]!=CUTOFF or candidate["CashFlows"] or len(annual)!=15 or
                 annual[0]["Start"]!=100 or any(y["Deposits"]!=0 for y in annual) or
                 abs(record["cash_reconciliation_residual_usd"])>1e-6):
-                raise ValueError(f"CP73 provenance or wallet mismatch in {folder}")
+                raise ValueError(f"Native provenance or wallet mismatch in {folder}")
             control, prior = controls[cost]
             keys = ("ending_balance","floating_dd_pct","sampled_equity_worst_p95","daily_regime_worst_p95",
                     "margin_max_pct","baskets","avg_baskets_per_calendar_month","pf","raw_receipt_sha256",
@@ -95,15 +100,19 @@ def main():
                        end_2018=early,versus_cp63_end_pct=100*(row["ending_balance"]/prior["ending_balance"]-1),
                        versus_cp63_end_2018_pct=100*(early/control_early-1),gates=limit_metrics(row),
                        xau_modeled_activity=xau_activity(candidate),cp63_xau_modeled_activity=xau_activity(control),
-                       counters={k:v for k,v in record["unified"]["Counters"].items() if "XauExpandedChildren" in k})
+                       counters={k:v for k,v in record["unified"]["Counters"].items() if k.startswith(audit_prefix)})
+            if protected and mode=="scale":
+                protect = next(r for r in rows if r["arm"]==f"{stem}-protect" and r["cost"]==cost)
+                row["versus_protect_end_pct"] = 100*(row["ending_balance"]/protect["ending_balance"]-1)
             rows.append(row)
     eligible = []
-    for mode in MODES:
-        pair = [r for r in rows if r["arm"]==f"v9-xau-children-{mode}"]
-        if all(r["versus_cp63_end_2018_pct"]>0 and r["versus_cp63_end_pct"]>0 and all(r["gates"].values()) for r in pair):
+    for mode in modes:
+        pair = [r for r in rows if r["arm"]==f"{stem}-{mode}"]
+        if all((protected or r["versus_cp63_end_2018_pct"]>0) and
+               r["versus_cp63_end_pct"]>0 and all(r["gates"].values()) for r in pair):
             eligible.append(mode)
     d = dict(status="PAIRED_ELIGIBLE_FOR_WIDER_STRESS" if eligible else "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
-             prereg="V9_CP73_XAU_CHILD_CAPACITY_PREREG.json",control=BASE,cutoff=CUTOFF,
+             prereg=prereg,control=BASE,cutoff=CUTOFF,
              runtime_sha256=runtime,disabled_control_raw_exact=True,disabled_control_raw_sha256=disabled_sha,
              wider_stress_eligible=eligible,rows=rows)
     args.output.write_text(json.dumps(d,indent=2,allow_nan=False)+"\n")

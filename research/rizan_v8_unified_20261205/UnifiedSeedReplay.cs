@@ -169,6 +169,11 @@ sealed partial class SeedController
         Bump(allowed ? "D1756IncumbentAllowed" : "D1756IncumbentRejected");
     public void RecordXauRegimeReject() => Bump("XauMarketRegimeRejected");
     public void RecordXauExpandedChildren(string status) => Bump("XauExpandedChildren" + status);
+    public void RecordXauProtectedAdd(string status, int count)
+    {
+        string key = "XauProtectedAdd" + status;
+        unifiedCounters[key] = checked(unifiedCounters.GetValueOrDefault(key) + count);
+    }
     public Func<bool>? BtcBasketPending { get; set; }
     public Func<string, string, bool>? OwnsBtcBasketOrder { get; set; }
     public Func<string, string, bool>? IsCurrentBtcBasketOrder { get; set; }

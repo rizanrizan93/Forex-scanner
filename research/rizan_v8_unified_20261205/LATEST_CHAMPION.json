@@ -131,9 +131,9 @@
     "qualification": "Paired archived comparison, stress MC 61.6454%."
   },
   "last_challenger": {
-    "name": "v9-xau-vintage-confirm",
+    "name": "CP73 XAU child capacity",
     "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
-    "terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json"
+    "terminal": "V9_CP73_XAU_CHILD_CAPACITY_TERMINAL.json"
   },
   "latest_edge_audit": "CP41_EDGE_RECOVERY_AUDIT.json",
   "v9_research": {
@@ -163,7 +163,9 @@
     "xau_original_timing_terminal": "V9_CP69_XAU_ORIGINAL_YIELD_TIMING_TERMINAL.json",
     "cp71_residual_screen": "V9_CP71_XAU_EUR_RESIDUAL_TERMINAL.json",
     "cp71_archive_audit": "V9_CP71_TEN_BILLION_ARCHIVE_TARGET_AUDIT.json",
-    "cp72_vintage_confirmation_terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json"
+    "cp72_vintage_confirmation_terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json",
+    "cp73_child_capacity_terminal": "V9_CP73_XAU_CHILD_CAPACITY_TERMINAL.json",
+    "cp74_range_reclaim_terminal": "V9_CP74_RANGE_RECLAIM_TERMINAL.json"
   },
   "native_development_references": {
     "v7_cp13b": {

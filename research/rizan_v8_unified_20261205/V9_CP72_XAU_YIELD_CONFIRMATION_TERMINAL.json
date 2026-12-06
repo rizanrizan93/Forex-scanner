@@ -122,5 +122,11 @@
       "frequency_pass": false
     }
   ],
-  "decision": "Regresses versus CP59 at cost 1. Severe terminal stagnation persists, both costs miss basket frequency, and cost 2 fails both Monte Carlo tests. No widened-quote or production promotion under the preregistered gate."
+  "decision": "Regresses versus CP59 at cost 1. Severe terminal stagnation persists, both costs miss basket frequency, and cost 2 fails both Monte Carlo tests. No widened-quote or production promotion under the preregistered gate.",
+  "control_attribution_correction": {
+    "status": "FINANCIAL_RECEIPTS_VALID_CAUSAL_ISOLATION_NOT_ESTABLISHED",
+    "cause": "The executed CP72 compile-time overlay omitted the v9-xau-vintage-confirm runtime arm from the CP59 calendar-free XAU route, adaptive headroom, and XAU downside flag lists.",
+    "implication": "The endpoint comparisons are actual but must not be attributed solely to the new yield vote. No candidate promotion; the original receipts and parameters remain recoverable.",
+    "source": "apply_unified.py at the CP72 archived source tree 113b655903aa9d0da97f300ff2c9a09f1048b5dc"
+  }
 }

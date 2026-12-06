@@ -497,5 +497,19 @@
     "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
     "prereg": "V9_CP72_XAU_YIELD_CONFIRMATION_PREREG.json",
     "terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json"
+  },
+  "v9_xau_child_capacity": {
+    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+    "prereg": "V9_CP73_XAU_CHILD_CAPACITY_PREREG.json",
+    "terminal": "V9_CP73_XAU_CHILD_CAPACITY_TERMINAL.json"
+  },
+  "v9_xau_range_reclaim": {
+    "status": "CAUSAL_SHADOW_TERMINAL_NO_PROMOTION",
+    "prereg": "V9_CP74_RANGE_RECLAIM_PREREG.json",
+    "terminal": "V9_CP74_RANGE_RECLAIM_TERMINAL.json"
+  },
+  "v9_xau_protected_add": {
+    "status": "NATIVE_EXECUTION",
+    "prereg": "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json"
   }
 }

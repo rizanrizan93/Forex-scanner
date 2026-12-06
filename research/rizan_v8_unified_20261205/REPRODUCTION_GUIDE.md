@@ -174,4 +174,18 @@ Run `screen_v9_xau_eur_residual.py --xau <canonical XAU CSV> --eur <canonical EU
 
 ## V9 CP72 verified yield as an extra confirmation
 
-Compile through `prepare_cp56.py` and repeat `--unified-selftest`. Use `run_replay.py v9-xau-vintage-confirm <cost>` with the verified CP68 `--xau-vintage-context` and original market and SOURCE15 inputs. Audit the paired cost receipts with `audit_results.py`. The only eligibility change is an additional yield test on incumbent XAU proposals. The approved CP59 price, settlement and execution logic still runs and the submitted basket retains the original commit snapshot. The confirmation mode has its own `XauVintageConfirmedByPrice` and `XauVintageRejectedByPrice` count telemetry.
+Compile through `prepare_cp56.py` and repeat `--unified-selftest`. Use `run_replay.py v9-xau-vintage-confirm <cost>` with the verified CP68 `--xau-vintage-context` and original market and SOURCE15 inputs. Audit the paired cost receipts with `audit_results.py`. The confirmation mode records `XauVintageConfirmedByPrice` and `XauVintageRejectedByPrice` telemetry for incumbent XAU proposals.
+
+The CP73 source audit corrected the CP72 control attribution. In the executed CP72 build, three mode-specific flags outside `UnifiedSeedReplay.cs` did not include `v9-xau-vintage-confirm`. The archived CP72 balances reconcile for the code as run. Its differences from CP59 cannot isolate the effect of yield confirmation alone. See the correction recorded in the CP72 terminal. CP73 and CP75 pass their experimental switches separately to the same CP63 runtime arm.
+
+## V9 CP73 initial XAU child capacity
+
+Build the opt-in overlay with `prepare_cp56.py` and run `--unified-selftest`. Run `run_replay.py v9-xau-displacement-full <cost> --xau-child-scaling capacity` and again with `--xau-child-scaling paired`. Use result folders `capacity-B1`, `capacity-B2`, `paired-B1` and `paired-B2`, plus `control-B1` with no modifier. Leave all risk inputs as defined by CP63. Generate paired Monte Carlo receipts with `audit_results.py`, then run `audit_v9_child_capacity.py --runs <CP73 parent> --control-runs <original CP63 parent> --receipts receipts --runtime <CP73 DLL> --output <terminal>`. The research receipt reports virtual children inferred from actual filled XAU volume, original basket counts, post-cost profitable baskets and both capital trajectories through 2018.
+
+## V9 CP74 range reclaims
+
+Run `screen_v9_range_reclaim.py --xau <canonical XAU CSV> --output <terminal>`. The study compares fixed completed-bar range-reclaim geometry, causal online selection and three cost levels with non-overlapping shadow fills. Consult the two physical prefixes and the report for actual early-window profitability.
+
+## V9 CP75 protected continuation
+
+Run `run_replay.py v9-xau-displacement-full <cost> --xau-protected-add protect` followed by `--xau-protected-add scale`. Use `protect-B1`, `protect-B2`, `scale-B1`, `scale-B2`, and `control-B1` without the modifier. Build an isolated CP75 runtime and run the unified self-test. The same `audit_results.py` and `audit_v9_child_capacity.py --experiment cp75` commands verify native accounting and compare both variants. Keep the triggered protection acknowledgements, additional orders, accepted virtual children and realized basket results distinct.

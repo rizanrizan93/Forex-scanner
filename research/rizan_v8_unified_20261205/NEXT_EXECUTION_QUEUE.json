@@ -105,6 +105,24 @@
       "candidate": "Verified yield plus CP59 price confirmation",
       "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
       "dependency": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json"
+    },
+    {
+      "order": 18,
+      "candidate": "Equity-scaled initial child sizes",
+      "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP73_XAU_CHILD_CAPACITY_TERMINAL.json"
+    },
+    {
+      "order": 19,
+      "candidate": "Completed-bar range reclaims",
+      "status": "CAUSAL_SHADOW_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP74_RANGE_RECLAIM_TERMINAL.json"
+    },
+    {
+      "order": 20,
+      "candidate": "Protected favorable XAU continuation add",
+      "status": "NATIVE_EXECUTION",
+      "dependency": "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json"
     }
   ],
   "avoid_repeating": [
@@ -135,6 +153,8 @@
     "CP68 yield-only admission on the same ALFRED coverage and CP59 authority",
     "CP69 original business-day floor without calendar or an independent alpha change",
     "CP71 residual fade and momentum with unchanged hourly features, execution and costs",
-    "CP72 unconditional price-and-yield intersection on the same incumbent and risk authority"
+    "CP72 unconditional price-and-yield intersection on the same incumbent and risk authority",
+    "The same CP73 XAU balance-step expansion without changing source affordability under existing risk",
+    "The same CP74 range reclaim grid on the unchanged cost model"
   ]
 }

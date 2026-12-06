@@ -18,14 +18,24 @@ sealed partial class Simulation
 
     void ConfigureUnifiedBasket()
     {
+        string? protectedAdd = Environment.GetEnvironmentVariable("RESEARCH_XAU_PROTECTED_ADD");
+        string? arm = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED");
         if (xauChildScaling != null && (xauChildScaling is not ("capacity" or "paired") ||
-            Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") != "v9-xau-displacement-full"))
+            arm != "v9-xau-displacement-full"))
             throw new InvalidOperationException("UNIFIED_XAU_CHILD_SCALING_SCOPE");
+        if (protectedAdd != null && (protectedAdd is not ("protect" or "scale") ||
+            arm != "v9-xau-displacement-full" || xauChildScaling != null))
+            throw new InvalidOperationException("UNIFIED_XAU_PROTECTED_ADD_SCOPE");
         if (!seed.XauBasketEnabled)
             return;
         if (MacroDirection.Enabled || CP34BExecution.FullRecovered)
             throw new InvalidOperationException("UNIFIED_XAU_SCOPE");
         unifiedXauLeg = legs.Single(l => l.IsXau);
+        if (protectedAdd != null && unifiedXauLeg.Context is X.RizanRobot robot)
+        {
+            robot.ResearchProtectedAddMode = protectedAdd;
+            robot.ResearchProtectedAddAudit = seed.RecordXauProtectedAdd;
+        }
         seed.XauBasketBusy = () => unifiedXauLeg.Basket != null || unifiedXauLeg.Acks.Count != 0;
         seed.XauBasketPending = () => unifiedXauLeg.Acks.Count != 0 ||
             (unifiedXauLeg.Basket != null && (int)unifiedXauLeg.Basket.QueueStage >= 0) ||

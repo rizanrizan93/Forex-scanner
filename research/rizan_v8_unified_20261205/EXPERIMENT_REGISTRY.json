@@ -1298,6 +1298,50 @@
       "raw_receipt_sha256": "d24fd1cd52f6e348bf2157df55b8a04fe7d35111ed40339c2f32fe9d2d68e4d2",
       "runtime_sha256": "e7a9dc15f72f76220c2e384a67f5b4db8c460f66a57fc8c19e661f208bd0c6cc",
       "profile_sha256": "ee6d41fd7fd1c58e55ab5cf4170f828597aee33efc5f6ae0057cbbe1b0f5f8fd"
+    },
+    {
+      "arm": "v9-xau-children-capacity",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-children-capacity_B1.json",
+      "end_usd": 79753.07933848839,
+      "wider_spread": false,
+      "raw_receipt_sha256": "5ae12ee0461e49da04fa66fd2dbb481472b97ae56dccbff4bda554460c64fcb9",
+      "runtime_sha256": "d1efa30e47aea0490fc6e37d7b6b48e66b15875553f6844bad29bb1e44a3e538",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489"
+    },
+    {
+      "arm": "v9-xau-children-capacity",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-children-capacity_B2.json",
+      "end_usd": 13437.600583226164,
+      "wider_spread": false,
+      "raw_receipt_sha256": "91348012be89486d71bc8bf611abf2b0bfd505a5dddf234e1e9d7373cdcbad69",
+      "runtime_sha256": "d1efa30e47aea0490fc6e37d7b6b48e66b15875553f6844bad29bb1e44a3e538",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489"
+    },
+    {
+      "arm": "v9-xau-children-paired",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-children-paired_B1.json",
+      "end_usd": 79753.07933848839,
+      "wider_spread": false,
+      "raw_receipt_sha256": "5ae12ee0461e49da04fa66fd2dbb481472b97ae56dccbff4bda554460c64fcb9",
+      "runtime_sha256": "d1efa30e47aea0490fc6e37d7b6b48e66b15875553f6844bad29bb1e44a3e538",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489"
+    },
+    {
+      "arm": "v9-xau-children-paired",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-children-paired_B2.json",
+      "end_usd": 13437.600583226164,
+      "wider_spread": false,
+      "raw_receipt_sha256": "91348012be89486d71bc8bf611abf2b0bfd505a5dddf234e1e9d7373cdcbad69",
+      "runtime_sha256": "d1efa30e47aea0490fc6e37d7b6b48e66b15875553f6844bad29bb1e44a3e538",
+      "profile_sha256": "78b92c704a6119bd1d2f56bad69d1fc1affb98ae134e54ccfc9666ffc68a9489"
     }
   ],
   "failed_attempts": [
@@ -1340,9 +1384,8 @@
     }
   ],
   "current_batch": {
-    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
-    "prereg": "V9_CP72_XAU_YIELD_CONFIRMATION_PREREG.json",
-    "terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json"
+    "status": "NATIVE_EXECUTION",
+    "prereg": "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json"
   },
   "proxy_screens": [
     {
@@ -1483,7 +1526,18 @@
     "xau_vintage_confirmation": {
       "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
       "prereg": "V9_CP72_XAU_YIELD_CONFIRMATION_PREREG.json",
-      "terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json"
+      "terminal": "V9_CP72_XAU_YIELD_CONFIRMATION_TERMINAL.json",
+      "attribution_excluded_from_causal_isolation": true
+    },
+    "xau_initial_child_capacity": {
+      "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+      "prereg": "V9_CP73_XAU_CHILD_CAPACITY_PREREG.json",
+      "terminal": "V9_CP73_XAU_CHILD_CAPACITY_TERMINAL.json"
+    },
+    "xau_range_reclaim": {
+      "status": "CAUSAL_SHADOW_TERMINAL_NO_PROMOTION",
+      "prereg": "V9_CP74_RANGE_RECLAIM_PREREG.json",
+      "terminal": "V9_CP74_RANGE_RECLAIM_TERMINAL.json"
     }
   }
 }
