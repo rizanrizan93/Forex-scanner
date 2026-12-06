@@ -1,0 +1,12 @@
+{
+  "status": "PREREGISTERED_BEFORE_REPLAY",
+  "control": "CP49 rank-xau-downside-guard",
+  "hypothesis": "Native XAU appears to have negative direct realized P&L in the V9 portfolio and may occupy capacity that the original SOURCE15 control uses more productively. Removing that sleeve as an experimental control isolates its total portfolio effect. A reversible prior-paired-edge eligibility rule may retain valuable native basket opportunities despite this drag.",
+  "arms": {
+    "v9-xau-off-control": "Skip proposing native XAU baskets only; keep SOURCE15 XAU, native BTC, wallet, governance, and original raw opportunities. Experimental factorial control only.",
+    "v9-xau-qualified": "Keep all original XAU proposals eligible when their latest 32 fully settled, paired modeled outcomes support positive log-growth after one standard error at a fixed 2% test fraction. If the local regime group has fewer than 32 outcomes, use its same-origin same-side group with the same evidence requirements. Keep exactly CP49 native sizing, geometry, staging, exit, costs and authority."
+  },
+  "differences_from_cp46": "Admission is evidence-first in all regimes, including cases where market trend agrees with entry. Pooled evidence can supply sparse-regime evidence even when the trend agrees. Original directional CSV flags are excluded.",
+  "validation": "Two complete C# terminal replays per challenger, canonical normal and fee multiplier 2 using the same native CP49 control, cash reconciliation, matched events, margin and both Monte Carlo methods. An arm must increase balance in both costs and pass all ordinary metrics plus the 15-basket rate before starting expensive follow-up trials.",
+  "guards": "No change to hard or internal limits, SOURCE15 opportunities, trading dates, wallet initialization, historic high-water mark, or production. The off arm is strictly an experimental control, with no final engine eligibility."
+}
