@@ -1,0 +1,34 @@
+name: RIZAN CP88 growth-only native build and selftest
+on:
+  push:
+    branches: ['research/v9-cp88-growth-only-20261207']
+    paths:
+      - '.github/workflows/rizan-cp88-growth-only-selftest.yml'
+      - 'research/rizan_v8_unified_20261205/UnifiedSeedReplay.cs'
+      - 'research/rizan_v8_unified_20261205/UnifiedReplaySelfTest.cs'
+permissions:
+  contents: read
+jobs:
+  native-selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Rebuild pinned research runtime and execute tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin 46c0a465414748ca221b7886e19253bac311bfc0 5b1579ca6ac87adbbb67691cba4d32ea6ee2cdfe 03e574f523c4bf63ca42520a94472af1dc3130ad 64f4b0a992ec99d2c441b7e804a39bff5e2e3e34
+          python research/rizan_v8_unified_20261205/prepare_cp56.py "$RUNNER_TEMP/cp88" --dotnet "$(command -v dotnet)"
+          dotnet "$RUNNER_TEMP/cp88/build/NovemberReplay.dll" --unified-selftest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-v9-cp88-native-runtime
+          path: ${{ runner.temp }}/cp88/build
+          retention-days: 7
+          if-no-files-found: error
