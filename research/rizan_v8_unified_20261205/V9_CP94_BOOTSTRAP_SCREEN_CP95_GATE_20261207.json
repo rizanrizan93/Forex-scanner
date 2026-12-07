@@ -1,0 +1,104 @@
+{
+  "status": "SIX_NATIVE_2012_2018_TERMINAL_SCREENS_CP95_GATE_TESTED_FULL_50K_IN_PROGRESS",
+  "target_usd": 1000000000000,
+  "initial": 100,
+  "cutoff": "2018-12-31T21:59:00Z",
+  "cost": 1,
+  "control_2018": 952.0326921053063,
+  "rows": [
+    {
+      "arm": "handoff5000",
+      "end": 2267.784771052748,
+      "dd": 76.08106523102532,
+      "margin": 54.11413097928484,
+      "baskets": 726,
+      "errors": 0,
+      "sha": "5ab768e8184cacdc781ad1350d9c107846c9a0881c6bc4809231156a8c154ec3",
+      "pre_handoff_368_order_ledger_exact": true
+    },
+    {
+      "arm": "handoff10000",
+      "end": 5759.868936841394,
+      "dd": 72.63603480939712,
+      "margin": 49.91801857335092,
+      "baskets": 844,
+      "errors": 0,
+      "sha": "ea514a33434f6cd9d1e91d09afe59c7dae8abc4906897245c493935094245f44",
+      "pre_handoff_368_order_ledger_exact": true
+    },
+    {
+      "arm": "earlyrisk10k",
+      "end": 5864.650739473045,
+      "dd": 72.39638409179678,
+      "margin": 49.92150408786223,
+      "baskets": 844,
+      "errors": 0,
+      "sha": "3a09e828698188f699e47fcbad82ac83366e1c519e6f78cecd977a71970f3d73",
+      "pre_handoff_368_order_ledger_exact": true
+    },
+    {
+      "arm": "handoff25000",
+      "end": 13608.221697365905,
+      "dd": 65.89089457388563,
+      "margin": 37.15229204563005,
+      "baskets": 929,
+      "errors": 0,
+      "sha": "b9348ad9ce21c3481cb92bc6c0dec1f63ab6b1d0b4ffa7cd423622a44cba5682",
+      "pre_handoff_368_order_ledger_exact": true
+    },
+    {
+      "arm": "handoff50000",
+      "end": 32958.233273682,
+      "dd": 65.60572692772463,
+      "margin": 37.15229204563005,
+      "baskets": 956,
+      "errors": 0,
+      "sha": "65d69442fba27b191e0f5118274390241563aa411a5644d2ad4523d676f62eb6",
+      "pre_handoff_368_order_ledger_exact": true
+    },
+    {
+      "arm": "seed-gate-only",
+      "end": 2662.0884999996006,
+      "dd": 30.75072580712276,
+      "margin": 37.01939343194445,
+      "baskets": 508,
+      "errors": 2,
+      "sha": "891ae8d04b13695713e51781afa38797507a9f43ef91dd145db1b54c6de35274",
+      "pre_handoff_368_order_ledger_exact": false
+    }
+  ],
+  "selection": "Choose highest zero-error 2018 ending balance before running full candidate; historical discovery, not independent OOS. No changes during full test.",
+  "full_arm": "handoff50000",
+  "full_prior_attempts": [
+    {
+      "arm": "handoff25000",
+      "exit": -9,
+      "reason": "parallel OOM"
+    },
+    {
+      "arm": "handoff50000",
+      "exit": -6,
+      "reason": "managed heap too low"
+    }
+  ],
+  "cp95": {
+    "gate_sha256": "5df0583e3455c0a482e4068375d03b3e1b975c38836ec1870ad5fc8930f98438",
+    "first_eligible": 20161127,
+    "eligible_days": 2636,
+    "prefix_dates": [
+      2016,
+      2018,
+      2021
+    ],
+    "prefix_counts": [
+      0,
+      168,
+      901
+    ],
+    "future_20x_perturbation_tests": 3,
+    "all_equal": true,
+    "native_replay": "NOT_RUN",
+    "limitations": "Prior-day shadow marks, not a full market-feed physical prefix or independently prospective policy; V4 donor historical family selection."
+  },
+  "risk_status": "All zero-error candidates fail DD<60% prefix; no live promotion; no stress test."
+}
