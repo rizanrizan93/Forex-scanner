@@ -1,0 +1,77 @@
+{
+  "status": "INDEPENDENT_SHADOW_NATIVE_PREFIX_PASS_CP95_FULL_NOT_TERMINAL",
+  "target_usd": 1000000000000,
+  "min_milestone_usd": 10000000000,
+  "initial_usd": 100,
+  "cp95_prefix": {
+    "ending_balance": 3953991.6095284736,
+    "cutoff": "2020-12-31T21:59:00Z",
+    "dd_pct": 54.929862476619064,
+    "margin_pct": 52.61826404904401,
+    "actual_new_sampled_equity_mc": {
+      "paths": 16000,
+      "block_lengths": [
+        12,
+        24,
+        48,
+        96
+      ],
+      "p95_pct": [
+        77.98581022336785,
+        77.49761148130767,
+        75.24052035819717,
+        71.63820496762936
+      ]
+    },
+    "segment_mc_p95": {
+      "seed": 62.63949311260363,
+      "growth": 86.47252198629319
+    },
+    "classification": "Risk fail. Segment MC diagnostic, not independent portfolio MC."
+  },
+  "online": {
+    "events": 16048,
+    "eligible_days": 2636,
+    "exact_cp95_parity": true,
+    "first_eligible": 20161127,
+    "event_prefix_tests": 5,
+    "future_equity_perturbation_tests": 5,
+    "invalid_event_rejections": 3,
+    "source_sha256": "b6bb8f19829edab473e000fff69841c42c915e76a4b2524dfeead442b3063cd6"
+  },
+  "independent_shadow": {
+    "native_terminal": true,
+    "cutoff": "2020-12-31T21:59:00Z",
+    "ending_balance": 15194.106799804358,
+    "dd_pct": 77.57781970773777,
+    "margin_pct": 53.087964167693464,
+    "baskets": 994,
+    "errors": 0,
+    "ledger_residual": 1.6370904631912708e-10,
+    "receipt_sha256": "47c913c40d45eb9d8290981ac1f4802e817377c02fc29c73de318202ccea24c5",
+    "physical_market_rows": {
+      "XAUUSD": 3238453,
+      "EURUSD": 3404373,
+      "BTCUSD": 1052640
+    },
+    "identical_eligible_days": 901,
+    "compared_order_closures_before": "2020-12-01T00:00:00Z",
+    "identical_order_rows": 1950,
+    "order_sha256": "d31b327b68022f54099f3baf9871c1dfe5b3893a7789f4da06230f17d1c83189",
+    "failed_2017_attempt": "BTC feed empty; native exit -6; corrected cutoff to 2020, no invented candles."
+  },
+  "cp95_full_native_monthly_prefix": {
+    "matched": 108,
+    "mismatch": 0,
+    "from": "2012-01-02",
+    "through": "2020-12-01",
+    "ending_2020": 3953991.6095284736
+  },
+  "limitations": [
+    "SOURCE15 historically selected families and clipped original risk tape; not fully prospective",
+    "Separate native shadow prefix verifies actual gate parity, but not integrated concurrent shadow trading",
+    "Cost2 and full-period MC not done",
+    "No production promotion; frozen/main/LIVE/VPS unchanged"
+  ],
+  "next": "Keep CP95 growth configuration; obtain terminal full B1/B2 using longer isolated compute, then targeted growth admission margin ablation and prospective strategy pool validation. Do not optimize using future winner labels."
+}
