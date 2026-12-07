@@ -2,7 +2,7 @@
   "contract": "RIZAN_R281_DIRECTION_SHADOW_SNAPSHOT_V1",
   "symbol": "XAUUSD",
   "source": "CTRADER_MARKET_DATA_READ_ONLY",
-  "as_of": "2026-12-05T03:53:48.137702+00:00",
+  "as_of": "2026-12-07T00:18:24.568494+00:00",
   "model_lineage": "R28.1_RECONSTRUCTED_SHADOW_NOT_FROZEN_LIVE",
   "historical_parity": "PASS_ALL_FOUR_2025",
   "execution_authority": false,
@@ -12,7 +12,7 @@
     "H1": {
       "direction": "WAIT",
       "state": "WAIT_DATA",
-      "reason": "LIVE_SOURCE_VALUEERROR",
+      "reason": "LIVE_HISTORY_GAP_OR_PRICE_SCALE",
       "closed_at": null,
       "target_close_at": null,
       "observed_at": null,
@@ -29,7 +29,7 @@
     "H4": {
       "direction": "WAIT",
       "state": "WAIT_DATA",
-      "reason": "LIVE_SOURCE_VALUEERROR",
+      "reason": "LIVE_HISTORY_GAP_OR_PRICE_SCALE",
       "closed_at": null,
       "target_close_at": null,
       "observed_at": null,
@@ -46,7 +46,7 @@
     "D1": {
       "direction": "WAIT",
       "state": "WAIT_DATA",
-      "reason": "LIVE_SOURCE_VALUEERROR",
+      "reason": "LIVE_HISTORY_GAP_OR_PRICE_SCALE",
       "closed_at": null,
       "target_close_at": null,
       "observed_at": null,
@@ -63,7 +63,7 @@
     "W1": {
       "direction": "WAIT",
       "state": "WAIT_DATA",
-      "reason": "LIVE_SOURCE_VALUEERROR",
+      "reason": "LIVE_HISTORY_GAP_OR_PRICE_SCALE",
       "closed_at": null,
       "target_close_at": null,
       "observed_at": null,
