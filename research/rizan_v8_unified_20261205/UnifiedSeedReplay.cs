@@ -206,6 +206,7 @@ sealed partial class SeedController
     public bool BtcBasketEnabled => InheritRankHeadroom || unifiedArm is UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
     public bool XauRegimeEnabled => InheritRankHeadroom || unifiedArm is UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
     bool SeedSizingExperiment => InheritRankHeadroom || unifiedArm is UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
+    readonly string? cp91BasketAdmission = Environment.GetEnvironmentVariable("RESEARCH_CP91_BASKET_ADMISSION");
     readonly bool cp90NeutralRisk = Environment.GetEnvironmentVariable("RESEARCH_CP90_NEUTRAL_RISK") == "1";
     bool CompoundingExperiment => unifiedArm == UnifiedArm.ThreeAssetCompound;
     public bool EurBasketEnabled => unifiedArm == UnifiedArm.ThreeAssetEur;
@@ -324,6 +325,8 @@ sealed partial class SeedController
 
     public void ValidateUnifiedScope()
     {
+        if (cp91BasketAdmission != null && (!cp90NeutralRisk || cp91BasketAdmission is not ("fills" or "evidence") || cp83DailyQuota != null))
+            throw new InvalidOperationException("CP91_RESEARCH_SCOPE");
         if (cp90NeutralRisk && unifiedArm != UnifiedArm.RankFrictionAware)
             throw new InvalidOperationException("CP90_RESEARCH_SCOPE");
         if (cp83DailyQuota != null &&
@@ -726,7 +729,10 @@ sealed partial class SeedController
             var counted = daily.GetValueOrDefault(symbol);
             int used = counted.Date == at.Date ? counted.Count : 0;
             bool quotaReached = used >= Days[c.Day];
-            if (quotaReached && cp83DailyQuota != "off")
+            // CP91: extra attempts require matured, positive, paired-cost growth evidence.
+            bool evidenceExpansion = cp91BasketAdmission == "evidence" && intent.MaturedSamples >= 32 &&
+                double.IsFinite(intent.GrowthScore) && intent.GrowthScore > 0;
+            if (quotaReached && cp83DailyQuota != "off" && !evidenceExpansion)
             {
                 Bump("DailyContractLimit");
                 continue;
@@ -756,9 +762,15 @@ sealed partial class SeedController
                 donorDailyAttempts++;
                 Bump(donor + "Attempts");
             }
-            if (cp83DailyQuota == null)
+            if (cp83DailyQuota == null && cp91BasketAdmission == null)
                 daily[symbol] = (at.Date, used + 1);
             bool filled = SubmitUnified(intent, scale);
+            if (cp91BasketAdmission != null)
+                Bump(filled ? "Cp91ConfirmedFill" : "Cp91UnfilledAttempt");
+            if (cp91BasketAdmission != null && filled && quotaReached)
+                Bump("Cp91EvidenceExpansionFill:" + symbol);
+            if (cp91BasketAdmission != null && filled)
+                daily[symbol] = (at.Date, used + 1);
             if (cp83DailyQuota != null && filled)
             {
                 daily[symbol] = (at.Date, used + 1);
