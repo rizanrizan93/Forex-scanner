@@ -94,11 +94,15 @@ def main():
         r["terminal_delta_pct"] > 0 and
         r["growth"]["growth_multiple_after_2018"] > r["control_growth"]["growth_multiple_after_2018"] and
         all(r["gates"].values()) for r in rows if r["mode"] == mode)]
-    args.output.write_text(json.dumps(dict(
+    report = dict(
         status="PAIRED_ELIGIBLE_FOR_FOLLOW_UP" if eligible else "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
         prereg=prereg, control=CONTROL, eligible=eligible, canonical_inputs=CANONICAL,
         disabled_control_raw_exact=True, disabled_control_cost=control_cost, rows=rows,
-    ), indent=2, allow_nan=False) + "\n")
+    )
+    if args.vintage_context:
+        report["vintage_context_sha256"] = digest(args.vintage_context)
+        report["vintage_manifest_sha256"] = digest(args.vintage_context.with_suffix(".manifest.json"))
+    args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":

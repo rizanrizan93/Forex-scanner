@@ -175,8 +175,14 @@
     {
       "order": 29,
       "candidate": "Point-in-time yield fallback for declined incumbent XAU on CP80",
-      "status": "PREREGISTERED",
-      "dependency": "V9_CP82_XAU_VINTAGE_REROUTE_PREREG.json"
+      "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP82_XAU_VINTAGE_REROUTE_TERMINAL.json"
+    },
+    {
+      "order": 30,
+      "candidate": "Compare matured paired XAU and BTC marginal growth per unit of shared risk",
+      "status": "READY_FOR_PREREGISTRATION",
+      "dependency": "CP81 minimum opens additive XAU baskets with positive cohort P&L in both costs, yet both total wallets regress as other fills change. ProposeUnifiedBtcBasket still assigns zero ranking score. Test comparable BTC and XAU causal scores without changing signals or risk caps. Preserve CP80 veto control."
     }
   ],
   "avoid_repeating": [
@@ -216,6 +222,7 @@
     "CP79 same threshold direction fallback during XAU volatility stress with unchanged evidence or risk budget. It reduced ending balances in both costs.",
     "CP80 blanket same-symbol recent-loss size attenuation starting at 8% DD with fixed source admission. Both variants improve normal Monte Carlo but regress both wallets and preserve the longest recovery period.",
     "CP80 rank among smaller SOURCE15 initial risk levels with unchanged admissions. Both balances regress. Preserve the independent veto challenger for its paired early improvement.",
-    "CP81 same conservative XAU reroute threshold on CP80 reopened zero regime-declined signals. Optional aggregate-headroom minimum-lot path adds some positive XAU contribution but lowers the continuous ending wallet at both costs."
+    "CP81 same conservative XAU reroute threshold on CP80 reopened zero regime-declined signals. Optional aggregate-headroom minimum-lot path adds some positive XAU contribution but lowers the continuous ending wallet at both costs.",
+    "CP82 archived-yield fallback for every declined incumbent in the absence of a confirmed paired-loss veto. It increased fills, but the restored native cohorts generated losses at both costs."
   ]
 }

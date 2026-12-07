@@ -547,5 +547,10 @@
     "prereg": "V9_CP81_XAU_OPPORTUNITY_PREREG.json",
     "terminal": "V9_CP81_XAU_OPPORTUNITY_TERMINAL.json",
     "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
+  },
+  "cp82_xau_vintage_reroute": {
+    "prereg": "V9_CP82_XAU_VINTAGE_REROUTE_PREREG.json",
+    "terminal": "V9_CP82_XAU_VINTAGE_REROUTE_TERMINAL.json",
+    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
   }
 }

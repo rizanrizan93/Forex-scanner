@@ -2,7 +2,7 @@
   "status": "PAUSED WITH REPRODUCIBLE CHECKPOINT",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Verify the latest Git branch head and use the tracked experiment receipts and input manifests in this directory.",
-  "last_financial_checkpoint": "V9_CP81_XAU_OPPORTUNITY_TERMINAL.json",
+  "last_financial_checkpoint": "V9_CP82_XAU_VINTAGE_REROUTE_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -83,7 +83,8 @@
       "V9_CP79": "ca9fab150d2f62b632cabb43f93e9e86711e37981f2d0c31e66c45eb86a52b5a",
       "V9_CP80_LOSS_BUDGET": "19742a40dca1930fd42cab05b2e051b6bfe9567448cd61e263f373bf559fba06",
       "V9_CP80_SOURCE15_POLICY": "0a8a5744db1344699fe65b0916f36dcc2007c78326b7c85d5638931aabc6a663",
-      "V9_CP81": "2d95952628ac7882d8527af89f4a97f4629a757d493d8a42db331849aa37fb90"
+      "V9_CP81": "2d95952628ac7882d8527af89f4a97f4629a757d493d8a42db331849aa37fb90",
+      "V9_CP82": "74795a3d36e272d3c62c631f5ac6741005264a9a6f6b7d7e07f0fa30c693720a"
     }
   },
   "cache_manifest": {
@@ -208,7 +209,7 @@
       "scope": "Complete canonical financial run agrees with physically truncated and regenerated native and SOURCE15 data before December 30, 2020 UTC. Independent prospective and broker validation remain open."
     }
   },
-  "previous_verified_remote_checkpoint": "bf52687fdfbaee8198b65d24d5ac110cdc4bd14d",
+  "previous_verified_remote_checkpoint": "4556d6b1d849ee75033c0e3afdcd98388181bb8f",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -264,7 +265,8 @@
     "cp79_xau_volatile_direction_terminal": "V9_CP79_XAU_VOLATILE_DIRECTION_TERMINAL.json",
     "cp80_early_loss_budget_terminal": "V9_CP80_EARLY_LOSS_BUDGET_TERMINAL.json",
     "cp80_source15_capacity_terminal": "V9_CP80_SOURCE15_CAPACITY_TERMINAL.json",
-    "cp81_xau_opportunity_terminal": "V9_CP81_XAU_OPPORTUNITY_TERMINAL.json"
+    "cp81_xau_opportunity_terminal": "V9_CP81_XAU_OPPORTUNITY_TERMINAL.json",
+    "cp82_vintage_xau_reroute_terminal": "V9_CP82_XAU_VINTAGE_REROUTE_TERMINAL.json"
   },
   "target_status": "INCOMPLETE",
   "original_native_development_references": {

@@ -1646,6 +1646,28 @@
       "raw_receipt_sha256": "58037de81334a6ba400a2ca65e80f01d6a49d93f1bf14e0648a2765d78839ec5",
       "runtime_sha256": "2d95952628ac7882d8527af89f4a97f4629a757d493d8a42db331849aa37fb90",
       "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-xau-opportunity-vintage",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-opportunity-vintage_B1.json",
+      "end_usd": 33229.18308900667,
+      "wider_spread": false,
+      "raw_receipt_sha256": "b5f8ac803d4ab894a5850974ee07e44d989848f3ebb18a8146335331414d3c95",
+      "runtime_sha256": "74795a3d36e272d3c62c631f5ac6741005264a9a6f6b7d7e07f0fa30c693720a",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-xau-opportunity-vintage",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-opportunity-vintage_B2.json",
+      "end_usd": 10340.344938610888,
+      "wider_spread": false,
+      "raw_receipt_sha256": "e43e9c2f5090a737e9cc12164b603ae11f3a190758fed89f33743abd10cdbf08",
+      "runtime_sha256": "74795a3d36e272d3c62c631f5ac6741005264a9a6f6b7d7e07f0fa30c693720a",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
     }
   ],
   "failed_attempts": [
