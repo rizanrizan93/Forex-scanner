@@ -1,0 +1,48 @@
+{
+  "checkpoint": "CP89 both no-op replay parity checks passed",
+  "paired_controls_checkpoint": "40d66acb6f7bde4eec6fb946da43342df96d560a",
+  "runtime_artifact": 16057939452,
+  "donor_artifact": 15432300301,
+  "compared_fields_exact": [
+    "Summary",
+    "Annual",
+    "CashFlows",
+    "CashLedger",
+    "OrderLedger",
+    "Ledger",
+    "EquityCurve"
+  ],
+  "expected_cutoff_utc": "2026-11-13T03:00:00Z",
+  "continuity": {
+    "initial_cash_usd": 100,
+    "extra_cash_flows": false,
+    "zero_unresolved_exposure_or_native_errors": true
+  },
+  "passed_costs": [
+    1,
+    2
+  ],
+  "runs": {
+    "control-B1": {
+      "native_dll_sha256": "967893d37bbe325850418cfac45ad43d46c691c521460c383564676413c739f7",
+      "raw_receipt_sha256": "26c55bd47787cfd3bc473734bc54226ac6fc11cce755e93f37a8eedd1a2162b3",
+      "profile_sha256": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0"
+    },
+    "sizing11-B1": {
+      "native_dll_sha256": "048d4049256ea7bd45445350a0a108d2a3993c5188319317ca2b6ba9ee37e710",
+      "raw_receipt_sha256": "a2b6eef84e6287f2ef3cc8d8e828f5aa931101e9c1eac78a60653f73c28914d2",
+      "profile_sha256": "8799261379fad93fb977c7d851b9b07188f6ddcdde1cb6c65b017d67f2903358"
+    },
+    "control-B2": {
+      "native_dll_sha256": "967893d37bbe325850418cfac45ad43d46c691c521460c383564676413c739f7",
+      "raw_receipt_sha256": "e2b3899f98329ea0c51f4527beb07ddb6fd9dfea5553c478a4a97f81979df27e",
+      "profile_sha256": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0"
+    },
+    "sizing11-B2": {
+      "native_dll_sha256": "048d4049256ea7bd45445350a0a108d2a3993c5188319317ca2b6ba9ee37e710",
+      "raw_receipt_sha256": "f4aadb8cafc901896d96a2158c79e8e0adce1bc8c5cbe23a87d5a56fde065875",
+      "profile_sha256": "8799261379fad93fb977c7d851b9b07188f6ddcdde1cb6c65b017d67f2903358"
+    }
+  },
+  "next_experiment": "1.25 nominal XAU risk only and 1.25 nominal EUR risk only, each at native costs 1 and 2. No future/forward proof implied."
+}
