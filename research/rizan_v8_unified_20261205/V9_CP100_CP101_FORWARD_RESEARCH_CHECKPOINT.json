@@ -1,0 +1,89 @@
+{
+  "status": "TWO_NATIVE_TERMINALS_REJECTED_FOR_GROWTH_FORWARD_MANDATE_LOCKED",
+  "goal": "Prepare adaptive engine for genuinely unseen 2027–2037, maximizing geometric net capital growth under constraints",
+  "target_usd": 1000000000000,
+  "milestone_usd": 10000000000,
+  "maximum": "uncapped",
+  "cutoff": "2020-12-31T21:59:00Z",
+  "initial_usd": 100,
+  "cost": 1,
+  "feed_rows": 7695466,
+  "runtime_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+  "physical_prefix_checks": {
+    "cp100": 4,
+    "cp101": 4,
+    "all_exact": true,
+    "years": [
+      2016,
+      2018
+    ],
+    "raw_and_selected": true
+  },
+  "raw_opportunities": 22765,
+  "catalogue": "new symmetric 12 families x 12 contracts per symbol, H1/H4 EURUSD/XAUUSD, no SOURCE15 tape or selected family list",
+  "native_rows": [
+    {
+      "arm": "CP100",
+      "selected": 17068,
+      "ending_balance": 60.2379999999959,
+      "dd": 39.7620000000041,
+      "margin": 19.48719171092611,
+      "mc_p95": 60.40655268245314,
+      "baskets": 20,
+      "min_lot_denials": 16724,
+      "pf": 0,
+      "receipt_sha256": "43abc24984d3f25ec99f10f577d603f47c6f657b49795b53867d3dc1240a85a0",
+      "ledger_residual": 5.684341886080802e-14,
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "net_external_cashflow": 0,
+      "risk_pass": false
+    },
+    {
+      "arm": "CP101",
+      "selected": 2446,
+      "ending_balance": 59.501499999995744,
+      "dd": 40.498500000004256,
+      "margin": 18.615680191271167,
+      "mc_p95": 65.93524057912369,
+      "baskets": 19,
+      "min_lot_denials": 2407,
+      "pf": 0.010191736627923345,
+      "receipt_sha256": "d03c9dca4a06bbc6568d5e6a41fc3ba17fb6a477abd7e12846ab3a853bd40779",
+      "ledger_residual": 7.105427357601002e-14,
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "net_external_cashflow": 0,
+      "risk_pass": false
+    }
+  ],
+  "proxy_vs_native_realized_pnl_sign": {
+    "matched": 39,
+    "total": 39,
+    "cp100_positive": 0,
+    "cp101_positive": 1,
+    "classification": "Filled orders only, not universal proxy parity"
+  },
+  "forward_policy": {
+    "historical_training_cutoff": "At or before 2026-12-31T23:59:59Z; dataset currently through 2026-11-13T03:00:00Z, update only with actual available data",
+    "forward_start": "2027-01-01T00:00:00Z",
+    "forward_end": "2037-12-31",
+    "training_disclosure": "Known historical results may be used to form priors for genuinely future deployment; they cannot be called blind retrospective 2012–2026 validation. Freeze initial catalogue and selection rules before first live decision. Subsequent updates use only matured timestamped events strictly earlier than decision; version and append-only journal all updates. Do not select winners retrospectively.",
+    "next": "Retain CP99/CP95/V4 as historical training candidates; test broker-minimum-aware bootstrap and shadow allocator including BTC and growth regimes, complete paired cost native full tests, test all native execution and online shadow events, then paper/demo forward test before production."
+  },
+  "archive": {
+    "name": "RIZAN_CP100_CP101_PROSPECTIVE_EVIDENCE_20261207.zip",
+    "bytes": 499493,
+    "sha256": "f67c374e722dfb0bce464ae7a623cae04027dd934f394cfdae821802ff2966f9",
+    "files": 35
+  },
+  "limitations": [
+    "Source and raw receipts included in downloadable evidence; checkpoint JSON is metadata, not a copy of the entire runtime",
+    "M1 modeled, shadow outcomes offline and maturity delayed, not integrated concurrent native shadows",
+    "New neutral rules designed after extensive historical observation, not untouched OOS",
+    "Not full 2012–2026, cost2 not run because both B1 lose; 2027–2037 results unknown",
+    "No local processes left, no main/frozen/VPS/LIVE changes"
+  ]
+}
