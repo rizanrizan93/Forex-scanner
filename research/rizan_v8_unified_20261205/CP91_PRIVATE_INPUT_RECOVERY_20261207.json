@@ -1,0 +1,54 @@
+{
+  "status": "CANONICAL_INPUTS_AND_RUNTIME_VERIFIED_MATRIX_STARTED",
+  "engine_commit": "0bceeba85ec9dca177043a4067f76c1517a1bf08",
+  "failed_workflow": 47793099677,
+  "canonical_restore_source": "b88be06cfec088287ba198cc62834fc0a0819961",
+  "market_csvs": {
+    "XAU": [
+      5271503,
+      "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7"
+    ],
+    "EUR": [
+      5534545,
+      "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5"
+    ],
+    "BTC": [
+      4137300,
+      "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    ]
+  },
+  "source15": [
+    [
+      5193,
+      "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291"
+    ],
+    [
+      4150,
+      "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+    ]
+  ],
+  "runtime": {
+    "artifact": 16046339744,
+    "zip_sha256": "34ecedc144d606e67b088d206e7438d7f6af2a33167cfedf8e0a82b3313042de",
+    "dotnet_host_artifact": 16053596923,
+    "dotnet_version": "8.0.34",
+    "unified_and_cp51_selftests": "PASS",
+    "cp91_specific_native_selftest": "not separately executed"
+  },
+  "replay_matrix": {
+    "modes": [
+      "CP90 neutral raw control",
+      "CP91 fills",
+      "CP91 evidence"
+    ],
+    "costs": [
+      1,
+      2
+    ],
+    "path": "B",
+    "continuous_wallet_usd": 100,
+    "stop_utc": "2026-11-13T03:00:00Z",
+    "launch_stage": "control-B1 input regeneration began, no financial receipt at checkpoint"
+  },
+  "scope": "Private restoration of four authorized original archives; only hashes and small metadata published; do not publish market data. No change to main, engine research ref, VPS or cBots LIVE. Native replay not yet terminal."
+}
