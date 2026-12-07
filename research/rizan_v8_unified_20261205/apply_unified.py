@@ -143,6 +143,8 @@ def apply(tree):
  bool HasStructuralEvidence(string symbol,DateTime at,bool seed)=>seed?StructuralSeedEvidence:
      symbol=="XAUUSD"&&at<StructuralXauEvidenceUntil;
  internal DateTime QualifiedXauRecoveryUntil { get; set; }
+ internal DateTime Cp81XauMinimumUntil { get; set; }
+ long cp81MinimumSizingCalls, cp81MinimumAdmissions;
  internal Func<string,double,DateTime,double>? Cp80NativeBudgetScale { get; set; }
  long cp80NativeBudgetReductions;
  long unifiedXauRecoverySizes, unifiedXauRecoveryAdmitted, unifiedJointBudgetAttempts;
@@ -193,7 +195,7 @@ def apply(tree):
          'if(growth&&(unifiedRecipe!=null||(unifiedXauDownside||structural.Active)&&symbol=="XAUUSD"||CP33EExposure.IsNew(cp33DynamicFactor)||(CP52Cap&&a.Equity>=1000)))'),
         ('postCapital*(growth&&CP52Margin&&a.Equity>=1000?.44:.5)',
          'postCapital*(growth?GrowthMargin(a.Equity):.5)'),
-        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,unifiedXauRecoverySizes,unifiedXauRecoveryAdmitted,unifiedJointBudgetAttempts,unifiedXauDownsideChecks,unifiedXauDownsideReductions,cp17bNativeBudget,cp17bNativeBudgetCalls,cp80NativeBudgetReductions,structuralMode=structural.Mode.ToString(),structuralFreeze=structural.Freeze,structuralHalt=structural.Halt,structuralChecks,structuralApproved,structuralAboveLegacyFreeze,structuralApprovalsBySymbol,adaptiveCapCalls'),
+        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,unifiedXauRecoverySizes,unifiedXauRecoveryAdmitted,unifiedJointBudgetAttempts,unifiedXauDownsideChecks,unifiedXauDownsideReductions,cp17bNativeBudget,cp17bNativeBudgetCalls,cp80NativeBudgetReductions,cp81MinimumSizingCalls,cp81MinimumAdmissions,structuralMode=structural.Mode.ToString(),structuralFreeze=structural.Freeze,structuralHalt=structural.Halt,structuralChecks,structuralApproved,structuralAboveLegacyFreeze,structuralApprovalsBySymbol,adaptiveCapCalls'),
         ("authority=new(new RiskConfig(SingleBasketLimit:", "authority=new(new RiskConfig(FreezeDD:structural.Freeze,HaltDD:structural.Halt,SingleBasketLimit:"),
         ("positions.Count(p=>p.SymbolName==symbol)),cp34aHeadroom);",
          "positions.Count(p=>p.SymbolName==symbol)),cp34aHeadroom,structural.Freeze);"),
@@ -211,6 +213,14 @@ def apply(tree):
     desired=UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,
         v.Account.OpenRisk+v.Account.ReservedRisk,costUnit,riskUnit,step,desired,adaptiveUnifiedHeadroom);
     double minimum=Math.Max(step,s.VolumeInUnitsMin);
+    if(symbol=="XAUUSD"&&v.Account.At.UtcDateTime<Cp81XauMinimumUntil&&
+       desired<minimum&&requested>=minimum&&v.Account.ReservedPositions==0&&
+       !authority.RiskState.Halted&&!positions.Any(p=>p.SymbolName==symbol)&&
+       UnifiedHeadroom.FitsQualifiedMinimum(v.Account.Equity,authority.RiskState.Peak,
+           v.Account.OpenRisk+v.Account.ReservedRisk,minimum*costUnit,minimum*riskUnit)){
+      desired=minimum;
+      cp81MinimumSizingCalls++;
+    }
     if(symbol=="XAUUSD"&&v.Account.At.UtcDateTime<QualifiedXauRecoveryUntil&&
        desired<minimum&&requested>=minimum&&v.Account.ReservedPositions==0&&
        v.Account.Margin==0&&v.Account.OpenRisk==0&&!authority.RiskState.Halted&&
@@ -270,6 +280,11 @@ def apply(tree):
            v.Account.OpenRisk+v.Account.ReservedRisk,costUnit,(double)riskUnit,s.VolumeInUnitsStep,volume,
            adaptiveUnifiedHeadroom)<s.VolumeInUnitsMin)
       unifiedXauRecoveryAdmitted++;
+   if(growth&&symbol=="XAUUSD"&&at<Cp81XauMinimumUntil&&volume==s.VolumeInUnitsMin&&
+       UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,
+           v.Account.OpenRisk+v.Account.ReservedRisk,costUnit,(double)riskUnit,s.VolumeInUnitsStep,volume,
+           adaptiveUnifiedHeadroom)<volume)
+      cp81MinimumAdmissions++;
    if(singleBudget){
      structuralApproved++;
      structuralApprovalsBySymbol[symbol]=structuralApprovalsBySymbol.GetValueOrDefault(symbol)+1;

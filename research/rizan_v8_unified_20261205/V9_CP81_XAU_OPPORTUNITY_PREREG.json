@@ -1,0 +1,12 @@
+{
+  "checkpoint": "V9_CP81_XAU_OPPORTUNITY",
+  "parent": "c9026af68986547971fc08371aa6c19a948b3229",
+  "control": "CP80 SOURCE15 paired veto, which improves early balances and later stalls. No historical XAU fill selection.",
+  "hypothesis": "Recover existing XAU opportunities that the regime gate can misclassify and that the fractional pre-sizer blocks even when projected portfolio loss permits a minimum order.",
+  "arms": {
+    "route": "Leave existing admissions in place and allow a regime-rejected XAU opportunity when its local 32 most recent settled paired log returns have a positive conservative score, or when a sparse current regime has at least eight positive-score local observations and 32 positive-score same-family-and-side pooled observations. Evidence expires after 90 days since last settlement and strictly precedes the decision.",
+    "route-minimum": "Same route plus an optional single broker-minimum native XAU order when the usual fractional pre-sizer returns no trade, existing same-symbol exposure is zero, DD >=30% and below 45%, and post-cost stressed loss is no more than half the remaining room to the original 45% high-water floor after stressed risk from open or reserved orders."
+  },
+  "unchanged": "Shared $100 wallet, natural profile and strategy signals, leverage, existing hard risk authority, high-water mark, post-fill checks, symbol and portfolio limits, all final risk and activity requirements. No calendar switch, forced admission, added deposits, or future candle.",
+  "evaluation": "Two paired native continuations through the canonical cutoff. Compare actual restored fills, admitted minimum sizes, late turnover and P&L, geometric growth, sampled and daily risk, max margin, frequency, and raw control parity. Require paired growth and improved late compounding with full hard-gate pass before validation."
+}

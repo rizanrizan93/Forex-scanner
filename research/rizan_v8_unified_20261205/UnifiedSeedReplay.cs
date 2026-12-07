@@ -221,6 +221,8 @@ sealed partial class SeedController
         Bump(blocked ? "Cp17bXauPairedLossBlocked" : "Cp17bXauPairedLossClear");
     public void RecordCp79VolatileTrend(bool allowed) =>
         Bump(allowed ? "Cp79VolatileTrendAllowed" : "Cp79VolatileTrendRejected");
+    readonly HashSet<long> cp81RestoredXauSignals = new();
+    public void RecordCp81RestoredXauSignal(DateTime at) => cp81RestoredXauSignals.Add(at.Ticks);
     public void RecordXauExpandedChildren(string status) => Bump("XauExpandedChildren" + status);
     public void RecordXauProtectedAdd(string status, int count)
     {
@@ -839,6 +841,7 @@ sealed partial class SeedController
         Arm = unifiedArm.ToString(), maximumPositions, switches,
         UnresolvedOwners = owners.Count, UnsettledShadows = shadows.Count,
         Counters = unifiedCounters,
-        RoutedSwingBaskets = RecoverV4Swing ? routedSwingBaskets : null
+        RoutedSwingBaskets = RecoverV4Swing ? routedSwingBaskets : null,
+        Cp81RestoredXauSignals = cp81RestoredXauSignals.Count == 0 ? null : cp81RestoredXauSignals
     };
 }

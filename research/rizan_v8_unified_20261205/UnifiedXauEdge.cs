@@ -16,7 +16,12 @@ sealed class UnifiedXauEdge
 
         public bool? Allow => allow;
         public int Count => score.Count;
+        public DateTime LastAvailable { get; private set; }
         public bool PersistentlyNegative => score.PersistentNegative(.02);
+
+        public bool SupportsReroute(int minimumSamples, DateTime decision) =>
+            Count >= minimumSamples && decision - LastAvailable <= TimeSpan.FromDays(90) &&
+            score.Score(.02) > 0;
 
         public (double Score, int Count) RankAtRisk(double risk) =>
             (score.Count == Window ? score.Score(risk) : 0, score.Count);
@@ -27,6 +32,7 @@ sealed class UnifiedXauEdge
                 recent.Dequeue();
             recent.Enqueue(item);
             score.Add(item.Normal, item.Stress);
+            LastAvailable = item.Available;
             if (recent.Count < Window)
                 return;
 
@@ -111,6 +117,20 @@ sealed class UnifiedXauEdge
         return pooled != null &&
                pooled.TryGetValue((contract.Family, contract.Side), out var prior) &&
                prior.PersistentlyNegative;
+    }
+
+    public bool SupportsReroute(Key contract, DateTime decision, out bool fromPool)
+    {
+        SettleBefore(decision);
+        fromPool = false;
+        if (!history.TryGetValue(contract, out var local) || !local.SupportsReroute(8, decision))
+            return false;
+        if (local.Count == 32)
+            return true;
+        fromPool = pooled != null &&
+            pooled.TryGetValue((contract.Family, contract.Side), out var broader) &&
+            broader.SupportsReroute(32, decision);
+        return fromPool;
     }
 
     public bool Allows(Key contract, DateTime decision, bool fallback, out bool fromPool, bool usePool = true)

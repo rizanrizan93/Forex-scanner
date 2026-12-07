@@ -18,6 +18,7 @@ sealed partial class Simulation
     readonly bool cp17bXauPairedLoss = Environment.GetEnvironmentVariable("RESEARCH_CP17B_XAU_PAIRED_LOSS") == "1";
     readonly bool auditCp78Xau = Environment.GetEnvironmentVariable("RESEARCH_CP78_XAU_TRACE") == "1";
     readonly bool preserveVolatileDirection = Environment.GetEnvironmentVariable("RESEARCH_CP79_XAU_DIRECTION") == "1";
+    readonly string? cp81XauOpportunity = Environment.GetEnvironmentVariable("RESEARCH_CP81_XAU_OPPORTUNITY");
     readonly Dictionary<long, XauDecisionTrace> cp78XauDecisions = new();
     readonly HashSet<long> unifiedXauBasketTimes = new();
 
@@ -51,6 +52,12 @@ sealed partial class Simulation
     {
         string? arm = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED");
         string? cp80Budget = Environment.GetEnvironmentVariable("RESEARCH_CP80_LOSS_BUDGET");
+        if (cp81XauOpportunity != null &&
+            (cp81XauOpportunity is not ("route" or "route-minimum") || arm != "v9-cp17b-donor" ||
+             Environment.GetEnvironmentVariable("RESEARCH_CP80_SEED_POLICY") != "veto" ||
+             cp80Budget != null || auditCp78Xau || preserveVolatileDirection || cp17bXauPairedLoss ||
+             Environment.GetEnvironmentVariable("RESEARCH_CP17B_NATIVE_BUDGET") != null))
+            throw new InvalidOperationException("CP81_XAU_OPPORTUNITY_SCOPE");
         if (cp80Budget != null &&
             (cp80Budget is not ("seed" or "shared") || arm != "v9-cp17b-donor" ||
              auditCp78Xau || preserveVolatileDirection || cp17bXauPairedLoss ||
@@ -109,7 +116,8 @@ sealed partial class Simulation
             xauD1 = new(xd.Rows);
         if (seed.XauEdgeEnabled)
             xauEdge = new(AdaptiveGrowthBrain.UnifiedXauEvidence(xd, xt, xauRegimes!),
-                seed.PooledRegimeEnabled || seed.QualifiedXauIntake || cp17bXauPairedLoss);
+                seed.PooledRegimeEnabled || seed.QualifiedXauIntake || cp17bXauPairedLoss ||
+                cp81XauOpportunity != null);
     }
 
     void ManageProtectedXau(Leg leg, int currentIndex, DateTime completedAt, DateTime now)
@@ -185,7 +193,7 @@ sealed partial class Simulation
                 return TraceXauRejection(at, "vintage-filter");
         }
 
-        bool fromPool = false;
+        bool fromPool = false, supportsReroute = false;
         if (xauRegimes != null)
         {
             while (xauRegimeCursor < xauRegimes.Length && xauRegimes[xauRegimeCursor].Available <= decision)
@@ -208,7 +216,17 @@ sealed partial class Simulation
             bool allowed = seed.QualifiedXauIntake
                 ? xauEdge!.Qualified(key, decision, out fromPool)
                 : xauEdge?.Allows(key, decision, followsTrend, out fromPool,
-                                  usePool: !cp17bXauPairedLoss) ?? followsTrend;
+                                  usePool: !cp17bXauPairedLoss && cp81XauOpportunity == null) ?? followsTrend;
+            if (cp81XauOpportunity != null && (!allowed || cp81XauOpportunity == "route-minimum"))
+            {
+                supportsReroute = xauEdge!.SupportsReroute(key, decision, out bool rerouteFromPool);
+                if (!allowed && supportsReroute)
+                {
+                    allowed = true;
+                    fromPool = rerouteFromPool;
+                    seed.RecordCp81RestoredXauSignal(at);
+                }
+            }
             if (volatileFallback)
                 seed.RecordCp79VolatileTrend(allowed);
             if (fromPool && xauEurConfirmation != null)
@@ -245,6 +263,8 @@ sealed partial class Simulation
         var symbol = host.Symbols.GetSymbol(leg.Symbol);
         double unit = robot.UnifiedChildUnits;
         var gate = host.V5Gate!;
+        if (supportsReroute && cp81XauOpportunity == "route-minimum")
+            gate.Cp81XauMinimumUntil = at.AddMinutes(1);
         var contract = new UnifiedXauEdge.Key(signal.Origin, signal.Side, currentXauRegime);
         double capital = Math.Min(host.Account.Balance, host.Account.Equity);
         double ChildRisk(X.Basket plan) => plan.InitialRiskAllocation / plan.InitialWanted;

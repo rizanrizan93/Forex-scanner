@@ -88,6 +88,19 @@ static class UnifiedReplaySelfTest
             "XAU loss veto borrows only from the same family and side when local evidence is sparse");
         Check(!pairedLoss.HasMaturedPairedLoss(sparseRegime, at.AddHours(65)),
             "XAU loss veto reverses when the matured paired window improves");
+        var supported = Enumerable.Range(1, 32).Select(i => new UnifiedXauEdge.Evidence(
+            i <= 24 ? xauContract : sparseRegime, at.AddHours(i - 1), at.AddHours(i), 1, .8));
+        var reroute = new UnifiedXauEdge(supported, poolByFamily: true);
+        Check(!reroute.SupportsReroute(sparseRegime, at.AddHours(32), out _) &&
+              reroute.SupportsReroute(sparseRegime, after32, out bool sharedReroute) && sharedReroute &&
+              !reroute.SupportsReroute(sparseRegime with { Side = -1 }, after32, out _),
+            "CP81 reroute requires completed local and same-direction pooled evidence");
+        Check(!reroute.SupportsReroute(sparseRegime, after32.AddDays(91), out _),
+            "CP81 reroute expires stale evidence");
+        Check(UnifiedHeadroom.FitsQualifiedMinimum(62, 100, 2, .1, .5) &&
+              !UnifiedHeadroom.FitsQualifiedMinimum(62, 100, 4.5, .1, .5) &&
+              !UnifiedHeadroom.FitsQualifiedMinimum(55, 100, 0, .1, .5),
+            "CP81 minimum consumes at most half the unreserved room and keeps the original floor");
         Check(UnifiedXauEdge.DirectionAligned(1, 3, 1, true) &&
               UnifiedXauEdge.DirectionAligned(-1, 3, -1, true) &&
               !UnifiedXauEdge.DirectionAligned(-1, 3, 1, true),

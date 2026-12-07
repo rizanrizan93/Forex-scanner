@@ -1,5 +1,16 @@
 static class UnifiedHeadroom
 {
+    internal static bool FitsQualifiedMinimum(double equity, double highWater,
+        double openAndReservedRisk, double entryCost, double orderRisk)
+    {
+        if (!(equity > 0) || !(highWater > 0) ||
+            !(openAndReservedRisk >= 0) || !(entryCost >= 0) || !(orderRisk > 0))
+            return false;
+        double peak = Math.Max(highWater, equity);
+        double room = equity - .55 * peak - 1.5 * openAndReservedRisk;
+        return equity <= .70 * peak && room > 0 && entryCost + 1.5 * orderRisk <= .5 * room;
+    }
+
     public static double LimitUnits(double equity, double peak, double reservedAndOpenRisk,
         double costPerUnit, double riskPerUnit, double step, double desired,
         bool adaptive = false)
