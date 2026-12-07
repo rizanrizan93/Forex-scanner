@@ -1,0 +1,32 @@
+name: CP91 local research source bundle
+on:
+  push:
+    branches: ['research/v9-cp91-basket-admission-20261207']
+    paths: ['.github/workflows/rizan-cp91-source-bundle.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Package immutable research inputs and tracked source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bundle"
+          git archive HEAD research/rizan_v8_unified_20261205 research/rizan_v7_20261204 | tar -xf - -C "$RUNNER_TEMP/bundle"
+          pin=64f4b0a992ec99d2c441b7e804a39bff5e2e3e34
+          mkdir "$RUNNER_TEMP/bundle/pinned"
+          git archive "$pin" research/phase10m_10512_permanent_freeze research/standalone_alpha_search_20261130/NATIVE_PHASE_A_TAPES_AND_AUDIT.md | tar -xf - -C "$RUNNER_TEMP/bundle/pinned"
+          git rev-parse HEAD > "$RUNNER_TEMP/bundle/SOURCE_COMMIT"
+          printf '%s\n' "$pin" > "$RUNNER_TEMP/bundle/PIN"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cp91-local-source-bundle
+          path: ${{ runner.temp }}/bundle
+          retention-days: 14
+          if-no-files-found: error
