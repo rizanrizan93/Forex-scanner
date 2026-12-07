@@ -206,6 +206,7 @@ sealed partial class SeedController
     public bool BtcBasketEnabled => InheritRankHeadroom || unifiedArm is UnifiedArm.ThreeAssetBasket or UnifiedArm.ThreeAssetHeadroom or UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
     public bool XauRegimeEnabled => InheritRankHeadroom || unifiedArm is UnifiedArm.ThreeAssetRegime or UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
     bool SeedSizingExperiment => InheritRankHeadroom || unifiedArm is UnifiedArm.ThreeAssetSizing or UnifiedArm.ThreeAssetCompound or UnifiedArm.ThreeAssetEur or UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
+    readonly bool cp90NeutralRisk = Environment.GetEnvironmentVariable("RESEARCH_CP90_NEUTRAL_RISK") == "1";
     bool CompoundingExperiment => unifiedArm == UnifiedArm.ThreeAssetCompound;
     public bool EurBasketEnabled => unifiedArm == UnifiedArm.ThreeAssetEur;
     bool PersistenceExperiment => InheritRankHeadroom || unifiedArm is UnifiedArm.ThreeAssetPersistence or UnifiedArm.GrowthStatic08 or UnifiedArm.GrowthFast10 or UnifiedArm.BtcRecoveredLow or UnifiedArm.XauMaturedEdge or UnifiedArm.CrossModuleRank or UnifiedArm.DrawdownHeadroom or UnifiedArm.RankWithHeadroom or UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
@@ -323,6 +324,8 @@ sealed partial class SeedController
 
     public void ValidateUnifiedScope()
     {
+        if (cp90NeutralRisk && unifiedArm != UnifiedArm.RankFrictionAware)
+            throw new InvalidOperationException("CP90_RESEARCH_SCOPE");
         if (cp83DailyQuota != null &&
             (unifiedArm != UnifiedArm.V9Cp17bDonor || cp80SeedPolicy != "veto" ||
              cp83DailyQuota is not ("fills" or "off")))
@@ -378,6 +381,24 @@ sealed partial class SeedController
     {
         evidence.TryGetValue(key, out var stats);
         int count = stats?.Count ?? 0;
+        if (cp90NeutralRisk)
+        {
+            // Uniform cold-start prior. Escalate only on matured paired evidence.
+            if (original != 0)
+                throw new InvalidOperationException("CP90_NONNEUTRAL_PRIOR");
+            if (stats == null || count < 32)
+                return (0, 0d, count);
+            int selected = 0;
+            double best = stats.Score(Risks[0] * scale);
+            for (int option = 1; option < 4; option++)
+            {
+                double next = stats.Score(Risks[option] * scale);
+                if (next > 0 && next > best)
+                    (selected, best) = (option, next);
+            }
+            Bump("Cp90MaturedRisk:" + selected);
+            return (selected, best, count);
+        }
         if (!UseShadowEvidence || stats == null || count < 16)
             return (original, 0, count);
 
