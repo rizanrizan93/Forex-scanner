@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/rizan-cp89-selective-build.yml'
       - 'research/rizan_v8_unified_20261205/apply_max_growth_replay.py'
+      - 'research/rizan_v8_unified_20261205/CP89_EXECUTION.md'
 permissions:
   contents: read
 jobs:
