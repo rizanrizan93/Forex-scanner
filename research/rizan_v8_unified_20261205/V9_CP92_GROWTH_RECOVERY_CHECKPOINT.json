@@ -1,0 +1,50 @@
+{
+  "checkpoint": "CP92",
+  "status": "NATIVE_CONTROL_TERMINAL_NEW_GEOMETRY_TAPE_PREFIX_PASS_CHALLENGER_NOT_TERMINAL",
+  "target_usd": 1000000000000,
+  "initial_usd": 100,
+  "min_milestone_usd": 10000000000,
+  "maximum": "uncapped",
+  "control": {
+    "arm": "legacy-cp17b-adaptive",
+    "cost": 1,
+    "actual_cutoff": "2026-11-13T03:00:00Z",
+    "ending_balance": 4685910.295050044,
+    "drawdown_pct": 42.245788159343206,
+    "margin_max_pct": 44.634913989583296,
+    "baskets": 1917,
+    "open": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "cashflows": 0,
+    "ledger_residual_usd": -2.8870999813079834e-8,
+    "archived_ending_balance_exact": true,
+    "runtime_sha256": "dd4368b046eed72e5f4e6362950a47e99245a692b5ba2ee12510e9c9af716377"
+  },
+  "geometry": {
+    "families": 15,
+    "contracts": 445,
+    "signals": 9343,
+    "nonoriginal_geometry": 7264,
+    "physical_prefix_exact": true,
+    "prefix_cutoff": "2016-01-01T00:00:00Z",
+    "prefix_rows": 1976,
+    "risk_counts": [
+      5373,
+      284,
+      392,
+      276,
+      3018
+    ],
+    "source15_eur_sha256": "7880acef117495aee0699e84a53691b83331d52e03958407a5f5737adde60fba",
+    "source15_xau_sha256": "9e2c28313c3a708fe8c66f41209fdd7f61ec10205ed979edbe059a04a0296caf",
+    "profile_sha256": "b8dcfeca328bd7b7e569e46034afbcdede28f2e609508aad5a1ad17bc07543c5",
+    "decision": "Use previous 32 matured paired-cost shadow outcomes with at least 16 mature observations; risk indices 0..4; score min over paired mean log growth; strict maturity before decision. Preserve CP17B handoff and later growth parameters."
+  },
+  "limits": [
+    "Historical SOURCE15 family pool and initial configuration chosen retrospectively; no full prospective certification.",
+    "No new MC executed for the restored control at checkpoint; old archived MC is not new computation.",
+    "Challenger not terminal at checkpoint. No target claim.",
+    "No changes to production or protected refs."
+  ]
+}
