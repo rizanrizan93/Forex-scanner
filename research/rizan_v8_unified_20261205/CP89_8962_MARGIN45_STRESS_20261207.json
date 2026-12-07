@@ -1,0 +1,89 @@
+{
+  "study": "CP89 XE80 archive margin admission at 45% under double costs",
+  "baseline_attribution": "6c188f603e281c9d9f9fbd8367a22517b793b4cc",
+  "input_wallet_usd": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "changes": "Native replay entry margin fraction 0.45; same XE80 nominal sizes, shared controls, and archived data.",
+  "scope_limitation": "45% admission is not an observed-margin guarantee. Only archived modeled Path B cost 2; no prospective/live performance claim.",
+  "candidate": {
+    "ending_balance_usd": 1397503615.7592232,
+    "max_observed_margin_pct": 49.60059045380853,
+    "actual_breach_count": 0,
+    "actual_breaches_by_kind": {},
+    "floating_drawdown_pct": 59.16825664057532,
+    "accepted_baskets": 2632,
+    "accepted_baskets_month": 14.703910614525139,
+    "sampled_equity_mc": {
+      "12": {
+        "paths": 4000,
+        "p95": 82.03301831309054,
+        "p99": 87.35155924350535,
+        "breach60": 3062
+      },
+      "24": {
+        "paths": 4000,
+        "p95": 81.33677170349223,
+        "p99": 87.29899983299325,
+        "breach60": 3034
+      },
+      "48": {
+        "paths": 4000,
+        "p95": 80.91109569176066,
+        "p99": 87.09784956596822,
+        "breach60": 3064
+      },
+      "96": {
+        "paths": 4000,
+        "p95": 80.8057703526487,
+        "p99": 87.22013977654126,
+        "breach60": 3036
+      }
+    },
+    "sampled_equity_worst_p95_pct": 82.03301831309054,
+    "daily_regime_mc": {
+      "blocks": {
+        "20_0": {
+          "paths": 4000,
+          "p95": 80.62110238393409,
+          "p99": 86.05955370895894,
+          "breach60": 2906,
+          "fallback": 0
+        },
+        "20_1": {
+          "paths": 4000,
+          "p95": 80.69754714294557,
+          "p99": 86.8405286411321,
+          "breach60": 2891,
+          "fallback": 186
+        },
+        "60_0": {
+          "paths": 4000,
+          "p95": 78.91786749693067,
+          "p99": 84.24743168765264,
+          "breach60": 2622,
+          "fallback": 0
+        },
+        "60_1": {
+          "paths": 4000,
+          "p95": 78.95832042648668,
+          "p99": 84.71461083525361,
+          "breach60": 2578,
+          "fallback": 64
+        }
+      },
+      "worst_p95": 80.69754714294557
+    },
+    "cash_ledger_residual_usd": -0.001001119613647461,
+    "validated_receipt_sha256": "81239f38a1742a8889e0d69c0d4f33a0a1f6456d468f068e2c204586da81f0f5"
+  },
+  "control": {
+    "ending_balance_usd": 1397419549.8115602,
+    "max_observed_margin_pct": 51.56635831771525,
+    "actual_breach_count": 5,
+    "floating_drawdown_pct": 59.1464325675593,
+    "accepted_baskets": 2632,
+    "sampled_equity_worst_p95_pct": 82.02304050985171,
+    "daily_regime_worst_p95_pct": 80.71209254016482
+  },
+  "hard_risk_pass": false
+}
