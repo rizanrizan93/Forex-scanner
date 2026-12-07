@@ -63,37 +63,33 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          id="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false and (.name == "RIZAN_V8_CANONICAL_CACHE_CP31" or .name == "RIZAN_V8_CANONICAL_CACHE_CP31.zip")) | .id' | head -n 1)"
-          if [[ -z "$id" ]]; then
-            echo "::error::Canonical private cache artifact absent. Restore original CP31 cache; do not substitute prices."
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false) | {id,name,size_in_bytes}' > "$RUNNER_TEMP/artifacts.jsonl"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/caches?per_page=100" --jq '.actions_caches[] | {key,ref,size_in_bytes}' > "$RUNNER_TEMP/caches.jsonl" || true
+          python - <<'PY'
+          import json, os, pathlib, re
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          rows=[json.loads(l) for l in (root/"artifacts.jsonl").read_text().splitlines() if l.strip()]
+          candidates=[x for x in rows if re.search(r"canonical|verified.native.inputs|replay.inputs|market.data|historical.feed",x["name"],re.I)]
+          print("Available matching artifact metadata:",json.dumps(candidates))
+          caches=[json.loads(l) for l in (root/"caches.jsonl").read_text().splitlines() if l.strip()]
+          print("Matching cache metadata:",json.dumps([x for x in caches if re.search(r"canonical|market|historical|replay|input|feed",x["key"],re.I)]))
+          (root/"candidates.txt").write_text("\n".join(str(x["id"]) for x in candidates))
+          PY
+          cat "$RUNNER_TEMP/candidates.txt"
+          mkdir "$RUNNER_TEMP/inputs"
+          found=0
+          while IFS= read -r id || [[ -n "$id" ]]; do
+            [[ -n "$id" ]] || continue
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/cache.zip" || continue
+            if python research/rizan_v8_unified_20261205/recover_verified_inputs.py "$RUNNER_TEMP/cache.zip" "$RUNNER_TEMP/inputs"; then
+              found=1
+              break
+            fi
+          done < "$RUNNER_TEMP/candidates.txt"
+          if [[ "$found" != 1 ]]; then
+            echo "::error::No available artifact contained all three exact canonical feeds."
             exit 2
           fi
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/cache.zip"
-          python - <<'PY'
-          import zipfile, pathlib, os, shutil, hashlib
-          root = pathlib.Path(os.environ["RUNNER_TEMP"])
-          out = root / "inputs"
-          out.mkdir()
-          expected = {
-              "xau_2012_2026.csv":"defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
-              "eur_2012_2026.csv":"710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
-              "BTCUSD_M1.csv":"9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"}
-          with zipfile.ZipFile(root/"cache.zip") as archive:
-              nested = [x for x in archive.namelist() if pathlib.PurePosixPath(x).name=="RIZAN_V8_CANONICAL_CACHE_CP31.zip"]
-              if nested:
-                  assert len(nested)==1
-                  with archive.open(nested[0]) as src, (root/"inner.zip").open("wb") as dst:
-                      shutil.copyfileobj(src,dst)
-          with zipfile.ZipFile(root/("inner.zip" if (root/"inner.zip").exists() else "cache.zip")) as archive:
-              for name, sha in expected.items():
-                  matches=[x for x in archive.namelist() if pathlib.PurePosixPath(x).name==name]
-                  assert len(matches)==1, name
-                  with archive.open(matches[0]) as src, (out/name).open("wb") as dst:
-                      shutil.copyfileobj(src,dst)
-                  with (out/name).open("rb") as f:
-                      assert hashlib.file_digest(f,"sha256").hexdigest()==sha, name
-          print("All three canonical input hashes verified.")
-          PY
       - name: Restore SOURCE15 and run paired-cost CP91
         shell: bash
         run: |
