@@ -1,0 +1,38 @@
+{
+  "status": "CP93_NATIVE_TERMINAL_B1_DIAGNOSTIC_RISK_FAIL",
+  "parent": "5ca86e1fdf60a2948c7d781cb86b47e3e20eaa62",
+  "initial_usd": 100,
+  "ending_usd": 1390766289.8390858,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "floating_dd_pct": 77.57781970773777,
+  "margin_max_pct": 53.087964167693464,
+  "profit_factor": 2.1374096310125474,
+  "baskets": 1821,
+  "orders": 142522,
+  "errors": 0,
+  "open_positions": 0,
+  "exit_code": 0,
+  "net_cashflows": 0,
+  "ledger_residual_usd": -0.0004019737243652344,
+  "raw_receipt_sha256": "41dbb72d74e2a0a36e24adb0a1c2179c574e71c3ffe3b2cd7e76c7a8d9e3e7c0",
+  "runtime_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+  "mc_p95_max_pct": 82.3751354726159,
+  "mc_methods": "Actual new 4000 path per block sampled equity and daily regime resampling; B1 only",
+  "asset_net_pnl": {
+    "XAUUSD": 1314683918.8250322,
+    "EURUSD": 10600800.768359395,
+    "BTCUSD": 65481470.245301135
+  },
+  "seed_handoff": {
+    "at": "2013-08-20T16:00:00Z",
+    "balance": 2642.3199999999065
+  },
+  "largest_dd": {
+    "peak": "2013-08-27T17:29:40Z",
+    "trough": "2016-08-30T12:28:20Z",
+    "recovered": "2020-03-26T16:52:20Z"
+  },
+  "end_2018": 952.0326921053063,
+  "qualification": "Rejected for production. V5 fill gate disabled offline, historical SOURCE15 family selection, M1 modeled quotes, stress B2 missing, floating DD and MC >=60%, margin >50%, frequency <15/mo. No live change.",
+  "next": "Isolate causal equity handoff threshold and settled-basket early sizing; preserve late XAU growth, verify on full paired-cost replay before any promotion."
+}
