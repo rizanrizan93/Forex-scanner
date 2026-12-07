@@ -1,0 +1,88 @@
+{
+  "checkpoint": "CP91",
+  "status": "SOURCE_AND_REFERENCE_LOGIC_TESTED_NATIVE_PENDING",
+  "base": "12fffa40f341145c2e643e64d8991948b14b20cf",
+  "target": 10000000000,
+  "goal": "Increase admitted productive baskets without raising native risk caps or introducing future data.",
+  "arms": [
+    "CP90 unchanged",
+    "CP91 fills",
+    "CP91 evidence"
+  ],
+  "matrix": {
+    "policies": [
+      "raw",
+      "filtered"
+    ],
+    "costs": [
+      1,
+      2
+    ],
+    "variants": [
+      "canonical",
+      "prefix",
+      "shock"
+    ]
+  },
+  "scope": "CP90 rank-friction-aware only. No live change. Existing ownership, cooldown, margin and native protection intact. Quota count is confirmed seed order fills, not aggregate portfolio baskets.",
+  "logic_tests": {
+    "kind": "Independent JavaScript reference-model test, not C# runtime",
+    "passed": 12,
+    "total": 12,
+    "cases": [
+      {
+        "name": "legacy rejected order consumes attempt",
+        "pass": true
+      },
+      {
+        "name": "fills rejection does not consume",
+        "pass": true
+      },
+      {
+        "name": "fills success consumes",
+        "pass": true
+      },
+      {
+        "name": "fills quota stays closed",
+        "pass": true
+      },
+      {
+        "name": "evidence quota opens",
+        "pass": true
+      },
+      {
+        "name": "evidence insufficient sample",
+        "pass": true
+      },
+      {
+        "name": "evidence nonpositive",
+        "pass": true
+      },
+      {
+        "name": "evidence negative",
+        "pass": true
+      },
+      {
+        "name": "evidence NaN",
+        "pass": true
+      },
+      {
+        "name": "evidence infinity",
+        "pass": true
+      },
+      {
+        "name": "evidence expansion rejected does not consume",
+        "pass": true
+      },
+      {
+        "name": "evidence ordinary fill",
+        "pass": true
+      }
+    ]
+  },
+  "native_validation": "Build/selftest and full replay pending. Verify exact disabled control parity, compare total basket count, annual compounding, admission denials, risk, native order accounting, and matched prefix/shock fills. Historical family selection remains retrospective.",
+  "example": "python run_replay.py rank-friction-aware 1 --cp90-neutral raw --cp91-baskets evidence --inputs <canonical> --source15 <verified> --runtime <CP91 DLL> --dotnet <dotnet> --output <new directory>",
+  "blockers": [
+    "No local dotnet/csc/mono; no canonical market data in container; git network DNS unavailable. GitHub connector source access available but no native workflow dispatch action."
+  ]
+}
