@@ -1,13 +1,19 @@
 using Rizan.V5;
 
-internal enum StructuralRecoveryMode { Off, Headroom, Governor, Unified, Evidence, Fast }
+internal enum StructuralRecoveryMode { Off, Headroom, Governor, Unified, Evidence, Fast, MinimumFloor, MinimumReserve }
 
 internal sealed class StructuralRecovery
 {
     public StructuralRecoveryMode Mode { get; } = ReadMode();
-    public bool Active => Mode != StructuralRecoveryMode.Off;
-    public double Freeze => Mode is StructuralRecoveryMode.Governor or StructuralRecoveryMode.Unified
-        or StructuralRecoveryMode.Evidence or StructuralRecoveryMode.Fast ? .50 : .45;
+    public bool Active => Mode != StructuralRecoveryMode.Off && !EvidenceMinimum;
+    public bool EvidenceMinimum => Mode is StructuralRecoveryMode.MinimumFloor or StructuralRecoveryMode.MinimumReserve;
+    public double Freeze => Mode switch
+    {
+        StructuralRecoveryMode.Governor or StructuralRecoveryMode.Unified or
+            StructuralRecoveryMode.Evidence or StructuralRecoveryMode.Fast => .50,
+        StructuralRecoveryMode.MinimumReserve => .48,
+        _ => .45
+    };
     public double Halt => Freeze == .50 ? .55 : .50;
 
     static StructuralRecoveryMode ReadMode() =>
@@ -18,6 +24,12 @@ internal sealed class StructuralRecovery
             "v9-unified-budget" => StructuralRecoveryMode.Unified,
             "v9-evidence-recovery" => StructuralRecoveryMode.Evidence,
             "v9-fast-recovery" => StructuralRecoveryMode.Fast,
+            "v9-cp17b-donor" => Environment.GetEnvironmentVariable("RESEARCH_CP85_MINIMUM_HEADROOM") switch
+            {
+                "floor" => StructuralRecoveryMode.MinimumFloor,
+                "reserve" => StructuralRecoveryMode.MinimumReserve,
+                _ => StructuralRecoveryMode.Off
+            },
             _ => StructuralRecoveryMode.Off
         };
 
@@ -26,17 +38,30 @@ internal sealed class StructuralRecovery
             evidence && Mode is StructuralRecoveryMode.Evidence or StructuralRecoveryMode.Fast);
 
     public static bool Fits(AccountSnapshot account, RiskState state, double units, double risk,
-        double cost, double margin, double symbolRisk, double symbolCap, double marginCap, double freeze, double halt)
+        double cost, double margin, double symbolRisk, double symbolCap, double marginCap, double freeze, double halt,
+        double? minimumEquityFraction = null)
     {
         double capital = Math.Min(account.Balance, account.Equity - units * cost);
         double total = 1.5 * (account.OpenRisk + account.ReservedRisk + units * risk);
-        double floor = state.Peak * (1 - halt + .02);
+        double floor = state.Peak * (minimumEquityFraction ?? (1 - halt + .02));
         return account.Reconciled && account.FeedHealthy && account.AllProtected && !state.Halted &&
             state.Drawdown < freeze && capital > 0 &&
             account.Equity - units * cost - total >= floor &&
             total <= capital * .10 * .35 &&
             1.5 * (symbolRisk + units * risk) <= capital * Math.Min(.04, symbolCap) * .35 &&
             account.Margin + account.ReservedMargin + units * margin <= capital * Math.Min(.50, marginCap) * .35;
+    }
+
+    internal static bool FitsEvidenceMinimum(AccountSnapshot account, RiskState state, double units,
+        double risk, double cost, double margin, double symbolRisk, double symbolCap, double marginCap,
+        double freeze)
+    {
+        if (!(units > 0) || !(risk > 0) || !(cost >= 0) || !(margin > 0) ||
+            !(state.Peak > 0) || account.ReservedPositions != 0)
+            return false;
+        double drawdown = 1 - account.Equity / state.Peak;
+        return drawdown >= .40 && drawdown < freeze && Fits(account, state, units, risk, cost,
+            margin, symbolRisk, symbolCap, marginCap, freeze, .50, 1 - freeze);
     }
 
     public double Limit(AccountSnapshot account, RiskState state, double desired, double minimum, double step,

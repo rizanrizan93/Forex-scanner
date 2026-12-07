@@ -1,0 +1,11 @@
+{
+  "checkpoint": "V9_CP85_RECOVERY_HEADROOM",
+  "control": "CP80 SOURCE15 veto on CP56 native donor, with CP84 financial parity",
+  "hypothesis": "At defensive drawdown the fractional sizing rule can round admissible exposure to zero even when one broker minimum still fits after entry costs and stressed aggregate risk. A tightly qualified recovery admission can keep compounding active.",
+  "arms": {
+    "floor": "At current drawdown of at least 40%, rescue only a nominally affordable, normalized broker minimum where ordinary projected headroom rejects it. Require 32 matured paired-cost outcomes with positive lower-confidence log growth in the same SOURCE15 family or exact native XAU contract. Retain a 55% projected high-water equity floor and the 45% admission freeze.",
+    "reserve": "Use the identical qualified minimum-order mechanism with a projected floor of 52% of high-water equity and a 48% internal freeze for the qualified lane. Ordinary orders keep the original 55% headroom floor. The governor's 50% latched halt is retained."
+  },
+  "risk": "Charge immediate entry friction and 1.5x protected open, reserved and incremental risk against the same live high-water mark. Keep defensive symbol/portfolio risk and margin budgets, ownership, broker minima and post-reservation checks. Preserve all exit contracts and the original size when already admitted. No equity resets. Compare realized floating DD, ordinary and stress P95 under both Monte Carlo methods, and maximum margin to existing limits.",
+  "evaluation": "Run both costs for each arm, with same-runtime disabled controls. Link actual fills to recovery admissions, compare pre-2019 and late growth, and report wallet gains and displaced fills separately. Candidate progression requires improved balance at each cost, floating DD <60%, MC P95 <60%, max margin <=50%, and at least 15 baskets per month, with independent validation still required."
+}

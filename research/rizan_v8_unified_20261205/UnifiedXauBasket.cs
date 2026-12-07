@@ -296,15 +296,15 @@ sealed partial class Simulation
         double ChildRisk(X.Basket plan) => plan.InitialRiskAllocation / plan.InitialWanted;
         double Capacity(X.Basket plan) => gate.Preflight(decision, host.Account, host.Positions, host.Symbols,
             host.PendingOrders.Count, leg.Symbol, plan.InitialWanted * unit, unit, ChildRisk(plan) / unit, cfg.Cost);
-        if (basket != null && (seed.NativeXauRecoveryEnabled || seed.StructuralMode) && xauEdge != null)
+        if (basket != null && (seed.NativeXauRecoveryEnabled || seed.StructuralEvidenceEnabled) && xauEdge != null)
         {
             var (edge, matured) = xauEdge.RankAtRisk(
                 contract, ChildRisk(basket) / capital);
-            if (matured >= 16 && edge > 0)
+            if (matured >= (seed.StructuralMode || seed.NativeXauRecoveryEnabled ? 16 : 32) && edge > 0)
             {
                 if (seed.NativeXauRecoveryEnabled)
                     gate.QualifiedXauRecoveryUntil = at.AddMinutes(1);
-                if (seed.StructuralMode)
+                if (seed.StructuralEvidenceEnabled)
                     gate.StructuralXauEvidenceUntil = at.AddMinutes(1);
             }
         }

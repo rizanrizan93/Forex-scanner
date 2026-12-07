@@ -139,6 +139,7 @@ sealed partial class SeedController
     readonly string? cp80Risk = Environment.GetEnvironmentVariable("RESEARCH_CP80_LOSS_BUDGET");
     readonly string? cp83DailyQuota = Environment.GetEnvironmentVariable("RESEARCH_CP83_DAILY_QUOTA");
     readonly bool cp84DirectionalVeto = Environment.GetEnvironmentVariable("RESEARCH_CP84_DIRECTIONAL_VETO") == "1";
+    readonly string? cp85MinimumHeadroom = Environment.GetEnvironmentVariable("RESEARCH_CP85_MINIMUM_HEADROOM");
     readonly Dictionary<int, Queue<(DateTime Closed, double NetR)>> cp80Settled = new();
     int maximumPositions, switches;
     DateTime donorDailyDate;
@@ -187,6 +188,7 @@ sealed partial class SeedController
     bool Cp17bRiskTape => unifiedArm is UnifiedArm.V9Cp17bDonor or UnifiedArm.V9Cp17bNative;
     readonly string? cp80SeedPolicy = Environment.GetEnvironmentVariable("RESEARCH_CP80_SEED_POLICY");
     public bool StructuralMode => unifiedArm == UnifiedArm.V9Structural;
+    public bool StructuralEvidenceEnabled => StructuralMode || cp85MinimumHeadroom != null;
     public bool NativeXauRecoveryEnabled => unifiedArm == UnifiedArm.RankXauNativeRecovery;
     public bool IntermarketXauEnabled => unifiedArm == UnifiedArm.RankXauIntermarket;
     public bool PooledRegimeEnabled => unifiedArm is UnifiedArm.RankPooledRegime or UnifiedArm.RankXauIntermarket;
@@ -324,6 +326,10 @@ sealed partial class SeedController
         if (cp84DirectionalVeto &&
             (unifiedArm != UnifiedArm.V9Cp17bDonor || cp80SeedPolicy != "veto" || cp83DailyQuota != null))
             throw new InvalidOperationException("CP84_DIRECTIONAL_VETO_SCOPE");
+        if (cp85MinimumHeadroom != null &&
+            (unifiedArm != UnifiedArm.V9Cp17bDonor || cp80SeedPolicy != "veto" ||
+             cp85MinimumHeadroom is not ("floor" or "reserve")))
+            throw new InvalidOperationException("CP85_MINIMUM_HEADROOM_SCOPE");
         if (!UnifiedEnabled)
             return;
         if (c == null || !c.SeedOnly || c.HandoffGate != "off" ||
@@ -626,7 +632,7 @@ sealed partial class SeedController
 
             intents.Add(new(key, module.Sl, module.Tp, module.Hold, riskIndex, at, decision,
                 plan, marginPerUnit * volume, 1.5 * plan.PerRisk * volume, volume, score, observations, recovery,
-                StructuralEvidence: StructuralMode && observations >= 16 &&
+                StructuralEvidence: StructuralEvidenceEnabled && observations >= (StructuralMode ? 16 : 32) &&
                     evidence[key].Score(volume * plan.PerRisk / reference) > 0,
                 RestoredDirectional: restoredDirectional));
         }
@@ -764,7 +770,7 @@ sealed partial class SeedController
         TradeResult result;
         host.UnifiedAbsoluteStop = g.Stop;
         host.UnifiedMinimumRecovery = intent.Recovery;
-        if (StructuralMode)
+        if (StructuralEvidenceEnabled)
             host.V5Gate!.StructuralSeedEvidence = intent.StructuralEvidence;
         try
         {
@@ -775,7 +781,7 @@ sealed partial class SeedController
         {
             host.UnifiedAbsoluteStop = null;
             host.UnifiedMinimumRecovery = false;
-            if (StructuralMode)
+            if (StructuralEvidenceEnabled)
                 host.V5Gate!.StructuralSeedEvidence = false;
         }
 

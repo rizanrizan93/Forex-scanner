@@ -140,6 +140,21 @@ static class UnifiedReplaySelfTest
             "structural allocator cannot override latched halt");
         Check(!RecoveryFits(3, .50, .55, reserved with { Equity = 474 }, dd48 with { Drawdown = .49 }),
             "structural safety floor survives projected adverse execution");
+        var nearFreeze = reserved with { Balance = 551, Equity = 551, OpenRisk = 0, ReservedRisk = 0 };
+        var dd45 = dd48 with { Drawdown = .449 };
+        bool MinimumFits(Rizan.V5.AccountSnapshot account, Rizan.V5.RiskState state, double freeze) =>
+            StructuralRecovery.FitsEvidenceMinimum(account, state, 1, .4, .1, 2, 0, .04, .50, freeze);
+        Check(UnifiedHeadroom.LimitUnits(551, 1000, 0, .1, .4, 1, 1, adaptive: true) == 0 &&
+            MinimumFits(nearFreeze, dd45, .45), "CP85 affordable minimum after fractional rounding");
+        var inReserve = nearFreeze with { Equity = 545, Balance = 545 };
+        Check(!MinimumFits(inReserve, dd45 with { Drawdown = .455 }, .45) &&
+            MinimumFits(inReserve, dd45 with { Drawdown = .455 }, .48), "CP85 bounded recovery reserve");
+        Check(!MinimumFits(nearFreeze with { ReservedRisk = .5 }, dd45, .45) &&
+              !MinimumFits(nearFreeze with { ReservedPositions = 1 }, dd45, .45) &&
+              !MinimumFits(nearFreeze with { Margin = 100 }, dd45, .45) &&
+              !MinimumFits(nearFreeze, dd45 with { Halted = true }, .45), "CP85 portfolio and authority checks");
+        Check(!MinimumFits(inReserve with { Equity = 520.5 }, dd45 with { Drawdown = .4795 }, .48),
+            "CP85 projected equity cannot cross the recovery floor");
         var asc = Enumerable.Range(0, 810).Select(i =>
             new Row(at.Date.AddDays(i).AddMinutes(1), 100+i, 100+i, 100+i, 100+i, .2, 0, false, false)).ToArray();
         var d1 = new UnifiedXauD1Context(asc);

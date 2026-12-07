@@ -140,8 +140,17 @@ def apply(tree):
  internal DateTime StructuralXauEvidenceUntil { get; set; }
  long structuralChecks, structuralApproved, structuralAboveLegacyFreeze;
  readonly Dictionary<string,long> structuralApprovalsBySymbol=new();
+ sealed record Cp85Fill(string Label,DateTime EntryTime,string Symbol,double Volume,double Drawdown);
+ readonly Dictionary<string,double> cp85RecoveryPending=new();
+ readonly List<Cp85Fill> cp85RecoveryFills=new();
  bool HasStructuralEvidence(string symbol,DateTime at,bool seed)=>seed?StructuralSeedEvidence:
      symbol=="XAUUSD"&&at<StructuralXauEvidenceUntil;
+ bool FitsCp85Minimum(AccountSnapshot account,IReadOnlyList<Position> positions,SymbolsCollection symbols,
+     string symbol,bool seed,double units,double risk,double cost,double margin,double symbolCap,double marginCap,double feeFactor)=>
+   structural.EvidenceMinimum&&HasStructuralEvidence(symbol,account.At.UtcDateTime,seed)&&
+   StructuralRecovery.FitsEvidenceMinimum(account,authority.RiskState,units,risk,cost,margin,
+     positions.Where(p=>p.SymbolName==symbol).Sum(p=>PositionRisk(p,symbols,feeFactor)),
+     symbolCap,marginCap,structural.Freeze);
  internal DateTime QualifiedXauRecoveryUntil { get; set; }
  internal DateTime Cp81XauMinimumUntil { get; set; }
  long cp81MinimumSizingCalls, cp81MinimumAdmissions;
@@ -195,10 +204,10 @@ def apply(tree):
          'if(growth&&(unifiedRecipe!=null||(unifiedXauDownside||structural.Active)&&symbol=="XAUUSD"||CP33EExposure.IsNew(cp33DynamicFactor)||(CP52Cap&&a.Equity>=1000)))'),
         ('postCapital*(growth&&CP52Margin&&a.Equity>=1000?.44:.5)',
          'postCapital*(growth?GrowthMargin(a.Equity):.5)'),
-        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,unifiedXauRecoverySizes,unifiedXauRecoveryAdmitted,unifiedJointBudgetAttempts,unifiedXauDownsideChecks,unifiedXauDownsideReductions,cp17bNativeBudget,cp17bNativeBudgetCalls,cp80NativeBudgetReductions,cp81MinimumSizingCalls,cp81MinimumAdmissions,structuralMode=structural.Mode.ToString(),structuralFreeze=structural.Freeze,structuralHalt=structural.Halt,structuralChecks,structuralApproved,structuralAboveLegacyFreeze,structuralApprovalsBySymbol,adaptiveCapCalls'),
+        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,unifiedXauRecoverySizes,unifiedXauRecoveryAdmitted,unifiedJointBudgetAttempts,unifiedXauDownsideChecks,unifiedXauDownsideReductions,cp17bNativeBudget,cp17bNativeBudgetCalls,cp80NativeBudgetReductions,cp81MinimumSizingCalls,cp81MinimumAdmissions,structuralMode=structural.Mode.ToString(),structuralFreeze=structural.Freeze,structuralHalt=structural.Halt,structuralChecks,structuralApproved,structuralAboveLegacyFreeze,structuralApprovalsBySymbol,cp85RecoveryFills,cp85Pending=cp85RecoveryPending.Count,adaptiveCapCalls'),
         ("authority=new(new RiskConfig(SingleBasketLimit:", "authority=new(new RiskConfig(FreezeDD:structural.Freeze,HaltDD:structural.Halt,SingleBasketLimit:"),
         ("positions.Count(p=>p.SymbolName==symbol)),cp34aHeadroom);",
-         "positions.Count(p=>p.SymbolName==symbol)),cp34aHeadroom,structural.Freeze);"),
+         "positions.Count(p=>p.SymbolName==symbol)),cp34aHeadroom,freeze);"),
         ("  return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput",
          """  bool singleBudget=structural.Applies(authority.RiskState,HasStructuralEvidence(symbol,v.Account.At.UtcDateTime,false));
   if(singleBudget)
@@ -208,11 +217,17 @@ def apply(tree):
        effectiveCap,effective.MarginCap);
   bool cp17bBudget=UseCp17bNativeHeadroom(symbol);
   if(cp17bBudget)cp17bNativeBudgetCalls++;
+  double freeze=structural.EvidenceMinimum?.45:structural.Freeze;
   if(unifiedHeadroom&&!cp17bBudget){
     double requested=desired;
     desired=UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,
         v.Account.OpenRisk+v.Account.ReservedRisk,costUnit,riskUnit,step,desired,adaptiveUnifiedHeadroom);
     double minimum=Math.Max(step,s.VolumeInUnitsMin);
+    if(minimum==s.VolumeInUnitsMin&&desired<minimum&&requested>=minimum&&FitsCp85Minimum(v.Account,positions,symbols,symbol,false,
+        minimum,riskUnit,costUnit,s.Ask/s.Leverage,effectiveCap,effective.MarginCap,feeFactor)){
+      desired=minimum;
+      freeze=structural.Freeze;
+    }
     if(symbol=="XAUUSD"&&v.Account.At.UtcDateTime<Cp81XauMinimumUntil&&
        desired<minimum&&requested>=minimum&&v.Account.ReservedPositions==0&&
        !authority.RiskState.Halted&&!positions.Any(p=>p.SymbolName==symbol)&&
@@ -236,6 +251,13 @@ def apply(tree):
    bool singleBudget=structural.Applies(authority.RiskState,HasStructuralEvidence(symbol,at,seed));
    double structuralCap=seed?Math.Min(.04,cap):cap;
    double structuralMargin=growth?GrowthMargin(a.Equity):.5;
+   bool cp85Admission=false;
+   if(growth&&structural.EvidenceMinimum&&volume==s.VolumeInUnitsMin){
+    var mark=View(now,a,positions,symbols,pending,feeFactor).Account;
+    cp85Admission=UnifiedHeadroom.LimitUnits(mark.Equity,authority.RiskState.Peak,
+        mark.OpenRisk+mark.ReservedRisk,costUnit,(double)riskUnit,s.VolumeInUnitsStep,volume,
+        adaptiveUnifiedHeadroom)<volume;
+   }
    if(singleBudget)structuralChecks++;
    if(singleBudget&&seed){
     var mark=View(now,a,positions,symbols,pending,feeFactor).Account;
@@ -256,7 +278,13 @@ def apply(tree):
      desiredVolume=Math.Min(desiredVolume,tierUnits);
      unifiedJointBudgetAttempts++;
     }
-    if(desiredVolume<s.VolumeInUnitsMin)return Deny("UNIFIED_FREEZE_HEADROOM");
+    if(desiredVolume<s.VolumeInUnitsMin){
+     if(!FitsCp85Minimum(mark,positions,symbols,symbol,true,s.VolumeInUnitsMin,
+         (double)riskUnit,costUnit,s.Ask/s.Leverage,structuralCap,structuralMargin,feeFactor))
+      return Deny("UNIFIED_FREEZE_HEADROOM");
+     cp85Admission=true;
+     desiredVolume=s.VolumeInUnitsMin;
+    }
    }
    decimal safeCapital=seed?capital-(decimal)(desiredVolume*costUnit):capital;"""),
         ("new CapacityRequest((decimal)volume,riskUnit,seed?safeCapital",
@@ -274,6 +302,11 @@ def apply(tree):
        Math.Min(structuralCap,cap),structuralMargin,structural.Freeze,structural.Halt)){
     authority.ConfirmRejected(id,false);return Deny("STRUCTURAL_POST_COST_BUDGET");
    }
+   if(cp85Admission&&(volume!=s.VolumeInUnitsMin||!FitsCp85Minimum(v.Account,positions,symbols,symbol,seed,
+       volume,(double)riskUnit,costUnit,(double)result.Plan.IncrementalMargin/volume,
+       Math.Min(structuralCap,cap),structuralMargin,feeFactor))){
+    authority.ConfirmRejected(id,false);return Deny("CP85_POST_COST_BUDGET");
+   }
    if(!authority.MarkSubmitted(id,now))"""),
         ("   admittedVolume=volume;if(volume<requestedVolume)resized++;", """   if(growth&&symbol=="XAUUSD"&&at<QualifiedXauRecoveryUntil&&volume==s.VolumeInUnitsMin&&
        UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,
@@ -290,9 +323,13 @@ def apply(tree):
      structuralApprovalsBySymbol[symbol]=structuralApprovalsBySymbol.GetValueOrDefault(symbol)+1;
      if(authority.RiskState.Drawdown>=.45)structuralAboveLegacyFreeze++;
    }
+   if(cp85Admission)cp85RecoveryPending.Add(id,1-a.Equity/authority.RiskState.Peak);
    admittedVolume=volume;if(volume<requestedVolume)resized++;"""),
         ("safeCapital*.5m:capital*.5m,1),growth);",
-         "safeCapital*.5m:capital*.5m,1),growth||minimumRecovery||singleBudget);"),
+         "safeCapital*.5m:capital*.5m,1),growth||minimumRecovery||singleBudget||cp85Admission);"),
+        ("  accepted++;", """  if(cp85RecoveryPending.Remove(id,out double drawdown))
+   cp85RecoveryFills.Add(new(pos.Label,pos.EntryTime,pos.SymbolName,pos.VolumeInUnits,drawdown));
+  accepted++;"""),
     ])
     rewrite(native / "GrowthEnvelope.cs", [
         ("bool protectFreezeHeadroom=false){", "bool protectFreezeHeadroom=false,double freezeDrawdown=.45){"),
