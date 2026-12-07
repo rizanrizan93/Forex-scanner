@@ -1,0 +1,99 @@
+{
+  "checkpoint": "CP89",
+  "status": "SOURCE_ONLY_NATIVE_NOT_RUN",
+  "base": "2fc71308bec7d24ef926eafa71a24686dd74f1da",
+  "objective": "Isolate post-bootstrap nominal symbol sizing from CP87 broad guard releases; maximize terminal continuous-wallet balance.",
+  "control": "CP87 control with identical canonical inputs, original 8962 profile, no diagnostic flags; compare sizing(1,1) for financial parity before ranking.",
+  "matrix": [
+    {
+      "mode": "sizing",
+      "xau_scale": 1,
+      "eur_scale": 1,
+      "costs": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "sizing",
+      "xau_scale": 1.1,
+      "eur_scale": 1,
+      "costs": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "sizing",
+      "xau_scale": 1.25,
+      "eur_scale": 1,
+      "costs": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "sizing",
+      "xau_scale": 1,
+      "eur_scale": 1.1,
+      "costs": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "sizing",
+      "xau_scale": 1,
+      "eur_scale": 1.25,
+      "costs": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "sizing",
+      "xau_scale": 1.1,
+      "eur_scale": 1.1,
+      "costs": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "sizing",
+      "xau_scale": 1.25,
+      "eur_scale": 1.25,
+      "costs": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "sizing",
+      "xau_scale": 1.5,
+      "eur_scale": 1,
+      "costs": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "sizing",
+      "xau_scale": 1,
+      "eur_scale": 1.5,
+      "costs": [
+        1,
+        2
+      ]
+    }
+  ],
+  "scope": "REPLAY only. Keep seed, original handoff, admission, portfolio and symbol budgets, BTC batch limits, execution geometry and all native guards. Only relax nominal XAU/EUR config validation for this research mode. No live change.",
+  "run": "python run_max_growth_replay.py sizing 1 --xau-scale 1.25 --eur-scale 1 --inputs <canonical> --donor <recovered> --dotnet <dotnet> --runtime <overlay DLL> --output <new run directory>",
+  "qualification": "Require exact ledger reconciliation, no quarantine, terminal cutoff 2026-11-13, report MC and observed drawdown, margin, baskets, annual curve and cost2. Retrospective M1 benchmark not prospective/live evidence.",
+  "limitations": [
+    "Native compile, self-test and full replay not performed in this session.",
+    "Canonical data, donor cache and .NET runtime must be recovered in Work.",
+    "Original risk ceilings in other native components may bind nominal sizing; measure realized sizing and rejected orders before attribution."
+  ],
+  "source_checks": "13 unique text anchors verified before edits; not a runtime test."
+}
