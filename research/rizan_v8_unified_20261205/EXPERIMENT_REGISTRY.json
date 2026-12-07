@@ -1602,6 +1602,50 @@
       "raw_receipt_sha256": "aba9f51dbd0101e9940f32318a3e7ab4839744f3caa3a294236bf21bf4c2a773",
       "runtime_sha256": "0a8a5744db1344699fe65b0916f36dcc2007c78326b7c85d5638931aabc6a663",
       "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-xau-opportunity-route",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-opportunity-route_B1.json",
+      "end_usd": 85027.38354500545,
+      "wider_spread": false,
+      "raw_receipt_sha256": "5f3208e51526412f749f6a6573d419a655e9c54f5612db371f8757ee8dea4da0",
+      "runtime_sha256": "2d95952628ac7882d8527af89f4a97f4629a757d493d8a42db331849aa37fb90",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-xau-opportunity-route-minimum",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-opportunity-route-minimum_B1.json",
+      "end_usd": 85012.71916662702,
+      "wider_spread": false,
+      "raw_receipt_sha256": "dfab1c3f5c2a086fd904ce447065de5b7e79ab60d658e96ef8ca2643644bbc9d",
+      "runtime_sha256": "2d95952628ac7882d8527af89f4a97f4629a757d493d8a42db331849aa37fb90",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-xau-opportunity-route",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-opportunity-route_B2.json",
+      "end_usd": 16100.070145117688,
+      "wider_spread": false,
+      "raw_receipt_sha256": "aba9f51dbd0101e9940f32318a3e7ab4839744f3caa3a294236bf21bf4c2a773",
+      "runtime_sha256": "2d95952628ac7882d8527af89f4a97f4629a757d493d8a42db331849aa37fb90",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-xau-opportunity-route-minimum",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-xau-opportunity-route-minimum_B2.json",
+      "end_usd": 16092.796115711059,
+      "wider_spread": false,
+      "raw_receipt_sha256": "58037de81334a6ba400a2ca65e80f01d6a49d93f1bf14e0648a2765d78839ec5",
+      "runtime_sha256": "2d95952628ac7882d8527af89f4a97f4629a757d493d8a42db331849aa37fb90",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
     }
   ],
   "failed_attempts": [

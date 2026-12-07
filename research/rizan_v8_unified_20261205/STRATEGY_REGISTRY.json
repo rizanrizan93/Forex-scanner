@@ -542,5 +542,10 @@
     "terminal": "V9_CP80_SOURCE15_CAPACITY_TERMINAL.json",
     "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
     "native_signals_and_contracts_unchanged": true
+  },
+  "cp81_xau_opportunity": {
+    "prereg": "V9_CP81_XAU_OPPORTUNITY_PREREG.json",
+    "terminal": "V9_CP81_XAU_OPPORTUNITY_TERMINAL.json",
+    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
   }
 }

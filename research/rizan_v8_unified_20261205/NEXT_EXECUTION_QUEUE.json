@@ -165,6 +165,18 @@
       "candidate": "Preserve CP80 veto gains and compare opportunity allocation on productive native basket families",
       "status": "READY_FOR_PREREGISTRATION",
       "dependency": "CP80 veto improves both end balances but fails both sampled-equity gates and activity, and the recovered gain is all from the early diagnostic window. Reuse the same native strategies and test allocation or recovery independently against the veto and CP56 controls."
+    },
+    {
+      "order": 28,
+      "candidate": "Restore XAU opportunities using matured paired evidence, with bounded minimum-lot access",
+      "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP81_XAU_OPPORTUNITY_TERMINAL.json"
+    },
+    {
+      "order": 29,
+      "candidate": "Point-in-time yield fallback for declined incumbent XAU on CP80",
+      "status": "PREREGISTERED",
+      "dependency": "V9_CP82_XAU_VINTAGE_REROUTE_PREREG.json"
     }
   ],
   "avoid_repeating": [
@@ -203,6 +215,7 @@
     "CP77 same family-side 32-outcome paired-loss veto with unchanged bootstrap or sizing. It activates but does not improve both paired wallets.",
     "CP79 same threshold direction fallback during XAU volatility stress with unchanged evidence or risk budget. It reduced ending balances in both costs.",
     "CP80 blanket same-symbol recent-loss size attenuation starting at 8% DD with fixed source admission. Both variants improve normal Monte Carlo but regress both wallets and preserve the longest recovery period.",
-    "CP80 rank among smaller SOURCE15 initial risk levels with unchanged admissions. Both balances regress. Preserve the independent veto challenger for its paired early improvement."
+    "CP80 rank among smaller SOURCE15 initial risk levels with unchanged admissions. Both balances regress. Preserve the independent veto challenger for its paired early improvement.",
+    "CP81 same conservative XAU reroute threshold on CP80 reopened zero regime-declined signals. Optional aggregate-headroom minimum-lot path adds some positive XAU contribution but lowers the continuous ending wallet at both costs."
   ]
 }
