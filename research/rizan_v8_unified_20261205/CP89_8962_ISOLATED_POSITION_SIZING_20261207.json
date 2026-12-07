@@ -1,0 +1,1095 @@
+{
+  "experiment": "CP89 archived 8962 isolated nominal sizing: no-op matched plus XAU-only and EUR-only +25%",
+  "build_commit": "42829ad65329a99afc4eef1bf687b10c96a03972",
+  "native_artifact": 16057939452,
+  "donor_artifact": 15432300301,
+  "verification": "require exact match of raw Summary, Annual, CashFlows, CashLedger, OrderLedger, Ledger, EquityCurve for no-op variants at both costs before challengers",
+  "guardrails": "All control analysis uses the archived CP89 model; protected fields and native runtime policy are unchanged outside nominal-sizing validations.",
+  "cutoff": "2026-11-13T03:00:00Z",
+  "start_wallet_usd": 100,
+  "canonical_input_sha256": {
+    "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+    "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+    "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+  },
+  "donor_sha256": {
+    "profiles.json": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+    "seed/base8962_symbol0.bin": "44a46b8f7602a88ddad061d27f3e3fae6a6de5a0707e4cd841871b20500b6097",
+    "seed/base8962_symbol1.bin": "d2509096badce916ad40d6d0a6d491e10a2e97e859934a219e2d46fa9f8c3343",
+    "seed/gate_D1_756.txt": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+  },
+  "core_cache_sha256": {
+    "fresh_xau_tape.json": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+    "fresh_eur_tape.json": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7"
+  },
+  "limitations": [
+    "Archive prior selection not prospective. Synthetic M1 path B, not actual broker ticks.",
+    "No controller-in-loop, prospective, or live proof."
+  ],
+  "rows": [
+    {
+      "receipt_sha256": "26c55bd47787cfd3bc473734bc54226ac6fc11cce755e93f37a8eedd1a2162b3",
+      "ending_balance": 2536783493.7543283,
+      "floating_dd_pct": 56.98613801239533,
+      "highest_margin_pct": 50.909343534677035,
+      "minimum_equity": 94.55449999999938,
+      "basket_count": 2654,
+      "basket_per_month": 14.8268156424581,
+      "order_requests": 380997,
+      "settled_orders": 380997,
+      "max_open_positions": 1928,
+      "ending_balance_2018": 155096.7099998985,
+      "graduation_balance": 158623.86564987688,
+      "graduated_utc": "2019-06-20T07:15:00Z",
+      "annual_ending_balance": {
+        "2012": 652.8789999999261,
+        "2013": 3482.343499999465,
+        "2014": 14866.069499997633,
+        "2015": 69340.58849999095,
+        "2016": 147660.15899995563,
+        "2017": 185206.73399993675,
+        "2018": 155096.7099998985,
+        "2019": 393726.1667638791,
+        "2020": 2145961.4869549978,
+        "2021": 5830245.787268675,
+        "2022": 75168483.50487535,
+        "2023": 227991891.44105262,
+        "2024": 546273906.181983,
+        "2025": 1338828575.1715238,
+        "2026": 2536783493.7543283
+      },
+      "ledger_residual_usd": -0.0006184577941894531,
+      "modeled_known_margin_rejections": null,
+      "sampled_equity_monte_carlo": {
+        "12": {
+          "paths": 4000,
+          "p95": 76.49499678239931,
+          "p99": 82.78781900667778,
+          "breach60": 2088
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 75.20977153575735,
+          "p99": 82.08383201320689,
+          "breach60": 1997
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 73.46153100930071,
+          "p99": 80.30880161371115,
+          "breach60": 1729
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 71.52836119149761,
+          "p99": 77.48984836411068,
+          "breach60": 1400
+        }
+      },
+      "mc_max_block_p95_pct": 76.49499678239931,
+      "role": "control",
+      "cost": 1,
+      "nominal_factors": {
+        "XAUUSD": 1.0,
+        "EURUSD": 1.0
+      },
+      "path": "B",
+      "audit_status": "NATIVE_TERMINAL",
+      "filled_baskets": 2654,
+      "filled_baskets_month": 14.8268156424581,
+      "volume_summary": {
+        "EURUSD": {
+          "volume_units": 100347970000.0,
+          "median_order_units": 1800000.0,
+          "orders": 56822
+        },
+        "XAUUSD": {
+          "volume_units": 565275152.0,
+          "median_order_units": 1800,
+          "orders": 315533
+        },
+        "BTCUSD": {
+          "volume_units": 745877.79,
+          "median_order_units": 90.0,
+          "orders": 8642
+        }
+      },
+      "daily_regime_monte_carlo": {
+        "blocks": {
+          "20_0": {
+            "paths": 4000,
+            "p95": 73.4067962223749,
+            "p99": 79.22144801976562,
+            "breach60": 1825,
+            "fallback": 0
+          },
+          "20_1": {
+            "paths": 4000,
+            "p95": 72.78336902115146,
+            "p99": 79.32967476560833,
+            "breach60": 1719,
+            "fallback": 186
+          },
+          "60_0": {
+            "paths": 4000,
+            "p95": 68.84088319836722,
+            "p99": 75.44883474423337,
+            "breach60": 1214,
+            "fallback": 0
+          },
+          "60_1": {
+            "paths": 4000,
+            "p95": 69.59368051624945,
+            "p99": 75.67865924258143,
+            "breach60": 1213,
+            "fallback": 64
+          }
+        },
+        "worst_p95": 73.4067962223749
+      },
+      "runtime_sha256": "967893d37bbe325850418cfac45ad43d46c691c521460c383564676413c739f7",
+      "profile_sha256": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+      "qualifies_numeric": false,
+      "deltas_vs_control": {
+        "cash_usd": 0.0,
+        "filled_baskets": 0,
+        "volume_units_by_symbol": {
+          "XAUUSD": 0.0,
+          "BTCUSD": 0.0,
+          "EURUSD": 0.0
+        }
+      }
+    },
+    {
+      "receipt_sha256": "e2b3899f98329ea0c51f4527beb07ddb6fd9dfea5553c478a4a97f81979df27e",
+      "ending_balance": 1543781722.6852021,
+      "floating_dd_pct": 59.679159518480716,
+      "highest_margin_pct": 50.763719006461756,
+      "minimum_equity": 94.27450000000047,
+      "basket_count": 2632,
+      "basket_per_month": 14.703910614525139,
+      "order_requests": 198675,
+      "settled_orders": 198675,
+      "max_open_positions": 1894,
+      "ending_balance_2018": 19731.40300002632,
+      "graduation_balance": 18371.892000028096,
+      "graduated_utc": "2019-06-20T07:15:00Z",
+      "annual_ending_balance": {
+        "2012": 394.1995000000487,
+        "2013": 1505.50100000048,
+        "2014": 4754.851500001318,
+        "2015": 13261.277000005304,
+        "2016": 24488.619000018254,
+        "2017": 25113.004000021643,
+        "2018": 19731.40300002632,
+        "2019": 22837.31431970776,
+        "2020": 279891.5854899071,
+        "2021": 578921.0728267413,
+        "2022": 2842122.0296495743,
+        "2023": 15381296.068845984,
+        "2024": 101570288.13647729,
+        "2025": 552732582.6742477,
+        "2026": 1543781722.6852021
+      },
+      "ledger_residual_usd": -0.001074075698852539,
+      "modeled_known_margin_rejections": null,
+      "sampled_equity_monte_carlo": {
+        "12": {
+          "paths": 4000,
+          "p95": 82.55412335732188,
+          "p99": 87.76353588246052,
+          "breach60": 3126
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 81.7089350804826,
+          "p99": 87.2229639848254,
+          "breach60": 3095
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 81.04870634793807,
+          "p99": 86.77758937121675,
+          "breach60": 3066
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 81.02565654841372,
+          "p99": 87.11027222350693,
+          "breach60": 3074
+        }
+      },
+      "mc_max_block_p95_pct": 82.55412335732188,
+      "role": "control",
+      "cost": 2,
+      "nominal_factors": {
+        "XAUUSD": 1.0,
+        "EURUSD": 1.0
+      },
+      "path": "B",
+      "audit_status": "NATIVE_TERMINAL",
+      "filled_baskets": 2632,
+      "filled_baskets_month": 14.703910614525139,
+      "volume_summary": {
+        "EURUSD": {
+          "volume_units": 61970929000.0,
+          "median_order_units": 1800000,
+          "orders": 36123
+        },
+        "XAUUSD": {
+          "volume_units": 282138884.0,
+          "median_order_units": 1800.0,
+          "orders": 158774
+        },
+        "BTCUSD": {
+          "volume_units": 310087.43,
+          "median_order_units": 90.0,
+          "orders": 3778
+        }
+      },
+      "daily_regime_monte_carlo": {
+        "blocks": {
+          "20_0": {
+            "paths": 4000,
+            "p95": 80.55519795613061,
+            "p99": 86.22744210844928,
+            "breach60": 2957,
+            "fallback": 0
+          },
+          "20_1": {
+            "paths": 4000,
+            "p95": 80.46499250475514,
+            "p99": 86.60694284215627,
+            "breach60": 2889,
+            "fallback": 186
+          },
+          "60_0": {
+            "paths": 4000,
+            "p95": 78.34149944791189,
+            "p99": 84.04805548694392,
+            "breach60": 2628,
+            "fallback": 0
+          },
+          "60_1": {
+            "paths": 4000,
+            "p95": 78.44395341363196,
+            "p99": 84.10139225762984,
+            "breach60": 2574,
+            "fallback": 64
+          }
+        },
+        "worst_p95": 80.55519795613061
+      },
+      "runtime_sha256": "967893d37bbe325850418cfac45ad43d46c691c521460c383564676413c739f7",
+      "profile_sha256": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+      "qualifies_numeric": false,
+      "deltas_vs_control": {
+        "cash_usd": 0.0,
+        "filled_baskets": 0,
+        "volume_units_by_symbol": {
+          "XAUUSD": 0.0,
+          "BTCUSD": 0.0,
+          "EURUSD": 0.0
+        }
+      }
+    },
+    {
+      "receipt_sha256": "9d8cddd656fe3d390c84642e24bcdca283032c0c679ad63a5a0f40a586a3350d",
+      "ending_balance": 2539430655.9441557,
+      "floating_dd_pct": 57.371644334180885,
+      "highest_margin_pct": 54.460207041332566,
+      "minimum_equity": 94.55449999999938,
+      "basket_count": 2654,
+      "basket_per_month": 14.8268156424581,
+      "order_requests": 383453,
+      "settled_orders": 383453,
+      "max_open_positions": 1928,
+      "ending_balance_2018": 155096.7099998985,
+      "graduation_balance": 158623.86564987688,
+      "graduated_utc": "2019-06-20T07:15:00Z",
+      "annual_ending_balance": {
+        "2012": 652.8789999999261,
+        "2013": 3482.343499999465,
+        "2014": 14866.069499997633,
+        "2015": 69340.58849999095,
+        "2016": 147660.15899995563,
+        "2017": 185206.73399993675,
+        "2018": 155096.7099998985,
+        "2019": 382697.76670778054,
+        "2020": 2331017.2346480824,
+        "2021": 6122521.851681309,
+        "2022": 76422936.04988746,
+        "2023": 229499042.83423233,
+        "2024": 548597023.8698447,
+        "2025": 1341466883.2265594,
+        "2026": 2539430655.9441557
+      },
+      "ledger_residual_usd": -0.0006237030029296875,
+      "modeled_known_margin_rejections": 0,
+      "sampled_equity_monte_carlo": {
+        "12": {
+          "paths": 4000,
+          "p95": 76.64903473567269,
+          "p99": 82.91887136480935,
+          "breach60": 2123
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 75.45616451022205,
+          "p99": 82.1613580882414,
+          "breach60": 2029
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 73.77635583490208,
+          "p99": 80.72114789573546,
+          "breach60": 1768
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 71.71963400471328,
+          "p99": 77.61486943277569,
+          "breach60": 1439
+        }
+      },
+      "mc_max_block_p95_pct": 76.64903473567269,
+      "role": "eur125",
+      "cost": 1,
+      "nominal_factors": {
+        "XAUUSD": 1.0,
+        "EURUSD": 1.25
+      },
+      "path": "B",
+      "audit_status": "NATIVE_TERMINAL",
+      "filled_baskets": 2654,
+      "filled_baskets_month": 14.8268156424581,
+      "volume_summary": {
+        "EURUSD": {
+          "volume_units": 103375350000.0,
+          "median_order_units": 1800000.0,
+          "orders": 58568
+        },
+        "XAUUSD": {
+          "volume_units": 566512035.0,
+          "median_order_units": 1800,
+          "orders": 316215
+        },
+        "BTCUSD": {
+          "volume_units": 748425.85,
+          "median_order_units": 90.0,
+          "orders": 8670
+        }
+      },
+      "daily_regime_monte_carlo": {
+        "blocks": {
+          "20_0": {
+            "paths": 4000,
+            "p95": 73.5394421420985,
+            "p99": 79.58888310277561,
+            "breach60": 1868,
+            "fallback": 0
+          },
+          "20_1": {
+            "paths": 4000,
+            "p95": 72.99676671925484,
+            "p99": 79.51174612219802,
+            "breach60": 1751,
+            "fallback": 186
+          },
+          "60_0": {
+            "paths": 4000,
+            "p95": 68.95224779600032,
+            "p99": 75.29007171507264,
+            "breach60": 1228,
+            "fallback": 0
+          },
+          "60_1": {
+            "paths": 4000,
+            "p95": 69.73926848210154,
+            "p99": 75.88759279023402,
+            "breach60": 1228,
+            "fallback": 64
+          }
+        },
+        "worst_p95": 73.5394421420985
+      },
+      "runtime_sha256": "048d4049256ea7bd45445350a0a108d2a3993c5188319317ca2b6ba9ee37e710",
+      "profile_sha256": "ffbaa6256a628529c40feacc30d74df7413e29d9bb886c07edc1d1469b33a020",
+      "qualifies_numeric": false,
+      "deltas_vs_control": {
+        "cash_usd": 2647162.189827442,
+        "filled_baskets": 0,
+        "volume_units_by_symbol": {
+          "XAUUSD": 1236883.0,
+          "BTCUSD": 2548.0599999999395,
+          "EURUSD": 3027380000.0
+        }
+      }
+    },
+    {
+      "receipt_sha256": "b1b3dba337bfbe396d7f98cd8f72c78d750bd0d904b5540c4d1344bea5f4b9c5",
+      "ending_balance": 1341757412.0790093,
+      "floating_dd_pct": 59.97184546908677,
+      "highest_margin_pct": 53.24710987571956,
+      "minimum_equity": 94.27450000000047,
+      "basket_count": 2631,
+      "basket_per_month": 14.69832402234637,
+      "order_requests": 169481,
+      "settled_orders": 169481,
+      "max_open_positions": 1848,
+      "ending_balance_2018": 19731.40300002632,
+      "graduation_balance": 18371.892000028096,
+      "graduated_utc": "2019-06-20T07:15:00Z",
+      "annual_ending_balance": {
+        "2012": 394.1995000000487,
+        "2013": 1505.50100000048,
+        "2014": 4754.851500001318,
+        "2015": 13261.277000005304,
+        "2016": 24488.619000018254,
+        "2017": 25113.004000021643,
+        "2018": 19731.40300002632,
+        "2019": 20603.485279440003,
+        "2020": 139973.51897861893,
+        "2021": 277926.6878368627,
+        "2022": 1485359.5467799203,
+        "2023": 10315701.09742499,
+        "2024": 74605174.75684303,
+        "2025": 432319603.87354916,
+        "2026": 1341757412.0790093
+      },
+      "ledger_residual_usd": -0.00025343894958496094,
+      "modeled_known_margin_rejections": 0,
+      "sampled_equity_monte_carlo": {
+        "12": {
+          "paths": 4000,
+          "p95": 83.45630593340708,
+          "p99": 88.97274118786169,
+          "breach60": 3276
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 82.89809472752793,
+          "p99": 87.92190786257336,
+          "breach60": 3228
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 81.95916991758327,
+          "p99": 87.713070397789,
+          "breach60": 3207
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 82.01000032734015,
+          "p99": 88.69150747519399,
+          "breach60": 3198
+        }
+      },
+      "mc_max_block_p95_pct": 83.45630593340708,
+      "role": "eur125",
+      "cost": 2,
+      "nominal_factors": {
+        "XAUUSD": 1.0,
+        "EURUSD": 1.25
+      },
+      "path": "B",
+      "audit_status": "NATIVE_TERMINAL",
+      "filled_baskets": 2631,
+      "filled_baskets_month": 14.69832402234637,
+      "volume_summary": {
+        "EURUSD": {
+          "volume_units": 59089073000.0,
+          "median_order_units": 1800000.0,
+          "orders": 34664
+        },
+        "XAUUSD": {
+          "volume_units": 233258508.0,
+          "median_order_units": 1800.0,
+          "orders": 131654
+        },
+        "BTCUSD": {
+          "volume_units": 253540.89,
+          "median_order_units": 90,
+          "orders": 3163
+        }
+      },
+      "daily_regime_monte_carlo": {
+        "blocks": {
+          "20_0": {
+            "paths": 4000,
+            "p95": 81.7700191223917,
+            "p99": 87.27182119570583,
+            "breach60": 3107,
+            "fallback": 0
+          },
+          "20_1": {
+            "paths": 4000,
+            "p95": 81.63054621080246,
+            "p99": 87.36849784814837,
+            "breach60": 3070,
+            "fallback": 186
+          },
+          "60_0": {
+            "paths": 4000,
+            "p95": 79.45426854809931,
+            "p99": 85.34926297686519,
+            "breach60": 2851,
+            "fallback": 0
+          },
+          "60_1": {
+            "paths": 4000,
+            "p95": 79.77295802622437,
+            "p99": 85.6258725339847,
+            "breach60": 2828,
+            "fallback": 64
+          }
+        },
+        "worst_p95": 81.7700191223917
+      },
+      "runtime_sha256": "048d4049256ea7bd45445350a0a108d2a3993c5188319317ca2b6ba9ee37e710",
+      "profile_sha256": "ffbaa6256a628529c40feacc30d74df7413e29d9bb886c07edc1d1469b33a020",
+      "qualifies_numeric": false,
+      "deltas_vs_control": {
+        "cash_usd": -202024310.60619283,
+        "filled_baskets": -1,
+        "volume_units_by_symbol": {
+          "XAUUSD": -48880376.0,
+          "BTCUSD": -56546.53999999998,
+          "EURUSD": -2881856000.0
+        }
+      }
+    },
+    {
+      "receipt_sha256": "a2b6eef84e6287f2ef3cc8d8e828f5aa931101e9c1eac78a60653f73c28914d2",
+      "ending_balance": 2536783493.7543283,
+      "floating_dd_pct": 56.98613801239533,
+      "highest_margin_pct": 50.909343534677035,
+      "minimum_equity": 94.55449999999938,
+      "basket_count": 2654,
+      "basket_per_month": 14.8268156424581,
+      "order_requests": 380997,
+      "settled_orders": 380997,
+      "max_open_positions": 1928,
+      "ending_balance_2018": 155096.7099998985,
+      "graduation_balance": 158623.86564987688,
+      "graduated_utc": "2019-06-20T07:15:00Z",
+      "annual_ending_balance": {
+        "2012": 652.8789999999261,
+        "2013": 3482.343499999465,
+        "2014": 14866.069499997633,
+        "2015": 69340.58849999095,
+        "2016": 147660.15899995563,
+        "2017": 185206.73399993675,
+        "2018": 155096.7099998985,
+        "2019": 393726.1667638791,
+        "2020": 2145961.4869549978,
+        "2021": 5830245.787268675,
+        "2022": 75168483.50487535,
+        "2023": 227991891.44105262,
+        "2024": 546273906.181983,
+        "2025": 1338828575.1715238,
+        "2026": 2536783493.7543283
+      },
+      "ledger_residual_usd": -0.0006184577941894531,
+      "modeled_known_margin_rejections": 0,
+      "sampled_equity_monte_carlo": {
+        "12": {
+          "paths": 4000,
+          "p95": 76.49499678239931,
+          "p99": 82.78781900667778,
+          "breach60": 2088
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 75.20977153575735,
+          "p99": 82.08383201320689,
+          "breach60": 1997
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 73.46153100930071,
+          "p99": 80.30880161371115,
+          "breach60": 1729
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 71.52836119149761,
+          "p99": 77.48984836411068,
+          "breach60": 1400
+        }
+      },
+      "mc_max_block_p95_pct": 76.49499678239931,
+      "role": "sizing11",
+      "cost": 1,
+      "nominal_factors": {
+        "XAUUSD": 1.0,
+        "EURUSD": 1.0
+      },
+      "path": "B",
+      "audit_status": "NATIVE_TERMINAL",
+      "filled_baskets": 2654,
+      "filled_baskets_month": 14.8268156424581,
+      "volume_summary": {
+        "EURUSD": {
+          "volume_units": 100347970000.0,
+          "median_order_units": 1800000.0,
+          "orders": 56822
+        },
+        "XAUUSD": {
+          "volume_units": 565275152.0,
+          "median_order_units": 1800,
+          "orders": 315533
+        },
+        "BTCUSD": {
+          "volume_units": 745877.79,
+          "median_order_units": 90.0,
+          "orders": 8642
+        }
+      },
+      "daily_regime_monte_carlo": {
+        "blocks": {
+          "20_0": {
+            "paths": 4000,
+            "p95": 73.4067962223749,
+            "p99": 79.22144801976562,
+            "breach60": 1825,
+            "fallback": 0
+          },
+          "20_1": {
+            "paths": 4000,
+            "p95": 72.78336902115146,
+            "p99": 79.32967476560833,
+            "breach60": 1719,
+            "fallback": 186
+          },
+          "60_0": {
+            "paths": 4000,
+            "p95": 68.84088319836722,
+            "p99": 75.44883474423337,
+            "breach60": 1214,
+            "fallback": 0
+          },
+          "60_1": {
+            "paths": 4000,
+            "p95": 69.59368051624945,
+            "p99": 75.67865924258143,
+            "breach60": 1213,
+            "fallback": 64
+          }
+        },
+        "worst_p95": 73.4067962223749
+      },
+      "runtime_sha256": "048d4049256ea7bd45445350a0a108d2a3993c5188319317ca2b6ba9ee37e710",
+      "profile_sha256": "8799261379fad93fb977c7d851b9b07188f6ddcdde1cb6c65b017d67f2903358",
+      "qualifies_numeric": false,
+      "deltas_vs_control": {
+        "cash_usd": 0.0,
+        "filled_baskets": 0,
+        "volume_units_by_symbol": {
+          "XAUUSD": 0.0,
+          "BTCUSD": 0.0,
+          "EURUSD": 0.0
+        }
+      }
+    },
+    {
+      "receipt_sha256": "f4aadb8cafc901896d96a2158c79e8e0adce1bc8c5cbe23a87d5a56fde065875",
+      "ending_balance": 1543781722.6852021,
+      "floating_dd_pct": 59.679159518480716,
+      "highest_margin_pct": 50.763719006461756,
+      "minimum_equity": 94.27450000000047,
+      "basket_count": 2632,
+      "basket_per_month": 14.703910614525139,
+      "order_requests": 198675,
+      "settled_orders": 198675,
+      "max_open_positions": 1894,
+      "ending_balance_2018": 19731.40300002632,
+      "graduation_balance": 18371.892000028096,
+      "graduated_utc": "2019-06-20T07:15:00Z",
+      "annual_ending_balance": {
+        "2012": 394.1995000000487,
+        "2013": 1505.50100000048,
+        "2014": 4754.851500001318,
+        "2015": 13261.277000005304,
+        "2016": 24488.619000018254,
+        "2017": 25113.004000021643,
+        "2018": 19731.40300002632,
+        "2019": 22837.31431970776,
+        "2020": 279891.5854899071,
+        "2021": 578921.0728267413,
+        "2022": 2842122.0296495743,
+        "2023": 15381296.068845984,
+        "2024": 101570288.13647729,
+        "2025": 552732582.6742477,
+        "2026": 1543781722.6852021
+      },
+      "ledger_residual_usd": -0.001074075698852539,
+      "modeled_known_margin_rejections": 0,
+      "sampled_equity_monte_carlo": {
+        "12": {
+          "paths": 4000,
+          "p95": 82.55412335732188,
+          "p99": 87.76353588246052,
+          "breach60": 3126
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 81.7089350804826,
+          "p99": 87.2229639848254,
+          "breach60": 3095
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 81.04870634793807,
+          "p99": 86.77758937121675,
+          "breach60": 3066
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 81.02565654841372,
+          "p99": 87.11027222350693,
+          "breach60": 3074
+        }
+      },
+      "mc_max_block_p95_pct": 82.55412335732188,
+      "role": "sizing11",
+      "cost": 2,
+      "nominal_factors": {
+        "XAUUSD": 1.0,
+        "EURUSD": 1.0
+      },
+      "path": "B",
+      "audit_status": "NATIVE_TERMINAL",
+      "filled_baskets": 2632,
+      "filled_baskets_month": 14.703910614525139,
+      "volume_summary": {
+        "EURUSD": {
+          "volume_units": 61970929000.0,
+          "median_order_units": 1800000,
+          "orders": 36123
+        },
+        "XAUUSD": {
+          "volume_units": 282138884.0,
+          "median_order_units": 1800.0,
+          "orders": 158774
+        },
+        "BTCUSD": {
+          "volume_units": 310087.43,
+          "median_order_units": 90.0,
+          "orders": 3778
+        }
+      },
+      "daily_regime_monte_carlo": {
+        "blocks": {
+          "20_0": {
+            "paths": 4000,
+            "p95": 80.55519795613061,
+            "p99": 86.22744210844928,
+            "breach60": 2957,
+            "fallback": 0
+          },
+          "20_1": {
+            "paths": 4000,
+            "p95": 80.46499250475514,
+            "p99": 86.60694284215627,
+            "breach60": 2889,
+            "fallback": 186
+          },
+          "60_0": {
+            "paths": 4000,
+            "p95": 78.34149944791189,
+            "p99": 84.04805548694392,
+            "breach60": 2628,
+            "fallback": 0
+          },
+          "60_1": {
+            "paths": 4000,
+            "p95": 78.44395341363196,
+            "p99": 84.10139225762984,
+            "breach60": 2574,
+            "fallback": 64
+          }
+        },
+        "worst_p95": 80.55519795613061
+      },
+      "runtime_sha256": "048d4049256ea7bd45445350a0a108d2a3993c5188319317ca2b6ba9ee37e710",
+      "profile_sha256": "8799261379fad93fb977c7d851b9b07188f6ddcdde1cb6c65b017d67f2903358",
+      "qualifies_numeric": false,
+      "deltas_vs_control": {
+        "cash_usd": 0.0,
+        "filled_baskets": 0,
+        "volume_units_by_symbol": {
+          "XAUUSD": 0.0,
+          "BTCUSD": 0.0,
+          "EURUSD": 0.0
+        }
+      }
+    },
+    {
+      "receipt_sha256": "ade98e3a5df6d4d74e2c169ff7aefa496e67db602ef9f0a749963fd6a0ecbe3a",
+      "ending_balance": 2530492447.085167,
+      "floating_dd_pct": 56.79573981344011,
+      "highest_margin_pct": 50.90718618456517,
+      "minimum_equity": 94.55449999999938,
+      "basket_count": 2654,
+      "basket_per_month": 14.8268156424581,
+      "order_requests": 378058,
+      "settled_orders": 378058,
+      "max_open_positions": 1928,
+      "ending_balance_2018": 155096.7099998985,
+      "graduation_balance": 158623.86564987688,
+      "graduated_utc": "2019-06-20T07:15:00Z",
+      "annual_ending_balance": {
+        "2012": 652.8789999999261,
+        "2013": 3482.343499999465,
+        "2014": 14866.069499997633,
+        "2015": 69340.58849999095,
+        "2016": 147660.15899995563,
+        "2017": 185206.73399993675,
+        "2018": 155096.7099998985,
+        "2019": 426753.0287078315,
+        "2020": 2246508.251292909,
+        "2021": 5794502.7228274075,
+        "2022": 65911719.919207305,
+        "2023": 223659360.0222546,
+        "2024": 540726207.0129223,
+        "2025": 1332579945.7422733,
+        "2026": 2530492447.085167
+      },
+      "ledger_residual_usd": -0.0006399154663085938,
+      "modeled_known_margin_rejections": 0,
+      "sampled_equity_monte_carlo": {
+        "12": {
+          "paths": 4000,
+          "p95": 76.64679065986327,
+          "p99": 83.7691572788324,
+          "breach60": 2202
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 75.82718996309758,
+          "p99": 82.58934914076528,
+          "breach60": 2060
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 74.17844644208535,
+          "p99": 80.45510391004579,
+          "breach60": 1815
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 71.809297925303,
+          "p99": 77.50875938034878,
+          "breach60": 1503
+        }
+      },
+      "mc_max_block_p95_pct": 76.64679065986327,
+      "role": "xau125",
+      "cost": 1,
+      "nominal_factors": {
+        "XAUUSD": 1.25,
+        "EURUSD": 1.0
+      },
+      "path": "B",
+      "audit_status": "NATIVE_TERMINAL",
+      "filled_baskets": 2654,
+      "filled_baskets_month": 14.8268156424581,
+      "volume_summary": {
+        "EURUSD": {
+          "volume_units": 99484624000.0,
+          "median_order_units": 1800000.0,
+          "orders": 56330
+        },
+        "XAUUSD": {
+          "volume_units": 561173183.0,
+          "median_order_units": 1800,
+          "orders": 313215
+        },
+        "BTCUSD": {
+          "volume_units": 734052.36,
+          "median_order_units": 90,
+          "orders": 8513
+        }
+      },
+      "daily_regime_monte_carlo": {
+        "blocks": {
+          "20_0": {
+            "paths": 4000,
+            "p95": 73.99612737021499,
+            "p99": 79.57147128411134,
+            "breach60": 1922,
+            "fallback": 0
+          },
+          "20_1": {
+            "paths": 4000,
+            "p95": 73.36572802214472,
+            "p99": 79.59133585409282,
+            "breach60": 1800,
+            "fallback": 186
+          },
+          "60_0": {
+            "paths": 4000,
+            "p95": 69.46962485489135,
+            "p99": 75.92391455607697,
+            "breach60": 1300,
+            "fallback": 0
+          },
+          "60_1": {
+            "paths": 4000,
+            "p95": 69.99288935598689,
+            "p99": 76.29645781124609,
+            "breach60": 1309,
+            "fallback": 64
+          }
+        },
+        "worst_p95": 73.99612737021499
+      },
+      "runtime_sha256": "048d4049256ea7bd45445350a0a108d2a3993c5188319317ca2b6ba9ee37e710",
+      "profile_sha256": "94549fb15feb4e59a2a441326464719caf6114dd4433c0a8caefc9bdd2c1af39",
+      "qualifies_numeric": false,
+      "deltas_vs_control": {
+        "cash_usd": -6291046.66916132,
+        "filled_baskets": 0,
+        "volume_units_by_symbol": {
+          "XAUUSD": -4101969.0,
+          "BTCUSD": -11825.430000000051,
+          "EURUSD": -863346000.0
+        }
+      }
+    },
+    {
+      "receipt_sha256": "ee615c66f887712987b760dfc1e2682ff47e892a596e26deefa9a639ac48f440",
+      "ending_balance": 1571356634.1541662,
+      "floating_dd_pct": 59.618935567839074,
+      "highest_margin_pct": 50.763847489388326,
+      "minimum_equity": 94.27450000000047,
+      "basket_count": 2632,
+      "basket_per_month": 14.703910614525139,
+      "order_requests": 198668,
+      "settled_orders": 198668,
+      "max_open_positions": 1894,
+      "ending_balance_2018": 19731.40300002632,
+      "graduation_balance": 18371.892000028096,
+      "graduated_utc": "2019-06-20T07:15:00Z",
+      "annual_ending_balance": {
+        "2012": 394.1995000000487,
+        "2013": 1505.50100000048,
+        "2014": 4754.851500001318,
+        "2015": 13261.277000005304,
+        "2016": 24488.619000018254,
+        "2017": 25113.004000021643,
+        "2018": 19731.40300002632,
+        "2019": 22507.826469707772,
+        "2020": 251005.3111802945,
+        "2021": 572571.8246154027,
+        "2022": 2625375.05518257,
+        "2023": 14657473.447121099,
+        "2024": 100997386.45174517,
+        "2025": 579070073.1100923,
+        "2026": 1571356634.1541662
+      },
+      "ledger_residual_usd": -0.0010378360748291016,
+      "modeled_known_margin_rejections": 0,
+      "sampled_equity_monte_carlo": {
+        "12": {
+          "paths": 4000,
+          "p95": 82.35727915793028,
+          "p99": 87.7024238827467,
+          "breach60": 3123
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 81.83692559317502,
+          "p99": 87.35961661995408,
+          "breach60": 3074
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 81.15047358991384,
+          "p99": 86.89542851091817,
+          "breach60": 3065
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 81.15687396785614,
+          "p99": 87.29142519296704,
+          "breach60": 3076
+        }
+      },
+      "mc_max_block_p95_pct": 82.35727915793028,
+      "role": "xau125",
+      "cost": 2,
+      "nominal_factors": {
+        "XAUUSD": 1.25,
+        "EURUSD": 1.0
+      },
+      "path": "B",
+      "audit_status": "NATIVE_TERMINAL",
+      "filled_baskets": 2632,
+      "filled_baskets_month": 14.703910614525139,
+      "volume_summary": {
+        "EURUSD": {
+          "volume_units": 61441607000.0,
+          "median_order_units": 1800000.0,
+          "orders": 35830
+        },
+        "XAUUSD": {
+          "volume_units": 282659642.0,
+          "median_order_units": 1800,
+          "orders": 159045
+        },
+        "BTCUSD": {
+          "volume_units": 312172.49,
+          "median_order_units": 90,
+          "orders": 3793
+        }
+      },
+      "daily_regime_monte_carlo": {
+        "blocks": {
+          "20_0": {
+            "paths": 4000,
+            "p95": 80.58110905190614,
+            "p99": 86.41299873712084,
+            "breach60": 2918,
+            "fallback": 0
+          },
+          "20_1": {
+            "paths": 4000,
+            "p95": 80.52069902829753,
+            "p99": 86.6319532224166,
+            "breach60": 2886,
+            "fallback": 186
+          },
+          "60_0": {
+            "paths": 4000,
+            "p95": 78.52104855009706,
+            "p99": 84.1477067590351,
+            "breach60": 2665,
+            "fallback": 0
+          },
+          "60_1": {
+            "paths": 4000,
+            "p95": 78.46400449224092,
+            "p99": 84.48641778992939,
+            "breach60": 2598,
+            "fallback": 64
+          }
+        },
+        "worst_p95": 80.58110905190614
+      },
+      "runtime_sha256": "048d4049256ea7bd45445350a0a108d2a3993c5188319317ca2b6ba9ee37e710",
+      "profile_sha256": "94549fb15feb4e59a2a441326464719caf6114dd4433c0a8caefc9bdd2c1af39",
+      "qualifies_numeric": false,
+      "deltas_vs_control": {
+        "cash_usd": 27574911.4689641,
+        "filled_baskets": 0,
+        "volume_units_by_symbol": {
+          "XAUUSD": 520758.0,
+          "BTCUSD": 2085.0599999999977,
+          "EURUSD": -529322000.0
+        }
+      }
+    }
+  ]
+}
