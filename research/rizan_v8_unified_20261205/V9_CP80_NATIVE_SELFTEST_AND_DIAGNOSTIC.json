@@ -1,0 +1,72 @@
+{
+  "status": "NATIVE_BUILD_AND_SELFTEST_PASS_MARKET_REPLAY_BLOCKED",
+  "source_commit": "34650e639deca9c5862d48caaf00689a41732410",
+  "github_actions": {
+    "run_id": 47725852572,
+    "job_id": 146323850267,
+    "conclusion": "success",
+    "build_errors": 0,
+    "build_warnings": 20,
+    "cp80_selftests": 7,
+    "cp80_selftest_log": "CP80_SELFTEST_PASS cases=7",
+    "legacy_suite_log": "UNIFIED_SELFTEST_PASS (legacy suite + CP80)"
+  },
+  "market_replay": null,
+  "market_blocker": "Canonical private M1 archive and SOURCE15 tapes not available in this chat runtime, exact-title library/Drive results, repository tree or exact archive-name Actions artifact lookup. Do not use other inputs as if canonical.",
+  "computed_cp79_diagnostic": {
+    "source": "V9_CP79_XAU_VOLATILE_DIRECTION_TERMINAL.json and UnifiedHeadroom.cs",
+    "scope": "Receipt arithmetic only. Flat zero reserve hypothetical sizing numerator is not executable volume or backtest result.",
+    "rows": [
+      {
+        "cost": 1,
+        "terminal_balance": 29397.800557598595,
+        "peak_equity": 53418.19863157331,
+        "terminal_dd_pct": 44.96669429016882,
+        "flat_zero_reserve_room_usd": 17.791310233275,
+        "adaptive_fraction": 0.12,
+        "flat_size_budget_numerator_usd": 2.1349572279929996,
+        "flat_size_budget_pct_equity": 0.007262302578759304,
+        "late_return_pct": -0.30502882287454236,
+        "early_seed_eur_pnl": 22974.08999998242,
+        "early_seed_xau_pnl": 9072.403000007382,
+        "early_xau_guard47_pnl": -2658.7463157881434,
+        "early_xau_guard47_pf": 0.8339053849191571,
+        "late_eur_pnl": -40.108000000109676,
+        "late_xau_guard47_pnl": -153.25022105260965,
+        "late_btc_pnl": 98.89144444938118,
+        "denied_min_volume": 1913,
+        "denied_freeze": 1782,
+        "underwater_days": 3877.9900462962964
+      },
+      {
+        "cost": 2,
+        "terminal_balance": 6048.029562701804,
+        "peak_equity": 10956.072236845297,
+        "terminal_dd_pct": 44.797465442384855,
+        "flat_zero_reserve_room_usd": 22.189832436890356,
+        "adaptive_fraction": 0.12,
+        "flat_size_budget_numerator_usd": 2.6627798924268427,
+        "flat_size_budget_pct_equity": 0.04402723010562325,
+        "late_return_pct": -0.13326389899596114,
+        "early_seed_eur_pnl": 4460.879500001892,
+        "early_seed_xau_pnl": 2314.1460000023594,
+        "early_xau_guard47_pnl": -818.9253421048799,
+        "early_xau_guard47_pf": 0.7553519016748864,
+        "late_eur_pnl": -41.34549999996387,
+        "late_xau_guard47_pnl": -14.106149999998799,
+        "late_btc_pnl": 47.38105480245715,
+        "denied_min_volume": 2763,
+        "denied_freeze": 1864,
+        "underwater_days": 3877.9900462962964
+      }
+    ]
+  },
+  "weaknesses": [
+    "CP80 only changes seed risk/veto; it does not resolve native XAU admission or headroom directly. CP79 native GUARD47 early direct P&L is negative at both fees, while EUR and XAU seed sleeves are positive. Attribution is descriptive, not a counterfactual.",
+    "Evidence pooled by symbol and family; no side, regime, or geometry subdivision in ModuleKey. A family mean can mask opposite directional performance; splitting can create sparse evidence.",
+    "32 matured observations can adapt slowly. Existing one shadow per family at a time may omit overlapping candidate opportunities; verify representativeness and risk-change activation in replay.",
+    "Rank can only reduce risk; veto can reduce participation. Both may lower geometric growth and frequency even if drawdown falls. Do not promote without paired actual growth and risk gates.",
+    "Historical donor selection, independent prospective validation, physical prefix with regenerated annotations, broker capacity and quote stress remain unresolved."
+  ],
+  "production_changes": false
+}
