@@ -151,8 +151,14 @@
     {
       "order": 25,
       "candidate": "Preserve pre-drawdown growth capacity with independently tested causal recovery and strategy allocation",
-      "status": "SOURCE_PATCH_UNCOMPILED_NATIVE_REPLAY_PENDING",
+      "status": "NATIVE_SELFTEST_PASS_FINANCIAL_BATCH_PENDING",
       "dependency": "V9_CP80_SOURCE15_CAPACITY_PREREG.json"
+    },
+    {
+      "order": 26,
+      "candidate": "Early same-symbol risk reduction using settled native SOURCE15 trades",
+      "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP80_EARLY_LOSS_BUDGET_TERMINAL.json"
     }
   ],
   "avoid_repeating": [
@@ -189,6 +195,7 @@
     "CP75 identical +1R stop tightening and half-budget extra queue on native incumbent XAU",
     "Standalone CP17B native XAU/BTC budget restoration with unchanged unified entry and seed risk policy. Full adoption improved both terminal balances but stopped all late baskets and failed Monte Carlo.",
     "CP77 same family-side 32-outcome paired-loss veto with unchanged bootstrap or sizing. It activates but does not improve both paired wallets.",
-    "CP79 same threshold direction fallback during XAU volatility stress with unchanged evidence or risk budget. It reduced ending balances in both costs."
+    "CP79 same threshold direction fallback during XAU volatility stress with unchanged evidence or risk budget. It reduced ending balances in both costs.",
+    "CP80 blanket same-symbol recent-loss size attenuation starting at 8% DD with fixed source admission. Both variants improve normal Monte Carlo but regress both wallets and preserve the longest recovery period."
   ]
 }

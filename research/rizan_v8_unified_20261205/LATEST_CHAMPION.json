@@ -182,6 +182,11 @@
       "prereg": "V9_CP79_XAU_VOLATILE_DIRECTION_PREREG.json",
       "terminal": "V9_CP79_XAU_VOLATILE_DIRECTION_TERMINAL.json",
       "promotion": false
+    },
+    "cp80_early_loss_budget": {
+      "prereg": "V9_CP80_EARLY_LOSS_BUDGET_PREREG.json",
+      "terminal": "V9_CP80_EARLY_LOSS_BUDGET_TERMINAL.json",
+      "promotion": false
     }
   },
   "native_development_references": {

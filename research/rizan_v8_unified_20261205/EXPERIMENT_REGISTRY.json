@@ -1514,6 +1514,50 @@
       "raw_receipt_sha256": "39d531f798ba9eac2fa992fc21150f1a828c681bb131c9799cb4d66b31838657",
       "runtime_sha256": "ca9fab150d2f62b632cabb43f93e9e86711e37981f2d0c31e66c45eb86a52b5a",
       "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-early-loss-budget-seed",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-early-loss-budget-seed_B1.json",
+      "end_usd": 31542.886356079136,
+      "wider_spread": false,
+      "raw_receipt_sha256": "960a1442a8fe8533a030a85d3fea9cb4a8adec7abebd1f8464c0d76ca89fc45e",
+      "runtime_sha256": "19742a40dca1930fd42cab05b2e051b6bfe9567448cd61e263f373bf559fba06",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-early-loss-budget-shared",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-early-loss-budget-shared_B1.json",
+      "end_usd": 31585.591757122907,
+      "wider_spread": false,
+      "raw_receipt_sha256": "e50e14d6bcb621de97d4bef0883a7167867ecc14b9e8cc4e36d4a6fed76209fc",
+      "runtime_sha256": "19742a40dca1930fd42cab05b2e051b6bfe9567448cd61e263f373bf559fba06",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-early-loss-budget-seed",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-early-loss-budget-seed_B2.json",
+      "end_usd": 4617.836589016137,
+      "wider_spread": false,
+      "raw_receipt_sha256": "c488df04b1a23db3acb4413050705aa2e921ff34d65068c905d47ed3801e20b5",
+      "runtime_sha256": "19742a40dca1930fd42cab05b2e051b6bfe9567448cd61e263f373bf559fba06",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-early-loss-budget-shared",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-early-loss-budget-shared_B2.json",
+      "end_usd": 4274.180822405838,
+      "wider_spread": false,
+      "raw_receipt_sha256": "2c20ff213f28cd7d28482123a14047cc8b5709afb500b131b085da3aa5eeff71",
+      "runtime_sha256": "19742a40dca1930fd42cab05b2e051b6bfe9567448cd61e263f373bf559fba06",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
     }
   ],
   "failed_attempts": [

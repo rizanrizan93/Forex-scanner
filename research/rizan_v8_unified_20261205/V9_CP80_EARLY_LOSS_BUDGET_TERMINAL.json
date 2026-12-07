@@ -1,0 +1,992 @@
+{
+  "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+  "prereg": "V9_CP80_EARLY_LOSS_BUDGET_PREREG.json",
+  "control": "v9-cp17b-donor",
+  "eligible": [],
+  "canonical_inputs": {
+    "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+    "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+    "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+  },
+  "disabled_control_raw_exact": true,
+  "disabled_control_runtime_sha256": "19742a40dca1930fd42cab05b2e051b6bfe9567448cd61e263f373bf559fba06",
+  "rows": [
+    {
+      "arm": "v9-early-loss-budget-seed",
+      "cost": 1,
+      "ending_balance": 31542.886356079136,
+      "floating_dd_pct": 44.96889750047387,
+      "margin_max_pct": 33.24229398974281,
+      "pf": 1.2040237268578386,
+      "baskets": 2619,
+      "avg_baskets_per_calendar_month": 14.631284916201118,
+      "sampled_equity_worst_p95": 58.1954135761866,
+      "daily_regime_worst_p95": 57.47998647708976,
+      "raw_receipt_sha256": "960a1442a8fe8533a030a85d3fea9cb4a8adec7abebd1f8464c0d76ca89fc45e",
+      "runtime_sha256": "19742a40dca1930fd42cab05b2e051b6bfe9567448cd61e263f373bf559fba06",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec",
+      "cash_reconciliation_residual_usd": -7.275957614183426e-11,
+      "receipt": "receipts/v9-early-loss-budget-seed_B1.json",
+      "annual_balance": {
+        "2012": 803.672500000002,
+        "2013": 3370.1164736839046,
+        "2014": 5378.377973683481,
+        "2015": 23094.385473682272,
+        "2016": 35686.4672894648,
+        "2017": 32484.158421043507,
+        "2018": 31878.278105253627,
+        "2019": 31569.64905744713,
+        "2020": 31553.58717300285,
+        "2021": 31551.428173002867,
+        "2022": 31551.741356079103,
+        "2023": 31551.14885607912,
+        "2024": 31544.741356079132,
+        "2025": 31544.741356079132,
+        "2026": 31542.886356079136
+      },
+      "end_2018": 31878.278105253627,
+      "early": {
+        "start_usd": 100,
+        "end_usd": 31878.278105253627,
+        "growth_multiple": 318.7827810525363,
+        "baskets": 2186,
+        "sleeves": {
+          "EURUSD/SEED": {
+            "baskets": 1161,
+            "net_usd": 27646.82299998223,
+            "pf": 1.356437354695719,
+            "profit_pct_of_window_opening_balance": 27646.82299998223,
+            "accepted_children": 1161
+          },
+          "XAUUSD/GUARD47": {
+            "baskets": 83,
+            "net_usd": -3105.743894735773,
+            "pf": 0.7544782910928017,
+            "profit_pct_of_window_opening_balance": -3105.743894735773,
+            "accepted_children": 7747
+          },
+          "XAUUSD/SEED": {
+            "baskets": 942,
+            "net_usd": 7237.199000007345,
+            "pf": 1.1150068223534957,
+            "profit_pct_of_window_opening_balance": 7237.199000007345,
+            "accepted_children": 942
+          }
+        }
+      },
+      "late": {
+        "start_usd": 31878.278105253627,
+        "end_usd": 31542.886356079136,
+        "growth_multiple": 0.9894789879156234,
+        "baskets": 433,
+        "sleeves": {
+          "BTCUSD/BTC_H4_BREAK40_ALL": {
+            "baskets": 6,
+            "net_usd": 11.731887842041155,
+            "pf": 4.770031603241074,
+            "profit_pct_of_window_opening_balance": 0.036802137817185644,
+            "accepted_children": 6
+          },
+          "BTCUSD/BTC_H4_BULL_COMPRESS32": {
+            "baskets": 5,
+            "net_usd": 6.678437703781373,
+            "pf": 2.029897209514575,
+            "profit_pct_of_window_opening_balance": 0.020949806892740386,
+            "accepted_children": 5
+          },
+          "BTCUSD/INCUMBENT": {
+            "baskets": 14,
+            "net_usd": 85.95753317426319,
+            "pf": 15.605342485977735,
+            "profit_pct_of_window_opening_balance": 0.2696429615503516,
+            "accepted_children": 14
+          },
+          "EURUSD/SEED": {
+            "baskets": 342,
+            "net_usd": -25.292500000122306,
+            "pf": 0.9239270686389873,
+            "profit_pct_of_window_opening_balance": -0.0793408599944237,
+            "accepted_children": 342
+          },
+          "XAUUSD/GUARD47": {
+            "baskets": 24,
+            "net_usd": -406.4960578947074,
+            "pf": 0.2865860923110856,
+            "profit_pct_of_window_opening_balance": -1.2751506105585915,
+            "accepted_children": 250
+          },
+          "XAUUSD/SEED": {
+            "baskets": 42,
+            "net_usd": -7.971049999991011,
+            "pf": 0.8518269633828053,
+            "profit_pct_of_window_opening_balance": -0.025004644145686653,
+            "accepted_children": 42
+          }
+        }
+      },
+      "peak_equity": 57318.288973677656,
+      "last_exit": "2026-07-22T07:30:34Z",
+      "headroom_to_45_pct_at_end_usd": 17.82742055642302,
+      "late_observed_equity_days": 1577,
+      "late_days_closed_at_dd_40_pct_or_more": 1577,
+      "max_positions": 33,
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 1853,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 2,
+        "RISK_OR_MARGIN_BUDGET": 23,
+        "GROWTH_ENVELOPE_CHANGED": 9,
+        "POST_FILL_STRESS": 1,
+        "UNIFIED_FREEZE_HEADROOM": 1781
+      },
+      "budget_calls": 0,
+      "downside_reductions": 2703,
+      "gates": {
+        "floating_dd": true,
+        "margin": true,
+        "sampled_mc": true,
+        "regime_mc": true,
+        "frequency": false
+      },
+      "mode": "seed",
+      "proposal_or_budget_reductions": {
+        "xau_seed": 623,
+        "eur_seed": 1330,
+        "native_growth": 0
+      },
+      "growth": {
+        "annual_close_usd": {
+          "2012": 803.672500000002,
+          "2013": 3370.1164736839046,
+          "2014": 5378.377973683481,
+          "2015": 23094.385473682272,
+          "2016": 35686.4672894648,
+          "2017": 32484.158421043507,
+          "2018": 31878.278105253627,
+          "2019": 31569.64905744713,
+          "2020": 31553.58717300285,
+          "2021": 31551.428173002867,
+          "2022": 31551.741356079103,
+          "2023": 31551.14885607912,
+          "2024": 31544.741356079132,
+          "2025": 31544.741356079132,
+          "2026": 31542.886356079136
+        },
+        "annual_return_pct": {
+          "2012": 703.6725000000021,
+          "2013": 319.33952868661004,
+          "2014": 59.59026982246487,
+          "2015": 329.3931290564478,
+          "2016": 54.52442902250905,
+          "2017": -8.973454397843039,
+          "2018": -1.8651562645913722,
+          "2019": -0.9681484262966888,
+          "2020": -0.05087761480989661,
+          "2021": -0.0068423282213347925,
+          "2022": 0.0009926114105551775,
+          "2023": -0.0018778678276376581,
+          "2024": -0.02030829377787091,
+          "2025": 0.0,
+          "2026": -0.005880536407187886
+        },
+        "end_2018_usd": 31878.278105253627,
+        "end_2026_usd": 31542.886356079136,
+        "growth_multiple_through_2018": 318.7827810525363,
+        "growth_multiple_after_2018": 0.9894789879156234,
+        "nonpositive_years": 9,
+        "longest_run_nonpositive_years": 5,
+        "longest_observed_underwater_days": 3877.9900462962964,
+        "longest_days_without_basket_close": 578.0968634259259
+      },
+      "control_growth": {
+        "annual_close_usd": {
+          "2012": 659.5709999999945,
+          "2013": 3481.4641052627817,
+          "2014": 6889.166605261804,
+          "2015": 37895.283605258745,
+          "2016": 54934.99286840442,
+          "2017": 49757.24181577225,
+          "2018": 48823.4835789301,
+          "2019": 48654.44842445136,
+          "2020": 48639.3095400073,
+          "2021": 48637.150540007315,
+          "2022": 48637.46372308348,
+          "2023": 48636.871223083486,
+          "2024": 48629.981223083494,
+          "2025": 48629.981223083494,
+          "2026": 48628.635223083504
+        },
+        "annual_return_pct": {
+          "2012": 559.5709999999945,
+          "2013": 427.837655879778,
+          "2014": 97.8813050189931,
+          "2015": 450.07065116287225,
+          "2016": 44.96525066454726,
+          "2017": -9.425232956770124,
+          "2018": -1.8766278088713562,
+          "2019": -0.3462169064718079,
+          "2020": -0.031115108554902182,
+          "2021": -0.004438796562700187,
+          "2022": 0.0006439174019989835,
+          "2023": -0.0012181967451341258,
+          "2024": -0.014166207296495426,
+          "2025": 0.0,
+          "2026": -0.00276783985133644
+        },
+        "end_2018_usd": 48823.4835789301,
+        "end_2026_usd": 48628.635223083504,
+        "growth_multiple_through_2018": 488.234835789301,
+        "growth_multiple_after_2018": 0.9960091263145614,
+        "nonpositive_years": 9,
+        "longest_run_nonpositive_years": 5,
+        "longest_observed_underwater_days": 3877.9900462962964,
+        "longest_days_without_basket_close": 578.0968634259259
+      },
+      "terminal_delta_pct": -35.13516015537681,
+      "first_native_fill_divergence": {
+        "control": {
+          "EntryTime": "2012-02-16T12:10:02Z",
+          "SymbolName": "EURUSD",
+          "Label": "RZSEED|634649910000000000|6:0|16",
+          "Side": "Buy",
+          "VolumeInUnits": 1000
+        },
+        "candidate": {
+          "EntryTime": "2012-02-20T08:00:02Z",
+          "SymbolName": "EURUSD",
+          "Label": "RZSEED|634653216000000000|16:2|16",
+          "Side": "Sell",
+          "VolumeInUnits": 1000
+        }
+      }
+    },
+    {
+      "arm": "v9-early-loss-budget-shared",
+      "cost": 1,
+      "ending_balance": 31585.591757122907,
+      "floating_dd_pct": 44.9690491823684,
+      "margin_max_pct": 33.31327481432885,
+      "pf": 1.2063745545516589,
+      "baskets": 2621,
+      "avg_baskets_per_calendar_month": 14.64245810055866,
+      "sampled_equity_worst_p95": 58.31437234687772,
+      "daily_regime_worst_p95": 57.71088326850952,
+      "raw_receipt_sha256": "e50e14d6bcb621de97d4bef0883a7167867ecc14b9e8cc4e36d4a6fed76209fc",
+      "runtime_sha256": "19742a40dca1930fd42cab05b2e051b6bfe9567448cd61e263f373bf559fba06",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec",
+      "cash_reconciliation_residual_usd": -2.9103830456733704e-11,
+      "receipt": "receipts/v9-early-loss-budget-shared_B1.json",
+      "annual_balance": {
+        "2012": 803.672500000002,
+        "2013": 3373.6039736839057,
+        "2014": 5379.567473683483,
+        "2015": 23315.83097368187,
+        "2016": 35099.1640263063,
+        "2017": 32391.660394727107,
+        "2018": 31879.319657884687,
+        "2019": 31611.193458490907,
+        "2020": 31596.26157404662,
+        "2021": 31594.10257404664,
+        "2022": 31594.415757122875,
+        "2023": 31593.82325712289,
+        "2024": 31587.446757122903,
+        "2025": 31587.446757122903,
+        "2026": 31585.591757122907
+      },
+      "end_2018": 31879.319657884687,
+      "early": {
+        "start_usd": 100,
+        "end_usd": 31879.319657884687,
+        "growth_multiple": 318.79319657884685,
+        "baskets": 2188,
+        "sleeves": {
+          "EURUSD/SEED": {
+            "baskets": 1162,
+            "net_usd": 28179.39649998221,
+            "pf": 1.360408425928054,
+            "profit_pct_of_window_opening_balance": 28179.39649998221,
+            "accepted_children": 1162
+          },
+          "XAUUSD/GUARD47": {
+            "baskets": 83,
+            "net_usd": -2489.7408421043383,
+            "pf": 0.7742024091794049,
+            "profit_pct_of_window_opening_balance": -2489.7408421043383,
+            "accepted_children": 6733
+          },
+          "XAUUSD/SEED": {
+            "baskets": 943,
+            "net_usd": 6089.664000007042,
+            "pf": 1.0975377838618452,
+            "profit_pct_of_window_opening_balance": 6089.664000007042,
+            "accepted_children": 943
+          }
+        }
+      },
+      "late": {
+        "start_usd": 31879.319657884687,
+        "end_usd": 31585.591757122907,
+        "growth_multiple": 0.9907862556693824,
+        "baskets": 433,
+        "sleeves": {
+          "BTCUSD/BTC_H4_BREAK40_ALL": {
+            "baskets": 6,
+            "net_usd": 11.731887842041155,
+            "pf": 4.770031603241074,
+            "profit_pct_of_window_opening_balance": 0.036800935427552375,
+            "accepted_children": 6
+          },
+          "BTCUSD/BTC_H4_BULL_COMPRESS32": {
+            "baskets": 5,
+            "net_usd": 5.154879149038699,
+            "pf": 1.7949457472626924,
+            "profit_pct_of_window_opening_balance": 0.01616997854520947,
+            "accepted_children": 5
+          },
+          "BTCUSD/INCUMBENT": {
+            "baskets": 14,
+            "net_usd": 83.21241382591585,
+            "pf": 15.808601565156371,
+            "profit_pct_of_window_opening_balance": 0.2610231796629166,
+            "accepted_children": 14
+          },
+          "EURUSD/SEED": {
+            "baskets": 343,
+            "net_usd": -16.59200000011943,
+            "pf": 0.9487318138063977,
+            "profit_pct_of_window_opening_balance": -0.05204628009059705,
+            "accepted_children": 343
+          },
+          "XAUUSD/GUARD47": {
+            "baskets": 23,
+            "net_usd": -369.56403157891924,
+            "pf": 0.2963576641903679,
+            "profit_pct_of_window_opening_balance": -1.1592594683478925,
+            "accepted_children": 233
+          },
+          "XAUUSD/SEED": {
+            "baskets": 42,
+            "net_usd": -7.671049999990829,
+            "pf": 0.8566039605164928,
+            "profit_pct_of_window_opening_balance": -0.02406277825974104,
+            "accepted_children": 42
+          }
+        }
+      },
+      "peak_equity": 57396.04947367739,
+      "last_exit": "2026-07-22T07:30:34Z",
+      "headroom_to_45_pct_at_end_usd": 17.76454660034142,
+      "late_observed_equity_days": 1576,
+      "late_days_closed_at_dd_40_pct_or_more": 1576,
+      "max_positions": 28,
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 1853,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 2,
+        "RISK_OR_MARGIN_BUDGET": 23,
+        "GROWTH_ENVELOPE_CHANGED": 11,
+        "POST_FILL_STRESS": 2,
+        "UNIFIED_FREEZE_HEADROOM": 1782
+      },
+      "budget_calls": 0,
+      "downside_reductions": 2629,
+      "gates": {
+        "floating_dd": true,
+        "margin": true,
+        "sampled_mc": true,
+        "regime_mc": true,
+        "frequency": false
+      },
+      "mode": "shared",
+      "proposal_or_budget_reductions": {
+        "xau_seed": 624,
+        "eur_seed": 1323,
+        "native_growth": 538
+      },
+      "growth": {
+        "annual_close_usd": {
+          "2012": 803.672500000002,
+          "2013": 3373.6039736839057,
+          "2014": 5379.567473683483,
+          "2015": 23315.83097368187,
+          "2016": 35099.1640263063,
+          "2017": 32391.660394727107,
+          "2018": 31879.319657884687,
+          "2019": 31611.193458490907,
+          "2020": 31596.26157404662,
+          "2021": 31594.10257404664,
+          "2022": 31594.415757122875,
+          "2023": 31593.82325712289,
+          "2024": 31587.446757122903,
+          "2025": 31587.446757122903,
+          "2026": 31585.591757122907
+        },
+        "annual_return_pct": {
+          "2012": 703.6725000000021,
+          "2013": 319.77347410591966,
+          "2014": 59.46055066472744,
+          "2015": 333.4146023400859,
+          "2016": 50.53790733825898,
+          "2017": -7.713869280618657,
+          "2018": -1.5817056939934515,
+          "2019": -0.8410662532048918,
+          "2020": -0.04723606675557379,
+          "2021": -0.0068330868666866,
+          "2022": 0.000991270682559886,
+          "2023": -0.0018753314020347744,
+          "2024": -0.02018274251930352,
+          "2025": 0.0,
+          "2026": -0.005872586075916786
+        },
+        "end_2018_usd": 31879.319657884687,
+        "end_2026_usd": 31585.591757122907,
+        "growth_multiple_through_2018": 318.79319657884685,
+        "growth_multiple_after_2018": 0.9907862556693824,
+        "nonpositive_years": 9,
+        "longest_run_nonpositive_years": 5,
+        "longest_observed_underwater_days": 3877.9900462962964,
+        "longest_days_without_basket_close": 578.0968634259259
+      },
+      "control_growth": {
+        "annual_close_usd": {
+          "2012": 659.5709999999945,
+          "2013": 3481.4641052627817,
+          "2014": 6889.166605261804,
+          "2015": 37895.283605258745,
+          "2016": 54934.99286840442,
+          "2017": 49757.24181577225,
+          "2018": 48823.4835789301,
+          "2019": 48654.44842445136,
+          "2020": 48639.3095400073,
+          "2021": 48637.150540007315,
+          "2022": 48637.46372308348,
+          "2023": 48636.871223083486,
+          "2024": 48629.981223083494,
+          "2025": 48629.981223083494,
+          "2026": 48628.635223083504
+        },
+        "annual_return_pct": {
+          "2012": 559.5709999999945,
+          "2013": 427.837655879778,
+          "2014": 97.8813050189931,
+          "2015": 450.07065116287225,
+          "2016": 44.96525066454726,
+          "2017": -9.425232956770124,
+          "2018": -1.8766278088713562,
+          "2019": -0.3462169064718079,
+          "2020": -0.031115108554902182,
+          "2021": -0.004438796562700187,
+          "2022": 0.0006439174019989835,
+          "2023": -0.0012181967451341258,
+          "2024": -0.014166207296495426,
+          "2025": 0.0,
+          "2026": -0.00276783985133644
+        },
+        "end_2018_usd": 48823.4835789301,
+        "end_2026_usd": 48628.635223083504,
+        "growth_multiple_through_2018": 488.234835789301,
+        "growth_multiple_after_2018": 0.9960091263145614,
+        "nonpositive_years": 9,
+        "longest_run_nonpositive_years": 5,
+        "longest_observed_underwater_days": 3877.9900462962964,
+        "longest_days_without_basket_close": 578.0968634259259
+      },
+      "terminal_delta_pct": -35.047340703220975,
+      "first_native_fill_divergence": {
+        "control": {
+          "EntryTime": "2012-02-16T12:10:02Z",
+          "SymbolName": "EURUSD",
+          "Label": "RZSEED|634649910000000000|6:0|16",
+          "Side": "Buy",
+          "VolumeInUnits": 1000
+        },
+        "candidate": {
+          "EntryTime": "2012-02-20T08:00:02Z",
+          "SymbolName": "EURUSD",
+          "Label": "RZSEED|634653216000000000|16:2|16",
+          "Side": "Sell",
+          "VolumeInUnits": 1000
+        }
+      }
+    },
+    {
+      "arm": "v9-early-loss-budget-seed",
+      "cost": 2,
+      "ending_balance": 4617.836589016137,
+      "floating_dd_pct": 44.73455203645192,
+      "margin_max_pct": 30.62932440102085,
+      "pf": 1.1858012486022385,
+      "baskets": 1902,
+      "avg_baskets_per_calendar_month": 10.625698324022347,
+      "sampled_equity_worst_p95": 60.87315413957673,
+      "daily_regime_worst_p95": 61.59054081412466,
+      "raw_receipt_sha256": "c488df04b1a23db3acb4413050705aa2e921ff34d65068c905d47ed3801e20b5",
+      "runtime_sha256": "19742a40dca1930fd42cab05b2e051b6bfe9567448cd61e263f373bf559fba06",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec",
+      "cash_reconciliation_residual_usd": 7.185008144006133e-11,
+      "receipt": "receipts/v9-early-loss-budget-seed_B2.json",
+      "annual_balance": {
+        "2012": 466.74150000008524,
+        "2013": 1588.5905000005303,
+        "2014": 1604.2975000008225,
+        "2015": 3710.2035000017854,
+        "2016": 5095.2493157925555,
+        "2017": 4645.91110526629,
+        "2018": 4625.872184213654,
+        "2019": 4631.326789870999,
+        "2020": 4628.04346255982,
+        "2021": 4625.4684625598165,
+        "2022": 4625.0575890161435,
+        "2023": 4625.118089016141,
+        "2024": 4618.872089016137,
+        "2025": 4618.872089016137,
+        "2026": 4617.836589016137
+      },
+      "end_2018": 4625.872184213654,
+      "early": {
+        "start_usd": 100,
+        "end_usd": 4625.872184213654,
+        "growth_multiple": 46.25872184213654,
+        "baskets": 1617,
+        "sleeves": {
+          "EURUSD/SEED": {
+            "baskets": 875,
+            "net_usd": 4118.410500001323,
+            "pf": 1.347803591799478,
+            "profit_pct_of_window_opening_balance": 4118.410500001323,
+            "accepted_children": 875
+          },
+          "XAUUSD/GUARD47": {
+            "baskets": 77,
+            "net_usd": -551.6713157892593,
+            "pf": 0.7062469193320704,
+            "profit_pct_of_window_opening_balance": -551.6713157892593,
+            "accepted_children": 988
+          },
+          "XAUUSD/SEED": {
+            "baskets": 665,
+            "net_usd": 959.1330000016501,
+            "pf": 1.0920149795733263,
+            "profit_pct_of_window_opening_balance": 959.1330000016501,
+            "accepted_children": 665
+          }
+        }
+      },
+      "late": {
+        "start_usd": 4625.872184213654,
+        "end_usd": 4617.836589016137,
+        "growth_multiple": 0.9982629015940087,
+        "baskets": 285,
+        "sleeves": {
+          "BTCUSD/BTC_H4_BREAK40_ALL": {
+            "baskets": 5,
+            "net_usd": 7.903363742869712,
+            "pf": 3.620088702374427,
+            "profit_pct_of_window_opening_balance": 0.17085132118092008,
+            "accepted_children": 5
+          },
+          "BTCUSD/BTC_H4_BULL_COMPRESS32": {
+            "baskets": 4,
+            "net_usd": -1.7887449028506508,
+            "pf": 0.6299462697505316,
+            "profit_pct_of_window_opening_balance": -0.03866827338971791,
+            "accepted_children": 4
+          },
+          "BTCUSD/INCUMBENT": {
+            "baskets": 13,
+            "net_usd": 41.26643596243809,
+            "pf": 14.992127857944133,
+            "profit_pct_of_window_opening_balance": 0.892079035457676,
+            "accepted_children": 13
+          },
+          "EURUSD/SEED": {
+            "baskets": 259,
+            "net_usd": -41.31049999996387,
+            "pf": 0.7202190270433229,
+            "profit_pct_of_window_opening_balance": -0.8930315917707567,
+            "accepted_children": 259
+          },
+          "XAUUSD/GUARD47": {
+            "baskets": 4,
+            "net_usd": -14.106149999998799,
+            "pf": 0.0,
+            "profit_pct_of_window_opening_balance": -0.3049403320770024,
+            "accepted_children": 5
+          }
+        }
+      },
+      "peak_equity": 8355.739000002251,
+      "last_exit": "2026-07-22T07:30:33Z",
+      "headroom_to_45_pct_at_end_usd": 22.180139014897577,
+      "late_observed_equity_days": 1571,
+      "late_days_closed_at_dd_40_pct_or_more": 1571,
+      "max_positions": 11,
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 2783,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 4,
+        "RISK_OR_MARGIN_BUDGET": 18,
+        "GROWTH_ENVELOPE_CHANGED": 1,
+        "UNIFIED_FREEZE_HEADROOM": 1839
+      },
+      "budget_calls": 0,
+      "downside_reductions": 1715,
+      "gates": {
+        "floating_dd": true,
+        "margin": true,
+        "sampled_mc": false,
+        "regime_mc": false,
+        "frequency": false
+      },
+      "mode": "seed",
+      "proposal_or_budget_reductions": {
+        "xau_seed": 413,
+        "eur_seed": 954,
+        "native_growth": 0
+      },
+      "growth": {
+        "annual_close_usd": {
+          "2012": 466.74150000008524,
+          "2013": 1588.5905000005303,
+          "2014": 1604.2975000008225,
+          "2015": 3710.2035000017854,
+          "2016": 5095.2493157925555,
+          "2017": 4645.91110526629,
+          "2018": 4625.872184213654,
+          "2019": 4631.326789870999,
+          "2020": 4628.04346255982,
+          "2021": 4625.4684625598165,
+          "2022": 4625.0575890161435,
+          "2023": 4625.118089016141,
+          "2024": 4618.872089016137,
+          "2025": 4618.872089016137,
+          "2026": 4617.836589016137
+        },
+        "annual_return_pct": {
+          "2012": 366.7415000000853,
+          "2013": 240.3576712163457,
+          "2014": 0.9887381298255837,
+          "2015": 131.26655124750135,
+          "2016": 37.33072365950019,
+          "2017": -8.818767889012936,
+          "2018": -0.4313238156864796,
+          "2019": 0.11791518312935789,
+          "2020": -0.07089388117375028,
+          "2021": -0.05563906261544238,
+          "2022": -0.008882852558589338,
+          "2023": 0.0013080918201291425,
+          "2024": -0.13504520057201486,
+          "2025": 0.0,
+          "2026": -0.02241889318524981
+        },
+        "end_2018_usd": 4625.872184213654,
+        "end_2026_usd": 4617.836589016137,
+        "growth_multiple_through_2018": 46.25872184213654,
+        "growth_multiple_after_2018": 0.9982629015940087,
+        "nonpositive_years": 8,
+        "longest_run_nonpositive_years": 3,
+        "longest_observed_underwater_days": 3877.9900462962964,
+        "longest_days_without_basket_close": 578.096875
+      },
+      "control_growth": {
+        "annual_close_usd": {
+          "2012": 580.451500000093,
+          "2013": 2547.2422368429097,
+          "2014": 2462.633736843628,
+          "2015": 6488.178236845202,
+          "2016": 9214.422026321588,
+          "2017": 8369.235500006014,
+          "2018": 8350.321078953399,
+          "2019": 8356.997356297094,
+          "2020": 8352.190528985931,
+          "2021": 8349.615528985938,
+          "2022": 8349.204655442303,
+          "2023": 8349.26515544231,
+          "2024": 8343.019155442316,
+          "2025": 8343.019155442316,
+          "2026": 8341.983655442318
+        },
+        "annual_return_pct": {
+          "2012": 480.451500000093,
+          "2013": 338.83808325803307,
+          "2014": -3.3215725923321227,
+          "2015": 163.4650106418642,
+          "2016": 42.01863281120324,
+          "2017": -9.172431259402325,
+          "2018": -0.22599938850570434,
+          "2019": 0.0799523429167559,
+          "2020": -0.05751859317677521,
+          "2021": -0.030830235386236637,
+          "2022": -0.004920867819702135,
+          "2023": 0.000724619918934799,
+          "2024": -0.07480897879883486,
+          "2025": 0.0,
+          "2026": -0.012411574044179918
+        },
+        "end_2018_usd": 8350.321078953399,
+        "end_2026_usd": 8341.983655442318,
+        "growth_multiple_through_2018": 83.50321078953398,
+        "growth_multiple_after_2018": 0.9990015445595146,
+        "nonpositive_years": 9,
+        "longest_run_nonpositive_years": 3,
+        "longest_observed_underwater_days": 3877.9900462962964,
+        "longest_days_without_basket_close": 578.096875
+      },
+      "terminal_delta_pct": -44.643423198228696,
+      "first_native_fill_divergence": {
+        "control": {
+          "EntryTime": "2012-06-25T16:30:02Z",
+          "SymbolName": "EURUSD",
+          "Label": "RZSEED|634762386000000000|13:2|105",
+          "Side": "Buy",
+          "VolumeInUnits": 2000
+        },
+        "candidate": {
+          "EntryTime": "2012-06-25T16:30:02Z",
+          "SymbolName": "EURUSD",
+          "Label": "RZSEED|634762386000000000|13:2|105",
+          "Side": "Buy",
+          "VolumeInUnits": 1000
+        }
+      }
+    },
+    {
+      "arm": "v9-early-loss-budget-shared",
+      "cost": 2,
+      "ending_balance": 4274.180822405838,
+      "floating_dd_pct": 44.71313133820888,
+      "margin_max_pct": 30.087428165614334,
+      "pf": 1.1881534618201937,
+      "baskets": 2056,
+      "avg_baskets_per_calendar_month": 11.486033519553073,
+      "sampled_equity_worst_p95": 61.06914059505545,
+      "daily_regime_worst_p95": 61.8198320514738,
+      "raw_receipt_sha256": "2c20ff213f28cd7d28482123a14047cc8b5709afb500b131b085da3aa5eeff71",
+      "runtime_sha256": "19742a40dca1930fd42cab05b2e051b6bfe9567448cd61e263f373bf559fba06",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec",
+      "cash_reconciliation_residual_usd": 1.2732925824820995e-10,
+      "receipt": "receipts/v9-early-loss-budget-shared_B2.json",
+      "annual_balance": {
+        "2012": 466.74150000008524,
+        "2013": 1448.0015000004857,
+        "2014": 1484.86700000074,
+        "2015": 3408.95650000161,
+        "2016": 4677.490815792213,
+        "2017": 4327.923315792246,
+        "2018": 4283.54744737116,
+        "2019": 4289.231023260698,
+        "2020": 4283.95069594952,
+        "2021": 4280.449695949517,
+        "2022": 4280.707822405844,
+        "2023": 4281.462322405842,
+        "2024": 4275.216322405838,
+        "2025": 4275.216322405838,
+        "2026": 4274.180822405838
+      },
+      "end_2018": 4283.54744737116,
+      "early": {
+        "start_usd": 100,
+        "end_usd": 4283.54744737116,
+        "growth_multiple": 42.8354744737116,
+        "baskets": 1781,
+        "sleeves": {
+          "EURUSD/SEED": {
+            "baskets": 990,
+            "net_usd": 3691.7155000012235,
+            "pf": 1.3357622340060662,
+            "profit_pct_of_window_opening_balance": 3691.7155000012235,
+            "accepted_children": 990
+          },
+          "XAUUSD/GUARD47": {
+            "baskets": 80,
+            "net_usd": -413.81705263142806,
+            "pf": 0.7268428022908059,
+            "profit_pct_of_window_opening_balance": -413.8170526314281,
+            "accepted_children": 767
+          },
+          "XAUUSD/SEED": {
+            "baskets": 711,
+            "net_usd": 905.649000001499,
+            "pf": 1.0952293577404535,
+            "profit_pct_of_window_opening_balance": 905.649000001499,
+            "accepted_children": 711
+          }
+        }
+      },
+      "late": {
+        "start_usd": 4283.54744737116,
+        "end_usd": 4274.180822405838,
+        "growth_multiple": 0.997813348613409,
+        "baskets": 275,
+        "sleeves": {
+          "BTCUSD/BTC_H4_BREAK40_ALL": {
+            "baskets": 5,
+            "net_usd": 7.903363742869712,
+            "pf": 3.620088702374427,
+            "profit_pct_of_window_opening_balance": 0.1845051056390202,
+            "accepted_children": 5
+          },
+          "BTCUSD/BTC_H4_BULL_COMPRESS32": {
+            "baskets": 3,
+            "net_usd": 1.0197767833660099,
+            "pf": 1.5035382566474829,
+            "profit_pct_of_window_opening_balance": 0.023806828239800477,
+            "accepted_children": 3
+          },
+          "BTCUSD/INCUMBENT": {
+            "baskets": 13,
+            "net_usd": 40.95373450839776,
+            "pf": 13.554937714647465,
+            "profit_pct_of_window_opening_balance": 0.9560705235921063,
+            "accepted_children": 13
+          },
+          "EURUSD/SEED": {
+            "baskets": 251,
+            "net_usd": -48.34099999996428,
+            "pf": 0.6680263980168915,
+            "profit_pct_of_window_opening_balance": -1.1285272450905488,
+            "accepted_children": 251
+          },
+          "XAUUSD/GUARD47": {
+            "baskets": 3,
+            "net_usd": -10.90249999999899,
+            "pf": 0.0,
+            "profit_pct_of_window_opening_balance": -0.25452035103964876,
+            "accepted_children": 4
+          }
+        }
+      },
+      "peak_equity": 7730.915000002042,
+      "last_exit": "2026-07-22T07:30:33Z",
+      "headroom_to_45_pct_at_end_usd": 22.177572404714738,
+      "late_observed_equity_days": 1571,
+      "late_days_closed_at_dd_40_pct_or_more": 1571,
+      "max_positions": 16,
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 2629,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 4,
+        "RISK_OR_MARGIN_BUDGET": 17,
+        "GROWTH_ENVELOPE_CHANGED": 3,
+        "CP33E_POST_COST_SYMBOL_STRESS": 1,
+        "UNIFIED_FREEZE_HEADROOM": 1761
+      },
+      "budget_calls": 0,
+      "downside_reductions": 1811,
+      "gates": {
+        "floating_dd": true,
+        "margin": true,
+        "sampled_mc": false,
+        "regime_mc": false,
+        "frequency": false
+      },
+      "mode": "shared",
+      "proposal_or_budget_reductions": {
+        "xau_seed": 492,
+        "eur_seed": 1091,
+        "native_growth": 311
+      },
+      "growth": {
+        "annual_close_usd": {
+          "2012": 466.74150000008524,
+          "2013": 1448.0015000004857,
+          "2014": 1484.86700000074,
+          "2015": 3408.95650000161,
+          "2016": 4677.490815792213,
+          "2017": 4327.923315792246,
+          "2018": 4283.54744737116,
+          "2019": 4289.231023260698,
+          "2020": 4283.95069594952,
+          "2021": 4280.449695949517,
+          "2022": 4280.707822405844,
+          "2023": 4281.462322405842,
+          "2024": 4275.216322405838,
+          "2025": 4275.216322405838,
+          "2026": 4274.180822405838
+        },
+        "annual_return_pct": {
+          "2012": 366.7415000000853,
+          "2013": 210.2362871097216,
+          "2014": 2.5459573073813857,
+          "2015": 129.57992197280367,
+          "2016": 37.211807067353405,
+          "2017": -7.4733978914453765,
+          "2018": -1.0253386019840494,
+          "2019": 0.13268385513101055,
+          "2020": -0.12310661940432288,
+          "2021": -0.08172362962330926,
+          "2022": 0.006030358365638477,
+          "2023": 0.01762558976927675,
+          "2024": -0.14588473586041317,
+          "2025": 0.0,
+          "2026": -0.02422099659783461
+        },
+        "end_2018_usd": 4283.54744737116,
+        "end_2026_usd": 4274.180822405838,
+        "growth_multiple_through_2018": 42.8354744737116,
+        "growth_multiple_after_2018": 0.997813348613409,
+        "nonpositive_years": 7,
+        "longest_run_nonpositive_years": 3,
+        "longest_observed_underwater_days": 3877.9900462962964,
+        "longest_days_without_basket_close": 578.096875
+      },
+      "control_growth": {
+        "annual_close_usd": {
+          "2012": 580.451500000093,
+          "2013": 2547.2422368429097,
+          "2014": 2462.633736843628,
+          "2015": 6488.178236845202,
+          "2016": 9214.422026321588,
+          "2017": 8369.235500006014,
+          "2018": 8350.321078953399,
+          "2019": 8356.997356297094,
+          "2020": 8352.190528985931,
+          "2021": 8349.615528985938,
+          "2022": 8349.204655442303,
+          "2023": 8349.26515544231,
+          "2024": 8343.019155442316,
+          "2025": 8343.019155442316,
+          "2026": 8341.983655442318
+        },
+        "annual_return_pct": {
+          "2012": 480.451500000093,
+          "2013": 338.83808325803307,
+          "2014": -3.3215725923321227,
+          "2015": 163.4650106418642,
+          "2016": 42.01863281120324,
+          "2017": -9.172431259402325,
+          "2018": -0.22599938850570434,
+          "2019": 0.0799523429167559,
+          "2020": -0.05751859317677521,
+          "2021": -0.030830235386236637,
+          "2022": -0.004920867819702135,
+          "2023": 0.000724619918934799,
+          "2024": -0.07480897879883486,
+          "2025": 0.0,
+          "2026": -0.012411574044179918
+        },
+        "end_2018_usd": 8350.321078953399,
+        "end_2026_usd": 8341.983655442318,
+        "growth_multiple_through_2018": 83.50321078953398,
+        "growth_multiple_after_2018": 0.9990015445595146,
+        "nonpositive_years": 9,
+        "longest_run_nonpositive_years": 3,
+        "longest_observed_underwater_days": 3877.9900462962964,
+        "longest_days_without_basket_close": 578.096875
+      },
+      "terminal_delta_pct": -48.76301610088437,
+      "first_native_fill_divergence": {
+        "control": {
+          "EntryTime": "2012-06-25T16:30:02Z",
+          "SymbolName": "EURUSD",
+          "Label": "RZSEED|634762386000000000|13:2|105",
+          "Side": "Buy",
+          "VolumeInUnits": 2000
+        },
+        "candidate": {
+          "EntryTime": "2012-06-25T16:30:02Z",
+          "SymbolName": "EURUSD",
+          "Label": "RZSEED|634762386000000000|13:2|105",
+          "Side": "Buy",
+          "VolumeInUnits": 1000
+        }
+      }
+    }
+  ]
+}

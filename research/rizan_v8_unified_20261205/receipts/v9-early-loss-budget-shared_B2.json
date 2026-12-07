@@ -1,0 +1,607 @@
+{
+  "arm": "v9-early-loss-budget-shared",
+  "cost": 2,
+  "runtime_sha256": "19742a40dca1930fd42cab05b2e051b6bfe9567448cd61e263f373bf559fba06",
+  "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec",
+  "control_variables": {
+    "RESEARCH_CONFIGS": "/workspace/scratch/ef1b5adc6b91/rizan-cp23-work/cp80-native/shared-B2/profile.json",
+    "RESEARCH_PATH": "B",
+    "RESEARCH_COST": "2",
+    "RESEARCH_BTC_H4_COMPRESS32": "1",
+    "RESEARCH_XAU_H2_COMPRESS32": "1",
+    "RESEARCH_XAU_H4_SWEEP16": "1",
+    "RESEARCH_XAU_H4_TREND24": "1",
+    "RESEARCH_SHADOW_ROUTER": "1",
+    "RESEARCH_V3_SHADOW_AUDIT": "0",
+    "RESEARCH_V5_FILL_GATE": "1",
+    "RESEARCH_V5_SEED_SIZING": "1",
+    "RESEARCH_V5_SEED_CAP": "0.06",
+    "RESEARCH_V5_GROWTH_ENVELOPE": "1",
+    "RESEARCH_V5_GROWTH_PROFILE": "UNCAPPED40",
+    "RESEARCH_CP51_HYPER": "1",
+    "RESEARCH_CP52_MODE": "MARGIN_ONLY",
+    "RESEARCH_V8_UNIFIED": "v9-cp17b-donor",
+    "RESEARCH_CP80_LOSS_BUDGET": "shared"
+  },
+  "raw_receipt_sha256": "2c20ff213f28cd7d28482123a14047cc8b5709afb500b131b085da3aa5eeff71",
+  "ending_balance": 4274.180822405838,
+  "actual_cutoff": "2026-11-13T03:00:00Z",
+  "floating_dd_pct": 44.71313133820888,
+  "margin_max_pct": 30.087428165614334,
+  "pf": 1.1881534618201937,
+  "baskets": 2056,
+  "avg_baskets_per_calendar_month": 11.486033519553073,
+  "annual": [
+    {
+      "Year": 2012,
+      "AnnualEquityDDPct": 24.30313511987075,
+      "AnnualNavDDPct": 24.30313511987075,
+      "Start": 100,
+      "Deposits": 0,
+      "TradingPnl": 366.74150000008524,
+      "End": 466.74150000008524,
+      "ReturnOnOpeningPlusDepositsPct": 366.7415000000853,
+      "Baskets": 190,
+      "XauBaskets": 86,
+      "EurBaskets": 104
+    },
+    {
+      "Year": 2013,
+      "AnnualEquityDDPct": 30.973212342709616,
+      "AnnualNavDDPct": 30.973212342709616,
+      "Start": 466.74150000008524,
+      "Deposits": 0,
+      "TradingPnl": 981.2600000004005,
+      "End": 1448.0015000004857,
+      "ReturnOnOpeningPlusDepositsPct": 210.2362871097216,
+      "Baskets": 286,
+      "XauBaskets": 155,
+      "EurBaskets": 131
+    },
+    {
+      "Year": 2014,
+      "AnnualEquityDDPct": 20.824451603166043,
+      "AnnualNavDDPct": 20.824451603166043,
+      "Start": 1448.0015000004857,
+      "Deposits": 0,
+      "TradingPnl": 36.865500000254315,
+      "End": 1484.86700000074,
+      "ReturnOnOpeningPlusDepositsPct": 2.5459573073813857,
+      "Baskets": 224,
+      "XauBaskets": 108,
+      "EurBaskets": 116
+    },
+    {
+      "Year": 2015,
+      "AnnualEquityDDPct": 35.09259242281245,
+      "AnnualNavDDPct": 35.09259242281245,
+      "Start": 1484.86700000074,
+      "Deposits": 0,
+      "TradingPnl": 1924.08950000087,
+      "End": 3408.95650000161,
+      "ReturnOnOpeningPlusDepositsPct": 129.57992197280367,
+      "Baskets": 306,
+      "XauBaskets": 147,
+      "EurBaskets": 159
+    },
+    {
+      "Year": 2016,
+      "AnnualEquityDDPct": 40.290698891515845,
+      "AnnualNavDDPct": 40.290698891515845,
+      "Start": 3408.95650000161,
+      "Deposits": 0,
+      "TradingPnl": 1268.5343157906027,
+      "End": 4677.490815792213,
+      "ReturnOnOpeningPlusDepositsPct": 37.211807067353405,
+      "Baskets": 371,
+      "XauBaskets": 169,
+      "EurBaskets": 202
+    },
+    {
+      "Year": 2017,
+      "AnnualEquityDDPct": 7.627019329583577,
+      "AnnualNavDDPct": 7.627019329583577,
+      "Start": 4677.490815792213,
+      "Deposits": 0,
+      "TradingPnl": -349.56749999996646,
+      "End": 4327.923315792246,
+      "ReturnOnOpeningPlusDepositsPct": -7.4733978914453765,
+      "Baskets": 296,
+      "XauBaskets": 119,
+      "EurBaskets": 177
+    },
+    {
+      "Year": 2018,
+      "AnnualEquityDDPct": 1.399591480666603,
+      "AnnualNavDDPct": 1.399591480666603,
+      "Start": 4327.923315792246,
+      "Deposits": 0,
+      "TradingPnl": -44.375868421086125,
+      "End": 4283.54744737116,
+      "ReturnOnOpeningPlusDepositsPct": -1.0253386019840494,
+      "Baskets": 108,
+      "XauBaskets": 7,
+      "EurBaskets": 101
+    },
+    {
+      "Year": 2019,
+      "AnnualEquityDDPct": 0.49037205141816004,
+      "AnnualNavDDPct": 0.49037205141816004,
+      "Start": 4283.54744737116,
+      "Deposits": 0,
+      "TradingPnl": 5.6835758895376784,
+      "End": 4289.231023260698,
+      "ReturnOnOpeningPlusDepositsPct": 0.13268385513101055,
+      "Baskets": 175,
+      "XauBaskets": 2,
+      "EurBaskets": 160
+    },
+    {
+      "Year": 2020,
+      "AnnualEquityDDPct": 0.5882643037483737,
+      "AnnualNavDDPct": 0.5882643037483737,
+      "Start": 4289.231023260698,
+      "Deposits": 0,
+      "TradingPnl": -5.280327311177643,
+      "End": 4283.95069594952,
+      "ReturnOnOpeningPlusDepositsPct": -0.12310661940432288,
+      "Baskets": 61,
+      "XauBaskets": 1,
+      "EurBaskets": 54
+    },
+    {
+      "Year": 2021,
+      "AnnualEquityDDPct": 0.1403228013837372,
+      "AnnualNavDDPct": 0.1403228013837372,
+      "Start": 4283.95069594952,
+      "Deposits": 0,
+      "TradingPnl": -3.501000000002932,
+      "End": 4280.449695949517,
+      "ReturnOnOpeningPlusDepositsPct": -0.08172362962330926,
+      "Baskets": 11,
+      "XauBaskets": 0,
+      "EurBaskets": 11
+    },
+    {
+      "Year": 2022,
+      "AnnualEquityDDPct": 0.09999969533096799,
+      "AnnualNavDDPct": 0.09999969533096799,
+      "Start": 4280.449695949517,
+      "Deposits": 0,
+      "TradingPnl": 0.25812645632686326,
+      "End": 4280.707822405844,
+      "ReturnOnOpeningPlusDepositsPct": 0.006030358365638477,
+      "Baskets": 5,
+      "XauBaskets": 0,
+      "EurBaskets": 3
+    },
+    {
+      "Year": 2023,
+      "AnnualEquityDDPct": 0.07707540873026186,
+      "AnnualNavDDPct": 0.07707540873026186,
+      "Start": 4280.707822405844,
+      "Deposits": 0,
+      "TradingPnl": 0.7544999999981883,
+      "End": 4281.462322405842,
+      "ReturnOnOpeningPlusDepositsPct": 0.01762558976927675,
+      "Baskets": 8,
+      "XauBaskets": 0,
+      "EurBaskets": 8
+    },
+    {
+      "Year": 2024,
+      "AnnualEquityDDPct": 0.2108886552185448,
+      "AnnualNavDDPct": 0.2108886552185448,
+      "Start": 4281.462322405842,
+      "Deposits": 0,
+      "TradingPnl": -6.246000000004642,
+      "End": 4275.216322405838,
+      "ReturnOnOpeningPlusDepositsPct": -0.14588473586041317,
+      "Baskets": 13,
+      "XauBaskets": 0,
+      "EurBaskets": 13
+    },
+    {
+      "Year": 2025,
+      "AnnualEquityDDPct": 0,
+      "AnnualNavDDPct": 0,
+      "Start": 4275.216322405838,
+      "Deposits": 0,
+      "TradingPnl": 0,
+      "End": 4275.216322405838,
+      "ReturnOnOpeningPlusDepositsPct": 0,
+      "Baskets": 0,
+      "XauBaskets": 0,
+      "EurBaskets": 0
+    },
+    {
+      "Year": 2026,
+      "AnnualEquityDDPct": 0.026325599036065107,
+      "AnnualNavDDPct": 0.026325599036065107,
+      "Start": 4275.216322405838,
+      "Deposits": 0,
+      "TradingPnl": -1.0354999999999563,
+      "End": 4274.180822405838,
+      "ReturnOnOpeningPlusDepositsPct": -0.02422099659783461,
+      "Baskets": 2,
+      "XauBaskets": 0,
+      "EurBaskets": 2
+    }
+  ],
+  "order_groups": {
+    "XAUUSD/10:2": {
+      "orders": 22,
+      "net_pnl": -214.61799999994747
+    },
+    "XAUUSD/11:2": {
+      "orders": 16,
+      "net_pnl": -92.7144999999895
+    },
+    "EURUSD/9:1": {
+      "orders": 51,
+      "net_pnl": -252.31349999994694
+    },
+    "EURUSD/6:0": {
+      "orders": 341,
+      "net_pnl": 1834.2480000003068
+    },
+    "EURUSD/14:2": {
+      "orders": 31,
+      "net_pnl": -377.2354999999642
+    },
+    "EURUSD/13:2": {
+      "orders": 34,
+      "net_pnl": 337.88550000010656
+    },
+    "EURUSD/15:2": {
+      "orders": 25,
+      "net_pnl": -167.21649999998527
+    },
+    "XAUUSD/8:0": {
+      "orders": 326,
+      "net_pnl": 132.5865000007306
+    },
+    "XAUUSD/12:2": {
+      "orders": 53,
+      "net_pnl": 1364.839500000266
+    },
+    "EURUSD/7:0": {
+      "orders": 311,
+      "net_pnl": 490.1680000003452
+    },
+    "XAUUSD/4:3": {
+      "orders": 12,
+      "net_pnl": -140.59649999994718
+    },
+    "XAUUSD/12:1": {
+      "orders": 2,
+      "net_pnl": 17.22700000000044
+    },
+    "XAUUSD/11:1": {
+      "orders": 1,
+      "net_pnl": -3.7849999999997364
+    },
+    "EURUSD/15:0": {
+      "orders": 110,
+      "net_pnl": -51.79249999989742
+    },
+    "XAUUSD/12:0": {
+      "orders": 21,
+      "net_pnl": -52.2559999999891
+    },
+    "XAUUSD/10:1": {
+      "orders": 2,
+      "net_pnl": 47.04650000000064
+    },
+    "EURUSD/2:0": {
+      "orders": 171,
+      "net_pnl": -39.22799999985812
+    },
+    "XAUUSD/10:0": {
+      "orders": 44,
+      "net_pnl": -86.64749999993711
+    },
+    "XAUUSD/11:0": {
+      "orders": 82,
+      "net_pnl": -507.5614999999005
+    },
+    "XAUUSD/RZXRC1": {
+      "orders": 287,
+      "net_pnl": -424.71955263142786
+    },
+    "EURUSD/16:2": {
+      "orders": 16,
+      "net_pnl": 671.2085000000286
+    },
+    "EURUSD/3:2": {
+      "orders": 22,
+      "net_pnl": 478.51250000002955
+    },
+    "XAUUSD/1:3": {
+      "orders": 97,
+      "net_pnl": 752.315000000148
+    },
+    "EURUSD/13:0": {
+      "orders": 48,
+      "net_pnl": 15.301500000031727
+    },
+    "XAUUSD/1:1": {
+      "orders": 6,
+      "net_pnl": -189.25949999997866
+    },
+    "XAUUSD/1:0": {
+      "orders": 18,
+      "net_pnl": -245.48349999996526
+    },
+    "XAUUSD/4:1": {
+      "orders": 1,
+      "net_pnl": -10.238999999999677
+    },
+    "XAUUSD/4:0": {
+      "orders": 4,
+      "net_pnl": 46.54050000000136
+    },
+    "EURUSD/9:0": {
+      "orders": 50,
+      "net_pnl": 723.2535000000496
+    },
+    "EURUSD/14:0": {
+      "orders": 13,
+      "net_pnl": 64.14200000000214
+    },
+    "EURUSD/14:1": {
+      "orders": 3,
+      "net_pnl": 15.082000000001901
+    },
+    "EURUSD/15:1": {
+      "orders": 1,
+      "net_pnl": -32.36999999999976
+    },
+    "EURUSD/16:0": {
+      "orders": 12,
+      "net_pnl": -66.3849999999905
+    },
+    "XAUUSD/1:2": {
+      "orders": 4,
+      "net_pnl": 88.25500000000484
+    },
+    "EURUSD/13:1": {
+      "orders": 2,
+      "net_pnl": 0.11400000000018728
+    },
+    "BTCUSD/RZBTC8500283": {
+      "orders": 21,
+      "net_pnl": 49.876875034633485
+    }
+  },
+  "cash_reconciliation_residual_usd": 1.2732925824820995e-10,
+  "target_gap_usd": 9999995725.819178,
+  "orders": 2260,
+  "sampled_equity_mc": {
+    "12": {
+      "paths": 4000,
+      "p95": 61.06914059505545,
+      "p99": 69.89608649964299,
+      "breach60": 239
+    },
+    "24": {
+      "paths": 4000,
+      "p95": 60.187399736017525,
+      "p99": 68.94727535343338,
+      "breach60": 203
+    },
+    "48": {
+      "paths": 4000,
+      "p95": 57.76585991632219,
+      "p99": 66.30553930288238,
+      "breach60": 140
+    },
+    "96": {
+      "paths": 4000,
+      "p95": 57.05357542898524,
+      "p99": 65.50794222159885,
+      "breach60": 116
+    }
+  },
+  "sampled_equity_worst_p95": 61.06914059505545,
+  "daily_regime_mc": {
+    "20_0": {
+      "paths": 4000,
+      "p95": 60.832982329668376,
+      "p99": 68.43672525653648,
+      "breach60": 236,
+      "fallback": 0
+    },
+    "20_1": {
+      "paths": 4000,
+      "p95": 61.8198320514738,
+      "p99": 70.49209659370717,
+      "breach60": 259,
+      "fallback": 186
+    },
+    "60_0": {
+      "paths": 4000,
+      "p95": 59.64898915058045,
+      "p99": 68.75580028867881,
+      "breach60": 195,
+      "fallback": 0
+    },
+    "60_1": {
+      "paths": 4000,
+      "p95": 58.4404939877194,
+      "p99": 65.49197807622011,
+      "breach60": 145,
+      "fallback": 64
+    }
+  },
+  "daily_regime_worst_p95": 61.8198320514738,
+  "unified": {
+    "Arm": "V9Cp17bDonor",
+    "maximumPositions": 16,
+    "switches": 1233,
+    "UnresolvedOwners": 0,
+    "UnsettledShadows": 1,
+    "Counters": {
+      "StartedShadowPairs": 8137,
+      "MinimumLotUnaffordable": 287,
+      "XauMarketRegimeRejected": 2448,
+      "SettledShadowPairs": 8136,
+      "CompetingEvents": 772,
+      "Fill:1:10:2": 22,
+      "OwnershipConflict": 1054,
+      "Cooldown": 1076,
+      "Fill:1:11:2": 16,
+      "Fill:0:9:1": 51,
+      "Fill:0:6:0": 341,
+      "Fill:0:14:2": 31,
+      "Fill:0:13:2": 34,
+      "NativeAdmissionRejected": 4411,
+      "Fill:0:15:2": 25,
+      "DailyContractLimit": 540,
+      "ReducedNativeFill": 1485,
+      "Fill:1:8:0": 326,
+      "Fill:1:12:2": 53,
+      "Fill:0:7:0": 311,
+      "Fill:1:4:3": 12,
+      "Fill:1:12:1": 2,
+      "Fill:1:11:1": 1,
+      "Cp80EurSeedReduced": 1091,
+      "Fill:0:15:0": 110,
+      "Fill:1:12:0": 21,
+      "PairedEvidencePriorityReversal": 360,
+      "Fill:1:10:1": 2,
+      "Fill:0:2:0": 171,
+      "Fill:1:10:0": 44,
+      "Fill:1:11:0": 82,
+      "XauBasketProposals": 86,
+      "XauBasketsPrepared": 85,
+      "Fill:0:16:2": 16,
+      "Fill:0:3:2": 22,
+      "Cp80XauSeedReduced": 492,
+      "Fill:1:1:3": 97,
+      "Fill:0:13:0": 48,
+      "BasketOwnershipConflict": 24,
+      "XauPairedEdgeDeclined": 944,
+      "Fill:1:1:1": 6,
+      "Fill:1:1:0": 18,
+      "Fill:1:4:1": 1,
+      "Fill:1:4:0": 4,
+      "Fill:0:9:0": 50,
+      "Fill:0:14:0": 13,
+      "Fill:0:14:1": 3,
+      "Fill:0:15:1": 1,
+      "XauPairedEdgeRestored": 441,
+      "Fill:0:16:0": 12,
+      "Fill:1:1:2": 4,
+      "Fill:0:13:1": 2,
+      "BtcBasketProposals": 21,
+      "BtcBasketRequests": 21
+    },
+    "RoutedSwingBaskets": null
+  },
+  "risk_gate": {
+    "attempts": 6675,
+    "accepted": 2260,
+    "resized": 1485,
+    "seedSizing": true,
+    "seedCap": 0.06,
+    "growthEnabled": true,
+    "growthConfig": {
+      "XauSlots": 4,
+      "EurSlots": 4,
+      "BtcSlots": 2,
+      "SymbolStressCap": 0.04,
+      "PortfolioStressCap": 0.1,
+      "MarginCap": 0.5,
+      "Stress": 1.5,
+      "UncappedPositions": true,
+      "BrokerMaxPositions": null,
+      "PositionLimit": null
+    },
+    "preflightCalls": 2042,
+    "preflightReduced": 450,
+    "preflightBlocked": 1299,
+    "denied": {
+      "BELOW_BROKER_MINIMUM": 2629,
+      "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 4,
+      "RISK_OR_MARGIN_BUDGET": 17,
+      "GROWTH_ENVELOPE_CHANGED": 3,
+      "CP33E_POST_COST_SYMBOL_STRESS": 1,
+      "UNIFIED_FREEZE_HEADROOM": 1761
+    },
+    "cp33DynamicFactor": "CONTROL",
+    "unifiedRecipe": null,
+    "unifiedXauRecoverySizes": 0,
+    "unifiedXauRecoveryAdmitted": 0,
+    "unifiedJointBudgetAttempts": 0,
+    "unifiedXauDownsideChecks": 2638,
+    "unifiedXauDownsideReductions": 1811,
+    "cp17bNativeBudget": null,
+    "cp17bNativeBudgetCalls": 0,
+    "cp80NativeBudgetReductions": 311,
+    "structuralMode": "Off",
+    "structuralFreeze": 0.45,
+    "structuralHalt": 0.5,
+    "structuralChecks": 0,
+    "structuralApproved": 0,
+    "structuralAboveLegacyFreeze": 0,
+    "structuralApprovalsBySymbol": {},
+    "adaptiveCapCalls": 2954,
+    "adaptiveAbove04": 0,
+    "adaptiveBelow08": 2954,
+    "adaptiveInvalid": 0,
+    "adaptiveMinCap": 0.01,
+    "adaptiveMaxCap": 0.04,
+    "HyperEnabled": true,
+    "CP52Mode": "MARGIN_ONLY",
+    "HyperAudit": {
+      "Calls": 0,
+      "Accelerated": 0,
+      "Rejected": 0,
+      "Settlements": {
+        "XAUUSD": 83,
+        "BTCUSD": 21
+      }
+    },
+    "RiskState": {
+      "Peak": 7730.915000002042,
+      "Drawdown": 0.4471313133820888,
+      "Halted": false,
+      "LastAt": "2026-11-12T14:00:00+00:00"
+    },
+    "Unresolved": 0
+  },
+  "native_diagnostics": {
+    "maximum_simultaneous_positions": 16,
+    "maximum_simultaneous_symbols": 2,
+    "maximum_gross_entry_notional_usd": 273236.53,
+    "peak_equity": 7730.915000002042,
+    "peak_equity_utc": "2016-03-31T14:14:20Z",
+    "drawdown_trough_utc": "2026-07-22T07:30:33Z",
+    "unrecovered_at_end": true,
+    "last_order_exit": "2026-07-22T07:30:33Z",
+    "asset_orders": {
+      "XAUUSD": {
+        "orders": 998,
+        "net_pnl": 480.92944737006985
+      },
+      "EURUSD": {
+        "orders": 1241,
+        "net_pnl": 3643.374500001262
+      },
+      "BTCUSD": {
+        "orders": 21,
+        "net_pnl": 49.876875034633485
+      }
+    }
+  },
+  "canonical_inputs": {
+    "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+    "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+    "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+  },
+  "source15_signal_hashes": {
+    "source15_symbol0.bin": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+    "source15_symbol1.bin": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+  }
+}

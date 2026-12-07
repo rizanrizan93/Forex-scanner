@@ -2,7 +2,7 @@
   "status": "PAUSED WITH REPRODUCIBLE CHECKPOINT",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Verify the latest Git branch head and use the tracked experiment receipts and input manifests in this directory.",
-  "last_financial_checkpoint": "V9_CP79_XAU_VOLATILE_DIRECTION_TERMINAL.json",
+  "last_financial_checkpoint": "V9_CP80_EARLY_LOSS_BUDGET_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -15,7 +15,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP79_XAU_VOLATILE_DIRECTION_PREREG.json",
+    "current_batch": "V9_CP80_SOURCE15_CAPACITY_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
     "last_batch_status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
@@ -80,7 +80,8 @@
       "V9_CP76_REBUILT_LEGACY": "c3a9a1d2ba732d78cc542df4a41b40dba102b32aa1f6b199ff595a9a523ec463",
       "V9_CP77": "fb50409d3a78b9711910885a472460575df4b258af810e7e96d6976b3e5f11a3",
       "V9_CP78": "8ef7eaba28bab203396bfc1461c96517f22dd2b4d8ed39bcfa84c213c409b8d6",
-      "V9_CP79": "ca9fab150d2f62b632cabb43f93e9e86711e37981f2d0c31e66c45eb86a52b5a"
+      "V9_CP79": "ca9fab150d2f62b632cabb43f93e9e86711e37981f2d0c31e66c45eb86a52b5a",
+      "V9_CP80_LOSS_BUDGET": "19742a40dca1930fd42cab05b2e051b6bfe9567448cd61e263f373bf559fba06"
     }
   },
   "cache_manifest": {
@@ -205,7 +206,7 @@
       "scope": "Complete canonical financial run agrees with physically truncated and regenerated native and SOURCE15 data before December 30, 2020 UTC. Independent prospective and broker validation remain open."
     }
   },
-  "previous_verified_remote_checkpoint": "5c1a87b19e8fb475895c37180c83fe7af644e91d",
+  "previous_verified_remote_checkpoint": "0affe62112dce7eaf1382470d24228995237808e",
   "latest_structural_diagnostic": {
     "file": "CAPITAL_GROWTH_STRUCTURAL_DIAGNOSTIC_20261206.json",
     "commit": "7a756d436c5942f7bc6c71a6b64c49aafe4f409b",
@@ -258,7 +259,8 @@
     "cp76_cp17b_native_budget_terminal": "V9_CP76_CP17B_NATIVE_BUDGET_TERMINAL.json",
     "cp77_cp17b_paired_loss_terminal": "V9_CP77_CP17B_PAIRED_LOSS_TERMINAL.json",
     "cp78_xau_matched_routing_terminal": "V9_CP78_XAU_MATCHED_ROUTING_TERMINAL.json",
-    "cp79_xau_volatile_direction_terminal": "V9_CP79_XAU_VOLATILE_DIRECTION_TERMINAL.json"
+    "cp79_xau_volatile_direction_terminal": "V9_CP79_XAU_VOLATILE_DIRECTION_TERMINAL.json",
+    "cp80_early_loss_budget_terminal": "V9_CP80_EARLY_LOSS_BUDGET_TERMINAL.json"
   },
   "target_status": "INCOMPLETE",
   "original_native_development_references": {
