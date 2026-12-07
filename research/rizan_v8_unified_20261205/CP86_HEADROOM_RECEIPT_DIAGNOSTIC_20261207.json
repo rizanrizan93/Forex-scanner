@@ -1,0 +1,106 @@
+{
+  "status": "RECEIPT_DIAGNOSTIC_ONLY_NOT_NEW_NATIVE_REPLAY",
+  "source_commit": "9001637a3ef3a16482df4380fa36fd8b4575a1e4",
+  "source_files": [
+    "V9_CP78_XAU_MATCHED_ROUTING_TERMINAL.json",
+    "V9_CP81_XAU_OPPORTUNITY_TERMINAL.json",
+    "V9_CP84_SOURCE15_DIRECTIONAL_VETO_TERMINAL.json",
+    "UnifiedHeadroom.cs"
+  ],
+  "control": [
+    {
+      "cost": 1,
+      "ending_balance": 85027.38354500545,
+      "peak_equity": 154554.2750262979,
+      "room_before_open_risk_usd": 22.532280541592627,
+      "max_incremental_stressed_risk_plus_cost_at_adaptive_12pct_usd": 2.7038736649911153,
+      "late_growth_pct": -0.014139212273633905,
+      "underwater_days": 3877.9900462962964,
+      "late_equity_days": 1604,
+      "late_days_dd_ge_40": 1604,
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 1875,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 4,
+        "RISK_OR_MARGIN_BUDGET": 25,
+        "POST_FILL_STRESS": 2,
+        "GROWTH_ENVELOPE_CHANGED": 7,
+        "UNIFIED_FREEZE_HEADROOM": 1090
+      }
+    },
+    {
+      "cost": 2,
+      "ending_balance": 16100.070145117688,
+      "peak_equity": 29233.240552638537,
+      "room_before_open_risk_usd": 21.78784116649149,
+      "max_incremental_stressed_risk_plus_cost_at_adaptive_12pct_usd": 2.6145409399789785,
+      "late_growth_pct": -0.04991462088557164,
+      "underwater_days": 3877.9900462962964,
+      "late_equity_days": 1566,
+      "late_days_dd_ge_40": 1566,
+      "denials": {
+        "BELOW_BROKER_MINIMUM": 2478,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 4,
+        "RISK_OR_MARGIN_BUDGET": 22,
+        "GROWTH_ENVELOPE_CHANGED": 4,
+        "POST_FILL_STRESS": 1,
+        "UNIFIED_FREEZE_HEADROOM": 1716
+      }
+    }
+  ],
+  "attribution": [
+    {
+      "cost": 1,
+      "legacy_filled": 688,
+      "unified_filled": 23,
+      "regime_filtered": {
+        "legacy_filled_baskets": 437,
+        "legacy_realized_pnl_usd": 2698579.5436577755,
+        "legacy_median_first_volume": 216,
+        "matched_unified_median_first_volume": null,
+        "unified_median_equity_at_decision": 48637.46372308348,
+        "unified_median_initial_volume_requested": 0,
+        "unified_median_initial_volume_approved": 0
+      },
+      "below_minimum": {
+        "legacy_filled_baskets": 237,
+        "legacy_realized_pnl_usd": 1071200.9007945543,
+        "legacy_median_first_volume": 790,
+        "matched_unified_median_first_volume": null,
+        "unified_median_equity_at_decision": 48634.12822308349,
+        "unified_median_initial_volume_requested": 948,
+        "unified_median_initial_volume_approved": 0
+      }
+    },
+    {
+      "cost": 2,
+      "legacy_filled": 685,
+      "unified_filled": 3,
+      "regime_filtered": {
+        "legacy_filled_baskets": 440,
+        "legacy_realized_pnl_usd": 770711.5696473598,
+        "legacy_median_first_volume": 89,
+        "matched_unified_median_first_volume": null,
+        "unified_median_equity_at_decision": 8349.26515544231,
+        "unified_median_initial_volume_requested": 0,
+        "unified_median_initial_volume_approved": 0
+      },
+      "below_minimum": {
+        "legacy_filled_baskets": 244,
+        "legacy_realized_pnl_usd": 271285.33402891894,
+        "legacy_median_first_volume": 239,
+        "matched_unified_median_first_volume": null,
+        "unified_median_equity_at_decision": 8347.211092214126,
+        "unified_median_initial_volume_requested": 161.5,
+        "unified_median_initial_volume_approved": 0
+      }
+    }
+  ],
+  "limitations": "Historical matched legacy P&L is not recoverable counterfactual profit. Terminal headroom is an upper bound before open and reserved risk, not a new market-path replay. CP85/86 are source-only at pinned head.",
+  "next_execution": [
+    "Complete CP85 floor and reserve plus CP86 defensive EUR paired native controls before introducing a further variant.",
+    "For each denial log raw requested size, post-regime size, after shared gate, after headroom, after rounding, broker minimum, and projected stressed equity; independently measure actual settled P&L and displaced fills.",
+    "Compare mature comparable causal marginal log-growth per stressed risk for XAU and BTC as already queued; keep sparse fallback and hard risk authority; no historical winners or fixed calendar switch.",
+    "Require initial 100 USD continuous wallet, no artificial equity/position/profit cap, margin <=50%, floating DD and MC P95 normal/stress <60%, >=15 baskets/month, independent prefix and stress tests before promotion."
+  ],
+  "production_changes": false
+}
