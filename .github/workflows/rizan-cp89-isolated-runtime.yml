@@ -1,0 +1,45 @@
+name: CP89 isolated sizing runtime
+on:
+  push:
+    branches: ['audit/cp91-offline-runtime-20261207']
+    paths: ['.github/workflows/rizan-cp89-isolated-runtime.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2bb0daee0236e6aaeb38a4db6daae875c61f6220
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build pinned historical control and sizing-only overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          for ref in 03e574f523c4bf63ca42520a94472af1dc3130ad d25e7957e7399c9ad44722b072d4ed12cac994cf; do
+            git cat-file -e "${ref}^{commit}" || git fetch --no-tags origin "$ref"
+          done
+          src=research/rizan_v8_unified_20261205/prepare_max_growth_replay.py
+          mkdir -p "$RUNNER_TEMP/package"
+          for case in control overlay; do
+            args=()
+            if [[ "$case" == control ]]; then args=(--control); fi
+            python "$src" "$RUNNER_TEMP/native-$case" --dotnet "$(command -v dotnet)" "${args[@]}"
+            cp -a "$RUNNER_TEMP/native-$case/build" "$RUNNER_TEMP/package/$case"
+            for t in --early-risk-selftest --adaptive-growth-selftest --v3-selftest; do
+              dotnet "$RUNNER_TEMP/package/$case/NovemberReplay.dll" "$t"
+            done
+          done
+          cd "$RUNNER_TEMP/package"
+          sha256sum control/{NovemberReplay.dll,NovemberReplay.deps.json,NovemberReplay.runtimeconfig.json} overlay/{NovemberReplay.dll,NovemberReplay.deps.json,NovemberReplay.runtimeconfig.json} > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cp89-control-and-sizing-runtime
+          path: ${{ runner.temp }}/package
+          retention-days: 7
+          if-no-files-found: error
