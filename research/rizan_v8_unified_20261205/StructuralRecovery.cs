@@ -8,14 +8,15 @@ internal sealed class StructuralRecovery
     public bool Active => Mode != StructuralRecoveryMode.Off && !EvidenceMinimum;
     public bool EvidenceMinimum => Mode is StructuralRecoveryMode.MinimumFloor or StructuralRecoveryMode.MinimumReserve or StructuralRecoveryMode.MinimumEarly;
     public double MinimumRecoveryStart => Mode == StructuralRecoveryMode.MinimumEarly ? .30 : .40;
-    public double Freeze => Mode switch
+    public bool GrowthOnly => Environment.GetEnvironmentVariable("RESEARCH_CP88_GROWTH_ONLY") == "1";
+    public double Freeze => GrowthOnly ? .99 : Mode switch
     {
         StructuralRecoveryMode.Governor or StructuralRecoveryMode.Unified or
             StructuralRecoveryMode.Evidence or StructuralRecoveryMode.Fast => .50,
         StructuralRecoveryMode.MinimumReserve => .48,
         _ => .45
     };
-    public double Halt => Freeze == .50 ? .55 : .50;
+    public double Halt => GrowthOnly ? .999 : Freeze == .50 ? .55 : .50;
 
     static StructuralRecoveryMode ReadMode() =>
         Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") switch

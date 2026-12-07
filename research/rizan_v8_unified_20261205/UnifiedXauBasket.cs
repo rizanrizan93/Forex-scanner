@@ -274,7 +274,7 @@ sealed partial class Simulation
             if (vintageIncumbent && seed.XauVintageConfirmation)
                 seed.RecordXauVintagePriceVote(allowed);
             bool replacesPriceVote = vintageIncumbent && !seed.XauVintageConfirmation;
-            if (!allowed && !preserved && !replacesPriceVote && !seed.Cp17bNativeIntake)
+            if (!allowed && !preserved && !replacesPriceVote && !seed.Cp17bNativeIntake && !seed.Cp88GrowthOnly)
             {
                 seed.RecordXauRegimeReject();
                 return TraceXauRejection(at, "market-regime-filter");

@@ -1,0 +1,25 @@
+{
+  "checkpoint": "CP88",
+  "status": "SOURCE_ONLY_PENDING_BUILD_AND_NATIVE",
+  "base": "288a1713bb659e5b96b80a9a59c28643d3c006e1",
+  "objective": "Maximize terminal continuous-wallet balance; report risk without risk-based promotion gates in this diagnostic.",
+  "released": [
+    "XAU unified regime veto",
+    "SOURCE15 daily quota and cooldown",
+    "SOURCE15 drawdown guard",
+    "CP80 veto not enabled",
+    "unified headroom throttle",
+    "controller 60% halt; governor thresholds shifted to 98/98.5/99/99.9% rather than literal unlimited",
+    "growth-envelope drawdown scale"
+  ],
+  "retained": [
+    "base 50% margin and portfolio/symbol risk budgets, native basket ownership and geometry, broker lot/volume limits, solvency and accounting checks, costs, causal data"
+  ],
+  "limitations": "Not literal all-limits-off. Inherited caps need separate native risk-authority changes and broker validation. No live deployment. Compile and replay pending.",
+  "runner": "--arm v9-cp17b-donor --cp88-growth-only --cp17b-tape <canonical tape> plus standard runtime/input/output parameters",
+  "evaluation": [
+    "$100 continuous wallet 2012-2026, costs 1x and 2x; compare exact disabled control",
+    "Rank by actual terminal balance; report insolvency, floating DD, MC, margin, baskets and annual growth; no production promotion",
+    "Attribute remaining denials"
+  ]
+}

@@ -143,6 +143,7 @@ sealed partial class SeedController
     readonly string? cp83DailyQuota = Environment.GetEnvironmentVariable("RESEARCH_CP83_DAILY_QUOTA");
     readonly bool cp84DirectionalVeto = Environment.GetEnvironmentVariable("RESEARCH_CP84_DIRECTIONAL_VETO") == "1";
     readonly string? cp85MinimumHeadroom = Environment.GetEnvironmentVariable("RESEARCH_CP85_MINIMUM_HEADROOM");
+    public bool Cp88GrowthOnly => Environment.GetEnvironmentVariable("RESEARCH_CP88_GROWTH_ONLY") == "1";
     readonly bool cp86DefensiveEur = Environment.GetEnvironmentVariable("RESEARCH_CP86_DEFENSIVE_EUR") == "1";
     readonly Dictionary<int, Queue<(DateTime Closed, double NetR)>> cp80Settled = new();
     int maximumPositions, switches;
@@ -323,6 +324,8 @@ sealed partial class SeedController
 
     public void ValidateUnifiedScope()
     {
+        if (Cp88GrowthOnly && (unifiedArm != UnifiedArm.V9Cp17bDonor || cp80SeedPolicy != null || cp85MinimumHeadroom != null || cp86DefensiveEur || cp83DailyQuota != null || cp84DirectionalVeto))
+            throw new InvalidOperationException("CP88_RESEARCH_ONLY_SCOPE");
         if (cp83DailyQuota != null &&
             (unifiedArm != UnifiedArm.V9Cp17bDonor || cp80SeedPolicy != "veto" ||
              cp83DailyQuota is not ("fills" or "off")))
@@ -448,7 +451,7 @@ sealed partial class SeedController
             return;
         }
         double reference = Math.Min(host.Account.Balance, host.Account.Equity);
-        double scale = c!.GuardStart > 0 && (peak - host.Account.Equity) / peak >= c.GuardStart
+        double scale = !Cp88GrowthOnly && c!.GuardStart > 0 && (peak - host.Account.Equity) / peak >= c.GuardStart
             ? c.GuardFactor : 1;
 
         var intents = new List<UnifiedTradeIntent>();
@@ -697,7 +700,7 @@ sealed partial class SeedController
                         intent.BtcBasket ? "BtcBasketRequests" : "EurBasketsPrepared");
                 continue;
             }
-            if (decision < cooldown.GetValueOrDefault(symbol))
+            if (!Cp88GrowthOnly && decision < cooldown.GetValueOrDefault(symbol))
             {
                 Bump("Cooldown");
                 continue;
@@ -705,7 +708,7 @@ sealed partial class SeedController
             var counted = daily.GetValueOrDefault(symbol);
             int used = counted.Date == at.Date ? counted.Count : 0;
             bool quotaReached = used >= Days[c.Day];
-            if (quotaReached && cp83DailyQuota != "off")
+            if (!Cp88GrowthOnly && quotaReached && cp83DailyQuota != "off")
             {
                 Bump("DailyContractLimit");
                 continue;
@@ -892,7 +895,7 @@ sealed partial class SeedController
             cooldown[owner.Module.Symbol] = historical.ClosingTime.AddMinutes(historical.NetProfit < 0 ? 60 : 5);
         }
         Observe();
-        if (dd >= .6 || host.Account.Balance <= 0)
+        if ((!Cp88GrowthOnly && dd >= .6) || host.Account.Balance <= 0 || (Cp88GrowthOnly && host.Account.Equity <= 0))
             halted = true;
     }
 

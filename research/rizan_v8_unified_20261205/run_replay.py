@@ -243,6 +243,8 @@ def run(args):
     if args.cp85_minimum_headroom:
         env["RESEARCH_CP80_SEED_POLICY"] = "veto"
         env["RESEARCH_CP85_MINIMUM_HEADROOM"] = args.cp85_minimum_headroom
+    if args.cp88_growth_only:
+        env["RESEARCH_CP88_GROWTH_ONLY"] = "1"
     if args.cp86_defensive_eur:
         env["RESEARCH_CP80_SEED_POLICY"] = "veto"
         env["RESEARCH_CP86_DEFENSIVE_EUR"] = "1"
@@ -281,6 +283,8 @@ def run(args):
         recorded_arm = f"v9-recovery-headroom-{args.cp85_minimum_headroom}"
     if args.cp86_defensive_eur:
         recorded_arm = "v9-defensive-eur-headroom"
+    if args.cp88_growth_only:
+        recorded_arm = "v9-cp88-growth-only-diagnostic"
     if args.arm == "legacy" and cp17b:
         recorded_arm = "legacy-cp17b-adaptive"
     (args.output / "run.json").write_text(json.dumps({
@@ -359,6 +363,8 @@ if __name__ == "__main__":
                                  help="Restore CP80-vetoed SOURCE15 directions with mature paired evidence")
     xau_experiments.add_argument("--cp85-minimum-headroom", choices=("floor", "reserve", "early"),
                                  help="Evidence-qualified minimum-order recovery during defensive drawdown")
+    xau_experiments.add_argument("--cp88-growth-only", action="store_true",
+                                 help="Research-only release of unified admission and drawdown throttles; retains base broker/risk budgets")
     xau_experiments.add_argument("--cp86-defensive-eur", action="store_true",
                                  help="Preserve defensive headroom on EUR losses across both cost assumptions")
     parser.add_argument("--output", type=Path, required=True)
@@ -387,6 +393,8 @@ if __name__ == "__main__":
         parser.error("CP17B modifiers require the CP56 donor control")
     if (args.arm == "v9-10512-causal") != bool(args.archived_geometry):
         parser.error("--archived-geometry belongs to the preregistered V9 geometry arm")
+    if args.cp88_growth_only and (args.arm != "v9-cp17b-donor" or args.cp80_seed_policy or args.cp85_minimum_headroom or args.cp86_defensive_eur or args.cp83_daily_quota or args.cp84_directional_veto or args.cp80_loss_budget or args.cp81_xau_opportunity or args.cp82_vintage_reroute or args.cp17b_native_budget or args.cp17b_xau_paired_loss or args.cp79_xau_direction):
+        parser.error("CP88 requires standalone CP17B donor research scope")
     if args.regenerate_source15 and (args.cp17b_tape or args.archived_geometry):
         parser.error("Donor tape variants require independent regeneration of the CP17B annotation")
     if args.regenerate_source15 and (args.variant == "canonical" or args.r8_tape):

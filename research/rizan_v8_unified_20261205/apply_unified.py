@@ -205,7 +205,7 @@ def apply(tree):
         ('postCapital*(growth&&CP52Margin&&a.Equity>=1000?.44:.5)',
          'postCapital*(growth?GrowthMargin(a.Equity):.5)'),
         ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,unifiedXauRecoverySizes,unifiedXauRecoveryAdmitted,unifiedJointBudgetAttempts,unifiedXauDownsideChecks,unifiedXauDownsideReductions,cp17bNativeBudget,cp17bNativeBudgetCalls,cp80NativeBudgetReductions,cp81MinimumSizingCalls,cp81MinimumAdmissions,structuralMode=structural.Mode.ToString(),structuralFreeze=structural.Freeze,structuralHalt=structural.Halt,structuralChecks,structuralApproved,structuralAboveLegacyFreeze,structuralApprovalsBySymbol,cp85RecoveryFills,cp85Pending=cp85RecoveryPending.Count,adaptiveCapCalls'),
-        ("authority=new(new RiskConfig(SingleBasketLimit:", "authority=new(new RiskConfig(FreezeDD:structural.Freeze,HaltDD:structural.Halt,SingleBasketLimit:"),
+        ("authority=new(new RiskConfig(SingleBasketLimit:", "authority=new(new RiskConfig(SoftDD:structural.GrowthOnly?.98:.20,DefensiveDD:structural.GrowthOnly?.985:.30,FreezeDD:structural.Freeze,HaltDD:structural.Halt,SingleBasketLimit:"),
         ("positions.Count(p=>p.SymbolName==symbol)),cp34aHeadroom);",
          "positions.Count(p=>p.SymbolName==symbol)),cp34aHeadroom,freeze);"),
         ("  return GrowthEnvelope.Size(effective,v.Account,authority.RiskState,new GrowthCapacityInput",
@@ -218,7 +218,7 @@ def apply(tree):
   bool cp17bBudget=UseCp17bNativeHeadroom(symbol);
   if(cp17bBudget)cp17bNativeBudgetCalls++;
   double freeze=structural.EvidenceMinimum?.45:structural.Freeze;
-  if(unifiedHeadroom&&!cp17bBudget){
+  if(!structural.GrowthOnly&&unifiedHeadroom&&!cp17bBudget){
     double requested=desired;
     desired=UnifiedHeadroom.LimitUnits(v.Account.Equity,authority.RiskState.Peak,
         v.Account.OpenRisk+v.Account.ReservedRisk,costUnit,riskUnit,step,desired,adaptiveUnifiedHeadroom);
@@ -267,7 +267,7 @@ def apply(tree):
         structuralCap,structuralMargin);
     if(desiredVolume<s.VolumeInUnitsMin)return Deny("STRUCTURAL_MINIMUM_OR_BUDGET");
    }
-   else if(seed&&unifiedHeadroom&&!minimumRecovery){
+   else if(seed&&!structural.GrowthOnly&&unifiedHeadroom&&!minimumRecovery){
     var mark=View(now,a,positions,symbols,pending,feeFactor).Account;
     desiredVolume=UnifiedHeadroom.LimitUnits(mark.Equity,authority.RiskState.Peak,
         mark.OpenRisk+mark.ReservedRisk,costUnit,(double)riskUnit,s.VolumeInUnitsStep,volume,adaptiveUnifiedHeadroom);
@@ -335,6 +335,7 @@ def apply(tree):
         ("bool protectFreezeHeadroom=false){", "bool protectFreezeHeadroom=false,double freezeDrawdown=.45){"),
         ("state.Drawdown>=.45||", "state.Drawdown>=freezeDrawdown||"),
         ("if(dd>=.45)return 0;", "if(dd>=freezeDrawdown)return 0;"),
+        ("double scale=Scale(dd);", "double scale=Environment.GetEnvironmentVariable(\"RESEARCH_CP88_GROWTH_ONLY\")==\"1\"?1:Scale(dd);"),
     ])
     rewrite(native / "CP51Allocator.cs", [
         ("    public double Cap(", """    internal bool HasPersistentLoss(string symbol, DateTime at)
