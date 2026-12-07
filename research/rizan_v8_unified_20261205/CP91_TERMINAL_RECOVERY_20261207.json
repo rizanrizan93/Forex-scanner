@@ -1,0 +1,84 @@
+{
+  "status": "CP91_TERMINAL_NATIVE_PAIRED_COST_REJECTED",
+  "date": "2026-12-07",
+  "source_commit": "c14f0672f7781c5ac2bf8cec2eebefdf61def468",
+  "runtime_artifact": 16046339744,
+  "self_contained_host_artifact": 15477320101,
+  "source_artifact": 16058176492,
+  "inputs": {
+    "XAUUSD": {
+      "rows": 5271503,
+      "sha256": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7"
+    },
+    "EURUSD": {
+      "rows": 5534545,
+      "sha256": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5"
+    },
+    "BTCUSD": {
+      "rows": 4137300,
+      "sha256": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    }
+  },
+  "runtime_dll_sha256": "dd4368b046eed72e5f4e6362950a47e99245a692b5ba2ee12510e9c9af716377",
+  "source15_original_sha256": [
+    "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+    "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+  ],
+  "raw_policy_sha256": [
+    "51df03aa32835d7c4318a4e4cf661c3a90312455ed6ac97c3cca85763fc130fd",
+    "989226fdaf32eb1be84673dd2c8593c29122ceffbf0af56d152cb8f3525a7725"
+  ],
+  "cutoff": "2026-11-13T03:00:00Z",
+  "initial_balance": 100,
+  "results": [
+    {
+      "arm": "CP90 neutral raw control B1",
+      "ending": 77.41361214121228,
+      "dd": 35.6275936593395,
+      "margin": 25.21266117423163,
+      "pf": 0.8542586415189891,
+      "baskets": 188,
+      "mc_equity_p95": 60.44152919394299,
+      "mc_daily_p95": 57.40116666241229,
+      "raw_receipt_sha256": "839b7d64c4938f61531b218436d80026b2591e37cc3e7cf3daa289a72c1b9c8c"
+    },
+    {
+      "arm": "CP91 evidence raw B1",
+      "ending": 77.16111214121274,
+      "dd": 35.837557154794766,
+      "margin": 25.21266117423163,
+      "pf": 0.852869073594818,
+      "baskets": 190,
+      "mc_equity_p95": 60.147865263208836,
+      "mc_daily_p95": 57.40904152669562,
+      "raw_receipt_sha256": "17f841d6d432ea19021382873b3af3aca5812fb2fffb6952cc758a1aa49e0870",
+      "below_broker_minimum": 3399,
+      "expansion_fills": 0
+    },
+    {
+      "arm": "CP91 evidence raw B2",
+      "ending": 79.98729854596846,
+      "dd": 33.56398717085729,
+      "margin": 14.090638449169495,
+      "pf": 0.7449106787427101,
+      "baskets": 69,
+      "mc_equity_p95": 50.67210020254167,
+      "mc_daily_p95": 47.89907251033789,
+      "raw_receipt_sha256": "cc3d40dd5c66517e4c336a2f473a1fa3a6f1a996d3ff6eccde3852a39f346fbb",
+      "below_broker_minimum": 2932,
+      "expansion_fills": 0
+    }
+  ],
+  "audit": "All three terminal runs exit 0, no additional deposits, zero open positions, ledger reconciliation residual <1e-9. MC both methods computed. One initial timeout and one parallel OOM, reruns completed.",
+  "conclusion": "Reject CP91 as growth engine. Minimum-lot affordability and risk admission dominate; quota expansion produced no fills. Prior family selection retrospective; no prospective certification. M1 modeled intraminute path; not real ticks. CP90 B2 and fills-only matrix not executed.",
+  "resume": {
+    "name": "RIZAN_CP91_VERIFIED_REPLAY_RESUME_20261207.tar.zst",
+    "sha256": "f65f6a18cfe50da3470b3b72afffefac42b4c507beb04b2f01b8221ae2c8e326",
+    "location": "User-delivered private chat archive; not uploaded to GitHub"
+  },
+  "evidence": {
+    "name": "RIZAN_CP91_NATIVE_EVIDENCE_20261207.zip",
+    "sha256": "01ec24c39208f053e5aca6eeb564b873c21f3370f70819949a28bfaf56671f83"
+  },
+  "live_changes": false
+}
