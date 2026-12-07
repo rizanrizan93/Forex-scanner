@@ -34,7 +34,8 @@
       "minimum_equity": 92.50019997808863,
       "basket_count": 3287,
       "basket_per_month": 18.363128491620113,
-      "raw_order_count": 3287,
+      "order_requests": 3287,
+      "settled_orders": 3287,
       "max_open_positions": 1,
       "ending_balance_2018": 2901.6329999820045,
       "graduation_balance": 0,
@@ -57,6 +58,8 @@
         "2026": 117.44369997799936
       },
       "ledger_residual_usd": 1.9241497284383513e-11,
+      "native_errors": [],
+      "modeled_known_margin_rejections": null,
       "sampled_equity_monte_carlo": {
         "12": {
           "paths": 4000,
@@ -84,7 +87,105 @@
         }
       },
       "mc_max_block_p95_pct": 99.68115664404333
+    },
+    {
+      "run": {
+        "mode": "growth",
+        "cost": 1,
+        "path": "B",
+        "inputs": {
+          "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+          "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+          "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+        },
+        "seed": {
+          "profiles.json": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+          "seed/base8962_symbol0.bin": "44a46b8f7602a88ddad061d27f3e3fae6a6de5a0707e4cd841871b20500b6097",
+          "seed/base8962_symbol1.bin": "d2509096badce916ad40d6d0a6d491e10a2e97e859934a219e2d46fa9f8c3343",
+          "seed/gate_D1_756.txt": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+        },
+        "nominal_growth_risk_multiplier": 1,
+        "runtime_sha256": "db5213df6fa12ecffcfce9732795bb56ec2a472946c6c4490b65c4295a631b15",
+        "profile_sha256": "b71f53ae485a109857fbf8c7367e4fffadce2b61b73f49e23cf90d82b9dd7a34",
+        "core_signal_caches": {
+          "fresh_xau_tape.json": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+          "fresh_eur_tape.json": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7"
+        },
+        "expected_cutoff_utc": "2026-11-13T03:00:00Z"
+      },
+      "status": "NATIVE_QUARANTINED",
+      "receipt_sha256": "713b0ca5152c57602b8dbb5033fac7d2190f8407df63538cfc172f828af7ade5",
+      "ending_balance": 423575.6857735869,
+      "floating_dd_pct": 82.93803012722806,
+      "highest_margin_pct": 104.27981088584815,
+      "minimum_equity": 94.55449999999938,
+      "basket_count": 1732,
+      "basket_per_month": 9.675977653631286,
+      "order_requests": 3506,
+      "settled_orders": 3505,
+      "max_open_positions": 113,
+      "ending_balance_2018": 155096.7099998985,
+      "graduation_balance": 158623.86564987688,
+      "graduated_utc": "2019-06-20T07:15:00Z",
+      "annual_ending_balance": {
+        "2012": 652.8789999999261,
+        "2013": 3482.343499999465,
+        "2014": 14866.069499997633,
+        "2015": 69340.58849999095,
+        "2016": 147660.15899995563,
+        "2017": 185206.73399993675,
+        "2018": 155096.7099998985,
+        "2019": 928514.4433244802,
+        "2020": 423575.6857735869,
+        "2021": 423575.6857735869,
+        "2022": 423575.6857735869,
+        "2023": 423575.6857735869,
+        "2024": 423575.6857735869,
+        "2025": 423575.6857735869,
+        "2026": 423575.6857735869
+      },
+      "ledger_residual_usd": -3.958120942115784e-09,
+      "native_errors": [
+        {
+          "At": "2020-01-30T08:03:55Z",
+          "Symbol": "EURUSD",
+          "Reason": "BATCH_ORDER_RESULT_UNCERTAIN_OR_REJECTED:BROKER_MARGIN"
+        },
+        {
+          "At": "2020-01-30T08:34:37Z",
+          "Symbol": "EURUSD",
+          "Reason": "ORPHAN_PENDING_ATTEMPT"
+        }
+      ],
+      "modeled_known_margin_rejections": null,
+      "sampled_equity_monte_carlo": {
+        "12": {
+          "paths": 4000,
+          "p95": 79.88528205364157,
+          "p99": 86.7065114808124,
+          "breach60": 2345
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 80.32135193603503,
+          "p99": 87.76089385572237,
+          "breach60": 2449
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 80.42165495657618,
+          "p99": 87.48039750173899,
+          "breach60": 2475
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 81.68585599264698,
+          "p99": 87.95008564134689,
+          "breach60": 2658
+        }
+      },
+      "mc_max_block_p95_pct": 81.68585599264698
     }
   ],
-  "status": "FULL_B1_TERMINAL_OTHER_ARMS_PENDING"
+  "status": "DIAGNOSTIC_TERMINALS_WITH_RETRY_IN_PROGRESS"
 }

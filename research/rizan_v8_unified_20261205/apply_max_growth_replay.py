@@ -18,6 +18,8 @@ internal static class MaxGrowthReplay
     static readonly string? Mode = Environment.GetEnvironmentVariable("RESEARCH_CP87_MAX_GROWTH");
     internal static bool Growth => Mode is "growth" or "full" or "expand";
     internal static bool Seed => Mode is "full" or "expand";
+    internal static int KnownMarginRejections { get; private set; }
+    internal static void Reset() => KnownMarginRejections = 0;
     internal static void Validate()
     {
         if (Mode != null && !Growth)
@@ -27,6 +29,17 @@ internal static class MaxGrowthReplay
     internal const bool Growth = false;
     internal const bool Seed = false;
 #endif
+    internal static bool RejectsOnKnownMargin(bool success, bool hasPosition, string error)
+    {
+#if REPLAY
+        if (Growth && !success && !hasPosition && error == "BROKER_MARGIN")
+        {
+            KnownMarginRejections++;
+            return true;
+        }
+#endif
+        return false;
+    }
 }
 ''')
     rewrite(native / "Replay.cs", [
@@ -36,9 +49,10 @@ internal static class MaxGrowthReplay
         ('profile.BtcBatchMargin>.1', 'profile.BtcBatchMargin>(MaxGrowthReplay.Growth?1:.1)'),
         ('profile.XauRisk>1.65', '!MaxGrowthReplay.Growth&&profile.XauRisk>1.65'),
         ('profile.EurRisk>.8', '!MaxGrowthReplay.Growth&&profile.EurRisk>.8'),
+        ('ReplaySizing.Reset();var scenario=', 'ReplaySizing.Reset();MaxGrowthReplay.Reset();var scenario='),
         ('ResearchAdmissionAudit=host.ResearchAdmissionAudit(),',
          'ResearchAdmissionAudit=host.ResearchAdmissionAudit(),MaxGrowthDiagnostic=MaxGrowthReplay.Growth,'
-         'MaxGrowthSeedDiagnostic=MaxGrowthReplay.Seed,'),
+         'MaxGrowthSeedDiagnostic=MaxGrowthReplay.Seed,MaxGrowthMarginRejects=MaxGrowthReplay.KnownMarginRejections,'),
     ])
     rewrite(source / "PortfolioHost.cs", [
         ('        double peak=PortfolioGuardPeak;', '        if(MaxGrowthReplay.Growth)return double.PositiveInfinity;\n        double peak=PortfolioGuardPeak;'),
@@ -63,6 +77,14 @@ internal static class MaxGrowthReplay
             ('if(c.Symbol=="XAUUSD") count=', 'if(!MaxGrowthReplay.Growth&&c.Symbol=="XAUUSD") count='),
             ('double degear=c.Symbol=="EURUSD"', 'double degear=!MaxGrowthReplay.Growth&&c.Symbol=="EURUSD"'),
         ])
+        rewrite(source / name / "RizanRobot.cs", [
+            ('        if(!trade.IsSuccessful||trade.Position==null){Quarantine("BATCH_ORDER_RESULT_UNCERTAIN_OR_REJECTED:"+trade.Error);return;}',
+             '''        if(MaxGrowthReplay.RejectsOnKnownMargin(trade.IsSuccessful,trade.Position!=null,trade.Error))
+        {
+            ClearPending();CancelQueue();_status="MODELED_MARGIN_REJECTED_NO_FILL";Changed();Persist();return;
+        }
+        if(!trade.IsSuccessful||trade.Position==null){Quarantine("BATCH_ORDER_RESULT_UNCERTAIN_OR_REJECTED:"+trade.Error);return;}'''),
+        ])
     rewrite(source / "eur/EurBatchExecution.cs", [
         ('double degear=peak>0', 'double degear=!MaxGrowthReplay.Growth&&peak>0'),
     ])
@@ -71,6 +93,14 @@ internal static class MaxGrowthReplay
         ('BatchMarginFraction>.5', 'BatchMarginFraction>(MaxGrowthReplay.Growth?1:.5)'),
         ('EntryFamilies.IsAdded(state.EntryOrigin)?Math.Min(RP.C.BtcBatchMargin,.025):RP.C.BtcBatchMargin',
          'EntryFamilies.IsAdded(state.EntryOrigin)&&!MaxGrowthReplay.Growth?Math.Min(RP.C.BtcBatchMargin,.025):RP.C.BtcBatchMargin'),
+        ('        if(!result.IsSuccessful||result.Position==null){state.Fault=true;throw new Exception("BTC_ORDER_NOT_CONFIRMED");}',
+         '''        if(MaxGrowthReplay.RejectsOnKnownMargin(result.IsSuccessful,result.Position!=null,result.Error))
+        {state.Sending=false;state.BatchActive=false;Save();return true;}
+        if(!result.IsSuccessful||result.Position==null){state.Fault=true;throw new Exception("BTC_ORDER_NOT_CONFIRMED");}'''),
+        ('        if(!result.IsSuccessful||result.Position==null){state.Fault=true;Save();throw new InvalidOperationException("BTC_BATCH_ORDER_UNCONFIRMED");}',
+         '''        if(MaxGrowthReplay.RejectsOnKnownMargin(result.IsSuccessful,result.Position!=null,result.Error))
+        {state.Sending=false;CancelResearchQueue();return;}
+        if(!result.IsSuccessful||result.Position==null){state.Fault=true;Save();throw new InvalidOperationException("BTC_BATCH_ORDER_UNCONFIRMED");}'''),
     ])
     families = source / "EntryFamilies.cs"
     for value, count in ((".25", 3), (".5", 1)):
