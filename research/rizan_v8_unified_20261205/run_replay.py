@@ -243,6 +243,9 @@ def run(args):
     if args.cp85_minimum_headroom:
         env["RESEARCH_CP80_SEED_POLICY"] = "veto"
         env["RESEARCH_CP85_MINIMUM_HEADROOM"] = args.cp85_minimum_headroom
+    if args.cp86_defensive_eur:
+        env["RESEARCH_CP80_SEED_POLICY"] = "veto"
+        env["RESEARCH_CP86_DEFENSIVE_EUR"] = "1"
     if args.wider_spread:
         env["RESEARCH_V8_SPREAD_X2"] = "1"
     if args.path_seed is not None:
@@ -276,6 +279,8 @@ def run(args):
         recorded_arm = "v9-source15-directional-veto"
     if args.cp85_minimum_headroom:
         recorded_arm = f"v9-recovery-headroom-{args.cp85_minimum_headroom}"
+    if args.cp86_defensive_eur:
+        recorded_arm = "v9-defensive-eur-headroom"
     if args.arm == "legacy" and cp17b:
         recorded_arm = "legacy-cp17b-adaptive"
     (args.output / "run.json").write_text(json.dumps({
@@ -354,6 +359,8 @@ if __name__ == "__main__":
                                  help="Restore CP80-vetoed SOURCE15 directions with mature paired evidence")
     xau_experiments.add_argument("--cp85-minimum-headroom", choices=("floor", "reserve"),
                                  help="Evidence-qualified minimum-order recovery during defensive drawdown")
+    xau_experiments.add_argument("--cp86-defensive-eur", action="store_true",
+                                 help="Preserve defensive headroom on EUR losses across both cost assumptions")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if (args.xau_child_scaling or args.xau_protected_add) and args.arm != "v9-xau-displacement-full":
@@ -376,7 +383,7 @@ if __name__ == "__main__":
             or args.cp79_xau_direction or args.cp80_seed_policy or args.cp80_loss_budget
             or args.cp81_xau_opportunity or args.cp82_vintage_reroute
             or args.cp83_daily_quota or args.cp84_directional_veto
-            or args.cp85_minimum_headroom) and args.arm != "v9-cp17b-donor":
+            or args.cp85_minimum_headroom or args.cp86_defensive_eur) and args.arm != "v9-cp17b-donor":
         parser.error("CP17B modifiers require the CP56 donor control")
     if (args.arm == "v9-10512-causal") != bool(args.archived_geometry):
         parser.error("--archived-geometry belongs to the preregistered V9 geometry arm")

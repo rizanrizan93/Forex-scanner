@@ -191,6 +191,7 @@ static class UnifiedReplaySelfTest
         }
         Check(cp80Loss.Cp80SelectRisk(cp80Risks, 3, 1) == 3 &&
             !cp80Loss.PersistentNegative(.04), "CP80 sparse fallback");
+        Check(!cp80Loss.BothNegativeMeans(.04), "CP86 sparse evidence does not withhold headroom");
         cp80Wins.Add(.8, .6);
         cp80Loss.Add(-.8, -1);
         cp80Mixed.Add(.8, -.2);
@@ -198,6 +199,8 @@ static class UnifiedReplaySelfTest
         Check(cp80Loss.Cp80SelectRisk(cp80Risks, 3, 1) == 0, "CP80 reduce loss exposure");
         Check(cp80Loss.PersistentNegative(.04), "CP80 paired veto");
         Check(!cp80Mixed.PersistentNegative(.04), "CP80 mixed costs do not trigger veto");
+        Check(cp80Loss.BothNegativeMeans(.04) && !cp80Mixed.BothNegativeMeans(.04) &&
+            !cp80Wins.BothNegativeMeans(.04), "CP86 both matured cost means must be negative");
         Check(cp80Wins.Cp80SelectRisk(cp80Risks, 0, 1) == 0, "CP80 no upward risk");
         for (int i = 0; i < 32; i++)
             cp80Loss.Add(.8, .6);

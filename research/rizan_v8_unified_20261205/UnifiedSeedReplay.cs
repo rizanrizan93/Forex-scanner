@@ -36,6 +36,9 @@ sealed class PairedGrowthEvidence
     public bool PersistentNegative(double risk) => Count == 32 &&
         CostScore(risk, false, 1.645) < 0 && CostScore(risk, true, 1.645) < 0;
 
+    public bool BothNegativeMeans(double risk) => Count == 32 &&
+        CostScore(risk, false, 0) < 0 && CostScore(risk, true, 0) < 0;
+
     // CP80: shared production-path research helper; no upward sizing and no sparse-evidence change.
     public int Cp80SelectRisk(System.Collections.Generic.IReadOnlyList<double> risks, int original, double scale)
     {
@@ -140,6 +143,7 @@ sealed partial class SeedController
     readonly string? cp83DailyQuota = Environment.GetEnvironmentVariable("RESEARCH_CP83_DAILY_QUOTA");
     readonly bool cp84DirectionalVeto = Environment.GetEnvironmentVariable("RESEARCH_CP84_DIRECTIONAL_VETO") == "1";
     readonly string? cp85MinimumHeadroom = Environment.GetEnvironmentVariable("RESEARCH_CP85_MINIMUM_HEADROOM");
+    readonly bool cp86DefensiveEur = Environment.GetEnvironmentVariable("RESEARCH_CP86_DEFENSIVE_EUR") == "1";
     readonly Dictionary<int, Queue<(DateTime Closed, double NetR)>> cp80Settled = new();
     int maximumPositions, switches;
     DateTime donorDailyDate;
@@ -330,6 +334,9 @@ sealed partial class SeedController
             (unifiedArm != UnifiedArm.V9Cp17bDonor || cp80SeedPolicy != "veto" ||
              cp85MinimumHeadroom is not ("floor" or "reserve")))
             throw new InvalidOperationException("CP85_MINIMUM_HEADROOM_SCOPE");
+        if (cp86DefensiveEur && (unifiedArm != UnifiedArm.V9Cp17bDonor || cp80SeedPolicy != "veto" ||
+            cp85MinimumHeadroom != null || cp84DirectionalVeto || cp83DailyQuota != null))
+            throw new InvalidOperationException("CP86_DEFENSIVE_EUR_SCOPE");
         if (!UnifiedEnabled)
             return;
         if (c == null || !c.SeedOnly || c.HandoffGate != "off" ||
@@ -705,6 +712,13 @@ sealed partial class SeedController
             }
             if (halted)
                 continue;
+            if (cp86DefensiveEur && symbol == 0 && host.Account.Equity <= .70 * peak &&
+                evidence.TryGetValue(intent.Module, out var eurEdge) &&
+                eurEdge.BothNegativeMeans(Risks[intent.RiskIndex] * scale))
+            {
+                Bump($"Cp86DefensiveEurRejected:{decision.Year}");
+                continue;
+            }
             bool r8Limited = intent.Module.Family == 17 &&
                 unifiedArm is UnifiedArm.R8CausalSweep or UnifiedArm.R8QualifiedRank;
             bool smc250Limited = Smc250Donor && intent.Module.Family == 18;

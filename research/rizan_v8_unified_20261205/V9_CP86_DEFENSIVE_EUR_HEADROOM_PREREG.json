@@ -1,0 +1,8 @@
+{
+  "checkpoint": "V9_CP86_DEFENSIVE_EUR_HEADROOM",
+  "control": "CP80 SOURCE15 veto, original 45% admission freeze",
+  "hypothesis": "Preserving risk capacity before the 45% admission freeze can be more effective than reopening minimum lots near the boundary. EUR SOURCE15 had negative settled net P&L from 2019 in both control paths.",
+  "intervention": "At the original 30% defensive drawdown threshold, decline a new EUR SOURCE15 request only when the last 32 matured family shadows have negative mean log growth at both 1x and 2x, calculated at the current intended risk. Pass sparse and mixed-sign evidence through the existing policy. Update shadow outcomes even when a real request is declined. Restore ordinary eligibility when the drawdown or paired evidence recovers.",
+  "fixed": "Retain the original drawdown floor, all hard authorities, CP80 veto, XAU and BTC admission and sizing, daily attempt accounting, order geometry and exits. Dates in attribution are reporting only.",
+  "evaluation": "Compare two native cost replays against exact same-runtime controls and reconcile wallets, changed fills, chronology, both Monte Carlo methods and activity. Require all original risk gates and improved terminal balance at both costs before further validation."
+}
