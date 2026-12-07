@@ -1668,6 +1668,50 @@
       "raw_receipt_sha256": "e43e9c2f5090a737e9cc12164b603ae11f3a190758fed89f33743abd10cdbf08",
       "runtime_sha256": "74795a3d36e272d3c62c631f5ac6741005264a9a6f6b7d7e07f0fa30c693720a",
       "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-source15-quota-fills",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-source15-quota-fills_B1.json",
+      "end_usd": 60748.14655180995,
+      "wider_spread": false,
+      "raw_receipt_sha256": "a91a075105c564dbea3f130903915b443f1065f956217d27586e981983e043bf",
+      "runtime_sha256": "f6dd150db7383be25de29b65a31555a80239cdc66dbae50262e85a75e1333a3f",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-source15-quota-off",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-source15-quota-off_B1.json",
+      "end_usd": 60748.14655180995,
+      "wider_spread": false,
+      "raw_receipt_sha256": "a91a075105c564dbea3f130903915b443f1065f956217d27586e981983e043bf",
+      "runtime_sha256": "f6dd150db7383be25de29b65a31555a80239cdc66dbae50262e85a75e1333a3f",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-source15-quota-fills",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-source15-quota-fills_B2.json",
+      "end_usd": 16100.070145117688,
+      "wider_spread": false,
+      "raw_receipt_sha256": "2bb9d55e9b8bb6e5e4d44c659b9a86c049b916d8e3087c966363de50c2598f9b",
+      "runtime_sha256": "f6dd150db7383be25de29b65a31555a80239cdc66dbae50262e85a75e1333a3f",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-source15-quota-off",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-source15-quota-off_B2.json",
+      "end_usd": 16100.070145117688,
+      "wider_spread": false,
+      "raw_receipt_sha256": "2bb9d55e9b8bb6e5e4d44c659b9a86c049b916d8e3087c966363de50c2598f9b",
+      "runtime_sha256": "f6dd150db7383be25de29b65a31555a80239cdc66dbae50262e85a75e1333a3f",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
     }
   ],
   "failed_attempts": [
@@ -1715,9 +1759,9 @@
     }
   ],
   "current_batch": {
-    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
-    "prereg": "V9_CP75_XAU_PROTECTED_ADDON_PREREG.json",
-    "terminal": "V9_CP75_XAU_PROTECTED_ADDON_TERMINAL.json"
+    "prereg": "V9_CP83_SOURCE15_DAILY_QUOTA_PREREG.json",
+    "terminal": "V9_CP83_SOURCE15_DAILY_QUOTA_TERMINAL.json",
+    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
   },
   "proxy_screens": [
     {

@@ -552,5 +552,10 @@
     "prereg": "V9_CP82_XAU_VINTAGE_REROUTE_PREREG.json",
     "terminal": "V9_CP82_XAU_VINTAGE_REROUTE_TERMINAL.json",
     "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
+  },
+  "cp83_source15_daily_quota": {
+    "prereg": "V9_CP83_SOURCE15_DAILY_QUOTA_PREREG.json",
+    "terminal": "V9_CP83_SOURCE15_DAILY_QUOTA_TERMINAL.json",
+    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
   }
 }

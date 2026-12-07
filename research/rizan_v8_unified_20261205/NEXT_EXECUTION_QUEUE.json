@@ -183,6 +183,12 @@
       "candidate": "Compare matured paired XAU and BTC marginal growth per unit of shared risk",
       "status": "READY_FOR_PREREGISTRATION",
       "dependency": "CP81 minimum opens additive XAU baskets with positive cohort P&L in both costs, yet both total wallets regress as other fills change. ProposeUnifiedBtcBasket still assigns zero ranking score. Test comparable BTC and XAU causal scores without changing signals or risk caps. Preserve CP80 veto control."
+    },
+    {
+      "order": 31,
+      "candidate": "Two daily quota variants produced identical wallets. The normal-cost wallet regressed and 2x cost was unchanged.",
+      "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP83_SOURCE15_DAILY_QUOTA_TERMINAL.json"
     }
   ],
   "avoid_repeating": [
