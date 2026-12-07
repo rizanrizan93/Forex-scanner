@@ -19,7 +19,7 @@ for k in ('base40057_symbol0.bin','base40057_symbol1.bin'):assert sha(C/'seed'/k
 rt=P/('runtime' if a.arm=='seed-gate-only' else 'runtime_v4')
 env={k:v for k,v in os.environ.items() if not k.startswith('RESEARCH_') and k!='BTC_SIGNAL_CACHE'};env.update({k:v for k,v in base['control_variables'].items() if not k.startswith(('RESEARCH_V5','RESEARCH_CP51','RESEARCH_CP52'))})
 if a.arm=='seed-gate-only':env.update(RESEARCH_V5_FILL_GATE='1',RESEARCH_V5_SEED_SIZING='1',RESEARCH_V5_SEED_CAP='0.06')
-env.update(BTC_INPUT=str(D/'BTCUSD_M1.csv'),RESEARCH_CONFIGS=str(out/'profile.json'),SEED_DATA=str(out/'seed'),MACRO_DATA=str(out/'macro_off.json'),RESEARCH_COST=str(a.cost),DOTNET_GCHeapHardLimit='0x90000000',DOTNET_gcServer='0',DOTNET_PROCESSOR_COUNT='2')
+env.update(BTC_INPUT=str(D/'BTCUSD_M1.csv'),RESEARCH_CONFIGS=str(out/'profile.json'),SEED_DATA=str(out/'seed'),MACRO_DATA=str(out/'macro_off.json'),RESEARCH_COST=str(a.cost),DOTNET_GCHeapHardLimit='0xA0000000' if a.year==2026 else '0x90000000',DOTNET_gcServer='0',DOTNET_PROCESSOR_COUNT='2')
 (out/'run.json').write_text(json.dumps(dict(arm=a.arm,cost=a.cost,endyear=a.year,inputs=base['inputs'],runtime_sha256=sha(rt/'NovemberReplay.dll'),profile_sha256=sha(out/'profile.json'),classification='native offline diagnostic; full inputs, end-year truncation only; historical family pool; no production qualification',control_variables={k:v for k,v in env.items() if k.startswith('RESEARCH_')}),indent=2)+'\n')
 cmd=[str(rt/'NovemberReplay'),str(D/'xau_2012_2026.csv'),str(D/'eur_2012_2026.csv'),str(out/'receipt.json'),'research','2012',str(a.year)]
 with (out/'native.log').open('w') as f:r=subprocess.run(cmd,env=env,cwd=out,stdout=f,stderr=subprocess.STDOUT)
