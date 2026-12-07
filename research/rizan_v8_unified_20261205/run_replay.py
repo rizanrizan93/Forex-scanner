@@ -231,6 +231,9 @@ def run(args):
     if args.cp81_xau_opportunity:
         env["RESEARCH_CP80_SEED_POLICY"] = "veto"
         env["RESEARCH_CP81_XAU_OPPORTUNITY"] = args.cp81_xau_opportunity
+    if args.cp82_vintage_reroute:
+        env["RESEARCH_CP80_SEED_POLICY"] = "veto"
+        env["RESEARCH_CP82_VINTAGE_REROUTE"] = "1"
     if args.wider_spread:
         env["RESEARCH_V8_SPREAD_X2"] = "1"
     if args.path_seed is not None:
@@ -256,6 +259,8 @@ def run(args):
         recorded_arm = f"v9-early-loss-budget-{args.cp80_loss_budget}"
     if args.cp81_xau_opportunity:
         recorded_arm = f"v9-xau-opportunity-{args.cp81_xau_opportunity}"
+    if args.cp82_vintage_reroute:
+        recorded_arm = "v9-xau-opportunity-vintage"
     if args.arm == "legacy" and cp17b:
         recorded_arm = "legacy-cp17b-adaptive"
     (args.output / "run.json").write_text(json.dumps({
@@ -326,6 +331,8 @@ if __name__ == "__main__":
                                  help="Preregistered early drawdown loss-budget ablation")
     xau_experiments.add_argument("--cp81-xau-opportunity", choices=("route", "route-minimum"),
                                  help="Evidence-qualified XAU reroute on the CP80 veto control")
+    xau_experiments.add_argument("--cp82-vintage-reroute", action="store_true",
+                                 help="Retain a rejected incumbent XAU intent with contemporaneous yield evidence")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if (args.xau_child_scaling or args.xau_protected_add) and args.arm != "v9-xau-displacement-full":
@@ -334,7 +341,7 @@ if __name__ == "__main__":
         parser.error("--r8-tape is required only for the R8 arms")
     if (args.arm == "v9-smc250") != bool(args.smc250_tape):
         parser.error("--smc250-tape is required only by v9-smc250")
-    if (args.arm in XAU_VINTAGE_ARMS) != bool(args.xau_vintage_context):
+    if (args.arm in XAU_VINTAGE_ARMS or args.cp82_vintage_reroute) != bool(args.xau_vintage_context):
         parser.error("--xau-vintage-context is required only by the vintage arms")
     if args.wider_spread and (args.cost != 2 or args.arm == "legacy"):
         parser.error("Wider modeled spread is registered for the unified cost-2 scenario")
@@ -346,7 +353,7 @@ if __name__ == "__main__":
         parser.error("The legacy CP17B attribution control requires canonical path B")
     if (args.cp17b_native_budget or args.cp17b_xau_paired_loss or args.cp78_xau_trace
             or args.cp79_xau_direction or args.cp80_seed_policy or args.cp80_loss_budget
-            or args.cp81_xau_opportunity) and args.arm != "v9-cp17b-donor":
+            or args.cp81_xau_opportunity or args.cp82_vintage_reroute) and args.arm != "v9-cp17b-donor":
         parser.error("CP17B modifiers require the CP56 donor control")
     if (args.arm == "v9-10512-causal") != bool(args.archived_geometry):
         parser.error("--archived-geometry belongs to the preregistered V9 geometry arm")

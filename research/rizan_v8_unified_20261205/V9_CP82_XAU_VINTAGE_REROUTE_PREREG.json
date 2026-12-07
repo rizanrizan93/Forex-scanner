@@ -1,0 +1,7 @@
+{
+  "checkpoint": "V9_CP82_XAU_VINTAGE_REROUTE",
+  "hypothesis": "Recover productive incumbent XAU entries using the original nominal or real-yield direction input only where the unified regime controller would refuse an entry.",
+  "motivation": "CP81 route-only reopened zero intents under the fixed paired lower-confidence threshold. CP68 used vintage data as a replacement admission filter on a different wallet. Here CP80's original accepted intake is retained and only declined incumbent signals can use the verified fallback.",
+  "intervention": "Use the hashed CP68 vintage context aligned to the pinned native XAU signal tape. For a declined incumbent only, accept supportive yield direction strictly available at the decision, unless mature same-family evidence is negative in both costs. Commit with the attested vintage timestamp and move. Retain original risk caps, headroom, nested execution gates, sizing, exits and SOURCE15 veto. No capacity rescue or calendar gate in this arm.",
+  "evaluation": "Run native calibrations with two cost scenarios and CP80 veto control. Quantify newly proposed, filled, winning and late XAU baskets and their realized P&L. Reconcile one wallet and compare total growth, both Monte Carlo methods, margin, drawdown and frequency. Full point-in-time announcement schedules and independent prospective validation remain outstanding."
+}
