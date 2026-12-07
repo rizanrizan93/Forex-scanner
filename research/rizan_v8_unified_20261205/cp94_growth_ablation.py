@@ -5,12 +5,17 @@ Not prospective certification.
 import argparse,hashlib,json,os,shutil,subprocess,sys
 from pathlib import Path
 P=Path(__file__).resolve().parent; C=P/'cp92_cp17b_control_B1'; D=P/'november_research/data/corrected'
-p=argparse.ArgumentParser();p.add_argument('arm',choices=['seed-gate-only','handoff5000','handoff10000','handoff25000','handoff50000','earlyrisk10k','v4-control']);p.add_argument('--year',type=int,choices=[2018,2026],default=2018);p.add_argument('--cost',type=int,choices=[1,2],default=1);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('arm',choices=['seed-gate-only','handoff5000','handoff10000','handoff25000','handoff50000','shadowgate','earlyrisk10k','v4-control']);p.add_argument('--year',type=int,choices=[2018,2026],default=2018);p.add_argument('--cost',type=int,choices=[1,2],default=1);a=p.parse_args()
 base=json.loads((C/'run.json').read_text());out=P/f'cp94_{a.arm}_{a.year}_B{a.cost}';out.mkdir();shutil.copytree(C/'seed',out/'seed');profile=json.loads((C/'profile.json').read_text());profile[0]['EndYear']=a.year
 if a.arm.startswith('handoff'):profile[0]['Seed']['HandoffEquity']=int(a.arm[7:])
 if a.arm=='earlyrisk10k':
  profile[0]['Seed']['HandoffEquity']=10000
  profile[0].update(EarlyRiskMask=3,EarlyRiskLook=8,EarlyRiskThreshold=.5,EarlyRiskFactor=.5,EarlyRiskLimit=50000)
+if a.arm=='shadowgate':
+ gate=P/'cp95_shadow_gate'; manifest=json.loads((gate/'manifest.json').read_text()); gf=gate/'gate_D1_756.txt'
+ with gf.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==manifest['gate_sha256']
+ assert all(x['prefix_equal'] and x['future_equity_20x_equal_before_cut'] for x in manifest['prefix_tests'].values())
+ profile[0]['Seed']['HandoffGate']='D1_756'; shutil.copy2(gf,out/'seed'/gf.name)
 (out/'profile.json').write_text(json.dumps(profile,indent=2)+'\n');(out/'macro_off.json').write_text('[]\n')
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
