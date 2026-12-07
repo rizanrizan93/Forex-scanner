@@ -134,6 +134,7 @@ sealed partial class SeedController
     readonly Dictionary<int, (DateTime Date, int Count)> daily = new();
     readonly Dictionary<string, int> unifiedCounters = new();
     readonly string? cp80Risk = Environment.GetEnvironmentVariable("RESEARCH_CP80_LOSS_BUDGET");
+    readonly string? cp83DailyQuota = Environment.GetEnvironmentVariable("RESEARCH_CP83_DAILY_QUOTA");
     readonly Dictionary<int, Queue<(DateTime Closed, double NetR)>> cp80Settled = new();
     int maximumPositions, switches;
     DateTime donorDailyDate;
@@ -312,6 +313,10 @@ sealed partial class SeedController
 
     public void ValidateUnifiedScope()
     {
+        if (cp83DailyQuota != null &&
+            (unifiedArm != UnifiedArm.V9Cp17bDonor || cp80SeedPolicy != "veto" ||
+             cp83DailyQuota is not ("fills" or "off")))
+            throw new InvalidOperationException("CP83_DAILY_QUOTA_SCOPE");
         if (!UnifiedEnabled)
             return;
         if (c == null || !c.SeedOnly || c.HandoffGate != "off" ||
@@ -655,7 +660,8 @@ sealed partial class SeedController
             }
             var counted = daily.GetValueOrDefault(symbol);
             int used = counted.Date == at.Date ? counted.Count : 0;
-            if (used >= Days[c.Day])
+            bool quotaReached = used >= Days[c.Day];
+            if (quotaReached && cp83DailyQuota != "off")
             {
                 Bump("DailyContractLimit");
                 continue;
@@ -678,8 +684,15 @@ sealed partial class SeedController
                 donorDailyAttempts++;
                 Bump(donor + "Attempts");
             }
-            daily[symbol] = (at.Date, used + 1);
-            SubmitUnified(intent, scale);
+            if (cp83DailyQuota == null)
+                daily[symbol] = (at.Date, used + 1);
+            bool filled = SubmitUnified(intent, scale);
+            if (cp83DailyQuota != null && filled)
+            {
+                daily[symbol] = (at.Date, used + 1);
+                if (quotaReached)
+                    Bump($"Cp83FillBeyondDailyQuota:{symbol}");
+            }
         }
     }
 
@@ -700,7 +713,7 @@ sealed partial class SeedController
             .ThenBy(p => p.Geometry.Stop).ThenBy(p => p.Geometry.Target)
             .ThenBy(p => p.RiskIndex);
 
-    void SubmitUnified(UnifiedTradeIntent intent, double scale)
+    bool SubmitUnified(UnifiedTradeIntent intent, double scale)
     {
         int symbol = intent.Module.Symbol;
         var g = intent.Geometry;
@@ -712,7 +725,7 @@ sealed partial class SeedController
         if (host.Server.TimeInUtc >= g.Expires || !sym.MarketHours.IsOpened(host.Server.TimeInUtc))
         {
             Bump("ExpiredAtSubmission");
-            return;
+            return false;
         }
         var side = g.Side > 0 ? TradeType.Buy : TradeType.Sell;
         string label = FormattableString.Invariant(
@@ -739,7 +752,7 @@ sealed partial class SeedController
         {
             cooldown[symbol] = host.Server.TimeInUtc.AddMinutes(5);
             Bump("NativeAdmissionRejected");
-            return;
+            return false;
         }
 
         var position = result.Position;
@@ -778,6 +791,7 @@ sealed partial class SeedController
             }
         }
         ManageUnified(host.Server.TimeInUtc);
+        return true;
     }
 
     void ManageUnified(DateTime at)

@@ -1,0 +1,11 @@
+{
+  "checkpoint": "V9_CP83_SOURCE15_DAILY_QUOTA",
+  "control": "CP80 SOURCE15 paired-loss veto on the unified CP56 donor",
+  "hypothesis": "The SOURCE15 daily attempt quota can consume admission slots on failed submissions and block later qualifying signals on the same instrument. Correcting what the quota counts, or removing the daily quota, can preserve growth opportunities.",
+  "arms": {
+    "fills": "Count only submissions that actually open a SOURCE15 position toward the existing per-symbol daily quota. A position opened and subsequently closed by a protective check still counts as a fill.",
+    "off": "Remove the per-symbol daily quota for SOURCE15 on the same control. Record fills beyond the previous daily threshold of filled orders."
+  },
+  "fixed": "One continuous USD 100 wallet, canonical XAUUSD/EURUSD/BTCUSD replay at 1:200, normal and 2x cost, CP80 veto, signals, sizing, ranking, broker normalization, ownership, cooldown, stops, targets, and shared risk authority. Additional live behavior is out of scope.",
+  "evaluation": "Require disabled-mode financial parity. Compare terminal balances and annual balance paths, baskets, winning and losing incremental SOURCE15 trades, floating drawdown, max margin, and both Monte Carlo methods at each cost. Promote only if balances improve at both costs and the existing risk, activity and validation gates pass."
+}
