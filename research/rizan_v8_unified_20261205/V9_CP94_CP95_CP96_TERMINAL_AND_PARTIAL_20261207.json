@@ -1,0 +1,79 @@
+{
+  "status": "CP95_PHYSICAL_2020_TERMINAL_CP94_FULL_PARTIAL_CP96_REJECTED",
+  "parent": "e3d782878bd2d60036a64d99a83106dc496b65cf",
+  "goal": 1000000000000,
+  "milestone": 10000000000,
+  "initial": 100,
+  "cp94_full50k": {
+    "status": "PARTIAL_NO_TERMINAL_BOUNDED_600S_EXECUTION_ENDED",
+    "last_mark": "2024-10-01",
+    "balance": 603114472.1762651,
+    "requests": 175511,
+    "open": 0,
+    "ack": 0,
+    "native_log_sha256": "33ad80af11887ab2a0ef262e378a54b439bec25567490183f7aa4430e2daae52",
+    "native_exit_code": null,
+    "end_2018": 32958.233273682,
+    "end_2020": 2506258.2725935536,
+    "limitations": "No terminal receipt, no full-period metrics. Native process ended; no pending local jobs."
+  },
+  "cp95": {
+    "status": "NATIVE_PHYSICAL_PREFIX_TERMINAL_2020",
+    "cutoff": "2020-12-31T21:59:00Z",
+    "ending_balance": 3953991.6095284736,
+    "floating_dd_pct": 54.929862476619064,
+    "margin_pct": 52.61826404904401,
+    "pf": 1.3809363972432633,
+    "baskets": 1628,
+    "orders": 5752,
+    "errors": 0,
+    "quarantined": false,
+    "open": 0,
+    "exit_code": 0,
+    "receipt_sha256": "cdd81b33ab29afcdf7db15ff08234056f73cb207af06129ce83f330d3643125e",
+    "native_log_sha256": "5b337381625ee228db77c4fe7a487fde37ee08cd0966b13789cb23300d4b9506",
+    "ledger_residual": 1.3737007975578308e-7,
+    "handoff": {
+      "at": "2016-11-28T08:50:00Z",
+      "balance": 243867.5569999586,
+      "seed_dd": 37.27319811563589,
+      "blocked": 2217
+    },
+    "annual_ending": [
+      877.0634999999809,
+      4936.099999999618,
+      18194.6244999974,
+      113148.42099998296,
+      190639.23386837213,
+      151625.61560523006,
+      155520.67211050517,
+      702829.0841556692,
+      3953991.6095284736
+    ],
+    "physical_input_rows": {
+      "XAUUSD": 3238453,
+      "EURUSD": 3404373,
+      "BTCUSD": 1052640
+    },
+    "seed_annotation_prefix_exact": {
+      "EURUSD": 3213,
+      "XAUUSD": 2381
+    },
+    "gate_days": 901,
+    "limitations": "Margin >50%, no full-period/stress/MC, SOURCE15 historical family selection and clipped original raw tape, shadow donor precomputed CP93 historical receipt, only eligibility gate and risk annotation prefix tested. Not live-qualified."
+  },
+  "cp96": {
+    "status": "FIXED_LEDGER_DIAGNOSTIC_REJECT_GLOBAL_FILTER",
+    "rule": "Half risk after negative mean log return over 16/32 settled baskets",
+    "early_log_growth_delta": {
+      "n16": 0.04742423802103546,
+      "n32": 0.15244962151536545
+    },
+    "later_delta": {
+      "n16": -1.690901802344122,
+      "n32": -1.2721898348333411
+    },
+    "note": "Not an actual financial replay; do not prune late winning growth."
+  },
+  "next": "CP95 full 2012–2026 cost1/2 sequential, same causal gate; apply targeted margin reserve as separate experiment, not global risk suppression. Validate independent prospective shadow execution and market prefix. No main/frozen/LIVE/VPS changes."
+}
