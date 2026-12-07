@@ -1,0 +1,44 @@
+{
+  "status": "CP92_TERMINAL_CP93_PARTIAL_NOT_QUALIFIED",
+  "target_usd": 1000000000000,
+  "control": {
+    "ending_balance": 4685910.295050044,
+    "dd": 42.245788159343206,
+    "margin": 44.634913989583296,
+    "baskets": 1917,
+    "receipt_sha256": "44861c0c5ef1d7286881d881d3654f7e34020ef04b5d10c36c5a3749de8043fb",
+    "exit_code": 0,
+    "cutoff": "2026-11-13T03:00:00Z"
+  },
+  "cp92_geometry": {
+    "contracts": 356,
+    "changed_geometry": 7256,
+    "prefix_rows": 1976,
+    "physical_prefix_exact": true,
+    "ending_balance": 465.62969999961285,
+    "dd": 45.014486506942156,
+    "margin": 47.677725528182854,
+    "baskets": 1139,
+    "receipt_sha256": "ec5f8cd1b308b06bab872272a7d585fa8ae462f9355c48098e8439453ea2ab62",
+    "exit_code": 0,
+    "cutoff": "2026-11-13T03:00:00Z",
+    "decision": "reject"
+  },
+  "cp93": {
+    "arm": "V4 native runtime with CP17B annotated seed and unchanged CP17B profile; V5 gate removed only in offline diagnostic",
+    "last_observed": "2026-03-02",
+    "balance": 439955157.37520975,
+    "requests": 87173,
+    "positions": 0,
+    "status": "PARTIAL",
+    "runtime_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+    "profile_sha256": "3b1a1033f9531376d9bdbbed68bdb6eace876cdaad65bc125d2f234d273fdcab",
+    "limitations": [
+      "No terminal receipt at snapshot",
+      "No risk qualification, stress replay or MC",
+      "Historical family pool, no independent prospective certification",
+      "No production changes"
+    ]
+  },
+  "decision": "Prioritize reproducing growth route while restoring risk constraints, not CP92 geometry. Do not treat partial balance as terminal."
+}
