@@ -86,6 +86,10 @@ def run(args):
     if args.arm != "legacy":
         profile[0]["Id"] = "V8_SOURCE15_" + args.arm.upper()
         profile[0]["Seed"].update(SeedOnly=True, HandoffEquity=1e100)
+    if args.cp90_neutral:
+        profile[0]["Id"] = "CP90_NEUTRAL_" + args.cp90_neutral.upper()
+        for row in profile[0]["Seed"]["Modules"]:
+            row["Risk"] = 0
     if args.arm in ("rank-v4-contract", "rank-v4-contract-risk"):
         contract_data = json.loads((HERE / "CP50_ORIGINAL_V4_CONTRACTS.json").read_text())
         modules = profile[0]["Seed"]["Modules"]
@@ -148,7 +152,7 @@ def run(args):
     inputs = market_inputs(args)
     regenerated = None
     source_directory = args.archived_geometry or args.cp17b_tape or args.source15
-    if args.regenerate_source15:
+    if args.regenerate_source15 or args.cp90_neutral:
         from regenerate_source15 import regenerate
         fixed = json.loads((HERE / "CP48_SOURCE15_FIXED_POLICY.json").read_text())
         if any(info["sha256"] != SIGNALS[name] for name, info in fixed["derived_signal_hashes"].items()):
@@ -157,7 +161,12 @@ def run(args):
         cutoff = pd.Timestamp("2021-01-01T00:00:00Z" if args.variant == "prefix"
                               else "2026-11-13T03:00:00Z")
         source_directory = args.output / "regenerated-source15"
-        regenerated = regenerate(inputs, source_directory, fixed["fixed_filter_flags"], cutoff)
+        policy = fixed["fixed_filter_flags"]
+        if args.cp90_neutral:
+            # No archived per-family filter choices; one rule for every configurable family.
+            policy = {sid: {family: None if flag is None else args.cp90_neutral == "filtered"
+                            for family, flag in families.items()} for sid, families in policy.items()}
+        regenerated = regenerate(inputs, source_directory, policy, cutoff)
     seed = args.output / "seed"
     seed.mkdir()
     for symbol in (0, 1):
@@ -208,6 +217,8 @@ def run(args):
     )
     if args.arm != "legacy":
         env["RESEARCH_V8_UNIFIED"] = args.arm
+    if args.cp90_neutral:
+        env["RESEARCH_CP90_NEUTRAL_RISK"] = "1"
     if args.arm in (*V4_SWING_ARMS, *XAU_RECOVERY_ARMS, "v9-r12-growth", "v9-xau-d1-756-regime"):
         env["RESEARCH_ROUTER_AUDIT_DIR"] = str(args.output / "router-audit")
     if args.xau_vintage_context:
@@ -255,6 +266,8 @@ def run(args):
                str((inputs / "eur_2012_2026.csv").resolve()),
                str(args.output / "receipt.json"), "research", "2012", str(profile[0]["EndYear"])]
     recorded_arm = args.arm
+    if args.cp90_neutral:
+        recorded_arm = "cp90-neutral-" + args.cp90_neutral
     if args.xau_child_scaling:
         recorded_arm = f"v9-xau-children-{args.xau_child_scaling}"
     if args.xau_protected_add:
@@ -327,6 +340,8 @@ if __name__ == "__main__":
     parser.add_argument("--wider-spread", action="store_true", help="Opt-in native doubled quoted widths.")
     parser.add_argument("--regenerate-source15", action="store_true",
                         help="Regenerate the fixed SOURCE15 signals for a physical prefix or shock.")
+    parser.add_argument("--cp90-neutral", choices=("raw", "filtered"),
+                        help="Neutral seed risk prior, matured native risk selection, uniform signal filter; historical family pool.")
     parser.add_argument("--archived-geometry", type=Path, help="Preregistered normalized archive geometry tape")
     parser.add_argument("--cp17b-tape", type=Path, help="Pinned CP17B risk annotation produced by prepare_v9_cp17b.py")
     parser.add_argument("--smc250-tape", type=Path, help="Verified tape produced by prepare_v9_smc250.py")
@@ -363,6 +378,10 @@ if __name__ == "__main__":
                                  help="Preserve defensive headroom on EUR losses across both cost assumptions")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.cp90_neutral and (args.arm != "rank-friction-aware" or args.regenerate_source15
+            or args.archived_geometry or args.cp17b_tape or args.r8_tape or args.smc250_tape
+            or args.xau_vintage_context or args.xau_child_scaling or args.xau_protected_add):
+        parser.error("CP90 requires isolated rank-friction-aware arm")
     if (args.xau_child_scaling or args.xau_protected_add) and args.arm != "v9-xau-displacement-full":
         parser.error("XAU sizing modifiers require the CP63 v9-xau-displacement-full control")
     if (args.arm in ("r8-causal-sweep", "r8-qualified-rank")) != bool(args.r8_tape):
