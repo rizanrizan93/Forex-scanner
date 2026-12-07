@@ -50,6 +50,12 @@ sealed partial class Simulation
     void ConfigureUnifiedBasket()
     {
         string? arm = Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED");
+        string? cp80Budget = Environment.GetEnvironmentVariable("RESEARCH_CP80_LOSS_BUDGET");
+        if (cp80Budget != null &&
+            (cp80Budget is not ("seed" or "shared") || arm != "v9-cp17b-donor" ||
+             auditCp78Xau || preserveVolatileDirection || cp17bXauPairedLoss ||
+             Environment.GetEnvironmentVariable("RESEARCH_CP17B_NATIVE_BUDGET") != null))
+            throw new InvalidOperationException("CP80_RISK_BUDGET_SCOPE");
         if (auditCp78Xau && (arm != "v9-cp17b-donor" || cp17bXauPairedLoss))
             throw new InvalidOperationException("CP78_XAU_TRACE_SCOPE");
         if (preserveVolatileDirection && (arm != "v9-cp17b-donor" || cp17bXauPairedLoss || auditCp78Xau))
@@ -83,6 +89,8 @@ sealed partial class Simulation
             seed.XauAllocationAudit = (at, outcome) =>
                 cp78XauDecisions[at.Ticks] = cp78XauDecisions[at.Ticks] with { Allocation = outcome };
         host.UnifiedSeedOwner = seed.OwnsSeedPosition;
+        if (seed.Cp80SharedBudget)
+            host.V5Gate!.Cp80NativeBudgetScale = seed.Cp80NativeScale;
         if (seed.BtcBasketEnabled)
             ConfigureUnifiedBtcBasket();
         if (seed.EurBasketEnabled)

@@ -4,6 +4,13 @@ static class UnifiedReplaySelfTest
     {
         var at = new DateTime(2012, 1, 2, 7, 0, 0, DateTimeKind.Utc);
         var geometry = new SeedGeometry(100, 99, 102, at.AddHours(1), 1, 0, 1);
+        var lossSequence = Enumerable.Range(1, 8).Select(i => (at.AddDays(-i), -1d)).ToArray();
+        Check(Math.Abs(SeedController.EarlyLossScale(lossSequence, 80, 100, at) - .5) < 1e-12 &&
+              SeedController.EarlyLossScale(lossSequence, 95, 100, at) == 1,
+            "CP80 loss budget only tightens before deep drawdown");
+        Check(SeedController.EarlyLossScale(lossSequence.Take(7).Append((at, -50)), 80, 100, at) == 1 &&
+              SeedController.EarlyLossScale(lossSequence, 80, 100, at.AddDays(31)) == 1,
+            "CP80 attention excludes current or future settlements and expires stale evidence");
 
         var ranked = new[]
         {

@@ -1,0 +1,12 @@
+{
+  "checkpoint": "V9_CP80_EARLY_LOSS_BUDGET",
+  "source_checkpoint": "d7c042aae8e98f70e4e7af7a883c848d51b13497",
+  "motivation": "In the frozen CP56 unified donor, from the maximum observed equity peak to the first subsequent 25% sampled drawdown, XAU seed and native baskets accounted for about -$14,164 combined at 1x and -$2,478 at 2x. The pressure was visible long before the 45% freeze. Dates are attribution only.",
+  "hypothesis": "Reducing same-symbol risk earlier after a material sequence of strict prior native SOURCE15 settlements can preserve compounding room better than changing routing after the wallet is close to freeze.",
+  "rules": "Use trailing eight actual same-symbol SOURCE15 net R settlements in the preceding 30 days. Cut allocation only when at least five lost and the total is negative. The multiplier goes continuously from 1 at 8% portfolio drawdown to .5 at 20% drawdown, never raises exposure, and reverses as recent evidence or drawdown improves. Preserve the original equity peak and every existing risk limit.",
+  "arms": {
+    "seed": "Reduce requested SOURCE15 units before lot normalization, preserving the CP17B annotated nominal risk, signals and geometry.",
+    "shared": "Apply the same seed reduction and additionally apply the multiplier to the original native same-symbol stressed-risk cap at both preflight and fill. No BTC reduction without same-symbol seed evidence."
+  },
+  "evaluation": "Replay both alternatives at normal and 2x on the pinned 2012-2026 path B, one continuous $100 wallet. Compare annual closes, peak recovery, post-2018 contributions and terminal balance to the archived CP56 base. Confirm risk is reached at real admissions, disabled-control raw parity, and all hard gates. No new strategy, historical date trigger, gate relaxation or promotion on a single cost path."
+}

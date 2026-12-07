@@ -226,6 +226,8 @@ def run(args):
         env["RESEARCH_CP79_XAU_DIRECTION"] = "1"
     if args.cp80_seed_policy:
         env["RESEARCH_CP80_SEED_POLICY"] = args.cp80_seed_policy
+    if args.cp80_loss_budget:
+        env["RESEARCH_CP80_LOSS_BUDGET"] = args.cp80_loss_budget
     if args.wider_spread:
         env["RESEARCH_V8_SPREAD_X2"] = "1"
     if args.path_seed is not None:
@@ -247,6 +249,8 @@ def run(args):
         recorded_arm = "v9-xau-volatile-direction"
     if args.cp80_seed_policy:
         recorded_arm = f"v9-cp17b-seed-{args.cp80_seed_policy}"
+    if args.cp80_loss_budget:
+        recorded_arm = f"v9-early-loss-budget-{args.cp80_loss_budget}"
     if args.arm == "legacy" and cp17b:
         recorded_arm = "legacy-cp17b-adaptive"
     (args.output / "run.json").write_text(json.dumps({
@@ -313,6 +317,8 @@ if __name__ == "__main__":
                                  help="Keep directional fallback visible in the high-volatility regime")
     xau_experiments.add_argument("--cp80-seed-policy", choices=("rank", "veto"),
                                  help="CP80 isolated settled SOURCE15 risk or loss-veto experiment")
+    xau_experiments.add_argument("--cp80-loss-budget", choices=("seed", "shared"),
+                                 help="Preregistered early drawdown loss-budget ablation")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if (args.xau_child_scaling or args.xau_protected_add) and args.arm != "v9-xau-displacement-full":
@@ -332,7 +338,7 @@ if __name__ == "__main__":
     if args.arm == "legacy" and args.cp17b_tape and (args.variant != "canonical" or args.path != "B"):
         parser.error("The legacy CP17B attribution control requires canonical path B")
     if (args.cp17b_native_budget or args.cp17b_xau_paired_loss or args.cp78_xau_trace
-            or args.cp79_xau_direction or args.cp80_seed_policy) and args.arm != "v9-cp17b-donor":
+            or args.cp79_xau_direction or args.cp80_seed_policy or args.cp80_loss_budget) and args.arm != "v9-cp17b-donor":
         parser.error("CP17B modifiers require the CP56 donor control")
     if (args.arm == "v9-10512-causal") != bool(args.archived_geometry):
         parser.error("--archived-geometry belongs to the preregistered V9 geometry arm")

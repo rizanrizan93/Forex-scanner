@@ -143,6 +143,8 @@ def apply(tree):
  bool HasStructuralEvidence(string symbol,DateTime at,bool seed)=>seed?StructuralSeedEvidence:
      symbol=="XAUUSD"&&at<StructuralXauEvidenceUntil;
  internal DateTime QualifiedXauRecoveryUntil { get; set; }
+ internal Func<string,double,DateTime,double>? Cp80NativeBudgetScale { get; set; }
+ long cp80NativeBudgetReductions;
  long unifiedXauRecoverySizes, unifiedXauRecoveryAdmitted, unifiedJointBudgetAttempts;
  readonly string? cp17bNativeBudget =
      Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED")=="v9-cp17b-donor" ?
@@ -178,15 +180,20 @@ def apply(tree):
     unifiedXauDownsideReductions++;
    }
   }
+  if(Cp80NativeBudgetScale is { } lossScale){
+   double factor=lossScale(symbol,equity,at);
+   cap*=factor;
+   if(factor<1)cp80NativeBudgetReductions++;
+  }
   adaptiveCapCalls++;"""),
-        ('cp33DynamicFactor=="CONTROL"&&!CP52Cap?growthConfig:','cp33DynamicFactor=="CONTROL"&&!CP52Cap&&unifiedRecipe==null&&!unifiedXauDownside&&!structural.Active?growthConfig:'),
+        ('cp33DynamicFactor=="CONTROL"&&!CP52Cap?growthConfig:','cp33DynamicFactor=="CONTROL"&&!CP52Cap&&unifiedRecipe==null&&!unifiedXauDownside&&!structural.Active&&Cp80NativeBudgetScale==null?growthConfig:'),
         ('  if(CP52Margin&&v.Account.Equity>=1000)effective=effective with{MarginCap=Math.Min(effective.MarginCap,.44)};',
          '  effective=effective with{MarginCap=Math.Min(effective.MarginCap,GrowthMargin(v.Account.Equity))};'),
         ('if(growth&&(CP33EExposure.IsNew(cp33DynamicFactor)||(CP52Cap&&a.Equity>=1000)))',
          'if(growth&&(unifiedRecipe!=null||(unifiedXauDownside||structural.Active)&&symbol=="XAUUSD"||CP33EExposure.IsNew(cp33DynamicFactor)||(CP52Cap&&a.Equity>=1000)))'),
         ('postCapital*(growth&&CP52Margin&&a.Equity>=1000?.44:.5)',
          'postCapital*(growth?GrowthMargin(a.Equity):.5)'),
-        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,unifiedXauRecoverySizes,unifiedXauRecoveryAdmitted,unifiedJointBudgetAttempts,unifiedXauDownsideChecks,unifiedXauDownsideReductions,cp17bNativeBudget,cp17bNativeBudgetCalls,structuralMode=structural.Mode.ToString(),structuralFreeze=structural.Freeze,structuralHalt=structural.Halt,structuralChecks,structuralApproved,structuralAboveLegacyFreeze,structuralApprovalsBySymbol,adaptiveCapCalls'),
+        ('denied,cp33DynamicFactor,adaptiveCapCalls','denied,cp33DynamicFactor,unifiedRecipe,unifiedXauRecoverySizes,unifiedXauRecoveryAdmitted,unifiedJointBudgetAttempts,unifiedXauDownsideChecks,unifiedXauDownsideReductions,cp17bNativeBudget,cp17bNativeBudgetCalls,cp80NativeBudgetReductions,structuralMode=structural.Mode.ToString(),structuralFreeze=structural.Freeze,structuralHalt=structural.Halt,structuralChecks,structuralApproved,structuralAboveLegacyFreeze,structuralApprovalsBySymbol,adaptiveCapCalls'),
         ("authority=new(new RiskConfig(SingleBasketLimit:", "authority=new(new RiskConfig(FreezeDD:structural.Freeze,HaltDD:structural.Halt,SingleBasketLimit:"),
         ("positions.Count(p=>p.SymbolName==symbol)),cp34aHeadroom);",
          "positions.Count(p=>p.SymbolName==symbol)),cp34aHeadroom,structural.Freeze);"),

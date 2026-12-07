@@ -133,6 +133,8 @@ sealed partial class SeedController
     readonly Dictionary<int, int> lastFamily = new();
     readonly Dictionary<int, (DateTime Date, int Count)> daily = new();
     readonly Dictionary<string, int> unifiedCounters = new();
+    readonly string? cp80Risk = Environment.GetEnvironmentVariable("RESEARCH_CP80_LOSS_BUDGET");
+    readonly Dictionary<int, Queue<(DateTime Closed, double NetR)>> cp80Settled = new();
     int maximumPositions, switches;
     DateTime donorDailyDate;
     int donorDailyAttempts;
@@ -140,6 +142,33 @@ sealed partial class SeedController
     bool UnifiedRecoveryExperiment => unifiedArm is UnifiedArm.RankMinlotRecovery or UnifiedArm.RankDefensiveEdge;
 
     public bool Cp17bNativeIntake => unifiedArm == UnifiedArm.V9Cp17bNative;
+    public bool Cp80SharedBudget => cp80Risk == "shared";
+
+    public double Cp80NativeScale(string symbol, double equity, DateTime at)
+    {
+        int index = symbol switch { "EURUSD" => 0, "XAUUSD" => 1, _ => -1 };
+        return Cp80Scale(index, equity, at);
+    }
+
+    double Cp80Scale(int symbol, double equity, DateTime at) =>
+        cp80Settled.TryGetValue(symbol, out var history)
+            ? EarlyLossScale(history, equity, peak, at)
+            : 1;
+
+    internal static double EarlyLossScale(IEnumerable<(DateTime Closed, double NetR)> history,
+        double equity, double highWater, DateTime at)
+    {
+        if (!(highWater > 0) || !(equity > 0))
+            return 1;
+        double drawdown = Math.Clamp(1 - equity / highWater, 0, 1);
+        if (drawdown <= .08)
+            return 1;
+        var cutoff = at.AddDays(-30);
+        var outcomes = history.Where(x => x.Closed >= cutoff && x.Closed < at).TakeLast(8).ToArray();
+        if (outcomes.Length < 8 || outcomes.Count(x => x.NetR < 0) < 5 || outcomes.Sum(x => x.NetR) >= 0)
+            return 1;
+        return 1 - .50 * Math.Clamp((drawdown - .08) / .12, 0, 1);
+    }
     public bool XauVintageEnabled => unifiedArm is UnifiedArm.V9VintageYield or UnifiedArm.V9VintageYieldNews or UnifiedArm.V9VintageConfirm;
     public bool XauVintageConfirmation => unifiedArm == UnifiedArm.V9VintageConfirm;
     public bool XauVintageCalendar => unifiedArm == UnifiedArm.V9VintageYieldNews;
@@ -497,6 +526,13 @@ sealed partial class SeedController
             var side = point.Side > 0 ? TradeType.Buy : TradeType.Sell;
             double marginPerUnit = sym.GetEstimatedMargin(side, sym.VolumeInUnitsMin) / sym.VolumeInUnitsMin;
             double risk = Risks[riskIndex] * scale;
+            if (cp80Risk != null)
+            {
+                double factor = Cp80Scale(point.Symbol, host.Account.Equity, decision);
+                risk *= factor;
+                if (factor < 1)
+                    Bump(point.Symbol == 1 ? "Cp80XauSeedReduced" : "Cp80EurSeedReduced");
+            }
             double volume = sym.NormalizeVolumeInUnits((1 - c.EntrySizingBuffer) *
                 Math.Min(sym.VolumeInUnitsMax, Math.Min(
                     reference * risk / (plan.PerRisk + risk * plan.EntryCost),
@@ -771,6 +807,19 @@ sealed partial class SeedController
                 throw new InvalidOperationException("UNIFIED_SETTLEMENT_WITHOUT_OWNER");
             }
             record(historical);
+            if (cp80Risk != null)
+            {
+                double risk = historical.VolumeInUnits * owner.Geometry.PerRisk;
+                if (risk > 0 && double.IsFinite(historical.NetProfit))
+                {
+                    int symbol = owner.Module.Symbol;
+                    if (!cp80Settled.TryGetValue(symbol, out var history))
+                        cp80Settled.Add(symbol, history = new());
+                    history.Enqueue((historical.ClosingTime, historical.NetProfit / risk));
+                    if (history.Count > 16)
+                        history.Dequeue();
+                }
+            }
             cooldown[owner.Module.Symbol] = historical.ClosingTime.AddMinutes(historical.NetProfit < 0 ? 60 : 5);
         }
         Observe();
