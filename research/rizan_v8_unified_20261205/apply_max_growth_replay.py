@@ -17,17 +17,19 @@ internal static class MaxGrowthReplay
 #if REPLAY
     static readonly string? Mode = Environment.GetEnvironmentVariable("RESEARCH_CP87_MAX_GROWTH");
     internal static bool Growth => Mode is "growth" or "full" or "expand" or "full-regime";
+    internal static bool Sizing => Mode == "sizing";
     internal static bool Seed => Mode is "full" or "expand" or "full-regime";
     internal static bool RemoveCapitalHandoff => Mode == "full-regime";
     internal static int KnownMarginRejections { get; private set; }
     internal static void Reset() => KnownMarginRejections = 0;
     internal static void Validate()
     {
-        if (Mode != null && !Growth)
+        if (Mode != null && !Growth && !Sizing)
             throw new InvalidOperationException("UNKNOWN_CP87_REPLAY_MODE");
     }
 #else
     internal const bool Growth = false;
+    internal const bool Sizing = false;
     internal const bool Seed = false;
     internal const bool RemoveCapitalHandoff = false;
 #endif
@@ -49,13 +51,14 @@ internal static class MaxGrowthReplay
          'MaxGrowthReplay.Validate();\nstring path=Environment.GetEnvironmentVariable("RESEARCH_PATH")??"A";'),
         ('profile.BtcBatchOrders>128', '!MaxGrowthReplay.Growth&&profile.BtcBatchOrders>128'),
         ('profile.BtcBatchMargin>.1', 'profile.BtcBatchMargin>(MaxGrowthReplay.Growth?1:.1)'),
-        ('profile.XauRisk>1.65', '!MaxGrowthReplay.Growth&&profile.XauRisk>1.65'),
-        ('profile.EurRisk>.8', '!MaxGrowthReplay.Growth&&profile.EurRisk>.8'),
+        ('profile.XauRisk>1.65', '!MaxGrowthReplay.Growth&&!MaxGrowthReplay.Sizing&&profile.XauRisk>1.65'),
+        ('profile.EurRisk>.8', '!MaxGrowthReplay.Growth&&!MaxGrowthReplay.Sizing&&profile.EurRisk>.8'),
         ('ReplaySizing.Reset();var scenario=', 'ReplaySizing.Reset();MaxGrowthReplay.Reset();var scenario='),
         ('ResearchAdmissionAudit=host.ResearchAdmissionAudit(),',
          'ResearchAdmissionAudit=host.ResearchAdmissionAudit(),MaxGrowthDiagnostic=MaxGrowthReplay.Growth,'
          'MaxGrowthSeedDiagnostic=MaxGrowthReplay.Seed,MaxGrowthMarginRejects=MaxGrowthReplay.KnownMarginRejections,'
-         'MaxGrowthCapitalHandoffRemoved=MaxGrowthReplay.RemoveCapitalHandoff,'),
+         'MaxGrowthCapitalHandoffRemoved=MaxGrowthReplay.RemoveCapitalHandoff,'
+         'MaxGrowthSizingDiagnostic=MaxGrowthReplay.Sizing,'),
     ])
     rewrite(source / "PortfolioHost.cs", [
         ('        double peak=PortfolioGuardPeak;', '        if(MaxGrowthReplay.Growth)return double.PositiveInfinity;\n        double peak=PortfolioGuardPeak;'),
