@@ -1,0 +1,69 @@
+{
+  "status": "CP102_TWO_NATIVE_TERMINALS_MARGIN_PASS_MC_FAIL",
+  "initial_usd": 100,
+  "target_usd": 1000000000000,
+  "baseline": "CP99",
+  "change": "RESEARCH_ENTRY_MARGIN=0.40 only",
+  "rows": [
+    {
+      "cost": 1,
+      "cutoff": "2020-12-31T21:59:00Z",
+      "ending_balance": 9849133.629538098,
+      "floating_dd": 54.45907485809699,
+      "margin": 45.92593012727195,
+      "pf": 1.3892569121144636,
+      "baskets": 1704,
+      "orders": 10052,
+      "errors": 0,
+      "open": 0,
+      "ledger_residual": -3.5390257835388184e-7,
+      "receipt_sha256": "f7d24c379c61e0fd4fde0d2090d1debd82b393a40501deee1cfb1ead5f62f3b8",
+      "worst_mc_p95": 75.55123943688214,
+      "risk_pass": false,
+      "relative_balance_pct": -10.191657331956595,
+      "exit_code": 0,
+      "same_handoff_utc": true,
+      "same_handoff_balance": true
+    },
+    {
+      "cost": 2,
+      "cutoff": "2020-12-31T21:59:00Z",
+      "ending_balance": 630185.015790773,
+      "floating_dd": 59.80404535550873,
+      "margin": 41.80172782175233,
+      "pf": 1.542759653422293,
+      "baskets": 1682,
+      "orders": 2914,
+      "errors": 0,
+      "open": 0,
+      "ledger_residual": -4.0745362639427185e-9,
+      "receipt_sha256": "1ea4461755ca6665f1155b18254ce00cbed68484381b647c3bb9280f14bc2f3f",
+      "worst_mc_p95": 80.32567541501572,
+      "risk_pass": false,
+      "relative_balance_pct": 1.8722332460546554,
+      "exit_code": 0,
+      "same_handoff_utc": true,
+      "same_handoff_balance": true
+    }
+  ],
+  "runtime_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+  "native_profile": "0fb49c15d39e2e668da40d8a1224b4a9359e279060e60c7a10cc09e6f33d424e",
+  "cp99_gap_attribution": {
+    "handoff_ratio": 8.61358726547167,
+    "terminal_ratio": 17.72838204831947,
+    "log_gap_share_before_handoff": 0.7489446613992097
+  },
+  "source_sha256": "636a2e039d345dab80c83b68b3fe2f0097c70a1d71fb91d4e3eef5c240475e1c",
+  "archive": {
+    "name": "RIZAN_CP102_NATIVE_EVIDENCE_20261207.zip",
+    "bytes": 3745146,
+    "sha256": "872c62dd93c90c69266dea8571ffa5f2b8c9961f638e8d8579e06b768e1a7560"
+  },
+  "limitations": [
+    "Historical selected SOURCE15 family pool, offline gate, not fully prospective",
+    "Physical 2012–2020 prefix only; full 2026 not tested",
+    "Both arms fail MC P95; frequency below 15/mo; observed margin <=50%",
+    "No LIVE, VPS, frozen or main changes"
+  ],
+  "next": "Keep CP99 growth leader. CP102 margin control as alternative. Focus paired-cost bootstrap robustness, independent matured evidence; no retrospective deletion of losers."
+}
