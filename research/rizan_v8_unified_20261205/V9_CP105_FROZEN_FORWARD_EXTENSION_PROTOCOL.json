@@ -1,0 +1,6 @@
+{
+  "status": "RUN_LAUNCHED_BEFORE_TERMINAL",
+  "design": "Frozen CP103 B1/B2 policy; extend physical market cutoff from 2020 to 2021, continuous $100 wallet from 2012, unchanged seed tapes and CP99 date gate ending 2020. No market data after 2021 present in replay input. Compare 2012–2020 monthly marks and settled order prefix (exclude cutoff forced-liquidation effects); compare 2021 actual incremental growth, margin, DD, MC. No optimization during extension.",
+  "classification": "Historical pseudo-forward extension, NOT independently prospective because CP103 and family catalogue selected after historical research including 2021–2026. True prospective evaluation for 2027–2037 must freeze before deployment and use only newly available data. Physical prefix test is necessary but not sufficient.",
+  "risk": "No LIVE change; margin<=50%, floating DD and MC P95 <60%, frequency>=15/mo remain qualification."
+}
