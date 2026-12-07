@@ -1,0 +1,34 @@
+{
+  "status": "CP103_TAPE_VALIDATED_NATIVE_B2_STARTED_NO_TERMINAL",
+  "baseline": "CP102 same native V4 runtime, comparative handoff and 40% admission margin",
+  "initial": 100,
+  "target_usd": 1000000000000,
+  "minimum_milestone_usd": 10000000000,
+  "maximum": "uncapped",
+  "cost_arms": [
+    2,
+    1
+  ],
+  "cutoff": "2020-12-31T21:59:00Z",
+  "change": "At baseline minimum risk only, veto if 32 strictly matured family-level paired shadow results show stress upper mean log bound (mean + 2 SE) <0 and normal mean <=0. Preserve baseline sizing and geometry on all admitted signals; shadow continues observing rejected signals. Historical strategy catalogue unchanged.",
+  "audit": {
+    "raw": 5594,
+    "vetoed": 907,
+    "retained": 4687,
+    "eur": {
+      "rows": 3213,
+      "vetoed": 407
+    },
+    "xau": {
+      "rows": 2381,
+      "vetoed": 500
+    },
+    "cp17b_annotation_exact": true,
+    "physical_2016_prefix_tests": 2
+  },
+  "source_sha256": "a8eec1aae9a563adc34b1bdf5815db3e8d8dc599706d702e5412f706dcb5e8eb",
+  "launcher_sha256": "ef0ea781a9c78c942a4b6b473bf588e02948858f513174a02dd207424cc59e0c",
+  "tape_manifest_sha256": "65a4a163df2b59610cc4b8e1bb5129bb777462aa29b9dae3b0ed506130f7d602",
+  "runtime_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+  "limitations": "M1 proxy shadow; prior historical family selection; not fully prospective. No main, frozen, VPS, LIVE changes."
+}
