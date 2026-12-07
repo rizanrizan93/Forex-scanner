@@ -557,5 +557,10 @@
     "prereg": "V9_CP83_SOURCE15_DAILY_QUOTA_PREREG.json",
     "terminal": "V9_CP83_SOURCE15_DAILY_QUOTA_TERMINAL.json",
     "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
+  },
+  "cp84_source15_directional_veto": {
+    "prereg": "V9_CP84_SOURCE15_DIRECTIONAL_VETO_PREREG.json",
+    "terminal": "V9_CP84_SOURCE15_DIRECTIONAL_VETO_TERMINAL.json",
+    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
   }
 }

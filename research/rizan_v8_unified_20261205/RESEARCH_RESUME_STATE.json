@@ -2,7 +2,7 @@
   "status": "PAUSED WITH REPRODUCIBLE CHECKPOINT",
   "branch": "research/rizan-v8-unified-causal-20261205",
   "resolve_checkpoint": "Verify the latest Git branch head and use the tracked experiment receipts and input manifests in this directory.",
-  "last_financial_checkpoint": "V9_CP83_SOURCE15_DAILY_QUOTA_TERMINAL.json",
+  "last_financial_checkpoint": "V9_CP84_SOURCE15_DIRECTIONAL_VETO_TERMINAL.json",
   "optimization": {
     "objective": "Maximum geometric capital growth after fees, with $10B minimum target and uncapped upside",
     "milestones_usd": [
@@ -15,7 +15,7 @@
       5000000000,
       10000000000
     ],
-    "current_batch": "V9_CP83_SOURCE15_DAILY_QUOTA_PREREG.json",
+    "current_batch": "V9_CP84_SOURCE15_DIRECTIONAL_VETO_PREREG.json",
     "next": "NEXT_EXECUTION_QUEUE.json",
     "prior_results": "EXPERIMENT_REGISTRY.json",
     "last_batch_status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
@@ -85,7 +85,8 @@
       "V9_CP80_SOURCE15_POLICY": "0a8a5744db1344699fe65b0916f36dcc2007c78326b7c85d5638931aabc6a663",
       "V9_CP81": "2d95952628ac7882d8527af89f4a97f4629a757d493d8a42db331849aa37fb90",
       "V9_CP82": "74795a3d36e272d3c62c631f5ac6741005264a9a6f6b7d7e07f0fa30c693720a",
-      "V9_CP83": "f6dd150db7383be25de29b65a31555a80239cdc66dbae50262e85a75e1333a3f"
+      "V9_CP83": "f6dd150db7383be25de29b65a31555a80239cdc66dbae50262e85a75e1333a3f",
+      "V9_CP84": "417a6082a2525f878934e80a18ea6b0f7618206a8b5f7f05bc6621f3c9538a8e"
     }
   },
   "cache_manifest": {
@@ -268,7 +269,8 @@
     "cp80_source15_capacity_terminal": "V9_CP80_SOURCE15_CAPACITY_TERMINAL.json",
     "cp81_xau_opportunity_terminal": "V9_CP81_XAU_OPPORTUNITY_TERMINAL.json",
     "cp82_vintage_xau_reroute_terminal": "V9_CP82_XAU_VINTAGE_REROUTE_TERMINAL.json",
-    "cp83_source15_daily_quota_terminal": "V9_CP83_SOURCE15_DAILY_QUOTA_TERMINAL.json"
+    "cp83_source15_daily_quota_terminal": "V9_CP83_SOURCE15_DAILY_QUOTA_TERMINAL.json",
+    "cp84_source15_directional_veto_terminal": "V9_CP84_SOURCE15_DIRECTIONAL_VETO_TERMINAL.json"
   },
   "target_status": "INCOMPLETE",
   "original_native_development_references": {

@@ -1712,6 +1712,28 @@
       "raw_receipt_sha256": "2bb9d55e9b8bb6e5e4d44c659b9a86c049b916d8e3087c966363de50c2598f9b",
       "runtime_sha256": "f6dd150db7383be25de29b65a31555a80239cdc66dbae50262e85a75e1333a3f",
       "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-source15-directional-veto",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-source15-directional-veto_B1.json",
+      "end_usd": 85027.38354500545,
+      "wider_spread": false,
+      "raw_receipt_sha256": "5f3208e51526412f749f6a6573d419a655e9c54f5612db371f8757ee8dea4da0",
+      "runtime_sha256": "417a6082a2525f878934e80a18ea6b0f7618206a8b5f7f05bc6621f3c9538a8e",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-source15-directional-veto",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-source15-directional-veto_B2.json",
+      "end_usd": 16100.070145117688,
+      "wider_spread": false,
+      "raw_receipt_sha256": "aba9f51dbd0101e9940f32318a3e7ab4839744f3caa3a294236bf21bf4c2a773",
+      "runtime_sha256": "417a6082a2525f878934e80a18ea6b0f7618206a8b5f7f05bc6621f3c9538a8e",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
     }
   ],
   "failed_attempts": [
@@ -1759,8 +1781,8 @@
     }
   ],
   "current_batch": {
-    "prereg": "V9_CP83_SOURCE15_DAILY_QUOTA_PREREG.json",
-    "terminal": "V9_CP83_SOURCE15_DAILY_QUOTA_TERMINAL.json",
+    "prereg": "V9_CP84_SOURCE15_DIRECTIONAL_VETO_PREREG.json",
+    "terminal": "V9_CP84_SOURCE15_DIRECTIONAL_VETO_TERMINAL.json",
     "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
   },
   "proxy_screens": [

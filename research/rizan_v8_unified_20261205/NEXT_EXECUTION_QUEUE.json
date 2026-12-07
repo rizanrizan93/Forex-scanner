@@ -182,13 +182,19 @@
       "order": 30,
       "candidate": "Compare matured paired XAU and BTC marginal growth per unit of shared risk",
       "status": "READY_FOR_PREREGISTRATION",
-      "dependency": "CP81 minimum opens additive XAU baskets with positive cohort P&L in both costs, yet both total wallets regress as other fills change. ProposeUnifiedBtcBasket still assigns zero ranking score. Test comparable BTC and XAU causal scores without changing signals or risk caps. Preserve CP80 veto control."
+      "dependency": "Use the CP80 veto control and CP84's settled cohort table. From 2019 onward native BTC contributed $90.77 at normal cost and $37.25 at 2x while SOURCE15 EUR lost $62.70 and $42.76, respectively. ProposeUnifiedBtcBasket assigns zero ranking score. Test comparable causal BTC and XAU scores against both controls, retain shared risk authority, and track the wallet effect of displaced fills."
     },
     {
       "order": 31,
       "candidate": "Two daily quota variants produced identical wallets. The normal-cost wallet regressed and 2x cost was unchanged.",
       "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
       "dependency": "V9_CP83_SOURCE15_DAILY_QUOTA_TERMINAL.json"
+    },
+    {
+      "order": 32,
+      "candidate": "Same-side paired evidence was used to test selective restoration of pooled-veto SOURCE15 orders.",
+      "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+      "dependency": "V9_CP84_SOURCE15_DIRECTIONAL_VETO_TERMINAL.json"
     }
   ],
   "avoid_repeating": [

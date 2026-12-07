@@ -1,0 +1,210 @@
+{
+  "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+  "control": "V9_CP80_SOURCE15_CAPACITY_TERMINAL.json",
+  "prereg": "V9_CP84_SOURCE15_DIRECTIONAL_VETO_PREREG.json",
+  "disabled_control_raw_exact": {
+    "1": true,
+    "2": true
+  },
+  "attribution_note": "Restored fills were linked by native owner label. Their direct P&L excludes the effect of displaced or resized orders.",
+  "rows": [
+    {
+      "cost": 1,
+      "receipt": "receipts/v9-source15-directional-veto_B1.json",
+      "control_balance": 85027.38354500545,
+      "control_order_gate_rejections": {
+        "BELOW_BROKER_MINIMUM": 1875,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 4,
+        "RISK_OR_MARGIN_BUDGET": 25,
+        "POST_FILL_STRESS": 2,
+        "GROWTH_ENVELOPE_CHANGED": 7,
+        "UNIFIED_FREEZE_HEADROOM": 1090
+      },
+      "control_orders_closed_since_2019": {
+        "BTCUSD/native": {
+          "orders": 25,
+          "winning": 19,
+          "losing": 6,
+          "net_pnl": 90.77089503147526
+        },
+        "EURUSD/SOURCE15": {
+          "orders": 566,
+          "winning": 126,
+          "losing": 440,
+          "net_pnl": -62.70100000012127
+        },
+        "XAUUSD/SOURCE15": {
+          "orders": 7,
+          "winning": 0,
+          "losing": 7,
+          "net_pnl": -10.568799999999028
+        },
+        "XAUUSD/native": {
+          "orders": 45,
+          "winning": 13,
+          "losing": 32,
+          "net_pnl": -29.524997368415313
+        }
+      },
+      "ending_balance": 85027.38354500545,
+      "floating_dd_pct": 44.98542112113187,
+      "margin_max_pct": 37.12527494088312,
+      "baskets": 2637,
+      "avg_baskets_per_calendar_month": 14.731843575418994,
+      "sampled_equity_worst_p95": 60.950062151426486,
+      "daily_regime_worst_p95": 59.98016167695609,
+      "cash_reconciliation_residual_usd": -2.837623469531536e-09,
+      "gates": {
+        "growth_improved": false,
+        "floating_dd": true,
+        "margin": true,
+        "sampled_equity_mc": false,
+        "daily_regime_mc": true,
+        "basket_frequency": false
+      },
+      "terminal_delta_pct": 0.0,
+      "raw_receipt_sha256": "5f3208e51526412f749f6a6573d419a655e9c54f5612db371f8757ee8dea4da0",
+      "runtime_sha256": "417a6082a2525f878934e80a18ea6b0f7618206a8b5f7f05bc6621f3c9538a8e",
+      "end_balance_by_year": {
+        "2012": 765.2524999999894,
+        "2013": 4976.749999999467,
+        "2014": 11809.898499998177,
+        "2015": 62357.571026309095,
+        "2016": 94829.95784207717,
+        "2017": 85750.40734207649,
+        "2018": 85039.40744734067,
+        "2019": 85039.74595775727,
+        "2020": 85056.60261399508,
+        "2021": 85072.77246662683,
+        "2022": 85043.60294970317,
+        "2023": 85045.88854500533,
+        "2024": 85034.7965450054,
+        "2025": 85028.09204500541,
+        "2026": 85027.38354500545
+      },
+      "restored_proposals_by_symbol_side": {},
+      "restored_actual_fills": {
+        "EURUSD/Buy": {
+          "orders": 0,
+          "winning": 0,
+          "losing": 0,
+          "net_pnl": 0.0
+        },
+        "EURUSD/Sell": {
+          "orders": 0,
+          "winning": 0,
+          "losing": 0,
+          "net_pnl": 0.0
+        },
+        "XAUUSD/Buy": {
+          "orders": 0,
+          "winning": 0,
+          "losing": 0,
+          "net_pnl": 0.0
+        },
+        "XAUUSD/Sell": {
+          "orders": 0,
+          "winning": 0,
+          "losing": 0,
+          "net_pnl": 0.0
+        }
+      }
+    },
+    {
+      "cost": 2,
+      "receipt": "receipts/v9-source15-directional-veto_B2.json",
+      "control_balance": 16100.070145117688,
+      "control_order_gate_rejections": {
+        "BELOW_BROKER_MINIMUM": 2478,
+        "INSUFFICIENT_RISK_MARGIN_OR_SLOTS": 4,
+        "RISK_OR_MARGIN_BUDGET": 22,
+        "GROWTH_ENVELOPE_CHANGED": 4,
+        "POST_FILL_STRESS": 1,
+        "UNIFIED_FREEZE_HEADROOM": 1716
+      },
+      "control_orders_closed_since_2019": {
+        "BTCUSD/native": {
+          "orders": 17,
+          "winning": 12,
+          "losing": 5,
+          "net_pnl": 37.248747738122105
+        },
+        "EURUSD/SOURCE15": {
+          "orders": 177,
+          "winning": 35,
+          "losing": 142,
+          "net_pnl": -42.75699999997742
+        },
+        "XAUUSD/native": {
+          "orders": 1,
+          "winning": 0,
+          "losing": 1,
+          "net_pnl": -2.532049999999681
+        }
+      },
+      "ending_balance": 16100.070145117688,
+      "floating_dd_pct": 44.92546894988511,
+      "margin_max_pct": 30.703970521354943,
+      "baskets": 1798,
+      "avg_baskets_per_calendar_month": 10.044692737430168,
+      "sampled_equity_worst_p95": 60.00737177782348,
+      "daily_regime_worst_p95": 60.076589806321614,
+      "cash_reconciliation_residual_usd": -3.1468516681343317e-10,
+      "gates": {
+        "growth_improved": false,
+        "floating_dd": true,
+        "margin": true,
+        "sampled_equity_mc": false,
+        "daily_regime_mc": false,
+        "basket_frequency": false
+      },
+      "terminal_delta_pct": 0.0,
+      "raw_receipt_sha256": "aba9f51dbd0101e9940f32318a3e7ab4839744f3caa3a294236bf21bf4c2a773",
+      "runtime_sha256": "417a6082a2525f878934e80a18ea6b0f7618206a8b5f7f05bc6621f3c9538a8e",
+      "end_balance_by_year": {
+        "2012": 528.6460000000852,
+        "2013": 2397.012473684961,
+        "2014": 4352.942052632928,
+        "2015": 14741.823052636864,
+        "2016": 17730.949473694658,
+        "2017": 16131.955526326678,
+        "2018": 16108.110447379328,
+        "2019": 16112.951261222684,
+        "2020": 16110.644018661302,
+        "2021": 16108.949018661307,
+        "2022": 16108.538145117673,
+        "2023": 16107.87564511768,
+        "2024": 16101.629645117686,
+        "2025": 16101.629645117686,
+        "2026": 16100.070145117688
+      },
+      "restored_proposals_by_symbol_side": {},
+      "restored_actual_fills": {
+        "EURUSD/Buy": {
+          "orders": 0,
+          "winning": 0,
+          "losing": 0,
+          "net_pnl": 0.0
+        },
+        "EURUSD/Sell": {
+          "orders": 0,
+          "winning": 0,
+          "losing": 0,
+          "net_pnl": 0.0
+        },
+        "XAUUSD/Buy": {
+          "orders": 0,
+          "winning": 0,
+          "losing": 0,
+          "net_pnl": 0.0
+        },
+        "XAUUSD/Sell": {
+          "orders": 0,
+          "winning": 0,
+          "losing": 0,
+          "net_pnl": 0.0
+        }
+      }
+    }
+  ]
+}

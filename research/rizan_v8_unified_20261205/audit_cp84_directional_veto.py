@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from collections import defaultdict
 from pathlib import Path
 
 from audit_cp83_daily_quota import CONTROL, HERE, METRICS, gates, pnl_summary, read_orders
@@ -14,8 +15,14 @@ def audit(runs, receipts):
     for control in controls:
         cost = control["cost"]
         baseline = runs / f"control-B{cost}"
-        read_orders(baseline, control["raw_receipt_sha256"])
+        baseline_orders = read_orders(baseline, control["raw_receipt_sha256"])
         manifest = json.loads((baseline / "run.json").read_text())
+        baseline_gate = json.loads((baseline / "receipt.json.v5_gate.json").read_text())
+        late_orders = defaultdict(list)
+        for order in baseline_orders:
+            if order["ClosingTime"] >= "2019-01-01":
+                source = "SOURCE15" if order["Label"].startswith("RZSEED|") else "native"
+                late_orders[f'{order["SymbolName"]}/{source}'].append(order["NetProfit"])
 
         receipt = receipts / f"v9-source15-directional-veto_B{cost}.json"
         result = json.loads(receipt.read_text())
@@ -37,6 +44,9 @@ def audit(runs, receipts):
         rows.append({
             "cost": cost, "receipt": f"receipts/{receipt.name}",
             "control_balance": control["ending_balance"],
+            "control_order_gate_rejections": baseline_gate["denied"],
+            "control_orders_closed_since_2019": {key: pnl_summary(values)
+                                                 for key, values in sorted(late_orders.items())},
             **{key: result[key] for key in METRICS},
             "gates": gates(result, control),
             "terminal_delta_pct": 100 * (result["ending_balance"] / control["ending_balance"] - 1),
