@@ -35,6 +35,24 @@ sealed class PairedGrowthEvidence
     public bool PersistentNegative(double risk) => Count == 32 &&
         CostScore(risk, false, 1.645) < 0 && CostScore(risk, true, 1.645) < 0;
 
+    // CP80: shared production-path research helper; no upward sizing and no sparse-evidence change.
+    public int Cp80SelectRisk(System.Collections.Generic.IReadOnlyList<double> risks, int original, double scale)
+    {
+        if (Count != 32 || !double.IsFinite(scale) || scale <= 0)
+            return original;
+        double best = Score(risks[original] * scale);
+        int selected = original;
+        for (int option = 0; option < risks.Count; option++)
+        {
+            if (!(risks[option] < risks[original]))
+                continue;
+            double next = Score(risks[option] * scale);
+            if (next > best)
+                (selected, best) = (option, next);
+        }
+        return selected;
+    }
+
     double CostScore(double risk, bool stressed, double uncertaintyMultiplier)
     {
         double mean = 0, squared = 0;
@@ -434,19 +452,10 @@ sealed partial class SeedController
                 }
                 if (cp80SeedPolicy == "rank")
                 {
-                    double best = cp80Evidence.Score(Risks[riskIndex] * scale);
-                    int selected = riskIndex;
-                    for (int option = 0; option < Risks.Length; option++)
-                    {
-                        if (!(Risks[option] < Risks[riskIndex]))
-                            continue;
-                        double next = cp80Evidence.Score(Risks[option] * scale);
-                        if (next > best)
-                            (selected, best) = (option, next);
-                    }
+                    int selected = cp80Evidence.Cp80SelectRisk(Risks, riskIndex, scale);
                     if (selected != riskIndex)
                         Bump("Cp80SeedRiskReduced:" + point.Symbol);
-                    (riskIndex, score) = (selected, best);
+                    riskIndex = selected;
                 }
             }
             if (unifiedArm == UnifiedArm.R8QualifiedRank && module.Id == 17 &&

@@ -144,7 +144,32 @@ static class UnifiedReplaySelfTest
         Check(!context.TryDirection(exactRelease.AddMinutes(1),1,false,out _) &&
             !context.TryDirection(exactRelease.AddMinutes(1),-1,true,out _), "Wrong direction and unknown calendar are denied");
         Check(context.TryDirection(exactRelease.AddMinutes(2),-1,true,out _), "Known no-news window is admitted");
-        Console.WriteLine("UNIFIED_SELFTEST_PASS cases=37");
+        double[] cp80Risks = [.005, .01, .02, .04];
+        var cp80Wins = new PairedGrowthEvidence();
+        var cp80Loss = new PairedGrowthEvidence();
+        var cp80Mixed = new PairedGrowthEvidence();
+        for (int i = 0; i < 31; i++)
+        {
+            cp80Wins.Add(.8, .6);
+            cp80Loss.Add(-.8, -1);
+            cp80Mixed.Add(.8, -.2);
+        }
+        Check(cp80Loss.Cp80SelectRisk(cp80Risks, 3, 1) == 3 &&
+            !cp80Loss.PersistentNegative(.04), "CP80 sparse fallback");
+        cp80Wins.Add(.8, .6);
+        cp80Loss.Add(-.8, -1);
+        cp80Mixed.Add(.8, -.2);
+        Check(cp80Wins.Cp80SelectRisk(cp80Risks, 3, 1) == 3, "CP80 preserve profitable risk");
+        Check(cp80Loss.Cp80SelectRisk(cp80Risks, 3, 1) == 0, "CP80 reduce loss exposure");
+        Check(cp80Loss.PersistentNegative(.04), "CP80 paired veto");
+        Check(!cp80Mixed.PersistentNegative(.04), "CP80 mixed costs do not trigger veto");
+        Check(cp80Wins.Cp80SelectRisk(cp80Risks, 0, 1) == 0, "CP80 no upward risk");
+        for (int i = 0; i < 32; i++)
+            cp80Loss.Add(.8, .6);
+        Check(!cp80Loss.PersistentNegative(.04) && cp80Loss.Cp80SelectRisk(cp80Risks, 3, 1) == 3,
+            "CP80 reversible after new settled evidence");
+        Console.WriteLine("CP80_SELFTEST_PASS cases=7");
+        Console.WriteLine("UNIFIED_SELFTEST_PASS (legacy suite + CP80)");
     }
 
     static void Check(bool condition, string name)
