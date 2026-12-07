@@ -1,0 +1,116 @@
+{
+  "status": "FIVE_NATIVE_PREFIX_TERMINALS_CP99_GROWTH_LEADER_NOT_QUALIFIED_CP95_FULL_PARTIAL",
+  "target_usd": 1000000000000,
+  "initial_usd": 100,
+  "cutoff": "2020-12-31T21:59:00Z",
+  "rows": [
+    {
+      "arm": "boost",
+      "cost": 1,
+      "balance": 4116491.340338834,
+      "dd": 54.97489532960298,
+      "margin": 52.60197160620117,
+      "mc": 78.55686798359507,
+      "baskets": 1628,
+      "orders": 5891,
+      "receipt_sha256": "5cfeb287cdfb7628f0e6aaba3336de2c707ec60ec708bff7c5c34253c35da84a",
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "risk_pass": false
+    },
+    {
+      "arm": "boost-margin45",
+      "cost": 1,
+      "balance": 4168551.0209904504,
+      "dd": 54.94472281898256,
+      "margin": 50.5959353804759,
+      "mc": 78.41325331052383,
+      "baskets": 1628,
+      "orders": 5908,
+      "receipt_sha256": "c48fb907c70186c42332794c898bb63be140540577c48529fc1d3298dcf23568",
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "risk_pass": false
+    },
+    {
+      "arm": "seed-only",
+      "cost": 1,
+      "balance": 142367.6791998141,
+      "dd": 55.244081342975136,
+      "margin": 37.15229204563005,
+      "mc": 69.96658310303849,
+      "baskets": 2509,
+      "orders": 2509,
+      "receipt_sha256": "6f6d8b41461379b0b5b4ffff05450c9a466e2eeaaf258ad488dbc0554bbe85d7",
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "risk_pass": false
+    },
+    {
+      "arm": "comparative",
+      "cost": 1,
+      "balance": 10966835.971957788,
+      "dd": 52.99486652543056,
+      "margin": 53.930714210795536,
+      "mc": 76.12223003492932,
+      "baskets": 1704,
+      "orders": 11085,
+      "receipt_sha256": "bfe0c0168e3c40fd0c63d688d0fa36073c7dae04c4e5798fb14ac3dab47ffdb6",
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "risk_pass": false
+    },
+    {
+      "arm": "comparative",
+      "cost": 2,
+      "balance": 618603.3187950938,
+      "dd": 59.80404535550873,
+      "margin": 50.58797143105306,
+      "mc": 80.39424418183613,
+      "baskets": 1682,
+      "orders": 2923,
+      "receipt_sha256": "fddd6d8e45f8dac0b2aa9ca998507e8eb56152a1f9e09447a531ce166098c622",
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "risk_pass": false
+    }
+  ],
+  "cp95_partial": {
+    "last_mark": "2026-01-02",
+    "balance": 1435130213.3650303,
+    "requests": 339632,
+    "positions": 0,
+    "ack": 0,
+    "matched_prior_marks": 144,
+    "total_marks": 169,
+    "driver_exit": 124,
+    "self_imposed_timeout_seconds": 1100,
+    "log_sha256": "3deba91928ccc9faf173c0e2a01789bfdd7d4c88412bbdc1846996825ec99b42",
+    "terminal": false
+  },
+  "cp99_gate": {
+    "sha256": "1095ff66f86aa650e27004ebe50ef9ec5ff651788099b159d8d4e866bbd0474f",
+    "eligible_days": 607,
+    "first_eligible": 20170419,
+    "prefix_and_future_checks": 6,
+    "pre_handoff_orders_exact": 1296
+  },
+  "archive": {
+    "name": "RIZAN_CP98_CP99_NATIVE_GROWTH_EVIDENCE_20261207.zip",
+    "bytes": 8393058,
+    "sha256": "4839212c327eb0ad94bdfdf53c55e6b67220f3122eb5375efe3e2f0b2c9f10d4",
+    "files": 113
+  },
+  "limitations": [
+    "Historical SOURCE15 pool, offline shadow streams, modeled M1",
+    "CP99 stress retention about 5.64%; margin/MC fail; frequency below 15/mo in both arms",
+    "CP95 2026 last mark is not terminal; no terminal financial certification",
+    "No running local replay at checkpoint, no main/frozen/LIVE/VPS changes"
+  ],
+  "next": "Prioritize CP99 comparative handoff growth, friction resilience and narrowly targeted margin ablations; complete full native B1/B2 with adequate continuous compute, then independent prospective family validation. No future labels."
+}
