@@ -1,0 +1,38 @@
+{
+  "checkpoint": "CP90",
+  "status": "SOURCE_ONLY_PENDING_NATIVE_BUILD_REPLAY",
+  "base": "2bb0daee0236e6aaeb38a4db6daae875c61f6220",
+  "goal_usd": 10000000000,
+  "initial_usd": 100,
+  "objective": "Maximum geometric continuous-wallet growth; no future-derived risk prior or per-family filter matching.",
+  "changes": [
+    "Uniform risk index zero for every SOURCE15 module; 32 settled paired shadows before risk escalation.",
+    "Native SelectRisk considers indices 0..3 and requires a positive improved conservative paired-cost log-growth score before escalation.",
+    "Regenerate both uniform raw and uniformly filtered signal policies from physical input data; do not recover archived per-family filter choices."
+  ],
+  "remaining_retrospective_dependencies": [
+    "SOURCE15 family universe, geometry, signal thresholds, rank-friction-aware selection and other XAU/BTC incumbent settings were chosen using historical research.",
+    "This is an execution-causality diagnostic, not untouched OOS or a fully prospective 2012 strategy."
+  ],
+  "checks": {
+    "family_catalog_matches_profile": true,
+    "uniform_raw": 7,
+    "uniform_filtered": 7,
+    "original_prior_counts": {
+      "0": 4,
+      "1": 1,
+      "2": 8,
+      "3": 2
+    },
+    "neutral_prior_count": 15
+  },
+  "validation": [
+    "Build pinned native C# runtime and run native self-tests.",
+    "Run both arms costs 1 and 2 using canonical inputs.",
+    "Independently regenerate physical prefix and shock signals and native caches, compare decisions and fills strictly before perturbation.",
+    "Audit shadow maturity timestamps, sizing, rejected profitable candidates, ledger, annual equity, MC and margins.",
+    "Only promote after independently frozen OOS with untouched data and full risk constraints."
+  ],
+  "example": "python run_replay.py rank-friction-aware 1 --cp90-neutral raw --inputs <canonical> --source15 <verified original> --runtime <CP90 DLL> --dotnet <dotnet> --output <fresh output>",
+  "limits": "No compile or replay executed in this session. No balance claim. Research branch only."
+}
