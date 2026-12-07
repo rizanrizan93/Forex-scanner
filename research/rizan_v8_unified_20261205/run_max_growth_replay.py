@@ -26,6 +26,9 @@ def run(args):
     if not math.isfinite(args.growth_scale) or args.growth_scale <= 0 or (
             args.growth_scale != 1 and args.mode != "growth"):
         raise ValueError("An explicit positive risk scale is supported only for the preserved-seed growth arm")
+    for scale in (args.xau_scale, args.eur_scale):
+        if not math.isfinite(scale) or not 0 < scale <= 2 or (scale != 1 and args.mode != "sizing"):
+            raise ValueError("CP89 symbol scales must be in (0, 2] and sizing-only")
     verify(args.inputs, CANONICAL)
     verify(args.donor, RECOVERED)
     output = args.output.resolve()
@@ -34,6 +37,12 @@ def run(args):
     profile = output / "profile.json"
     if args.mode == "control":
         shutil.copyfile(args.donor / "profiles.json", profile)
+    elif args.mode == "sizing":
+        profiles = json.loads((args.donor / "profiles.json").read_text())
+        case = profiles[0]
+        case["XauRisk"] *= args.xau_scale
+        case["EurRisk"] *= args.eur_scale
+        profile.write_text(json.dumps(profiles, indent=2) + "\n")
     else:
         profiles = json.loads((args.donor / "profiles.json").read_text())
         case = profiles[0]
@@ -59,6 +68,7 @@ def run(args):
         env["RESEARCH_CP87_MAX_GROWTH"] = args.mode
     (output / "run.json").write_text(json.dumps({
         "mode": args.mode, "cost": args.cost, "path": "B", "inputs": CANONICAL, "seed": RECOVERED,
+        "xau_scale": args.xau_scale, "eur_scale": args.eur_scale,
         "nominal_growth_risk_multiplier": 1.25 if args.mode == "expand" else args.growth_scale,
         "runtime_sha256": digest(args.runtime), "profile_sha256": digest(profile),
         "core_signal_caches": CACHES, "expected_cutoff_utc": "2026-11-13T03:00:00Z",
@@ -74,10 +84,12 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=("control", "growth", "full", "expand", "full-regime"))
+    parser.add_argument("mode", choices=("control", "growth", "full", "expand", "full-regime", "sizing"))
     parser.add_argument("cost", type=int, choices=(1, 2))
     parser.add_argument("--growth-scale", type=float, default=1,
                         help="Multiply the archived nominal XAU and EUR risk only after the original handoff")
+    parser.add_argument("--xau-scale", type=float, default=1)
+    parser.add_argument("--eur-scale", type=float, default=1)
     for option in ("inputs", "donor", "dotnet", "runtime", "output"):
         parser.add_argument(f"--{option}", type=Path, required=True)
     raise SystemExit(run(parser.parse_args()))
