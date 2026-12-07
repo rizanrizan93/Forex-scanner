@@ -1,0 +1,17 @@
+{
+  "status": "PREREGISTERED_BEFORE_CP99_SEED_SHADOW_TERMINAL",
+  "target_usd": 1000000000000,
+  "initial_usd": 100,
+  "cutoff": "2020-12-31T21:59:00Z",
+  "arms": [
+    "seed-only CP95 without graduation",
+    "independent CP93 growth shadow",
+    "CP99 comparative handoff"
+  ],
+  "rule": "Prior UTC marks only; at least 365 days since growth shadow graduation; at least 15 settled seed-only baskets and 15 settled growth baskets in preceding 365 days; growth shadow 365-day and 90-day log equity returns strictly greater than both seed-only returns and zero; sampled trailing 365-day growth shadow DD <60%. No parameter changes based on candidate receipts. Prefix tests 2016,2018,2020 and adverse future mark shocks.",
+  "source_sha256": {
+    "seed_runner": "4c87deab5c0fef5e8d22d4b1eae333bf3a8f429a49e82268a53165b400283ba8",
+    "gate": "461900a9bdd4afb5ef638ac1624185294c1685a2320e608da317165d31e0953e"
+  },
+  "limitations": "Historical SOURCE15 family selection, shadow replay independent but offline, modeled M1 quotes. No qualification for LIVE. Preserve main, frozen and existing deployments."
+}
