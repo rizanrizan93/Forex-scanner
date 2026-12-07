@@ -1,0 +1,59 @@
+{
+  "status": "CP99_NATIVE_PHYSICAL_PREFIX_TERMINAL_B1_RISK_FAIL",
+  "target_usd": 1000000000000,
+  "initial_usd": 100,
+  "cutoff": "2020-12-31T21:59:00Z",
+  "cost": 1,
+  "ending_balance": 10966835.971957788,
+  "dd": 52.99486652543056,
+  "margin": 53.930714210795536,
+  "pf": 1.3763027779614405,
+  "baskets": 1704,
+  "orders": 11085,
+  "errors": 0,
+  "terminal_open": 0,
+  "exit_code": 0,
+  "ledger_residual": -0.0000013504177331924438,
+  "mc_p95": 76.12223003492932,
+  "receipt_sha256": "bfe0c0168e3c40fd0c63d688d0fa36073c7dae04c4e5798fb14ac3dab47ffdb6",
+  "handoff": {
+    "utc": "2017-04-19T07:20:00Z",
+    "balance": 202905.76599994526,
+    "pre_handoff_orders_identical": 1296,
+    "ledger_sha256": "c66de47b7052e00b7e0c6f4440895907f8dd25bafb8f9b9e1d2faab508c5c2f5"
+  },
+  "independent_seed": {
+    "ending_balance": 142367.6791998141,
+    "receipt_sha256": "6f6d8b41461379b0b5b4ffff05450c9a466e2eeaaf258ad488dbc0554bbe85d7"
+  },
+  "gate": {
+    "sha256": "1095ff66f86aa650e27004ebe50ef9ec5ff651788099b159d8d4e866bbd0474f",
+    "eligible_days": 607,
+    "first": 20170419,
+    "prefix_tests": 3,
+    "future_equity_perturbation_tests": 3
+  },
+  "source_sha256": {
+    "seed_runner": "4c87deab5c0fef5e8d22d4b1eae333bf3a8f429a49e82268a53165b400283ba8",
+    "comparative_gate": "461900a9bdd4afb5ef638ac1624185294c1685a2320e608da317165d31e0953e",
+    "comparative_native": "65f1b25b11ac7f3ed1680ebe6de4894c6f854fce2aefd696928b399e4bdde08f"
+  },
+  "annual_ending": [
+    877.0634999999809,
+    4936.099999999618,
+    18194.6244999974,
+    113148.42099998296,
+    228296.8029999615,
+    188301.42521047563,
+    199524.26101311302,
+    2064856.8383994312,
+    10966835.971957788
+  ],
+  "limits": [
+    "Physical 2020 market prefix; no 2026 terminal",
+    "Independent offline shadow receipts, not integrated concurrent native shadows",
+    "Historical SOURCE15 family pool; not fully prospective",
+    "Margin and MC exceed qualification, B2 not terminal at checkpoint",
+    "No production deployment or protected reference changes"
+  ]
+}
