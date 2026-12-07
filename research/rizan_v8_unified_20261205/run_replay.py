@@ -237,6 +237,9 @@ def run(args):
     if args.cp83_daily_quota:
         env["RESEARCH_CP80_SEED_POLICY"] = "veto"
         env["RESEARCH_CP83_DAILY_QUOTA"] = args.cp83_daily_quota
+    if args.cp84_directional_veto:
+        env["RESEARCH_CP80_SEED_POLICY"] = "veto"
+        env["RESEARCH_CP84_DIRECTIONAL_VETO"] = "1"
     if args.wider_spread:
         env["RESEARCH_V8_SPREAD_X2"] = "1"
     if args.path_seed is not None:
@@ -266,6 +269,8 @@ def run(args):
         recorded_arm = "v9-xau-opportunity-vintage"
     if args.cp83_daily_quota:
         recorded_arm = f"v9-source15-quota-{args.cp83_daily_quota}"
+    if args.cp84_directional_veto:
+        recorded_arm = "v9-source15-directional-veto"
     if args.arm == "legacy" and cp17b:
         recorded_arm = "legacy-cp17b-adaptive"
     (args.output / "run.json").write_text(json.dumps({
@@ -340,6 +345,8 @@ if __name__ == "__main__":
                                  help="Retain a rejected incumbent XAU intent with contemporaneous yield evidence")
     xau_experiments.add_argument("--cp83-daily-quota", choices=("fills", "off"),
                                  help="Count fills toward the SOURCE15 quota or remove the daily quota on CP80 veto")
+    xau_experiments.add_argument("--cp84-directional-veto", action="store_true",
+                                 help="Restore CP80-vetoed SOURCE15 directions with mature paired evidence")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if (args.xau_child_scaling or args.xau_protected_add) and args.arm != "v9-xau-displacement-full":
@@ -361,7 +368,7 @@ if __name__ == "__main__":
     if (args.cp17b_native_budget or args.cp17b_xau_paired_loss or args.cp78_xau_trace
             or args.cp79_xau_direction or args.cp80_seed_policy or args.cp80_loss_budget
             or args.cp81_xau_opportunity or args.cp82_vintage_reroute
-            or args.cp83_daily_quota) and args.arm != "v9-cp17b-donor":
+            or args.cp83_daily_quota or args.cp84_directional_veto) and args.arm != "v9-cp17b-donor":
         parser.error("CP17B modifiers require the CP56 donor control")
     if (args.arm == "v9-10512-causal") != bool(args.archived_geometry):
         parser.error("--archived-geometry belongs to the preregistered V9 geometry arm")

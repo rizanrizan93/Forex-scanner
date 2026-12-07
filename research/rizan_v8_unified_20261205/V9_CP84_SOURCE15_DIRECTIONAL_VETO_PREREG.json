@@ -1,0 +1,7 @@
+{
+  "checkpoint": "V9_CP84_SOURCE15_DIRECTIONAL_VETO",
+  "control": "CP80 SOURCE15 paired-loss veto on the unified CP56 donor with the original daily quota",
+  "hypothesis": "Pooling buy and sell outcomes can veto a profitable direction in a losing family. Restore only vetoed signals whose matching direction has independent, mature, positive normal and stress evidence.",
+  "intervention": "Keep up to one pending shadow per instrument, family and direction. Use the existing normal and 2x fee geometry and score the last 32 pairs only after both shadow exits are known from completed bars. When CP80 would veto, lift that veto only if the same-side lower confidence score is positive at the originally requested fractional risk. Sparse or ambiguous evidence retains the CP80 decision. Rank, sizes, cooldown, quotas and order authority stay on the original control.",
+  "evaluation": "Run both full native costs and use CP83 same-source disabled control parity as the financial reference. Track restored signals at their decision times and join executed fills to compare the recovered cohort with shared-wallet growth. Report both existing Monte Carlo gates, floating drawdown, margin and activity. Require a gain at both costs and all existing validation gates for promotion."
+}

@@ -12,7 +12,8 @@ readonly record struct UnifiedTradeIntent(
     DateTime SignalTime, DateTime DecisionTime, SeedGeometry Geometry,
     double EstimatedMargin, double EstimatedStressedLoss, double RequestedUnits,
     double GrowthScore, int MaturedSamples, bool Recovery = false, bool XauBasket = false,
-    bool BtcBasket = false, bool EurBasket = false, bool StructuralEvidence = false, bool ExpandedXauChildren = false);
+    bool BtcBasket = false, bool EurBasket = false, bool StructuralEvidence = false,
+    bool ExpandedXauChildren = false, bool RestoredDirectional = false);
 
 sealed class PairedGrowthEvidence
 {
@@ -127,7 +128,9 @@ sealed partial class SeedController
 {
     readonly UnifiedArm unifiedArm = ReadUnifiedArm();
     readonly Dictionary<ModuleKey, PairedGrowthEvidence> evidence = new();
-    readonly Dictionary<ModuleKey, ShadowPair> shadows = new();
+    readonly Dictionary<(ModuleKey Module, int Side), ShadowPair> shadows = new();
+    readonly Dictionary<(ModuleKey Module, int Side), PairedGrowthEvidence> directionalEvidence = new();
+    readonly List<string> directionalRestoredFills = new();
     readonly Dictionary<long, UnifiedTradeIntent> owners = new();
     readonly Dictionary<int, DateTime> cooldown = new();
     readonly Dictionary<int, int> lastFamily = new();
@@ -135,6 +138,7 @@ sealed partial class SeedController
     readonly Dictionary<string, int> unifiedCounters = new();
     readonly string? cp80Risk = Environment.GetEnvironmentVariable("RESEARCH_CP80_LOSS_BUDGET");
     readonly string? cp83DailyQuota = Environment.GetEnvironmentVariable("RESEARCH_CP83_DAILY_QUOTA");
+    readonly bool cp84DirectionalVeto = Environment.GetEnvironmentVariable("RESEARCH_CP84_DIRECTIONAL_VETO") == "1";
     readonly Dictionary<int, Queue<(DateTime Closed, double NetR)>> cp80Settled = new();
     int maximumPositions, switches;
     DateTime donorDailyDate;
@@ -317,6 +321,9 @@ sealed partial class SeedController
             (unifiedArm != UnifiedArm.V9Cp17bDonor || cp80SeedPolicy != "veto" ||
              cp83DailyQuota is not ("fills" or "off")))
             throw new InvalidOperationException("CP83_DAILY_QUOTA_SCOPE");
+        if (cp84DirectionalVeto &&
+            (unifiedArm != UnifiedArm.V9Cp17bDonor || cp80SeedPolicy != "veto" || cp83DailyQuota != null))
+            throw new InvalidOperationException("CP84_DIRECTIONAL_VETO_SCOPE");
         if (!UnifiedEnabled)
             return;
         if (c == null || !c.SeedOnly || c.HandoffGate != "off" ||
@@ -394,15 +401,21 @@ sealed partial class SeedController
         DateTime decision = host.Server.TimeInUtc;
         if (UseShadowEvidence)
         {
-            foreach (var (module, shadow) in shadows.ToArray())
+            foreach (var (key, shadow) in shadows.ToArray())
             {
                 if (!shadow.Advance(decision, out double normal, out double stress))
                     continue;
-                if (!evidence.TryGetValue(module, out var stats))
-                    evidence.Add(module, stats = new());
+                PairedGrowthEvidence stats;
+                if (key.Side == 0)
+                {
+                    if (!evidence.TryGetValue(key.Module, out stats!))
+                        evidence.Add(key.Module, stats = new());
+                }
+                else if (!directionalEvidence.TryGetValue(key, out stats!))
+                    directionalEvidence.Add(key, stats = new());
                 stats.Add(normal, stress);
-                shadows.Remove(module);
-                Bump("SettledShadowPairs");
+                shadows.Remove(key);
+                Bump(key.Side == 0 ? "SettledShadowPairs" : "Cp84DirectionalPairsSettled");
             }
         }
 
@@ -457,22 +470,32 @@ sealed partial class SeedController
             if (geometry == null)
                 continue;
 
-            if (UseShadowEvidence && !shadows.ContainsKey(key))
+            var pooledKey = (key, 0);
+            var directionalKey = (key, point.Side);
+            bool startPooled = UseShadowEvidence && !shadows.ContainsKey(pooledKey);
+            bool startDirectional = cp84DirectionalVeto && !shadows.ContainsKey(directionalKey);
+            if (startPooled || startDirectional)
             {
                 var normal = Geometry(point, module, sym.Bid, sym.Ask, 1);
                 var stress = Geometry(point, module, sym.Bid, sym.Ask, 2);
                 if (normal is SeedGeometry n && stress is SeedGeometry s)
                 {
                     var data = point.Symbol == 0 ? eur : xau;
-                    shadows.Add(key, new(data, data.Lower(decision),
-                        new(n, point.Symbol, 1), new(s, point.Symbol, 2)));
-                    Bump("StartedShadowPairs");
+                    int next = data.Lower(decision);
+                    if (startPooled)
+                    {
+                        shadows.Add(pooledKey, new(data, next, new(n, point.Symbol, 1), new(s, point.Symbol, 2)));
+                        Bump("StartedShadowPairs");
+                    }
+                    if (startDirectional)
+                        shadows.Add(directionalKey, new(data, next, new(n, point.Symbol, 1), new(s, point.Symbol, 2)));
                 }
             }
 
             var (riskIndex, score, observations) = (Cp17bRiskTape || ArchivedGeometry)
                 ? (module.Risk, 0d, evidence.TryGetValue(key, out var known) ? known.Count : 0)
                 : SelectRisk(key, module.Risk, scale);
+            bool restoredDirectional = false;
             // CP80 research-only: preserve future basket capacity by adapting SOURCE15
             // risk before global drawdown freezes it. Only settled paired outcomes are read.
             if (unifiedArm == UnifiedArm.V9Cp17bDonor &&
@@ -483,8 +506,15 @@ sealed partial class SeedController
                 if (cp80SeedPolicy == "veto" &&
                     cp80Evidence.PersistentNegative(Risks[riskIndex] * scale))
                 {
-                    Bump("Cp80SeedVeto:" + point.Symbol);
-                    continue;
+                    restoredDirectional = cp84DirectionalVeto &&
+                        directionalEvidence.TryGetValue(directionalKey, out var bySide) &&
+                        bySide.Count == 32 && bySide.Score(Risks[riskIndex] * scale) > 0;
+                    if (!restoredDirectional)
+                    {
+                        Bump("Cp80SeedVeto:" + point.Symbol);
+                        continue;
+                    }
+                    Bump($"Cp84DirectionalVetoLifted:{point.Symbol}:{point.Side}");
                 }
                 if (cp80SeedPolicy == "rank")
                 {
@@ -597,7 +627,8 @@ sealed partial class SeedController
             intents.Add(new(key, module.Sl, module.Tp, module.Hold, riskIndex, at, decision,
                 plan, marginPerUnit * volume, 1.5 * plan.PerRisk * volume, volume, score, observations, recovery,
                 StructuralEvidence: StructuralMode && observations >= 16 &&
-                    evidence[key].Score(volume * plan.PerRisk / reference) > 0));
+                    evidence[key].Score(volume * plan.PerRisk / reference) > 0,
+                RestoredDirectional: restoredDirectional));
         }
 
         if (intents.Count > 1)
@@ -756,6 +787,8 @@ sealed partial class SeedController
         }
 
         var position = result.Position;
+        if (intent.RestoredDirectional)
+            directionalRestoredFills.Add(label);
         entries++;
         owners.Add(position.Id, intent);
         maximumPositions = Math.Max(maximumPositions, owners.Count);
@@ -856,6 +889,7 @@ sealed partial class SeedController
         UnresolvedOwners = owners.Count, UnsettledShadows = shadows.Count,
         Counters = unifiedCounters,
         RoutedSwingBaskets = RecoverV4Swing ? routedSwingBaskets : null,
-        Cp81RestoredXauSignals = cp81RestoredXauSignals.Count == 0 ? null : cp81RestoredXauSignals
+        Cp81RestoredXauSignals = cp81RestoredXauSignals.Count == 0 ? null : cp81RestoredXauSignals,
+        Cp84DirectionalRestoredFills = cp84DirectionalVeto ? directionalRestoredFills : null
     };
 }
