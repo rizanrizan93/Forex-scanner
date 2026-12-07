@@ -5,7 +5,8 @@
   "arms": {
     "growth": "Disable portfolio risk/margin budgets, drawdown degearing and BTC batch order ceiling in native growth. Keep the original seed engine to preserve a comparison with the historical starting sequence.",
     "full": "Apply the growth changes and remove seed drawdown halt, discretionary size haircut, daily attempt quota, and the 50% seed margin cap.",
-    "expand": "Apply full mode using nominal XAU and EUR risk fractions 25% larger in the native growth engine."
+    "expand": "Apply full mode using nominal XAU and EUR risk fractions 25% larger in the native growth engine.",
+    "full-regime": "An extension after the first full run, removing the USD 5000 handoff requirement once the original completed-day D1 trigger allows growth. Market geometry and terms are identical."
   },
   "scope": "Research build only. Retain historical tape, entry geometry and exit strategy, 1:200 modeled free margin, protection, costs, per-request instrument volume limits, actual order sequence, and an accounting ledger. The original historic seed selection uses hindsight. Record realized drawdown, margin, activity, and terminal cash. Report a bankrupt or invalid replay explicitly rather than counting an partial account as terminal."
 }

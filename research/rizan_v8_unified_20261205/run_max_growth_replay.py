@@ -74,7 +74,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=("control", "growth", "full", "expand"))
+    parser.add_argument("mode", choices=("control", "growth", "full", "expand", "full-regime"))
     parser.add_argument("cost", type=int, choices=(1, 2))
     parser.add_argument("--growth-scale", type=float, default=1,
                         help="Multiply the archived nominal XAU and EUR risk only after the original handoff")

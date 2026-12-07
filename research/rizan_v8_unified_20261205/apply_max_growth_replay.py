@@ -16,8 +16,9 @@ internal static class MaxGrowthReplay
 {
 #if REPLAY
     static readonly string? Mode = Environment.GetEnvironmentVariable("RESEARCH_CP87_MAX_GROWTH");
-    internal static bool Growth => Mode is "growth" or "full" or "expand";
-    internal static bool Seed => Mode is "full" or "expand";
+    internal static bool Growth => Mode is "growth" or "full" or "expand" or "full-regime";
+    internal static bool Seed => Mode is "full" or "expand" or "full-regime";
+    internal static bool RemoveCapitalHandoff => Mode == "full-regime";
     internal static int KnownMarginRejections { get; private set; }
     internal static void Reset() => KnownMarginRejections = 0;
     internal static void Validate()
@@ -28,6 +29,7 @@ internal static class MaxGrowthReplay
 #else
     internal const bool Growth = false;
     internal const bool Seed = false;
+    internal const bool RemoveCapitalHandoff = false;
 #endif
     internal static bool RejectsOnKnownMargin(bool success, bool hasPosition, string error)
     {
@@ -52,7 +54,8 @@ internal static class MaxGrowthReplay
         ('ReplaySizing.Reset();var scenario=', 'ReplaySizing.Reset();MaxGrowthReplay.Reset();var scenario='),
         ('ResearchAdmissionAudit=host.ResearchAdmissionAudit(),',
          'ResearchAdmissionAudit=host.ResearchAdmissionAudit(),MaxGrowthDiagnostic=MaxGrowthReplay.Growth,'
-         'MaxGrowthSeedDiagnostic=MaxGrowthReplay.Seed,MaxGrowthMarginRejects=MaxGrowthReplay.KnownMarginRejections,'),
+         'MaxGrowthSeedDiagnostic=MaxGrowthReplay.Seed,MaxGrowthMarginRejects=MaxGrowthReplay.KnownMarginRejections,'
+         'MaxGrowthCapitalHandoffRemoved=MaxGrowthReplay.RemoveCapitalHandoff,'),
     ])
     rewrite(source / "PortfolioHost.cs", [
         ('        double peak=PortfolioGuardPeak;', '        if(MaxGrowthReplay.Growth)return double.PositiveInfinity;\n        double peak=PortfolioGuardPeak;'),
@@ -110,6 +113,10 @@ internal static class MaxGrowthReplay
             raise ValueError(f"Expected {count} family margin bounds at {value}")
         families.write_text(text.replace(token, f"MarginFraction=MaxGrowthReplay.Growth?1:Math.Min(c.MarginFraction,{value})"))
     rewrite(native / "SeedController.cs", [
+        ('double Goal=>c!.HandoffEquity>100?c.HandoffEquity:Thresholds[c.Threshold];',
+         'double Goal=>MaxGrowthReplay.RemoveCapitalHandoff?0:c!.HandoffEquity>100?c.HandoffEquity:Thresholds[c.Threshold];'),
+        ('if(host.Account.Balance>=Goal&&host.Account.Equity>=Goal)',
+         'if(host.Account.Balance>=Goal&&host.Account.Equity>=Goal&&host.Account.Balance>0&&host.Account.Equity>0)'),
         ('if(dd>=.6||host.Account.Balance<=0)', 'if(!MaxGrowthReplay.Seed&&dd>=.6||host.Account.Balance<=0)'),
         ('if(count>=Days[c.Day])', 'if(!MaxGrowthReplay.Seed&&count>=Days[c.Day])'),
         ('if(c.GuardStart>0&&peak>0', 'if(!MaxGrowthReplay.Seed&&c.GuardStart>0&&peak>0'),
