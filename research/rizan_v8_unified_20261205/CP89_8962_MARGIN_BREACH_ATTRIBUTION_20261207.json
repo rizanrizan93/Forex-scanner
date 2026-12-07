@@ -1,0 +1,50 @@
+{
+  "study": "Read-only 8962 CP89 XE80 cost-2 observed portfolio margin attribution",
+  "baseline_commit": "fb2d3e345b99f8197a19836e29fbbac4bda89844",
+  "build_commit": "06001ff44858a372ce309540630b7e66e5398748",
+  "artifact_id": 16070256302,
+  "modeled_path": "B",
+  "trace_exact_matches_uninstrumented": [
+    "Summary",
+    "Annual",
+    "CashFlows",
+    "CashLedger",
+    "OrderLedger",
+    "Ledger",
+    "EquityCurve"
+  ],
+  "wallet_usd": 100,
+  "extra_cash_flows": false,
+  "ending_balance_usd": 1397419549.8115602,
+  "margin_observation_definition": "100 * marked portfolio margin / marked equity",
+  "cutoff_exclusive": "2026-11-13T03:00:00Z",
+  "summary": {
+    "peak": 51.56635831771525,
+    "crossingCount": 5,
+    "crossingsByKind": {
+      "unchanged-inventory-equity-down-and-margin-up": 5
+    }
+  },
+  "first_crossing_utc": "2019-11-22T07:19:20Z",
+  "peak_observation": {
+    "utc": "2020-01-23T13:34:30Z",
+    "pct": 51.56635831771525,
+    "prevPct": 47.73464661068579,
+    "equity": 30932.79430694291,
+    "prevEquity": 33390.06430694305,
+    "margin": 15950.915550000003,
+    "prevMargin": 15938.6292,
+    "live": 8,
+    "prevLive": 8,
+    "opened": 0,
+    "exited": 0,
+    "crossing": true,
+    "change": "unchanged-inventory-equity-down-and-margin-up",
+    "observed_equity_delta_pct": -7.35928501787636,
+    "observed_margin_delta_pct": 0.07708536189552362
+  },
+  "limits": [
+    "Classifies adjacent Observe() snapshots, not every intrastep state. Positions opening and closing are inferred from the live count and cumulative closed count. A no-change interval does not rule out exposures already accumulated earlier.",
+    "Archived modeled single replay. No prospective validation or live logic change."
+  ]
+}
