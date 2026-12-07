@@ -219,6 +219,8 @@ def run(args):
         env["RESEARCH_V8_UNIFIED"] = args.arm
     if args.cp90_neutral:
         env["RESEARCH_CP90_NEUTRAL_RISK"] = "1"
+    if args.cp91_baskets:
+        env["RESEARCH_CP91_BASKET_ADMISSION"] = args.cp91_baskets
     if args.arm in (*V4_SWING_ARMS, *XAU_RECOVERY_ARMS, "v9-r12-growth", "v9-xau-d1-756-regime"):
         env["RESEARCH_ROUTER_AUDIT_DIR"] = str(args.output / "router-audit")
     if args.xau_vintage_context:
@@ -268,6 +270,8 @@ def run(args):
     recorded_arm = args.arm
     if args.cp90_neutral:
         recorded_arm = "cp90-neutral-" + args.cp90_neutral
+    if args.cp91_baskets:
+        recorded_arm = "cp91-" + args.cp91_baskets + "-" + args.cp90_neutral
     if args.xau_child_scaling:
         recorded_arm = f"v9-xau-children-{args.xau_child_scaling}"
     if args.xau_protected_add:
@@ -340,6 +344,8 @@ if __name__ == "__main__":
     parser.add_argument("--wider-spread", action="store_true", help="Opt-in native doubled quoted widths.")
     parser.add_argument("--regenerate-source15", action="store_true",
                         help="Regenerate the fixed SOURCE15 signals for a physical prefix or shock.")
+    parser.add_argument("--cp91-baskets", choices=("fills", "evidence"),
+                        help="CP90-only: count confirmed fills or permit mature positive-evidence expansion.")
     parser.add_argument("--cp90-neutral", choices=("raw", "filtered"),
                         help="Neutral seed risk prior, matured native risk selection, uniform signal filter; historical family pool.")
     parser.add_argument("--archived-geometry", type=Path, help="Preregistered normalized archive geometry tape")
@@ -378,6 +384,8 @@ if __name__ == "__main__":
                                  help="Preserve defensive headroom on EUR losses across both cost assumptions")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.cp91_baskets and not args.cp90_neutral:
+        parser.error("CP91 requires CP90 neutral mode")
     if args.cp90_neutral and (args.arm != "rank-friction-aware" or args.regenerate_source15
             or args.archived_geometry or args.cp17b_tape or args.r8_tape or args.smc250_tape
             or args.xau_vintage_context or args.xau_child_scaling or args.xau_protected_add):
