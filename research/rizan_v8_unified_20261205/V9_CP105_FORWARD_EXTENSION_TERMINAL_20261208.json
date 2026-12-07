@@ -1,0 +1,49 @@
+{
+  "status": "CP105_NATIVE_B1_TERMINAL_2021_PREFIX_PARITY_PASS_NOT_BLIND_PROSPECTIVE",
+  "initial_usd": 100,
+  "cutoff": "2021-12-31T21:59:00Z",
+  "ending_2020": 14275374.838185813,
+  "ending_2021": 26903329.5860027,
+  "annual_2021_return_pct": 88.45970694960548,
+  "annual_2021_dd_pct": 42.85281335918024,
+  "annual_2021_baskets": 144,
+  "floating_dd": 51.62386145300687,
+  "margin": 45.81625864352291,
+  "baskets": 1787,
+  "orders": 35249,
+  "errors": 0,
+  "open": 0,
+  "exit_code": 0,
+  "ledger_residual": 2.7194619178771973e-7,
+  "mc_p95_by_block": {
+    "12": 79.16712174147119,
+    "24": 78.39408446040166,
+    "48": 76.82004630459377,
+    "96": 73.52413316517735
+  },
+  "prefix": {
+    "monthly_exact": 108,
+    "order_rows_equal_before_2020_12_01": 11472,
+    "physical_cutoff": "2022-01-01",
+    "added_2021_candles": 1248428
+  },
+  "receipt_archive_sha256": "762143c53f0e57d69f7bf6ef9718fdd57b439e72143b89bcf842139b2c783856",
+  "stress_2x": {
+    "status": "STOPPED_BEFORE_TERMINAL_COMPUTE_BUDGET",
+    "last_mark": "2014-10-01",
+    "balance": 2726.309500001227,
+    "requests": 566
+  },
+  "archive": {
+    "name": "RIZAN_CP105_FORWARD_EXTENSION_EVIDENCE_20261208.zip",
+    "sha256": "710b3cd156c2603619a2c30adf0a2302bd0b9c1397de55be38a106c29561c03b",
+    "bytes": 3799024
+  },
+  "limits": [
+    "CP103 historical family priors and offline handoff gate, not blind independent prospective",
+    "No 2022–2026 candles supplied; no full 2012–2026 receipt",
+    "MC P95 above 60%, annual 2021 baskets 12/mo",
+    "Stress incomplete; no running local replay",
+    "No main/frozen/LIVE/VPS changes"
+  ]
+}
