@@ -150,7 +150,7 @@ def apply(tree):
    structural.EvidenceMinimum&&HasStructuralEvidence(symbol,account.At.UtcDateTime,seed)&&
    StructuralRecovery.FitsEvidenceMinimum(account,authority.RiskState,units,risk,cost,margin,
      positions.Where(p=>p.SymbolName==symbol).Sum(p=>PositionRisk(p,symbols,feeFactor)),
-     symbolCap,marginCap,structural.Freeze);
+     symbolCap,marginCap,structural.Freeze,structural.MinimumRecoveryStart);
  internal DateTime QualifiedXauRecoveryUntil { get; set; }
  internal DateTime Cp81XauMinimumUntil { get; set; }
  long cp81MinimumSizingCalls, cp81MinimumAdmissions;

@@ -1,0 +1,19 @@
+{
+  "checkpoint": "V9_CP87_EARLY_MINIMUM",
+  "status": "SOURCE_ONLY_PENDING_NATIVE",
+  "base": "9001637a3ef3a16482df4380fa36fd8b4575a1e4",
+  "hypothesis": "Prevent prolonged fractional minimum-order starvation before severe drawdown. CP85 floor starts at 40% DD; test 30% while preserving 45% freeze and unchanged hard portfolio authority. Score SOURCE15 at the actual minimum risk rather than requested risk only for this arm.",
+  "execution": "run_replay.py --arm v9-cp17b-donor --cp85-minimum-headroom early (supply canonical input/output and cost arguments as required by runner)",
+  "comparison": [
+    "CP80 veto exact same-runtime control",
+    "CP85 floor",
+    "CP85 reserve",
+    "CP86 defensive EUR (separate arm)"
+  ],
+  "acceptance": [
+    "Compare normal/2x cost and wide quote stress; no promotion without > control growth at both costs, increased completed baskets, >=15/month, floating DD and both MC P95 <60%, margin <=50%.",
+    "Audit all newly admitted fills, displaced fills, annual growth, actual volume and maximum recovery duration; no guaranteed increase in basket frequency.",
+    "No changes to main, frozen, live or VPS. No future leakage. No calendar phase switch."
+  ],
+  "limitations": "Native compile and market replay not yet run."
+}

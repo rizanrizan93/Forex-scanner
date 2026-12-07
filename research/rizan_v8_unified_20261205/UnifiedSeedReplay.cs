@@ -332,7 +332,7 @@ sealed partial class SeedController
             throw new InvalidOperationException("CP84_DIRECTIONAL_VETO_SCOPE");
         if (cp85MinimumHeadroom != null &&
             (unifiedArm != UnifiedArm.V9Cp17bDonor || cp80SeedPolicy != "veto" ||
-             cp85MinimumHeadroom is not ("floor" or "reserve")))
+             cp85MinimumHeadroom is not ("floor" or "reserve" or "early")))
             throw new InvalidOperationException("CP85_MINIMUM_HEADROOM_SCOPE");
         if (cp86DefensiveEur && (unifiedArm != UnifiedArm.V9Cp17bDonor || cp80SeedPolicy != "veto" ||
             cp85MinimumHeadroom != null || cp84DirectionalVeto || cp83DailyQuota != null))
@@ -640,7 +640,7 @@ sealed partial class SeedController
             intents.Add(new(key, module.Sl, module.Tp, module.Hold, riskIndex, at, decision,
                 plan, marginPerUnit * volume, 1.5 * plan.PerRisk * volume, volume, score, observations, recovery,
                 StructuralEvidence: StructuralEvidenceEnabled && observations >= (StructuralMode ? 16 : 32) &&
-                    evidence[key].Score(volume * plan.PerRisk / reference) > 0,
+                    evidence[key].Score((cp85MinimumHeadroom == "early" ? minimum : volume) * plan.PerRisk / reference) > 0,
                 RestoredDirectional: restoredDirectional));
         }
 

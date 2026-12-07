@@ -155,6 +155,17 @@ static class UnifiedReplaySelfTest
               !MinimumFits(nearFreeze, dd45 with { Halted = true }, .45), "CP85 portfolio and authority checks");
         Check(!MinimumFits(inReserve with { Equity = 520.5 }, dd45 with { Drawdown = .4795 }, .48),
             "CP85 projected equity cannot cross the recovery floor");
+        var earlyRecovery = nearFreeze with { Balance = 650, Equity = 650 };
+        var dd35 = dd45 with { Drawdown = .35 };
+        bool EarlyMinimum(Rizan.V5.AccountSnapshot account, Rizan.V5.RiskState state) =>
+            StructuralRecovery.FitsEvidenceMinimum(account, state, 1, .4, .1, 2, 0, .04, .50, .45, .30);
+        Check(!MinimumFits(earlyRecovery, dd35, .45) && EarlyMinimum(earlyRecovery, dd35),
+            "CP87 earlier evidence-qualified minimum recovery");
+        Check(!EarlyMinimum(earlyRecovery with { ReservedPositions = 1 }, dd35) &&
+              !EarlyMinimum(earlyRecovery, dd35 with { Halted = true }) &&
+              !EarlyMinimum(earlyRecovery with { Equity = 710 }, dd35 with { Drawdown = .29 }) &&
+              !EarlyMinimum(earlyRecovery with { Equity = 549 }, dd35 with { Drawdown = .451 }),
+            "CP87 no early recovery outside hard authority and drawdown boundaries");
         var asc = Enumerable.Range(0, 810).Select(i =>
             new Row(at.Date.AddDays(i).AddMinutes(1), 100+i, 100+i, 100+i, 100+i, .2, 0, false, false)).ToArray();
         var d1 = new UnifiedXauD1Context(asc);

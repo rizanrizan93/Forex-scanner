@@ -357,7 +357,7 @@ if __name__ == "__main__":
                                  help="Count fills toward the SOURCE15 quota or remove the daily quota on CP80 veto")
     xau_experiments.add_argument("--cp84-directional-veto", action="store_true",
                                  help="Restore CP80-vetoed SOURCE15 directions with mature paired evidence")
-    xau_experiments.add_argument("--cp85-minimum-headroom", choices=("floor", "reserve"),
+    xau_experiments.add_argument("--cp85-minimum-headroom", choices=("floor", "reserve", "early"),
                                  help="Evidence-qualified minimum-order recovery during defensive drawdown")
     xau_experiments.add_argument("--cp86-defensive-eur", action="store_true",
                                  help="Preserve defensive headroom on EUR losses across both cost assumptions")

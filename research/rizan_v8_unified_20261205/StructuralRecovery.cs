@@ -1,12 +1,13 @@
 using Rizan.V5;
 
-internal enum StructuralRecoveryMode { Off, Headroom, Governor, Unified, Evidence, Fast, MinimumFloor, MinimumReserve }
+internal enum StructuralRecoveryMode { Off, Headroom, Governor, Unified, Evidence, Fast, MinimumFloor, MinimumReserve, MinimumEarly }
 
 internal sealed class StructuralRecovery
 {
     public StructuralRecoveryMode Mode { get; } = ReadMode();
     public bool Active => Mode != StructuralRecoveryMode.Off && !EvidenceMinimum;
-    public bool EvidenceMinimum => Mode is StructuralRecoveryMode.MinimumFloor or StructuralRecoveryMode.MinimumReserve;
+    public bool EvidenceMinimum => Mode is StructuralRecoveryMode.MinimumFloor or StructuralRecoveryMode.MinimumReserve or StructuralRecoveryMode.MinimumEarly;
+    public double MinimumRecoveryStart => Mode == StructuralRecoveryMode.MinimumEarly ? .30 : .40;
     public double Freeze => Mode switch
     {
         StructuralRecoveryMode.Governor or StructuralRecoveryMode.Unified or
@@ -28,6 +29,7 @@ internal sealed class StructuralRecovery
             {
                 "floor" => StructuralRecoveryMode.MinimumFloor,
                 "reserve" => StructuralRecoveryMode.MinimumReserve,
+                "early" => StructuralRecoveryMode.MinimumEarly,
                 _ => StructuralRecoveryMode.Off
             },
             _ => StructuralRecoveryMode.Off
@@ -54,13 +56,13 @@ internal sealed class StructuralRecovery
 
     internal static bool FitsEvidenceMinimum(AccountSnapshot account, RiskState state, double units,
         double risk, double cost, double margin, double symbolRisk, double symbolCap, double marginCap,
-        double freeze)
+        double freeze, double startDrawdown = .40)
     {
-        if (!(units > 0) || !(risk > 0) || !(cost >= 0) || !(margin > 0) ||
+        if (!double.IsFinite(startDrawdown) || startDrawdown < .30 || startDrawdown > .40 || !(units > 0) || !(risk > 0) || !(cost >= 0) || !(margin > 0) ||
             !(state.Peak > 0) || account.ReservedPositions != 0)
             return false;
         double drawdown = 1 - account.Equity / state.Peak;
-        return drawdown >= .40 && drawdown < freeze && Fits(account, state, units, risk, cost,
+        return drawdown >= startDrawdown && drawdown < freeze && Fits(account, state, units, risk, cost,
             margin, symbolRisk, symbolCap, marginCap, freeze, .50, 1 - freeze);
     }
 
