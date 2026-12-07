@@ -1,0 +1,32 @@
+{
+  "status": "CP104_PREREGISTERED_BEFORE_NATIVE_REPLAY",
+  "parent": "f1a904cb68da5fb8c55dbdc3a947a10f44c7f749",
+  "cp103": {
+    "B1": {
+      "ending": 14275374.838185813,
+      "dd": 51.62386145300687,
+      "margin": 45.81625864352291,
+      "mc": 75.19754699537498,
+      "receipt": "a259bd3949235503fc0fba399d1f6f9fd5ec6170fd034a299b29f6d6bb341cf9"
+    },
+    "B2": {
+      "ending": 854795.1160215123,
+      "dd": 59.82290134602367,
+      "margin": 42.00091004361675,
+      "mc": 79.55908989383377,
+      "receipt": "6e980e7fe6653641291d26e3c916b08de33d40a3425ebf825ea434cd6b36c147"
+    }
+  },
+  "cp104": {
+    "rule": "Compose CP103 mature-negative-edge veto and CP98 selective one-step boost; veto wins. Same CP99 handoff, 40% margin admission, V4 runtime, cost1/2, fixed geometry. No changes after preregistration.",
+    "signals": 4687,
+    "vetoed": 907,
+    "boosted_retained": 237,
+    "physical_2018_prefix_tests": 2,
+    "boost_veto_overlap": 0,
+    "manifest_sha256": "3fa76edbdfc58c46b5ad720f530c2d5191d5959366505b87ef63d2875cab9172",
+    "generator_sha256": "3faeab2d14887081a534e45cefbd0623b20de068812ca467080e37b17a4659c6",
+    "launcher_sha256": "fa6bff5424cb38204f5f4725bc9cb6e2f4ad18c7b95f03f1a214d62a8ebaf843"
+  },
+  "limits": "Historical SOURCE15 universe and precomputed offline shadow; diagnostic physical 2020 cutoff only. No future certification or live deployment."
+}
