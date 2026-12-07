@@ -1,0 +1,298 @@
+{
+  "research_mode": "RETROSPECTIVE_MODELED_NATIVE_M1",
+  "benchmark_archive": "research/8962_equity_capacity_v4_20261201/FULL_B1_NATIVE_TERMINAL_RECEIPT_20261201.json",
+  "rows": [
+    {
+      "run": {
+        "mode": "control",
+        "cost": 1,
+        "path": "B",
+        "inputs": {
+          "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+          "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+          "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+        },
+        "seed": {
+          "profiles.json": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+          "seed/base8962_symbol0.bin": "44a46b8f7602a88ddad061d27f3e3fae6a6de5a0707e4cd841871b20500b6097",
+          "seed/base8962_symbol1.bin": "d2509096badce916ad40d6d0a6d491e10a2e97e859934a219e2d46fa9f8c3343",
+          "seed/gate_D1_756.txt": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+        },
+        "xau_scale": 1.0,
+        "eur_scale": 1.0,
+        "nominal_growth_risk_multiplier": 1,
+        "runtime_sha256": "967893d37bbe325850418cfac45ad43d46c691c521460c383564676413c739f7",
+        "profile_sha256": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+        "core_signal_caches": {
+          "fresh_xau_tape.json": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+          "fresh_eur_tape.json": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7"
+        },
+        "expected_cutoff_utc": "2026-11-13T03:00:00Z"
+      },
+      "status": "NATIVE_TERMINAL",
+      "receipt_sha256": "26c55bd47787cfd3bc473734bc54226ac6fc11cce755e93f37a8eedd1a2162b3",
+      "ending_balance": 2536783493.7543283,
+      "floating_dd_pct": 56.98613801239533,
+      "highest_margin_pct": 50.909343534677035,
+      "minimum_equity": 94.55449999999938,
+      "basket_count": 2654,
+      "basket_per_month": 14.8268156424581,
+      "order_requests": 380997,
+      "settled_orders": 380997,
+      "max_open_positions": 1928,
+      "ending_balance_2018": 155096.7099998985,
+      "graduation_balance": 158623.86564987688,
+      "graduated_utc": "2019-06-20T07:15:00Z",
+      "annual_ending_balance": {
+        "2012": 652.8789999999261,
+        "2013": 3482.343499999465,
+        "2014": 14866.069499997633,
+        "2015": 69340.58849999095,
+        "2016": 147660.15899995563,
+        "2017": 185206.73399993675,
+        "2018": 155096.7099998985,
+        "2019": 393726.1667638791,
+        "2020": 2145961.4869549978,
+        "2021": 5830245.787268675,
+        "2022": 75168483.50487535,
+        "2023": 227991891.44105262,
+        "2024": 546273906.181983,
+        "2025": 1338828575.1715238,
+        "2026": 2536783493.7543283
+      },
+      "ledger_residual_usd": -0.0006184577941894531,
+      "native_errors": [],
+      "modeled_known_margin_rejections": null,
+      "sampled_equity_monte_carlo": {
+        "12": {
+          "paths": 4000,
+          "p95": 76.49499678239931,
+          "p99": 82.78781900667778,
+          "breach60": 2088
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 75.20977153575735,
+          "p99": 82.08383201320689,
+          "breach60": 1997
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 73.46153100930071,
+          "p99": 80.30880161371115,
+          "breach60": 1729
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 71.52836119149761,
+          "p99": 77.48984836411068,
+          "breach60": 1400
+        }
+      },
+      "mc_max_block_p95_pct": 76.49499678239931,
+      "daily_regime_monte_carlo": {
+        "blocks": {
+          "20_0": {
+            "paths": 4000,
+            "p95": 73.4067962223749,
+            "p99": 79.22144801976562,
+            "breach60": 1825,
+            "fallback": 0
+          },
+          "20_1": {
+            "paths": 4000,
+            "p95": 72.78336902115146,
+            "p99": 79.32967476560833,
+            "breach60": 1719,
+            "fallback": 186
+          },
+          "60_0": {
+            "paths": 4000,
+            "p95": 68.84088319836722,
+            "p99": 75.44883474423337,
+            "breach60": 1214,
+            "fallback": 0
+          },
+          "60_1": {
+            "paths": 4000,
+            "p95": 69.59368051624945,
+            "p99": 75.67865924258143,
+            "breach60": 1213,
+            "fallback": 64
+          }
+        },
+        "worst_p95": 73.4067962223749
+      },
+      "numeric_gate_failures": [
+        {
+          "metric": "ending_balance",
+          "threshold": 10000000000.0
+        },
+        {
+          "metric": "basket_per_month",
+          "threshold": 15
+        },
+        {
+          "metric": "highest_margin_pct",
+          "threshold": 50
+        },
+        {
+          "metric": "either_MC_P95",
+          "threshold": 60
+        }
+      ]
+    },
+    {
+      "run": {
+        "mode": "control",
+        "cost": 2,
+        "path": "B",
+        "inputs": {
+          "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+          "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+          "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+        },
+        "seed": {
+          "profiles.json": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+          "seed/base8962_symbol0.bin": "44a46b8f7602a88ddad061d27f3e3fae6a6de5a0707e4cd841871b20500b6097",
+          "seed/base8962_symbol1.bin": "d2509096badce916ad40d6d0a6d491e10a2e97e859934a219e2d46fa9f8c3343",
+          "seed/gate_D1_756.txt": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+        },
+        "xau_scale": 1.0,
+        "eur_scale": 1.0,
+        "nominal_growth_risk_multiplier": 1,
+        "runtime_sha256": "967893d37bbe325850418cfac45ad43d46c691c521460c383564676413c739f7",
+        "profile_sha256": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+        "core_signal_caches": {
+          "fresh_xau_tape.json": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+          "fresh_eur_tape.json": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7"
+        },
+        "expected_cutoff_utc": "2026-11-13T03:00:00Z"
+      },
+      "status": "NATIVE_TERMINAL",
+      "receipt_sha256": "e2b3899f98329ea0c51f4527beb07ddb6fd9dfea5553c478a4a97f81979df27e",
+      "ending_balance": 1543781722.6852021,
+      "floating_dd_pct": 59.679159518480716,
+      "highest_margin_pct": 50.763719006461756,
+      "minimum_equity": 94.27450000000047,
+      "basket_count": 2632,
+      "basket_per_month": 14.703910614525139,
+      "order_requests": 198675,
+      "settled_orders": 198675,
+      "max_open_positions": 1894,
+      "ending_balance_2018": 19731.40300002632,
+      "graduation_balance": 18371.892000028096,
+      "graduated_utc": "2019-06-20T07:15:00Z",
+      "annual_ending_balance": {
+        "2012": 394.1995000000487,
+        "2013": 1505.50100000048,
+        "2014": 4754.851500001318,
+        "2015": 13261.277000005304,
+        "2016": 24488.619000018254,
+        "2017": 25113.004000021643,
+        "2018": 19731.40300002632,
+        "2019": 22837.31431970776,
+        "2020": 279891.5854899071,
+        "2021": 578921.0728267413,
+        "2022": 2842122.0296495743,
+        "2023": 15381296.068845984,
+        "2024": 101570288.13647729,
+        "2025": 552732582.6742477,
+        "2026": 1543781722.6852021
+      },
+      "ledger_residual_usd": -0.001074075698852539,
+      "native_errors": [],
+      "modeled_known_margin_rejections": null,
+      "sampled_equity_monte_carlo": {
+        "12": {
+          "paths": 4000,
+          "p95": 82.55412335732188,
+          "p99": 87.76353588246052,
+          "breach60": 3126
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 81.7089350804826,
+          "p99": 87.2229639848254,
+          "breach60": 3095
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 81.04870634793807,
+          "p99": 86.77758937121675,
+          "breach60": 3066
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 81.02565654841372,
+          "p99": 87.11027222350693,
+          "breach60": 3074
+        }
+      },
+      "mc_max_block_p95_pct": 82.55412335732188,
+      "daily_regime_monte_carlo": {
+        "blocks": {
+          "20_0": {
+            "paths": 4000,
+            "p95": 80.55519795613061,
+            "p99": 86.22744210844928,
+            "breach60": 2957,
+            "fallback": 0
+          },
+          "20_1": {
+            "paths": 4000,
+            "p95": 80.46499250475514,
+            "p99": 86.60694284215627,
+            "breach60": 2889,
+            "fallback": 186
+          },
+          "60_0": {
+            "paths": 4000,
+            "p95": 78.34149944791189,
+            "p99": 84.04805548694392,
+            "breach60": 2628,
+            "fallback": 0
+          },
+          "60_1": {
+            "paths": 4000,
+            "p95": 78.44395341363196,
+            "p99": 84.10139225762984,
+            "breach60": 2574,
+            "fallback": 64
+          }
+        },
+        "worst_p95": 80.55519795613061
+      },
+      "numeric_gate_failures": [
+        {
+          "metric": "ending_balance",
+          "threshold": 10000000000.0
+        },
+        {
+          "metric": "basket_per_month",
+          "threshold": 15
+        },
+        {
+          "metric": "highest_margin_pct",
+          "threshold": 50
+        },
+        {
+          "metric": "either_MC_P95",
+          "threshold": 60
+        }
+      ]
+    }
+  ],
+  "study": "CP89 rebuilt archived 8962 Path B paired-cost controls, only",
+  "historical_b1_reproduction": {
+    "archive_commit": "13a6a1ca74da1ceab99c69e6757f2b814282d6ee",
+    "archived_balance_usd": 2536783493.7543283,
+    "archived_floating_dd_pct": 56.98613801239533,
+    "archived_baskets": 2654,
+    "compressed_archive_receipt_hash_reported": "4879c39408ef05fd075aacffe0ed8737cf51d8e0340cc0c8f6b2c0f0b47728f2",
+    "comparison": "balance, observed floating drawdown and basket count reproduced exactly; byte-for-byte receipt parity with the archive is not claimed"
+  },
+  "limits": "Both modeled M1 controls use archived retrospectively selected tapes; no prospective evidence. No-op parity for challenger runtime and sizing trials pending.",
+  "build_artifact": 16057939452,
+  "donor_artifact": 15432300301
+}
