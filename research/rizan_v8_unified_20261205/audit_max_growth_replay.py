@@ -29,7 +29,8 @@ def audit(directory):
             or config["Cost"] != run["cost"] or config["Leverage"] != 200
             or not all(config[name] for name in ("Xau", "Eur", "Btc"))
             or config["Adverse"] or summary["TotalContributions"] != 100 or data["CashFlows"]
-            or data.get("MaxGrowthDiagnostic", False) != (run["mode"] != "control")
+            or data.get("MaxGrowthDiagnostic", False) != (run["mode"] in ("growth", "full", "expand", "full-regime"))
+            or data.get("MaxGrowthSizingDiagnostic", False) != (run["mode"] == "sizing")
             or data.get("MaxGrowthSeedDiagnostic", False) != (run["mode"] in ("full", "expand", "full-regime"))
             or data.get("MaxGrowthCapitalHandoffRemoved", False) != (run["mode"] == "full-regime")):
         raise ValueError(f"Replay configuration mismatch: {directory}")
