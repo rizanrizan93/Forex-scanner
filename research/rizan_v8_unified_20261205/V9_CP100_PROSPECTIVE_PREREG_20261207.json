@@ -1,0 +1,71 @@
+{
+  "status": "PREREGISTERED_DIAGNOSTIC_BEFORE_TERMINAL_RESULTS",
+  "goal": "Maximum geometric net capital growth with prospective decision integrity for 2027–2037",
+  "aspirational_target_usd": 1000000000000,
+  "milestone_usd": 10000000000,
+  "initial_usd": 100,
+  "leverage": 200,
+  "history": "2012–2026 research data already inspected; not untouched OOS",
+  "deployment_window": "2027-01-01 through 2037-12-31, future market unknown",
+  "universe": {
+    "symbols": [
+      "EURUSD",
+      "XAUUSD"
+    ],
+    "timeframes": [
+      60,
+      240
+    ],
+    "rules": [
+      "20-bar breakout",
+      "20-bar liquidity sweep and close rejection",
+      "EMA20/80 trend pullback"
+    ],
+    "directions": [
+      "BUY",
+      "SELL"
+    ],
+    "geometry": [
+      {
+        "stop_atr": 1.25,
+        "target_r": 3,
+        "hold_min": 240
+      },
+      {
+        "stop_atr": 1.25,
+        "target_r": 5,
+        "hold_min": 480
+      },
+      {
+        "stop_atr": 0.75,
+        "target_r": 4,
+        "hold_min": 240
+      }
+    ],
+    "risk_fractions": [
+      0.02,
+      0.03,
+      0.04,
+      0.05
+    ],
+    "families_per_symbol": 12,
+    "contracts_per_symbol": 144
+  },
+  "selection": "No SOURCE15 input or winner family labels. Completed bars only. Last 32 shadow outcomes at paired costs, strict past maturity; cold start risk 2%; uncertainty-aware incremental risk; veto only when all upper bounds negative; one decision per symbol/time.",
+  "test": "Physical prefixes 2016 and 2018 regenerate both raw signals and selected contracts; native physical 2020 prefix seed-only B1 if available; no production changes.",
+  "source_sha256": "30919adb3c83a4896e8b5c9175dd0ddf50491118c63f610e82b40ee22523ba4c",
+  "risk_qualification": {
+    "floating_dd_pct_lt": 60,
+    "normal_stress_mc_p95_lt": 60,
+    "margin_pct_max": 50,
+    "baskets_per_month_min": 15,
+    "artificial_position_limit": false
+  },
+  "limitations": [
+    "New symmetric rules chosen in December 2026 after extensive historical research, so historical replay is diagnostic, not independent blind out-of-sample",
+    "BTC and growth engine not yet independently adapted in this module",
+    "Offline proxy shadow evaluation is not concurrent native execution",
+    "Native replay uses modeled M1, not certified broker tick execution",
+    "Actual future returns and profit cannot be guaranteed"
+  ]
+}
