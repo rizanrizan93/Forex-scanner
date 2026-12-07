@@ -1,0 +1,142 @@
+{
+  "checkpoint": "CP89_CONTROL_ONLY_INTERIM_NATIVE_TERMINAL",
+  "source_workflow_commit": "42829ad65329a99afc4eef1bf687b10c96a03972",
+  "runtime_artifact": 16057939452,
+  "donor_artifact": 15432300301,
+  "continuous_initial_wallet_usd": 100,
+  "qualifies": false,
+  "numeric_gate_failures": [
+    "ending_balance_below_10B",
+    "accepted_baskets_per_month_below_15",
+    "observed_margin_above_50_percent",
+    "monte_carlo_p95_above_60_percent"
+  ],
+  "daily_regime_monte_carlo": {
+    "blocks": {
+      "20_0": {
+        "paths": 4000,
+        "p95": 80.55519795613061,
+        "p99": 86.22744210844928,
+        "breach60": 2957,
+        "fallback": 0
+      },
+      "20_1": {
+        "paths": 4000,
+        "p95": 80.46499250475514,
+        "p99": 86.60694284215627,
+        "breach60": 2889,
+        "fallback": 186
+      },
+      "60_0": {
+        "paths": 4000,
+        "p95": 78.34149944791189,
+        "p99": 84.04805548694392,
+        "breach60": 2628,
+        "fallback": 0
+      },
+      "60_1": {
+        "paths": 4000,
+        "p95": 78.44395341363196,
+        "p99": 84.10139225762984,
+        "breach60": 2574,
+        "fallback": 64
+      }
+    },
+    "worst_p95": 80.55519795613061
+  },
+  "accepted_baskets": 2632,
+  "result": {
+    "run": {
+      "mode": "control",
+      "cost": 2,
+      "path": "B",
+      "inputs": {
+        "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+        "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+        "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+      },
+      "seed": {
+        "profiles.json": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+        "seed/base8962_symbol0.bin": "44a46b8f7602a88ddad061d27f3e3fae6a6de5a0707e4cd841871b20500b6097",
+        "seed/base8962_symbol1.bin": "d2509096badce916ad40d6d0a6d491e10a2e97e859934a219e2d46fa9f8c3343",
+        "seed/gate_D1_756.txt": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+      },
+      "xau_scale": 1.0,
+      "eur_scale": 1.0,
+      "nominal_growth_risk_multiplier": 1,
+      "runtime_sha256": "967893d37bbe325850418cfac45ad43d46c691c521460c383564676413c739f7",
+      "profile_sha256": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+      "core_signal_caches": {
+        "fresh_xau_tape.json": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+        "fresh_eur_tape.json": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7"
+      },
+      "expected_cutoff_utc": "2026-11-13T03:00:00Z"
+    },
+    "status": "NATIVE_TERMINAL",
+    "receipt_sha256": "e2b3899f98329ea0c51f4527beb07ddb6fd9dfea5553c478a4a97f81979df27e",
+    "ending_balance": 1543781722.6852021,
+    "floating_dd_pct": 59.679159518480716,
+    "highest_margin_pct": 50.763719006461756,
+    "minimum_equity": 94.27450000000047,
+    "basket_count": 2632,
+    "basket_per_month": 14.703910614525139,
+    "order_requests": 198675,
+    "settled_orders": 198675,
+    "max_open_positions": 1894,
+    "ending_balance_2018": 19731.40300002632,
+    "graduation_balance": 18371.892000028096,
+    "graduated_utc": "2019-06-20T07:15:00Z",
+    "annual_ending_balance": {
+      "2012": 394.1995000000487,
+      "2013": 1505.50100000048,
+      "2014": 4754.851500001318,
+      "2015": 13261.277000005304,
+      "2016": 24488.619000018254,
+      "2017": 25113.004000021643,
+      "2018": 19731.40300002632,
+      "2019": 22837.31431970776,
+      "2020": 279891.5854899071,
+      "2021": 578921.0728267413,
+      "2022": 2842122.0296495743,
+      "2023": 15381296.068845984,
+      "2024": 101570288.13647729,
+      "2025": 552732582.6742477,
+      "2026": 1543781722.6852021
+    },
+    "ledger_residual_usd": -0.001074075698852539,
+    "native_errors": [],
+    "modeled_known_margin_rejections": null,
+    "sampled_equity_monte_carlo": {
+      "12": {
+        "paths": 4000,
+        "p95": 82.55412335732188,
+        "p99": 87.76353588246052,
+        "breach60": 3126
+      },
+      "24": {
+        "paths": 4000,
+        "p95": 81.7089350804826,
+        "p99": 87.2229639848254,
+        "breach60": 3095
+      },
+      "48": {
+        "paths": 4000,
+        "p95": 81.04870634793807,
+        "p99": 86.77758937121675,
+        "breach60": 3066
+      },
+      "96": {
+        "paths": 4000,
+        "p95": 81.02565654841372,
+        "p99": 87.11027222350693,
+        "breach60": 3074
+      }
+    },
+    "mc_max_block_p95_pct": 82.55412335732188
+  },
+  "limitations": [
+    "Only CP89 rebuilt archived control under cost 2x and modeled Path B; not equivalent to earlier V4 overlay.",
+    "Archived hindsight-based family selection; no prospective or live proof.",
+    "Normal-cost control, exact no-op parity and sizing challengers are pending."
+  ]
+}
