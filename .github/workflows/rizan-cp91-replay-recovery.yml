@@ -1,0 +1,123 @@
+name: RIZAN CP91 isolated replay recovery
+on:
+  push:
+    branches: ['research/v9-cp91-basket-admission-20261207']
+    paths:
+      - '.github/workflows/rizan-cp91-replay-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and self-test pinned CP91 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=research/rizan_v8_unified_20261205
+          python "$p/prepare_cp56.py" "$RUNNER_TEMP/cp91" --dotnet "$(command -v dotnet)"
+          cd "$RUNNER_TEMP/cp91/build"
+          dotnet NovemberReplay.dll --unified-selftest
+          dotnet NovemberReplay.dll --cp51-selftest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cp91-native-runtime
+          path: ${{ runner.temp }}/cp91/build
+          retention-days: 14
+          if-no-files-found: error
+  replay:
+    needs: native-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp91-native-runtime
+          path: ${{ runner.temp }}/runtime
+      - name: Find exact private canonical cache; fail closed if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          id="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false and (.name == "RIZAN_V8_CANONICAL_CACHE_CP31" or .name == "RIZAN_V8_CANONICAL_CACHE_CP31.zip")) | .id' | head -n 1)"
+          if [[ -z "$id" ]]; then
+            echo "::error::Canonical private cache artifact absent. Restore original CP31 cache; do not substitute prices."
+            exit 2
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/cache.zip"
+          python - <<'PY'
+          import zipfile, pathlib, os, shutil, hashlib
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          out = root / "inputs"
+          out.mkdir()
+          expected = {
+              "xau_2012_2026.csv":"defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+              "eur_2012_2026.csv":"710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+              "BTCUSD_M1.csv":"9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"}
+          with zipfile.ZipFile(root/"cache.zip") as archive:
+              nested = [x for x in archive.namelist() if pathlib.PurePosixPath(x).name=="RIZAN_V8_CANONICAL_CACHE_CP31.zip"]
+              if nested:
+                  assert len(nested)==1
+                  with archive.open(nested[0]) as src, (root/"inner.zip").open("wb") as dst:
+                      shutil.copyfileobj(src,dst)
+          with zipfile.ZipFile(root/("inner.zip" if (root/"inner.zip").exists() else "cache.zip")) as archive:
+              for name, sha in expected.items():
+                  matches=[x for x in archive.namelist() if pathlib.PurePosixPath(x).name==name]
+                  assert len(matches)==1, name
+                  with archive.open(matches[0]) as src, (out/name).open("wb") as dst:
+                      shutil.copyfileobj(src,dst)
+                  with (out/name).open("rb") as f:
+                      assert hashlib.file_digest(f,"sha256").hexdigest()==sha, name
+          print("All three canonical input hashes verified.")
+          PY
+      - name: Restore SOURCE15 and run paired-cost CP91
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy pandas numba
+          p=research/rizan_v8_unified_20261205
+          python "$p/restore_source15.py" "$RUNNER_TEMP/inputs" "$RUNNER_TEMP/source15"
+          mkdir -p "$RUNNER_TEMP/results"
+          for mode in control fills evidence; do
+            for cost in 1 2; do
+              modifier=()
+              if [[ "$mode" != control ]]; then modifier=(--cp91-baskets "$mode"); fi
+              python "$p/run_replay.py" rank-friction-aware "$cost" --cp90-neutral raw "${modifier[@]}" --inputs "$RUNNER_TEMP/inputs" --source15 "$RUNNER_TEMP/source15/cp17_source" --runtime "$RUNNER_TEMP/runtime/NovemberReplay.dll" --dotnet "$(command -v dotnet)" --output "$RUNNER_TEMP/results/$mode-B$cost"
+            done
+          done
+          python "$p/audit_results.py" --inputs "$RUNNER_TEMP/inputs" --output "$RUNNER_TEMP/audit" "$RUNNER_TEMP/results/"*
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cp91-replay-audit
+          path: |
+            ${{ runner.temp }}/audit/*.json
+            ${{ runner.temp }}/results/*/run.json
+            ${{ runner.temp }}/results/*/exit_code
+            ${{ runner.temp }}/results/*/native.log
+          if-no-files-found: warn
+          retention-days: 14
