@@ -1,0 +1,374 @@
+{
+  "study": "Companion paired-cost SOURCE15 controls after CP91",
+  "replayed_commit": "0bceeba85ec9dca177043a4067f76c1517a1bf08",
+  "cutoff_exclusive": "2026-11-13T03:00:00Z",
+  "initial_wallet": 100,
+  "results": [
+    {
+      "mode": "archived-source15",
+      "native_cost_multiplier": 1,
+      "runtime_sha256": "dd4368b046eed72e5f4e6362950a47e99245a692b5ba2ee12510e9c9af716377",
+      "profile_sha256": "49c178c2decbdc8876322fa5644d481105fd916004139121f1d9e18eccfddf46",
+      "raw_native_receipt_sha256": "bf20a1ba80bec7dedab251b32c8b91f6a2d30b969606f0b1d4b98ef9e14c272e",
+      "terminal_balance_usd": 100384.39814854765,
+      "end_2018_usd": 100508.39168417633,
+      "filled_baskets": 2767,
+      "filled_baskets_per_calendar_month": 15.458100558659218,
+      "filled_baskets_by_symbol": {
+        "XAUUSD": 1007,
+        "EURUSD": 1734,
+        "BTCUSD": 26
+      },
+      "floating_dd_pct": 44.98765946702211,
+      "max_margin_pct": 37.1574728703823,
+      "sampled_equity_worst_p95_pct": 59.386193223172334,
+      "daily_regime_worst_p95_pct": 59.13777431903213,
+      "sampled_equity_mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 59.386193223172334,
+          "p99": 67.17639259736731,
+          "breach60": 177
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 58.727423990646386,
+          "p99": 65.53731645781336,
+          "breach60": 164
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 56.82709387903636,
+          "p99": 63.75886467587294,
+          "breach60": 101
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 53.703175192211184,
+          "p99": 60.70326643605375,
+          "breach60": 50
+        }
+      },
+      "daily_regime_mc": {
+        "20_0": {
+          "paths": 4000,
+          "p95": 58.4161729817032,
+          "p99": 65.47225178013977,
+          "breach60": 146,
+          "fallback": 0
+        },
+        "20_1": {
+          "paths": 4000,
+          "p95": 59.13777431903213,
+          "p99": 65.60425565025506,
+          "breach60": 167,
+          "fallback": 186
+        },
+        "60_0": {
+          "paths": 4000,
+          "p95": 54.69916883693132,
+          "p99": 61.21147917003953,
+          "breach60": 54,
+          "fallback": 0
+        },
+        "60_1": {
+          "paths": 4000,
+          "p95": 54.063093141183074,
+          "p99": 61.12986478576313,
+          "breach60": 63,
+          "fallback": 64
+        }
+      },
+      "native_counters": {
+        "MinimumLotUnaffordable": 136,
+        "NativeAdmissionRejected": 2778,
+        "DailyContractLimit": 202,
+        "PersistentPairedNegativeRejected": 1136
+      }
+    },
+    {
+      "mode": "cp90-filtered",
+      "native_cost_multiplier": 1,
+      "runtime_sha256": "dd4368b046eed72e5f4e6362950a47e99245a692b5ba2ee12510e9c9af716377",
+      "profile_sha256": "42859ec99b4c3c38e23c8e4c51b727100e8117059eb459da6d68dcd80e7f323e",
+      "raw_native_receipt_sha256": "1a7fee063ef710d645dc91a6300f4689556446e9305a0e51c28cf54805695e43",
+      "terminal_balance_usd": 77.41361214121228,
+      "end_2018_usd": 84.05749999997984,
+      "filled_baskets": 188,
+      "filled_baskets_per_calendar_month": 1.0502793296089385,
+      "filled_baskets_by_symbol": {
+        "EURUSD": 175,
+        "XAUUSD": 7,
+        "BTCUSD": 6
+      },
+      "floating_dd_pct": 35.6275936593395,
+      "max_margin_pct": 25.21266117423163,
+      "sampled_equity_worst_p95_pct": 60.44152919394299,
+      "daily_regime_worst_p95_pct": 57.40116666241229,
+      "sampled_equity_mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 60.44152919394299,
+          "p99": 67.65590919389307,
+          "breach60": 210
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 56.079870257750876,
+          "p99": 63.0199130506925,
+          "breach60": 95
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 55.395607889138596,
+          "p99": 63.34203012993339,
+          "breach60": 88
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 56.07197592395248,
+          "p99": 63.57728757652173,
+          "breach60": 103
+        }
+      },
+      "daily_regime_mc": {
+        "20_0": {
+          "paths": 4000,
+          "p95": 56.17918195570889,
+          "p99": 63.19004105679652,
+          "breach60": 91,
+          "fallback": 0
+        },
+        "20_1": {
+          "paths": 4000,
+          "p95": 57.40116666241229,
+          "p99": 65.40931818722913,
+          "breach60": 131,
+          "fallback": 186
+        },
+        "60_0": {
+          "paths": 4000,
+          "p95": 55.34563102714488,
+          "p99": 62.39456297740495,
+          "breach60": 71,
+          "fallback": 0
+        },
+        "60_1": {
+          "paths": 4000,
+          "p95": 56.74840716704899,
+          "p99": 65.9779130796212,
+          "breach60": 134,
+          "fallback": 64
+        }
+      },
+      "native_counters": {
+        "MinimumLotUnaffordable": 4139,
+        "PersistentPairedNegativeRejected": 1229,
+        "NativeAdmissionRejected": 3211,
+        "DailyContractLimit": 308
+      }
+    },
+    {
+      "mode": "archived-source15",
+      "native_cost_multiplier": 2,
+      "runtime_sha256": "dd4368b046eed72e5f4e6362950a47e99245a692b5ba2ee12510e9c9af716377",
+      "profile_sha256": "49c178c2decbdc8876322fa5644d481105fd916004139121f1d9e18eccfddf46",
+      "raw_native_receipt_sha256": "6e7ebc67270ee8103488cce9e7bbd8a38bb919e3d365ebdd953c104a82e6d4ea",
+      "terminal_balance_usd": 24648.729548542542,
+      "end_2018_usd": 24654.510500015633,
+      "filled_baskets": 2135,
+      "filled_baskets_per_calendar_month": 11.927374301675977,
+      "filled_baskets_by_symbol": {
+        "XAUUSD": 748,
+        "EURUSD": 1365,
+        "BTCUSD": 22
+      },
+      "floating_dd_pct": 44.9388075202222,
+      "max_margin_pct": 25.05654578671296,
+      "sampled_equity_worst_p95_pct": 59.52004533741907,
+      "daily_regime_worst_p95_pct": 59.46063860746186,
+      "sampled_equity_mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 59.52004533741907,
+          "p99": 66.89585017995074,
+          "breach60": 181
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 58.36278261828578,
+          "p99": 67.1058991005378,
+          "breach60": 156
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 56.61812867377151,
+          "p99": 64.69793291003808,
+          "breach60": 108
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 56.304073052479765,
+          "p99": 63.62966575260545,
+          "breach60": 108
+        }
+      },
+      "daily_regime_mc": {
+        "20_0": {
+          "paths": 4000,
+          "p95": 58.22921692333583,
+          "p99": 65.54833886370682,
+          "breach60": 142,
+          "fallback": 0
+        },
+        "20_1": {
+          "paths": 4000,
+          "p95": 59.46063860746186,
+          "p99": 67.40028713260295,
+          "breach60": 176,
+          "fallback": 186
+        },
+        "60_0": {
+          "paths": 4000,
+          "p95": 57.41134421509432,
+          "p99": 64.72179653907725,
+          "breach60": 116,
+          "fallback": 0
+        },
+        "60_1": {
+          "paths": 4000,
+          "p95": 57.437443209805394,
+          "p99": 64.69078702337391,
+          "breach60": 120,
+          "fallback": 64
+        }
+      },
+      "native_counters": {
+        "MinimumLotUnaffordable": 173,
+        "NativeAdmissionRejected": 3362,
+        "DailyContractLimit": 260,
+        "PersistentPairedNegativeRejected": 1136
+      }
+    },
+    {
+      "mode": "cp90-filtered",
+      "native_cost_multiplier": 2,
+      "runtime_sha256": "dd4368b046eed72e5f4e6362950a47e99245a692b5ba2ee12510e9c9af716377",
+      "profile_sha256": "42859ec99b4c3c38e23c8e4c51b727100e8117059eb459da6d68dcd80e7f323e",
+      "raw_native_receipt_sha256": "aa493096ff14a33936dae6cea33672c9fc3f164c4d331482d944311b32ecfcbb",
+      "terminal_balance_usd": 80.22379854596845,
+      "end_2018_usd": 83.3290000000084,
+      "filled_baskets": 71,
+      "filled_baskets_per_calendar_month": 0.39664804469273746,
+      "filled_baskets_by_symbol": {
+        "EURUSD": 67,
+        "XAUUSD": 3,
+        "BTCUSD": 1
+      },
+      "floating_dd_pct": 33.367554520677686,
+      "max_margin_pct": 16.27340689786806,
+      "sampled_equity_worst_p95_pct": 51.59944834321158,
+      "daily_regime_worst_p95_pct": 48.36298736925623,
+      "sampled_equity_mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 51.59944834321158,
+          "p99": 58.70043114594563,
+          "breach60": 29
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 46.40389219420617,
+          "p99": 54.34267428922374,
+          "breach60": 3
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 46.653932752014796,
+          "p99": 54.41803162160963,
+          "breach60": 3
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 47.663175338072236,
+          "p99": 55.77937607913142,
+          "breach60": 19
+        }
+      },
+      "daily_regime_mc": {
+        "20_0": {
+          "paths": 4000,
+          "p95": 47.36247170859415,
+          "p99": 54.648929999291326,
+          "breach60": 10,
+          "fallback": 0
+        },
+        "20_1": {
+          "paths": 4000,
+          "p95": 48.36298736925623,
+          "p99": 56.37514659535717,
+          "breach60": 16,
+          "fallback": 186
+        },
+        "60_0": {
+          "paths": 4000,
+          "p95": 47.366898322322555,
+          "p99": 55.350073023715375,
+          "breach60": 16,
+          "fallback": 0
+        },
+        "60_1": {
+          "paths": 4000,
+          "p95": 47.9589993771731,
+          "p99": 57.8705936677287,
+          "breach60": 26,
+          "fallback": 64
+        }
+      },
+      "native_counters": {
+        "MinimumLotUnaffordable": 4360,
+        "PersistentPairedNegativeRejected": 1229,
+        "NativeAdmissionRejected": 2798,
+        "DailyContractLimit": 274
+      }
+    }
+  ],
+  "limitations": [
+    "Archival SOURCE15 selection by itself does not establish prospective validity.",
+    "CP90 filtered vs CP90 raw compares the uniform legacy filter toggles under the same neutral rank and sizing policy.",
+    "Archived SOURCE15 vs neutral CP90 jointly changes tape policy and risk policy. Diagnostic before first differing tape row separates the early divergence, but not the complete terminal effect."
+  ],
+  "archive_vs_neutral_raw_exact_40_byte_signal_record_match": [
+    {
+      "symbol": 0,
+      "archived_rows": 5193,
+      "raw_rows": 5194,
+      "archived_only_exact_rows": 0,
+      "raw_only_exact_rows": 1,
+      "first_raw_only_utc": "2016-01-15T13:30:00+00:00"
+    },
+    {
+      "symbol": 1,
+      "archived_rows": 4150,
+      "raw_rows": 4151,
+      "archived_only_exact_rows": 0,
+      "raw_only_exact_rows": 1,
+      "first_raw_only_utc": "2014-11-07T13:30:00+00:00"
+    }
+  ],
+  "archive_vs_neutral_raw_year_2012_usd": {
+    "1": {
+      "archived": 877.0704999999932,
+      "neutral_raw": 83.58249999998696
+    },
+    "2": {
+      "archived": 641.2210000001129,
+      "neutral_raw": 86.33100000000702
+    }
+  },
+  "raw_vs_filtered_native_order_ledger_identical": {
+    "1": true,
+    "2": true
+  },
+  "note": "No real tick or forward validation. No deployment change."
+}
