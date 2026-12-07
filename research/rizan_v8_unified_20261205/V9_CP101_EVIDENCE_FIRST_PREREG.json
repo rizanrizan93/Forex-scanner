@@ -1,0 +1,14 @@
+{
+  "status": "PREREGISTERED_BEFORE_NATIVE_RUN",
+  "parent": "f0b2d1cf1a644524a4652b0ce999762714e91e38",
+  "cp100_actual": {
+    "terminal": 60.2379999999959,
+    "baskets": 20,
+    "pf": 0,
+    "unaffordable_min_lot": 16724,
+    "dd": 39.7620000000041
+  },
+  "change": "Require >=16 strictly matured paired-cost shadow outcomes and positive worst-cost mean log growth minus one standard error before trading. At 16–31 observations use risk index 0; at >=32 allow index 0–3 based on conservative score. Same symmetric strategy library, geometry, margin admission 45%, profile guard, source feed, cost1; no use of historical winning families. Preregister before CP101 terminal.",
+  "source_sha256": "6dd5fe0d607b62ddd14957161ff71c6c3a80eab3902d1ceb99d608b2f57a437c",
+  "limitations": "Historical data examined during prior research; offline forward-scanned shadow outcomes held to maturity, no concurrent native shadow. No production changes."
+}
