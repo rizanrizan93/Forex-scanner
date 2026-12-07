@@ -1558,6 +1558,50 @@
       "raw_receipt_sha256": "2c20ff213f28cd7d28482123a14047cc8b5709afb500b131b085da3aa5eeff71",
       "runtime_sha256": "19742a40dca1930fd42cab05b2e051b6bfe9567448cd61e263f373bf559fba06",
       "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-cp17b-seed-rank",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-cp17b-seed-rank_B1.json",
+      "end_usd": 25694.352249594507,
+      "wider_spread": false,
+      "raw_receipt_sha256": "09318b188378df83dfe3cc1a20be48638f35c7dcd2a71b6f6acec96a2ab21440",
+      "runtime_sha256": "0a8a5744db1344699fe65b0916f36dcc2007c78326b7c85d5638931aabc6a663",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-cp17b-seed-veto",
+      "cost": 1,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-cp17b-seed-veto_B1.json",
+      "end_usd": 85027.38354500545,
+      "wider_spread": false,
+      "raw_receipt_sha256": "5f3208e51526412f749f6a6573d419a655e9c54f5612db371f8757ee8dea4da0",
+      "runtime_sha256": "0a8a5744db1344699fe65b0916f36dcc2007c78326b7c85d5638931aabc6a663",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-cp17b-seed-rank",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-cp17b-seed-rank_B2.json",
+      "end_usd": 5435.923440895362,
+      "wider_spread": false,
+      "raw_receipt_sha256": "77598e4e0beaa08297f493b0a2213062d71072071d930f4b5033d1a013a33d54",
+      "runtime_sha256": "0a8a5744db1344699fe65b0916f36dcc2007c78326b7c85d5638931aabc6a663",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
+    },
+    {
+      "arm": "v9-cp17b-seed-veto",
+      "cost": 2,
+      "status": "NATIVE_TERMINAL",
+      "receipt": "receipts/v9-cp17b-seed-veto_B2.json",
+      "end_usd": 16100.070145117688,
+      "wider_spread": false,
+      "raw_receipt_sha256": "aba9f51dbd0101e9940f32318a3e7ab4839744f3caa3a294236bf21bf4c2a773",
+      "runtime_sha256": "0a8a5744db1344699fe65b0916f36dcc2007c78326b7c85d5638931aabc6a663",
+      "profile_sha256": "c7b87eee38583fb55f4ba697b38acbb1342b5020f6b93b4e7cc507f1c3052eec"
     }
   ],
   "failed_attempts": [

@@ -35,6 +35,9 @@ def main():
     prereg = ("V9_CP80_SOURCE15_CAPACITY_PREREG.json" if args.source15_policy
               else "V9_CP80_EARLY_LOSS_BUDGET_PREREG.json")
     runtime = digest(args.runtime)
+    disabled_run = read(args.disabled_control / "run.json")
+    if disabled_run["runtime_sha256"] != runtime or switch in disabled_run["control_variables"]:
+        raise ValueError("Expected a disabled control from the same compiled runtime")
     results = []
     for cost in (1, 2):
         control, prior_sha = load(args.controls / f"B{cost}")
@@ -88,7 +91,7 @@ def main():
         status="PAIRED_ELIGIBLE_FOR_FOLLOW_UP" if eligible else "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
         prereg=prereg, control=CONTROL, eligible=eligible,
         canonical_inputs=CANONICAL, disabled_control_raw_exact=True,
-        disabled_control_runtime_sha256=read(args.disabled_control / "run.json")["runtime_sha256"],
+        disabled_control_runtime_sha256=disabled_run["runtime_sha256"],
         rows=results,
     ), indent=2, allow_nan=False) + "\n")
 

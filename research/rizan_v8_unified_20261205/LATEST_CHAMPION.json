@@ -187,6 +187,14 @@
       "prereg": "V9_CP80_EARLY_LOSS_BUDGET_PREREG.json",
       "terminal": "V9_CP80_EARLY_LOSS_BUDGET_TERMINAL.json",
       "promotion": false
+    },
+    "cp80_source15_veto": {
+      "prereg": "V9_CP80_SOURCE15_CAPACITY_PREREG.json",
+      "terminal": "V9_CP80_SOURCE15_CAPACITY_TERMINAL.json",
+      "promotion": false,
+      "ending_normal_usd": 85027.38354500545,
+      "ending_2x_usd": 16100.070145117688,
+      "scope": "Paired growth challenger versus CP56 donor. Fails sampled-equity MC, activity, and late growth."
     }
   },
   "native_development_references": {

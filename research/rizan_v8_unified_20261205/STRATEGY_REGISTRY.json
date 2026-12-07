@@ -536,5 +536,11 @@
     "prereg": "V9_CP80_EARLY_LOSS_BUDGET_PREREG.json",
     "terminal": "V9_CP80_EARLY_LOSS_BUDGET_TERMINAL.json",
     "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION"
+  },
+  "cp80_source15_capacity": {
+    "prereg": "V9_CP80_SOURCE15_CAPACITY_PREREG.json",
+    "terminal": "V9_CP80_SOURCE15_CAPACITY_TERMINAL.json",
+    "status": "PAIRED_NATIVE_TERMINAL_NO_PROMOTION",
+    "native_signals_and_contracts_unchanged": true
   }
 }
