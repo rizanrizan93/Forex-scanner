@@ -1,0 +1,12 @@
+{
+  "status": "PREREGISTERED_BEFORE_CP102_TERMINAL",
+  "initial": 100,
+  "goal_usd": 1000000000000,
+  "minimum_milestone": 10000000000,
+  "maximum": "uncapped",
+  "baseline": "CP99 comparative gate, same CP17B tape and V4 runtime",
+  "cutoff": "2020-12-31T21:59:00Z",
+  "change": "Admission margin cap 40% only; compare B1/B2, no changes to targets, exits, family list, gate or base profile. Separate boost-margin arm only after control.",
+  "criteria": "Maximize net geometric growth; preserve normal/stress DD and MC P95 below 60%, observed margin <=50%, >=15 baskets/month for promotion. Historical discovery is not prospective certification.",
+  "forward": "2027–2037 freeze prior library using information available by deployment date, update only from matured events, separate future evaluation. No main/frozen/VPS/LIVE changes."
+}
