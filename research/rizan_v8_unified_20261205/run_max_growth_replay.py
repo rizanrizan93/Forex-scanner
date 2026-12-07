@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -22,6 +23,9 @@ CACHES = {
 
 
 def run(args):
+    if not math.isfinite(args.growth_scale) or args.growth_scale <= 0 or (
+            args.growth_scale != 1 and args.mode != "growth"):
+        raise ValueError("An explicit positive risk scale is supported only for the preserved-seed growth arm")
     verify(args.inputs, CANONICAL)
     verify(args.donor, RECOVERED)
     output = args.output.resolve()
@@ -36,9 +40,9 @@ def run(args):
         case["Id"] = f"CP87_8962_{args.mode.upper()}"
         case["BtcBatchOrders"] = 2_147_483_647
         case["BtcBatchMargin"] = 1
-        if args.mode == "expand":
-            case["XauRisk"] *= 1.25
-            case["EurRisk"] *= 1.25
+        scale = 1.25 if args.mode == "expand" else args.growth_scale
+        case["XauRisk"] *= scale
+        case["EurRisk"] *= scale
         profile.write_text(json.dumps(profiles, indent=2) + "\n")
     macro = output / "macro_off.json"
     macro.write_text("[]\n")
@@ -55,6 +59,7 @@ def run(args):
         env["RESEARCH_CP87_MAX_GROWTH"] = args.mode
     (output / "run.json").write_text(json.dumps({
         "mode": args.mode, "cost": args.cost, "path": "B", "inputs": CANONICAL, "seed": RECOVERED,
+        "nominal_growth_risk_multiplier": 1.25 if args.mode == "expand" else args.growth_scale,
         "runtime_sha256": digest(args.runtime), "profile_sha256": digest(profile),
         "core_signal_caches": CACHES, "expected_cutoff_utc": "2026-11-13T03:00:00Z",
     }, indent=2) + "\n")
@@ -71,6 +76,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=("control", "growth", "full", "expand"))
     parser.add_argument("cost", type=int, choices=(1, 2))
+    parser.add_argument("--growth-scale", type=float, default=1,
+                        help="Multiply the archived nominal XAU and EUR risk only after the original handoff")
     for option in ("inputs", "donor", "dotnet", "runtime", "output"):
         parser.add_argument(f"--{option}", type=Path, required=True)
     raise SystemExit(run(parser.parse_args()))

@@ -1,0 +1,90 @@
+{
+  "research_mode": "RETROSPECTIVE_MODELED_NATIVE_M1",
+  "benchmark_archive": "research/8962_equity_capacity_v4_20261201/FULL_B1_NATIVE_TERMINAL_RECEIPT_20261201.json",
+  "rows": [
+    {
+      "run": {
+        "mode": "full",
+        "cost": 1,
+        "path": "B",
+        "inputs": {
+          "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+          "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+          "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+        },
+        "seed": {
+          "profiles.json": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+          "seed/base8962_symbol0.bin": "44a46b8f7602a88ddad061d27f3e3fae6a6de5a0707e4cd841871b20500b6097",
+          "seed/base8962_symbol1.bin": "d2509096badce916ad40d6d0a6d491e10a2e97e859934a219e2d46fa9f8c3343",
+          "seed/gate_D1_756.txt": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+        },
+        "runtime_sha256": "db5213df6fa12ecffcfce9732795bb56ec2a472946c6c4490b65c4295a631b15",
+        "profile_sha256": "c6e4480bb033838778124e0af5ab019b495c1508b04087ad17fa600e6d23e0cc",
+        "core_signal_caches": {
+          "fresh_xau_tape.json": "be7347fa0faa699aac740e0dbfe46f798250bf1cf809a751fb0e1657e66e308e",
+          "fresh_eur_tape.json": "a3ac1d202d1c881c0ae96423ef4cd3c089d54816a1e9b6b61cfcb21f959846d7"
+        },
+        "expected_cutoff_utc": "2026-11-13T03:00:00Z"
+      },
+      "status": "NATIVE_TERMINAL",
+      "receipt_sha256": "22f8c393ff391f737bb66a116ba67b64c548bb4bb2f8e4e20fc080e96d3422e1",
+      "ending_balance": 117.44369997799936,
+      "floating_dd_pct": 99.62177110275276,
+      "highest_margin_pct": 61.10738694076666,
+      "minimum_equity": 92.50019997808863,
+      "basket_count": 3287,
+      "basket_per_month": 18.363128491620113,
+      "raw_order_count": 3287,
+      "max_open_positions": 1,
+      "ending_balance_2018": 2901.6329999820045,
+      "graduation_balance": 0,
+      "graduated_utc": null,
+      "annual_ending_balance": {
+        "2012": 452.798499999923,
+        "2013": 1245.119999999722,
+        "2014": 5301.217999999036,
+        "2015": 9038.712999997073,
+        "2016": 5698.095999987965,
+        "2017": 6740.2114999847945,
+        "2018": 2901.6329999820045,
+        "2019": 752.9661999792238,
+        "2020": 383.71424997879444,
+        "2021": 336.80729997856236,
+        "2022": 313.1703499784331,
+        "2023": 228.4358499783396,
+        "2024": 148.93249997822127,
+        "2025": 124.28719997811592,
+        "2026": 117.44369997799936
+      },
+      "ledger_residual_usd": 1.9241497284383513e-11,
+      "sampled_equity_monte_carlo": {
+        "12": {
+          "paths": 4000,
+          "p95": 99.5200778299869,
+          "p99": 99.88206960566957,
+          "breach60": 3998
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 99.61431434808523,
+          "p99": 99.91509332076231,
+          "breach60": 3999
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 99.65049972556639,
+          "p99": 99.91258763008986,
+          "breach60": 3998
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 99.68115664404333,
+          "p99": 99.92611307979892,
+          "breach60": 4000
+        }
+      },
+      "mc_max_block_p95_pct": 99.68115664404333
+    }
+  ],
+  "status": "FULL_B1_TERMINAL_OTHER_ARMS_PENDING"
+}
