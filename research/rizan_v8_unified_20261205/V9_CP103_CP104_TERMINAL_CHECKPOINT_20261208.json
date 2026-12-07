@@ -1,0 +1,72 @@
+{
+  "status": "CP103_PAIRED_TERMINAL_GROWTH_IMPROVED_MC_FAIL_CP104_PARTIAL",
+  "parent": "60e416fbcc505edc64a79c1799bf151862a6d5bd",
+  "initial_usd": 100,
+  "target_usd": 1000000000000,
+  "cutoff": "2020-12-31T21:59:00Z",
+  "arms": [
+    {
+      "cost": 1,
+      "ending_balance": 14275374.838185813,
+      "dd": 51.62386145300687,
+      "margin": 45.81625864352291,
+      "mc_p95": 75.19754699537498,
+      "pf": 1.3914204700680022,
+      "baskets": 1643,
+      "orders": 12971,
+      "graduation_balance": 255410.12049993713,
+      "seed_dd": 37.214540693372676,
+      "ledger_residual": -0.0000010970979928970337,
+      "receipt_sha256": "a259bd3949235503fc0fba399d1f6f9fd5ec6170fd034a299b29f6d6bb341cf9",
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "mc_paths": 16000,
+      "risk_pass": false
+    },
+    {
+      "cost": 2,
+      "ending_balance": 854795.1160215123,
+      "dd": 59.82290134602367,
+      "margin": 42.00091004361675,
+      "mc_p95": 79.55908989383377,
+      "pf": 1.4979850555601861,
+      "baskets": 1632,
+      "orders": 2979,
+      "graduation_balance": 37939.14650002674,
+      "seed_dd": 47.45983557663639,
+      "ledger_residual": 6.984919309616089e-10,
+      "receipt_sha256": "6e980e7fe6653641291d26e3c916b08de33d40a3425ebf825ea434cd6b36c147",
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "mc_paths": 16000,
+      "risk_pass": false
+    }
+  ],
+  "cp104": {
+    "terminal": false,
+    "last_date": "2013-12-02",
+    "last_balance_b1": 3722.215999999635,
+    "last_balance_b2": 1699.2755000004936,
+    "reason": "200s tool execution timeout",
+    "physical_2018_prefix_tests": 2,
+    "boosted": 237,
+    "vetoed": 907,
+    "overlap": 0,
+    "no_running_process": true
+  },
+  "archive": {
+    "name": "RIZAN_CP103_CP104_BOOTSTRAP_EVIDENCE_20261208.zip",
+    "bytes": 4202168,
+    "sha256": "9d7964cb9b6928c3e05145a1576c6c9132d80f537f8d501fd50bc503fc888ded",
+    "files": 63
+  },
+  "limitations": [
+    "Historically selected SOURCE15, offline shadow, fixed CP99 eligibility gate and modeled M1; not fully prospective",
+    "No full 2012–2026 terminal CP103/104",
+    "Stress observed DD close to 60%; MC fails; full broker capacity not certified",
+    "No changes main, frozen, VPS or LIVE"
+  ],
+  "next": "CP103 becomes paired-cost growth leader on physical 2020 prefix; complete CP104 sequentially before ranking; run full CP103/104 paired-cost and audit prospective selection."
+}
