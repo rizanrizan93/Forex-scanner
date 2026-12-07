@@ -16,6 +16,7 @@ internal static class MaxGrowthReplay
 {
 #if REPLAY
     static readonly string? Mode = Environment.GetEnvironmentVariable("RESEARCH_CP87_MAX_GROWTH");
+    internal static bool Selective => Mode == "selective";
     internal static bool Growth => Mode is "growth" or "full" or "expand" or "full-regime";
     internal static bool Seed => Mode is "full" or "expand" or "full-regime";
     internal static bool RemoveCapitalHandoff => Mode == "full-regime";
@@ -23,18 +24,34 @@ internal static class MaxGrowthReplay
     internal static void Reset() => KnownMarginRejections = 0;
     internal static void Validate()
     {
-        if (Mode != null && !Growth)
+        if (Mode != null && !Growth && !Selective)
             throw new InvalidOperationException("UNKNOWN_CP87_REPLAY_MODE");
     }
 #else
+    internal const bool Selective = false;
     internal const bool Growth = false;
     internal const bool Seed = false;
     internal const bool RemoveCapitalHandoff = false;
 #endif
+    internal static double SelectiveRisk(double baseline, double reference, double equity, double peak)
+    {
+#if REPLAY
+        if (Selective && double.IsFinite(baseline) && baseline > 0 && double.IsFinite(peak) && peak > 0 &&
+            double.IsFinite(equity) && equity > 0 && double.IsFinite(reference) && reference > 0)
+        {
+            double multiplier = double.Parse(Environment.GetEnvironmentVariable("RESEARCH_CP89_RISK_MULTIPLIER") ?? "1", System.Globalization.CultureInfo.InvariantCulture);
+            if (!double.IsFinite(multiplier) || multiplier < 1 || multiplier > 2)
+                throw new InvalidOperationException("CP89_INVALID_MULTIPLIER");
+            double drawdown = Math.Max(0, 1 - equity / peak);
+            return baseline * (1 + (multiplier - 1) * Math.Clamp(1 - drawdown / .15, 0, 1));
+        }
+#endif
+        return baseline;
+    }
     internal static bool RejectsOnKnownMargin(bool success, bool hasPosition, string error)
     {
 #if REPLAY
-        if (Growth && !success && !hasPosition && error == "BROKER_MARGIN")
+        if ((Growth || Selective) && !success && !hasPosition && error == "BROKER_MARGIN")
         {
             KnownMarginRejections++;
             return true;
@@ -55,10 +72,12 @@ internal static class MaxGrowthReplay
         ('ResearchAdmissionAudit=host.ResearchAdmissionAudit(),',
          'ResearchAdmissionAudit=host.ResearchAdmissionAudit(),MaxGrowthDiagnostic=MaxGrowthReplay.Growth,'
          'MaxGrowthSeedDiagnostic=MaxGrowthReplay.Seed,MaxGrowthMarginRejects=MaxGrowthReplay.KnownMarginRejections,'
-         'MaxGrowthCapitalHandoffRemoved=MaxGrowthReplay.RemoveCapitalHandoff,'),
+         'MaxGrowthCapitalHandoffRemoved=MaxGrowthReplay.RemoveCapitalHandoff,MaxGrowthSelective=MaxGrowthReplay.Selective,'),
     ])
     rewrite(source / "PortfolioHost.cs", [
         ('        double peak=PortfolioGuardPeak;', '        if(MaxGrowthReplay.Growth)return double.PositiveInfinity;\n        double peak=PortfolioGuardPeak;'),
+        ('return MacroDirection.CapRisk(reference,peak,Math.Min(reference*PortfolioRiskPercent/100,Math.Max(reference*.03,.5*cushion)));',
+         'return MaxGrowthReplay.SelectiveRisk(MacroDirection.CapRisk(reference,peak,Math.Min(reference*PortfolioRiskPercent/100,Math.Max(reference*.03,.5*cushion))),reference,Account.Equity,peak);'),
         ('        double nominal=reference*PortfolioRiskPercent/100;',
          '        if(MaxGrowthReplay.Growth)return double.PositiveInfinity;\n        double nominal=reference*PortfolioRiskPercent/100;'),
         ('margin+q*value*price*.0005<=reference*(side>0?.95:.30)',

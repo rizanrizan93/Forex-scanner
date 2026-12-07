@@ -29,9 +29,10 @@ def audit(directory):
             or config["Cost"] != run["cost"] or config["Leverage"] != 200
             or not all(config[name] for name in ("Xau", "Eur", "Btc"))
             or config["Adverse"] or summary["TotalContributions"] != 100 or data["CashFlows"]
-            or data.get("MaxGrowthDiagnostic", False) != (run["mode"] != "control")
+            or data.get("MaxGrowthDiagnostic", False) != (run["mode"] not in ("control", "selective"))
             or data.get("MaxGrowthSeedDiagnostic", False) != (run["mode"] in ("full", "expand", "full-regime"))
-            or data.get("MaxGrowthCapitalHandoffRemoved", False) != (run["mode"] == "full-regime")):
+            or data.get("MaxGrowthCapitalHandoffRemoved", False) != (run["mode"] == "full-regime")
+            or data.get("MaxGrowthSelective", False) != (run["mode"] == "selective")):
         raise ValueError(f"Replay configuration mismatch: {directory}")
     residual = 100 + math.fsum(trade["NetProfit"] for trade in orders) - summary["EndingBalance"]
     if abs(residual) > max(.01, abs(summary["EndingBalance"]) * 1e-10) or len(orders) > summary["Orders"]:

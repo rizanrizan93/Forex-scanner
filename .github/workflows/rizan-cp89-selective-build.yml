@@ -1,0 +1,34 @@
+name: RIZAN CP89 selective capacity native build
+on:
+  push:
+    branches: ['research/v9-cp89-selective-capacity-20261207']
+    paths:
+      - '.github/workflows/rizan-cp89-selective-build.yml'
+      - 'research/rizan_v8_unified_20261205/apply_max_growth_replay.py'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Compile pinned native research runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin d25e7957e7399c9ad44722b072d4ed12cac994cf 03e574f523c4bf63ca42520a94472af1dc3130ad
+          python -m py_compile research/rizan_v8_unified_20261205/{apply_max_growth_replay,run_max_growth_replay,audit_max_growth_replay}.py
+          python research/rizan_v8_unified_20261205/prepare_max_growth_replay.py "$RUNNER_TEMP/cp89" --dotnet "$(command -v dotnet)"
+          dotnet "$RUNNER_TEMP/cp89/build/NovemberReplay.dll" --v3-selftest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-v9-cp89-selective-runtime
+          path: ${{ runner.temp }}/cp89/build
+          retention-days: 7
+          if-no-files-found: error

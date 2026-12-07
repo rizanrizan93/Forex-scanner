@@ -1,0 +1,20 @@
+{
+  "status": "SOURCE_ONLY_PENDING_BUILD_AND_REPLAY",
+  "parent": "2fc71308bec7d24ef926eafa71a24686dd74f1da",
+  "objective": "Recover geometric growth while avoiding CP87 full seed collapse and terminal quarantine",
+  "design": "Preserve original archived 8962 seed/profile, D1 handoff, ordinary sizing, family rules and margin guards. Multiply original shared portfolio risk budget by a factor that decays linearly to 1 at 15% observed drawdown. Confirmed simulator BROKER_MARGIN no-fill handled like Work CP87 retry; ambiguous results remain quarantined.",
+  "sweep": [
+    1,
+    1.1,
+    1.25,
+    1.5,
+    2
+  ],
+  "costs": [
+    1,
+    2
+  ],
+  "control": "Same-runtime original profile; selective 1 isolates known margin handling",
+  "qualification": "Rank completed non-quarantined replay ending balance; report DD, MC, baskets, annual growth. Archived seed is retrospective, not a causal production claim.",
+  "scope": "Isolated research only; no production deployment."
+}

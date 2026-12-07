@@ -24,15 +24,17 @@ CACHES = {
 
 def run(args):
     if not math.isfinite(args.growth_scale) or args.growth_scale <= 0 or (
-            args.growth_scale != 1 and args.mode != "growth"):
+            args.growth_scale != 1 and args.mode not in ("growth", "selective")):
         raise ValueError("An explicit positive risk scale is supported only for the preserved-seed growth arm")
+    if args.mode == "selective" and not 1 <= args.growth_scale <= 2:
+        raise ValueError("Selective multiplier must be in [1, 2]")
     verify(args.inputs, CANONICAL)
     verify(args.donor, RECOVERED)
     output = args.output.resolve()
     verify(output.parent, CACHES)
     output.mkdir()
     profile = output / "profile.json"
-    if args.mode == "control":
+    if args.mode in ("control", "selective"):
         shutil.copyfile(args.donor / "profiles.json", profile)
     else:
         profiles = json.loads((args.donor / "profiles.json").read_text())
@@ -57,9 +59,12 @@ def run(args):
     )
     if args.mode != "control":
         env["RESEARCH_CP87_MAX_GROWTH"] = args.mode
+    if args.mode == "selective":
+        env["RESEARCH_CP89_RISK_MULTIPLIER"] = str(args.growth_scale)
     (output / "run.json").write_text(json.dumps({
         "mode": args.mode, "cost": args.cost, "path": "B", "inputs": CANONICAL, "seed": RECOVERED,
-        "nominal_growth_risk_multiplier": 1.25 if args.mode == "expand" else args.growth_scale,
+        "nominal_growth_risk_multiplier": 1.25 if args.mode == "expand" else 1 if args.mode == "selective" else args.growth_scale,
+        "selective_shared_risk_multiplier": args.growth_scale if args.mode == "selective" else 1,
         "runtime_sha256": digest(args.runtime), "profile_sha256": digest(profile),
         "core_signal_caches": CACHES, "expected_cutoff_utc": "2026-11-13T03:00:00Z",
     }, indent=2) + "\n")
@@ -74,7 +79,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=("control", "growth", "full", "expand", "full-regime"))
+    parser.add_argument("mode", choices=("control", "growth", "full", "expand", "full-regime", "selective"))
     parser.add_argument("cost", type=int, choices=(1, 2))
     parser.add_argument("--growth-scale", type=float, default=1,
                         help="Multiply the archived nominal XAU and EUR risk only after the original handoff")
