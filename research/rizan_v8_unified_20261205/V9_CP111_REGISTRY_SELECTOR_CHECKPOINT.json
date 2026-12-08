@@ -1,0 +1,47 @@
+{
+  "status": "REGISTRY_RECOVERED_FULL_SHADOW_SELECTION_DIAGNOSTIC_NATIVE_PARTIAL",
+  "frozen_reference": "d9000e1f453fbb2897218e9e937710de73a3e8a0",
+  "profile_occurrences": 47,
+  "unique_exact_profiles": 23,
+  "full_profiles": 7,
+  "contracts": 60,
+  "canonical_rows": 14943348,
+  "audit": {
+    "eur": {
+      "signals": 5193,
+      "matured_contract_pairs": 16742,
+      "selected_contracts": 30,
+      "prefix_equal": true,
+      "prefix_decisions": 1032
+    },
+    "xau": {
+      "signals": 4150,
+      "matured_contract_pairs": 16255,
+      "selected_contracts": 22,
+      "prefix_equal": true,
+      "prefix_decisions": 944
+    }
+  },
+  "native_partial": {
+    "arm": "rank-v4-contract-risk",
+    "cost": 1,
+    "last_mark": "2012-08-01",
+    "balance": 151.82599999998322,
+    "requests": 185,
+    "terminal": false,
+    "reason": "local execution time limit; no receipt; no active process",
+    "runtime_sha256": "dd4368b046eed72e5f4e6362950a47e99245a692b5ba2ee12510e9c9af716377"
+  },
+  "archive": {
+    "name": "RIZAN_CP111_REGISTRY_SELECTOR_EVIDENCE.zip",
+    "bytes": 141344,
+    "sha256": "b14c6aded05816e2dc14d111248d537e31fd0aca4c634f55e8ca6bb742a28a75"
+  },
+  "limitations": [
+    "Historical precomputed SOURCE15 signals; no integration of all engines or concurrent native shadows",
+    "Registry does not prove modules executable",
+    "No full financial native balance, no stress terminal, DD and margin not qualified",
+    "No edits to frozen/main/LIVE/VPS"
+  ],
+  "next": "Verify remaining module adapters and integrate selector with a single native shared wallet and concurrent shadows; full paired replay 2012–2026, no monthly quota."
+}
