@@ -1,0 +1,97 @@
+{
+  "status": "FOUR_ACTUAL_NATIVE_PHYSICAL_2019_TERMINALS_NO_PROMOTION",
+  "frozen_reference": "d9000e1f453fbb2897218e9e937710de73a3e8a0",
+  "initial_usd": 100,
+  "leverage": 200,
+  "cutoff": "2019-12-31T21:59:00Z",
+  "input_rows": 6441860,
+  "runtime_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+  "minimum_baskets_per_month": null,
+  "control": {
+    "B1": 2509381.9908280275,
+    "B2": 69386.12574253506
+  },
+  "results": [
+    {
+      "arm": "CP104-combined",
+      "cost": 1,
+      "balance": 2569328.083823465,
+      "dd": 44.23546343443236,
+      "margin": 45.81639462929003,
+      "mc_p95": 67.41517669293458,
+      "handoff_balance": 260274.2374999368,
+      "baskets": 1474,
+      "orders": 4395,
+      "receipt_sha256": "a8d55db0859a25631b102f458e9ac5042c84db6f866c67e5fcefe98c905957aa",
+      "ledger_residual": 5.168840289115906e-8,
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "cashflows": 0
+    },
+    {
+      "arm": "CP104-combined",
+      "cost": 2,
+      "balance": 65492.78313171156,
+      "dd": 59.85195217667074,
+      "margin": 41.351920806428126,
+      "mc_p95": 75.37814454948013,
+      "handoff_balance": 34937.18750002559,
+      "baskets": 1465,
+      "orders": 2175,
+      "receipt_sha256": "ebaa4119ac3f03a9679f5d5d78934d938cb056763f6c4493c3111d2c87bd40a8",
+      "ledger_residual": -2.9103830456733704e-10,
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "cashflows": 0
+    },
+    {
+      "arm": "CP113-selector-original-V4",
+      "cost": 1,
+      "balance": 1949545.6146739146,
+      "dd": 47.38840078710043,
+      "margin": 45.89678511626798,
+      "mc_p95": 68.45200508694582,
+      "handoff_balance": 203954.87949993782,
+      "baskets": 1475,
+      "orders": 3884,
+      "receipt_sha256": "93acf13d68a273fc63dc1448643dd52a57f8a03c00049f8f9366fc2d8cb9660c",
+      "ledger_residual": -1.1874362826347351e-8,
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "cashflows": 0
+    },
+    {
+      "arm": "CP113-selector-original-V4",
+      "cost": 2,
+      "balance": 69411.85466126094,
+      "dd": 59.84625189199551,
+      "margin": 41.348037762994515,
+      "mc_p95": 74.29093230065565,
+      "handoff_balance": 33399.36750002403,
+      "baskets": 1467,
+      "orders": 2189,
+      "receipt_sha256": "20f6ceb3d78185da6531e7c5b05e7480d1e4345e07f2da3da64c2e0cdfefa861",
+      "ledger_residual": -2.473825588822365e-10,
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "cashflows": 0
+    }
+  ],
+  "archive": {
+    "name": "RIZAN_CP116_EARLY_GROWTH_NATIVE_EVIDENCE_20261208.zip",
+    "bytes": 3535222,
+    "sha256": "390f120d2ba18a36f22c7d0634cdbce1420042373fbbb2b3b763e4a3d12dc32c",
+    "files": 72
+  },
+  "decision": "Neither alternative improves both cost arms materially. Keep CP106/107 original V4 path; CP115 no-compression remains separate and partial. Both new arms retain compression, original growth and CP99 gate. Prioritize recovery of early profit engine without retrospective outcome admission.",
+  "limitations": [
+    "Physical prefix through 2019 only, not full 2026",
+    "Historical SOURCE15 selected catalogue, offline tapes and gate; no independent prospective qualification",
+    "Modeled M1, sampled-equity MC; all four MC P95 exceed 60%",
+    "No changes frozen, main, VPS or LIVE; all four processes exited"
+  ]
+}
