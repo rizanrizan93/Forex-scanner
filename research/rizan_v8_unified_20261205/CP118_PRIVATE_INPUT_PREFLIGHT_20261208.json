@@ -1,0 +1,125 @@
+{
+  "status": "EXACT_PREPARE_ONLY_VERIFIED_NATIVE_PAIR_STARTED",
+  "date_utc": "2026-12-08",
+  "frozen_launcher_commit": "8cc75f41eec185c204dd38487807287334c04585",
+  "previous_partial_commit": "accf36a040659ba8823b4b5819ab378a276af243",
+  "canonical_market_rows": {
+    "XAUUSD": 5271503,
+    "EURUSD": 5534545,
+    "BTCUSD": 4137300
+  },
+  "raw_source15_sha256": {
+    "EURUSD": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+    "XAUUSD": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+  },
+  "original_v4_runtime_zip_sha256": "43a50b45bbb0b31cc9af1674afb50765658cc845aef7bdd34fdda3f7b0f46dae",
+  "verified": {
+    "git_blobs": 9,
+    "runtime_manifest_entries": 187,
+    "market_2019_prefix_hashes": 3,
+    "generated_seed_hashes": 2,
+    "generated_seed_2016_prefixes": 2,
+    "gate_dates": 365
+  },
+  "audit": {
+    "eur": {
+      "rows": 2761,
+      "retained": 2432,
+      "vetoed": 329,
+      "mature": 2760,
+      "transitions": {
+        "0->0": 2278,
+        "1->1": 131,
+        "2->2": 352
+      },
+      "prefix_equal": true,
+      "sha256": "8c47760144bc982e653dc388c9a4b42ab85d6c3c788be416322f7a993cc42ab4"
+    },
+    "xau": {
+      "rows": 2069,
+      "retained": 1678,
+      "vetoed": 391,
+      "mature": 2067,
+      "transitions": {
+        "0->0": 1478,
+        "2->2": 315,
+        "3->3": 246,
+        "1->1": 30
+      },
+      "prefix_equal": true,
+      "sha256": "5ba54b6004f4202eeab3e3f3a8eb6dd95498a54d4c4eacceef7c59933180367b"
+    }
+  },
+  "seed_hashes": {
+    "gate_D1_756.txt": "38e4476c02fc0c2b309d9b29019c8a944bf65e255592d1da27a53d7e2c007f0d",
+    "base40057_symbol0.bin": "8c47760144bc982e653dc388c9a4b42ab85d6c3c788be416322f7a993cc42ab4",
+    "base40057_symbol1.bin": "5ba54b6004f4202eeab3e3f3a8eb6dd95498a54d4c4eacceef7c59933180367b"
+  },
+  "input_hashes": {
+    "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+    "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+    "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+  },
+  "profile_sha256": "070829f5a4e0b5b5f35e0536d9432425fec481ac96c18b8402125f4d2f574ff0",
+  "runtime_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+  "controls": {
+    "RESEARCH_CONFIGS": "/workspace/scratch/407b5f435fb4/cp118_replay/preflight/profile.json",
+    "RESEARCH_PATH": "B",
+    "RESEARCH_COST": "1",
+    "RESEARCH_BTC_H4_COMPRESS32": "1",
+    "RESEARCH_XAU_H2_COMPRESS32": "1",
+    "RESEARCH_XAU_H4_SWEEP16": "1",
+    "RESEARCH_XAU_H4_TREND24": "1",
+    "RESEARCH_SHADOW_ROUTER": "1",
+    "RESEARCH_V3_SHADOW_AUDIT": "0",
+    "RESEARCH_ENTRY_MARGIN": "0.40"
+  },
+  "scope": {
+    "initial_wallet_usd": 100,
+    "costs": [
+      1,
+      2
+    ],
+    "native_cutoff_exclusive_utc": "2026-11-13T03:00:00Z",
+    "terminal_native_receipts": [],
+    "qualification": "Historical comparator only. Frozen date table, historical strategy/library selection and precomputed seed inputs; no true native adaptive replay or certification."
+  },
+  "selector_diagnostic": {
+    "source_commit": "7e8f4f922020d5a506b670a8924b9853cfb488a7",
+    "standalone_original_checks_passed": 15,
+    "each_strategy_observations": 20,
+    "max_windows": 32,
+    "min_windows": 16,
+    "decision_at": 100,
+    "signal_known_at": 80,
+    "both_admitted": true,
+    "incumbent_available": false,
+    "fixture": {
+      "window_for_k": "[2*k+offset, 2*k+1+offset]; knownAt=2*k+2+offset; k=0..19",
+      "A_offset": 0,
+      "B_offsets": [
+        0,
+        40
+      ],
+      "A_logs": [
+        0.04,
+        0.03
+      ],
+      "B_logs": [
+        0.02,
+        0.015
+      ],
+      "cost_order": [
+        "normal",
+        "stress"
+      ]
+    },
+    "result": {
+      "matched_windows_20_winner": "A",
+      "matched_windows_0_winner": "A",
+      "matched_windows_0_swap_returns_winner": "B"
+    },
+    "interpretation": "With no available incumbent, CP120A ranks alternatives over disjoint evidence against a zero baseline. This is not comparable cross-strategy evidence and does not prove a future leak or financial loss. Test a common-window comparator or abstention and validate from raw native feeds before interpreting growth."
+  },
+  "private_inputs_in_repository": false
+}
