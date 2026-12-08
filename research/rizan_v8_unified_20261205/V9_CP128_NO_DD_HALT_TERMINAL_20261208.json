@@ -1,0 +1,72 @@
+{
+  "checkpoint": "CP128",
+  "parent": "a5be7aa81c7bc63be832fb960802c55f64224915",
+  "status": "NATIVE_HARD_STOP_ABLATION_COMPLETE_GROWTH_REGRESSION",
+  "build": {
+    "commit": "24329c11a04136fe31e13500ab455dbe1e3d2897",
+    "run": 48094854000,
+    "artifact": 16182432417,
+    "conclusion": "success",
+    "runtime_sha256": "f11ce8b067380599677474f783d45a8a9e83ebc5f2462cb5602995b56c703745",
+    "artifact_sha256": "8681070ff0a78176790d90182cd06066194c5f2da62ace555d1f850e0c80f10c",
+    "source_sha256": "9b0932001bae64cdc8b3d4ce613811f8e0d0f0784c7fc0546f69ae91641a9421",
+    "checksum_manifest_verified": true,
+    "selftest": "early sizing, growth brain, V3 eight-kernel fixture, V3 audit fixture, V4 broker capacity, V4 speed mark fixture passed"
+  },
+  "intervention": "Opt-in RESEARCH_SEED_NO_DD_HALT=1 removes seed permanent 60% drawdown halt, preserves halt on nonpositive balance/equity. Same CP127A tapes and profiles except identifier, guard-off, identical other controls and original 38 contracts. No margin ceiling change; native stop-out model absent in original V4.",
+  "results": [
+    {
+      "start": 2012,
+      "end": 2016,
+      "balance": 32847.11399996219,
+      "control": 34677.77099996129,
+      "dd": 64.81699676533009,
+      "margin": 34.949309971686894,
+      "pf": 1.0918787335459479,
+      "baskets": 1218,
+      "unaffordable": 65,
+      "halted": false,
+      "receipt_sha256": "68131f6ea7da2bba2683e46ad9b1c0b24ef748f42bb31faf70eef1b4270ac34d"
+    },
+    {
+      "start": 2017,
+      "end": 2021,
+      "balance": 22.825249999900045,
+      "control": 45.41474999992139,
+      "dd": 79.96765898447784,
+      "margin": 42.59894806696314,
+      "pf": 0.869577421873008,
+      "baskets": 632,
+      "unaffordable": 1614,
+      "halted": false,
+      "receipt_sha256": "3c41da1ac94ce9c01b1bde2835f9dffbcd24cef44f9009764fcac33b192d2b16"
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "balance": 21.641599999925415,
+      "control": 52.97559999995295,
+      "dd": 83.67398667768616,
+      "margin": 44.92192070805201,
+      "pf": 0.7447190027285963,
+      "baskets": 305,
+      "unaffordable": 2041,
+      "halted": false,
+      "receipt_sha256": "16c6b509e843e284cdad0d2053ba3fe933020db87d50595927ae88e0554a8fed"
+    }
+  ],
+  "all_runs": {
+    "cost": 1,
+    "initial": 100,
+    "extra_deposits": 0,
+    "open": 0,
+    "errors": 0,
+    "exit": 0
+  },
+  "archive": {
+    "name": "RIZAN_CP128_NO_DD_HALT_NATIVE_EVIDENCE.zip",
+    "sha256": "daca5cb44d34a515ab9ea2f6fed848d36e4819ab0df8e6ec587471d3df3d8877",
+    "bytes": 487065
+  },
+  "decision": "Hard stop removal verified; no promotion due to lower ending balance on all windows. Stop SOURCE15-only cap ablations. Next prioritize independent strategy sources and affordability-aware reversible selection with real broker mechanics; do not lift margin limits before implementing and validating stop-out. No new stress or MC runs; no full 2026 replay, no independent prospective certification. No protected ref/VPS/LIVE changes."
+}
