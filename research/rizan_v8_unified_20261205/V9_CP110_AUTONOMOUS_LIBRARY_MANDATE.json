@@ -1,0 +1,18 @@
+{
+  "status": "MANDATE_CORRECTED_SELECTOR_REFERENCE_UNIT_TESTS_PASS_NATIVE_INTEGRATION_PENDING",
+  "frozen_reference": "d9000e1f453fbb2897218e9e937710de73a3e8a0",
+  "library_policy": "Keep all historical strategy modules and parameter families discovered during 2012–2026, including CP106/107, CP103/104, CP99, V4, STATIC08, UNCAPPED40, FAST10, Maximum Growth 10512, COMPOUND 8962/8952, SOURCE15, Bear V2 R3 and R1–R66; do not replace them with generic strategies. Inventory and extract compatible modules; names are requested registry entries, not proof of integration.",
+  "selection": "One continuous wallet from 2012; all modules emit independent trade intents and shadow observations when market events arrive. Neutral initial performance priors, no future winners, no calendar phase switch, no historical gate lookup. Paired cost evidence available strictly before decision, rank by conservative net geometric return adjusted for risk, common reference exposure, uncertainty and portfolio overlap. No quota; allow modules to regain allocation from later matured evidence. Unobserved modules are exploration candidates, not assumed profitable. Cold-start policy and broker sizing remain to be integrated.",
+  "initial_usd": 100,
+  "leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "milestone_usd": 10000000000,
+  "aspirational_target_usd": 1000000000000,
+  "maximum": "uncapped",
+  "minimum_baskets_per_month": null,
+  "floating_dd_lt_pct": 60,
+  "mc_p95_normal_and_stress_lt_pct": 60,
+  "margin_lte_pct": 50,
+  "verification": "Reference Python selector nine unit tests on synthetic events: strict availability, same-time rejection, missing cost pair, cost-aware ranking and risk feasibility, neutral prior, duplicate rejection, monotone clock, registered intent, future outcome perturbation. No native market replay or financial result in this checkpoint.",
+  "classification": "Causal chronological replay conditional on a fixed 2026-discovered strategy library; not blind as-of-2012 research. For prospective deployment 2027–2037, the library is legitimate predeployment knowledge. No changes to main, frozen, VPS or LIVE."
+}
