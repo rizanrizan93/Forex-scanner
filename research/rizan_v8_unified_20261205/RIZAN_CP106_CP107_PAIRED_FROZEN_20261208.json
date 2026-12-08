@@ -1,0 +1,49 @@
+{
+  "name": "RIZAN_CP106_CP107_PAIRED_FROZEN_20261208",
+  "status": "FROZEN_RESEARCH_REFERENCE_NOT_LIVE_QUALIFIED",
+  "source_checkpoint": "a5fa1ded973f6c602659522ae4d415d04f0c774b",
+  "B1_checkpoint": "bfc715428fccfff051a0bea0f4781e92212f96a9",
+  "initial_usd": 100,
+  "leverage": 200,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "runtime_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+  "profile_sha256": "0015964d394fbded50e37ffb064d842681a6fa2b4488180fbeb793e482a797a9",
+  "seed_sha256": {
+    "base40057_symbol0.bin": "44ebab1f775994820a955f2b7ea4b798231a6dd99a55b34240e6ff806f8a509f",
+    "base40057_symbol1.bin": "47777b568d1a13ce57fc2c8b5f1107edc28e0f56e0b25fbee4b91db094edea1d",
+    "gate_D1_756.txt": "1095ff66f86aa650e27004ebe50ef9ec5ff651788099b159d8d4e866bbd0474f"
+  },
+  "receipts": {
+    "B1": {
+      "sha256": "10c27898a1c64fcf01052148eb0627cb2b83b1dd602d94c86af83501759579ab",
+      "balance": 2846058893.0400586,
+      "dd": 51.62386145300687,
+      "margin": 45.81625864352291,
+      "mc_p95": 76.03333858485243,
+      "baskets": 2480
+    },
+    "B2": {
+      "sha256": "c33d39e9bfe7a27f20208ac2e3eb6c3ce21d1770343e67f7dfca6eb26f90a526",
+      "balance": 1994128745.3820171,
+      "dd": 59.82290134602367,
+      "margin": 42.23687906680932,
+      "mc_p95": 82.50952650485928,
+      "baskets": 2465
+    }
+  },
+  "qualification": {
+    "minimum_baskets_per_month": null,
+    "basket_frequency": "report only; no quota, no forced entries",
+    "floating_dd_lt_pct": 60,
+    "mc_p95_normal_and_stress_lt_pct": 60,
+    "margin_lte_pct": 50,
+    "aspirational_target_usd": 1000000000000,
+    "milestone_usd": 10000000000,
+    "maximum": "uncapped",
+    "fully_prospective_required": true
+  },
+  "policy": "Remove only external minimum 15 basket/month qualification, not strategy decision logic or shadow sample size. Preserve all trading rules, runtime, tapes, data, no changes to main/previous freezes/LIVE/VPS. Freeze research reference only. Independent genuinely prospective 2012 test impossible for a 2026-selected strategy without reconstructing historically available rule universe; use physical prefix audit as causal diagnostic, not blind test.",
+  "market_limitations": [
+    "RealTicks=false; M1 modeled intrabar path; BTC history starts 2019-01-01; macro vintage and broker session uncertified; historical SOURCE15 family selection and precomputed shadow gate."
+  ]
+}
