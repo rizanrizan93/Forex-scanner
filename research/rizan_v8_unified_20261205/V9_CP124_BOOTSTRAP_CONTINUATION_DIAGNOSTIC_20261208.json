@@ -1,0 +1,74 @@
+{
+  "checkpoint": "CP124",
+  "status": "NATIVE_PREFIX_ABLATION_COMPLETED_MC_FAIL_NOT_FULL_SELECTOR",
+  "parent": "5b8d224d835ca54df7238842fadeed63e1aa72ea",
+  "hypothesis": "The irreversible equity-only handoff prematurely disables productive bootstrap modules. CP121B, CP122 and CP123 native receipts graduate at 3117.243999999524 (2015-03-06), 2694.6849999996302 (2013-10-15), 2697.945999999735 (2013-11-11), respectively. Through 2018 GUARD47 losses on both XAU and EUR across all three.",
+  "intervention": "Use CP123 original exact 38 contracts and existing selected seed tapes; keep native growth disabled for diagnostic only using SeedOnly=true and HandoffEquity=1e12. EndYear=2018, no other trading changes. This is not a live handoff policy.",
+  "terminal": {
+    "initial": 100,
+    "ending_balance": 26904.374499978832,
+    "cutoff": "2018-12-31T21:59:00Z",
+    "cost": 1,
+    "dd": 51.477204186572024,
+    "margin": 34.949309971686894,
+    "baskets": 1767,
+    "pf": 1.1236064571388524,
+    "annual_end": [
+      680.3269999999408,
+      2845.4099999995447,
+      17278.50149999833,
+      30087.415999990997,
+      26490.624999983895,
+      26754.461499982088,
+      26904.374499978832
+    ],
+    "cashflows": 0,
+    "open": 0,
+    "errors": 0,
+    "ledger_residual": 2.546585164964199e-11,
+    "sampled_equity_mc_p95": [
+      61.99530567132895,
+      60.111658207775506,
+      56.933055283452106,
+      56.202655520347164
+    ],
+    "mc_block_widths": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "paths_per_width": 4000
+  },
+  "control": {
+    "cp123_end2018": 1244.198078947679,
+    "cp123_growth_pnl_through2018": {
+      "EUR": -498.4319210531793,
+      "XAU": -955.3159999988933
+    },
+    "cp121_growth_pnl_through2018": {
+      "EUR": -581.6180789477557,
+      "XAU": -882.4596499990386
+    },
+    "cp122_growth_pnl_through2018": {
+      "EUR": -882.612473684826,
+      "XAU": -568.4564999988664
+    }
+  },
+  "hashes": {
+    "receipt": "74589c6c2ad2a070f5c57f32023524d45768c68231662d19012832e4b839e1d3",
+    "profile": "e20186655e161e273164426534de175105ee689e51e3c5fe0f2ad6a1ccba75db",
+    "runtime": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+    "xau_prefix": "4ee68bafaed52735bdf650ad8f1403b67771c87a495e086c3985e0abf5c37dcc",
+    "eur_prefix": "6793f03c75036d905018eeba591e233b5616e82fbc92ac97afd513245c6f773f",
+    "btc_full": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504",
+    "archive": "bc0f8532be8ac15e8b21295aa47af75b32141c9761e447d092b4ea4b8f911455"
+  },
+  "archive": "RIZAN_CP124_BOOTSTRAP_CONTINUATION_DIAGNOSTIC.zip",
+  "limits": [
+    "October archived inputs, neutral XAU flags, EUR/XAU price inputs physically truncated before 2019, full BTC feed loaded but zero BTC trades; precomputed inherited CP123 tapes, not end-to-end physical prefix proof.",
+    "Normal MC P95 exceeds 60; cost2 not run. 2012–2018 only, no terminal 2026 result. No native reversible selector implemented.",
+    "No strategy/config contracts changed, no protected ref or LIVE changes."
+  ],
+  "next": "Implement native reversible opportunity selection, allow bootstrap and growth modules to remain eligible simultaneously; compare matched point-in-time wallet-aware growth evidence, margin/risk authority and immutable contracts; no calendar or irreversible equity-only handoff. Avoid promoting seed-only diagnostic as solution."
+}
