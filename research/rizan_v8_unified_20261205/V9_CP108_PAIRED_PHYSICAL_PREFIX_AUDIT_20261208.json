@@ -1,0 +1,81 @@
+{
+  "status": "CP108_PAIRED_PHYSICAL_PREFIX_PASS_NOT_FULLY_PROSPECTIVE",
+  "frozen_commit": "d9000e1f453fbb2897218e9e937710de73a3e8a0",
+  "minimum_baskets_per_month": null,
+  "physical_data_cutoff_exclusive": "2020-01-01T00:00:00Z",
+  "market_rows": {
+    "XAUUSD": 2884162,
+    "EURUSD": 3032098,
+    "BTCUSD": 525600
+  },
+  "total": 6441860,
+  "initial_usd": 100,
+  "arms": [
+    {
+      "cost": 1,
+      "ending_balance": 2509381.9908280275,
+      "dd_pct": 44.4022235064148,
+      "margin_pct": 45.81625864352291,
+      "all_2012_2019_orders_exact": 4337,
+      "receipt_sha256": "f85ecaf6829487d78101693e829e1fa7a08acf9a3b0ed68ea15d630566387e79",
+      "ledger_residual": 1.3504177331924438e-8,
+      "monthly_marks_exact": 96,
+      "btc_signals_exact": 34,
+      "btc_compression_signals_exact": 7,
+      "cutoff": "2019-12-31T21:59:00Z",
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "forced_closes": 0,
+      "external_cashflows": 0
+    },
+    {
+      "cost": 2,
+      "ending_balance": 69386.12574253506,
+      "dd_pct": 59.82290134602367,
+      "margin_pct": 41.3477956541768,
+      "all_2012_2019_orders_exact": 2184,
+      "receipt_sha256": "eb41361d4b04257f08c94e6405f1fd419d997f3b51c661ce8c63588e533cf264",
+      "ledger_residual": -8.294591680169106e-10,
+      "monthly_marks_exact": 96,
+      "btc_signals_exact": 34,
+      "btc_compression_signals_exact": 7,
+      "cutoff": "2019-12-31T21:59:00Z",
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "forced_closes": 0,
+      "external_cashflows": 0
+    }
+  ],
+  "archives": {
+    "frozen": {
+      "name": "RIZAN_CP106_CP107_FROZEN_ENGINE_20261208.zip",
+      "sha256": "027e846e45d40659f072f16cd45907e8f4a170d922c3d25154184c783f767c1c",
+      "bytes": 33710440
+    },
+    "audit": {
+      "name": "RIZAN_CP108_PHYSICAL_PREFIX_AUDIT_20261208.zip",
+      "sha256": "08888ec8c25ab4ab7181ff137be15cdb25d6f4ad2f26979cd84ab87d96efc65e",
+      "bytes": 1849471
+    }
+  },
+  "market_audit": {
+    "total_canonical_rows": 14943348,
+    "out_of_order": 0,
+    "duplicate_adjacent": 0,
+    "BTC_first": "2019-01-01T00:00:00Z",
+    "RealTicks": false,
+    "broker_session_certified": false,
+    "macro_vintage_certified": false,
+    "missing_active_minutes_full": 10859,
+    "SpreadStressMultiplier": 1
+  },
+  "strict_prospective_pass": false,
+  "limitations": [
+    "Physical prefix parity does not eliminate 2026 historical family selection or offline signal tapes/gate",
+    "No actual historical bid/ask tick path or verified historical execution model, BTC unavailable before 2019 in current feed",
+    "No new full 2026 replay or strict prospective PnL in CP108. Prior full B1/B2 receipts remain historical comparators."
+  ],
+  "next": "CP109 as-of-2012 rule provenance and online seed/shadow generation; verified tick feed and broker history; strict clock and decision hashes; genuine future forward validation 2027 onward. No changes frozen branch, main, LIVE or VPS."
+}
