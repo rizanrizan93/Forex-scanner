@@ -1,0 +1,63 @@
+{
+  "checkpoint": "CP127A",
+  "parent": "6db41c8aef108017ca74c09133791a38633271d7",
+  "status": "THREE_NATIVE_FIVE_YEAR_B1_REPLAYS_COMPLETE_ALL_GROWTH_REGRESSION",
+  "intervention": "CP125/126 exact same tapes, seed-only controls and existing 38 contracts. Set GuardStart=0 and GuardFactor=1. No other strategy geometry changes. Not unrestricted runtime; embedded 60% halt and margin controls retained.",
+  "results": [
+    {
+      "start": 2012,
+      "end": 2016,
+      "balance": 34677.77099996129,
+      "control": 48516.10599996729,
+      "dd": 60.26722740380838,
+      "margin": 34.949309971686894,
+      "pf": 1.1036809823050384,
+      "baskets": 1169,
+      "unaffordable": 65,
+      "halted": true,
+      "exit": 0,
+      "receipt_sha256": "f64c5b91377f370fd93f5641a9401bd423c9ecfdb9ccd4967f284ce4ea678686"
+    },
+    {
+      "start": 2017,
+      "end": 2021,
+      "balance": 45.41474999992139,
+      "control": 60.98949999999356,
+      "dd": 60.14222148116255,
+      "margin": 32.624084532706426,
+      "pf": 0.8987042235328365,
+      "baskets": 534,
+      "unaffordable": 277,
+      "halted": true,
+      "exit": 0,
+      "receipt_sha256": "d6c3a604441a670b325e00cc99193703cc71a2bc96f6947b263e89a774a75d1f"
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "balance": 52.97559999995295,
+      "control": 80.83549999998344,
+      "dd": 60.036210291300954,
+      "margin": 44.92192070805201,
+      "pf": 0.7890077111316558,
+      "baskets": 176,
+      "unaffordable": 284,
+      "halted": true,
+      "exit": 0,
+      "receipt_sha256": "062459e611801fefc3a8aa40f14bb83a7ea45859a3f5dab2c38101feaf3289ab"
+    }
+  ],
+  "all_runs": {
+    "initial": 100,
+    "additional_deposits": 0,
+    "terminal_open": 0,
+    "errors": 0
+  },
+  "archive": {
+    "name": "RIZAN_CP127A_GUARD_OFF_NATIVE_EVIDENCE.zip",
+    "bytes": 420105,
+    "sha256": "16573cec57be4e2543775f500bf82cc2e5aa902c50ef95b3631cb90b6df91119"
+  },
+  "decision": "No promotion for growth regression, not risk threshold. Need separately compiled research runtime to remove embedded artificial 60% halt and margin ceilings while maintaining actual broker mechanics; no assumption that removal improves growth. Prioritize alternative independent strategy modules and reversible selection, not further SOURCE15 guard tuning.",
+  "limitations": "No full uncapped native build, no B2 or new MC, no full 2012–2026 terminal. Inherited retrospectively selected families, previously generated tapes, modeled M1, not independent prospective. No production changes."
+}
