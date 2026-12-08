@@ -1,0 +1,74 @@
+{
+  "status": "CP107_FULL_NATIVE_B2_TERMINAL_PAIRED_COST_COMPLETE_NOT_QUALIFIED",
+  "parent": "6a0bbef4f0661cbd3dfa07ce9ad5439021d34c85",
+  "initial_usd": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "cost": 2,
+  "ending_balance": 1994128745.3820171,
+  "normal_balance": 2846058893.0400586,
+  "stress_retention": 0.7006632049177169,
+  "floating_dd_pct": 59.82290134602367,
+  "max_margin_pct": 42.23687906680932,
+  "pf": 1.982720778086596,
+  "baskets": 2465,
+  "baskets_per_month": 13.817108080110497,
+  "orders": 275986,
+  "errors": 0,
+  "open": 0,
+  "exit_code": 0,
+  "forced_terminal_closes": 0,
+  "external_cashflows": 0,
+  "ledger_residual": -0.00004935264587402344,
+  "mc_p95_by_block": {
+    "12": 82.50952650485928,
+    "24": 80.98515755167821,
+    "48": 80.96169570744549,
+    "96": 79.94523605460691
+  },
+  "mc_paths": 16000,
+  "mc_type": "circular block bootstrap of sampled equity log returns, not controller-in-loop",
+  "prefix": {
+    "monthly_exact": 108,
+    "order_rows_exact": 2841,
+    "order_cutoff": "2020-12-01T00:00:00Z"
+  },
+  "annual_ending": [
+    488.0845000000704,
+    1834.44600000059,
+    6778.151500001677,
+    29067.488500011143,
+    39581.02500002562,
+    34551.518552662295,
+    33652.64821056212,
+    69386.12574253506,
+    854795.1160215123,
+    1554123.854151598,
+    10672170.114766788,
+    60620271.952867,
+    222738312.33909747,
+    821230707.8272051,
+    1994128745.3820171
+  ],
+  "receipt_sha256": "c33d39e9bfe7a27f20208ac2e3eb6c3ce21d1770343e67f7dfca6eb26f90a526",
+  "runtime_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+  "archive": {
+    "name": "RIZAN_CP107_FULL_STRESS_EVIDENCE_20261208.zip",
+    "bytes": 15870339,
+    "sha256": "5fb5c4e5c9a0f0f0473239c439cd7e07855e12e68cafa3907e7ce0503ee07b40"
+  },
+  "diagnostics": {
+    "b1_worst_dd_mark": "2020-02-06T01:00:00Z",
+    "b2_worst_dd_mark": "2018-12-26T13:00:00Z",
+    "xau_guard47_net_pnl_b1": 2537015081.5414085,
+    "xau_guard47_net_pnl_b2": 1939577911.8292403,
+    "btc_bull_compression_net_pnl_b1": -19818346.364766818,
+    "btc_bull_compression_net_pnl_b2": -22929763.2542604
+  },
+  "limits": [
+    "Historical selected SOURCE15 pool and precomputed comparative gate, not independent prospective",
+    "M1 modeled quotes; cost multiplier 2 but SpreadStressMultiplier=1; no complete execution stress or broker capacity certification",
+    "MC and frequency fail; target not achieved",
+    "No protected refs or LIVE/VPS changes"
+  ],
+  "next": "Preserve CP106/107 exact paired control. Research causally conditional risk admission using matured shadow evidence, no retrospective loser deletion. Focus on bootstrap drawdown, independent alpha and controller-in-loop MC; validate broker capacity and genuinely new-data forward deployment."
+}
