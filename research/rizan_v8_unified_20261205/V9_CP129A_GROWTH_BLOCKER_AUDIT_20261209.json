@@ -1,0 +1,121 @@
+{
+  "checkpoint": "CP129A",
+  "date": "2026-12-09",
+  "status": "ARCHIVED_NATIVE_RECEIPT_QUANTITATIVE_AUDIT_COMPLETE_NOT_NEW_REPLAY",
+  "basis": [
+    {
+      "file": "V9_CP128_NO_DD_HALT_TERMINAL_20261208.json",
+      "blob": "dbbd8907371afa6764979fc725b20df40fccf2cb"
+    },
+    {
+      "file": "V9_CP126_MULTI_START_FIVE_YEAR_TERMINAL_20261208.json",
+      "blob": "afb4f111e51c1487f4d1f09a7691c64d909348d8"
+    },
+    {
+      "file": "V9_CP124_BOOTSTRAP_CONTINUATION_DIAGNOSTIC_20261208.json",
+      "blob": "cdf97ec28a7143dea781b7a21842785f70de2363"
+    },
+    {
+      "file": "V9_CP118_PARTIAL_EXTENSION_20261208.json",
+      "blob": "29012b2f7cbe8c6caf5a7fbf879d2dfdf1dfa33f"
+    },
+    {
+      "file": "V9_CP121A_10512_STATIC_RECOVERY_20261208.json",
+      "blob": "520749188ac039ff30178b6adc1b1ffbe151f17d"
+    }
+  ],
+  "results": {
+    "no_dd_halt": [
+      {
+        "start": 2012,
+        "end": 2016,
+        "control": 34677.77099996129,
+        "balance": 32847.11399996219,
+        "change_pct": -5.279050374953876,
+        "unaffordable": 65,
+        "pf": 1.0918787335459479
+      },
+      {
+        "start": 2017,
+        "end": 2021,
+        "control": 45.41474999992139,
+        "balance": 22.825249999900045,
+        "change_pct": -49.74044776214874,
+        "unaffordable": 1614,
+        "pf": 0.869577421873008
+      },
+      {
+        "start": 2021,
+        "end": 2025,
+        "control": 52.97559999995295,
+        "balance": 21.641599999925415,
+        "change_pct": -59.14798511023067,
+        "unaffordable": 2041,
+        "pf": 0.7447190027285963
+      }
+    ],
+    "multistart": [
+      {
+        "start": 2012,
+        "end": 2016,
+        "balance": 48516.10599996729,
+        "multiple_to_target": 20.611711912754792
+      },
+      {
+        "start": 2017,
+        "end": 2021,
+        "balance": 60.98949999999356,
+        "multiple_to_target": 16396.264930850484
+      },
+      {
+        "start": 2021,
+        "end": 2025,
+        "balance": 80.83549999998344,
+        "multiple_to_target": 12370.802432102293
+      }
+    ],
+    "handoff": {
+      "seed_only": 26904.374499978832,
+      "original": 1244.198078947679,
+      "ratio": 21.62386757800983
+    },
+    "partial_frozen": {
+      "five_year_approx_mark": 479055.3974999354,
+      "multiple_to_million": 2.0874412546414005,
+      "partial_balance": 387407100.8173629,
+      "partial_date": "2024-02-01",
+      "terminal": false
+    },
+    "source15_family_counts": {
+      "EURUSD BUY": 5,
+      "EURUSD SELL": 4,
+      "XAUUSD SELL": 6
+    },
+    "required_cagr_pct": 530.9573444801933,
+    "required_monthly_geometric_pct": 16.59144011798317
+  },
+  "decision": "Do not repeat SOURCE15-only cap removal. Retain archived immutable contracts, allow concurrent eligibility and reversible selection across independent strategy families; compare broker-feasible opportunities before ranking, distinguish unavailable from unprofitable. CP118 is historical admission control only, not prospective target evidence.",
+  "preregister_next": {
+    "controls": [
+      "CP128",
+      "CP125/126",
+      "CP118 historical admission reference only"
+    ],
+    "arms": [
+      "A: original matched native baseline",
+      "B: broker affordability-first independent registry, immutable contracts",
+      "C: B plus persistent reversible selector with matched matured shadow outcomes"
+    ],
+    "objective": "maximize terminal wealth; report rolling 5-year target attainment and minimum/median, full continuous 2012-2026 normal and doubled costs; report DD/MC/margin/ruin without artificial research rejection gates",
+    "validation": [
+      "real broker min lot/margin/stop-out and costs; no fake fills",
+      "no calendar or irreversible equity-only routing",
+      "prefix and future perturbation from raw inputs",
+      "disjoint evaluation where possible; no horizon as input",
+      "shared wallet, no reset or extra deposits within replay",
+      "record no-trade windows and blocked opportunities by reason"
+    ],
+    "blocker": "Canonical market and complete executable inputs not present in current conversation; exact prior archive search returned no matching Library file. No new native financial replay or performance claim."
+  },
+  "production_changes": false
+}
