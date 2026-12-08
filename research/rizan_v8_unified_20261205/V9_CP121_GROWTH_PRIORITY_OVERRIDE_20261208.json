@@ -1,0 +1,27 @@
+{
+  "checkpoint": "CP121",
+  "status": "MANDATE_OVERRIDE_NO_NEW_FINANCIAL_REPLAY",
+  "supersedes": "CP120B/C mandatory annual positivity as selection/qualification criterion; preserve historical evidence",
+  "objective": {
+    "primary": "Maximize terminal net geometric capital growth over identical continuous replay horizon, starting January 2012 at USD100; prefer earlier compounding among comparable terminal outcomes",
+    "minimum_milestone": 10000000000,
+    "aspirational": 1000000000000,
+    "maximum": "uncapped",
+    "annual_positivity": "diagnostic only; no penalty, hard gate, forced trades or calendar routing",
+    "risk": {
+      "floating_dd_both_lt_pct": 60,
+      "mc_p95_both_lt_pct": 60,
+      "margin_both_lte_pct": 50
+    },
+    "leverage": 200,
+    "artificial_position_cap": null
+  },
+  "method": "Keep existing strategy/configuration identity and native compounding geometry. Selector only chooses among causal active risk-admitted intents, with no future outcomes or calendar-conditioned retrospective switches. Preserve controls and separate historical screening from independently prospective validation.",
+  "priority": [
+    "Recover exact market/SOURCE15 inputs; complete native CP118 paired-cost control first",
+    "Evaluate immutable native strategy selection with short causal evidence windows and incumbent preservation; compare against CP118 and recovered high-growth native references",
+    "Select highest terminal growth among candidates meeting all unchanged risk/causality gates; annual returns reported only"
+  ],
+  "known_blockers": "Canonical M1 and SOURCE15 tapes not transferred; no new native financial replay or performance claim",
+  "production_changes": false
+}
