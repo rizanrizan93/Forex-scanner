@@ -1,0 +1,91 @@
+{
+  "checkpoint": "CP129B",
+  "status": "SOURCE_ANCHORS_VERIFIED_AND_SHADOW_FIXTURES_PASS_NATIVE_INTEGRATION_PENDING",
+  "selector_commit": "6968fea0568e85c5fec7cfe8ddab63a917992687",
+  "selector_path": "research/rizan_v8_unified_20261205/cp129/persistent_affordable_selector.mjs",
+  "fixture_tests": {
+    "passed": 18,
+    "failed": 0,
+    "executed": "JS function selfTest in isolated runtime; synthetic, not financial replay"
+  },
+  "verified": [
+    {
+      "name": "CP117 frozen lock",
+      "ref": "8cc75f41eec185c204dd38487807287334c04585",
+      "path": "research/rizan_v8_unified_20261205/cp117_frozen/FREEZE_LOCK.json",
+      "blob": "0fcfda9e6041008d28db34be8eb84e7c761e5dd5",
+      "scope": "verified file anchor, no executable adapter assertion"
+    },
+    {
+      "name": "CP117 exact profile",
+      "ref": "8cc75f41eec185c204dd38487807287334c04585",
+      "path": "research/rizan_v8_unified_20261205/cp117_frozen/profile.json",
+      "blob": "547f0609563efc9f7780c52a1b5de530f466d02c",
+      "scope": "verified file anchor, no executable adapter assertion"
+    },
+    {
+      "name": "CP117 paired terminal",
+      "ref": "8cc75f41eec185c204dd38487807287334c04585",
+      "path": "research/rizan_v8_unified_20261205/V9_CP117_PAIRED_BOOTSTRAP_TERMINAL_20261208.json",
+      "blob": "851cd2d920c44fc9ff8d203a0b75a28fab4087a5",
+      "scope": "verified file anchor, no executable adapter assertion"
+    },
+    {
+      "name": "STATIC08",
+      "ref": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+      "path": "research/rizan_v5_20261202/CP33C_FULL_STATIC08_MARGIN40_PAIRED_TERMINAL_20261203.json",
+      "blob": "64ef9b26e74605fd199f6a826df45e84d53c1583",
+      "scope": "verified file anchor, no executable adapter assertion"
+    },
+    {
+      "name": "UNCAPPED40",
+      "ref": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+      "path": "research/rizan_v5_20261202/CP17_UNCAPPED40_PAIRED_TERMINAL.json",
+      "blob": "3eb7a63b7a78b1894f45f2556b32647a6c9cd90e",
+      "scope": "verified file anchor, no executable adapter assertion"
+    },
+    {
+      "name": "V4",
+      "ref": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+      "path": "research/8962_equity_capacity_v4_20261201/ADAPTIVE_CORE_V4_FREEZE_LOCK.json",
+      "blob": "d63154c0ea245159874bea05ad7abf5db60728dd",
+      "scope": "verified file anchor, no executable adapter assertion"
+    },
+    {
+      "name": "CP17B",
+      "ref": "a9a986d8eab997c10465a5e633fff3470e0daf81",
+      "path": "research/rizan_v7_20261204/V7_CP17_SOURCE15_ADAPTIVE_RISK_TERMINAL_20261205.json",
+      "blob": "02ab243dee3f5426aff2a5b468f0bd079669e0ab",
+      "scope": "verified file anchor, no executable adapter assertion"
+    },
+    {
+      "name": "Bear R3",
+      "ref": "e84da87549ddec0c4df5565d18823cd8519780fa",
+      "path": "research/bear_intraday_v2_20261202/REFERENCE_AND_PROTOCOL_LOCK.json",
+      "blob": "b6de23b7706390c238c6f87a75a6b7440c27668a",
+      "scope": "verified file anchor, no executable adapter assertion"
+    },
+    {
+      "name": "COMPOUND 8962",
+      "ref": "1a2a5e0d243c44e07e33cd91067794aac25d3021",
+      "path": "research/8962_full_b1_freeze_20261130/FREEZE_LOCK.json",
+      "blob": "fbba468b984ab5ac5126d227591fe8b974d8288b",
+      "scope": "verified file anchor, no executable adapter assertion"
+    },
+    {
+      "name": "10512 generator",
+      "ref": "64f4b0a992ec99d2c441b7e804a39bff5e2e3e34",
+      "path": "research/phase10m_10512_permanent_freeze/signal_generators.py",
+      "blob": "2882a076736936c130929acade7ec1f2ac99a2d0",
+      "scope": "verified file anchor, no executable adapter assertion"
+    }
+  ],
+  "limitations": [
+    "FAST10, Frozen V1 and R1–R66 need exact executable contract recovery, not merely catalogue labels",
+    "CP117 original profile is historical control; archived gate cannot enter causal selector",
+    "Native affordability and ownership stamps, equal-duration paired shadow outcomes with idle periods, real stop-out and atomic reservation must be supplied by native adapter",
+    "No raw market cache in current session, no new balance or MC",
+    "Four confirmations, 16–32 windows and .001 advantage are uncalibrated prototype assumptions"
+  ],
+  "production_changes": false
+}
