@@ -1,0 +1,78 @@
+{
+  "status": "CAUSAL_SHADOW_PROXY_FIDELITY_DIAGNOSTIC_REJECT_PERMANENT_VETO",
+  "parent": "accf36a040659ba8823b4b5819ab378a276af243",
+  "frozen": "8cc75f41eec185c204dd38487807287334c04585",
+  "geometry": "XAU 2.4 ATR, anchor-aware stop, 4.5R target, hold480 minutes; EUR 0.845 distance, 10R, hold240 minutes. Approximate V4 AdaptiveGrowthBrain Outcome, not exact native basket. EUR spread proxy 0.00001, both costs. Original fresh incumbent tapes, not add-on signal universe.",
+  "rule": "For each symbol and side, keep last120 fully matured paired outcomes, release only max(close1,close2) strictly before decision. Flag decay when >=32 evidence, worst-cost short mean(last16)<-0.05 and short<long(last64)-0.15; inherited V4 brain decay rule, not tuned to this diagnostic.",
+  "signals": {
+    "XAUUSD": 2468,
+    "EURUSD": 495
+  },
+  "pairs": {
+    "XAUUSD": 2465,
+    "EURUSD": 495
+  },
+  "prefix": {
+    "cut": "2016-01-01",
+    "XAU_decisions": 411,
+    "EUR_decisions": 116,
+    "exact": true
+  },
+  "early": {
+    "B1": {
+      "baskets": 97,
+      "matched": 97,
+      "flagged": 34,
+      "flagged_losses": 22,
+      "flagged_pnl": -82290.8669999817,
+      "flagged_avg_return": -0.004547287596342376,
+      "unflagged_avg_return": 0.0038339324385355212
+    },
+    "B2": {
+      "baskets": 96,
+      "matched": 96,
+      "flagged": 34,
+      "flagged_losses": 23,
+      "flagged_pnl": -56549.50599998021,
+      "flagged_avg_return": -0.009787525680896636,
+      "unflagged_avg_return": 0.0005801508419549535
+    }
+  },
+  "year2019": {
+    "B1": {
+      "flagged": 17,
+      "flagged_pnl": -252220.92306838048
+    },
+    "B2": {
+      "flagged": 17,
+      "flagged_pnl": -22538.30657893013
+    }
+  },
+  "late": {
+    "B1": {
+      "baskets": 840,
+      "matched": 585,
+      "flagged": 182,
+      "flagged_losses": 86,
+      "flagged_pnl": 815901376.9453601,
+      "flagged_avg_return": 0.010595576972871787,
+      "unflagged_avg_return": 0.008749104891621038,
+      "receipt_gzip_sha256": "10c27898a1c64fcf01052148eb0627cb2b83b1dd602d94c86af83501759579ab"
+    },
+    "B2": {
+      "baskets": 831,
+      "matched": 576,
+      "flagged": 178,
+      "flagged_losses": 91,
+      "flagged_pnl": 750337504.0316156,
+      "flagged_avg_return": 0.01753199716197843,
+      "unflagged_avg_return": 0.01563006690580322,
+      "receipt_gzip_sha256": "c33d39e9bfe7a27f20208ac2e3eb6c3ce21d1770343e67f7dfca6eb26f90a526"
+    }
+  },
+  "limitations": [
+    "Matched native realized baskets only; attribution not counterfactual. Late transfer uses CP106/107, not CP117; historical strategy catalogue. Single-position shadows do not model queues, children, correlation and margin. Prefix verifies decision equality on sliced tape/data, not full signal-generator provenance.",
+    "No strategy change or promotion, no new full terminal in this diagnostic checkpoint."
+  ],
+  "decision": "Reject unconditional proxy-based veto. Next candidate must use independent native basket shadows with actual same execution contracts; normalize to reference capital, paired costs, preserve baseline on weak evidence; compare against original CP117 and UNCAPPED40."
+}
