@@ -1,0 +1,98 @@
+{
+  "freeze_id": "RIZAN_CP117_10512_BOOTSTRAP_FROZEN_20261208",
+  "status": "FROZEN_RESEARCH_REFERENCE_REPRODUCIBLE_INPUTS_VERIFIED_NOT_LIVE_QUALIFIED",
+  "terminal_checkpoint": "3d4c3d2d1693a100a99042bb0de42efe0b549949",
+  "repository": "rizanrizan93/Forex-scanner",
+  "branch": "freeze/rizan-cp117-10512-bootstrap-20261208",
+  "profile": {
+    "path": "research/rizan_v8_unified_20261205/cp117_frozen/profile.json",
+    "git_blob": "547f0609563efc9f7780c52a1b5de530f466d02c",
+    "sha256": "c883e5af277dd5c53c028299da13d66b6384d01e789bc886517a2ed3d0027191"
+  },
+  "source": {
+    "bootstrap_blob": "a1130d0a66b5b5194455392d3dc0ab3f04bb31ee",
+    "launcher_blob": "2e89d5b58e2a339646e67775d258768cff143a6f",
+    "launcher_commit": "dd41434295cf75f88c5e00401a1869ccd0a4ed53",
+    "dependency_blobs": {
+      "research/rizan_v8_unified_20261205/prepare_v9_cp17b.py": "27c64f34b35a4a86a02dff5849775d68d13b6cc2",
+      "research/rizan_v8_unified_20261205/run_replay.py": "fbe22520d822975c3d80232c1dbaf27854a0dce9",
+      "research/rizan_v7_20261204/cp17/cp17b_seed.py": "284cc4392f022c9cd30eadbd10c22fd38c0273ce",
+      "research/rizan_v7_20261204/cp12/cp12a_seed.py": "f475e92ed295b7094c55c558aa92260d8a05330f",
+      "research/rizan_v7_20261204/cp17/source15/profile.json": "14935002a7c88a9e177d2bed8046ec1633ec67d1",
+      "research/rizan_v7_20261204/cp17/cp17_source.py": "aeff74b6b758b56a13a38483cb151069805f0de2"
+    }
+  },
+  "runtime": {
+    "source_commit": "d25e7957e7399c9ad44722b072d4ed12cac994cf",
+    "artifact_id": 15477320101,
+    "dll_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+    "zip_sha256": "43a50b45bbb0b31cc9af1674afb50765658cc845aef7bdd34fdda3f7b0f46dae"
+  },
+  "verified_recovery": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "physical_2019_market_hashes_exact": 3,
+    "regenerated_seed_hashes_exact": 2,
+    "physical_2016_prefix_exact": 2,
+    "gate_days_exact": 365,
+    "seed_hashes": {
+      "base40057_symbol0.bin": "8c47760144bc982e653dc388c9a4b42ab85d6c3c788be416322f7a993cc42ab4",
+      "base40057_symbol1.bin": "5ba54b6004f4202eeab3e3f3a8eb6dd95498a54d4c4eacceef7c59933180367b",
+      "gate_D1_756.txt": "38e4476c02fc0c2b309d9b29019c8a944bf65e255592d1da27a53d7e2c007f0d"
+    },
+    "git_launcher_equals_tested_local": true,
+    "git_bootstrap_equals_tested_local": true
+  },
+  "external_archives": {
+    "recovery": {
+      "name": "RIZAN_CP117_FROZEN_RECOVERY_20261208.zip",
+      "size": 35944347,
+      "sha256": "8f0bc8132652fe7e77792b415aa32f8d61986dfc3509a6e1f5879146a859d2a9"
+    },
+    "original": {
+      "name": "RIZAN_CP117_10512_BOOTSTRAP_NATIVE_EVIDENCE_20261208.zip",
+      "size": 1998842,
+      "sha256": "af47b716dbaf7b7a2cf6ed1c405f8e3df70a29532c559896ec9f42a309b2a8d3"
+    },
+    "canonical": {
+      "name": "RIZAN_CP91_VERIFIED_REPLAY_RESUME_20261207.tar.zst",
+      "size": 205437417,
+      "sha256": "f65f6a18cfe50da3470b3b72afffefac42b4c507beb04b2f01b8221ae2c8e326"
+    }
+  },
+  "results": {
+    "initial": 100,
+    "cutoff": "2019-12-31T21:59:00Z",
+    "B1": {
+      "balance": 3676289.805845699,
+      "dd": 42.34254994125431,
+      "margin": 45.508478334019216,
+      "mc_p95": 60.41721169221035,
+      "receipt_sha256": "41613b81f8bb33f87e4d26d1cc3f04d8a03cbad5c72a6ec997d989ce81881373"
+    },
+    "B2": {
+      "balance": 363976.07784716686,
+      "dd": 59.669167776733524,
+      "margin": 41.295966349560345,
+      "mc_p95": 67.5489064505486,
+      "receipt_sha256": "91773ab33c8283b3cf2bdfc401e68ebb3659e20fb01c78e4ebdf774ddef6a159"
+    }
+  },
+  "qualification": {
+    "dd_lt": 60,
+    "mc_both_lt": 60,
+    "margin_lte": 50,
+    "min_baskets": null,
+    "artificial_position_cap": null,
+    "minimum_milestone": 10000000000,
+    "aspirational": 1000000000000,
+    "maximum": "uncapped"
+  },
+  "resume": "Always fetch this freeze lock, exact profile and resume launcher from this repository before new CP117 research. Use separate research branch for modifications. Run prepare-only first; then B1 and B2 to 2026 with unchanged 2019 seed and gate, compare prior prefix. Never treat missing binary as evidence or change checksums. External data/runtime/receipt archives are not pushed to public repository; retain user-side copies. Source-level reconstruction is verified, exact full market replay not yet run.",
+  "limitations": [
+    "Historical fixed geometry and precomputed seed/gate, modeled M1, not independent prospective. Both MC P95 fail.",
+    "Full 2026 terminal unknown. New local test was input reconstruction, not financial replay.",
+    "No change to main, CP106/107, VPS or LIVE. Freeze branch is a reference, not enforcement of branch protection."
+  ]
+}
