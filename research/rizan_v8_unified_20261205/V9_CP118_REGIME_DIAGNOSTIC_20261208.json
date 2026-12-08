@@ -1,0 +1,26 @@
+{
+  "status": "FROZEN_INPUT_PARITY_AND_DIRECTION_REGIME_DIAGNOSTIC",
+  "parent": "8cc75f41eec185c204dd38487807287334c04585",
+  "change": "EndYear 2019 to 2026 only; retain exact frozen 2019 seed/gate and native V4 runtime; no growth filter applied to control",
+  "prefix_monthly_marks_B1_exact": 96,
+  "paired_guard47_diagnostic": {
+    "matched_baskets": 214,
+    "B1_growth_baskets": 220,
+    "B2_growth_baskets": 217,
+    "prior_day_regime": "EMA20/80 spread / Wilder ATR14 threshold +/-0.5; diagnostic, not exact native regime kernel",
+    "opposed_2017_2018": {
+      "B1": -229587.80552630988,
+      "B2": -80910.72489471381
+    },
+    "opposed_2019": {
+      "B1": 1755182.775373727,
+      "B2": 151182.55410544362
+    },
+    "paired_evidence_rule": "16-32 prior fully closed paired realized baskets per symbol/side, upper bound mean+1.645 SE below zero on both arms",
+    "negative_flags": 7,
+    "negative_flags_2017_2018": 0,
+    "negative_flags_2019": 7,
+    "conclusion": "Do not impose permanent direction veto; shadow evidence must accumulate before capital allocation; realized basket diagnostic is not counterfactual financial replay."
+  },
+  "limitations": "No terminal in this diagnostic checkpoint; not independent prospective. No modification to frozen, main, VPS or LIVE."
+}
