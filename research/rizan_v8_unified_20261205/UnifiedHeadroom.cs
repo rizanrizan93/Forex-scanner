@@ -1,5 +1,12 @@
 static class UnifiedHeadroom
 {
+    // CP114: research-only isolated change for the archived-geometry selector.
+    internal static bool RecoveryEnabled =>
+        Environment.GetEnvironmentVariable("RESEARCH_V8_UNIFIED") == "v9-10512-causal" &&
+        Environment.GetEnvironmentVariable("RESEARCH_CP114_RECOVERY") == "1";
+    internal static double RecoveryFloor(double drawdown) =>
+        .55 - .07 * Math.Clamp((drawdown - .30) / .10, 0, 1);
+
     internal static bool FitsQualifiedMinimum(double equity, double highWater,
         double openAndReservedRisk, double entryCost, double orderRisk)
     {
@@ -21,7 +28,10 @@ static class UnifiedHeadroom
             !double.IsFinite(riskPerUnit) || riskPerUnit <= 0 ||
             !double.IsFinite(step) || step <= 0 || !double.IsFinite(desired) || desired <= 0)
             return 0;
-        double room = equity - .55 * Math.Max(peak, equity) - 1.5 * reservedAndOpenRisk;
+        double highWater = Math.Max(peak, equity);
+        double currentDrawdown = 1 - equity / highWater;
+        double floor = RecoveryEnabled && adaptive ? RecoveryFloor(currentDrawdown) : .55;
+        double room = equity - floor * highWater - 1.5 * reservedAndOpenRisk;
         if (!(room > 0))
             return 0;
         double fraction = .5;
