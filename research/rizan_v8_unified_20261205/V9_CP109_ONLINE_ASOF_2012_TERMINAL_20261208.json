@@ -1,0 +1,64 @@
+{
+  "status": "INDEPENDENT_ONLINE_M1_FULL_B1_B2_DIAGNOSTIC_GROWTH_FAIL",
+  "frozen_reference": "d9000e1f453fbb2897218e9e937710de73a3e8a0",
+  "initial_usd": 100,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "canonical_rows": 14943348,
+  "engine": "New Python/Numba chronological simulator; classical 20-bar breakout, EMA20/80 pullback, range rejection, 15m/60m, 6 families per instrument; paired independent online shadows; no CP106 seed tapes, historical winning family selections or handoff gate; minimum lot and admission margin modeled; one trade per family; no basket quota.",
+  "protocol_sha256": "408eefe6aa28d0049c77d51be6faca49a7f8a975e58f80af89be2885a3144ea0",
+  "source_sha256": "2b74471aeb5e9b7be8323d9c1b187a825a6e12275db7cadb7dec91fb151f8a49",
+  "arms": [
+    {
+      "cost": 1,
+      "balance": 37.29656833412104,
+      "minute_close_dd_pct": 64.6086284732665,
+      "minute_close_margin_pct": 30.904101876612856,
+      "settled_trades": 330,
+      "pf": 0.8030658850308415,
+      "denials": 2257,
+      "mc_daily_block_worst_p95": 85.5024222407881,
+      "ledger_residual": -7.815970093361102e-13,
+      "prefix_orders": 156,
+      "shadow_decisions": 233021,
+      "matured_pairs": 233018,
+      "open_at_end": 0,
+      "prefix_decisions": 44867,
+      "prefix_matured_pairs": 44864,
+      "physical_prefix_2016_exact": true,
+      "future_price_double_2016_exact": true,
+      "exit_code": 0
+    },
+    {
+      "cost": 2,
+      "balance": 29.706203402045453,
+      "minute_close_dd_pct": 71.5864497195642,
+      "minute_close_margin_pct": 32.958158418377046,
+      "settled_trades": 240,
+      "pf": 0.685802190387252,
+      "denials": 2347,
+      "mc_daily_block_worst_p95": 87.36615228291731,
+      "ledger_residual": -2.7711166694643907e-13,
+      "prefix_orders": 110,
+      "shadow_decisions": 233021,
+      "matured_pairs": 233018,
+      "open_at_end": 0,
+      "prefix_decisions": 44867,
+      "prefix_matured_pairs": 44864,
+      "physical_prefix_2016_exact": true,
+      "future_price_double_2016_exact": true,
+      "exit_code": 0
+    }
+  ],
+  "audit_sha256": "43eb86f1d0ceab12741d2126e0f5e5b442c0c049a83f6ff7fb2f1456ac976a56",
+  "archive": {
+    "name": "RIZAN_CP109_ONLINE_ASOF_2012_EVIDENCE_20261208.zip",
+    "sha256": "9e4000f05c442ee6db35722617001d1e3c116d1ac561297149623d2232b13493"
+  },
+  "limitations": [
+    "New strategy rules authored in 2026 after historical research; not a documented pre-2012 frozen strategy or truly blind prospective test.",
+    "Independent M1 simulator not native C# CP106; spread, commission, funding and fills approximated; no tick or broker execution certification; DD at minute closes only. BTC starts 2019 in feed.",
+    "No global quota but one active trade per strategy family by design. MC daily-equity block bootstrap diagnostic only; not controller-in-loop.",
+    "No deployment, frozen reference unchanged."
+  ],
+  "decision": "Reject CP109 as growth candidate. Preserve frozen CP106/107. Use pre-2012 documented or timestamped prior strategy evidence for stricter historical as-of, or freeze in 2026 and validate genuine new-data forward from 2027."
+}
