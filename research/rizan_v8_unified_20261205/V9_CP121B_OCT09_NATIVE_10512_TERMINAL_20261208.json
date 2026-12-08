@@ -1,0 +1,148 @@
+{
+  "checkpoint": "CP121B",
+  "status": "NATIVE_B1_TERMINAL_REJECTED_RISK_AND_GROWTH",
+  "scope": "Original 10512 configuration selector, 33 existing contracts in SOURCE15 plus native V4 growth modules, continuous wallet. Not CP120 native integration or complete unified strategy catalogue; existing equity-based handoff retained; no date gate.",
+  "input_recovery": {
+    "archives": [
+      "RIZAN_REPLAY_SETTLEMENT_2016_2026_20261017.zip",
+      "RIZAN_R2_COMBINED_VALIDATION_20261028.zip"
+    ],
+    "btc_duplicate_github_artifact": 12170204909,
+    "original_market": {
+      "xau": {
+        "rows": 5238193,
+        "sha256": "3fda8011082e2691b6ebe1a8a4da5fff8e4bf0fc07baf57506b7894d95fc1808"
+      },
+      "eur": {
+        "rows": 5499926,
+        "sha256": "3c74ac5ccaeeac64f44693bc6bd4406e9225a9ef61dbb5f80756530f050506ec"
+      },
+      "btc": {
+        "rows": 4096800,
+        "sha256": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504"
+      }
+    },
+    "cutoff": "2026-10-09T21:59:00Z",
+    "derived_btc_sha256": "35f733e17e292c94d5f5d9098a1aa58fff521415d8d70db87724e278baf61eb3",
+    "derived_xau_sha256": "132b5e55a55d5d79c968d18cedebfebef651a522e29528cc5d2e606c3b9f625d",
+    "transform": "Truncate BTC before 2026-10-09 21:59 UTC; neutralize XAU buy_ok and sell_ok to 1,1 with prices and other fields unchanged. Older archived data, not November canonical.",
+    "raw_data_publication": false
+  },
+  "runtime": {
+    "artifact_id": 15477320101,
+    "dll_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+    "profile_sha256": "a7aabfc5c2a289f0e41ffce723d58578cad002ab7912a6ddb1c5958f1a86c655",
+    "controls": {
+      "RESEARCH_PATH": "B",
+      "RESEARCH_COST": 1,
+      "RESEARCH_BTC_H4_COMPRESS32": 1,
+      "RESEARCH_XAU_H2_COMPRESS32": 1,
+      "RESEARCH_XAU_H4_SWEEP16": 1,
+      "RESEARCH_XAU_H4_TREND24": 1,
+      "RESEARCH_SHADOW_ROUTER": 1,
+      "RESEARCH_V3_SHADOW_AUDIT": 0,
+      "RESEARCH_ENTRY_MARGIN": 0.4,
+      "macro": "off"
+    }
+  },
+  "selector": {
+    "existing": "prepare_v9_10512.py; fixed CP48_SOURCE15_FIXED_POLICY.json; freeze 10512 profiles verified",
+    "contracts": 33,
+    "signals": 9412,
+    "eur": {
+      "rows": 5134,
+      "transitions": 32,
+      "prefix_rows": 1043,
+      "sha256": "bc4b6d5dbd5a0fc343a91ab45650e447720acbf695e615d7251e412704cbaff0"
+    },
+    "xau": {
+      "rows": 4278,
+      "transitions": 41,
+      "prefix_rows": 923,
+      "sha256": "4076ce2b5e19f0e4e8196a17dc8f1f7638f6d7db3a13cea75cf61813d2692108"
+    },
+    "prefix": "Selected tape matches selection rerun on truncated prices and already generated signal prefix before 2016-01-01. Not an end-to-end native or raw-generator prefix proof."
+  },
+  "discarded_control": {
+    "status": "stopped at monthly mark 2023-03-01; exit 143",
+    "balance": 61489193.84729062,
+    "reason": "Source audit at d25e7957e7399c9ad44722b072d4ed12cac994cf Replay.cs confirms legacy buy_ok/sell_ok flag usage; vintage not certified. Do not promote or treat as causal."
+  },
+  "terminal": {
+    "exit": 0,
+    "initial": 100,
+    "deposits": 0,
+    "ending": 4646116.2628064025,
+    "cutoff": "2026-10-09T21:59:00Z",
+    "dd": 67.49112754131728,
+    "margin": 45.56055958609306,
+    "pf": 1.118581480290669,
+    "baskets": 2475,
+    "orders": 10161,
+    "open": 0,
+    "max_positions": 190,
+    "ledger_residual": -6.51925802230835e-8,
+    "receipt_sha256": "c9cfb24ec7739b08f01b0db2aa10f1ba14731b804c8a82ee5f65648ed248c16e",
+    "native_log_sha256": "24d158e0765cec4d78b58f07106473a3347b18ca160989fe6d0d45e5d56d569a",
+    "annual_end": [
+      383.1584999999641,
+      689.6834999998491,
+      2126.411499999578,
+      1761.823999999642,
+      2045.694842105011,
+      2091.4328421051973,
+      1653.1662710527364,
+      2566.680867559059,
+      4162.7934255225755,
+      12455.105230948944,
+      13332.440760540107,
+      93604.2314307848,
+      1436931.0497986604,
+      4206374.517969825,
+      4646116.2628064025
+    ],
+    "net_pnl": {
+      "XAU BUY": 1928631.8103123612,
+      "XAU SELL": -381045.90404043684,
+      "EUR BUY": 1473270.5161047815,
+      "EUR SELL": -186823.18378968237,
+      "BTC BUY": 892595.0231201346,
+      "BTC SELL": 919388.0010991795
+    }
+  },
+  "mc": {
+    "sampled_equity_p95": [
+      93.07517547602674,
+      93.1907846980979,
+      92.8831674523536,
+      92.52855160214692
+    ],
+    "widths": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "daily_p95": {
+      "20_0": 93.08018631453538,
+      "20_1": 92.82773974375807,
+      "60_0": 91.12467038879922,
+      "60_1": 91.4096994291887
+    },
+    "paths_per_variant": 4000,
+    "scope": "Archived audit_results.sampled_equity and daily_mc resampling; daily horizon adjusted to actual October cutoff; no controller-in-loop."
+  },
+  "stress_B2": "not run; B1 failed DD and MC, insufficient growth",
+  "next_candidate": {
+    "name": "CP117 with calendar gate off on recovered October feed and neutral flags",
+    "original_profile_sha256": "c883e5af277dd5c53c028299da13d66b6384d01e789bc886517a2ed3d0027191",
+    "original_selector_git_blob": "a1130d0a66b5b5194455392d3dc0ab3f04bb31ee",
+    "status": "Profile and original selector reconstructed exactly; not yet replayed."
+  },
+  "limitations": [
+    "Retrospectively developed strategy catalogue, not blind prospective qualification.",
+    "Full native causality audit pending. Raw signal generation and native router prefix not tested in this experiment; modeled M1 not tick execution.",
+    "October dataset not canonical November; no apples-to-apples claim.",
+    "No production changes."
+  ]
+}
