@@ -1,0 +1,85 @@
+{
+  "checkpoint": "CP119A",
+  "status": "RESEARCH_PROTOTYPE_SYNTHETIC_TESTS_PASSED_NATIVE_REPLAY_BLOCKED",
+  "source_commit": "553c1b18b7bbec4700a528cb4fddfbbe58555f67",
+  "source": "cp119/shadow_evidence.mjs",
+  "control_branch": "research/v9-cp118-cp117-full-extension-20261208",
+  "frozen_commit": "8cc75f41eec185c204dd38487807287334c04585",
+  "verified_historical": {
+    "cp117": {
+      "normal_balance": 3676289.805845699,
+      "stress_balance": 363976.07784716686,
+      "normal_dd": 42.34254994125431,
+      "stress_dd": 59.669167776733524,
+      "normal_mc95": 60.41721169221035,
+      "stress_mc95": 67.5489064505486,
+      "stress_to_normal_balance_ratio": 0.09900636159543393,
+      "gate": "365 explicit calendar dates; historical control only, prospective provenance not established"
+    },
+    "cp118": {
+      "mark": "2024-02-01",
+      "balance": 387407100.8173629,
+      "prefix_monthly_marks": 96,
+      "terminal": null,
+      "stress": null,
+      "mc95": null,
+      "required_multiple_from_mark_to_10B": 25.81263993071295,
+      "contraction_2017_2018_pct": -11.12540036666897
+    }
+  },
+  "tests": {
+    "execution": "JavaScript standalone selfTest executed in session against same function definitions written to source",
+    "passed": 17,
+    "failed": 0,
+    "scope": "synthetic fixtures only, not market data, native replay or independent prospective"
+  },
+  "method": {
+    "key": [
+      "symbol",
+      "strategy",
+      "side",
+      "regime"
+    ],
+    "strict_availability_before_decision": true,
+    "paired_net_return_costs": [
+      1,
+      2
+    ],
+    "metric": "minimum lower descriptive bound on mean log1p(normalized return)",
+    "provisional_window": [
+      16,
+      32
+    ],
+    "z": 1.645,
+    "authority": "shadow evidence only; never permanent direction veto or order authority",
+    "limitations": "iid SE not calibrated for serial dependence; overlap and exposure matching must be validated upstream; need separately simulated shadow outcomes at common ex-ante risk/capital and causal entry-time regime"
+  },
+  "blockers": [
+    "RIZAN_CP117_FROZEN_RECOVERY_20261208.zip not found in current Library search",
+    "RIZAN_CP91_VERIFIED_REPLAY_RESUME_20261207.tar.zst not found in current Library search",
+    "No native runtime or dotnet available in local execution environment; no financial replay performed"
+  ],
+  "next": [
+    "Recover and hash-check exact archives; run unchanged CP118 cost 1 then 2 to terminal; compute regime-aware MC",
+    "Extract timestamped matched counterfactual basket observations for each BUY/SELL strategy/configuration, including non-selected modules",
+    "Replace calendar gate in separate candidate with causal event-driven regime selection; preserve frozen control",
+    "Integrate shadow evidence after validation, compare growth/risks with control, native replay and physical prefixes"
+  ],
+  "mandate": {
+    "initial": 100,
+    "target_min": 10000000000,
+    "maximum": "uncapped",
+    "leverage": 200,
+    "dd_lt_pct": 60,
+    "mc95_both_lt_pct": 60,
+    "margin_lte_pct": 50,
+    "artificial_position_cap": null,
+    "calendar_phase_switch": false,
+    "shared_wallet": [
+      "XAUUSD",
+      "EURUSD",
+      "BTCUSD"
+    ]
+  },
+  "production_changes": false
+}
