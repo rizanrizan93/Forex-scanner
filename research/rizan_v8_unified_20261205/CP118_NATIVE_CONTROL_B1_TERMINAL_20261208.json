@@ -1,0 +1,117 @@
+{
+  "status": "NORMAL_NATIVE_CONTROL_TERMINAL_STRESS_PENDING",
+  "initial_wallet_usd": 100,
+  "continuous_wallet": true,
+  "leverage": 200,
+  "execution_path": "Modeled M1 path B",
+  "experiment_preflight": "ac223c99c534f916d4093c0eb45b7088830629a6",
+  "frozen_launcher": "8cc75f41eec185c204dd38487807287334c04585",
+  "source_prefix_audit": "efcc36123cf36cba526ac310db01a32e2bdbea2b",
+  "audit_code_sha256": "f32ef5071f0a41dc08e72705eeead3e5ee85792a96ca1ccaa3d9471495fd1f4d",
+  "metrics": {
+    "cost": 1,
+    "cutoff": "2026-11-13T03:00:00Z",
+    "ending_balance_usd": 2840174679.5683727,
+    "actual_floating_dd_pct": 52.240706335328454,
+    "sampled_equity_mc": {
+      "12": {
+        "paths": 4000,
+        "p95": 72.75623932253315,
+        "p99": 79.62853011805568,
+        "breach60": 1481
+      },
+      "24": {
+        "paths": 4000,
+        "p95": 71.50858751134722,
+        "p99": 78.92587139119826,
+        "breach60": 1312
+      },
+      "48": {
+        "paths": 4000,
+        "p95": 71.3633035764281,
+        "p99": 78.73418889447974,
+        "breach60": 1254
+      },
+      "96": {
+        "paths": 4000,
+        "p95": 68.93588398143973,
+        "p99": 75.99876887723302,
+        "breach60": 1007
+      }
+    },
+    "daily_regime_mc": {
+      "20_0": {
+        "paths": 4000,
+        "p95": 70.68874014324778,
+        "p99": 76.65843716038896,
+        "breach60": 1168,
+        "fallback": 0
+      },
+      "20_1": {
+        "paths": 4000,
+        "p95": 70.72203941603765,
+        "p99": 76.86365471220739,
+        "breach60": 1148,
+        "fallback": 186
+      },
+      "60_0": {
+        "paths": 4000,
+        "p95": 65.85751820336806,
+        "p99": 73.08670806846776,
+        "breach60": 664,
+        "fallback": 0
+      },
+      "60_1": {
+        "paths": 4000,
+        "p95": 66.43393964451725,
+        "p99": 72.2389448804602,
+        "breach60": 707,
+        "fallback": 64
+      }
+    },
+    "worst_mc_p95_pct": 72.75623932253315,
+    "margin_pct": 45.508478334019216,
+    "filled_baskets": 2530,
+    "filled_baskets_per_179_calendar_months": 14.134078212290502,
+    "closed_orders": 473956,
+    "order_requests": 473956,
+    "max_positions": 2069,
+    "cash_residual_usd": -0.0001850128173828125,
+    "annual_ending_balance": {
+      "2012": 910.3819999999616,
+      "2013": 7686.760499999125,
+      "2014": 60308.90899999567,
+      "2015": 260169.4144999694,
+      "2016": 479055.3974999354,
+      "2017": 436581.55947360495,
+      "2018": 425758.5665499301,
+      "2019": 3676289.805845699,
+      "2020": 18418223.442530066,
+      "2021": 26265269.748891298,
+      "2022": 213566193.70596948,
+      "2023": 428102645.36916226,
+      "2024": 815568123.2452546,
+      "2025": 1571399619.6712668,
+      "2026": 2840174679.5683727
+    },
+    "raw_receipt_sha256": "25773029d014e5766f44be1a3bd6f950416ac76fa387b07731fb85422a9155b1",
+    "cp118_partial_annual_openings_and_feb_2024": {
+      "matched_exact": 14,
+      "expected": 14
+    },
+    "cp117_2012_2019_annual_end_matches_exact": 8,
+    "native_exit": 0,
+    "gates": {
+      "dd": true,
+      "mc": false,
+      "margin": true,
+      "balance_ge_10b": false,
+      "earlier_15_baskets_criterion": false
+    }
+  },
+  "limitations": [
+    "Frozen historical date gate, seed and strategy choice. Not independent prospective and not the CP120A adaptive native engine.",
+    "Sampled-equity and daily regime resampling; not controller-in-loop or evidence of broker executability.",
+    "1× only at this checkpoint. No live changes."
+  ]
+}
