@@ -1,0 +1,62 @@
+{
+  "checkpoint": "CP126",
+  "parent": "8e2c5f8e9b860a9ba78a084944f2276b12361dfe",
+  "status": "TWO_FRESH_WALLET_NATIVE_WINDOWS_COMPLETE_REJECT_CP125_PERSISTENCE",
+  "objective": {
+    "initial": 100,
+    "elapsed_horizon_years": 5,
+    "minimum_terminal": 1000000,
+    "maximum": "uncapped",
+    "evaluation_only": true,
+    "calendar_identity_as_selector_feature": false,
+    "dd_lt": 60,
+    "mc_p95_both_lt": 60,
+    "margin_lte": 50
+  },
+  "method": "Same CP125 persistent selection, immutable 38 contracts, reset wallet and evidence state per independent test start, no pre-start trade outcome history. Original October archive physically cut at each window end, neutralize uncertified XAU directional flags, inherited precomputed SOURCE15 family intents. SeedOnly diagnostic, BTC no trades. Native test harness receives year boundaries; not independent blind prospective.",
+  "results": [
+    {
+      "start": 2012,
+      "end": 2016,
+      "balance": 48516.10599996729,
+      "dd": 45.380284204083985,
+      "source": "CP125 archived native terminal"
+    },
+    {
+      "start": 2017,
+      "end": 2021,
+      "balance": 60.98949999999356,
+      "dd": 39.405575646788584,
+      "margin": 21.276247638778973,
+      "baskets": 30,
+      "unaffordable_min_lot": 2863,
+      "halted": false,
+      "exit": 0,
+      "receipt_sha256": "852f91c41783cf12fb5570f6d5506edbcfac4e5969f0aff5f9baf228ff62eb82"
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "balance": 80.83549999998344,
+      "dd": 39.3971740885292,
+      "margin": 24.366349295430414,
+      "baskets": 66,
+      "unaffordable_min_lot": 2582,
+      "halted": false,
+      "exit": 0,
+      "receipt_sha256": "6d582ded3a29199c1e3916715624016a928cb02c5f29eed8e0e57a8afc5f00ed"
+    }
+  ],
+  "decision": "Reject CP125 for multi-start fragility. Select among affordable existing contracts before submitting intent; do not force volume, change broker minimum, increase risk or remove guards. Validate independent existing signal sources and reversible selection, including other instruments when available. Report minimum, median and fraction of rolling five-year windows meeting target across paired costs. No calendar-specific routing or tuning against individual windows.",
+  "limits": [
+    "Three windows are diagnostics, overlapping and not independent; only two new B1 native runs, B2 and MC not run because target fails.",
+    "Historical family catalogue and precomputed signals; selector not full native reversible engine; not genuinely prospective.",
+    "First attempt failed because input file ended 2018; recovered original archived rows for completed tests.",
+    "No production changes."
+  ],
+  "archive": {
+    "name": "RIZAN_CP126_MULTI_START_FIVE_YEAR_EVIDENCE.zip",
+    "sha256": "afd23815d40068bacea25f4d9a22d5aad758e7c4ebb1097bcd8624f178681aa5",
+    "bytes": 174655
+  }
+}
