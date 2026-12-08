@@ -1,0 +1,97 @@
+{
+  "status": "CP117_PAIRED_PHYSICAL_2019_TERMINALS_BOTH_GROWTH_IMPROVED_MC_FAIL",
+  "parent": "5d951ab88b9d28fa62646c08645e5d82eba75d9b",
+  "frozen_reference": "d9000e1f453fbb2897218e9e937710de73a3e8a0",
+  "initial_usd": 100,
+  "leverage": 200,
+  "minimum_baskets": null,
+  "cutoff": "2019-12-31T21:59:00Z",
+  "runtime_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+  "changed_families": [
+    2,
+    6,
+    10,
+    11,
+    12,
+    14,
+    16
+  ],
+  "prefix_tests_passed": 2,
+  "cp103_control_tapes_exact": 2,
+  "results": [
+    {
+      "cost": 1,
+      "balance": 3676289.805845699,
+      "control": 2509381.9908280275,
+      "improvement_pct": 46.50180081322031,
+      "dd": 42.34254994125431,
+      "margin": 45.508478334019216,
+      "mc_p95": 60.41721169221035,
+      "handoff_balance": 466225.9674999168,
+      "seed_dd": 36.442062968674,
+      "baskets": 1525,
+      "orders": 5324,
+      "pf": 1.4616309960623433,
+      "annual": [
+        910.3819999999616,
+        7686.760499999125,
+        60308.90899999567,
+        260169.4144999694,
+        479055.3974999354,
+        436581.55947360495,
+        425758.5665499301,
+        3676289.805845699
+      ],
+      "receipt_sha256": "41613b81f8bb33f87e4d26d1cc3f04d8a03cbad5c72a6ec997d989ce81881373",
+      "ledger_residual": -7.35744833946228e-8,
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "external_cashflows": 0,
+      "mc_paths": 16000
+    },
+    {
+      "cost": 2,
+      "balance": 363976.07784716686,
+      "control": 69386.12574253506,
+      "improvement_pct": 424.5660770825288,
+      "dd": 59.669167776733524,
+      "margin": 41.295966349560345,
+      "mc_p95": 67.5489064505486,
+      "handoff_balance": 231664.76250015903,
+      "seed_dd": 38.41626578028637,
+      "baskets": 1524,
+      "orders": 2565,
+      "pf": 1.1697837204200816,
+      "annual": [
+        924.395500000139,
+        5564.155000001737,
+        29554.22350000614,
+        130140.18350004838,
+        264065.8735001413,
+        174545.79413177393,
+        157811.13785811662,
+        363976.07784716686
+      ],
+      "receipt_sha256": "91773ab33c8283b3cf2bdfc401e68ebb3659e20fb01c78e4ebdf774ddef6a159",
+      "ledger_residual": -3.899913281202316e-9,
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "external_cashflows": 0,
+      "mc_paths": 16000
+    }
+  ],
+  "archive": {
+    "name": "RIZAN_CP117_10512_BOOTSTRAP_NATIVE_EVIDENCE_20261208.zip",
+    "bytes": 1998842,
+    "sha256": "af47b716dbaf7b7a2cf6ed1c405f8e3df70a29532c559896ec9f42a309b2a8d3",
+    "files": 42
+  },
+  "decision": "Advance CP117 as historical paired early growth candidate; do not promote LIVE. Regenerate same rule through original seed horizon, compare 2019 physical prefix then full paired native replay 2012–2026; no new terminal full balance implied.",
+  "limitations": [
+    "Fixed archived 10512 geometry prior; historical SOURCE15 families and offline shadow, not independent blind prospective.",
+    "Modeled M1; sampled equity MC not controller-in-loop. Both MC P95 fail 60%. B2 observed DD near limit.",
+    "No full 2026 result in this checkpoint. No active replay, no changes main/frozen/VPS/LIVE."
+  ]
+}
