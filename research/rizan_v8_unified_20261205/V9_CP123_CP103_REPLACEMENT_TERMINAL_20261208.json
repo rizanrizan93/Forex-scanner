@@ -1,0 +1,60 @@
+{
+  "checkpoint": "CP123",
+  "status": "NATIVE_B1_TERMINAL_REJECTED",
+  "parent": "3ead4645a45dfc4e33e30265139ff6dd6948e46f",
+  "change": "Remove 10512 contract selector and bank from candidate; reconstruct original family identity from CP121B tape; apply pinned CP103 selector with original 38 CP117 contracts and calendar handoff gate off. Existing SOURCE15 family pool remains. Native V4 controls unchanged from CP122. Not wholesale removal of all historical 10512-derived source dependencies.",
+  "source": {
+    "selector_sha256": "05aebaae9affe2de1254df2610a444c0ac2ac3dcd5b49b8f79765207dad804c3",
+    "profile_sha256": "45d1d2c3fb0f0c69ef04b2950dc194b4a17e1a3eaf143d5d3604f3876c7c23d3",
+    "family_count": 15,
+    "contracts": 38,
+    "signals": 9412,
+    "retained": 7828,
+    "vetoed": 1584,
+    "eur": {
+      "rows": 5134,
+      "retained": 4404,
+      "prefix_rows": 964,
+      "sha256": "bde6bda95dbdacbce0f8b8a3a1d375af33b7a2713b336e329148bffa4beeadf1"
+    },
+    "xau": {
+      "rows": 4278,
+      "retained": 3424,
+      "prefix_rows": 845,
+      "sha256": "441b229d859351505b4323c56721d2fc71f98dab087c8d3c03c6e60e8c622cc1"
+    }
+  },
+  "terminal": {
+    "initial": 100,
+    "contributions": 100,
+    "ending_balance": 3051139.0376669937,
+    "dd": 75.66657905623146,
+    "margin": 46.01672783054025,
+    "pf": 1.1235480182865312,
+    "baskets": 2310,
+    "orders": 8560,
+    "exit": 0,
+    "errors": 0,
+    "open": 0,
+    "cost": 1,
+    "cutoff": "2026-10-09T21:59:00Z",
+    "receipt_gzip_sha256": "dc181ecbda600f13b46ddaaa9978fe7b32b10448576a93b11eb74e103202b80e"
+  },
+  "comparison": {
+    "cp121b": 4646116.2628064025,
+    "cp122": 3971762.990249162,
+    "all_same_october_feed": true
+  },
+  "archive": {
+    "name": "RIZAN_CP123_CP103_REPLACEMENT_EVIDENCE_20261208.zip",
+    "bytes": 5284961,
+    "sha256": "c9f05356a7e82a4cd25217df448f67b8a9a5aa72c5c8ba48e7bc1fa7d3390e6c"
+  },
+  "validation": {
+    "selector_prefix": "1809 retained rows exact before 2016 on previously generated inputs; not end-to-end causality proof",
+    "cost2": "not run; normal DD fails",
+    "mc": "not run; normal DD fails",
+    "limitations": "Retrospective source family catalogue; same recovered October feed and neutral flags; historical billion-dollar CP106/107 used precomputed gate and November input; no direct causal attribution. Native equity-based handoff retained."
+  },
+  "decision": "Reject CP123. Do not reintroduce historical gates as causal. Next isolate inherited SOURCE15 raw signal source and compare independently existing alternate strategy families, preserving original contracts. No production changes."
+}
