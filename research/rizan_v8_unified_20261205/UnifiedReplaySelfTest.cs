@@ -116,9 +116,24 @@ static class UnifiedReplaySelfTest
         Check(UnifiedHeadroom.LimitUnits(100, 100, 0, .1, .5, 1, 100, adaptive: true)
             == UnifiedHeadroom.LimitUnits(100, 100, 0, .1, .5, 1, 100),
             "adaptive headroom leaves zero-drawdown capacity unchanged");
+        if (UnifiedHeadroom.RecoveryEnabled)
+        {
+            Check(UnifiedHeadroom.LimitUnits(60, 100, 0, .1, .1, 1, 100, adaptive: true) == 5 &&
+                UnifiedHeadroom.LimitUnits(55, 100, 0, .1, .1, 1, 100, adaptive: true) == 3 &&
+                UnifiedHeadroom.LimitUnits(48, 100, 0, .1, .1, 1, 100, adaptive: true) == 0,
+                "CP114 controlled recovery preserves high-water reference and 48% equity floor");
+            Check(UnifiedHeadroom.LimitUnits(55, 100, 5, .1, .1, 1, 100, adaptive: true) == 0,
+                "CP114 open and reserved risk consume recovery budget");
+            var recoveryPolicy = new StructuralRecovery();
+            Check(recoveryPolicy.Freeze == .52 && recoveryPolicy.Halt == .57 && !recoveryPolicy.Active,
+                "CP114 isolated soft freeze and halt; selector mode unchanged");
+        }
+        else
+        {
         Check(UnifiedHeadroom.LimitUnits(60, 100, 0, .1, .1, 1, 100, adaptive: true) == 2 &&
             UnifiedHeadroom.LimitUnits(55, 100, 0, .1, .1, 1, 100, adaptive: true) == 0,
             "adaptive headroom spends 12 percent near freeze and preserves the same floor");
+        }
         var choices = Enumerable.Range(0, 128)
             .Select(m => UnifiedIntraminutePath.LowFirst((ulong)m, 2026120601)).ToArray();
         Check(choices.Contains(false) && choices.Contains(true) &&
@@ -144,8 +159,9 @@ static class UnifiedReplaySelfTest
         var dd45 = dd48 with { Drawdown = .449 };
         bool MinimumFits(Rizan.V5.AccountSnapshot account, Rizan.V5.RiskState state, double freeze) =>
             StructuralRecovery.FitsEvidenceMinimum(account, state, 1, .4, .1, 2, 0, .04, .50, freeze);
-        Check(UnifiedHeadroom.LimitUnits(551, 1000, 0, .1, .4, 1, 1, adaptive: true) == 0 &&
-            MinimumFits(nearFreeze, dd45, .45), "CP85 affordable minimum after fractional rounding");
+        Check(UnifiedHeadroom.LimitUnits(551, 1000, 0, .1, .4, 1, 1, adaptive: true) ==
+            (UnifiedHeadroom.RecoveryEnabled ? 1 : 0) &&
+            MinimumFits(nearFreeze, dd45, .45), "CP85 affordable minimum; CP114 optional floor");
         var inReserve = nearFreeze with { Equity = 545, Balance = 545 };
         Check(!MinimumFits(inReserve, dd45 with { Drawdown = .455 }, .45) &&
             MinimumFits(inReserve, dd45 with { Drawdown = .455 }, .48), "CP85 bounded recovery reserve");
