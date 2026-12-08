@@ -1,0 +1,14 @@
+{
+  "status": "FULL_NATIVE_B2_STARTED",
+  "baseline": "CP106 exact frozen profile and seed",
+  "parent": "bfc715428fccfff051a0bea0f4781e92212f96a9",
+  "initial_usd": 100,
+  "cost": 2,
+  "input_rows": 14943348,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "runtime_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+  "profile_sha256": "0015964d394fbded50e37ffb064d842681a6fa2b4488180fbeb793e482a797a9",
+  "baseline_receipt_sha256": "10c27898a1c64fcf01052148eb0627cb2b83b1dd602d94c86af83501759579ab",
+  "test": "Same configuration, seed, data and runtime. Cost multiplier only. Check CP103 B2 prefix and full B2 receipt, drawdown, margin, MC. Historical modeled M1, no independent blind prospective certification.",
+  "risk": "DD and MC P95 <60%; margin <=50%; baskets >=15 per month. No changes to protected refs or LIVE."
+}
