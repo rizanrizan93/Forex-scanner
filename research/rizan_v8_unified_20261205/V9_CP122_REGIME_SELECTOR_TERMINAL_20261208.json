@@ -1,0 +1,75 @@
+{
+  "checkpoint": "CP122",
+  "status": "NATIVE_B1_TERMINAL_REJECTED",
+  "parent": "dcc38221778f1838de612bd3a7f9af4e61e18242",
+  "scope": "Existing CP117 and 10512 SOURCE15 configurations, 15 families and 51 unique contracts; regime-conditioned selection and simultaneous same-symbol competition; fixed native downstream growth modules and original equity handoff retained; not full RIZAN strategy registry.",
+  "selector": {
+    "input_rows": 9412,
+    "retained": 8608,
+    "conflicts_resolved": 761,
+    "competing_intents_removed": 804,
+    "prefix_exact_retained": 1841,
+    "regime": "Prior completed UTC-day 20-session standardized log trend, rolling volatility median, 6 regimes plus warmup",
+    "score": "75% normal and 25% stress mean log wealth, regime estimates shrunk toward pooled, at least 16 completed matched family observations. Delayed evidence available strictly before decision; no future outcome admitted. Same-time family competition resolved only with mature scores. Provisional thresholds, no tuning mid-replay.",
+    "tape_sha256": [
+      "cac97d5410ff315bc19bdd8a73761965d87106862ea6247fede782e402e9c1b7",
+      "3d84dfb92c3e044df3de715942d1402827cb0aee9e3ddec95be165f26ab4de4f"
+    ]
+  },
+  "runtime": {
+    "artifact": 15477320101,
+    "market": "Same recovered October market and neutralized XAU directional flags as CP121B; BTC tape regenerated, initial cache attempt terminated and excluded.",
+    "cutoff": "2026-10-09T21:59:00Z",
+    "cost": 1,
+    "exit": 0
+  },
+  "terminal": {
+    "starting_balance": 100,
+    "ending_balance": 3971762.990249162,
+    "dd": 75.73081463799711,
+    "margin": 47.227692561913706,
+    "pf": 1.1285007426627927,
+    "baskets": 2293,
+    "orders": 9205,
+    "terminal_open": 0,
+    "errors": 0,
+    "additional_deposits": 0,
+    "raw_receipt_gzip_sha256": "d154ee302d29cb7ed52b4137112a51674350cdc51a0198d4a30a2a405b170631",
+    "annual_end": [
+      947.0824999999057,
+      2701.2714999995874,
+      2095.181736841794,
+      1317.6954999998025,
+      1531.725447368311,
+      1573.7814473684552,
+      1243.616026315952,
+      1937.8827437974705,
+      3227.184568243493,
+      7629.545905225835,
+      8084.405366815309,
+      54714.85797838231,
+      1122364.595361791,
+      3540992.2607382233,
+      3971762.990249162
+    ],
+    "pnl_by_side": {
+      "XAU SELL": -418337.8364507521,
+      "EUR BUY": 1088273.8655522335,
+      "EUR SELL": -91500.5878159529,
+      "XAU BUY": 1881058.5568388563,
+      "BTC SELL": 814862.8889833463,
+      "BTC BUY": 697306.1031413977
+    }
+  },
+  "comparison": {
+    "cp121b_balance": 4646116.2628064025,
+    "cp121b_dd": 67.49112754131728
+  },
+  "validation": {
+    "selector_prefix": "pass on already generated input signal prefix, not full native physical prefix or prospective qualification",
+    "mc": "not executed; normal DD fails",
+    "stress_native": "not executed; normal DD fails",
+    "retrospective_catalogue": true
+  },
+  "production_changes": false
+}
