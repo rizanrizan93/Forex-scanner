@@ -1,0 +1,582 @@
+{
+  "status": "SIX_NATIVE_COLD_START_TERMINALS_NO_GROWTH_HANDOFF",
+  "capital_start_usd": 100,
+  "evaluation_horizon_years": 5,
+  "research_milestone_usd": 1000000,
+  "runtime": "Exact CP89 unmodified control baseline from artifact 16057939452, runtime SHA in input manifests",
+  "prior_full_run": "40d66acb6f7bde4eec6fb946da43342df96d560a",
+  "setup": "Original 8962 profile and strategy contracts unchanged except start/end years. Continuous single test wallet, no subsequent reset or deposit, leverage 1:200, native M1 Path B, cold portfolio and runtime state at each start, earlier market quotes available solely for warmup. Market CSVs and stored seed rows physically truncated at five-year end; isolated fresh signal caches by horizon. Original handoff date membership within the horizon preserved.",
+  "method": "Native exit 0, five annual reconciliations, strict entry/exit chronology, closed-order cash reconciliation, archived handoff status and equity-block Monte Carlo. 60 calendar months per run.",
+  "prior_continuous_2012_start_reference": {
+    "end_2016_cost1": 147660.15899995563,
+    "end_2016_cost2": 24488.619000018254,
+    "end_2025_cost1": 1338828575.1715238,
+    "end_2025_cost2": 552732582.6742477
+  },
+  "rows": [
+    {
+      "start": 2015,
+      "end_year": 2019,
+      "cost": 1,
+      "path": "B",
+      "initial": 100,
+      "actual_cutoff": "2019-12-31T21:59:00Z",
+      "ending_balance": 852.9325999989542,
+      "floating_dd_pct": 50.37248186597188,
+      "max_margin_pct": 37.4843004255501,
+      "baskets": 1204,
+      "orders": 1204,
+      "cash_residual_usd": -2.5693225325085223e-11,
+      "graduated": null,
+      "min_equity": 93.22500000000066,
+      "first_1000": "2016-03-10T15:38:18Z",
+      "years": {
+        "2015": 466.0769999999603,
+        "2016": 1101.868499999467,
+        "2017": 1179.3649999993363,
+        "2018": 983.1634999991866,
+        "2019": 852.9325999989542
+      },
+      "raw_receipt_sha256": "ea7000204a40b3fdd5dd4cb5928da7fc982f78a6970050c908864e99038bf530",
+      "profile_sha256": "e32d8cd79f9f97b1c309de7c33ff594c3397bfb4f0ab1051e63c72f187f936c1",
+      "terminal_forced_closes": 0,
+      "errors": 0,
+      "input_manifest": {
+        "runtime_sha256": "967893d37bbe325850418cfac45ad43d46c691c521460c383564676413c739f7",
+        "market_cutoff_exclusive": "2020-01-01",
+        "canonical_input_sha256": {
+          "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+          "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+          "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+        },
+        "original_donor_sha256": {
+          "profiles.json": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+          "seed/base8962_symbol0.bin": "44a46b8f7602a88ddad061d27f3e3fae6a6de5a0707e4cd841871b20500b6097",
+          "seed/base8962_symbol1.bin": "d2509096badce916ad40d6d0a6d491e10a2e97e859934a219e2d46fa9f8c3343",
+          "seed/gate_D1_756.txt": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+        },
+        "physical_market_sha256": {
+          "xau_2012_2026.csv": "3b5c365f59f9f7e79cbf709eb91de078c02a2b11da4b182840d21aecbe75e13c",
+          "eur_2012_2026.csv": "b2096ed7a1b738f0827afda57663af7cd460498ed50ffc2f3e26356f5931f151",
+          "BTCUSD_M1.csv": "b8122b167ddc431d635bf15a1594072e2ac8826f1afe665528cd12758882f512"
+        },
+        "physical_seed_sha256": {
+          "gate_D1_756.txt": "bbfc7f7cce8f77b128b8b2f8e126a5e0b6e6585a5018650a2151ef55ab89b8dc",
+          "base8962_symbol0.bin": "1bcf7c0d8bcd7df229cb5b8feb1830642c3a1d1b69bf8aa8d69e66b5dafdf9b0",
+          "base8962_symbol1.bin": "821217bf5a14538db648173bcd7c76c63f832d405e30870963a915fdb381ed75"
+        },
+        "rows_within_five_years": {
+          "base8962_symbol0.bin": 1366,
+          "base8962_symbol1.bin": 704
+        },
+        "archived_gate_dates_within_five_years": 96
+      },
+      "seed_phase": {
+        "signal_times": 2068,
+        "unaffordable_min_lot": 27,
+        "entries": 1204,
+        "requests": 1204,
+        "handoff_gate": "D1_756",
+        "handoff_blocks": 0,
+        "handoff_equity": 5000,
+        "growth_enabled": false,
+        "halted": false
+      },
+      "avg_baskets_month": 20.066666666666666,
+      "sampled_equity_mc_by_block": {
+        "12": {
+          "paths": 4000,
+          "p95": 63.140858015926206,
+          "breach60": 328
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 63.18245115492621,
+          "breach60": 301
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 64.24032515437558,
+          "breach60": 381
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 66.05977067808632,
+          "breach60": 484
+        }
+      },
+      "worst_mc_p95": 66.05977067808632
+    },
+    {
+      "start": 2015,
+      "end_year": 2019,
+      "cost": 2,
+      "path": "B",
+      "initial": 100,
+      "actual_cutoff": "2019-12-31T21:59:00Z",
+      "ending_balance": 480.1732000007664,
+      "floating_dd_pct": 57.73333321528496,
+      "max_margin_pct": 24.905328554588543,
+      "baskets": 1181,
+      "orders": 1181,
+      "cash_residual_usd": -2.404476617812179e-11,
+      "graduated": null,
+      "min_equity": 92.58050000000186,
+      "first_1000": "2016-03-31T15:00:00Z",
+      "years": {
+        "2015": 397.64450000008446,
+        "2016": 705.8460000004378,
+        "2017": 698.7995000005226,
+        "2018": 591.89450000064,
+        "2019": 480.1732000007664
+      },
+      "raw_receipt_sha256": "9b1fde69304b1cdf3b091c1994e9b1001499fd4e29953c725faf1292d68d6fc0",
+      "profile_sha256": "e32d8cd79f9f97b1c309de7c33ff594c3397bfb4f0ab1051e63c72f187f936c1",
+      "terminal_forced_closes": 0,
+      "errors": 0,
+      "input_manifest": {
+        "runtime_sha256": "967893d37bbe325850418cfac45ad43d46c691c521460c383564676413c739f7",
+        "market_cutoff_exclusive": "2020-01-01",
+        "canonical_input_sha256": {
+          "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+          "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+          "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+        },
+        "original_donor_sha256": {
+          "profiles.json": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+          "seed/base8962_symbol0.bin": "44a46b8f7602a88ddad061d27f3e3fae6a6de5a0707e4cd841871b20500b6097",
+          "seed/base8962_symbol1.bin": "d2509096badce916ad40d6d0a6d491e10a2e97e859934a219e2d46fa9f8c3343",
+          "seed/gate_D1_756.txt": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+        },
+        "physical_market_sha256": {
+          "xau_2012_2026.csv": "3b5c365f59f9f7e79cbf709eb91de078c02a2b11da4b182840d21aecbe75e13c",
+          "eur_2012_2026.csv": "b2096ed7a1b738f0827afda57663af7cd460498ed50ffc2f3e26356f5931f151",
+          "BTCUSD_M1.csv": "b8122b167ddc431d635bf15a1594072e2ac8826f1afe665528cd12758882f512"
+        },
+        "physical_seed_sha256": {
+          "gate_D1_756.txt": "bbfc7f7cce8f77b128b8b2f8e126a5e0b6e6585a5018650a2151ef55ab89b8dc",
+          "base8962_symbol0.bin": "1bcf7c0d8bcd7df229cb5b8feb1830642c3a1d1b69bf8aa8d69e66b5dafdf9b0",
+          "base8962_symbol1.bin": "821217bf5a14538db648173bcd7c76c63f832d405e30870963a915fdb381ed75"
+        },
+        "rows_within_five_years": {
+          "base8962_symbol0.bin": 1366,
+          "base8962_symbol1.bin": 704
+        },
+        "archived_gate_dates_within_five_years": 96
+      },
+      "seed_phase": {
+        "signal_times": 2068,
+        "unaffordable_min_lot": 54,
+        "entries": 1181,
+        "requests": 1181,
+        "handoff_gate": "D1_756",
+        "handoff_blocks": 0,
+        "handoff_equity": 5000,
+        "growth_enabled": false,
+        "halted": false
+      },
+      "avg_baskets_month": 19.683333333333334,
+      "sampled_equity_mc_by_block": {
+        "12": {
+          "paths": 4000,
+          "p95": 63.466020858584024,
+          "breach60": 352
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 64.71455982084778,
+          "breach60": 396
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 67.4037345178146,
+          "breach60": 511
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 68.7735675840664,
+          "breach60": 590
+        }
+      },
+      "worst_mc_p95": 68.7735675840664
+    },
+    {
+      "start": 2017,
+      "end_year": 2021,
+      "cost": 1,
+      "path": "B",
+      "initial": 100,
+      "actual_cutoff": "2021-12-31T21:59:00Z",
+      "ending_balance": 68.57249999996695,
+      "floating_dd_pct": 36.79984395828118,
+      "max_margin_pct": 28.49746017708857,
+      "baskets": 183,
+      "orders": 183,
+      "cash_residual_usd": 3.836930773104541e-13,
+      "graduated": null,
+      "min_equity": 68.04349999996847,
+      "first_1000": null,
+      "years": {
+        "2017": 72.4239999999709,
+        "2018": 71.89799999997061,
+        "2019": 69.44249999996744,
+        "2020": 68.9884999999672,
+        "2021": 68.57249999996695
+      },
+      "raw_receipt_sha256": "34ce5e8db2e0af305eeeef97095d70f1ae89f1f0e49d9c6547ae307a47d2861e",
+      "profile_sha256": "44c78f722fb81dc3601e5039b6c4c8918547da428aae6a10279a12cc2a49625a",
+      "terminal_forced_closes": 0,
+      "errors": 0,
+      "input_manifest": {
+        "runtime_sha256": "967893d37bbe325850418cfac45ad43d46c691c521460c383564676413c739f7",
+        "market_cutoff_exclusive": "2022-01-01",
+        "canonical_input_sha256": {
+          "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+          "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+          "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+        },
+        "original_donor_sha256": {
+          "profiles.json": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+          "seed/base8962_symbol0.bin": "44a46b8f7602a88ddad061d27f3e3fae6a6de5a0707e4cd841871b20500b6097",
+          "seed/base8962_symbol1.bin": "d2509096badce916ad40d6d0a6d491e10a2e97e859934a219e2d46fa9f8c3343",
+          "seed/gate_D1_756.txt": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+        },
+        "physical_market_sha256": {
+          "xau_2012_2026.csv": "e27a99f8a89b0c89053c345f5c2d21e351248e4f00a9eb394524137769d8ada5",
+          "eur_2012_2026.csv": "d04c014d0f8c4f3fa7b786e8bb177c8b561440b9c60bb7119c60ffff869a8941",
+          "BTCUSD_M1.csv": "c6f8eed8dd0f9ad1b7d8f6cbbdd7a1fddd3d66f283d1f93ecb77179702e8948c"
+        },
+        "physical_seed_sha256": {
+          "gate_D1_756.txt": "00adf2097ff309a31360a59b90632546b3ce3bca51cca68180b54d61f5263eba",
+          "base8962_symbol0.bin": "f9e2a31244e67d28e8611b110da9211329e63d783e00e13ba375323dfdbf330f",
+          "base8962_symbol1.bin": "880ac13525f5724b6c3eb9642cbef4fded5feb9e9b821e040aead61b8abd4254"
+        },
+        "rows_within_five_years": {
+          "base8962_symbol0.bin": 1376,
+          "base8962_symbol1.bin": 634
+        },
+        "archived_gate_dates_within_five_years": 299
+      },
+      "seed_phase": {
+        "signal_times": 2007,
+        "unaffordable_min_lot": 1711,
+        "entries": 183,
+        "requests": 183,
+        "handoff_gate": "D1_756",
+        "handoff_blocks": 0,
+        "handoff_equity": 5000,
+        "growth_enabled": false,
+        "halted": false
+      },
+      "avg_baskets_month": 3.05,
+      "sampled_equity_mc_by_block": {
+        "12": {
+          "paths": 4000,
+          "p95": 73.00266336815399,
+          "breach60": 1020
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 71.36396892927196,
+          "breach60": 903
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 68.03584424152443,
+          "breach60": 606
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 60.8319773305679,
+          "breach60": 232
+        }
+      },
+      "worst_mc_p95": 73.00266336815399
+    },
+    {
+      "start": 2017,
+      "end_year": 2021,
+      "cost": 2,
+      "path": "B",
+      "initial": 100,
+      "actual_cutoff": "2021-12-31T21:59:00Z",
+      "ending_balance": 67.52350000001996,
+      "floating_dd_pct": 33.605537829199875,
+      "max_margin_pct": 39.774122444866386,
+      "baskets": 83,
+      "orders": 83,
+      "cash_residual_usd": 1.9895196601282805e-13,
+      "graduated": null,
+      "min_equity": 67.52350000001996,
+      "first_1000": null,
+      "years": {
+        "2017": 68.7700000000162,
+        "2018": 68.7700000000162,
+        "2019": 67.52350000001996,
+        "2020": 67.52350000001996,
+        "2021": 67.52350000001996
+      },
+      "raw_receipt_sha256": "a41844a65c7f2c10f81f29d4a3a2fd1e7c01fd1ba3b994f217c30d7a76e1f43c",
+      "profile_sha256": "44c78f722fb81dc3601e5039b6c4c8918547da428aae6a10279a12cc2a49625a",
+      "terminal_forced_closes": 0,
+      "errors": 0,
+      "input_manifest": {
+        "runtime_sha256": "967893d37bbe325850418cfac45ad43d46c691c521460c383564676413c739f7",
+        "market_cutoff_exclusive": "2022-01-01",
+        "canonical_input_sha256": {
+          "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+          "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+          "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+        },
+        "original_donor_sha256": {
+          "profiles.json": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+          "seed/base8962_symbol0.bin": "44a46b8f7602a88ddad061d27f3e3fae6a6de5a0707e4cd841871b20500b6097",
+          "seed/base8962_symbol1.bin": "d2509096badce916ad40d6d0a6d491e10a2e97e859934a219e2d46fa9f8c3343",
+          "seed/gate_D1_756.txt": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+        },
+        "physical_market_sha256": {
+          "xau_2012_2026.csv": "e27a99f8a89b0c89053c345f5c2d21e351248e4f00a9eb394524137769d8ada5",
+          "eur_2012_2026.csv": "d04c014d0f8c4f3fa7b786e8bb177c8b561440b9c60bb7119c60ffff869a8941",
+          "BTCUSD_M1.csv": "c6f8eed8dd0f9ad1b7d8f6cbbdd7a1fddd3d66f283d1f93ecb77179702e8948c"
+        },
+        "physical_seed_sha256": {
+          "gate_D1_756.txt": "00adf2097ff309a31360a59b90632546b3ce3bca51cca68180b54d61f5263eba",
+          "base8962_symbol0.bin": "f9e2a31244e67d28e8611b110da9211329e63d783e00e13ba375323dfdbf330f",
+          "base8962_symbol1.bin": "880ac13525f5724b6c3eb9642cbef4fded5feb9e9b821e040aead61b8abd4254"
+        },
+        "rows_within_five_years": {
+          "base8962_symbol0.bin": 1376,
+          "base8962_symbol1.bin": 634
+        },
+        "archived_gate_dates_within_five_years": 299
+      },
+      "seed_phase": {
+        "signal_times": 2007,
+        "unaffordable_min_lot": 1877,
+        "entries": 83,
+        "requests": 83,
+        "handoff_gate": "D1_756",
+        "handoff_blocks": 0,
+        "handoff_equity": 5000,
+        "growth_enabled": false,
+        "halted": false
+      },
+      "avg_baskets_month": 1.3833333333333333,
+      "sampled_equity_mc_by_block": {
+        "12": {
+          "paths": 4000,
+          "p95": 65.08108885675388,
+          "breach60": 450
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 64.69491196191399,
+          "breach60": 415
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 63.25240446119281,
+          "breach60": 329
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 58.079389763213044,
+          "breach60": 143
+        }
+      },
+      "worst_mc_p95": 65.08108885675388
+    },
+    {
+      "start": 2021,
+      "end_year": 2025,
+      "cost": 1,
+      "path": "B",
+      "initial": 100,
+      "actual_cutoff": "2025-12-31T21:58:00Z",
+      "ending_balance": 68.55249999998024,
+      "floating_dd_pct": 34.997913940584866,
+      "max_margin_pct": 26.637084360882145,
+      "baskets": 62,
+      "orders": 62,
+      "cash_residual_usd": 1.9895196601282805e-13,
+      "graduated": null,
+      "min_equity": 68.55249999998024,
+      "first_1000": null,
+      "years": {
+        "2021": 70.30749999998153,
+        "2022": 69.86649999998112,
+        "2023": 69.40749999998107,
+        "2024": 68.55249999998024,
+        "2025": 68.55249999998024
+      },
+      "raw_receipt_sha256": "c8d57ae2660dd99876a6161407fd28f48d83d3538b7f6165698c7648da40661f",
+      "profile_sha256": "7b7493daef43e86045c9777cdab5dcadbe27d8acb5f380b1a67057b9993e38f1",
+      "terminal_forced_closes": 0,
+      "errors": 0,
+      "input_manifest": {
+        "runtime_sha256": "967893d37bbe325850418cfac45ad43d46c691c521460c383564676413c739f7",
+        "market_cutoff_exclusive": "2026-01-01",
+        "canonical_input_sha256": {
+          "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+          "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+          "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+        },
+        "original_donor_sha256": {
+          "profiles.json": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+          "seed/base8962_symbol0.bin": "44a46b8f7602a88ddad061d27f3e3fae6a6de5a0707e4cd841871b20500b6097",
+          "seed/base8962_symbol1.bin": "d2509096badce916ad40d6d0a6d491e10a2e97e859934a219e2d46fa9f8c3343",
+          "seed/gate_D1_756.txt": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+        },
+        "physical_market_sha256": {
+          "xau_2012_2026.csv": "d2d2d7ae95c4e5e907ea13232cb3f8ee4c9c394f9f24f3ce9452da0897f6a596",
+          "eur_2012_2026.csv": "606db326b4cc93b42ba74f647ba070894da083d2c3c92c3d33531adb637439a5",
+          "BTCUSD_M1.csv": "733624f2c50d3d8b88107840750409fb599d71fb4e020a4134827905aa738dca"
+        },
+        "physical_seed_sha256": {
+          "gate_D1_756.txt": "68f24be9316c24257edb15d90c55f9328ae6066a054ce56a57b302e5076be03e",
+          "base8962_symbol0.bin": "87b43236f5860f155b5cab1e2381820ec0c46eba43c53cbfe562730e19974333",
+          "base8962_symbol1.bin": "febb11309757e911f9517b629e0b09fbcd2ce803bead12f12b8d5f80c96ba708"
+        },
+        "rows_within_five_years": {
+          "base8962_symbol0.bin": 1157,
+          "base8962_symbol1.bin": 645
+        },
+        "archived_gate_dates_within_five_years": 462
+      },
+      "seed_phase": {
+        "signal_times": 1800,
+        "unaffordable_min_lot": 1710,
+        "entries": 62,
+        "requests": 62,
+        "handoff_gate": "D1_756",
+        "handoff_blocks": 0,
+        "handoff_equity": 5000,
+        "growth_enabled": false,
+        "halted": false
+      },
+      "avg_baskets_month": 1.0333333333333334,
+      "sampled_equity_mc_by_block": {
+        "12": {
+          "paths": 4000,
+          "p95": 55.75719292689977,
+          "breach60": 84
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 55.23178503822126,
+          "breach60": 68
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 53.79158480076378,
+          "breach60": 57
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 50.93432091243009,
+          "breach60": 21
+        }
+      },
+      "worst_mc_p95": 55.75719292689977
+    },
+    {
+      "start": 2021,
+      "end_year": 2025,
+      "cost": 2,
+      "path": "B",
+      "initial": 100,
+      "actual_cutoff": "2025-12-31T21:58:00Z",
+      "ending_balance": 69.80600000001002,
+      "floating_dd_pct": 33.73393328396095,
+      "max_margin_pct": 21.35048911606511,
+      "baskets": 56,
+      "orders": 56,
+      "cash_residual_usd": 1.4210854715202004e-13,
+      "graduated": null,
+      "min_equity": 69.80600000001002,
+      "first_1000": null,
+      "years": {
+        "2021": 70.75950000001005,
+        "2022": 70.24700000001003,
+        "2023": 70.24700000001003,
+        "2024": 69.80600000001002,
+        "2025": 69.80600000001002
+      },
+      "raw_receipt_sha256": "bce5b36ec09ec0e913f7f50cb59367848f537559c332f67c56ba4326aa7ddb18",
+      "profile_sha256": "7b7493daef43e86045c9777cdab5dcadbe27d8acb5f380b1a67057b9993e38f1",
+      "terminal_forced_closes": 0,
+      "errors": 0,
+      "input_manifest": {
+        "runtime_sha256": "967893d37bbe325850418cfac45ad43d46c691c521460c383564676413c739f7",
+        "market_cutoff_exclusive": "2026-01-01",
+        "canonical_input_sha256": {
+          "xau_2012_2026.csv": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+          "eur_2012_2026.csv": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+          "BTCUSD_M1.csv": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+        },
+        "original_donor_sha256": {
+          "profiles.json": "43663487973e76725a74bc03ee73c82b0b43adc033f7d5db6dd2905b1ca1a1d0",
+          "seed/base8962_symbol0.bin": "44a46b8f7602a88ddad061d27f3e3fae6a6de5a0707e4cd841871b20500b6097",
+          "seed/base8962_symbol1.bin": "d2509096badce916ad40d6d0a6d491e10a2e97e859934a219e2d46fa9f8c3343",
+          "seed/gate_D1_756.txt": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156"
+        },
+        "physical_market_sha256": {
+          "xau_2012_2026.csv": "d2d2d7ae95c4e5e907ea13232cb3f8ee4c9c394f9f24f3ce9452da0897f6a596",
+          "eur_2012_2026.csv": "606db326b4cc93b42ba74f647ba070894da083d2c3c92c3d33531adb637439a5",
+          "BTCUSD_M1.csv": "733624f2c50d3d8b88107840750409fb599d71fb4e020a4134827905aa738dca"
+        },
+        "physical_seed_sha256": {
+          "gate_D1_756.txt": "68f24be9316c24257edb15d90c55f9328ae6066a054ce56a57b302e5076be03e",
+          "base8962_symbol0.bin": "87b43236f5860f155b5cab1e2381820ec0c46eba43c53cbfe562730e19974333",
+          "base8962_symbol1.bin": "febb11309757e911f9517b629e0b09fbcd2ce803bead12f12b8d5f80c96ba708"
+        },
+        "rows_within_five_years": {
+          "base8962_symbol0.bin": 1157,
+          "base8962_symbol1.bin": 645
+        },
+        "archived_gate_dates_within_five_years": 462
+      },
+      "seed_phase": {
+        "signal_times": 1800,
+        "unaffordable_min_lot": 1722,
+        "entries": 56,
+        "requests": 56,
+        "handoff_gate": "D1_756",
+        "handoff_blocks": 0,
+        "handoff_equity": 5000,
+        "growth_enabled": false,
+        "halted": false
+      },
+      "avg_baskets_month": 0.9333333333333333,
+      "sampled_equity_mc_by_block": {
+        "12": {
+          "paths": 4000,
+          "p95": 54.70819632022709,
+          "breach60": 74
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 55.423324603851775,
+          "breach60": 74
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 52.54159286838135,
+          "breach60": 44
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 49.685177552049254,
+          "breach60": 14
+        }
+      },
+      "worst_mc_p95": 55.423324603851775
+    }
+  ],
+  "disposition": "No cold start reached $5,000 handoff or $1M milestone. Recommend keep 8962 growth engines as candidates for adequately capitalized stages, not sole bootstrap. Test funding-neutral alternatives with original affordable strategy contracts and robust market-time allocation across multiple starts before integrating. No inference that removing minimum-lot checks improves performance.",
+  "limitations": [
+    "Archived strategy configurations and hardcoded handoff gate are historical, not forward certification. Fixed strategies are controls, not a native selector experiment.",
+    "2012–2016 physical attempt is excluded: original native 8962 could not run with an empty canonical BTC feed (begins in 2019); original continuous-run prefix is labelled only as reference. A compatible no-BTC truncation fixture is a separate exercise.",
+    "Monte Carlo resamples historical marks, does not re-run the selector or model live broker capacity. No LIVE/VPS/frozen or other protected changes."
+  ]
+}
