@@ -1,0 +1,63 @@
+{
+  "status": "COMPARABLE_WINDOW_COVERAGE_DIAGNOSTIC_ONLY",
+  "source": "Exact SOURCE15 tapes already hash-verified in ac223c99c534f916d4093c0eb45b7088830629a6",
+  "comparison": "Fixed nonoverlapping UTC windows anchored 2012-01-02T00:00:00Z. Include full windows ending on or before 2026-01-01T00:00:00Z. A family active in a window has at least one raw taped signal; no inference about admission, fills, or returns. Check all 105 family pairs.",
+  "columns": [
+    "window_days",
+    "closed_windows",
+    "all_15_active_windows",
+    "min_pair_intersection_over_full_period",
+    "median_pair_intersection_over_full_period",
+    "max_pair_intersection_over_full_period",
+    "pairs_with_at_least_16_common_active_among_last_32_windows"
+  ],
+  "rows": [
+    [
+      7,
+      730,
+      0,
+      3,
+      78,
+      279,
+      1
+    ],
+    [
+      14,
+      365,
+      0,
+      5,
+      94,
+      212,
+      6
+    ],
+    [
+      28,
+      182,
+      0,
+      8,
+      97,
+      155,
+      53
+    ],
+    [
+      56,
+      91,
+      5,
+      14,
+      75,
+      88,
+      78
+    ],
+    [
+      112,
+      45,
+      20,
+      22,
+      44,
+      45,
+      103
+    ]
+  ],
+  "decision": "Do not use intersection of only signal-active windows across all families as the native selector evidence requirement. Use a predeclared common chronological window schedule and mark every independently modeled shadow wallet at the boundaries. Empty opportunities are not the same as missing data: include correctly measured cash/flat windows, carry open risk at marked equity, and refuse comparisons with insufficient matched measurements.",
+  "limitations": "Historical availability snapshot, not tuning advice, not a performance comparison, and not proof of native candidate universe inclusion. BTC is not part of these fixed EUR/XAU tapes."
+}
