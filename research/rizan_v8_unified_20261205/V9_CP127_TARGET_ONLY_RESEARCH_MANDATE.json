@@ -1,0 +1,41 @@
+{
+  "checkpoint": "CP127",
+  "parent": "756d763ff0621f9d73410dfcbbfd6aabf25005c8",
+  "status": "RESEARCH_MANDATE_UPDATED_NOT_IMPLEMENTED_NOT_REPLAYED",
+  "objective": {
+    "starting_wallet_usd": 100,
+    "minimum_five_year_ending_balance_usd": 1000000,
+    "five_year_horizon": "elapsed from any activation; evaluation only",
+    "long_horizon_milestone_usd": 10000000000,
+    "maximum_balance": "uncapped",
+    "primary": "maximize realized terminal capital growth; report multi-start attainment and dispersion",
+    "annual_positivity_gate": false
+  },
+  "research_qualification": {
+    "floating_dd_cap": null,
+    "mc_p95_cap": null,
+    "artificial_margin_cap": null,
+    "artificial_position_cap": null,
+    "basket_quota": null,
+    "metrics_report_only": [
+      "floating drawdown",
+      "Monte Carlo P95",
+      "margin",
+      "liquidation",
+      "ruin",
+      "cost stress",
+      "broker rejections"
+    ]
+  },
+  "invariants": [
+    "No look-ahead, calendar-year routing, future outcomes or horizon knowledge in selector",
+    "Use existing strategy and configuration contracts; preserve native geometry; persistent reversible selection",
+    "No external deposits or wallet reset within each replay",
+    "Keep real broker minimum lots, maximum order sizes, available margin, stop-out, modeled costs, leverage assumptions and finite capital explicit; do not fabricate executable trades",
+    "Removing internal strategy-specific caps or changing native risk contracts is a separate ablation, not an identical-contract test",
+    "No changes to protected branches, frozen strategies, VPS or LIVE"
+  ],
+  "next_test": "Run multi-start five-year native experiments under explicitly labeled relaxed research risk controls; compare against original controls on identical inputs. Include failed or liquidated paths; do not assume target achievement.",
+  "limitations": "Mandate only. No source/runtime changes or new native financial replay. Historical optimization is not evidence of future guaranteed returns.",
+  "production_changes": false
+}
