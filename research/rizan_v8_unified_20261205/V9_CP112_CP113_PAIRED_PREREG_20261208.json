@@ -1,0 +1,61 @@
+{
+  "status": "CP112_PAIRED_NATIVE_SUBSET_COMPLETE_CP113_PREREGISTERED",
+  "frozen_reference": "d9000e1f453fbb2897218e9e937710de73a3e8a0",
+  "cutoff": "2026-11-13T03:00:00Z",
+  "initial_usd": 100,
+  "minimum_baskets_per_month": null,
+  "maximum": "uncapped",
+  "cp112": {
+    "runtime_sha256": "dd4368b046eed72e5f4e6362950a47e99245a692b5ba2ee12510e9c9af716377",
+    "profile_sha256": "087ac5c627889f0513d8b5fb662a17ac3104a769fa6f483def8f4f29e26c47af",
+    "contracts": 60,
+    "signals": 9343,
+    "arms": [
+      {
+        "cost": 1,
+        "balance": 5836.346571614082,
+        "dd": 44.8434979090017,
+        "margin": 35.056073083291665,
+        "mc_p95": 59.70152141198173,
+        "baskets": 1831,
+        "requests": 6612,
+        "switches": 1084,
+        "ledger_residual": -1.800799509510398e-10,
+        "errors": 0,
+        "open": 0,
+        "exit_code": 0,
+        "cashflows": 0
+      },
+      {
+        "cost": 2,
+        "balance": 1281.1383401652527,
+        "dd": 44.11918373466238,
+        "margin": 32.29983912156332,
+        "mc_p95": 63.57487972398403,
+        "baskets": 1484,
+        "requests": 5941,
+        "switches": 890,
+        "ledger_residual": -5.3660187404602766e-11,
+        "errors": 0,
+        "open": 0,
+        "exit_code": 0,
+        "cashflows": 0
+      }
+    ],
+    "B1_denials": {
+      "BELOW_BROKER_MINIMUM": 2619,
+      "UNIFIED_FREEZE_HEADROOM": 1914,
+      "DailyContractLimit": 566
+    },
+    "risk_qualification": false
+  },
+  "cp113": {
+    "rule": "Preserve CP103 original causal risk/veto on raw SOURCE15. Keep CP111 60-contract candidate bank. Change incumbent only on 32 matched fully mature paired outcomes and positive mean log growth at each cost, lower-bound incremental log growth positive at both costs (1.645 standard errors). Same native allocator as CP112; no calendar handoff. Evaluate B1 and B2, no tuning during replay.",
+    "financial_results": "pending at preregistration"
+  },
+  "limitations": [
+    "Fixed retrospectively selected SOURCE15 raw tape, offline contract selection, M1 modeled",
+    "Existing native allocation ownership/admission limits retained; not whole RIZAN library",
+    "No promotion, no main/frozen/VPS/LIVE changes"
+  ]
+}
