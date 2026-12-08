@@ -1,0 +1,72 @@
+{
+  "status": "CP114_SOURCE_RECOVERY_PATCH_BUILT_EXISTING_ARM_REJECTED_ISOLATED_REPLAY_PARTIAL",
+  "parent": "8b3a39c92cba5f2bacf99935e831cf325051742f",
+  "frozen_reference": "d9000e1f453fbb2897218e9e937710de73a3e8a0",
+  "diagnostic": {
+    "B1": {
+      "equity": 74350.47964782453,
+      "peak": 135141.38849998315,
+      "flat_room": 22.71597283378651,
+      "sizing_numerator": 2.725916740054381,
+      "denials": 1009
+    },
+    "B2": {
+      "equity": 12279.756157514548,
+      "peak": 22287.656473689553,
+      "flat_room": 21.54509698529364,
+      "sizing_numerator": 2.585411638235237,
+      "denials": 1696
+    },
+    "additional": "CP113 SeedOnly true and HandoffEquity 1e100, original V4 execution not active as native growth controller; replacement GUARD47 net loss -6714.88 B1; avoid conflating module names with identical execution."
+  },
+  "existing_recovery_B1": {
+    "balance": 62343.893789445196,
+    "dd": 50.2826708567795,
+    "margin": 33.350446192802146,
+    "mc_p95": 59.97288145863951,
+    "orders": 5547,
+    "baskets": 1517,
+    "structural_denials": 3772,
+    "receipt_sha256": "5ab676d6d8e6534d86595f799c97155c9be19c2544befd14ee9811460f4c03b1",
+    "ledger_residual": 2.1827872842550278e-11,
+    "exit_code": 0,
+    "cutoff": "2026-11-13T03:00:00Z",
+    "classification": "existing mode changes strategy behavior and risk governance, not isolated"
+  },
+  "isolated_patch": {
+    "commits": [
+      "87be99e26baa09a4a9388d6742dac1aa29ad81b1",
+      "54300280f22e54592e1dca3d4f9325e4b52a9fa7"
+    ],
+    "policy": "Same CP113 60 contracts and archived geometry selector. Optional recovery floor interpolates 0.55 to 0.48 when DD 30–40%; retain peak, cost, reserve, sizing taper. Soft freeze 52%, halt 57%; diagnostic only.",
+    "build_run": 47994805120,
+    "artifact_id": 16139170740,
+    "dll_sha256": "a00517aecd1e162e51e5b30de56a50d5470bc7369fcc292944e2a0aaac2cffda",
+    "revised_selftest_run": 47995106104,
+    "ci_pass": true,
+    "partial_B1": {
+      "last_mark": "2025-07-01",
+      "balance": 83588.9195758874,
+      "control_same_mark": 74353.8531478245,
+      "relative_improvement_pct": 12.42042750589194,
+      "monthly_marks": 163,
+      "matched": 24,
+      "requests": 5617,
+      "positions": 0,
+      "exit_code": 124,
+      "terminal": false,
+      "log_sha256": "c5272f061e5a1442dd16ebec3e692eb2c1a2c0a895eb5bb8622f2d4e56ea3b1a"
+    }
+  },
+  "archive": {
+    "name": "RIZAN_CP114_HEADROOM_RECOVERY_EVIDENCE.zip",
+    "bytes": 976489,
+    "sha256": "02eba15b2abec2a79931fa71d40b627d99d1706959a54f09a0cd60c14e990b06"
+  },
+  "limitations": [
+    "Patched full terminal, stress and MC unavailable; no active processes",
+    "No whole-library integration or independent prospective verification",
+    "No changes frozen, main, VPS or LIVE"
+  ],
+  "next": "Do not merely move the freeze threshold. Preserve CP106/V4 original executable growth path and UNCAPPED40 risk architecture through faithful module adapters, causal shadow comparison and atomic shared-wallet admission; complete patch terminal before ranking."
+}
