@@ -1,0 +1,76 @@
+{
+  "status": "PROFIT_FIRST_ORIGINAL_NATIVE_PATH_RESTORED_ABLATION_PARTIAL",
+  "frozen_reference": "d9000e1f453fbb2897218e9e937710de73a3e8a0",
+  "prereg": "46f747f92f4481d0c7a9b0611e61a00482b3beea",
+  "launcher": "87de8d98a2544e22e0e4b0d0ab022dcf0a8d631a",
+  "reference_receipt_hashes": {
+    "B1": "10c27898a1c64fcf01052148eb0627cb2b83b1dd602d94c86af83501759579ab",
+    "B2": "c33d39e9bfe7a27f20208ac2e3eb6c3ce21d1770343e67f7dfca6eb26f90a526"
+  },
+  "attribution": [
+    {
+      "origin": "XAUUSD GUARD47",
+      "B1": 2537015081.54141,
+      "B2": 1939577911.829239
+    },
+    {
+      "origin": "BTCUSD INCUMBENT",
+      "B1": 237708106.91849393,
+      "B2": 25793325.41312486
+    },
+    {
+      "origin": "BTCUSD BTC_H4_BREAK40_ALL",
+      "B1": 61079381.74064265,
+      "B2": 40609613.733254366
+    },
+    {
+      "origin": "EURUSD GUARD47",
+      "B1": 29819259.08358285,
+      "B2": 11039718.514113681
+    },
+    {
+      "origin": "EURUSD SEED",
+      "B1": 197137.52949988388,
+      "B2": 26335.237000013436
+    },
+    {
+      "origin": "XAUUSD SEED",
+      "B1": 58172.59100005342,
+      "B2": 11503.909500013246
+    },
+    {
+      "origin": "BTCUSD BTC_H4_BULL_COMPRESS32",
+      "B1": -19818346.36476682,
+      "B2": -22929763.2542604
+    }
+  ],
+  "experiment": {
+    "change": "RESEARCH_BTC_H4_COMPRESS32=0; original V4 runtime CP106 seed, gate and all other flags unchanged",
+    "cost": 2,
+    "physical_data_year": 2019,
+    "market_rows": 6441860,
+    "last_mark": "2019-12-01",
+    "balance": 103010.75367708292,
+    "control_balance": 86702.73464186217,
+    "relative_pct": 18.80911727015682,
+    "requests": 2124,
+    "positions": 4,
+    "monthly_marks": 96,
+    "exact_marks": 86,
+    "first_difference": "2019-03-01",
+    "exit_code": 124,
+    "native_log_sha256": "09e3dbb27cff28af4a46204b0a78c5782359bdc74583de01947ff27825855e33",
+    "terminal": false
+  },
+  "archive": {
+    "name": "RIZAN_CP115_PROFIT_FIRST_AUDIT.zip",
+    "bytes": 101136,
+    "sha256": "ac2d14f1ba208569805671bac799ffb289fb5908ef87fb6967e915b1dbf0328c"
+  },
+  "limits": [
+    "In-sample training selection based on full historical receipt; BTC compression also had profitable years, so no inference of universally negative edge. No hindsight deletion of individual losses.",
+    "No new 2019 or 2026 terminal, no new DD/MC qualification. Seed and gate retained, not independent prospective.",
+    "Timeout stopped process; no active replay. No frozen/main/VPS/LIVE changes."
+  ],
+  "decision": "Reject low-growth CP112–114 as primary. Preserve original profit engine and risk reference UNCAPPED40. Complete paired-cost CP115 full ablation before adoption; future adaptive selector must compare causal evidence."
+}
