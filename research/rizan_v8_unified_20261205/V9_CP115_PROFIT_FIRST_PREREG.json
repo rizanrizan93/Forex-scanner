@@ -1,0 +1,29 @@
+{
+  "status": "PROFIT_FIRST_RESEARCH_ARM_PREREGISTERED",
+  "frozen_reference": "d9000e1f453fbb2897218e9e937710de73a3e8a0",
+  "rejected_primary": [
+    "CP112",
+    "CP113",
+    "CP114"
+  ],
+  "primary": "Preserve exact executable CP106/CP107 with its own native V4 growth path and bootstrap, not a replacement allocator.",
+  "alternate_references": [
+    "Frozen V4",
+    "UNCAPPED40"
+  ],
+  "ablation": "Test RESEARCH_BTC_H4_COMPRESS32=0 with all other frozen controls intact; compare paired-cost terminal performance before adopting. Prioritize GUARD47 XAUUSD, incumbent BTC, Break40 BTC, EURUSD GUARD47 and seed bootstrap. Do not assume subtracting historical negative PnL predicts new shared-wallet terminal. In-sample candidate selection using 2012–2026 ledger; not fully prospective.",
+  "risk": {
+    "dd_lt": 60,
+    "mc_p95_both_lt": 60,
+    "margin_lte": 50,
+    "minimum_baskets": null,
+    "artificial_position_cap": null
+  },
+  "goal": {
+    "initial": 100,
+    "milestone": 10000000000,
+    "aspirational": 1000000000000,
+    "maximum": "uncapped"
+  },
+  "limits": "No edits to frozen or LIVE. Preserve causal online evidence for any future adaptive selection. No new terminal at preregistration."
+}
