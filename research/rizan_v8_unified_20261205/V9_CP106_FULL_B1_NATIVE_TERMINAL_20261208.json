@@ -1,0 +1,64 @@
+{
+  "status": "NATIVE_FULL_B1_TERMINAL_2012_2026_PREFIX_PASS_NOT_BLIND_PROSPECTIVE",
+  "initial_usd": 100,
+  "ending_balance": 2846058893.0400586,
+  "cutoff": "2026-11-13T03:00:00Z",
+  "cost": 1,
+  "floating_dd_pct": 51.62386145300687,
+  "max_observed_margin_pct": 45.81625864352291,
+  "pf": 1.9528662177491471,
+  "baskets": 2480,
+  "baskets_per_month_approx": 13.898748365402577,
+  "orders": 469932,
+  "errors": 0,
+  "open": 0,
+  "exit_code": 0,
+  "terminal_forced_closes": 0,
+  "external_cashflows": 0,
+  "ledger_residual": -0.00020122528076171875,
+  "quarantined": false,
+  "mc_p95_by_block": {
+    "12": 76.03333858485243,
+    "24": 74.68553342229326,
+    "48": 73.58838683320819,
+    "96": 70.40952599511789
+  },
+  "mc_paths": 16000,
+  "annual_ending": [
+    741.97,
+    3906.59,
+    20972.33,
+    106880,
+    275912.03,
+    242459.6,
+    260924.47,
+    2509381.99,
+    14275374.84,
+    26903329.59,
+    218235018.83,
+    432857690.28,
+    821075346.31,
+    1576809528.32,
+    2846058893.04
+  ],
+  "prefix": {
+    "monthly_exact": 120,
+    "order_rows_exact_before_2021_12_01": 33782,
+    "btc_signals_exact": 115,
+    "btc_compression_signals_exact": 15,
+    "added_rows": 5999454
+  },
+  "receipt_sha256": "10c27898a1c64fcf01052148eb0627cb2b83b1dd602d94c86af83501759579ab",
+  "archive": {
+    "name": "RIZAN_CP106_FULL_NATIVE_REPLAY_2012_2026_20261208.zip",
+    "bytes": 22454190,
+    "sha256": "e6a23e9333f72df76dbb14a6b2876d1559e9e3daad6ae27d9d5627fbb65b60cc"
+  },
+  "limitations": [
+    "CP105 frozen historical extension; historical SOURCE15 family selection and CP99 precomputed shadow gate. Not independent blind prospective.",
+    "M1 modeled execution; broker capacity and actual fills at billion-dollar scale not validated.",
+    "All available input through November 13, 2026; no later data.",
+    "MC P95 and basket frequency fail; cost2 not run in this turn.",
+    "No frozen/main/VPS/LIVE changes."
+  ]
+}
