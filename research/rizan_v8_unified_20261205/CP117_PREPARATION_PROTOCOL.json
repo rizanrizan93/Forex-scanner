@@ -1,0 +1,28 @@
+{
+  "classification": "Historical geometry-prior diagnostic, not blind prospective",
+  "parent": "5add3375249885f72fe6e5727533cb6c10d343ba",
+  "frozen_reference": "d9000e1f453fbb2897218e9e937710de73a3e8a0",
+  "change": "Recover original 10512 geometries from frozen profile, mapping family=(Id-1)//4+1. For each family choose archived geometry at highest documented risk index with deterministic smallest Id tie. Keep CP103 original risk ceilings and 32-matured-pair negative edge veto, same source15 signals, CP99 gate and original V4 growth. Do not read 10512 historical admission vectors. This is a fixed geometry prior rather than fully autonomous geometry selection.",
+  "changed_families": [
+    2,
+    6,
+    10,
+    11,
+    12,
+    14,
+    16
+  ],
+  "raw_signals": 4830,
+  "retained_signals": 4110,
+  "controls_reconstructed_byte_exact": 2,
+  "physical_2016_prefix_tests_passed": 2,
+  "seed_hashes": {
+    "eur": "8c47760144bc982e653dc388c9a4b42ab85d6c3c788be416322f7a993cc42ab4",
+    "xau": "5ba54b6004f4202eeab3e3f3a8eb6dd95498a54d4c4eacceef7c59933180367b"
+  },
+  "limitations": [
+    "Document written after preparation and first normal terminal, not a preregistration.",
+    "Historical selected library and offline selector remain. No production or protected reference changes.",
+    "Full native 2026 not executed in this checkpoint."
+  ]
+}
