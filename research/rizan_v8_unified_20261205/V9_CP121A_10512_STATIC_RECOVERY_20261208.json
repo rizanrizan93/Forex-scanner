@@ -1,0 +1,47 @@
+{
+  "checkpoint": "CP121A",
+  "status": "RECOVERED_10512_STATIC_DEPENDENCIES_CANONICAL_MARKET_STILL_REQUIRED",
+  "parent_mandate": "391ac348116b17043a33b9783c8df251b65c71a4",
+  "objective": "Maximum geometric growth from 100 USD, selector only, preserve native strategy and configuration; annual profit not a gate.",
+  "recovery": {
+    "artifact_id": 15388473395,
+    "archive_sha256": "1e47abd38f35f9896a457cd39bb6973bf6b20db48aef77ac3f28160e716015c8",
+    "static_verification": "Executed original restore_10512.py --verify-static in local container; exit 0; exact profile, parent tape and nine admission code vectors verified.",
+    "profile_sha256": "404e38a88b0a9c40001d24d65ae4121856fc21766afc70e98b57df990fd02021",
+    "base_transfer_git_blob": "ffec2ef203094b176943008c8a977348484828be",
+    "gzip_reference_tapes": [
+      {
+        "symbol": "EURUSD",
+        "sha256": "7591d07febc60edbf020c4b925514148d34e62470d2fbc99401c32ddc8ad3754"
+      },
+      {
+        "symbol": "XAUUSD",
+        "sha256": "f4dbca86a8dbfb5d25bdadb8505423f569429e0cb229584b2a86f7344299d374"
+      }
+    ],
+    "note": "Frozen admission vectors are historical controls only and must not feed causal strategy selection; raw base reference tapes are not full SOURCE15."
+  },
+  "registry": {
+    "artifact": 16058176492,
+    "families": 15,
+    "configurations": 38,
+    "side_family_counts": {
+      "EURUSD BUY": 5,
+      "EURUSD SELL": 4,
+      "XAUUSD SELL": 6
+    },
+    "note": "SOURCE15 subset only; XAU BUY and BTC native growth modules must come from existing other contracts. No strategies/configurations changed."
+  },
+  "runtime": {
+    "artifact": 15477320101,
+    "zip_sha256": "43a50b45bbb0b31cc9af1674afb50765658cc845aef7bdd34fdda3f7b0f46dae",
+    "dll_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+    "hashes_recomputed": true
+  },
+  "blocker": "No canonical XAU/EUR/BTC market CSVs or full SOURCE15 tapes in current environment. CP31, CP33 and CP91 archive names known from prior chats but bytes not accessible. Exact prior canonical inputs remain necessary for full replay; restore_source15.py can regenerate from verified market inputs and recovered reference sources.",
+  "results": {
+    "new_financial_replay": false,
+    "new_balance": null
+  },
+  "production_changes": false
+}
