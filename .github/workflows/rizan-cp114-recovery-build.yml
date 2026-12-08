@@ -29,6 +29,7 @@ jobs:
           python "$p/prepare_cp56.py" "$RUNNER_TEMP/cp114" --dotnet "$(command -v dotnet)"
           cd "$RUNNER_TEMP/cp114/build"
           dotnet NovemberReplay.dll --unified-selftest
+          RESEARCH_V8_UNIFIED=v9-10512-causal RESEARCH_CP114_RECOVERY=1 dotnet NovemberReplay.dll --unified-selftest
           dotnet NovemberReplay.dll --cp51-selftest
           sha256sum NovemberReplay.dll
       - uses: actions/upload-artifact@v4
