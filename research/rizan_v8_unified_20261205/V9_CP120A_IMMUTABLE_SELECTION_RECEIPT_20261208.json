@@ -1,0 +1,95 @@
+{
+  "status": "SELECTOR_PROTOTYPE_SYNTHETIC_PASS_HISTORICAL_RECEIPT_DIAGNOSTIC_NATIVE_PENDING",
+  "source_commit": "7e8f4f922020d5a506b670a8924b9853cfb488a7",
+  "tests": {
+    "passed": 15,
+    "failed": 0,
+    "scope": "synthetic standalone JS; no native integration"
+  },
+  "historical_diagnostic": {
+    "source_artifact": 16058176492,
+    "paired_arms": 78,
+    "cutoff": "2026-11-13T03:00:00Z",
+    "scope": "Independent native wallet annual summaries, 2012-2026, no deposits; not counterfactual switching replay or regime test; retrospective strategy catalogue",
+    "method": "Rank by minimum paired cost sum log returns over previous 3 completed years; exclude prior annual DD >=60; report unchained held-out annual performance, no portfolio stitching",
+    "folds": [
+      {
+        "year": 2015,
+        "arm": "v9-xau-off-control",
+        "normal_pct": 406.21,
+        "stress_pct": 294.22
+      },
+      {
+        "year": 2016,
+        "arm": "v9-xau-off-control",
+        "normal_pct": 31.39,
+        "stress_pct": 25.5
+      },
+      {
+        "year": 2017,
+        "arm": "v9-xau-off-control",
+        "normal_pct": -7.06,
+        "stress_pct": -7.3
+      },
+      {
+        "year": 2018,
+        "arm": "v9-headroom",
+        "normal_pct": 0,
+        "stress_pct": 0
+      },
+      {
+        "year": 2019,
+        "arm": "rank-pooled-regime",
+        "normal_pct": 0.01,
+        "stress_pct": 0.03
+      },
+      {
+        "year": 2020,
+        "arm": "legacy-cp17b-adaptive",
+        "normal_pct": 265.7,
+        "stress_pct": 191.55
+      },
+      {
+        "year": 2021,
+        "arm": "legacy-cp17b-adaptive",
+        "normal_pct": 103.99,
+        "stress_pct": 78.8
+      },
+      {
+        "year": 2022,
+        "arm": "legacy-cp17b-adaptive",
+        "normal_pct": 218.18,
+        "stress_pct": 171.04
+      },
+      {
+        "year": 2023,
+        "arm": "legacy-cp17b-adaptive",
+        "normal_pct": 119.24,
+        "stress_pct": 67.2
+      },
+      {
+        "year": 2024,
+        "arm": "legacy-cp17b-adaptive",
+        "normal_pct": 239.13,
+        "stress_pct": 183.64
+      },
+      {
+        "year": 2025,
+        "arm": "legacy-cp17b-adaptive",
+        "normal_pct": 159.56,
+        "stress_pct": 140.43
+      }
+    ],
+    "both_positive_folds": 9,
+    "incumbent_cp17b_both_positive_folds": 8,
+    "both_strictly_beat_cp17b_folds": 1,
+    "conclusion": "Slow historical return ranking is insufficient; lag and independent wallet path confounding. Do not use year-specific decisions or annual folds as live routing."
+  },
+  "mandate": "Strategy and config immutable; choose only causal active admitted intent, no calendar phase, no hard directional veto, preserve existing geometry and risk authority. Cold-start incumbent is preserved but not implied prospective qualified.",
+  "limitations": [
+    "Need canonical M1 and SOURCE15 tapes from prior private archive for matched shadow windows and native C# integration",
+    "Need verified causal context/admission stamps, common duration/capital/exposure and paired-cost matched windows; provisional 16-32 windows not calibrated",
+    "No native replay, no new ending balance, no prospective certification"
+  ],
+  "production_changes": false
+}
