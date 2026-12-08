@@ -1,0 +1,164 @@
+{
+  "cutoff_utc": "2021-07-15T13:37:00+00:00",
+  "full_tapes_byte_exact": 2,
+  "classification": "Fixed SOURCE15 raw signal generation only. Does not test CP120A native selector, admission, fills, historical family selection, or true forward trading.",
+  "results": [
+    {
+      "symbol": "eur",
+      "family": 2,
+      "full_rows": 571,
+      "prefix_rows": 374,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    },
+    {
+      "symbol": "eur",
+      "family": 3,
+      "full_rows": 77,
+      "prefix_rows": 53,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    },
+    {
+      "symbol": "eur",
+      "family": 6,
+      "full_rows": 1284,
+      "prefix_rows": 822,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    },
+    {
+      "symbol": "eur",
+      "family": 7,
+      "full_rows": 1192,
+      "prefix_rows": 738,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    },
+    {
+      "symbol": "eur",
+      "family": 9,
+      "full_rows": 493,
+      "prefix_rows": 314,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    },
+    {
+      "symbol": "eur",
+      "family": 13,
+      "full_rows": 301,
+      "prefix_rows": 192,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    },
+    {
+      "symbol": "eur",
+      "family": 14,
+      "full_rows": 226,
+      "prefix_rows": 150,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    },
+    {
+      "symbol": "eur",
+      "family": 15,
+      "full_rows": 836,
+      "prefix_rows": 535,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    },
+    {
+      "symbol": "eur",
+      "family": 16,
+      "full_rows": 213,
+      "prefix_rows": 155,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    },
+    {
+      "symbol": "xau",
+      "family": 4,
+      "full_rows": 84,
+      "prefix_rows": 57,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    },
+    {
+      "symbol": "xau",
+      "family": 8,
+      "full_rows": 1452,
+      "prefix_rows": 873,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    },
+    {
+      "symbol": "xau",
+      "family": 1,
+      "full_rows": 456,
+      "prefix_rows": 339,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    },
+    {
+      "symbol": "xau",
+      "family": 10,
+      "full_rows": 638,
+      "prefix_rows": 393,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    },
+    {
+      "symbol": "xau",
+      "family": 11,
+      "full_rows": 1131,
+      "prefix_rows": 677,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    },
+    {
+      "symbol": "xau",
+      "family": 12,
+      "full_rows": 389,
+      "prefix_rows": 245,
+      "raw_physical_prefix_exact": true,
+      "changed_future_prefix_exact": true,
+      "changed_future_suffix_differs": true
+    }
+  ],
+  "status": "SOURCE15_SIGNAL_PREFIX_AND_FUTURE_PERTURBATION_15_OF_15",
+  "input_sha256": {
+    "EURUSD": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+    "XAUUSD": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7"
+  },
+  "original_tapes_sha256": {
+    "EURUSD": "ab539d07c2fcf38c41fffbed61850bbed838fdf99b4d3e4c62ddc234fcf19291",
+    "XAUUSD": "a238f2ffbfcf28cd534e2ee385c2decb9293fe9ffabeb1d932fb83d9ba741207"
+  },
+  "source_git_blobs": {
+    "cp17_source.py": "aeff74b6b758b56a13a38483cb151069805f0de2",
+    "legacy/freeze10512/signal_generators.py": "2882a076736936c130929acade7ec1f2ac99a2d0",
+    "legacy/freeze10512/FREEZE_LOCK.json": "f608fa57b9edcd1e66dbd3ba9a02b5b97f884fa5"
+  },
+  "test_script_sha256": "91114c44367ab14f045125716821032e270881bfe164de4269ef7a0315cb046a",
+  "coverage": "One predeclared nonaligned UTC cutoff with all 15 archived signal families, modeled M1 EUR and XAU only",
+  "procedure": [
+    "Use source15 archived symbol0 EUR and symbol1 XAU only as inventory and exact-byte expected outputs; do not pass tape rows to the market signal builders.",
+    "Rebuild via raw_legacy and pack(filtered=True), family1, asia9, and opengenerate/crossgenerate with locked extras; lexicographically sort by time then trend to confirm both exact full tapes.",
+    "Independently reload physically cut market CSVs (timestamp < 2021-07-15 13:37 UTC) and rebuild using the same entry points.",
+    "Independently scale OHLC at and after cutoff: EUR 0.98 and XAU 1.04; multiply XAU spread by the XAU price factor; multiply both price factors by 1.01 on alternating blocks of 1440 post-cutoff rows. Rebuild full tapes and compare pre-cutoff bytes; assert each family changed after the cutoff."
+  ]
+}
