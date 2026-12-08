@@ -1,0 +1,66 @@
+{
+  "checkpoint": "CP125",
+  "parent": "f702eb2d91c8557f0b9438b069ac3da14f74c3eb",
+  "status": "NATIVE_FIVE_YEAR_B1_COMPLETE_IMPROVED_MC_AND_TARGET_FAIL",
+  "objective": {
+    "initial": 100,
+    "five_year_milestone": 1000000,
+    "terminal_2026_target": 10000000000,
+    "uncapped": true,
+    "annual_profit_gate": false
+  },
+  "intervention": "Original CP103 bank and veto; delay upgrades until same challenger leads with >0.001 mean paired log-growth advantage for four newly matured evidence updates; immediate defensive downgrade. No changes to SL/TP/hold/risk contracts. Seed-only diagnostic, not reversible native selection.",
+  "selector": {
+    "input_rows": 2660,
+    "retained": 2396,
+    "changes": 27,
+    "instant_argmax_changes": 66,
+    "prefix_2015_exact_retained": 1264,
+    "eur_sha256": "8ffa8284a37650cb749ec656fb29ab9e81c2d3fbec589e3672d7067a9fd21b49",
+    "xau_sha256": "628ea931765bcefea8202ab6cfb6d9ab9c1581aeef2ffadc031c837e5bc5296f"
+  },
+  "terminal": {
+    "cutoff": "2016-12-30T21:49:00Z",
+    "cost": 1,
+    "ending_balance": 48516.10599996729,
+    "dd": 45.380284204083985,
+    "margin": 34.949309971686894,
+    "pf": 1.166870139441858,
+    "baskets": 1218,
+    "cashflows": 0,
+    "open": 0,
+    "errors": 0,
+    "annual_end": [
+      654.6334999999397,
+      2282.9134999995845,
+      13735.99049999859,
+      44820.59499999045,
+      48516.10599996729
+    ],
+    "ledger_residual": 6.548361852765083e-11,
+    "sampled_mc_p95": [
+      61.77488750009584,
+      59.85326547799094,
+      56.51381998201022,
+      54.025394480066716
+    ],
+    "paths_per_block": 4000
+  },
+  "control": {
+    "cp124_end2016": 26490.624999983895,
+    "multiple": 1.83144436947021,
+    "comparison": "CP124 annual mark vs CP125 terminal; no open positions at CP125 end; CP124 full seven-year DD/MC not directly comparable to five-year metrics."
+  },
+  "hashes": {
+    "source": "cfe1e6ffca016412dde06ac09129e54ae6b61b9b0d5225ff858cf86242c48bfc",
+    "receipt": "50e57aebfbef87b03835b5ce117b8c637a5197aec042b852dbe1074ee08afaf7",
+    "profile": "d2425b11bf06359ef5c55a155915a668edf181e9bb217e4bc1c1b1cf1ac76031",
+    "archive": "0be6159bd9654e53e26c038ae5e400cf4ab87673bb13115e4c1cad25e7605929"
+  },
+  "limitations": [
+    "Inherited retrospective SOURCE15 family catalogue and input signals; prefix tests only selection, not entire engine. October feed physical EUR/XAU prefix; full BTC file loaded but zero BTC trades.",
+    "Provisional four-confirmation and advantage thresholds; not tuned during run.",
+    "Normal MC exceeds 60%, five-year target missed, B2 and full 2026 replay not executed. Native reversible module selector not implemented."
+  ],
+  "production_changes": false
+}
