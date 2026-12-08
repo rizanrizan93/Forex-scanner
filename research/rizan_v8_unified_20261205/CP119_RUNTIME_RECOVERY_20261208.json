@@ -1,0 +1,33 @@
+{
+  "status": "EXACT_RUNTIME_RECOVERED_DATA_PENDING",
+  "runtime": {
+    "artifact_id": 15477320101,
+    "zip_sha256": "43a50b45bbb0b31cc9af1674afb50765658cc845aef7bdd34fdda3f7b0f46dae",
+    "dll_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+    "both_hashes_verified": true,
+    "host_probe": "Native host starts and reaches Data.LoadBtc; no input argument provided, expected missing-path error; not a financial run"
+  },
+  "source_archive": {
+    "artifact_id": 16058176492,
+    "files": 521,
+    "canonical_market_files_present": false
+  },
+  "blocking_input": {
+    "archive": "RIZAN_CP91_VERIFIED_REPLAY_RESUME_20261207.tar.zst",
+    "sha256": "f65f6a18cfe50da3470b3b72afffefac42b4c507beb04b2f01b8221ae2c8e326",
+    "location": "Prior private Work chat attachment; not transferred to this workspace"
+  },
+  "growth_diagnostic": {
+    "cp118_mark": 387407100.8173629,
+    "required_multiple": 25.81263993071295,
+    "cp117_2017_2018_contraction_pct": -11.12540036666897,
+    "stress_normal_ratio": 0.09900636159543393
+  },
+  "priority": [
+    "Restore and verify canonical M1 and SOURCE15",
+    "Native CP118 paired terminal; retain original compounding geometry",
+    "Isolate and test causal bidirectional growth expansion against control, no permanent side veto; evaluate net log growth and hard risk gates"
+  ],
+  "new_financial_result": null,
+  "production_changes": false
+}
