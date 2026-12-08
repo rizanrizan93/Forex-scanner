@@ -1,0 +1,120 @@
+{
+  "status": "FOUR_FULL_NATIVE_SUBSET_TERMINALS_NO_PROMOTION",
+  "parent": "3f7d876886512a4c152bdfcbcadb63e8d4f50183",
+  "frozen_reference": "d9000e1f453fbb2897218e9e937710de73a3e8a0",
+  "cutoff": "2026-11-13T03:00:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "minimum_baskets_per_month": null,
+  "contracts": 60,
+  "canonical_rows": 14943348,
+  "results": [
+    {
+      "arm": "CP112",
+      "cost": 1,
+      "balance": 5836.346571614082,
+      "dd": 44.8434979090017,
+      "margin": 35.056073083291665,
+      "mc_p95": 59.70152141198173,
+      "baskets": 1831,
+      "requests": 6612,
+      "switches": 1084,
+      "receipt_sha256": "d4d274851a18c4ac0d45539027c4398d1428f66e42f42ce65aebd796ede14660",
+      "ledger_residual": -1.800799509510398e-10,
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "cashflow": 0
+    },
+    {
+      "arm": "CP112",
+      "cost": 2,
+      "balance": 1281.1383401652527,
+      "dd": 44.11918373466238,
+      "margin": 32.29983912156332,
+      "mc_p95": 63.57487972398403,
+      "baskets": 1484,
+      "requests": 5941,
+      "switches": 890,
+      "receipt_sha256": "536e620d81cbc0738b2545f3c7474262c9e5237277777917183651d69b246561",
+      "ledger_residual": -5.3660187404602766e-11,
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "cashflow": 0
+    },
+    {
+      "arm": "CP113",
+      "cost": 1,
+      "balance": 74350.47964782453,
+      "dd": 44.983190957939726,
+      "margin": 33.424662698617134,
+      "mc_p95": 60.16465381043861,
+      "baskets": 2699,
+      "requests": 5816,
+      "switches": 1606,
+      "receipt_sha256": "47de1fa920036f25898f4a04744fba8ab953e0d209d2114bd47c3b081a8c7ee6",
+      "ledger_residual": -1.3969838619232178e-9,
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "cashflow": 0
+    },
+    {
+      "arm": "CP113",
+      "cost": 2,
+      "balance": 12279.756157514548,
+      "dd": 44.90333170734784,
+      "margin": 30.649079408581034,
+      "mc_p95": 60.324708856924204,
+      "baskets": 1757,
+      "requests": 6018,
+      "switches": 1024,
+      "receipt_sha256": "f7448bec4ae770303250d7fec5968fd6956df4487578eb01f9a2ea9695bc9aa3",
+      "ledger_residual": -1.9826984498649836e-10,
+      "exit_code": 0,
+      "errors": 0,
+      "open": 0,
+      "cashflow": 0
+    }
+  ],
+  "cp113": {
+    "profile_sha256": "a5204ae4de2147e96047e578ee9c90a7a539f54395073a0952a34adfb790d4f1",
+    "retained": 7763,
+    "vetoed": 1580,
+    "alternative_contract_switches": 169,
+    "original_cp103_pre2021_exact": 2,
+    "physical_2016_prefix_exact": 2,
+    "peak_B1": 135141.38849998315,
+    "peak_B1_at": "2016-03-31T14:14:20Z",
+    "B1_denials": {
+      "BELOW_BROKER_MINIMUM": 1580,
+      "UNIFIED_FREEZE_HEADROOM": 1009
+    },
+    "B2_denials": {
+      "BELOW_BROKER_MINIMUM": 2257,
+      "UNIFIED_FREEZE_HEADROOM": 1696
+    }
+  },
+  "archive_review": {
+    "local_paired_summary_files": 78,
+    "numerical_passes": 10,
+    "uncapped40_pinned_checkpoint": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+    "uncapped40_B1": 804627299.3579174,
+    "uncapped40_B2": 292860841.6488881
+  },
+  "artifact": {
+    "name": "RIZAN_CP112_CP113_NATIVE_SELECTOR_EVIDENCE_20261208.zip",
+    "bytes": 4559812,
+    "sha256": "9c3b8c444c6afc58ae49a56fff06b3e50aabe5d36c76379c7fc5be8b8ab0043a",
+    "files": 97
+  },
+  "limits": [
+    "Historical SOURCE15 family pool; offline geometry decisions, not fully native online strategy selection",
+    "All historical modules not integrated; native daily contract limits, ownership and risk headroom remain",
+    "M1 modeled fills, sampled equity MC only; no prospective or LIVE qualification",
+    "Initial two native load attempts failed under 2.25 GiB heap; final four replay arms completed after heap correction",
+    "No frozen/main/VPS/LIVE changes; no local replay remains active"
+  ],
+  "decision": "Reject CP112/113 for promotion. CP113 confirms incumbent preservation improves bootstrap but does not fix post-2016 stagnation. Next work requires actual source-level adapters for CP106/V4/STATIC08/UNCAPPED40/FAST10 and remaining modules, concurrent independent shadow evaluation, and headroom recovery without breaking hard risk constraints."
+}
