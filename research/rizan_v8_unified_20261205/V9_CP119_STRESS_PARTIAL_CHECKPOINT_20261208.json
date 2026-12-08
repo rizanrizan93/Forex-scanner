@@ -1,0 +1,61 @@
+{
+  "status": "STRESS_NATIVE_PARTIAL_STOPPED_AND_SHADOW_FIDELITY_DIAGNOSTICS_COMPLETE",
+  "parent": "42b392c23b8f9bfcf7df7eb64e174ae502a6ff63",
+  "frozen": "8cc75f41eec185c204dd38487807287334c04585",
+  "initial_usd": 100,
+  "normal_partial": {
+    "checkpoint": "accf36a040659ba8823b4b5819ab378a276af243",
+    "last_mark": "2024-02-01",
+    "balance": 387407100.8173629,
+    "terminal": false
+  },
+  "stress_partial": {
+    "last_mark": "2024-11-06",
+    "balance": 416613844.20747364,
+    "requests": 165901,
+    "positions_at_mark": 0,
+    "control_same_mark": 194981006.73327044,
+    "relative_pct": 113.66893688131987,
+    "prefix_exact": 96,
+    "monthly_marks": 155,
+    "exit_code": 143,
+    "terminal": false,
+    "native_log_sha256": "73fcc11d607462d0db102ad92cc7850f3ceb794c1a9752f68e05edffa040ccb0",
+    "reason": "Manual stop after >9 minutes; no native state checkpoint; full restart required; no active native process.",
+    "annual_opening_marks": [
+      100,
+      924.395500000139,
+      5564.155000001737,
+      29554.22350000614,
+      130140.18350004838,
+      264065.8735001413,
+      174545.79413177393,
+      157811.13785811662,
+      363976.07784716686,
+      2237791.750411534,
+      4332909.112342328,
+      51265597.35984755,
+      179365329.20773357
+    ]
+  },
+  "native_evidence": {
+    "matched_pairs": 753,
+    "prefix_decisions": 182,
+    "prefix_exact": true,
+    "future_perturbation_exact": true,
+    "early_flags": 6,
+    "early_flag_pnl1": -44663.7215157812,
+    "early_flag_pnl2": -5074.240199999053,
+    "late_flags": 1,
+    "late_flag_pnl1": 242279.90526310305,
+    "late_flag_pnl2": 1.1020000000000563,
+    "limitations": "Realized matched native baskets, not independent counterfactual or full shadow universe."
+  },
+  "archive": {
+    "name": "RIZAN_CP119_STRESS_PARTIAL_SHADOW_FIDELITY_EVIDENCE.zip",
+    "bytes": 472314,
+    "sha256": "c0588e9b251cffc876088a6a2242a91850875506b8d2f06b1b889b6056e8aceb"
+  },
+  "development": "Complete unchanged paired full CP117 on dedicated runner with sufficient runtime and exact state checkpoint support. Then implement faithful independent native basket shadows, causal paired evidence and conservative reversible allocation by symbol/side, retain original growth if uncertain. Compare with CP106/107 and risk reference UNCAPPED40; no fixed calendar transitions. Require full terminal and both MC gates before promotion.",
+  "limits": "No new full 2026 terminal or DD/MC qualification. No changes to frozen/main/VPS/LIVE. Archive stored outside public GitHub, source diagnostic and metadata committed."
+}
