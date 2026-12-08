@@ -1,0 +1,82 @@
+{
+  "status": "NATIVE_B1_PARTIAL_MANUALLY_STOPPED_NO_TERMINAL_B2_NOT_STARTED",
+  "parent": "d64746e7bff7836f9ec054b41e9edf09f5ccf2b8",
+  "frozen": "8cc75f41eec185c204dd38487807287334c04585",
+  "initial": 100,
+  "cost": 1,
+  "change": "Only extend EndYear and feed to 2026; exact CP117 seed/gate, original V4 runtime and risk controls",
+  "runtime_sha256": "6d7d0d6ace66a384c2854377490bf113ccca71f711a599db876503f83e0d6f0a",
+  "last_mark": "2024-02-01",
+  "balance": 387407100.8173629,
+  "order_requests": 186563,
+  "open_positions_at_mark": 0,
+  "monthly_marks": 146,
+  "prefix_2012_2019_exact": 96,
+  "exit_code": 143,
+  "reason": "Manually stopped due session execution budget after over nine minutes of native execution; not terminal or native error. B2 not started because memory precludes reliable concurrent native runs. No active processes remain.",
+  "annual_opening_marks": [
+    [
+      "2012-01-02",
+      100
+    ],
+    [
+      "2013-01-02",
+      910.3819999999616
+    ],
+    [
+      "2014-01-03",
+      7686.760499999125
+    ],
+    [
+      "2015-01-06",
+      60308.90899999567
+    ],
+    [
+      "2016-01-04",
+      260169.4144999694
+    ],
+    [
+      "2017-01-02",
+      479055.3974999354
+    ],
+    [
+      "2018-01-02",
+      436581.55947360495
+    ],
+    [
+      "2019-01-02",
+      425758.5665499301
+    ],
+    [
+      "2020-01-03",
+      3676289.805845699
+    ],
+    [
+      "2021-01-04",
+      18418223.442530066
+    ],
+    [
+      "2022-01-03",
+      26265269.748891298
+    ],
+    [
+      "2023-01-04",
+      213566193.70596948
+    ],
+    [
+      "2024-01-02",
+      428102645.36916226
+    ]
+  ],
+  "native_log_sha256": "42aa617662ec84cccd997f41855306ccd4af3950c9f00eac16fd67e08f1026da",
+  "diagnostic_sha256": "ce680dd7f181d9e6671ede0a5fc8c04c09b8ece5f2c96340897bff5eb2cc89b0",
+  "archive": {
+    "name": "RIZAN_CP118_PARTIAL_EXTENSION_REGIME_AUDIT_20261208.zip",
+    "bytes": 102498,
+    "sha256": "c416eace7dfe1ef7cbfb8bdae89501b3bbb626f5912774ac91baad88c5e040b2"
+  },
+  "limitations": [
+    "No terminal receipt; no full DD/MC or B2. Frozen historical seed/gate and M1 assumptions remain. No native state checkpoint at last mark; full restart needed, not resuming from dollar amount.",
+    "Regime diagnostic not a counterfactual replay; no new adaptation was enabled. No main, frozen, VPS or LIVE changes."
+  ]
+}
