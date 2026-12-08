@@ -1,0 +1,99 @@
+{
+  "checkpoint": "CP120C",
+  "status": "ARCHIVED_ANNUAL_GROWTH_DIAGNOSTIC_COMPLETE_NO_NEW_NATIVE_REPLAY",
+  "source": {
+    "artifact_id": 16058176492,
+    "sha256": "90b59388bcf4557200db79044cbbc04135bfbd23d1c67df92bdafbb7c0d3890b",
+    "path": "research/rizan_v8_unified_20261205/receipts",
+    "paired_receipts": 78,
+    "method": "Read B1/B2 receipt files; require complete 2012–2026 annual rows and zero deposits; count strictly positive annual balance returns in both arms for 2012–2025; report 2026 separately. Risk screen: both floating DD <60, both margins <=50, both sampled-equity and daily-regime worst MC P95 <60."
+  },
+  "counts": {
+    "pairs": 78,
+    "risk_pass": 10,
+    "all_14_years_positive_both_costs": 0,
+    "paired_positive_full_year_histogram": {
+      "2": 3,
+      "3": 4,
+      "4": 20,
+      "5": 20,
+      "6": 28,
+      "7": 1,
+      "8": 1,
+      "11": 1
+    }
+  },
+  "best": {
+    "arm": "legacy-cp17b-adaptive",
+    "positive_both": 11,
+    "full_years": 14,
+    "normal_ending": 4685910.295050044,
+    "stress_ending": 1216118.7755587685,
+    "partial_2026_normal_pct": 121.86698153217294,
+    "partial_2026_stress_pct": 106.38666497549067,
+    "weak_years": [
+      {
+        "year": 2015,
+        "normal_pct": -22.825557789810013,
+        "stress_pct": 145.99509735310363,
+        "retrospective_alternative": "v9-unified-budget",
+        "alternative_normal_pct": 339.54759268731607,
+        "alternative_stress_pct": 327.43130177921233,
+        "alternative_risk_pass": false
+      },
+      {
+        "year": 2017,
+        "normal_pct": 1.8250355895014447,
+        "stress_pct": -15.244562475677093,
+        "retrospective_alternative": "three-asset-eur",
+        "alternative_normal_pct": 5.242479187489235,
+        "alternative_stress_pct": 0.20328269487082107,
+        "alternative_risk_pass": false
+      },
+      {
+        "year": 2018,
+        "normal_pct": 5.28337739964766,
+        "stress_pct": -4.447289853894521,
+        "retrospective_alternative": "rank-occupancy",
+        "alternative_normal_pct": 4.308682536160524,
+        "alternative_stress_pct": 4.286878349641254,
+        "alternative_risk_pass": false
+      }
+    ]
+  },
+  "walk_forward_diagnostic": {
+    "method": "For 2015–2025, choose archive arm maximizing minimum of paired sum of log(1+annual return) over preceding 1,2,3 completed years, reject prior annual equity DD >=60; lexicographic arm tie-break. Evaluate selected arm's next annual receipt without chaining separate wallet paths.",
+    "results": [
+      {
+        "lookback_years": 1,
+        "positive_both": 8,
+        "folds": 11,
+        "worst_pct": -9.591573904816574,
+        "strictly_beat_incumbent_both": 1
+      },
+      {
+        "lookback_years": 2,
+        "positive_both": 8,
+        "folds": 11,
+        "worst_pct": -17.12020856544374,
+        "strictly_beat_incumbent_both": 1
+      },
+      {
+        "lookback_years": 3,
+        "positive_both": 9,
+        "folds": 11,
+        "worst_pct": -7.299834719333065,
+        "strictly_beat_incumbent_both": 1
+      }
+    ],
+    "conclusion": "Reject calendar-based annual switching as final selector; no lookback proven optimal. Historical alternatives are diagnostics only, not permitted runtime year-specific routing."
+  },
+  "next": "Use existing immutable native intents and causal market context; paired shadow windows with matching ex-ante exposure/capital; compare against CP118 control. No strategy/config mutation or forced trade. Annual growth evaluated offline only.",
+  "limitations": [
+    "Receipt annual returns are balance-based; annual equity returns not established.",
+    "Archive does not contain all frozen strategies, including CP117/118 and historical billion-dollar benchmarks.",
+    "Retrospective strategy catalogue and independent wallet states; not prospective or native switching results.",
+    "Canonical M1 and SOURCE15 tapes still unavailable; no new financial results."
+  ],
+  "production_changes": false
+}
