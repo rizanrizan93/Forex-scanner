@@ -1,0 +1,39 @@
+name: RIZAN CP114 isolated recovery build
+on:
+  push:
+    branches: ['research/v9-cp114-recovery-headroom-20261208']
+    paths: ['.github/workflows/rizan-cp114-recovery-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build pinned native and run existing self tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=research/rizan_v8_unified_20261205
+          python "$p/prepare_cp56.py" "$RUNNER_TEMP/cp114" --dotnet "$(command -v dotnet)"
+          cd "$RUNNER_TEMP/cp114/build"
+          dotnet NovemberReplay.dll --unified-selftest
+          dotnet NovemberReplay.dll --cp51-selftest
+          sha256sum NovemberReplay.dll
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cp114-recovery-native
+          path: ${{ runner.temp }}/cp114/build
+          retention-days: 14
+          if-no-files-found: error
