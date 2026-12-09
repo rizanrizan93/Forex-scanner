@@ -1,0 +1,8 @@
+{
+  "checkpoint": "CP139B_REGIME_CONDITIONAL_ALLOCATION_DIAGNOSTIC",
+  "status": "PREDECLARED",
+  "parent": "942bfd254efe788c25c84a7c7a5e2bc192f5ed56",
+  "input": "CP136A frozen receipt e8bdc9... + frozen completed D1 market_daily.csv ac81b64...",
+  "method": "Fixed observed opportunities and settled PnL / strictly prior cash, no counterfactual native fills. Classify entry regime by known XAU D1 EMA60 vs EMA200 and 20-day realized volatility relative to median of prior 252 completed volatility observations. Separate symbol+origin and entry regime, last 32 outcomes, min 16, strictly matured before entry. Seed unchanged. Compare full allocation to (A) 50% and (B) 75% allocated equity only if conditional mean log return at full allocation plus one standard error <0 AND reduced allocation improves sample mean log. No other tuning, no calendar or future labels. Prefix and changed-future weight checks, matched 16k settlement MC paths. If both growth and MC improve this is a screening candidate only, not promotion; native paired replay required.",
+  "production_changes": false
+}
