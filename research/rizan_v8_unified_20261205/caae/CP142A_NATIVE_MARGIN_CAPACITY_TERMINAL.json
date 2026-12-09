@@ -1,0 +1,150 @@
+{
+  "checkpoint": "CP142A_NATIVE_MARGIN_CAPACITY_TERMINAL",
+  "status": "B1_NATIVE_PREFIX_BOTH_TERMINAL_NO_PROMOTION",
+  "parent": "1127babe2c9bcdbb65bd828a16cc810b6816e880",
+  "frozen": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+  "period": "2012-01-01 to 2021-12-31T21:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "cost": 1,
+  "runtime": "4988e253776a4bd9b93e18b0c3b84e8aa021b5235f169ee645b8e46799e39c23",
+  "profile": "f04ca886cb79128865b0c516ae798b717f6c615048d93c2a1cb620173c39bbd6",
+  "only_change": "External RESEARCH_ENTRY_MARGIN; preserve original strategy signals, exit, momentum and sizing formulas; all optional modules retained",
+  "inputs": {
+    "xau": "e27a99f8a89b0c89053c345f5c2d21e351248e4f00a9eb394524137769d8ada5",
+    "eur": "d04c014d0f8c4f3fa7b786e8bb177c8b561440b9c60bb7119c60ffff869a8941",
+    "btc": "a3d29f0be0aaf6fe361d521d9e3efdbed5931abd580b724962ec05bdc884900b",
+    "both_tapes_equal": true
+  },
+  "control": {
+    "entry_margin": 0.4,
+    "ending": 15767281.69154597,
+    "dd": 54.50870718811779,
+    "mc": 74.44362688006947,
+    "kind": "archived chronological B1 prefix"
+  },
+  "M35": {
+    "ending": 15993866.74344341,
+    "early": 479055.3974999354,
+    "dd": 54.51519003998661,
+    "margin": 39.23885365692648,
+    "mc": 74.36507481925861,
+    "pf": 1.1946232368377965,
+    "baskets": 2311,
+    "orders": 24430,
+    "budget_blocks": 179,
+    "ledger_residual": 6.966292858123779e-7,
+    "receipt": "b0bb86b7a624de445829a10f14c07aab5a106bc22df28cb7649a62651353ea98"
+  },
+  "M45": {
+    "ending": 15723272.91409848,
+    "early": 479055.3974999354,
+    "dd": 54.49401071257822,
+    "margin": 49.82580638265897,
+    "mc": 74.55596250432059,
+    "pf": 1.1940901987584978,
+    "baskets": 2312,
+    "orders": 24259,
+    "budget_blocks": 166,
+    "ledger_residual": 5.345791578292847e-7,
+    "receipt": "07369cb1ac2d2d79e43367aa1216514b021fd00021117811e9f9ca8ad2765c22"
+  },
+  "integrity": {
+    "both_exit0": true,
+    "errors": 0,
+    "open": 0,
+    "additional_cashflows": 0,
+    "early_annual_exact_through_2018": true
+  },
+  "mc_stability": {
+    "paths_per_arm": 80000,
+    "method": "5 random seed replicates of 16000 paths; numerical sampling stability only",
+    "control": [
+      74.44362688006947,
+      74.3019970045243,
+      74.31546875850331,
+      74.31695745879516,
+      74.64817720310121
+    ],
+    "M35": [
+      74.36507481925861,
+      74.40124625538719,
+      74.33622919106078,
+      74.30324341750229,
+      74.5271027397885
+    ],
+    "M45": [
+      74.55596250432059,
+      74.44814164697358,
+      74.43447652103683,
+      74.37838706347279,
+      74.7317909936247
+    ]
+  },
+  "tail_diagnostic": {
+    "classification": "Ex-post subset of linked accepted GUARD47 XAU/EUR baskets, normalized by positive recorded reference balance; not portfolio or causal forecasts, no inference for BTC lacking usable refs",
+    "EUR_BUY": {
+      "n": [
+        187,
+        182
+      ],
+      "es10_pct_approx": [
+        -2.22,
+        -2.82
+      ],
+      "sum_log_approx": [
+        0.993,
+        1.052
+      ]
+    },
+    "EUR_SELL": {
+      "n": [
+        77,
+        76
+      ],
+      "es10_pct_approx": [
+        -5.96,
+        -6.6
+      ],
+      "sum_log_approx": [
+        -0.031,
+        0.207
+      ]
+    },
+    "XAU_BUY": {
+      "n": [
+        367,
+        365
+      ],
+      "es10_pct_approx": [
+        -9.99,
+        -10.06
+      ],
+      "sum_log_approx": [
+        2.249,
+        2.529
+      ]
+    },
+    "XAU_SELL": {
+      "n": [
+        277,
+        275
+      ],
+      "es10_pct_approx": [
+        -11.72,
+        -12.56
+      ],
+      "sum_log_approx": [
+        3.98,
+        4.401
+      ]
+    }
+  },
+  "archive": {
+    "name": "RIZAN_CP142A_NATIVE_MARGIN_CAPACITY_EVIDENCE.zip",
+    "bytes": 6389010,
+    "entries": 34,
+    "sha256": "69c92d98f04ba9413e6f07497e6ec945bc6eb439cbbd8e5d72a598c9614e3e74"
+  },
+  "decision": "M35 retain as secondary capacity challenger, not promote: +1.44% growth but MC change within numerical variation and floating DD slightly higher. Reject M45. Next test regime-conditioned native shadow opportunity evidence with capacity reservation/rotation, prioritizing EUR BUY as diversification candidate without forced trades. Complete full paired and prospective validation before promotion. No full or cost2 challenger run this turn. Frozen/main/VPS/LIVE unchanged."
+}
