@@ -1,0 +1,103 @@
+{
+  "checkpoint": "CP129C",
+  "status": "ALTERNATE_OCTOBER_INPUTS_RECOVERED_NATIVE_HOST_VERIFIED_NO_NEW_FINANCIAL_TERMINAL",
+  "date": "2026-12-09",
+  "runtime": {
+    "artifact_id": 16182432417,
+    "zip_sha256": "8681070ff0a78176790d90182cd06066194c5f2da62ace555d1f850e0c80f10c",
+    "dll_sha256": "f11ce8b067380599677474f783d45a8a9e83ebc5f2462cb5602995b56c703745",
+    "manifest_entries_passed": 188,
+    "selftests": [
+      "--early-risk-selftest",
+      "--adaptive-growth-selftest",
+      "--v3-selftest"
+    ],
+    "all_exit_codes": 0,
+    "scope": "CP128 original runtime, not CP129B integration"
+  },
+  "inputs": [
+    {
+      "file": "xau_2012_2026.csv",
+      "rows": 5238193,
+      "last": "2026-10-09T21:58:00Z",
+      "sha256": "3fda8011082e2691b6ebe1a8a4da5fff8e4bf0fc07baf57506b7894d95fc1808"
+    },
+    {
+      "file": "eur_2012_2026.csv",
+      "rows": 5499926,
+      "last": "2026-10-09T21:58:00Z",
+      "sha256": "3c74ac5ccaeeac64f44693bc6bd4406e9225a9ef61dbb5f80756530f050506ec"
+    },
+    {
+      "file": "BTCUSD_M1.csv",
+      "rows": 4096800,
+      "last": "2026-10-15T23:59:00Z",
+      "sha256": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504"
+    }
+  ],
+  "total_rows": 14834919,
+  "canonical_november_matches": 0,
+  "recovery": [
+    {
+      "name": "RIZAN_REPLAY_SETTLEMENT_2016_2026_20261017.zip",
+      "sha256": "8aede88d0be49ac8f134ad983d00ae67313fca35edd676f903b7d6b6016a3ecb",
+      "members": [
+        "inputs/xau_2012_2026.csv",
+        "inputs/eur_2012_2026.csv"
+      ]
+    },
+    {
+      "name": "RIZAN_BTC_RAW_20261113_PART_1.zip",
+      "sha256": "3f71fc9d81b6fc894321f451f3afd92f6ed6d4910eec4ac7cc79e189ae4afa79"
+    },
+    {
+      "name": "RIZAN_BTC_RAW_20261113_PART_2.zip",
+      "sha256": "9f3659e3fb82a4cfb8eeb1aed1cb241194c500e4004f44ce652aa0ecc3e62e99",
+      "method": "Concatenate BTCUSD_M1.csv.gz.part1 and part2 in order, gunzip, verify decompressed CSV."
+    }
+  ],
+  "source_artifacts": [
+    15388473395,
+    15373395707,
+    16058176492
+  ],
+  "static_10512_verify": "PASS exact profile, parent tape and nine admission code vectors; historical vectors excluded from causal selector",
+  "generation": {
+    "script": "cp17_source.py",
+    "timeout_seconds": 32,
+    "exit_code": 124,
+    "completed_eur_family_checks": [
+      2,
+      3,
+      6,
+      7,
+      9
+    ],
+    "archive_tape_matches": [
+      104,
+      10,
+      234,
+      231,
+      91
+    ],
+    "archived_counts": [
+      256,
+      35,
+      548,
+      530,
+      196
+    ],
+    "output_tapes": 0,
+    "conclusion": "No equivalent source tape reconstructed; do not bypass checksum validation or reuse old admission on modified feed."
+  },
+  "canonical_blocker": "Missing exact November canonical market cache (CP31/CP91 archive), and CP117 runtime artifact 15477320101 returned 404. Native CP129B integration not completed.",
+  "historical_control": {
+    "ref": "freeze/rizan-cp106-cp107-paired-20261208",
+    "normal": 2846058893.0400586,
+    "stress": 1994128745.3820171,
+    "cutoff": "2026-11-13T03:00:00Z",
+    "not_new_result": true
+  },
+  "decision": "Use recovered October data only as separately labeled alternative replay with regenerated signal sources and aligned cutoff. Do not rerun SOURCE15-only cap ablations or substitute partial data for canonical. Preserve all protected refs/VPS/LIVE.",
+  "new_financial_terminal": null
+}
