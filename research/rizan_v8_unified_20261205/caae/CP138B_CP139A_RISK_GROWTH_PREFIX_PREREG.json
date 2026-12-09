@@ -1,0 +1,32 @@
+{
+  "checkpoint": "CP138B_CP139A",
+  "status": "PREDECLARED_BEFORE_FINANCIAL_RUN",
+  "parent": "cdfebca777bfbc3ec5f687426416e755c20f4988",
+  "frozen": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+  "objective": "Measure stress robustness and risk-growth tradeoff without rewriting original strategies. Test native CP136A original XAU SELL and previously frozen Bear R3 drawdown SELL alternative on corrected matched inputs.",
+  "arms": [
+    {
+      "id": "CP138B",
+      "cost": 2,
+      "bear": "off"
+    },
+    {
+      "id": "CP139A",
+      "cost": 1,
+      "bear": "drawdown"
+    }
+  ],
+  "control": "Frozen CP136A B1 same chronological prefix, terminal 2021 marks and basket/equity prefix. Do not assume endpoint equivalence if positions open or prefix changes.",
+  "period": "2012 through last common data bar in 2021; diagnostic prefix, $100 one wallet, no resets or date-based routing, same runtime and original contracts except alternative frozen XAU growth SELL admission. Full 2012-2026 required for promotion.",
+  "validation": [
+    "physical price prefix and isolated cache",
+    "native order and cash reconciliation",
+    "normal vs cost2 floating DD, sampled equity MC",
+    "same feed and sizing formula",
+    "do not combine prefix profits with later archived balances"
+  ],
+  "limitations": [
+    "R3 is a fixed historically researched variant, not yet per-contract autonomous selector. Stress prefix does not establish full B2. Any adverse result rejected rather than tune on 2020-2021. BTC data begins 2019."
+  ],
+  "production_changes": false
+}
