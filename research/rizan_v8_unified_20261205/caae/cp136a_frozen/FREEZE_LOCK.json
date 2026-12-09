@@ -1,0 +1,99 @@
+{
+  "freeze_id": "RIZAN_CAAE_CP136A_FROZEN_20261209",
+  "status": "FROZEN_RESEARCH_REFERENCE_NOT_LIVE_QUALIFIED",
+  "branch": "freeze/rizan-caae-cp136a-20261209",
+  "terminal_commit": "2657fbd0539003dbc96b3d761860df9bbf68c587",
+  "terminal_git_blob": "315e3af4a06e1a60f765016a0a74e0b6c209910d",
+  "terminal_path": "research/rizan_v8_unified_20261205/caae/CP136A_FULL_NATIVE_2012_2026_TERMINAL.json",
+  "profile": {
+    "commit": "6403284eb7cffcb1e9dad996ab44a17e5dcf33c1",
+    "git_blob": "e13dfbc60302f6553b7727db9e5581c3044a1aee",
+    "sha256": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276"
+  },
+  "launcher": {
+    "commit": "a8d81fdcfda701adf3a11fffab28a0613e04b14e",
+    "path": "research/rizan_v8_unified_20261205/caae/cp136a_frozen/resume_cp136a.py",
+    "status": "new fail-closed launcher; not yet rerun, original tested run.sh retained in evidence"
+  },
+  "source": {
+    "build_commit": "1ec94b78972c03647c10811aa6dd7fbf19b60c17",
+    "runtime_artifact": 16252414687,
+    "selector_commit": "3200b73dc724e737800f6cd794d68ac5736b7a4f",
+    "d1_gate_blob": "74b8bb450341a1653b2d725bd1468aa11238bd11",
+    "immutable_mandate_commit": "c143f372fdf82ad44874bbfc9377e655dc6106ba",
+    "early_prefix_commit": "c17d6832f9772de4bfba1011f78a283a0b39c2fb"
+  },
+  "sha256": {
+    "corrected_xau": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+    "corrected_eur": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+    "btc": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504",
+    "seed_eur": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+    "seed_xau": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+    "profile": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+    "runtime": "4988e253776a4bd9b93e18b0c3b84e8aa021b5235f169ee645b8e46799e39c23",
+    "receipt": "e8bdc9aaa3cd74a7268081e83eb074c5b2e28d557129ca35720b668c00992a93",
+    "daily": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e"
+  },
+  "verified_archives": {
+    "evidence": {
+      "file": "RIZAN_CAAE_CP136A_FULL_NATIVE_2012_2026.zip",
+      "bytes": 22700670,
+      "sha256": "b761b68b8facf798dd693bb03f27d8daa8a4b758935a66f2305d8ee1b574576c",
+      "zip_entries": 72,
+      "zip_integrity_pass": true
+    },
+    "runtime": {
+      "file": "CP136A_market_native.zip",
+      "bytes": 33771114,
+      "sha256": "7df98e5ede5429873c4b77d89798e99b0c08885b1567c28c7b787072bd10bd28",
+      "zip_integrity_pass": true,
+      "manifest_members_verified": 188,
+      "manifest_failures": 0
+    }
+  },
+  "external_raw_source_archives": [
+    {
+      "file": "RIZAN_REPLAY_SETTLEMENT_2016_2026_20261017.zip",
+      "sha256": "8aede88d0be49ac8f134ad983d00ae67313fca35edd676f903b7d6b6016a3ecb"
+    },
+    {
+      "file": "RIZAN_BTC_RAW_20261113_PART_1.zip",
+      "sha256": "3f71fc9d81b6fc894321f451f3afd92f6ed6d4910eec4ac7cc79e189ae4afa79"
+    },
+    {
+      "file": "RIZAN_BTC_RAW_20261113_PART_2.zip",
+      "sha256": "9f3659e3fb82a4cfb8eeb1aed1cb241194c500e4004f44ce652aa0ecc3e62e99"
+    }
+  ],
+  "archive_storage": "Runtime, receipts, seed tapes, raw price archives retained outside Git. Keep independent local copies; workflow artifact expires. No private market data or binary archive pushed into repository.",
+  "result": {
+    "initial": 100,
+    "ending": 2730925883.614055,
+    "five_year": 479055.3974999354,
+    "dd": 54.50870718811779,
+    "margin": 45.66964838298155,
+    "mc_p95": 71.81597135291132,
+    "cutoff": "2026-10-09T20:59:00Z",
+    "baskets": 3001,
+    "orders": 437192
+  },
+  "mandate": "Immutable original strategies, entry/exit/side/geometry/sizing formula; only selection and permitted equity-based sizing inputs adaptive. Single shared wallet, no deposit, no permanent calendar-based handoff. Research development must branch away from this reference.",
+  "qualification": {
+    "normal_cost_only": true,
+    "stress_cost2": "NOT_RUN",
+    "fully_prospective": "NOT_PROVEN",
+    "mc_below60": false,
+    "live_qualified": false
+  },
+  "limitations": [
+    "Historical catalogue selection, not independent prospective",
+    "Corrected October feed, not complete canonical November dataset; CP135B comparison changes both feed and selector",
+    "Native modeled M1 path, no certified real ticks, broker capacity, stop-out or live fills",
+    "Only one forward switch observed; reversibility implemented but not exercised",
+    "Legacy internal filters unchanged; group-level selector, no concurrent per-contract shadow",
+    "BTC feed starts 2019",
+    "B2 stress not run",
+    "No production changes"
+  ],
+  "protection": "Freeze is a dedicated Git ref and pinned commit, not enforced GitHub branch protection. Main, other frozen branches, VPS and LIVE unchanged. Do not update this freeze for future experiments."
+}
