@@ -1,0 +1,81 @@
+{
+  "checkpoint": "CAAE_CP136A_PREFIX_2012_2016",
+  "date": "2026-12-09",
+  "status": "NATIVE_PHYSICAL_PREFIX_TERMINAL_EXACT_CP117_EARLY_GROWTH_RECOVERED",
+  "parent": "766ce918984055e483f4383568a11bc2700af801",
+  "build": {
+    "commit": "1ec94b78972c03647c10811aa6dd7fbf19b60c17",
+    "run": 48236446511,
+    "artifact": 16252414687,
+    "dll_sha256": "4988e253776a4bd9b93e18b0c3b84e8aa021b5235f169ee645b8e46799e39c23",
+    "artifact_sha256": "7df98e5ede5429873c4b77d89798e99b0c08885b1567c28c7b787072bd10bd28"
+  },
+  "result": {
+    "initial": 100,
+    "cost": 1,
+    "leverage": 200,
+    "cutoff": "2016-12-30T21:49:00Z",
+    "ending": 479055.3974999354,
+    "annual": [
+      910.3819999999616,
+      7686.760499999125,
+      60308.90899999567,
+      260169.4144999694,
+      479055.3974999354
+    ],
+    "dd": 36.442062968674,
+    "margin": 37.21041774012722,
+    "mc_p95": 50.96212907565164,
+    "mc_by_block": [
+      50.96212907565164,
+      49.453194978547174,
+      45.76676346657249,
+      44.81005645758434
+    ],
+    "mc_paths": 16000,
+    "pf": 1.4407520175346176,
+    "baskets": 1213,
+    "orders": 1213,
+    "errors": 0,
+    "open": 0,
+    "external_cashflows": 0,
+    "exit_code": 0,
+    "ledger_residual": -5.820766091346741e-11
+  },
+  "by_side_seed": {
+    "XAU_SELL": 181157.41000006546,
+    "EUR_BUY": 179319.1409999259,
+    "EUR_SELL": 118478.84649994403
+  },
+  "validation": {
+    "all_five_annual_values_match_frozen_cp117_to_reported_precision": true,
+    "source_prefix_2019_exact": 2,
+    "market_prefix_hashes_exact": 4,
+    "profile_change_only": "EndYear 2016; same native strategy contract and selector",
+    "physical_prefix_inputs": {
+      "xau_rows": 1825396,
+      "eur_rows": 1915386,
+      "btc_loader_only_rows": 44640
+    },
+    "daily_market_physically_truncated": true,
+    "selector_switches": 0,
+    "days": 1555,
+    "daily_wallet_marks": 1035
+  },
+  "hashes": {
+    "profile": "324705946c5c94270d6332bd3416230d92320b65775d0d38499736de6d75e426",
+    "receipt": "fb15e9d2fbf009213b3a0c4909d78db959495e3dfbc560328f1c5da3d42bedb3",
+    "log": "52b00cb3b207b985b03d97e6abd5bc4dd1f84e1ea29bb14da890959f876a76b3",
+    "runner": "f187679befb91802078b2db6312df95490413b6d3073fd37bdd2aaa93905b84a",
+    "inputs": {
+      "xau": "84b7505f3c0b83dd57498218f0a54514e67b6929ab0af632bab0a20765abc561",
+      "eur": "04f2c47b96407a16b31deadf3c9ed3aba582f504eb94995a169c861aba346156",
+      "btc": "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567"
+    },
+    "daily": "13a5454372e1dfff0754cd9274a32cd334d93c1fe8d63ee064d19195b8b5fedd"
+  },
+  "limitations": [
+    "Prefix validation only, not separate funding or separate phase of full engine. BTC history begins 2019, loader-only in prefix. Sampled MC not controller-in-loop. Historical catalogue and fixed filters, not independent prospective."
+  ],
+  "decision": "Early growth restored; proceed fresh $100 one-wallet full CP136A replay with independent cache and same selector/profile except EndYear. No LIVE or frozen changes."
+}
