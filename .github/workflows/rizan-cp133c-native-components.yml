@@ -1,0 +1,59 @@
+name: RIZAN CP133C isolated native component build
+on:
+  push:
+    branches: ['research/v9-cp129-affordable-reversible-selection-20261209']
+    paths:
+      - '.github/workflows/rizan-cp133c-native-components.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'c14f0672f7781c5ac2bf8cec2eebefdf61def468'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Opt-in composition without relaxing CP51 scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=research/rizan_v8_unified_20261205
+          test "$(git hash-object "$p/apply_unified.py")" = 540377a691ffb074f86bb27079f92c94df75aa5b
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('research/rizan_v8_unified_20261205')
+          f=p/'apply_unified.py'
+          s=f.read_text()
+          old='   "growth-fast10"=>"STATIC08_FAST10",\n   _=>null\n };'
+          new='   "growth-fast10"=>"STATIC08_FAST10",\n   "v9-cp17b-donor" when Environment.GetEnvironmentVariable("RESEARCH_V10_GROWTH_RECIPE")=="STATIC08_FAST10"=>"STATIC08_FAST10",\n   _=>null\n };'
+          assert s.count(old)==1
+          f.write_text(s.replace(old,new))
+          f=p/'UnifiedSeedReplay.cs'
+          s=f.read_text()
+          old='public bool EurBasketEnabled => unifiedArm == UnifiedArm.ThreeAssetEur;'
+          new='public bool EurBasketEnabled => unifiedArm == UnifiedArm.ThreeAssetEur || (unifiedArm == UnifiedArm.V9Cp17bDonor && Environment.GetEnvironmentVariable("RESEARCH_V10_GROWTH_RECIPE")=="STATIC08_FAST10");'
+          assert s.count(old)==1
+          f.write_text(s.replace(old,new))
+          PY
+          git diff -- "$p/apply_unified.py" "$p/UnifiedSeedReplay.cs" > "$RUNNER_TEMP/CP133C.patch"
+          python "$p/prepare_cp56.py" "$RUNNER_TEMP/cp133c" --dotnet "$(command -v dotnet)"
+          cd "$RUNNER_TEMP/cp133c/build"
+          dotnet NovemberReplay.dll --unified-selftest
+          dotnet NovemberReplay.dll --cp51-selftest
+          cp "$RUNNER_TEMP/CP133C.patch" .
+          sha256sum NovemberReplay.dll CP133C.patch > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-cp133c-native-components
+          path: ${{ runner.temp }}/cp133c/build
+          retention-days: 7
+          if-no-files-found: error
