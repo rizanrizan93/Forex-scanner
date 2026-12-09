@@ -1,0 +1,48 @@
+{
+  "checkpoint": "CP137A",
+  "date": "2026-12-09",
+  "status": "NATIVE_PREFIX_TERMINAL_REJECTED",
+  "parent": "0af11bdfb21fadcbd55b8274874ec2301cf17830",
+  "selection": {
+    "EUR": {
+      "rows": 1369,
+      "CP106": 300,
+      "changes": 11,
+      "prefix2014_exact": true,
+      "sha256": "a234bf7f91e246d9ea0c53eb1790dc878b2501f3a2bb277732752598b9a1caa2"
+    },
+    "XAU": {
+      "rows": 1089,
+      "CP106": 160,
+      "changes": 5,
+      "prefix2014_exact": true,
+      "sha256": "7eb7949fa55e1f36299e44eb53271c253d72210d5c912c5a12d14b73caa1c0dc"
+    }
+  },
+  "result": {
+    "initial": 100,
+    "cost": 1,
+    "cutoff": "2016-12-30T21:49:00Z",
+    "ending": 428949.6359999419,
+    "annual": [
+      916.6554999999638,
+      5966.476499999457,
+      41892.314499996835,
+      210535.13549997495,
+      428949.6359999419
+    ],
+    "dd": 37.24691323001071,
+    "margin": 37.19046408324274,
+    "pf": 1.4223229554773105,
+    "baskets": 1205,
+    "orders": 1205,
+    "exit_code": 0,
+    "errors": 0,
+    "open": 0,
+    "external_cashflows": 0,
+    "ledger_residual": 1.7462298274040222e-10,
+    "receipt": "1213a9138405021ad93e79f5e0bc12f175da1f23e2d2efceee84666a027b0d7f"
+  },
+  "control": 479055.3974999354,
+  "decision": "Reject this selector for growth; CP117 original contract choice retained. No full CP137A or B2/MC run; prefix test only. No strategy retuning or production changes."
+}
