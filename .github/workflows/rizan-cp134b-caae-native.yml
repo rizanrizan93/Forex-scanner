@@ -1,4 +1,4 @@
-name: RIZAN CAAE CP134B native reversible admission
+name: RIZAN CAAE CP134C history cursor parity build
 on:
   push:
     branches: ['research/v9-cp129-affordable-reversible-selection-20261209']
@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 'b64ae1e03a2f9b246ab69f524296afa944ac5751'
+          ref: 'bdedbdc607f9a435c921af3a24d12d7669be198d'
           path: caae-source
           persist-credentials: false
       - uses: actions/setup-dotnet@v4
@@ -61,6 +61,7 @@ jobs:
           print("CP128_SEED_HALT_OPT_IN_PATCH",hashlib.sha256(p.read_bytes()).hexdigest())
           PY
           python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp134b.py "$work"
+          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp134c_history_cursor.py "$work"
           cp "$work/native_replay/SeedController.cs" "$RUNNER_TEMP/CP128_SeedController.cs"
           dotnet publish "$work/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/build"
           cd "$RUNNER_TEMP/build"
@@ -72,7 +73,7 @@ jobs:
           mv "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: research-cp134b-caae-runtime
+          name: research-cp134c-caae-runtime
           path: ${{ runner.temp }}/build
           retention-days: 7
           if-no-files-found: error
