@@ -1,0 +1,71 @@
+{
+  "checkpoint": "CP141B_REVERSIBLE_DRAWDOWN_SELL_SELECTOR",
+  "status": "NATIVE_B1_PREFIX_TERMINAL_REJECTED",
+  "parent": "62c47e184c55a91a46470471f875ebaa254bd89b",
+  "build": {
+    "patch": "523ee418bef1063118d44b5881d7184f07f26741",
+    "commit": "5609aa9bdfaa96898073d1f9ba222257228fb898",
+    "run": 48291376536,
+    "artifact": 16276861813,
+    "dll": "872eef5d32592f9282d5a91dd9ab399fad2c7a7437c89cdff7ad26f03a1c00ed",
+    "selftest": true,
+    "manifest_members_verified": 188
+  },
+  "initial": 100,
+  "period": "2012-2021-12-31T21:59:00Z",
+  "result": {
+    "ending": 10288892.1697807,
+    "early": 479055.3974999354,
+    "dd": 51.39022856489712,
+    "mc_p95": 72.38881443444781,
+    "margin": 45.66964838298155,
+    "pf": 1.1609899804220147,
+    "orders": 20115,
+    "exit": 0,
+    "errors": 0,
+    "open": 0,
+    "cashflows": 0,
+    "ledger_residual": -4.637986421585083e-7,
+    "annual": [
+      910.3819999999616,
+      7686.760499999125,
+      60308.90899999567,
+      260169.4144999694,
+      479055.3974999354,
+      541787.5874998986,
+      606029.4374998495,
+      1714798.8042117497,
+      7086057.563115675,
+      10288892.1697807
+    ],
+    "early_annual_exact_through_2018": true
+  },
+  "selector": {
+    "r3_entries": 14,
+    "return_original": 13,
+    "changes": 27,
+    "checks": 108,
+    "denials": 99,
+    "warning": "Risk selector often changed within a day; threshold-only mode is too blunt; not persistent individual-strategy selection."
+  },
+  "reference": {
+    "ending": 15767281.69154597,
+    "dd": 54.50870718811779,
+    "mc": 74.44362688006947
+  },
+  "hashes": {
+    "receipt": "6f7acb5eebcd38fafc8917101804dcc52bce5e35f8acabfa492ae677b2c1f847",
+    "log": "9f7c51ee7f2ecb3d01bce30daa206154daf8d35e471358a97ea337922d04d105",
+    "audit": "20d677a4bc4e4aa96e1a99117f745ca648cb5036fe6324faf6cfdd0928395bc8",
+    "runner": "f8e2a2a3c4c166a03c6a2d7e75c112cbb5b1c3366547024a9999861c06ae2c91"
+  },
+  "archive": {
+    "name": "RIZAN_CP141B_RISK_SELL_NATIVE_PREFIX.zip",
+    "bytes": 3032738,
+    "sha256": "1405ff857c3704849220f73756482f73a50a2330b65c1aed085d6c86a2b7fa58"
+  },
+  "decision": "Reject CP141B, growth lower 34.75%, MC lower only 2.05pp. B2 and full 2026 not run. CP136A remains frozen. No production changes. Next require pre-admission independent contract evidence and capital rotation to profitable alternatives, not DD-only switches or suppressing existing profitable modules.",
+  "limitations": [
+    "Archived normal chronological prefix comparison, not fresh physical B1 control. Sampled-equity MC. Native modeled data, not prospective. Handoff eligibility changes as part of SELL admission; not perfect existing basket lifecycle parity. No claim simultaneous improvement."
+  ]
+}
