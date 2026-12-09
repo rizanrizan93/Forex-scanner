@@ -1,0 +1,47 @@
+{
+  "checkpoint": "CAAE_CP136A",
+  "status": "PREREGISTERED_BEFORE_NATIVE_REPLAY",
+  "date": "2026-12-09",
+  "mandate": "One continuous engine 2012-2026, $100, no date-based routing or permanent handoff, retain original entry/exit/momentum/sizing/geometry. Maximum geometric growth.",
+  "baseline": "CP135B full-tape control with original XAU SELL; CP135A R3 remains independent candidate.",
+  "recovery": {
+    "market_xau": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+    "market_eur": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+    "btc": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504",
+    "source": "Frozen 10512 prepare_inputs.py London->UTC with backward as-of XAU spread/roll/flags; exact four frozen price prefix digests checked.",
+    "raw_source_policy": "CP48_SOURCE15_FIXED_POLICY.json: family7 EUR, family8 XAU filtered, others as original. No historical admission vectors.",
+    "cp117_seed_eur": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+    "cp117_seed_xau": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+    "cp117_prefix_2019_eur": "8c47760144bc982e653dc388c9a4b42ab85d6c3c788be416322f7a993cc42ab4",
+    "cp117_prefix_2019_xau": "5ba54b6004f4202eeab3e3f3a8eb6dd95498a54d4c4eacceef7c59933180367b",
+    "profile": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+    "daily_market": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+    "exact_full_november": false
+  },
+  "selector": {
+    "source_commit": "3200b73dc724e737800f6cd794d68ac5736b7a4f",
+    "patch_commit": "d26b1d7c35b4f0ac0c70c68ca11cda2bf2159447",
+    "frozen_d1_git_blob": "74b8bb450341a1653b2d725bd1468aa11238bd11",
+    "workflow": "1ec94b78972c03647c10811aa6dd7fbf19b60c17",
+    "policy": "Use completed D1_756 observations. Seed->growth requires original wallet threshold and four distinct confirmed observations; growth->seed requires regime gate false and both 90/365-day realized actual-wallet returns nonpositive after sufficient same-group history, four distinct observations. Apply only flat with no pending ownership. Reversible. No offline shadow marks or calendar date mask. No native entry/exit/side/sizing change.",
+    "limitation": "Two group-level selector; no independent inactive strategy shadow; policy is new experimental heuristic not exact CP106/117 comparative gate."
+  },
+  "test": {
+    "cost": 1,
+    "initial": 100,
+    "leverage": 200,
+    "end": "2026-10-09T20:59:00Z",
+    "bear": "off: preserve original V4 SELL for growth control; R3 not discarded.",
+    "full_feed_cache_isolation": true,
+    "no_resets": true,
+    "validation": [
+      "terminal cash/order reconciliation",
+      "compare 2012-2016 to archived CP117",
+      "yearly results",
+      "side and symbol attribution",
+      "MC sampled equity",
+      "prefix and future-data audit pending"
+    ]
+  },
+  "production_changes": false
+}
