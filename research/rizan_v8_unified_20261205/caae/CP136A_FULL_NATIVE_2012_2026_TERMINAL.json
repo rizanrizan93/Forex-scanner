@@ -1,0 +1,118 @@
+{
+  "checkpoint": "CP136A_FULL_NATIVE_2012_2026_TERMINAL",
+  "status": "RESEARCH_TERMINAL_MC_FAIL",
+  "parent": "c17d6832f9772de4bfba1011f78a283a0b39c2fb",
+  "initial_usd": 100,
+  "leverage": 200,
+  "cost_multiplier": 1,
+  "cutoff_utc": "2026-10-09T20:59:00Z",
+  "ending_usd": 2730925883.614055,
+  "peak_equity_usd": 2835941007.3818164,
+  "annual_ending": [
+    910.3819999999616,
+    7686.760499999125,
+    60308.90899999567,
+    260169.4144999694,
+    479055.3974999354,
+    541787.5874998986,
+    606029.4374998495,
+    1714798.8042117497,
+    9165568.577852078,
+    15767281.69154597,
+    153128768.64528736,
+    349128074.9844752,
+    721703843.855291,
+    1481319919.3064582,
+    2730925883.614055
+  ],
+  "floating_dd_pct": 54.50870718811779,
+  "margin_pct": 45.66964838298155,
+  "pf": 1.9693608536844693,
+  "baskets": 3001,
+  "orders": 437192,
+  "max_positions": 2050,
+  "max_symbols": 3,
+  "max_gross_notional": 17280631321.249546,
+  "mc": {
+    "method": "sampled equity block bootstrap, not controller-in-loop",
+    "paths": 16000,
+    "p95_by_block": {
+      "12": 71.649824441242,
+      "24": 71.81597135291132,
+      "48": 69.27195598007965,
+      "96": 66.35363723610797
+    },
+    "worst_p95": 71.81597135291132
+  },
+  "net_by_contract": {
+    "XAU_seed_SELL": 199494.69000012352,
+    "EUR_seed_BUY": 252278.04899982052,
+    "EUR_seed_SELL": 103286.44649987407,
+    "XAU_growth_BUY": 1065806754.7044413,
+    "XAU_growth_SELL": 1398872248.875127,
+    "BTC_BUY": 137647657.15926734,
+    "BTC_SELL": 98058429.45416348,
+    "EUR_growth_BUY": 12920558.666827684,
+    "EUR_growth_SELL": 17065075.567703955
+  },
+  "selector": {
+    "policy": "Frozen D1_756 gate plus actual wallet 90/365 day returns; four distinct completed observations; switch only flat and no pending; reversible group-level; no inactive shadow",
+    "actual_switches": [
+      {
+        "at": "2019-06-24T12:55:00Z",
+        "equity": 555159.1854998184,
+        "to": "growth"
+      }
+    ],
+    "completed_bars": 4639,
+    "wallet_marks": 3351
+  },
+  "prefix_parity": {
+    "orders": 1213,
+    "equity_rows": 4289,
+    "baskets": 1213,
+    "annual": 5,
+    "exact": true,
+    "monthly_log": 60
+  },
+  "causality": "D1 reference prefix and future perturbation tests 5 each; not full controller future perturbation",
+  "integrity": {
+    "exit": 0,
+    "errors": 0,
+    "open": 0,
+    "forced_closes": 0,
+    "contributions": 100,
+    "ledger_residual": -0.0010294914245605469
+  },
+  "sha256": {
+    "corrected_xau": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+    "corrected_eur": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+    "btc": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504",
+    "seed_eur": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+    "seed_xau": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+    "profile": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+    "runtime": "4988e253776a4bd9b93e18b0c3b84e8aa021b5235f169ee645b8e46799e39c23",
+    "receipt": "e8bdc9aaa3cd74a7268081e83eb074c5b2e28d557129ca35720b668c00992a93",
+    "daily": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e"
+  },
+  "build": {
+    "commit": "1ec94b78972c03647c10811aa6dd7fbf19b60c17",
+    "artifact": 16252414687
+  },
+  "evidence": {
+    "file": "RIZAN_CAAE_CP136A_FULL_NATIVE_2012_2026.zip",
+    "bytes": 22700670,
+    "sha256": "b761b68b8facf798dd693bb03f27d8daa8a4b758935a66f2305d8ee1b574576c"
+  },
+  "decision": "Best CAAE normal-growth candidate in this session, not live qualified. CP137A rejected at 428949.6359999419 vs 479055.3974999354 prefix. Keep CP136A as research baseline; early growth and long terminal targets still fail, MC fails; paired cost2 and complete causal validation pending.",
+  "limitations": [
+    "Historical catalogue selection, not independent prospective",
+    "Corrected October feed, not complete canonical November dataset; CP135B comparison changes both feed and selector",
+    "Native modeled M1 path, no certified real ticks, broker capacity, stop-out or live fills",
+    "Only one forward switch observed; reversibility implemented but not exercised",
+    "Legacy internal filters unchanged; group-level selector, no concurrent per-contract shadow",
+    "BTC feed starts 2019",
+    "B2 stress not run",
+    "No production changes"
+  ]
+}
