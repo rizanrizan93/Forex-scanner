@@ -1,0 +1,20 @@
+name: RIZAN CP134C selector evidence audit
+on:
+  push:
+    branches: ['audit/cp91-offline-runtime-20261207']
+    paths: ['research/rizan_v8_unified_20261205/cp134c_evidence/**', '.github/workflows/rizan-cp134c-evidence-audit.yml']
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research/rizan_v8_unified_20261205/cp134c_evidence
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run -c Release --project research/rizan_v8_unified_20261205/cp134c_evidence/Fixture.csproj

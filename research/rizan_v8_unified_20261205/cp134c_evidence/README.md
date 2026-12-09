@@ -1,0 +1,5 @@
+# CP134C matched-evidence fixture
+
+Tests the original native selector from commit acf558b703f5a947e41eb6c374845cb9736b33a8 (original selector blob d04b098f17220de4b73610e478012e1138849747) against a separate candidate. It is not a patched runtime or a new market replay. It contains no market data.
+
+Run `dotnet run -c Release --project Fixture.csproj`. The candidate admits comparisons only when both wallets have reported all three observations (latest, 90-day anchor, 365-day anchor) at the same timestamps, each no more than seven days stale. Each confirmation consumes a new joint mark; candidate ranking and 90/365-day horizons are otherwise unchanged. No strategy entry, exit, momentum or sizing changes. Fixed-grid marked equity from both wallets is required; do not substitute carry-forward across feed gaps without an explicit freshness/coverage contract. Never interpret a missing mark as zero or as an idle wallet. No new balance, full-replay validation or prospective certification is claimed.
