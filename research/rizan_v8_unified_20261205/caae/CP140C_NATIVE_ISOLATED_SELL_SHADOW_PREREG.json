@@ -1,0 +1,32 @@
+{
+  "checkpoint": "CP140C_NATIVE_ISOLATED_SELL_SHADOW",
+  "status": "PREDECLARED_BEFORE_BUILD_AND_FINANCIAL_RUN",
+  "parent": "3898b8f0417275605551b837d50e3e3c0106725d",
+  "purpose": "Replace confounded sparse archived shared-wallet evidence with two comparable isolated native virtual SELL wallets, preserving original strategy contracts. Diagnostic shadows, not funding, not additional real wallet.",
+  "arms": [
+    {
+      "mode": "sell",
+      "cost": 1
+    },
+    {
+      "mode": "drawdown",
+      "cost": 1
+    },
+    {
+      "mode": "sell",
+      "cost": 2
+    },
+    {
+      "mode": "drawdown",
+      "cost": 2
+    }
+  ],
+  "virtual_initial": 5000,
+  "period": "2012-2021 physical corrected feed",
+  "contract": "CP136A exact growth contract; disable seed/addon in isolated shadow, no BUY, no BTC/EUR admission. Original frozen Bear R3 isolated runtime, asset scope X only; original sell variant vs exact frozen drawdown variant. Same execution/sizing formula, no change to strategy entry/exit/side parameters.",
+  "rule": "Compare full equity and normalized settled log outcomes, counts and drawdown; evaluate preregistered CP140A/B selectors with strictly prior evidence when available. No claim of live concurrent shadow or combined engine performance. Do not promote based on standalones.",
+  "limitations": [
+    "Standalone wallet is counterfactual; actual shared wallet capital path, margin competition and sizing differ. No real funding, no new live activity. B2 stress spread remains 1."
+  ],
+  "production_changes": false
+}
