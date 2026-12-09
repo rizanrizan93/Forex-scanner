@@ -1,0 +1,61 @@
+{
+  "checkpoint": "CP133B",
+  "status": "PREREGISTERED_BEFORE_NATIVE_RUN",
+  "title": "RIZAN V10 component selective native combination pilot",
+  "parent": "f929ff6cfc87cd7f53be63f4247352e38b35d3b7",
+  "initial": 100,
+  "costs": [
+    1,
+    2
+  ],
+  "market": "Recovered alternative October 2012-2026 XAU/EUR/BTC, cutoff 2026-10-09; not canonical November",
+  "runtime": {
+    "artifact": 16046339744,
+    "dll_sha256": "dd4368b046eed72e5f4e6362950a47e99245a692b5ba2ee12510e9c9af716377",
+    "selftests": [
+      "unified",
+      "CP80",
+      "CP51"
+    ]
+  },
+  "configuration": {
+    "base": "CP106 exact profile recovered CP132",
+    "seed": "CP117 geometry and CP103-style matured CP17B sizing/veto tape from CP130A; 38 encoded contracts",
+    "unified": "v9-cp17b-donor",
+    "growth": "native XAU and BTC basket adapters; existing native EUR seed strategies; EUR growth basket not enabled by this arm",
+    "risk": "UNCAPPED40 authority with STATIC08_FAST10 dynamic symbol allocator; CP49 downside guard inherited by donor arm",
+    "handoff": "SeedOnly true, HandoffEquity 1e100, HandoffGate off; unified native basket proposal path, not seed-only financial execution",
+    "cp52_mode": "MARGIN_ONLY",
+    "entry_margin": 0.4
+  },
+  "flags": {
+    "RESEARCH_V8_UNIFIED": "v9-cp17b-donor",
+    "RESEARCH_V5_FILL_GATE": "1",
+    "RESEARCH_V5_SEED_SIZING": "1",
+    "RESEARCH_V5_SEED_CAP": "0.06",
+    "RESEARCH_V5_GROWTH_ENVELOPE": "1",
+    "RESEARCH_V5_GROWTH_PROFILE": "UNCAPPED40",
+    "RESEARCH_CP51_HYPER": "1",
+    "RESEARCH_CP52_MODE": "MARGIN_ONLY",
+    "RESEARCH_CP33_DYNAMIC_SYMBOL": "STATIC08_FAST10",
+    "RESEARCH_ENTRY_MARGIN": "0.40"
+  },
+  "limitations": [
+    "Existing runtime combined configuration, no new C# code yet. Exact CP106 comparative gate not used. CP129B persistent selector not ported. Existing V5 freeze and native caps remain; audit before calling unified complete.",
+    "Historical family catalogue, alternative inputs, M1 modeled execution, no live or prospective qualification."
+  ],
+  "prior_proxy": {
+    "result": "REJECTED",
+    "normal": 98.04787135793593,
+    "stress": 27.19967557489525,
+    "source_sha256": "a29eedcf9c5616e92ceb45236bcd8c3632c6c76aa882f2231c44afb71e2b1364",
+    "result_sha256": "fde9c6d27e2b82e46c427d9ebe64542e0019f342c2e53cd1253f13b79c9843fc",
+    "prefix_decisions": [
+      839,
+      516
+    ],
+    "both_prefix_equal": true
+  },
+  "decision": "Do not infer compounding from prototype bracket returns. Run original native adapters in matched paired costs, compare terminal and audit attribution, reject if weak. Protected references untouched.",
+  "production_changes": false
+}
