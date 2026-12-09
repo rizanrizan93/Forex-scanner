@@ -1,0 +1,11 @@
+{
+  "checkpoint": "CP143A_CAUSAL_OPPORTUNITY_AND_OWNERSHIP_AUDIT",
+  "status": "PREREGISTERED",
+  "parent": "0441c09986619590b7c9a4d62d2abd2002e3c9f7",
+  "frozen": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+  "purpose": "Locate lost candidate opportunities due to group admission vs same-instrument occupation vs potential cross-asset competition. Test ownership-aware allocator prototype, not shrink original risk or delete signals.",
+  "inputs": "Frozen CP136A B1 and paired CP140D B2 receipts, XAU/EUR base signal tapes and BTC native generated tape. Include only signal timestamps in replay period and before common cutoff.",
+  "classification": "At signal time: exact accepted growth basket entry, same-symbol active (entry strictly earlier, exit strictly later), before group growth activation with other-symbol active or flat, growth-active cross-symbol overlap, growth-active flat. Count collisions at same timestamp separately. Use actual receipt open/close timestamps; do not infer rejection reasons, affordability or hypothetical profit. Compare both costs and 2017-2018 as ex-post diagnostic only, not calendar routing.",
+  "next": "Implement standalone deterministic admission allocator with immutable intent ownership, contemporaneous account snapshot and atomic reservations, for future native integration. Verify duplicate id, stale/future snapshot, pending margin, existing owner, affordability, release, replay determinism. No change to frozen contracts or actual shared wallet. No claim new financial replay.",
+  "production_changes": false
+}
