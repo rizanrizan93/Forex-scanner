@@ -1,0 +1,8 @@
+{
+  "checkpoint": "CP140B_DOWNSIDE_AWARE_SELL_SELECTION",
+  "status": "PREDECLARED_BEFORE_NEW_UTILITY_EVALUATION",
+  "parent": "0f9cd7ca016063f01a9d3f8fbf29fff6c906e427",
+  "hypothesis": "CP140A compares geometric growth alone; explicit drawdown cost may select a profitable lower-tail contract without modifying any trade contract.",
+  "rule": "Reuse exact CP140A sample counts, windows, four distinct evidence confirmations, cold-start original, strict prior settlement evidence. For each trailing window score=sum(log(1+net/ref))-max peak-to-trough log decline along settled contributions. Challenger must have positive raw 365d log growth and strictly higher utility in BOTH 90/365d. Unit drawdown penalty fixed ex ante. No threshold retuning. If no switches reject; if switches, evaluate native same corrected physical prefix before full paired promotion.",
+  "limits": "Archived separate wallet outcomes; not concurrent shadow, not direct MC objective. No changes to original contracts or frozen engine."
+}
