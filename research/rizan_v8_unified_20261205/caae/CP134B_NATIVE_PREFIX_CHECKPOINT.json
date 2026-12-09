@@ -1,0 +1,122 @@
+{
+  "checkpoint": "CP134B",
+  "status": "NATIVE_PREFIX_COMPLETED_RESEARCH_ONLY",
+  "date": "2026-12-09",
+  "mandate": "Immutable strategy entry/exit/momentum/parameters and original equity-dependent sizing. Reversible admission between existing native seed and growth groups only.",
+  "build": {
+    "workflow_run": 48220249033,
+    "workflow_commit": "1ee013ddcf7afddcc0a0b5c7b9f215d58e4f9e8d",
+    "artifact": 16245516128,
+    "dll_sha256": "1435a31afcd4fa0d54be6f310d57588f11fc38eef86c3cb3c0fc0dc6af0c8290",
+    "patch_commit": "b64ae1e03a2f9b246ab69f524296afa944ac5751",
+    "selector_commit": "4ea6cbef6861468ffb7705123b0565fd0529b399",
+    "artifact_sha256": "03913b4bea088f14fd359ca4c74f5ccf72374d5e94fa37c2eb71121bbb6312ae"
+  },
+  "input": {
+    "profile_original_sha256": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+    "profile_prefix_sha256": "fbce18f2045d47a5037163d65431835a28917359eae246f9857f57d77511c911",
+    "only_profile_field_changed": "EndYear=2019",
+    "source_feed_sha256": {
+      "xau": "3fda8011082e2691b6ebe1a8a4da5fff8e4bf0fc07baf57506b7894d95fc1808",
+      "eur": "3c74ac5ccaeeac64f44693bc6bd4406e9225a9ef61dbb5f80756530f050506ec",
+      "btc": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504"
+    },
+    "physical_prefix_rows": {
+      "xau": 2884162,
+      "eur": 3032098,
+      "btc": 525600
+    },
+    "shadow_sha256": {
+      "seed": "39ce09e3760a733e667d33a4a76739b4267a43d3dad2f0b83e91cea78547cbd2",
+      "growth": "3e61cb6cf132902fafd4419c59afce8e42233547064466a25fdfb9a6f2e58d08"
+    },
+    "shadow_source": "Archived CP130A seed, CP131A post-graduation growth equity marks, availability timestamp +1 minute."
+  },
+  "selector": {
+    "lookbacks_days": [
+      90,
+      365
+    ],
+    "freshness_days": 7,
+    "confirmations": 4,
+    "strict_prior": true,
+    "retains_incumbent_on_conflict": true,
+    "flat_idle_switch": true,
+    "reference_daily_decisions": 5396,
+    "reference_prefix_tests": 5,
+    "reference_future_shock_tests": 5,
+    "reference_switches": 5,
+    "native_daily_decisions": 2922,
+    "native_applied_switches": [
+      [
+        "2016-06-03T12:20:00Z",
+        "GROWTH",
+        24347.332499988093
+      ],
+      [
+        "2018-11-26T07:00:00Z",
+        "SEED",
+        47834.345368408154
+      ],
+      [
+        "2019-01-03T07:10:00Z",
+        "GROWTH",
+        41276.449368401045
+      ],
+      [
+        "2019-01-21T14:15:00Z",
+        "SEED",
+        42092.75274096692
+      ],
+      [
+        "2019-02-15T13:45:00Z",
+        "GROWTH",
+        34498.86714096548
+      ]
+    ],
+    "native_busy_blocks": 0,
+    "permanent_graduation": null
+  },
+  "result": {
+    "period": "2012-01-01 through 2019-12-31T21:59:00Z",
+    "cost": 1,
+    "leverage": 200,
+    "initial": 100,
+    "end_balance": 345786.45484130905,
+    "end_equity": 345786.45484130905,
+    "dd": 54.09481957454404,
+    "max_margin": 45.745948973147115,
+    "pf": 1.3411050386006553,
+    "baskets": 1404,
+    "orders": 2527,
+    "forced_terminal_closes": 0,
+    "open": 0,
+    "errors": 0,
+    "cashflows": 0,
+    "quarantined": false,
+    "exit_code": 0,
+    "annual": [
+      669.9109999999408,
+      2630.3714999995755,
+      14078.768499998409,
+      23859.159499992715,
+      30478.8060789347,
+      46486.868315777974,
+      41276.449368401045,
+      345786.45484130905
+    ],
+    "archived_cp131a_2019_end": 55872.671865619195,
+    "comparison_ratio": 6.188829767671913,
+    "receipt_gzip_sha256": "cff8730f56a283b57dd8a7acc323efdae980317c4be945e226bfc38b08699a23",
+    "log_sha256": "ce520cf8eda5bdc1ce24930d675f0017a9d60ca842a7ed4551f6fcd540d7c4c4"
+  },
+  "limitations": [
+    "Archived offline shadow marks from separate donor wallets, not concurrent shadow execution or prospective proof.",
+    "Two group-level admission policies, not complete individual strategy library.",
+    "Reference tests in Python, native switch dates match reference preferences but full native future perturbation audit pending.",
+    "Legacy internal donor year filters preserved under immutable mandate; no calendar rule in new selector.",
+    "M1 replay, not real ticks; historical broker session and macro vintage not certified; cost2, MC and full 2026 replay not run.",
+    "First run timed out before receipt; second completed. No promotion/live changes."
+  ],
+  "next": "Integrate exact strategy contracts and contemporaneous shadow outcomes; full 2012–2026 normal/stress with MC, physical prefix and walk-forward. Preserve original donors and frozen controls."
+}
