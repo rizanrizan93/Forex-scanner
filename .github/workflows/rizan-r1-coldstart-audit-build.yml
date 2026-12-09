@@ -1,0 +1,48 @@
+name: RIZAN R1 source-only cold-start audit build
+on:
+  push:
+    branches: ['audit/cp91-offline-runtime-20261207']
+    paths: ['.github/workflows/rizan-r1-coldstart-audit-build.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '347be170c9bebcd93830c05464fa5820654eca18'
+          persist-credentials: false
+          sparse-checkout: research/frozen_v1_10b_20261124
+      - uses: actions/checkout@v4
+        with:
+          ref: '26bf8396b6e703d650e703fca48d556252782f03'
+          path: reference
+          persist-credentials: false
+          sparse-checkout: research/r11_profitable_addon_alpha/native_original
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Rebuild pinned research source and test immutable default
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          donor=research/frozen_v1_10b_20261124
+          test "$(git hash-object "$donor/native_changes.patch")" = 3f015a0128ef8a290f9570ca79fac0016d6ae2b7
+          test "$(git hash-object "$donor/BtcResearchFilter.cs")" = 05c4186bbf5773453ec0b8cceba86561957b379a
+          cp -a reference/research/r11_profitable_addon_alpha/native_original/. "$work/"
+          patch --batch --forward -p1 -d "$work" < "$donor/native_changes.patch"
+          cp "$donor/BtcResearchFilter.cs" "$work/native_replay/"
+          dotnet build "$work/native_replay/NovemberReplay.csproj" -c Release -o "$RUNNER_TEMP/r1" --nologo
+          cd "$RUNNER_TEMP/r1"
+          dotnet NovemberReplay.dll --filter-selftest
+          sha256sum * > "$RUNNER_TEMP/R1_SHA256SUMS"
+          mv "$RUNNER_TEMP/R1_SHA256SUMS" SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r1-cold-start-source-build
+          path: ${{ runner.temp }}/r1
+          retention-days: 7
+          if-no-files-found: error
