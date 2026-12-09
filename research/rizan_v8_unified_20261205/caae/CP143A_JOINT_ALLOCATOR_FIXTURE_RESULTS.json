@@ -1,0 +1,107 @@
+{
+  "status": "FIXTURE_TESTS_PASS_NATIVE_PORT_PENDING",
+  "tests": [
+    {
+      "name": "cold_start_native_priority",
+      "pass": true
+    },
+    {
+      "name": "cross_asset_parallel",
+      "pass": true
+    },
+    {
+      "name": "native_intent_not_rewritten",
+      "pass": true
+    },
+    {
+      "name": "same_symbol_owner",
+      "pass": true
+    },
+    {
+      "name": "pending_reserves_margin_and_loss",
+      "pass": true
+    },
+    {
+      "name": "already_occupied_pending_owner",
+      "pass": true
+    },
+    {
+      "name": "two_new_same_symbol",
+      "pass": true
+    },
+    {
+      "name": "duplicate_intent_rejects_transaction",
+      "pass": true
+    },
+    {
+      "name": "old_revision",
+      "pass": true
+    },
+    {
+      "name": "future_snapshot",
+      "pass": true
+    },
+    {
+      "name": "stale_snapshot",
+      "pass": true
+    },
+    {
+      "name": "future_signal",
+      "pass": true
+    },
+    {
+      "name": "tampered_quantity",
+      "pass": true
+    },
+    {
+      "name": "tampered_momentum_hash",
+      "pass": true
+    },
+    {
+      "name": "tampered_contract_hash",
+      "pass": true
+    },
+    {
+      "name": "margin_ceiling",
+      "pass": true
+    },
+    {
+      "name": "stress_budget",
+      "pass": true
+    },
+    {
+      "name": "full_native_quantity_or_deny",
+      "pass": true
+    },
+    {
+      "name": "paired_risk_utility_changes_order",
+      "pass": true
+    },
+    {
+      "name": "future_evidence_excluded",
+      "pass": true
+    },
+    {
+      "name": "equal_time_outcome_excluded",
+      "pass": true
+    },
+    {
+      "name": "duplicate_outcome_not_counted",
+      "pass": true
+    },
+    {
+      "name": "missing_evidence_fallback",
+      "pass": true
+    },
+    {
+      "name": "deterministic_replay",
+      "pass": true
+    }
+  ],
+  "fixtureCount": 24,
+  "sourceCommit": "6845e315548d9b3ee3f27061e91ce27c96700545",
+  "limitations": [
+    "Proposal only: native adapter must authenticate receipt, confirm side/geometry and reserve atomically under broker revision before any orders. No actual fills or capital changes.",
+    "Risk budgets and margin requests are externally provided trusted adapter inputs; no broker capacity or prospective certification. No partial downsizing or release logic; outstanding reservations managed by native owner lifecycle. Paired evidence requires registered contract identity and independent matured observations; archived evidence is not independent shadow."
+  ]
+}
