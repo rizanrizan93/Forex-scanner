@@ -1,0 +1,54 @@
+{
+  "checkpoint": "CAAE_CP134C_MATCHED_EVIDENCE_AUDIT",
+  "status": "NATIVE_CSHARP_FIXTURE_VERIFIED_NOT_MARKET_REPLAY",
+  "upstream_terminal": "acf558b703f5a947e41eb6c374845cb9736b33a8",
+  "exact_selector_blob": "d04b098f17220de4b73610e478012e1138849747",
+  "fixture_commit": "2510e388cdeb6af7c8bd31fa609c1bcace4a00fe",
+  "verified_ci": {
+    "workflow_run": 48228486772,
+    "job": 148046057337,
+    "assertions": [
+      "matched-positive-control baseline=True matched=True",
+      "stale-long-anchor-for-both baseline=True matched=False",
+      "stale-short-anchor-for-both baseline=True matched=False",
+      "fresh-but-unequal-start-dates baseline=True matched=False",
+      "only-growth-refreshes baseline=True matched=False",
+      "repeated-shared-quote-not-confirmation baseline=False matched=False",
+      "future-observations-unchanged baseline=True matched=True",
+      "same-day-observation-not-yet-visible baseline=True matched=True",
+      "physical-prefix-before-fourth-confirmation baseline=False matched=False",
+      "CP134C_SELECTOR_CONTRACT_CASES=9"
+    ]
+  },
+  "native_coverage": {
+    "purpose": "Feasibility only: native CP118 cost variants, not alternative strategy returns and not CP134C donor observations.",
+    "source": "c85baff498333fc1a48e56cb45d4a962d2093b5b",
+    "input_sha256": [
+      "25773029d014e5766f44be1a3bd6f950416ac76fa387b07731fb85422a9155b1",
+      "caeeb8f99f1e189c3ebe51099467adf1072050b983e8b168f839458b6d8f3eaa"
+    ],
+    "arm1_unique_native_marks": 15608,
+    "arm2_unique_native_marks": 15563,
+    "exact_shared_native_timestamps": 15533,
+    "counts": {
+      "day_boundaries": 5431,
+      "after_one_year": 5066,
+      "both_all_anchors_fresh": 4878,
+      "both_fresh_same_window": 4796,
+      "same_window_new_joint_mark": 2338
+    }
+  },
+  "qualification": {
+    "same_inputs_cp134c_reference_usd": 2359877000,
+    "cp134c_reported_usd": 96037896.90657176,
+    "cp134c_reported_mc_p95_pct": 84.55313106695095,
+    "cp134c_costs_run": [
+      1
+    ],
+    "cp134c_cutoff": "2026-10-09T21:59:00Z",
+    "new_replay": false,
+    "causal_prospective": false,
+    "live_changes": false
+  },
+  "next": "Measure shared-mark availability on the actual immutable alternative contracts with concurrent as-of valuation; only then run paired 1x/2x integrated native replay, raw prefix regeneration and independent future perturbation. The fixture does not establish that clock defects explain the CP134C growth shortfall."
+}
