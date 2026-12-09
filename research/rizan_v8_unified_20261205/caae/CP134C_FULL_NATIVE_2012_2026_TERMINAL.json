@@ -1,0 +1,114 @@
+{
+  "checkpoint": "CAAE_CP134C_FULL_NATIVE_2012_2026_B1",
+  "date": "2026-12-09",
+  "status": "NATIVE_TERMINAL_REJECTED_FOR_GROWTH_AND_MC",
+  "parent": "6d5450988e27ac249422eeebcb47038962556bba",
+  "build": {
+    "commit": "e7433e6117deddcab318a72687736280796657d8",
+    "patch": "bdedbdc607f9a435c921af3a24d12d7669be198d",
+    "workflow_run": 48225276047,
+    "artifact": 16247376941,
+    "artifact_sha256": "431424cf7defa7ca7c636cf6682c65268584b5c328cbc50ee7dc4b1b2922e029",
+    "dll_sha256": "30eac891dff514fa0c9b1cbe97e4f97a8c43c633d1f95f7b65162355cd8df0bd"
+  },
+  "policy": "Same CP134B selector, exact CP131A profile, regenerated CP117 geometry tape, no permanent graduation. Only native settlement history cursor optimization; 128 prior log marks/switches exact. No strategy parameters changed.",
+  "result": {
+    "initial": 100,
+    "leverage": 200,
+    "cost": 1,
+    "cutoff": "2026-10-09T21:59:00Z",
+    "ending": 96037896.90657176,
+    "peak_equity": 194486856.91509396,
+    "dd": 54.09481957454404,
+    "mc_p95": 84.55313106695095,
+    "mc_paths": 16000,
+    "mc_by_block": [
+      84.55313106695095,
+      83.92556046239177,
+      82.5417456434416,
+      80.32955233827359
+    ],
+    "margin": 45.745948973147115,
+    "pf": 1.1527876415018137,
+    "baskets": 1951,
+    "orders": 55331,
+    "max_positions": 839,
+    "open": 0,
+    "errors": 0,
+    "forced_closes": 0,
+    "external_cashflows": 0,
+    "exit": 0,
+    "ledger_residual": 0.00005398690700531006,
+    "annual": [
+      669.9109999999408,
+      2630.3714999995755,
+      14078.768499998409,
+      23859.159499992715,
+      30478.8060789347,
+      46486.868315777974,
+      41276.449368401045,
+      345786.45484130905,
+      1718591.9853333076,
+      8217370.4783475315,
+      16806456.231446702,
+      46052058.87318462,
+      48559250.80511413,
+      88584327.63937362,
+      96037896.90657176
+    ]
+  },
+  "validation": {
+    "prefix_2019_orders_exact": 2527,
+    "prefix_2019_equity_rows_exact": 5682,
+    "prefix_2019_annual_exact": true,
+    "prefix_monthly_logs_exact": 96,
+    "switches_exact": 5,
+    "all_partial_old_logs_exact": 128,
+    "old_run_exit": 143,
+    "old_last_mark": "2022-03-01",
+    "old_last_balance": 12512585.955636999,
+    "native_daily_decisions": 5396,
+    "native_applied_switches": 5,
+    "last_switch": "2019-02-15T13:45:00Z"
+  },
+  "pnl_by_side": {
+    "XAUUSD SELL": -20396233.675423127,
+    "XAUUSD BUY": 59064092.12109403,
+    "EURUSD BUY": 29647.935605226518,
+    "EURUSD SELL": 114988.44565785457,
+    "BTCUSD BUY": 36537137.51469376,
+    "BTCUSD SELL": 20688164.564999413
+  },
+  "hashes": {
+    "receipt": "d9e679a31066601ba146783875c5507c66fe12b2bc84d32f4f8b623d11260a71",
+    "profile": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+    "native_log": "4c266b6dcd7bab17b3ce69c6d250aefb64364987ca9d043b04acf9539b606cb7",
+    "runner": "ce0a0030249aad0b07bbfc3821c291c5be01b5efb481113f9f7e56062e2a802b",
+    "inputs": {
+      "eur": "3c74ac5ccaeeac64f44693bc6bd4406e9225a9ef61dbb5f80756530f050506ec",
+      "xau": "3fda8011082e2691b6ebe1a8a4da5fff8e4bf0fc07baf57506b7894d95fc1808",
+      "btc": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504"
+    },
+    "seed": {
+      "eur": "339b627306ea23e4731407b9c19f3d190d8694e94b119c43c892e4bc7e9d799b",
+      "xau": "bbc38bfb69b1e7d22fd90a5f91ff5f6a1f7c74684b5a0eef349c1848af07fce6"
+    },
+    "shadow": {
+      "growth": "3e61cb6cf132902fafd4419c59afce8e42233547064466a25fdfb9a6f2e58d08",
+      "seed": "39ce09e3760a733e667d33a4a76739b4267a43d3dad2f0b83e91cea78547cbd2"
+    }
+  },
+  "archive": {
+    "name": "RIZAN_CAAE_CP134C_FULL_NATIVE_2012_2026.zip",
+    "bytes": 8309467,
+    "entries": 26,
+    "sha256": "7ebfba36b2a77ce539733c7621261adac30e67cd6b93ffe0d112b9d6b4e6eb2e"
+  },
+  "decision": "Reject for promotion. CP131A same-feed reference $2.359877B, CP134C only 4.0696% of terminal. Five-year target fails. Investigate native realized order attribution and matched individual-contract shadow allocation, not change entry/exit/momentum or select losers retrospectively.",
+  "limitations": [
+    "Offline archived shadow evidence from different wallets, two groups only; no new independently prospective validation.",
+    "M1 modeled October feed, original internal calendar filters, broker capacity and controller-in-loop MC unverified.",
+    "No native B2 run this turn. No complete native immutable registry; CP134C prefix parity is not independent prospective proof."
+  ],
+  "production_changes": false
+}
