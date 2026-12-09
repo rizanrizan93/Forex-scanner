@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 'ba22f758d40029a731b1965684d4141a0c33579e'
+          ref: 'b64ae1e03a2f9b246ab69f524296afa944ac5751'
           path: caae-source
           persist-credentials: false
       - uses: actions/setup-dotnet@v4
