@@ -1,0 +1,31 @@
+{
+  "checkpoint": "CP140A",
+  "status": "ARCHIVED_NATIVE_OUTCOME_SELECTOR_NO_SWITCH",
+  "parent": "069a308d20317f7e0d07b5aac4bb435c482b5326",
+  "result": {
+    "original": {
+      "linked_baskets": 237,
+      "linked_orders": 14862,
+      "sell_baskets": 95
+    },
+    "R3": {
+      "linked_baskets": 180,
+      "linked_orders": 9948,
+      "sell_baskets": 28
+    },
+    "daily_decisions": 3653,
+    "switches": 0,
+    "r3_days": 0,
+    "prefix_and_future_tests": 5,
+    "all_pass": true
+  },
+  "hashes": {
+    "original": "0155b7132c8868a8dc12840f41ea286c4baae1c3d43be659d77c490cbf691b88",
+    "r3": "f04e00ab936997bb2857a2d9f619b9881ce5ae7600a8e77113698a91af70e010"
+  },
+  "decision": "No new selector behavior under preregistered paired log-growth rule, no redundant native replay. Need more informative independent shadow observations and explicit downside-aware utility. No claim of new financial result.",
+  "limitations": [
+    "Archived different wallet paths, not concurrent shadow; B1 only, retrospective. Prefix and future perturbation on selector only."
+  ],
+  "production_changes": false
+}
