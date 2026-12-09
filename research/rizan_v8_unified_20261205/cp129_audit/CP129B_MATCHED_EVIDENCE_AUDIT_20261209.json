@@ -1,0 +1,82 @@
+{
+  "status": "OFFLINE_COMPARATOR_DEFECT_REPRODUCED_AND_SHADOW_FIX_VERIFIED",
+  "pinned_upstream": "6968fea0568e85c5fec7cfe8ddab63a917992687",
+  "scope": "Synthetic selector-level tests only. No native C# integration or new terminal financial result.",
+  "mechanism": "Upstream compares each candidate against its own observation dates when no incumbent is eligible, or on a different pairwise intersection against an eligible incumbent. Also does not enforce the stated equal durations. The challenger ranks only on equal-duration windows shared by the full evidence cohort; when there is no support, it skips the ranking, keeping existing retain/fallback behavior.",
+  "baseline_upstream_tests": 18,
+  "challenger_upstream_tests": 18,
+  "fixture_cases": [
+    {
+      "name": "no incumbent, disjoint evidence",
+      "baseline": {
+        "selected": "fast-buy",
+        "reason": "AFFORDABLE_EVIDENCED_ALTERNATIVE"
+      },
+      "challenger": {
+        "selected": null,
+        "reason": "NO_FEASIBLE_EVIDENCED_INTENT"
+      }
+    },
+    {
+      "name": "unaffordable incumbent, disjoint evidence",
+      "baseline": {
+        "selected": "fast-buy",
+        "reason": "AFFORDABLE_EVIDENCED_ALTERNATIVE"
+      },
+      "challenger": {
+        "selected": null,
+        "reason": "NO_FEASIBLE_EVIDENCED_INTENT"
+      }
+    },
+    {
+      "name": "eligible incumbent, challengers matched against different periods",
+      "baseline": {
+        "selected": "fast-buy",
+        "reason": "PERSISTENT_UPGRADE"
+      },
+      "challenger": {
+        "selected": "incumbent",
+        "reason": "RETAIN_PRODUCTIVE_INCUMBENT"
+      }
+    },
+    {
+      "name": "same start/end pairs but unequal durations between periods",
+      "baseline": {
+        "selected": "fast-buy",
+        "reason": "PERSISTENT_UPGRADE"
+      },
+      "challenger": {
+        "selected": "incumbent",
+        "reason": "RETAIN_PRODUCTIVE_INCUMBENT"
+      }
+    },
+    {
+      "name": "same evidence intervals rank valid positive alternative",
+      "baseline": {
+        "selected": "fast-buy",
+        "reason": "AFFORDABLE_EVIDENCED_ALTERNATIVE"
+      },
+      "challenger": {
+        "selected": "fast-buy",
+        "reason": "AFFORDABLE_EVIDENCED_ALTERNATIVE"
+      }
+    },
+    {
+      "name": "single feasible alternative with same-size windows remains eligible",
+      "baseline": {
+        "selected": "fast-buy",
+        "reason": "AFFORDABLE_EVIDENCED_ALTERNATIVE"
+      },
+      "challenger": {
+        "selected": "fast-buy",
+        "reason": "AFFORDABLE_EVIDENCED_ALTERNATIVE"
+      }
+    }
+  ],
+  "limitations": [
+    "A stale or missing native observation remains untested. An idle native shadow wallet must be marked on the same intervals for every contract; missing is not zero, and all-candidate matching otherwise risks rejecting many valid comparisons.",
+    "The positive alternatives are synthetic and results do not establish actual regret, return, prospective validity or broker feasibility.",
+    "No production, main, frozen, VPS or LIVE changes."
+  ],
+  "reproduce": "Run node fixture.mjs in this directory."
+}
