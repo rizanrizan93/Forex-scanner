@@ -1,0 +1,28 @@
+{
+  "checkpoint": "CP142A_PORTFOLIO_MARGIN_CAPACITY_SCREEN",
+  "status": "PREREGISTERED_BEFORE_NATIVE_RUN",
+  "parent": "4fd6402f0c383414eada12377f7bb63609e80233",
+  "frozen": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+  "objective": "Find whether shared-wallet admission headroom (not individual strategy sizing formula or signal filtering) improves both geometric capital growth and tail risk. More unused headroom may permit valid competing BTC/EUR baskets; more entry capacity may reduce truncation. Effects not assumed.",
+  "arms": [
+    {
+      "id": "M35",
+      "entry_margin": 0.35
+    },
+    {
+      "id": "M45",
+      "entry_margin": 0.45
+    }
+  ],
+  "control": {
+    "entry_margin": 0.4,
+    "period": "2012 through 2021",
+    "balance": 15767281.69154597,
+    "dd": 54.50870718811779,
+    "mc": 74.44362688006947,
+    "kind": "archived CP136A B1 prefix"
+  },
+  "scope": "Same corrected physical prefix, original CP117 profile and seed, CP136A runtime and market selector, all original signals and modules on. Only RESEARCH_ENTRY_MARGIN differs. Native broker risk checks, existing fills/exits and strategy sizing formulas retained. No artificial position cap. Compare actual observed margin <=50%, growth and MC jointly. No promotion without same-feed full B1/B2 and future/prefix validations.",
+  "limitations": "Fixed portfolio admission capacity sensitivity diagnostic, not adaptive allocator or independent prospective. Sampled equity MC. M35 and M45 are ex-ante research alternatives, not changes to frozen strategies.",
+  "production_changes": false
+}
