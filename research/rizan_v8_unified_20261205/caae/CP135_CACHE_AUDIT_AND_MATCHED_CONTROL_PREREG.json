@@ -1,0 +1,31 @@
+{
+  "checkpoint": "CP135_CACHE_AUDIT",
+  "status": "CONFIRMED_STALE_PREFIX_CACHE_SUPERSEDES_CP134C_FULL_EVALUATION",
+  "date": "2026-12-09",
+  "parent": "acf558b703f5a947e41eb6c374845cb9736b33a8",
+  "cause": "TapeCache.LoadOrBuild used ../fresh_xau_tape.json and ../fresh_eur_tape.json without input identity. 2019 physical prefix populated shared cache; full replay reused truncated base tapes. Additional research XAU and BTC signals still generated, making replay appear full. EUR growth 2020-2026 zero, CP131A 241.",
+  "xau": {
+    "stale_count": 1113,
+    "fresh_count": 2453,
+    "stale_last": "2019-12-31T15:45:00Z",
+    "fresh_last": "2026-10-09T14:10:00Z",
+    "prefix_signals_exact": true,
+    "prefix_confirmations_exact": true,
+    "stale_sha256": "4c4a3988d62f36dd59f0aa97c23dd2d086349755310c100186ac67f7e4341d81",
+    "fresh_sha256": "3262a0928771f20d413312efe42a08291cddc4f22245190ed82955ef19d3d7a8"
+  },
+  "eur": {
+    "stale_count": 215,
+    "fresh_count": 510,
+    "stale_last": "2019-12-26T13:15:00Z",
+    "fresh_last": "2026-10-06T09:00:00Z",
+    "prefix_signals_exact": true,
+    "prefix_confirmations_exact": true,
+    "stale_sha256": "6eeff3de5a6436b68f228c304beead4a2fac0a8c573527ab10510afc07d9f8a0",
+    "fresh_sha256": "dbf3fcd73a4c219f549390cfd9b3ce842df9a9c38487532010507d70ea9cfc18"
+  },
+  "disposition": "CP134C $96.038M and MC are actual stale-cache execution only, not a valid full-signal performance comparison. Prefix parity remains useful but not evidence of complete 2026 inputs. Do not infer bad EUR or need to retune momentum. Use isolated full-input caches and explicitly verified identities. Future native build should key cache by full source input hash, generator/assembly hash and generator configuration.",
+  "matched_control": "CP135B: same runtime, exact profile, full raw XAU/EUR tapes, feed, seed, archived selector, cost 1, RESEARCH_NATIVE_BEAR=off. CP135A uses drawdown R3 on growth XAU SELL only. Compare A and B rather than stale CP134C.",
+  "strategy_changes": false,
+  "production_changes": false
+}
