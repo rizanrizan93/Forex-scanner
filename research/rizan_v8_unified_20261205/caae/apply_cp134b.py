@@ -27,7 +27,7 @@ edit('SeedController.cs','c=SeedSettings.Current;if(c==null)return;','''c=SeedSe
 edit('SeedController.cs','Observe();if(Active||graduated!=null)return;','Observe();if(Active||graduated!=null||(caae!=null&&GrowthEnabled))return;')
 edit('SeedController.cs','if(host.Account.Balance>=Goal&&host.Account.Equity>=Goal){','if(caae==null&&host.Account.Balance>=Goal&&host.Account.Equity>=Goal){')
 edit('SeedController.cs','SeedMaxEquityDDPct=dd*100,SignalTimes=tape.Count','SeedMaxEquityDDPct=dd*100,SignalTimes=tape.Count,CaaeSelection=caae?.Audit(),CaaeApplied=caaeApplied,CaaeBusyBlocks=caaeBlocked')
-edit('Replay.cs','host.Mark();host.Btc?.Manage(phaseTime);RecordBtc();','''host.Mark();host.Btc?.Manage(phaseTime);RecordBtc();
+edit('Replay.cs','host.Btc?.Manage(phaseTime);RecordBtc();','''host.Btc?.Manage(phaseTime);RecordBtc();
    if(Environment.GetEnvironmentVariable("RESEARCH_CAAE_SHADOW") is {Length:>0})
     seed.SelectCaae(at,host.Positions.Count==0&&legs.All(l=>!l.Active&&l.Basket==null&&l.Acks.Count==0)&&!addon.Active&&host.Btc?.ResearchBatchQueued!=true&&host.Btc?.ResearchExitPending!=true&&host.Btc?.ResearchFaulted!=true&&host.PortfolioReady&&host.NoForeignExposure());''')
 print("CAAE_CP134B_ADMISSION_ONLY_PATCH_APPLIED")
