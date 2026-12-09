@@ -1,0 +1,138 @@
+{
+  "checkpoint": "CP138B_CP139A_NATIVE_PREFIX_TERMINAL",
+  "date": "2026-12-09",
+  "status": "BOTH_NATIVE_PREFIX_COMPLETE_NO_PROMOTION",
+  "parent": "942bfd254efe788c25c84a7c7a5e2bc192f5ed56",
+  "frozen": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+  "period": "2012-01-01 to 2021-12-31T21:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "inputs": {
+    "full_xau": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+    "full_eur": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+    "full_btc": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504",
+    "physical_prefix_rows": [
+      3591839,
+      3773815,
+      1578240
+    ],
+    "prefix_xau": "e27a99f8a89b0c89053c345f5c2d21e351248e4f00a9eb394524137769d8ada5",
+    "prefix_eur": "d04c014d0f8c4f3fa7b786e8bb177c8b561440b9c60bb7119c60ffff869a8941",
+    "prefix_btc": "a3d29f0be0aaf6fe361d521d9e3efdbed5931abd580b724962ec05bdc884900b",
+    "runtime": "4988e253776a4bd9b93e18b0c3b84e8aa021b5235f169ee645b8e46799e39c23",
+    "profile": "f04ca886cb79128865b0c516ae798b717f6c615048d93c2a1cb620173c39bbd6",
+    "cache_isolated": true,
+    "regenerated_base_tapes_equal_between_arms": true
+  },
+  "control": {
+    "classification": "Frozen CP136A B1 archived chronological prefix, not fresh physical B1 replay",
+    "ending": 15767281.69154597,
+    "year5": 479055.3974999354,
+    "actual_full_native_dd_in_prefix": 54.50870718811779,
+    "sampled_dd": 52.84138705149311,
+    "mc_p95": 74.44362688006947,
+    "mc_by_block": [
+      74.44362688006947,
+      74.01568801651727,
+      72.0850583170143,
+      68.67392421342545
+    ],
+    "orders": 24239,
+    "baskets": 2311,
+    "receipt": "e8bdc9aaa3cd74a7268081e83eb074c5b2e28d557129ca35720b668c00992a93"
+  },
+  "CP138B": {
+    "cost": 2,
+    "bear": "off",
+    "ending": 3987521.5041430257,
+    "year5": 264065.8735001413,
+    "dd": 58.58470725201988,
+    "mc_p95": 80.37678876527772,
+    "mc_by_block": [
+      80.37678876527772,
+      78.88171821314333,
+      76.97997962231058,
+      74.56277631048812
+    ],
+    "margin": 42.44047760439551,
+    "pf": 1.1773984339346095,
+    "baskets": 2306,
+    "orders": 8852,
+    "errors": 0,
+    "open": 0,
+    "forced_closes": 0,
+    "cashflows": 0,
+    "exit": 0,
+    "ledger_residual": -1.0849907994270325e-7,
+    "receipt": "dd05f5c9e2b917a9d6612b6c17c04b5cf3ef2642715eff5520a0b3926a619212",
+    "annual": [
+      924.395500000139,
+      5564.155000001737,
+      29554.22350000614,
+      130140.18350004838,
+      264065.8735001413,
+      269460.12850020407,
+      268154.4195002966,
+      324705.97988425696,
+      2130478.665011544,
+      3987521.5041430257
+    ]
+  },
+  "CP139A": {
+    "cost": 1,
+    "bear": "drawdown",
+    "ending": 13064546.282711344,
+    "year5": 479055.3974999354,
+    "dd": 42.923228766388114,
+    "mc_p95": 67.25983505402014,
+    "mc_by_block": [
+      67.18419016901747,
+      67.25983505402014,
+      65.13433838501525,
+      63.03257547979839
+    ],
+    "margin": 45.58387488066494,
+    "pf": 1.238044633038335,
+    "baskets": 2254,
+    "orders": 19372,
+    "errors": 0,
+    "open": 0,
+    "forced_closes": 0,
+    "cashflows": 0,
+    "exit": 0,
+    "ledger_residual": -3.03611159324646e-7,
+    "receipt": "57119cf1a2a6583ed595b3dbd30ffeabd754c89bd0ab0aa91da37ec231cfacff",
+    "annual": [
+      910.3819999999616,
+      7686.760499999125,
+      60308.90899999567,
+      260169.4144999694,
+      479055.3974999354,
+      541787.5874998986,
+      606029.4374998495,
+      1624247.6075247847,
+      7558536.868152631,
+      13064546.282711344
+    ],
+    "pnl_XAU_growth_BUY": -1138516.0424352235,
+    "pnl_XAU_growth_SELL": 3384806.2693137545,
+    "retention_vs_B1": 0.8285858360554459,
+    "mc_reduction_percentage_points": 7.18379182604933,
+    "decision": "Keep alternate SELL contract in library for future causal selector, no promotion: growth sacrificed, MC still >60%. Original seed exact annual until 2018."
+  },
+  "evidence": {
+    "file": "RIZAN_CP138B_CP139A_NATIVE_PREFIX_EVIDENCE.zip",
+    "sha256": "ef0473fd9e6108b98fd8d0c51073a2c602f62e56a9c6be5f22c16156d11e1154",
+    "bytes": 5712685,
+    "entries": 40,
+    "audit_sha256": "b1299118a71a2d040138467d43f1c73c91baa73748514532d599dbb12c267b54"
+  },
+  "decision": "No simultaneous growth and MC improvement. Frozen CP136A unchanged. Next isolate native alternative contract shadow competition and capital rotation; no blanket risk cut. Complete full paired 2026 before promotion.",
+  "limitations": [
+    "Only physical prefix through 2021, not full 2026 B2 or CP139A. B1 control archived prefix, not matched fresh physical B1; no full prefix parity proof for altered growth.",
+    "Sampled equity MC with 16000 paths per arm, no controller-in-loop.",
+    "Cost 2 modeled friction, spread multiplier stays 1. No broker capacity or prospective certification.",
+    "Historical strategy choices; no future calendar routing introduced."
+  ],
+  "production_changes": false
+}
