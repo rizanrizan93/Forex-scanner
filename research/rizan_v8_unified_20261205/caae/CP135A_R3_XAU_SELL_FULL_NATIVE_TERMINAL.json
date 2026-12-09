@@ -1,0 +1,159 @@
+{
+  "checkpoint": "CAAE_CP135A_R3_XAU_SELL_FULL_NATIVE_B1",
+  "date": "2026-12-09",
+  "status": "TERMINAL_930_972_564_USD_ALL_SIX_GROWTH_DIRECTIONS_POSITIVE_NOT_PROMOTED",
+  "parent": "65f5102d95a8c48084ff3ecef4e4c4212fa13c8c",
+  "build": {
+    "source_patch": "36080b3586dd21a2f311e26a06ab5279ffbcab5e",
+    "workflow_commit": "ecdb69827fd49bb9170920c6b160a4063e7670c1",
+    "workflow_run": 48230646100,
+    "artifact": 16249608015,
+    "artifact_digest": "9a3229d5ab403adcd5b7e773edd3205c7c83a8a4150cfdf226a8cac1021ea6bd",
+    "dll_sha256": "fbec3961a24abdd6d2c228056b09fe9d1a928073984557f83e8ba2848d444b6b",
+    "bear_source": "e84da87549ddec0c4df5565d18823cd8519780fa",
+    "bear_selftest_pass": true
+  },
+  "method": "Same CP134C native CAAE selector, profile, equity sizing, seed tape and shadow marks; fix stale XAU/EUR base caches, select frozen R3 drawdown XAU growth SELL variant only. Original XAU BUY, EUR/BTC signals, entry/exit/momentum/execution unchanged. Seed contracts untouched. One shared wallet.",
+  "cache": {
+    "stale_xau": 1113,
+    "full_xau": 2453,
+    "stale_eur": 215,
+    "full_eur": 510,
+    "full_xau_after_attachments": 3607,
+    "full_prefix_signals_exact": true,
+    "full_prefix_confirmations_exact": true,
+    "gate_original_sell": 1379,
+    "gate_selected_sell": 424,
+    "buy_retained": 2228
+  },
+  "result": {
+    "initial": 100,
+    "leverage": 200,
+    "cost": 1,
+    "cutoff": "2026-10-09T21:59:00Z",
+    "ending": 930972564.8721066,
+    "peak_equity": 973437102.3229334,
+    "dd_pct": 51.58990472968227,
+    "mc_p95_max_pct": 76.858121163939,
+    "mc_by_block": {
+      "12": 76.858121163939,
+      "24": 76.81182325619193,
+      "48": 74.0538831066463,
+      "96": 74.23780794263308
+    },
+    "mc_paths": 16000,
+    "margin_pct": 46.09337945753365,
+    "pf": 1.746807930392852,
+    "baskets": 2185,
+    "orders": 196342,
+    "peak_positions": 1864,
+    "max_symbols": 3,
+    "overlap_xau_eur_minutes": 2452,
+    "errors": 0,
+    "open": 0,
+    "forced_terminal_closes": 0,
+    "external_cashflows": 0,
+    "exit": 0,
+    "ledger_residual": -0.00040924549102783203,
+    "annual": [
+      669.9109999999408,
+      2630.3714999995755,
+      14078.768499998409,
+      23859.159499992715,
+      29248.672578934296,
+      34042.29934209295,
+      31145.829763138718,
+      264292.9091149733,
+      3991324.941784583,
+      10919847.361159943,
+      15724203.693735238,
+      94857261.43721841,
+      314196642.1793035,
+      522472675.2765018,
+      930972564.8721066
+    ]
+  },
+  "contracts": {
+    "XAU_BUY_GROWTH": {
+      "net": 432332759.65518725,
+      "baskets": 479,
+      "pf": 1.5779381070178853
+    },
+    "XAU_SELL_R3_GROWTH": {
+      "net": 302707429.55333394,
+      "baskets": 83,
+      "pf": 3.5765404576952533
+    },
+    "EUR_BUY_GROWTH": {
+      "net": 18098573.276119724,
+      "baskets": 223,
+      "pf": 1.6862957846970277
+    },
+    "EUR_SELL_GROWTH": {
+      "net": 19097766.88678314,
+      "baskets": 94,
+      "pf": 2.172524240056353
+    },
+    "BTC_BUY_GROWTH": {
+      "net": 89725766.06127666,
+      "baskets": 151,
+      "pf": 1.295636720237657
+    },
+    "BTC_SELL_GROWTH": {
+      "net": 68995424.35389814,
+      "baskets": 32,
+      "pf": 2.9863006166762385
+    },
+    "XAU_SELL_SEED": {
+      "net": 10336.782600007211,
+      "baskets": 463
+    },
+    "EUR_BUY_SEED": {
+      "net": 11498.157999985942,
+      "baskets": 386
+    },
+    "EUR_SELL_SEED": {
+      "net": -7089.855500011494,
+      "baskets": 274
+    }
+  },
+  "eur_growth_2020_2026_baskets": 243,
+  "hashes": {
+    "profile": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+    "raw_receipt": "a6352d591ef4199f342e1bf012687a17188a476dab38ade43115dc26d33b7150",
+    "log": "cdb469ea52dc38f3d6ce3840dbb64a652aa43edbffcdab30fdd6a9838463c85c",
+    "runner": "ee10240598185e22b15768c5dec0a8d1677d18a8fcada6540d10eee02f7ef106",
+    "tapes": {
+      "eur": "dbf3fcd73a4c219f549390cfd9b3ce842df9a9c38487532010507d70ea9cfc18",
+      "xau": "3262a0928771f20d413312efe42a08291cddc4f22245190ed82955ef19d3d7a8"
+    },
+    "inputs": {
+      "eur": "3c74ac5ccaeeac64f44693bc6bd4406e9225a9ef61dbb5f80756530f050506ec",
+      "btc": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504",
+      "xau": "3fda8011082e2691b6ebe1a8a4da5fff8e4bf0fc07baf57506b7894d95fc1808"
+    },
+    "seed": {
+      "eur": "339b627306ea23e4731407b9c19f3d190d8694e94b119c43c892e4bc7e9d799b",
+      "xau": "bbc38bfb69b1e7d22fd90a5f91ff5f6a1f7c74684b5a0eef349c1848af07fce6"
+    },
+    "shadow": {
+      "growth": "3e61cb6cf132902fafd4419c59afce8e42233547064466a25fdfb9a6f2e58d08",
+      "seed": "39ce09e3760a733e667d33a4a76739b4267a43d3dad2f0b83e91cea78547cbd2"
+    }
+  },
+  "archive": {
+    "name": "RIZAN_CAAE_CP135A_BEAR_XAU_FULL_NATIVE_2026.zip",
+    "sha256": "9e66ca9e4bcb96582d0f6622db7cb0d626593b80d185b0045d088e71a4fb514d",
+    "bytes": 13030535,
+    "entries": 26,
+    "zip_test_pass": true
+  },
+  "disposition": "Retain R3 as positive SELL candidate. No promotion; CP131A $2.359877B higher. CP134C stale $96.038M is not matched full-signal control. CP135B control prepared (same runtime/profile/full tapes, bear off), not run; B2 not run. No independent causal proof of incremental R3 effect, no prospective proof, MC >60%.",
+  "limitations": [
+    "Offline group-level shadow selector, no concurrent independent contract shadows, historical chosen catalogue.",
+    "October alternative M1 modeled data, no real broker capacity/stopout certification.",
+    "No new full native future-perturbation/prefix financial test; only restored tape prefix exact and R3 selftests.",
+    "All processes terminal; no main/frozen/VPS/LIVE changes."
+  ],
+  "production_changes": false
+}
