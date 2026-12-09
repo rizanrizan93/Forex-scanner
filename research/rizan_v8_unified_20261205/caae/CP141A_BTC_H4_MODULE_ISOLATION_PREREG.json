@@ -1,0 +1,30 @@
+{
+  "checkpoint": "CP141A_BTC_H4_MODULE_ISOLATION",
+  "status": "PREREGISTERED_BEFORE_NATIVE_RUN",
+  "parent": "f1fc0f68f0792b88c88925de4acb12a6a7bd7c77",
+  "frozen": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+  "hypothesis": "Check incremental effect of existing optional BTC_H4_BULL_COMPRESS32 module; do not infer exclusion benefit from nominal PnL (normalized geometric contribution positive).",
+  "change": "RESEARCH_BTC_H4_COMPRESS32=0 only; original contracts of all other modules unchanged; no direction flip, no change to risk or sizing formulas. Cold-start fixed research comparison, not a new adaptive policy.",
+  "period": "Physical 2012–2021 prefix, one $100 shared wallet; full 2026 only if prefix evidence merits extension",
+  "arms": [
+    1,
+    2
+  ],
+  "reference": {
+    "B1": {
+      "end": 15767281.69154597,
+      "dd": 54.50870718811779,
+      "mc": 74.44362688006947,
+      "source": "archived full prefix"
+    },
+    "B2": {
+      "end": 3987521.5041430257,
+      "dd": 58.58470725201988,
+      "mc": 80.37678876527772,
+      "source": "CP138B physical prefix"
+    }
+  },
+  "selection": "Keep frozen baseline unless higher growth and lower MC jointly demonstrated; compare same horizon, exact data and profile, isolated caches. Do not tune on observed results.",
+  "limitations": "Historical chosen module; retrospective ablation, not prospective or concurrent strategy selection. Sampled-equity MC. B1 archived prefix not fresh independent physical control.",
+  "production_changes": false
+}
