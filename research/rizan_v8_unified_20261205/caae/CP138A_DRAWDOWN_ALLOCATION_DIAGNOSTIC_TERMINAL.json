@@ -1,0 +1,91 @@
+{
+  "checkpoint": "CP138A",
+  "date": "2026-12-09",
+  "status": "DIAGNOSTIC_COMPLETE_NO_NATIVE_PROMOTION",
+  "parent": "4cbc446a292b28395dcb39c56fa5d4a482f5c818",
+  "frozen": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+  "source_receipt": "e8bdc9aaa3cd74a7268081e83eb074c5b2e28d557129ca35720b668c00992a93",
+  "drawdown": {
+    "peak": "2020-06-02T14:19:20Z",
+    "trough": "2020-09-18T16:22:40Z",
+    "recovered": "2020-10-09T18:12:13Z",
+    "native_pct": 54.50870718811779,
+    "recovery_days": 129.16172453703703,
+    "XAU_settled_baskets": 40,
+    "XAU_pnl_approx": -3288223
+  },
+  "equity_diagnostic": {
+    "method": "Original sampled equity block bootstrap, 4000 paths per block 12/24/48/96; segments are post-hoc diagnostic, not calendar routing or directly comparable equal-horizon risk forecasts",
+    "full": {
+      "marks": 17326,
+      "p95": 71.81597135291132
+    },
+    "before_first_switch": {
+      "marks": 6713,
+      "p95": 51.61350948624271
+    },
+    "after_first_switch": {
+      "marks": 10613,
+      "p95": 77.84605404111778
+    },
+    "year2020_2021": {
+      "marks": 3275,
+      "p95": 85.92717250908873
+    },
+    "year2022_2026": {
+      "marks": 6684,
+      "p95": 50.702105806995114
+    },
+    "daily_end_all": {
+      "marks": 2830,
+      "p95": 66.85779442554703
+    }
+  },
+  "settlement_proxy": {
+    "n": 3001,
+    "method": "Fixed observed baskets, PnL normalized by strictly prior recorded cash; allocation fixed at entry, previous outcomes only if exit<entry; 16k paths each arm, matched draws, seed untouched. No actual broker or floating equity simulation.",
+    "control": {
+      "relative_growth": 1,
+      "dd": 50.933905061116434,
+      "mc": 65.603745877602
+    },
+    "xau_half": {
+      "relative_growth": 0.6975384501985552,
+      "dd": 44.85341018058134,
+      "mc": 64.13384579365615,
+      "reduced": 76
+    },
+    "all_half": {
+      "relative_growth": 0.6468398404859566,
+      "dd": 44.85341018058134,
+      "mc": 64.09762801207984,
+      "reduced": 123
+    },
+    "all_75": {
+      "relative_growth": 0.817386024904152,
+      "dd": 46.94291150878488,
+      "mc": 64.56531217059198,
+      "reduced": 123
+    },
+    "prefix_checks_per_arm": 5,
+    "all_pass": true
+  },
+  "btc_note": "BTC_H4_BULL_COMPRESS32 29 baskets net -28.796M, mean normalized return +0.725%; nominal loss alone insufficient for removal. Sample <32, not affected by diagnostic rule.",
+  "early_growth": {
+    "year2016": 479055.3974999354,
+    "year2017": 541787.5874998986,
+    "year2018": 606029.4374998495,
+    "baskets_2017_2018": 546,
+    "net_pnl": 126974.04
+  },
+  "sha256": {
+    "script": "73f4e740ccfa0b2fd6c575602868351cafb399dd70fed91cff1909abc5868387",
+    "settlement_diagnostic": "469c4440f5c8b8c5c612b2047c357f83a59e68b82bc7eebd87893b414f2746e5",
+    "equity_diagnostic": "0a96e307c8b8f940591677e914029891b6bd8c33bbdfcd3be9268d61210d191c"
+  },
+  "decision": "Reject all three simple lagging risk-reduction challengers as growth sacrifices in proxy. Do not change frozen baseline. Next: paired cost CP136A B2, regime-conditioned individual native shadow contracts and allocation with reallocation of freed margin to valid alternatives, rolling restart validation; controller-in-loop MC with liquidity and actual broker constraints. No parameter/side/entry/exit changes.",
+  "limitations": [
+    "No new native financial replay or stress B2 in this turn. Proxy only; segment MC different horizons and sampling weights. Cannot infer terminal dollars or actual MC improvement from proxy. Historical selection remains retrospective; no LIVE qualification."
+  ],
+  "production_changes": false
+}
