@@ -1,0 +1,15 @@
+{
+  "checkpoint": "CAAE_CP137A_IMMUTABLE_GEOMETRY_SELECTION_PREFIX_PREREG",
+  "status": "PREREGISTERED_BEFORE_NATIVE_FINANCIAL_TEST",
+  "date": "2026-12-09",
+  "parent": "c17d6832f9772de4bfba1011f78a283a0b39c2fb",
+  "objective": "Improve early five-year growth without modifying any strategy parameters. Only select one original contract (CP106 or CP117) at the same source signal. Prefix diagnostic, not separate phase or wallet deposit.",
+  "rules": {
+    "base": "CP117 selected signals, no extra signal opportunities",
+    "variants": "CP106 and CP117 original paired contracts for families 2,6,10,11,12,14,16; namespaced IDs only; retain original risk index and geometry, no interpolation.",
+    "selection": "CP117 cold-start prior. Use original CP103 shadow proxy paired-cost outcomes strictly matured before candidate signal, last32 min16 paired observations, new candidate must have positive normal mean log growth and higher normal and stress mean; require four distinct evidence updates; reversible. Only choose CP106 when its own original admission is present. No future result mask.",
+    "validation": "2014 physical selector prefix exact; new native 2012-2016 B1 with same CP136A market selector, matched corrected data and single $100 wallet; compare $479055 early control. If not improved, do not promote.",
+    "limitations": "Offline shadow proxy, not concurrent native wallets; historical donor library, no prospective proof. Full 2026 challenger not run until early improvement established."
+  },
+  "production_changes": false
+}
