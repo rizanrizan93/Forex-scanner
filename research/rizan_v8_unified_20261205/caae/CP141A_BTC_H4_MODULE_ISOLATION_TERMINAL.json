@@ -1,0 +1,71 @@
+{
+  "checkpoint": "CP141A_BTC_H4_MODULE_ISOLATION",
+  "status": "NATIVE_B1_PREFIX_TERMINAL_REJECTED",
+  "parent": "dd96690898affabea4c6979b7f5ed4ef42149d1a",
+  "initial": 100,
+  "period": "2012-2021-12-31T21:59:00Z",
+  "runtime": "4988e253776a4bd9b93e18b0c3b84e8aa021b5235f169ee645b8e46799e39c23",
+  "profile": "f04ca886cb79128865b0c516ae798b717f6c615048d93c2a1cb620173c39bbd6",
+  "only_changed_flag": "RESEARCH_BTC_H4_COMPRESS32=0",
+  "result": {
+    "ending": 14048259.871834312,
+    "early": 479055.3974999354,
+    "dd": 55.46135673106206,
+    "mc_p95": 73.74381988670552,
+    "margin": 45.66964838298155,
+    "pf": 1.1887869470606118,
+    "baskets": 2305,
+    "orders": 22723,
+    "exit": 0,
+    "errors": 0,
+    "open": 0,
+    "cashflows": 0,
+    "ledger_residual": -7.264316082000732e-8,
+    "annual": [
+      910.3819999999616,
+      7686.760499999125,
+      60308.90899999567,
+      260169.4144999694,
+      479055.3974999354,
+      541787.5874998986,
+      606029.4374998495,
+      1748920.871804472,
+      8279361.484261389,
+      14048259.871834312
+    ],
+    "early_annual_exact_through_2018": true
+  },
+  "reference": {
+    "ending": 15767281.69154597,
+    "dd": 54.50870718811779,
+    "mc": 74.44362688006947
+  },
+  "audit": {
+    "BTC_H4_BULL_COMPRESS32_B1": {
+      "full_pnl": -28796378.954492312,
+      "sum_log_normalized_basket": 0.194916858033417,
+      "prefix_pnl": 1155450.4829939299
+    },
+    "B2": {
+      "full_pnl": -33303547.693858452,
+      "sum_log_normalized_basket": 0.14038566624736448,
+      "prefix_pnl": 249232.1043498848
+    }
+  },
+  "hashes": {
+    "receipt": "3473c80f04092d6c7864b058820c52d6d0c7d07448819d6f7b1e98acb6fa08c1",
+    "log": "3578f41fc515427abb2eec38ba34c0f01dc4d436625d00a15755b05fda3f6821",
+    "audit": "3c16d1aae9c62d4447d4eb647ba5d1a5d70735977355e7d88d1e5fbe2c09ecc5",
+    "runner": "b9c201f08042eeba0022624c2b0b93a8f2bd84cbe7fa01852ee70f6259713cef"
+  },
+  "archive": {
+    "name": "RIZAN_CP141A_BTC_H4_ABLATION_NATIVE_PREFIX.zip",
+    "bytes": 2893843,
+    "sha256": "80b8c835c5971907886faf2ce9814a6db438bd04b2d795f58baed9665d93378d"
+  },
+  "decision": "Reject due reduced growth and worse floating DD. B2 and full 2026 not run because B1 failed dual objective; preserve BTC H4 in frozen baseline. No promotion. Use risk-state contingent strategy selection rather than deleting contract by nominal PnL.",
+  "limitations": [
+    "Archived B1 prefix comparator, not fresh physical B1 control. No prospective certification, sampled-equity MC, no complete new full replay."
+  ],
+  "production_changes": false
+}
