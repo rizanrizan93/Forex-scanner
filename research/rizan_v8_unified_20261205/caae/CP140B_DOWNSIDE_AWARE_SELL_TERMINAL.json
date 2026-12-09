@@ -1,0 +1,16 @@
+{
+  "checkpoint": "CP140B",
+  "status": "DOWNSIDE_AWARE_ARCHIVED_SELECTOR_NO_SWITCH",
+  "parent": "3898b8f0417275605551b837d50e3e3c0106725d",
+  "days": 3653,
+  "eligible_days": 310,
+  "original_win_days": 107,
+  "r3_win_days": 35,
+  "max_confirmation": 3,
+  "required": 4,
+  "switches": 0,
+  "prefix_future_checks": 5,
+  "all_pass": true,
+  "decision": "No retrospective reduction of persistence. Insufficient independent outcomes to reliably select the alternative. Move to isolated native shadow evidence (CP140C), not a repeated identical financial replay.",
+  "limits": "Archived different wallet paths; utility not direct Monte Carlo or actual risk improvement."
+}
