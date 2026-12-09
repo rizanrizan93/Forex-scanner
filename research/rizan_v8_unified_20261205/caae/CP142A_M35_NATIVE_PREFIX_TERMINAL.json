@@ -1,0 +1,55 @@
+{
+  "checkpoint": "CP142A_M35_NATIVE_PREFIX",
+  "status": "PREFIX_TERMINAL_MARGINAL_GROWTH_IMPROVEMENT_RISK_NOT_MATERIAL",
+  "parent": "1127babe2c9bcdbb65bd828a16cc810b6816e880",
+  "initial": 100,
+  "period": "2012 through 2021 physical prefix",
+  "cost": 1,
+  "entry_margin": 0.35,
+  "ending": 15993866.74344341,
+  "early": 479055.3974999354,
+  "dd": 54.51519003998661,
+  "margin": 39.23885365692648,
+  "mc": 74.36507481925861,
+  "mc_paths": 16000,
+  "pf": 1.1946232368377965,
+  "order_ledger_rows": 24430,
+  "residual": 6.966292858123779e-7,
+  "early_annual_exact": true,
+  "annual": [
+    910.3819999999616,
+    7686.760499999125,
+    60308.90899999567,
+    260169.4144999694,
+    479055.3974999354,
+    541787.5874998986,
+    606029.4374998495,
+    1750869.9239813988,
+    9192889.758572012,
+    15993866.74344341
+  ],
+  "control": {
+    "ending": 15767281.69154597,
+    "dd": 54.50870718811779,
+    "mc": 74.44362688006947
+  },
+  "mc_stability": {
+    "control": [
+      74.44362688006947,
+      74.3019970045243,
+      74.31546875850331,
+      74.31695745879516,
+      74.64817720310121
+    ],
+    "M35": [
+      74.36507481925861,
+      74.40124625538719,
+      74.33622919106078,
+      74.30324341750229,
+      74.5271027397885
+    ]
+  },
+  "decision": "No promotion. Small balance uplift 1.44%, margin headroom improved, MC difference comparable to resampling variation, floating DD slightly higher. M45 comparison next. Full stress and prospective qualification pending.",
+  "limitations": "Native prefix only, B1 archived control; no controller-in-loop. Additional MC seed replicates test numerical sampling stability, not true model uncertainty.",
+  "production_changes": false
+}
