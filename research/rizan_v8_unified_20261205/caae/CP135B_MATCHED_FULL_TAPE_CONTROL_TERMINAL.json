@@ -1,0 +1,101 @@
+{
+  "checkpoint": "CAAE_CP135B",
+  "status": "FULL_NATIVE_TERMINAL_2432569114_USD_ALL_SIX_GROWTH_DIRECTIONS_POSITIVE_MC_FAIL",
+  "date": "2026-12-09",
+  "parent": "65f5102d95a8c48084ff3ecef4e4c4212fa13c8c",
+  "method": "Matched CP135A runtime/profile/tapes/inputs/seed/shadow, RESEARCH_NATIVE_BEAR=off only. Original XAU SELL restored; one shared $100 wallet. No strategy retuning.",
+  "result": {
+    "initial": 100,
+    "cost": 1,
+    "leverage": 200,
+    "cutoff": "2026-10-09T21:59:00Z",
+    "ending": 2432569114.2529917,
+    "peak": 2573426000.020752,
+    "dd": 54.09481957454404,
+    "mc_p95": 78.56575290666034,
+    "mc_paths": 16000,
+    "margin": 45.745948973147115,
+    "pf": 2.0149474297037666,
+    "baskets": 2392,
+    "orders": 357862,
+    "max_positions": 1928,
+    "max_symbols": 3,
+    "max_gross_notional": 17181085453.18057,
+    "errors": 0,
+    "open": 0,
+    "external_cashflows": 0,
+    "forced_closes": 0,
+    "exit_code": 0,
+    "annual": [
+      669.9109999999408,
+      2630.3714999995755,
+      14078.768499998409,
+      23859.159499992715,
+      30478.8060789347,
+      46486.868315777974,
+      41276.449368401045,
+      345786.45484130905,
+      6129041.758656212,
+      16945572.56856551,
+      46881784.597562455,
+      193823783.04310086,
+      551080760.8120279,
+      1281954821.5622778,
+      2432569114.2529917
+    ]
+  },
+  "growth_contracts": {
+    "XAU_BUY": {
+      "pnl": 708351748.5123863,
+      "pf": 1.7896405452066872,
+      "baskets": 461
+    },
+    "XAU_SELL": {
+      "pnl": 1540605891.915855,
+      "pf": 2.8207466612733656,
+      "baskets": 308
+    },
+    "EUR_SELL": {
+      "pnl": 20458409.40799341,
+      "pf": 2.2397414047879893,
+      "baskets": 93
+    },
+    "EUR_BUY": {
+      "pnl": 17231239.05177606,
+      "pf": 1.5196893863674628,
+      "baskets": 224
+    },
+    "BTC_SELL": {
+      "pnl": 92982344.39958015,
+      "pf": 3.307845507266526,
+      "baskets": 32
+    },
+    "BTC_BUY": {
+      "pnl": 52929285.414445534,
+      "pf": 1.0939418522113333,
+      "baskets": 151
+    }
+  },
+  "seed_contracts": {
+    "XAU_SELL": 7554.128900007641,
+    "EUR_BUY": 11713.413999984878,
+    "EUR_SELL": -9171.99200001304
+  },
+  "hashes": {
+    "runtime": "fbec3961a24abdd6d2c228056b09fe9d1a928073984557f83e8ba2848d444b6b",
+    "profile": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+    "receipt": "2db37eba27ff1efc1c34d4c91c5327f14087e527db853a75da51813f02205e51",
+    "log": "330c923a10f5727d48adfac9c7a51b746d797c8622899bbc1d3411bc44ed96e5",
+    "runner": "a834285e1051edb44ad7a698b75d44f7dfd3af1be8b6b95a87aa92202e60c090"
+  },
+  "comparison": {
+    "CP135A": 930972564.8721066,
+    "ratio": 2.612934,
+    "decision": "Original XAU SELL contract outperforms fixed R3 restriction on matched October feed. R3 remains a separate candidate. Do not infer causal benefit for every regime from aggregate outcome."
+  },
+  "limitations": [
+    "Uncorrected October M1 feed; CP136 corrected UTC recovery supersedes input standard for next research.",
+    "Offline donor shadow, historical strategy catalogue, no independent prospective test; MC>60%, B2 not tested; real broker capacity not established."
+  ],
+  "production_changes": false
+}
