@@ -1,0 +1,17 @@
+{
+  "checkpoint": "CP141B_REVERSIBLE_DRAWDOWN_SELL_SELECTOR",
+  "status": "PREREGISTERED_BEFORE_BUILD_AND_REPLAY",
+  "parent": "96c246ab3200cc88200395be24f786dc896411c0",
+  "purpose": "Use original XAU SELL normally; select exact frozen R3 drawdown admission only when live portfolio drawdown is elevated. Preserve all BTC, EUR, XAU BUY, seed contracts and sizing. No forced exits, no permanent halt, no calendar routing.",
+  "policy": {
+    "enter_r3_dd": 0.35,
+    "return_original_dd": 0.25,
+    "threshold_provenance": "35% warning threshold from AdaptiveGrowthBrain retention; 25% warning from V4 portfolio admission guard. New hysteresis composition, not previously validated.",
+    "peak": "native equity peak tracked by Simulation Observe plus current marked equity, no future marks",
+    "regime": "frozen NativeBearAdmission drawdown completed D1 gate",
+    "scope": "new XAU growth SELL admission and original handoff eligibility; retain open strategy-owned baskets and native management. A denied new signal may not initiate original handoff.",
+    "comparison": "B1 2012-2021 physical prefix, $100 initial, same corrected feed and seed; reference frozen B1 archive prefix and CP139A alternative. No promote if lower growth or higher MC. No tuning on observed results.",
+    "limitations": "Risk state selector, not independent shadow competition. The R3 gate is a prior researched variant and may change opportunity paths. Historical development, not prospective. Full paired replay required for promotion."
+  },
+  "production_changes": false
+}
