@@ -1,0 +1,82 @@
+{
+  "checkpoint": "CP143A_OPPORTUNITY_AUDIT_AND_JOINT_ALLOCATOR",
+  "status": "AUDIT_COMPLETE_PROPOSAL_KERNEL_FIXTURES_PASS_NATIVE_INTEGRATION_PENDING",
+  "parent": "f9415a26325d0c4b0df519be9ba0ecec4b396ed3",
+  "frozen": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+  "input": {
+    "B1": "e8bdc9aaa3cd74a7268081e83eb074c5b2e28d557129ca35720b668c00992a93",
+    "B2": "c4587c2c320083adf52d9fa1759adc7047fd0993cca9f248f05902173a089a62"
+  },
+  "audit": {
+    "B1": {
+      "before_growth_without_same_symbol": {
+        "XAU": 872,
+        "EUR": 167,
+        "BTC": 21,
+        "total": 1060
+      },
+      "early_2017_2018": {
+        "XAU": 269,
+        "EUR": 25,
+        "total": 294,
+        "no_preexisting_basket": 208,
+        "other_symbol_active": 86
+      },
+      "growth_other_active_unmatched": {
+        "XAU": 161,
+        "EUR": 0,
+        "BTC": 0
+      },
+      "multi_symbol_signal_timestamps": 1
+    },
+    "B2": {
+      "before_growth_without_same_symbol": {
+        "XAU": 870,
+        "EUR": 167,
+        "BTC": 21,
+        "total": 1058
+      },
+      "early_2017_2018": {
+        "XAU": 269,
+        "EUR": 25,
+        "total": 294,
+        "no_preexisting_basket": 209,
+        "other_symbol_active": 85
+      },
+      "growth_other_active_unmatched": {
+        "XAU": 165,
+        "EUR": 6,
+        "BTC": 1
+      },
+      "multi_symbol_signal_timestamps": 1
+    },
+    "paired_accepted_outcomes": {
+      "XAU_BUY": 363,
+      "XAU_SELL": 273,
+      "EUR_BUY": 182,
+      "EUR_SELL": 76,
+      "total": 894,
+      "early_2017_2018_with_min16_matured_prior_year": 0
+    },
+    "interpretation": "Global seed/growth grouping leaves substantial candidate opportunity supply before growth activation. Cannot infer which unfilled signals are valid after all native filters, executable, affordable or profitable; exact timestamp collisions alone are too rare in sampled tapes to solve problem. Same-symbol active exclusion and cross-symbol admission need native owner lifecycle audit."
+  },
+  "allocator": {
+    "source_commit": "6845e315548d9b3ee3f27061e91ce27c96700545",
+    "fixture_commit": "8b42431eb94869abc2d3b2b301b80dbb91ec8225",
+    "fixtures_pass": 24,
+    "scope": "Pure proposal kernel: reserved margin and stress loss, owner exclusion, no quantity mutation, mature paired utility for simultaneous candidates with native priority fallback. No authenticated broker/contract bridge, no native atomic commit, no lifecycle release implementation. The preregistered release test is deferred with native lifecycle; not a completed end-to-end allocator."
+  },
+  "evidence": {
+    "file": "RIZAN_CP143A_OPPORTUNITY_AUDIT.zip",
+    "bytes": 70708,
+    "sha256": "e699f8cdc106265a436f957b7d22f7325ce0206825198371a01babef4edbe136",
+    "script_sha256": "2129eeba34e54683108615ebd12716d265f8601bd41fe8f97cd861e62e4904b5",
+    "audit_sha256": "9ea0c0e645df1a27bba342a85fe3c511a94c49117962a2d80deda15cc95aa92b",
+    "coverage_sha256": "1d152853c3708504750b4d836bac29e782ea02bf395959db933646c5dd7973a3"
+  },
+  "decision": "Next native challenger: independent shadow evidence from activation for growth contracts and ownership-aware cross-instrument admission while preserving CP117 seed. Evaluate same-feed B1/B2 with original sizing and no permanent group handoff, full native parity, broker feasibility and MC. No forecast of incremental dollars. Frozen CP136A unchanged; no new native financial replay this checkpoint.",
+  "limitations": [
+    "Base XAU/EUR tape and BTC primary generated tape only, not complete attached source union. Actual overlap categories not explicit rejection reason. Paired accepted outcomes selection-biased and different wallet paths; no BTC reference balance evidence. Archived receipt marks not independent prospective. Prototype uses trusted contract hashes and unverified native sizing receipt; side/geometry and risk/margin authenticity must be verified in native adapter before use."
+  ],
+  "production_changes": false
+}
