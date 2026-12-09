@@ -1,0 +1,141 @@
+{
+  "checkpoint": "CP136A_OCTOBER_FROZEN_PAIRED_COST",
+  "classification": "Historical native M1 research; frozen reference unchanged",
+  "freeze": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+  "original_B1": "2657fbd0539003dbc96b3d761860df9bbf68c587",
+  "launcher": "a8d81fdcfda701adf3a11fffab28a0613e04b14e",
+  "runtime_artifact": 16252414687,
+  "runtime_archive_sha256": "7df98e5ede5429873c4b77d89798e99b0c08885b1567c28c7b787072bd10bd28",
+  "identity": {
+    "manifest_members_verified": 188,
+    "exact_pinned_files": 8,
+    "seed_rows": {
+      "EUR": 4424,
+      "XAU": 3194
+    },
+    "early_source15_2012_2019_seed_prefix_exact": 2,
+    "method": "Original 10512 local-to-UTC correction with backward as-of XAU quote fields; fixed CP48 SOURCE15 policy and exact CP117 configured geometry/sizing; D1 4,640 UTC high/close rows at .17g matched archive. Full physical native future perturbation was not tested.",
+    "changes_from_B1": "Cost multiplier only, independent runtime cache and output. 2012-2026 on original corrected October inputs, not November."
+  },
+  "B1_archived": {
+    "cost": 1,
+    "ending_balance": 2730925883.614055,
+    "actual_dd_pct": 54.50870718811779,
+    "margin_pct": 45.66964838298155,
+    "baskets": 3001,
+    "baskets_per_178_calendar_months": 16.859550561797754,
+    "five_year": 479055.3974999354,
+    "sampled_mc_p95_pct": 71.81597135291132
+  },
+  "B2_new": {
+    "cost": 2,
+    "status": "CP136A_B2_NATIVE_TERMINAL_RESEARCH_ONLY",
+    "cutoff": "2026-10-09T20:59:00Z",
+    "initial": 100,
+    "ending_balance": 2256008259.1810226,
+    "actual_dd_pct": 58.58470725201988,
+    "margin_pct": 43.48470394340994,
+    "baskets": 2994,
+    "baskets_per_partial_calendar_month": 16.820224719101123,
+    "closed_orders": 348619,
+    "max_positions": 1928,
+    "five_year": 264065.8735001413,
+    "ledger_residual": -0.0009603500366210938,
+    "receipt_sha256": "c4587c2c320083adf52d9fa1759adc7047fd0993cca9f248f05902173a089a62",
+    "annual": {
+      "2012": 924.395500000139,
+      "2013": 5564.155000001737,
+      "2014": 29554.22350000614,
+      "2015": 130140.18350004838,
+      "2016": 264065.8735001413,
+      "2017": 269460.12850020407,
+      "2018": 268154.4195002966,
+      "2019": 324705.97988425696,
+      "2020": 2130478.665011544,
+      "2021": 3987521.5041430257,
+      "2022": 42156656.03620903,
+      "2023": 149835129.68397877,
+      "2024": 399407073.2803679,
+      "2025": 1079160606.9104617,
+      "2026": 2256008259.1810226
+    },
+    "switches": [
+      {
+        "At": "2019-06-24T12:55:00Z",
+        "Growth": true,
+        "Equity": 194247.8270503327
+      }
+    ],
+    "side_attribution": {
+      "XAUUSD Sell": 1278517719.0041754,
+      "EURUSD Buy": 643948.9585858638,
+      "EURUSD Sell": 14454130.856161263,
+      "XAUUSD Buy": 901300728.7302382,
+      "BTCUSD Buy": -5162959.726525111,
+      "BTCUSD Sell": 66254591.357377164
+    },
+    "sampled_equity_mc": {
+      "12": {
+        "paths": 4000,
+        "p95": 78.41061664150757,
+        "p99": 84.27387622513127,
+        "breach60": 2499
+      },
+      "24": {
+        "paths": 4000,
+        "p95": 77.52787010507667,
+        "p99": 84.37242687760373,
+        "breach60": 2337
+      },
+      "48": {
+        "paths": 4000,
+        "p95": 75.91577962974925,
+        "p99": 83.26410242214259,
+        "breach60": 2121
+      },
+      "96": {
+        "paths": 4000,
+        "p95": 75.31186741489317,
+        "p99": 81.72447531363015,
+        "breach60": 1983
+      }
+    },
+    "daily_regime_mc": {
+      "20_0": {
+        "paths": 4000,
+        "p95": 75.86822695305456,
+        "p99": 81.73022262574766,
+        "breach60": 2151,
+        "fallback": 0
+      },
+      "20_1": {
+        "paths": 4000,
+        "p95": 75.63110853802583,
+        "p99": 81.57421726628702,
+        "breach60": 2169,
+        "fallback": 198
+      },
+      "60_0": {
+        "paths": 4000,
+        "p95": 71.6346812340225,
+        "p99": 77.91924776266855,
+        "breach60": 1727,
+        "fallback": 0
+      },
+      "60_1": {
+        "paths": 4000,
+        "p95": 72.57928389578211,
+        "p99": 79.06875927042107,
+        "breach60": 1815,
+        "fallback": 66
+      }
+    },
+    "worst_mc_p95_pct": 78.41061664150757,
+    "pass_dd": true,
+    "pass_mc": false,
+    "pass_margin": true,
+    "pass_growth": false,
+    "notes": "M1 modeled historical replay; no controller-in-loop MC or independent prospective certification."
+  },
+  "decision": "One common $100 simulated wallet with 1:200 modeled leverage. Neither arm qualifies under earlier Monte Carlo P95 <60% nor growth targets ($1M by five years, $10B terminal). Do not disable XAU SELL based on CP134C. Study BTC BUY cost sensitivity by contract and contemporaneous regime; aggregate side totals can differ because sizing, entry admissions and realized path react to costs. No protected branch, broker, VPS or live changes."
+}
