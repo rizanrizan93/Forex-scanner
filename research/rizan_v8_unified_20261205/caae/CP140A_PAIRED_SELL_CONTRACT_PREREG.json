@@ -1,0 +1,18 @@
+{
+  "checkpoint": "CP140A_PAIRED_SELL_CONTRACT_SELECTION",
+  "status": "PREREGISTERED_BEFORE_SHADOW_AUDIT",
+  "parent": "5935b1791aaf51499d179f9000563dcb17166bbf",
+  "frozen": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+  "objective": "Retain original XAU SELL for growth, allow previously frozen Bear R3 drawdown variant when past paired donor evidence improves net geometric growth. No sizing reduction, entry/exit/side retuning, no new calendar routing.",
+  "design": {
+    "source": "CP136A original and CP139A R3 archived native XAU growth SELL settlements through 2021. Both same corrected prices, native sizing and initial wallet; wallet paths differ. Use log(1+net basket PnL/native basket ReferenceBalance), at closing timestamp strictly before decision. No outcome if invalid or missing.",
+    "decision": "Cold start original. Each UTC day compare sums of realized log contributions over trailing 90 and 365 calendar days including inactivity. Minimum 365-day sample 8 original, 4 R3, minimum 90-day sample 2 original, 1 R3. Challenger must exceed incumbent in both windows, positive 365-day log growth, and confirm on four distinct evidence arrivals. Retain preference on ties, missing data or stale evidence; no forced trades. Use R3 exact frozen completed-day gate only while R3 selected. Other strategies unchanged.",
+    "validation": "Verify native basket/order linkage, prefix and future-outcome perturbation of preference. Build admission-only research replay from CP136A pinned workflow. Physical 2012-2021 prefix first, normal cost. Compare archived CP136A chronological prefix and CP139A. Do not promote without fresh matched control and full paired native replay."
+  },
+  "limitations": [
+    "Archived donor outcomes, not concurrent independent shadow wallets; potentially different exposure and opportunity paths. Retrospective research only.",
+    "R3 admission changes eligible SELL source tape, including potential incumbent-handoff eligibility, consistent with frozen R3 variant; do not claim exact basket-lifecycle parity across arms.",
+    "No independent prospective proof. No modification of production or frozen refs."
+  ],
+  "production_changes": false
+}
