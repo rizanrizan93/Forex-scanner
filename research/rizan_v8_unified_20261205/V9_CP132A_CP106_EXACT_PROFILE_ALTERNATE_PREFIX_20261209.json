@@ -1,0 +1,77 @@
+{
+  "checkpoint": "CP132A",
+  "date": "2026-12-09",
+  "status": "EXACT_CP106_PROFILE_RECOVERED_ALTERNATE_PREFIX_TERMINAL_NOT_CP106_REPRODUCTION",
+  "profile_commit": "b4d4e1c20241a0fb3a58f563f351798992919251",
+  "verifier_commit": "5ecf06725acde3c40eb089d496dd730c2bf78428",
+  "profile_sha256": "0015964d394fbded50e37ffb064d842681a6fa2b4488180fbeb793e482a797a9",
+  "profile_git_blob": "5289bade560eaa2e49745b8e4cba7074f71f7f61",
+  "exact_profile": true,
+  "reference": "freeze/rizan-cp106-cp107-paired-20261208",
+  "historical_control": {
+    "B1": 2846058893.0400586,
+    "B2": 1994128745.3820171,
+    "end2016_B1": 275912.03
+  },
+  "gate_source": "research/v9-cp98-selective-boost-20261207:research/rizan_v8_unified_20261205/cp99_comparative_gate.py",
+  "gate_policy": "prior 365 and 90 day realized shadow log-growth comparisons; 607 archived eligible days, first 20170419; complete original gate missing",
+  "test": {
+    "classification": "CP106 exact profile with regenerated CP17 tape and CP128 runtime on physically truncated October-version XAU/EUR data through 2016; one sentinel 20170419 outside test range keeps no handoff; full BTC loader dependency begins 2019 and produces zero trades; not three-feed physical causality audit",
+    "initial": 100,
+    "cost": 1,
+    "leverage": 200,
+    "cutoff": "2016-12-30T21:49:00Z",
+    "ending": 9070.46999999691,
+    "annual_ending": [
+      417.20249999997066,
+      1182.596999999831,
+      5446.501999999393,
+      10631.213499998043,
+      9070.46999999691
+    ],
+    "dd_pct": 48.551483074144066,
+    "margin_pct": 35.850816465344145,
+    "pf": 1.206526308426909,
+    "baskets": 1172,
+    "orders": 1172,
+    "unaffordable": 123,
+    "handoff_blocks": 1648,
+    "graduation": null,
+    "growth_enabled": false,
+    "halted": false,
+    "errors": 0,
+    "open": 0,
+    "external_cashflows": 0,
+    "exit_code": 0,
+    "ledger_residual": -1.6370904631912708e-11,
+    "mc_paths": 16000,
+    "mc_p95": {
+      "12": 61.55264887719623,
+      "24": 60.106204566190335,
+      "48": 56.9340744869877,
+      "96": 54.760854840737416
+    },
+    "runtime_sha256": "f11ce8b067380599677474f783d45a8a9e83ebc5f2462cb5602995b56c703745",
+    "raw_receipt_sha256": "346e90ce41dd6e6e636d92fa009fef9e8fbb6185a7d046cf5f7287d2c9cd7015",
+    "summary_sha256": "747f24d29909eb3ab8926a568de60d265b14760e1f3fd9835bd12f27676d1ded",
+    "log_sha256": "15831d67bd0c3328862deb04e8bd056b3dd00418b59b428de0c7f6180f7f346a",
+    "runner_sha256": "c4c5afc9c46e3fc74412a74a27b75fef07a95b7e85e99faff78a4e33e919df33",
+    "input_prefix": {
+      "xau": "c946b2aa10c62a862b2bf08207d9ad62cb904078a519a36f175b8e7dcf34e50d",
+      "eur": "f33381a6a26a08c29a2f6c4529b5c64044895f456ff4956a7e05e9dcabcf22b7",
+      "btc_full": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504"
+    },
+    "seed_prefix": {
+      "eur": "22a5a1b0a88d7f17083dc53e7cbedf1cea52dfcee49cb0415c898b98bc1cfc3d",
+      "xau": "7ddd4d957fdff527c1ecb8b794d7292e2c21e4c12fe7b529980ca8af911b6b04",
+      "sentinel": "643c5173eb515eef317ab341209500df16f22b7cadffbfdc63fbd8504179dbae"
+    }
+  },
+  "limitations": [
+    "No exact CP106 canonical replay; original runtime, both complete seed tapes, gate and three canonical feeds still missing or mismatched. Only exact profile verified.",
+    "No 2017-2026 data replay in CP132A; annual rows after cutoff are empty carry-forward and excluded from evidence. Not a controlled attribution of tape versus market versus runtime effects.",
+    "Historical catalogue, modeled M1, no independent prospective or broker capacity certification."
+  ],
+  "decision": "Use frozen CP106/107 as primary research reference; reject alternative prefix as replacement, restore exact input set before full replay or explicitly preregister a new matched causal challenger. Do not promote LIVE.",
+  "production_changes": false
+}
