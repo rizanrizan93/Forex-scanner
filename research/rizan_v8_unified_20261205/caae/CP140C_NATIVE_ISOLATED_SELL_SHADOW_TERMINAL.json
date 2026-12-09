@@ -1,0 +1,86 @@
+{
+  "checkpoint": "CP140C_NATIVE_ISOLATED_SELL_SHADOW",
+  "status": "PAIRED_NATIVE_SHADOW_TERMINAL_NO_PROMOTION",
+  "parent": "2f4571e7c86f83d0807ae680177b23cfafc1a61f",
+  "initial_virtual": 5000,
+  "period": "2012-2021",
+  "build": {
+    "commit": "86a68ac7f22e9b15105defbde1903eb7f8906138",
+    "run": 48280867562,
+    "artifact": 16272825094,
+    "dll_sha256": "ddbb0003300cfb1e2d19402715daf37ce6de43d13bb0db8e95fdf637845f3135",
+    "profile_sha256": "c9aad0117d3ebebb34c14b78af933683191b29950fb7e014b906862e71b2b3d0"
+  },
+  "results": {
+    "original_B1": {
+      "ending": 3014.9717000010082,
+      "dd": 66.30242584465246,
+      "mc": 90.87107478102396,
+      "pf": 0.8981916350819341,
+      "baskets": 241,
+      "orders": 741,
+      "sha256": "6592f7fb0b1681e01b1e58a8ac99e03c912ccca17b262c6139a2dcfa762aa202"
+    },
+    "original_B2": {
+      "ending": 2539.9002500012275,
+      "dd": 70.28033821662714,
+      "mc": 87.11074048733381,
+      "pf": 0.8096411089202386,
+      "baskets": 241,
+      "orders": 725,
+      "sha256": "3cefe723f96cad30d0b74fc7d08887c35c1f6a2374d3f9d2cc48a308ffc1a577"
+    },
+    "R3_B1": {
+      "ending": 2871.610700000547,
+      "dd": 58.19377768384575,
+      "mc": 84.31074565360885,
+      "pf": 0.7924048194257859,
+      "baskets": 87,
+      "orders": 274,
+      "sha256": "6a6368a0ea6d7c73b49ad078aa57a088373d7282c1a7623248337014b893795a"
+    },
+    "R3_B2": {
+      "ending": 2717.261650000732,
+      "dd": 64.2729337992149,
+      "mc": 81.83530547063359,
+      "pf": 0.7241837513115855,
+      "baskets": 87,
+      "orders": 272,
+      "sha256": "5e12e29f07bcb039c44566d1eeb8268355b9d9aa7bb442b6c0d20df1123f89e0"
+    }
+  },
+  "audit": {
+    "all_exit0": true,
+    "errors": 0,
+    "open": 0,
+    "all_ledger_reconciled": true,
+    "no_additional_cashflows": true,
+    "tapes_equal_between_arms": true,
+    "selector_rules_unchanged": true,
+    "selector_prefix_future_checks": 20,
+    "all_pass": true,
+    "normal_switches": {
+      "CP140A": 0,
+      "CP140B": 0
+    },
+    "stress_switches": {
+      "CP140A": {
+        "count": 1,
+        "to_R3": "2021-08-11",
+        "days": 143
+      },
+      "CP140B": {
+        "count": 1,
+        "to_R3": "2021-03-09",
+        "days": 298
+      }
+    }
+  },
+  "decision": "Neither isolated SELL contract has positive terminal expectancy at the diagnostic virtual wallet over this horizon. R3 reduces shadow tail risk and can be preferred under friction, but do not promote or automatically replace original. Independent virtual paths are not the main wallet and not actual concurrent shadow integration. Next expand native evidence to BUY, EUR and BTC; test selection on growth and joint risk, not force SELL. CP136A unchanged.",
+  "limitations": [
+    "Corrected October-feed physical prefix, historical selected contracts; modeled M1 and spread multiplier remains 1.",
+    "Different wallet from actual CP136A; virtual initial 5000 from frozen Bear diagnostic; not a deposit. Sampled equity MC not controller-in-loop.",
+    "No integrated new financial replay resulting from this selector; prospective validation absent."
+  ],
+  "production_changes": false
+}
