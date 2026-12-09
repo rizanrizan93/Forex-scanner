@@ -1,0 +1,93 @@
+{
+  "checkpoint": "CP140D_CP136A_FULL_PAIRED_COST_B2",
+  "status": "NATIVE_FULL_STRESS_COMPLETE_MC_FAIL_NO_PROMOTION",
+  "parent": "5d223664d2bf4468fde61bfd148aa14a66e86df0",
+  "frozen": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+  "period": "2012-01-01 through 2026-10-09T20:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "cost": 2,
+  "spread_multiplier": 1,
+  "runtime": "4988e253776a4bd9b93e18b0c3b84e8aa021b5235f169ee645b8e46799e39c23",
+  "profile": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+  "result": {
+    "ending": 2256008259.1810226,
+    "retention_vs_B1": 0.8260964798486089,
+    "year5": 264065.8735001413,
+    "dd": 58.58470725201988,
+    "margin": 43.48470394340994,
+    "pf": 1.941502383375184,
+    "baskets": 2994,
+    "orders": 348619,
+    "mc_p95": 78.32497624824637,
+    "mc_by_block": [
+      78.32497624824637,
+      77.56966104879994,
+      75.75319597494602,
+      75.161177546663
+    ],
+    "mc_paths": 16000,
+    "errors": 0,
+    "open": 0,
+    "forced_closes": 0,
+    "additional_cashflows": 0,
+    "exit": 0,
+    "ledger_residual": -0.0009603500366210938,
+    "annual": [
+      924.395500000139,
+      5564.155000001737,
+      29554.22350000614,
+      130140.18350004838,
+      264065.8735001413,
+      269460.12850020407,
+      268154.4195002966,
+      324705.97988425696,
+      2130478.665011544,
+      3987521.5041430257,
+      42156656.03620903,
+      149835129.68397877,
+      399407073.2803679,
+      1079160606.9104617,
+      2256008259.1810226
+    ]
+  },
+  "pnl": {
+    "XAU_growth_BUY": 901300728.7302382,
+    "XAU_growth_SELL": 1278457179.9321249,
+    "BTC_BUY": -5162959.726525111,
+    "BTC_SELL": 66254591.357377164,
+    "EUR_growth_BUY": 533162.8380857777,
+    "EUR_growth_SELL": 14431308.221661195,
+    "XAU_seed_SELL": 60539.072050174465,
+    "EUR_seed_BUY": 110786.1205000906,
+    "EUR_seed_SELL": 22822.634500067055
+  },
+  "prefix": {
+    "physical_2021_orders_exact": 8852,
+    "equity_rows_exact": 10639,
+    "baskets_exact": 2306,
+    "cash_rows_exact": 146878,
+    "annual_prefix_exact": true,
+    "full_tapes_equal_B1": true
+  },
+  "evidence": {
+    "file": "RIZAN_CP136A_FULL_STRESS_B2_2012_2026.zip",
+    "bytes": 18264658,
+    "sha256": "910b3576b88990b71951cd47fd456066d4b9ff3be650256eb47bf86ab03f0650",
+    "receipt_sha256": "c4587c2c320083adf52d9fa1759adc7047fd0993cca9f248f05902173a089a62",
+    "log_sha256": "e51f6f81b85191abce929385db00e8013e675eb6f9752859a0c177fb5b5f2e15",
+    "archive_test_pass": true
+  },
+  "shadow_evidence": {
+    "file": "RIZAN_CP140A_CP140C_NATIVE_SHADOW_EVIDENCE.zip",
+    "bytes": 688343,
+    "sha256": "be050acce7e115c5cfc82623f57c3a84a2313021b75f66ca41bf7b65a9bca78f"
+  },
+  "decision": "Retain frozen CP136A; complete paired cost evidence but both MC fail 60%. No new integrated strategy improves both. BTC BUY stress negative; investigate individual alternative contract and joint capital allocation, never remove direction based on ex-post sign. All active processes terminal.",
+  "limitations": [
+    "Historical catalogue selection, M1 modeled corrected October feed, no independent prospective proof.",
+    "Cost2 modeled friction with spread unchanged; not full broker capacity stress. MC sampled equity, not controller-in-loop.",
+    "CP140C independent virtual shadows, no concurrent integrated selector. No production changes."
+  ],
+  "production_changes": false
+}
