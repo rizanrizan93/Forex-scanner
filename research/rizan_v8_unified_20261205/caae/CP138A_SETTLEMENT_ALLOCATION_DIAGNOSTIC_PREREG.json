@@ -1,0 +1,22 @@
+{
+  "checkpoint": "CP138A_SETTLEMENT_ALLOCATION_DIAGNOSTIC",
+  "status": "PREDECLARED_BEFORE_DIAGNOSTIC",
+  "parent": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+  "purpose": "Find whether reversible allocations based on prior matured outcomes improve log growth and settlement-return MC proxy; not native financial replay",
+  "input": "Frozen CP136A B1 receipt sha256 e8bdc9aaa3cd74a7268081e83eb074c5b2e28d557129ca35720b668c00992a93",
+  "policy": {
+    "reference": "Original basket Pnl / strictly prior cash mark (initial 100 if none). Evaluate at entry, outcome only available at settlement strictly before entry. Same recorded opportunities, no forced entries, seed unchanged.",
+    "candidate_controls": [
+      "control full allocation",
+      "XAU growth only: halve allocation if trailing 12 and 32 settled returns both have negative mean log; minimum 32",
+      "all growth contracts by symbol and origin: same rule",
+      "all growth contracts by symbol and origin: allocate 75% if both negative; otherwise original allocation"
+    ],
+    "block_mc": "4000 paths per width 12/24/48/96, same random draws across arms; settlement-return proxy only",
+    "decision": "Do not promote based on proxy. Native matched replay must use original contract execution, sizing with allocated equity, full prices, cost1/2 and floating equity MC."
+  },
+  "limitations": [
+    "Counterfactual linear exposure proxy using baseline observed basket returns, not actual fills, actual floating equity or a new native wallet; ignores liquidity, min lots, nonlinear capacity and changed opportunities. Historical selected library not unseen."
+  ],
+  "production_changes": false
+}
