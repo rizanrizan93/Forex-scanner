@@ -1,0 +1,117 @@
+{
+  "checkpoint": "CP130A",
+  "date": "2026-12-09",
+  "classification": "NEW_NATIVE_OCTOBER_SEED_ONLY_TERMINAL_REJECTED_FOR_GROWTH",
+  "source_commit": "64c1471d75f7378615506fe29266df5ce922235e",
+  "source_path": "research/rizan_v8_unified_20261205/cp130/prepare.py",
+  "runtime_sha256": "f11ce8b067380599677474f783d45a8a9e83ebc5f2462cb5602995b56c703745",
+  "market_sha256": {
+    "XAUUSD": "3fda8011082e2691b6ebe1a8a4da5fff8e4bf0fc07baf57506b7894d95fc1808",
+    "EURUSD": "3c74ac5ccaeeac64f44693bc6bd4406e9225a9ef61dbb5f80756530f050506ec",
+    "BTCUSD": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504"
+  },
+  "signal_counts": {
+    "raw_EUR": 5135,
+    "raw_XAU": 4279,
+    "cp17_retained": 7830,
+    "cp117_retained": 7738
+  },
+  "seed_tape_sha256": {
+    "EUR": "339b627306ea23e4731407b9c19f3d190d8694e94b119c43c892e4bc7e9d799b",
+    "XAU": "bbc38bfb69b1e7d22fd90a5f91ff5f6a1f7c74684b5a0eef349c1848af07fce6"
+  },
+  "initial": 100,
+  "extra_deposits": 0,
+  "leverage": 200,
+  "cost": 1,
+  "path": "B",
+  "cutoff": "2026-10-09T21:59:00Z",
+  "ending_balance": 15968.673499980268,
+  "peak_equity": 40039.31199999582,
+  "dd_pct": 60.11751275850611,
+  "margin_pct": 34.949309971686894,
+  "pf": 1.0843531447571886,
+  "baskets": 2010,
+  "annual_ending": [
+    669.9109999999408,
+    2630.3714999995755,
+    14078.768499998409,
+    23859.159499992715,
+    20863.409499987134,
+    20972.120499985806,
+    20649.75199998327,
+    15968.673499980268,
+    15968.673499980268,
+    15968.673499980268,
+    15968.673499980268,
+    15968.673499980268,
+    15968.673499980268,
+    15968.673499980268,
+    15968.673499980268
+  ],
+  "annual_baskets": [
+    239,
+    244,
+    174,
+    272,
+    300,
+    227,
+    332,
+    222,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "last_exit": "2019-09-23T13:24:09Z",
+  "seed_halted": true,
+  "unaffordable_min_lot": 64,
+  "open": 0,
+  "errors": 0,
+  "ledger_residual": -1.1095835361629725e-10,
+  "pnl_by_side": {
+    "XAUUSD SELL": 12265.280500009347,
+    "EURUSD BUY": 4394.9769999832415,
+    "EURUSD SELL": -791.5840000124258
+  },
+  "mc": {
+    "method": "sampled-equity block bootstrap",
+    "paths_per_width": 4000,
+    "p95": {
+      "12": 64.7734175434664,
+      "24": 62.95374896585453,
+      "48": 60.573883851447306,
+      "96": 60.2205293613445
+    }
+  },
+  "raw_receipt_sha256": "7c6297467863f59ac127f8fd3087c2a0b50b750570602221564867d6fa8eef64",
+  "summary_receipt_sha256": "e6afec9173da26d3aac6ddbfef5cdd36490524dd95661725cc12ecb86c5712c1",
+  "profile_sha256": "c67a751202ee17e03081ca088fb7640ca9333bb7534f03bc72b66470f2340497",
+  "native_log_sha256": "3a4d72aa483b28429a2b93b3b1686b0c930aee9ede63e21e0a5595ca6f233433",
+  "prepare_script_sha256": "cc4ef7322474a8588a37cc750a6c94276948eea4f8f25d719e115241ea9cdb02",
+  "artifact": {
+    "name": "RIZAN_CP130A_NATIVE_REPLAY_2012_2026.zip",
+    "sha256": "9d3e22aebd2cdf2103d7509886f65a4c65501d3201dcc040c842e030fb9ceef1",
+    "bytes": 1113233,
+    "files": 32,
+    "availability": "user downloadable current chat; not uploaded to repository"
+  },
+  "execution_audit": {
+    "initial_exit": 134,
+    "reason": "managed OOM",
+    "retry_gc_limit": "0xB8000000",
+    "native_child_exit": 0,
+    "wrapper_exit": 124,
+    "explanation": "timeout wrapper paused to allow native completion; child exit observed zero in /proc and full terminal gzip audited, wrapper returned 124 after resume"
+  },
+  "limitations": [
+    "Different October dataset; historical strategy-family catalogue, no new end-to-end physical prefix or future perturbation test.",
+    "CP117 geometry plus CP103-style evidence, seed-only with HandoffEquity=1e100 to isolate; original 60% hard stop retained; CP106 growth modules inactive, BTC zero trades.",
+    "CP17 comparator tapes prepared, no comparator or B2 financial run; no prospective or broker capacity certification."
+  ],
+  "decision": "Reject seed-only candidate for growth. Preserve CP106/107 and CP117; next implement concurrent eligibility and native reversible selection of original growth contracts. Do not infer result from historical wealth or repeat blanket halt removal.",
+  "production_changes": false
+}
