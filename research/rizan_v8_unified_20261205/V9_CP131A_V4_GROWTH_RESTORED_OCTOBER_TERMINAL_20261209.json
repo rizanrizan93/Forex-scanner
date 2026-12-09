@@ -1,0 +1,107 @@
+{
+  "checkpoint": "CP131A",
+  "date": "2026-12-09",
+  "status": "NEW_NATIVE_TERMINAL_B1_GROWTH_RESTORED_NOT_LIVE_QUALIFIED",
+  "parent": "d8571f81442581ebd1c99013152eea44689e884c",
+  "method": "Reuse CP130A regenerated CP117 seed tape and CP128 native V4-family runtime; enable original native growth modules by SeedOnly=false, HandoffEquity=2500, HandoffGate=off; preserve CP117 growth geometry and other profile fields; no historical gate, no mid-run parameter change, no cash reset. One-way handoff is a diagnostic, not the requested unified selector.",
+  "initial": 100,
+  "additional_cashflows": 0,
+  "leverage": 200,
+  "cost": 1,
+  "path": "B",
+  "cutoff": "2026-10-09T21:59:00Z",
+  "ending_balance": 2359877071.172586,
+  "peak_equity": 2500733956.9403462,
+  "dd_pct": 64.3827134857468,
+  "mc_p95_max_pct": 78.06659043128444,
+  "mc_by_block": {
+    "12": 78.06659043128444,
+    "24": 76.10274743871425,
+    "48": 74.74926335168536,
+    "96": 74.8077447746906
+  },
+  "mc_paths": 16000,
+  "margin_pct": 45.81289675838899,
+  "pf": 2.062682975096559,
+  "baskets": 1878,
+  "orders": 321684,
+  "max_simultaneous_positions": 1928,
+  "open_positions": 0,
+  "errors": 0,
+  "exit_code": 0,
+  "ledger_residual": -0.0003542900085449219,
+  "annual_ending": [
+    669.9109999999408,
+    2190.0034999997474,
+    1561.785447368169,
+    1175.347605262928,
+    1601.4315526313878,
+    2143.8480526314625,
+    2404.886681578878,
+    55872.671865619195,
+    2009773.3570229472,
+    8477964.834443543,
+    28483064.26202732,
+    143111889.7983521,
+    481672029.83408844,
+    1212330610.294983,
+    2359877071.172586
+  ],
+  "pnl_by_side": {
+    "XAUUSD Sell": 1529741496.0303886,
+    "EURUSD Buy": 13588874.035778595,
+    "EURUSD Sell": 19735091.75436332,
+    "XAUUSD Buy": 679559271.5512224,
+    "BTCUSD Sell": 89238968.77605848,
+    "BTCUSD Buy": 28013269.02449753
+  },
+  "handoff": {
+    "date": "2013-11-11T09:31:14Z",
+    "balance": 2580.491499999748
+  },
+  "max_dd_interval": {
+    "peak": "2014-04-01T19:10:40Z",
+    "trough": "2016-01-04T13:04:20Z",
+    "recovered": "2019-02-18T16:23:00Z",
+    "recovery_days": 1783.883564814815
+  },
+  "first_million": {
+    "at": "2020-08-04T17:17:14Z",
+    "balance": 1039740.5465694757
+  },
+  "first_billion": {
+    "at": "2025-10-21T15:30:36Z",
+    "balance": 1004590636.1064333
+  },
+  "hashes": {
+    "runtime": "f11ce8b067380599677474f783d45a8a9e83ebc5f2462cb5602995b56c703745",
+    "profile": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+    "raw_receipt": "7a23f0321ddf9f566bdf373bb2f9fa205f2c5817d17819efab5cf75934e563ba",
+    "summary_receipt": "62c26883ba6b6842a8635c91f8905b5306588bd213741d82f934eb6f073e17c5",
+    "native_log": "361f549bb7a1aaddae343c482de2786e767a880010b0f8fc874194061bc744cc",
+    "runner": "57657dd15a14cc595b65dd9b5e18e0bf5cfab4194c84b18ecbc6d9c560c84138",
+    "market": {
+      "xau": "3fda8011082e2691b6ebe1a8a4da5fff8e4bf0fc07baf57506b7894d95fc1808",
+      "eur": "3c74ac5ccaeeac64f44693bc6bd4406e9225a9ef61dbb5f80756530f050506ec",
+      "btc": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504"
+    },
+    "seed": {
+      "eur": "339b627306ea23e4731407b9c19f3d190d8694e94b119c43c892e4bc7e9d799b",
+      "xau": "bbc38bfb69b1e7d22fd90a5f91ff5f6a1f7c74684b5a0eef349c1848af07fce6"
+    }
+  },
+  "artifact": {
+    "name": "RIZAN_CP131A_NATIVE_REPLAY_2012_2026.zip",
+    "sha256": "e1f063f721f964bf918d92b24745c49b23e6410af014a5c8e6d7a18fe90841b1",
+    "bytes": 17088893,
+    "entries": 13,
+    "availability": "user downloadable in current chat; not uploaded to GitHub"
+  },
+  "limitations": [
+    "October alternative dataset; not exact CP106 canonical November replay; historical strategy-family selection and modeled M1, no independent prospective or new physical prefix/future perturbation test.",
+    "One-way equity handoff retained for isolated diagnostic; not autonomous reversible unified engine; early-growth target fails.",
+    "Cost2 not run. Sampled equity MC only, not controller-in-loop; risk high; stop-out not implemented; executable broker capacity unverified, maximum gross entry notional $17.145B."
+  ],
+  "decision": "Retain as growth donor/reference. Do not promote LIVE. Next isolate reversible admission that keeps seed and V4 growth opportunities available without historical handoff dates or permanent equity graduation; preserve original profitable growth configuration. Assess paired cost and rolling five-year windows.",
+  "production_changes": false
+}
