@@ -1,0 +1,32 @@
+{
+  "checkpoint": "CP139B",
+  "status": "SETTLEMENT_PROXY_REJECTED_NO_NATIVE_PROMOTION",
+  "parent": "6ab2073e45ccede247281b56dce9a1432c899ff2",
+  "n_baskets": 3001,
+  "method": "Prior completed D1 regime and matured settlement conditional mean log plus one SE. Fixed observed opportunities, no native fills or floating equity reexecution.",
+  "control": {
+    "relative_growth": 1,
+    "dd": 50.933905061116434,
+    "mc_p95": 65.603745877602
+  },
+  "conditional_half": {
+    "relative_growth": 0.8649057851469465,
+    "dd": 50.933905061116434,
+    "mc_p95": 65.71921723359047,
+    "reduced": 21
+  },
+  "conditional_75": {
+    "relative_growth": 0.9314857139569017,
+    "dd": 50.933905061116434,
+    "mc_p95": 65.68638019214512,
+    "reduced": 21
+  },
+  "prefix_and_future_checks_per_arm": 5,
+  "all_pass": true,
+  "decision": "Reject both rules: growth lower, settlement proxy MC higher, maximum DD unchanged. No native promotion. Test original immutable alternative contracts instead.",
+  "limitations": [
+    "Settlement proxy ignores changed opportunities, fills, wallet dynamics, capacity and floating equity. MC cannot be compared directly to frozen native 71.82%.",
+    "Historical research, not independent prospective."
+  ],
+  "production_changes": false
+}
