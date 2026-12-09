@@ -1,0 +1,290 @@
+{
+  "checkpoint": "CP136A_FIVE_YEAR_INDEPENDENT_ACTIVATIONS",
+  "status": "FOUR_NATIVE_TERMINALS_NO_GROWTH_HANDOFF",
+  "freeze": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+  "baseline": "cda10cce876279cc49824a062c9f7f2442da6e3a",
+  "native_runtime_sha256": "4988e253776a4bd9b93e18b0c3b84e8aa021b5235f169ee645b8e46799e39c23",
+  "design": {
+    "initial": 100,
+    "leverage": 200,
+    "windows": [
+      [
+        "2017-01-01",
+        "2022-01-01"
+      ],
+      [
+        "2021-01-01",
+        "2026-01-01"
+      ]
+    ],
+    "costs": [
+      1,
+      2
+    ],
+    "only_profile_changes": [
+      "Year",
+      "EndYear"
+    ],
+    "cache": "independent per arm",
+    "prestart": "Historical market before activation retained for indicators; no positions or prestart PnL retained in the restarted wallet.",
+    "physical_bound": "Input CSV, market-daily rows and original signal tapes physically clipped before each exclusive end; tapes not regenerated from raw feeds for these two cutoffs. This step is not complete future perturbation or independent prospective proof.",
+    "method": "Native replay Path B, sampled equity block bootstrap 4000 paths each over 12/24/48/96-mark blocks. No controller-in-loop stress or real tick feed."
+  },
+  "historical_first_five_year_comparator": {
+    "start": 2012,
+    "normal": 479055.3974999354,
+    "doubled": 264065.8735001413,
+    "first_switch_both": "2019-06-24T12:55:00Z"
+  },
+  "results": [
+    {
+      "start": 2017,
+      "end_year": 2021,
+      "cost": 1,
+      "actual_cutoff": "2021-12-31T21:59:00Z",
+      "ending": 61.568499999989044,
+      "floating_dd_pct": 38.83032627271207,
+      "margin_pct": 28.40780339634804,
+      "sampled_mc_p95_pct": 63.96764629244388,
+      "sampled_mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 63.96764629244388,
+          "p99": 71.53559998137682,
+          "breach60": 383
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 63.80122918842825,
+          "p99": 71.3368347016026,
+          "breach60": 372
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 63.02137496144172,
+          "p99": 71.27355684596075,
+          "breach60": 315
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 59.09964313316949,
+          "p99": 67.5271624328596,
+          "breach60": 161
+        }
+      },
+      "orders": 84,
+      "baskets": 84,
+      "baskets_per_month": 1.4,
+      "changes": [],
+      "seed_requests": 84,
+      "unaffordable_min_lot": 2525,
+      "seed_halted": false,
+      "terminal_forced_closes": 0,
+      "annual": [
+        61.97649999998906,
+        61.97649999998906,
+        61.568499999989044,
+        61.568499999989044,
+        61.568499999989044
+      ],
+      "residual": 1.8474111129762605e-13,
+      "receipt_sha256": "2676149799b7db7ae16c6fa9a9ce946b4b951a5963c99cd0839376c487e10739",
+      "profile_sha256": "4f36e38ce853dc39b0aa29a2f90b29fb12aacf885ec1091eb5edfeb96b60da83",
+      "physical_cut_sha256": {
+        "BTCUSD_M1.csv": "a3d29f0be0aaf6fe361d521d9e3efdbed5931abd580b724962ec05bdc884900b",
+        "market_daily.csv": "ee598cce4222b6b1e6c2d63dbaed5bb6b0ecf6c576ad51e81c9f7983a447c6c5",
+        "eur_2012_2026.csv": "d04c014d0f8c4f3fa7b786e8bb177c8b561440b9c60bb7119c60ffff869a8941",
+        "base40057_symbol0.bin": "c442e944108637c8c0eb18c64273a19e2adfc1ae7b23833dbbdc6cdc6083a79b",
+        "base40057_symbol1.bin": "10a0da4f5131da6cc92f79ebc17e9e389bf7847f69350d8dfffa97d1128bac24",
+        "xau_2012_2026.csv": "e27a99f8a89b0c89053c345f5c2d21e351248e4f00a9eb394524137769d8ada5"
+      }
+    },
+    {
+      "start": 2017,
+      "end_year": 2021,
+      "cost": 2,
+      "actual_cutoff": "2021-12-31T21:59:00Z",
+      "ending": 61.66200000000846,
+      "floating_dd_pct": 38.33830830845006,
+      "margin_pct": 20.695043701328576,
+      "sampled_mc_p95_pct": 65.21303204409689,
+      "sampled_mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 60.77307007599288,
+          "p99": 67.38827140284197,
+          "breach60": 239
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 63.80432688691895,
+          "p99": 71.99306945658041,
+          "breach60": 338
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 65.21303204409689,
+          "p99": 73.88282665414184,
+          "breach60": 389
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 62.49799593937446,
+          "p99": 70.86167382505798,
+          "breach60": 275
+        }
+      },
+      "orders": 58,
+      "baskets": 58,
+      "baskets_per_month": 0.9666666666666667,
+      "changes": [],
+      "seed_requests": 58,
+      "unaffordable_min_lot": 2584,
+      "seed_halted": false,
+      "terminal_forced_closes": 0,
+      "annual": [
+        61.66200000000846,
+        61.66200000000846,
+        61.66200000000846,
+        61.66200000000846,
+        61.66200000000846
+      ],
+      "residual": 1.5631940186722204e-13,
+      "receipt_sha256": "5984e6406982e9e77c6b95d5b66aabf2e8098dd59a552232e2d743054ba53765",
+      "profile_sha256": "4f36e38ce853dc39b0aa29a2f90b29fb12aacf885ec1091eb5edfeb96b60da83",
+      "physical_cut_sha256": {
+        "BTCUSD_M1.csv": "a3d29f0be0aaf6fe361d521d9e3efdbed5931abd580b724962ec05bdc884900b",
+        "market_daily.csv": "ee598cce4222b6b1e6c2d63dbaed5bb6b0ecf6c576ad51e81c9f7983a447c6c5",
+        "eur_2012_2026.csv": "d04c014d0f8c4f3fa7b786e8bb177c8b561440b9c60bb7119c60ffff869a8941",
+        "base40057_symbol0.bin": "c442e944108637c8c0eb18c64273a19e2adfc1ae7b23833dbbdc6cdc6083a79b",
+        "base40057_symbol1.bin": "10a0da4f5131da6cc92f79ebc17e9e389bf7847f69350d8dfffa97d1128bac24",
+        "xau_2012_2026.csv": "e27a99f8a89b0c89053c345f5c2d21e351248e4f00a9eb394524137769d8ada5"
+      }
+    },
+    {
+      "start": 2021,
+      "end_year": 2025,
+      "cost": 1,
+      "actual_cutoff": "2025-12-31T21:58:00Z",
+      "ending": 105.35354999994742,
+      "floating_dd_pct": 40.45472912025269,
+      "margin_pct": 35.3178354830806,
+      "sampled_mc_p95_pct": 68.3165510332769,
+      "sampled_mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 65.06904987301728,
+          "p99": 74.80356293669192,
+          "breach60": 398
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 66.23238370967017,
+          "p99": 75.06942156615088,
+          "breach60": 441
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 67.86674130530444,
+          "p99": 76.9755641378722,
+          "breach60": 515
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 68.3165510332769,
+          "p99": 77.4190731699585,
+          "breach60": 510
+        }
+      },
+      "orders": 187,
+      "baskets": 187,
+      "baskets_per_month": 3.1166666666666667,
+      "changes": [],
+      "seed_requests": 187,
+      "unaffordable_min_lot": 2075,
+      "seed_halted": false,
+      "terminal_forced_closes": 0,
+      "annual": [
+        138.46654999996505,
+        104.549549999952,
+        104.549549999952,
+        104.02454999995038,
+        105.35354999994742
+      ],
+      "residual": 5.968558980384842e-13,
+      "receipt_sha256": "077a9203d6746a5d415c1bf13b19b41fdaa7416a07b2a608aef0d3955182923e",
+      "profile_sha256": "77f97bfaa3b5bf980c1309bf8f55d2efac10ea4fb7d64161d0f2dbb4c194820a",
+      "physical_cut_sha256": {
+        "BTCUSD_M1.csv": "4af7b4b5edb382ca80a2fba821faedf14edf323f9269bb16bb22ace0a869e56e",
+        "market_daily.csv": "3692cea79e2c29ffd464464795a8bcc29972e74a201136953a10e5a4231c8d37",
+        "eur_2012_2026.csv": "606db326b4cc93b42ba74f647ba070894da083d2c3c92c3d33531adb637439a5",
+        "base40057_symbol0.bin": "7935e5fc1fef6ea1d8342335a8088f3921850e51545c962ef863a1f79522ef60",
+        "base40057_symbol1.bin": "2e2655b19706d39439ae60ca420c2018152035a192af602a4a59520060b41dda",
+        "xau_2012_2026.csv": "d2d2d7ae95c4e5e907ea13232cb3f8ee4c9c394f9f24f3ce9452da0897f6a596"
+      }
+    },
+    {
+      "start": 2021,
+      "end_year": 2025,
+      "cost": 2,
+      "actual_cutoff": "2025-12-31T21:58:00Z",
+      "ending": 65.79890000000644,
+      "floating_dd_pct": 38.08677405998876,
+      "margin_pct": 22.93096111657388,
+      "sampled_mc_p95_pct": 57.978662174032394,
+      "sampled_mc": {
+        "12": {
+          "paths": 4000,
+          "p95": 52.7344636444402,
+          "p99": 59.24739104253219,
+          "breach60": 32
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 56.72501112269684,
+          "p99": 63.763747518306346,
+          "breach60": 112
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 57.27966659131399,
+          "p99": 64.05912609216536,
+          "breach60": 113
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 57.978662174032394,
+          "p99": 66.09022179563529,
+          "breach60": 140
+        }
+      },
+      "orders": 41,
+      "baskets": 41,
+      "baskets_per_month": 0.6833333333333333,
+      "changes": [],
+      "seed_requests": 41,
+      "unaffordable_min_lot": 2365,
+      "seed_halted": false,
+      "terminal_forced_closes": 0,
+      "annual": [
+        65.79890000000644,
+        65.79890000000644,
+        65.79890000000644,
+        65.79890000000644,
+        65.79890000000644
+      ],
+      "residual": 1.2789769243681803e-13,
+      "receipt_sha256": "1be91ff56a41dddd44759178aa707f4af23a3e54d302aaeb1d57a7822d8cb953",
+      "profile_sha256": "77f97bfaa3b5bf980c1309bf8f55d2efac10ea4fb7d64161d0f2dbb4c194820a",
+      "physical_cut_sha256": {
+        "BTCUSD_M1.csv": "4af7b4b5edb382ca80a2fba821faedf14edf323f9269bb16bb22ace0a869e56e",
+        "market_daily.csv": "3692cea79e2c29ffd464464795a8bcc29972e74a201136953a10e5a4231c8d37",
+        "eur_2012_2026.csv": "606db326b4cc93b42ba74f647ba070894da083d2c3c92c3d33531adb637439a5",
+        "base40057_symbol0.bin": "7935e5fc1fef6ea1d8342335a8088f3921850e51545c962ef863a1f79522ef60",
+        "base40057_symbol1.bin": "2e2655b19706d39439ae60ca420c2018152035a192af602a4a59520060b41dda",
+        "xau_2012_2026.csv": "d2d2d7ae95c4e5e907ea13232cb3f8ee4c9c394f9f24f3ce9452da0897f6a596"
+      }
+    }
+  ],
+  "decision": "All four five-year restarts missed US$1M and none activated growth. Native minimum-lot rejection count is a mechanism to investigate, not a recommendation to remove broker constraints. Distinct historical bootstrap candidates must demonstrate affordable minimum-lot execution and better paired-cost growth on independent starts before another full-range trial. Donor geometry CP137A already rejected; FAST10 frozen diagnostic shares original 10512 tape with STATIC08/UNCAPPED40. No change to freeze, main, LIVE, broker or VPS."
+}
