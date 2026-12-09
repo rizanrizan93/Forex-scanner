@@ -1,0 +1,100 @@
+{
+  "checkpoint": "CAAE_CP134A_IMMUTABLE_STRATEGY_MANDATE",
+  "date": "2026-12-09",
+  "status": "RESEARCH_MANDATE_LOCKED_GUARD_FIXTURES_PASS_NATIVE_PORT_PENDING",
+  "objective": {
+    "primary": "MAXIMUM_GEOMETRIC_CAPITAL_GROWTH",
+    "initial_usd": 100,
+    "five_year_target_usd": 1000000,
+    "five_year_test": "multiple independent activation windows, no deposits or resets inside each run",
+    "long_horizon_min_target_usd": 10000000000,
+    "maximum": "UNCAPPED",
+    "targets_not_guarantees": true
+  },
+  "universe": [
+    "XAUUSD",
+    "EURUSD",
+    "BTCUSD"
+  ],
+  "leverage": 200,
+  "wallet": "one continuous shared wallet",
+  "strategy_contract": {
+    "immutable": [
+      "source and original config version",
+      "entry conditions",
+      "exit conditions",
+      "stop loss/take profit logic and original parameter values",
+      "momentum BUY/SELL rules and source-generated direction",
+      "indicators, timeframe, filters, session, thresholds",
+      "trailing/partial close",
+      "layering/pyramiding/add-on and basket ownership",
+      "original position sizing formula, risk multipliers and rounding rules"
+    ],
+    "only_mutable_order_field": "quantity for original entry/add-on, calculated by original native sizing rule using contemporaneous equity/allocated capital; no optimization of sizing coefficients",
+    "existing_baskets": "Original strategy owns and manages its basket through original lifecycle. Selector chooses admission of new baskets, not changes to existing exits/add-on rules. No forced close for selector preference. Actual broker feasibility and stop-out still apply.",
+    "direction": "Select among native active BUY or SELL proposals; do not flip, synthesize or rewrite original direction. Strategies capable of both retain both original momentum rules.",
+    "identity": "source, configuration, momentum, execution and sizing fingerprints verified before registration; original source and config not modified. Preserve separate contracts for distinct proven configurations."
+  },
+  "selector": {
+    "only_adaptive": [
+      "new-basket admission among original strategy intents",
+      "capital allocation across selected strategies, via permitted sizing input",
+      "reversible preference based on strictly available market data and matured outcome evidence"
+    ],
+    "evidence": "Matched nonoverlapping comparable windows, including inactivity, actual costs, wallet affordability. Rank by realized net log growth and regime compatibility. Prior historical performance may be explicit cold-start prior, never treated as unseen validation.",
+    "no": [
+      "calendar-year routing",
+      "permanent phase transition",
+      "future candle, future settlement or future regime labels",
+      "retrospective gate/admission lists used as live signals",
+      "parameter retuning or rewriting BUY/SELL",
+      "artificial position count ceiling",
+      "unverified promise of profitability"
+    ],
+    "risk": "retain actual broker capacity, margin, liquidation/stop-out, minimum lot, liquidity and fill feasibility. Report prior research DD/MC 60% and margin 50% evaluation thresholds; do not silently stack additional freeze or veto rules into original strategy logic. Any hard portfolio policy and its effect must be separately declared and tested."
+  },
+  "donor_references": {
+    "CP106_CP107": {
+      "ref": "freeze/rizan-cp106-cp107-paired-20261208",
+      "role": "growth reference; original strategy contracts, not historical admission calendar"
+    },
+    "CP131A": {
+      "ref": "6ffe091efef586f6977087ff15e200148495af32",
+      "role": "same-alternative-feed native compounding control"
+    },
+    "V4": {
+      "ref": "cf614945f66a515cdf964b294b068dad2a2ce08c",
+      "role": "native basket execution and original signals"
+    },
+    "STATIC08_UNCAPPED40": {
+      "ref": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+      "role": "original proven distinct contracts; do not combine parameters blindly"
+    },
+    "CP17B": {
+      "ref": "a9a986d8eab997c10465a5e633fff3470e0daf81",
+      "role": "preserve original adaptive sizing contract only where it belongs; do not impose it on unrelated strategies"
+    },
+    "CP117": {
+      "ref": "8cc75f41eec185c204dd38487807287334c04585",
+      "role": "original early-growth contracts"
+    },
+    "FAST10_CP49": "recover and pin exact original executable contracts before admission; not certified adapters yet"
+  },
+  "validation": [
+    "native standalone parity per strategy under matched inputs",
+    "immutable intent fingerprint and original exit/layer parity",
+    "timestamp and future perturbation checks",
+    "shared wallet full native replay 2012-2026 normal and 2x",
+    "rolling activation windows and independent forward data",
+    "report floating DD, paired-cost MC P95 including controller-in-loop, margin, fills/rejections, ledger and broker capacity"
+  ],
+  "current": {
+    "guard_commit": "1d71e94044c6e7cde53371cee04f0e35c5ce2940",
+    "fixture_tests": 17,
+    "fixture_passed": 17,
+    "native_integration": false,
+    "new_financial_replay": false,
+    "limitation": "Guard tests compare trusted-provided original intents, fingerprints and native sizing receipts; actual native fingerprint computation, receipt provenance, ownership enforcement and atomic reservations still require implementation. Full donor source and exact canonical input recovery remain incomplete. No claim of complete CAAE."
+  },
+  "protection": "Do not modify main, previous frozen refs, VPS or LIVE bots."
+}
