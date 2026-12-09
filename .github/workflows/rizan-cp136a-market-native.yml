@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 'd26b1d7c35b4f0ac0c70c68ca11cda2bf2159447'
+          ref: 'edb06ffcf78d155c9a3d266142a38349188162eb'
           path: caae-source
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -68,7 +68,7 @@ jobs:
           python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp134b.py "$work"
           python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp134c_history_cursor.py "$work"
           python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp135a_bear_xau.py "$work" bear-source/research/bear_intraday_v2_20261202
-          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp136a.py "$work" research/8962_equity_capacity_v4_20261201/HandoffGate/D1HandoffGate.cs
+          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp136a.py "$work" caae-source/research/rizan_v8_unified_20261205/caae/D1HandoffGate.cs
           cp "$work/native_replay/SeedController.cs" "$RUNNER_TEMP/CP128_SeedController.cs"
           dotnet publish "$work/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/build"
           cd "$RUNNER_TEMP/build"
