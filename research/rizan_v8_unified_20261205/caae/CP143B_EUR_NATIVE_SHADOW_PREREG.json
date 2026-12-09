@@ -1,0 +1,20 @@
+{
+  "checkpoint": "CP143B_EUR_NATIVE_SHADOW_EARLY_GROWTH",
+  "status": "PREREGISTERED",
+  "parent": "80737f238e569bcea79983b8e41f063914bd29cd",
+  "objective": "Establish native paired-cost evidence for earlier independent EUR growth admission, instead of activating all growth contracts or weakening ownership checks. Use original EUR BUY and SELL variants, XAU and BTC not admitted in shadow. Diagnostic virtual wallet only; main starts $100.",
+  "arms": [
+    {
+      "cost": 1
+    },
+    {
+      "cost": 2
+    }
+  ],
+  "period": "2012-2018 with physically bounded EUR/XAU prices; BTC loader only uses first available 2019 month, no BTC trading",
+  "initial_virtual": 5000,
+  "source": "CP140C isolated native runtime build recipe, original frozen growth profile from CP136A with seed and addon disabled; replace diagnostic filter with EUR-only original tape (both sides, no new signals)",
+  "rules": "Same original entry/exit/side/sizing, portfolio budget and cost model. Compare net profit, paired EUR BUY/SELL outcomes, affordable fills, floating DD and sampled MC. Retain baseline if no robust edge. Native allocator integration requires authenticated intent and reservation lifecycle; not weaken existing NoForeignExposure guard just to create overlap.",
+  "limitations": "Standalone shadow does not replicate main-wallet interactions; same historical chosen contracts. New research build and replay, not actual financial performance of combined CAAE.",
+  "production_changes": false
+}
