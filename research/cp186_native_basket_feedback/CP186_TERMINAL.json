@@ -1,0 +1,114 @@
+{
+  "checkpoint": "CP186_NATIVE_BASKET_FEEDBACK",
+  "parent": "f8707ceb33107f6c73bce1c8f3dc3e4503f01d79",
+  "status": "8_CHALLENGER_REPLAYS_1_REGRESSION_COMPLETE_NO_PROMOTION",
+  "build": "71a0876b7c69aed56249f4eeb7d21b3a47e7dd62",
+  "workflow": 48981924476,
+  "runtime_artifact": 16620485166,
+  "runtime_sha256": "f48b0db7896b81cf4904d137995e64beb9159ccf835dd68c4e368c69cfe08b4e",
+  "rows": [
+    {
+      "start": 2012,
+      "cost": 1,
+      "control": 9659.609,
+      "feedback": 9262.2259,
+      "dd": 60.9292,
+      "mc": 70.5682,
+      "margin": 44.9723
+    },
+    {
+      "start": 2012,
+      "cost": 2,
+      "control": 2360.204,
+      "feedback": 2267.4811,
+      "dd": 76.2176,
+      "mc": 75.9972,
+      "margin": 44.8546
+    },
+    {
+      "start": 2014,
+      "cost": 1,
+      "control": 98.4295,
+      "feedback": 109.1308,
+      "dd": 47.394,
+      "mc": 73.9188,
+      "margin": 44.2637
+    },
+    {
+      "start": 2014,
+      "cost": 2,
+      "control": 59.4635,
+      "feedback": 60.0305,
+      "dd": 49.7354,
+      "mc": 77.2327,
+      "margin": 42.6661
+    },
+    {
+      "start": 2024,
+      "cost": 1,
+      "control": 129.748,
+      "feedback": 118.6498,
+      "dd": 52.9467,
+      "mc": 82.6839,
+      "margin": 43.4503
+    },
+    {
+      "start": 2024,
+      "cost": 2,
+      "control": 52.3631,
+      "feedback": 53.425,
+      "dd": 48.4264,
+      "mc": 80.1671,
+      "margin": 44.189
+    },
+    {
+      "start": 2026,
+      "cost": 1,
+      "control": 65.7773,
+      "feedback": 65.7773,
+      "dd": 47.2039,
+      "mc": 64.3761,
+      "margin": 18.3183
+    },
+    {
+      "start": 2026,
+      "cost": 2,
+      "control": 64.8434,
+      "feedback": 64.8434,
+      "dd": 47.4344,
+      "mc": 65.9271,
+      "margin": 18.5007
+    }
+  ],
+  "summary": {
+    "geomean_control": 210.58088081052125,
+    "geomean_feedback": 209.56391648437136,
+    "min_control": 52.36311959719357,
+    "min_feedback": 53.42501433403335,
+    "wins": 3,
+    "ties": 2,
+    "risk_pass": 0,
+    "settled": 601,
+    "reduced_attempts": 356,
+    "missing": 0,
+    "max_ledger_residual": 1.1095835361629725e-10
+  },
+  "regression": {
+    "start": 2014,
+    "cost": 1,
+    "balance": 98.42949999994492,
+    "orders": 214,
+    "ledger_exact": true,
+    "order_ledger_exact": true
+  },
+  "evidence": {
+    "archive": "RIZAN_CP186_NATIVE_BASKET_FEEDBACK.zip",
+    "bytes": 1926191,
+    "sha256": "77f1898a8967a09d2cf413034c61b1cc76a1baea17683f679cdea3f62425d030",
+    "entries": 67
+  },
+  "limitations": [
+    "Executed basket feedback only, not independent full basket counterfactual shadows. Fixed risk multiplier 0.5–1, last16 min8. Entry/bracket donors unchanged. Four starts, late periods truncated. M1 modeled sampled equity MC, B2 spread unchanged. No LIVE changes."
+  ],
+  "decision": "Reject promotion; retain CP183. Next independent native donor reference portfolios with strictly matured evidence; no year-specific selection."
+}
