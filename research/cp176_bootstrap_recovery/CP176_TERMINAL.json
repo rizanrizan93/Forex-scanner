@@ -1,0 +1,245 @@
+{
+  "checkpoint": "CP176_BOOTSTRAP_RECOVERY",
+  "parent": "bb0ed8c5d47e4be9522adec21baf3cd380b37d81",
+  "status": "EARLY_GROWTH_RECOVERED_NO_UNIFIED_PROMOTION",
+  "initial": 100,
+  "leverage": 200,
+  "native_runtime_artifact": 16600918784,
+  "source_recovery": {
+    "workflow": 48946633875,
+    "artifact": 16605131523,
+    "source_manifest_pass": true,
+    "seven_extra_raw_families_exact": true,
+    "base_raw_hash_mismatch": true,
+    "base_rows_eur": [
+      1573,
+      1565
+    ],
+    "base_rows_xau": [
+      969,
+      947
+    ],
+    "physical_2016_selector_prefix_exact": true,
+    "seed_hash_eur": "19d32cedc32f785d6861bcd8a389c52af44a865b820e4a582c14e994fffa6d93",
+    "seed_hash_xau": "54d5fcb75e4124b9889d3419be4525e2bdb571fdd43f2bcda2c67e4ae6e2ecad",
+    "annual_financial_parity_with_archived_CP136A_CP140D_2012_2018": true,
+    "bitwise_frozen_seed_parity": false
+  },
+  "arms": [
+    {
+      "id": "M7",
+      "start": 2012,
+      "end": 2016,
+      "normal": 52.941,
+      "stress": 53.356,
+      "ddNormal": 50.3554,
+      "ddStress": 49.8534,
+      "mcNormal": 76.62,
+      "mcStress": 77.64
+    },
+    {
+      "id": "7700_G25",
+      "start": 2012,
+      "end": 2016,
+      "normal": 3054.6325,
+      "stress": 1439.6915,
+      "ddNormal": 46.7987,
+      "ddStress": 44.1019,
+      "mcNormal": 69.49,
+      "mcStress": 70.32
+    },
+    {
+      "id": "7613",
+      "start": 2012,
+      "end": 2016,
+      "normal": 1123.152,
+      "stress": 791.3,
+      "ddNormal": 46.505,
+      "ddStress": 54.6735,
+      "mcNormal": 75.73,
+      "mcStress": 75.83
+    },
+    {
+      "id": "7522",
+      "start": 2012,
+      "end": 2016,
+      "normal": 1116.0465,
+      "stress": 673.0855,
+      "ddNormal": 55.4029,
+      "ddStress": 59.1261,
+      "mcNormal": 81.74,
+      "mcStress": 83.37
+    },
+    {
+      "id": "7700_ADAPT_GEOMETRIC",
+      "start": 2012,
+      "end": 2016,
+      "normal": 604.51,
+      "stress": 130.26,
+      "ddNormal": 43.86,
+      "ddStress": 47.53,
+      "mcNormal": 77.62,
+      "mcStress": 80.59
+    },
+    {
+      "id": "7700_ADAPT_TAIL",
+      "start": 2012,
+      "end": 2016,
+      "normal": 403.13,
+      "stress": 326.27,
+      "ddNormal": 39.53,
+      "ddStress": 40.33,
+      "mcNormal": 69.08,
+      "mcStress": 72.28
+    },
+    {
+      "id": "7700_G20",
+      "start": 2012,
+      "end": 2018,
+      "normal": 2024.67,
+      "stress": 798.32,
+      "ddNormal": 47.18,
+      "ddStress": 52.32,
+      "mcNormal": 76.21,
+      "mcStress": 77.35
+    },
+    {
+      "id": "7700_G25",
+      "start": 2012,
+      "end": 2018,
+      "normal": 3513.88,
+      "stress": 1493.67,
+      "ddNormal": 48.77,
+      "ddStress": 44.1,
+      "mcNormal": 71.83,
+      "mcStress": 74.57
+    },
+    {
+      "id": "7700_CAP4G20",
+      "start": 2012,
+      "end": 2018,
+      "normal": 3385.45,
+      "stress": 1075.59,
+      "ddNormal": 46.88,
+      "ddStress": 60.75,
+      "mcNormal": 73.67,
+      "mcStress": 73.79
+    },
+    {
+      "id": "7700_G35",
+      "start": 2012,
+      "end": 2018,
+      "normal": 7492.47,
+      "stress": 2784.52,
+      "ddNormal": 60.42,
+      "ddStress": 60.13,
+      "mcNormal": 75.06,
+      "mcStress": 76.77
+    },
+    {
+      "id": "SOURCE15_CP117_RECONSTRUCTED",
+      "start": 2012,
+      "end": 2018,
+      "normal": 606029.4374998495,
+      "stress": 268154.4195002966,
+      "ddNormal": 36.442062968674,
+      "ddStress": 38.41626578028637,
+      "mcNormal": 51.73806420867174,
+      "mcStress": 59.22295588119316
+    },
+    {
+      "id": "SOURCE15_BUFFER025",
+      "start": 2012,
+      "end": 2018,
+      "normal": 541065.69699985,
+      "stress": 90684.98400011632,
+      "ddNormal": 37.15341341369602,
+      "ddStress": 49.54716623195912,
+      "mcNormal": 55.40620943082763,
+      "mcStress": 63.30585549112905
+    },
+    {
+      "id": "SOURCE15_AUGMENT",
+      "start": 2012,
+      "end": 2018,
+      "normal": 592365.5874998494,
+      "stress": 256317.5190002972,
+      "ddNormal": 36.442062968674,
+      "ddStress": 38.530852259656434,
+      "mcNormal": 52.007874349927235,
+      "mcStress": 60.22455523623726
+    },
+    {
+      "id": "SOURCE15_START2014",
+      "start": 2014,
+      "end": 2018,
+      "normal": 9173.086999992674,
+      "stress": 4516.730500005022,
+      "ddNormal": 43.522590330440664,
+      "ddStress": 48.06001424705508,
+      "mcNormal": 61.273438439456235,
+      "mcStress": 55.418866643219424
+    }
+  ],
+  "selected_early_reference": {
+    "id": "SOURCE15_CP117_RECONSTRUCTED",
+    "annual_normal": [
+      910.3819999999616,
+      7686.760499999125,
+      60308.90899999567,
+      260169.4144999694,
+      479055.3974999354,
+      541787.5874998986,
+      606029.4374998495
+    ],
+    "annual_stress": [
+      924.395500000139,
+      5564.155000001737,
+      29554.22350000614,
+      130140.18350004838,
+      264065.8735001413,
+      269460.12850020407,
+      268154.4195002966
+    ],
+    "margin": [
+      37.21041774012722,
+      33.85744393597467
+    ],
+    "baskets": [
+      1759,
+      1761
+    ],
+    "pf": [
+      1.2983060405017297,
+      1.1396606109188157
+    ],
+    "seed_group_switches": 0,
+    "receipt_hashes": [
+      "49a4995697001b380de02712a063ccdfcb9e23ab7cf5c42485e7ccffb9c92f13",
+      "fa33d25604464fbc8a6c573e261fbad8d9935e0cf82b8c0c9ba8c51b66103106"
+    ]
+  },
+  "integrity": {
+    "runs": 28,
+    "execution_errors": 0,
+    "open_at_end": 0,
+    "forced_closes": 0,
+    "initial_contributions_only": 100,
+    "max_abs_ledger_residual": 8.149072527885437e-10
+  },
+  "evidence": {
+    "archive": "RIZAN_CP176_BOOTSTRAP_RECOVERY_EVIDENCE.zip",
+    "bytes": 6445293,
+    "entries": 168,
+    "sha256": "d619b60fb328546ec664dfeea81c685546e303e6c76e8381a9a8ad9b03eeeff1",
+    "full_terminal_sha256": "29c7de11f9e2c60e01a108e94e7ea1248189ad9884f1f2c512e8e9503c318b68"
+  },
+  "decision": "Retain recovered SOURCE15/CP117 as early market research reference; reject relaxed XAU mask, 7700 alternatives, adaptive 7700, buffer025 and supplemental four signals. Fresh start 2014 remains weak. Preserve CP136A and M5 growth references; no promotion or LIVE changes.",
+  "next": "Extend SOURCE15 raw formulas and matured selection continuously across all dates; supplement missing early XAU BUY and later BTC seed contracts with independently matured evidence, use native portfolio selection and test all five-year starts including 2013–2018, paired costs, full replay and controller-in-loop MC.",
+  "limitations": [
+    "No BTC data before 2019; no artificial bars traded. Recovered early strategy traded EUR BUY/SELL and XAU SELL, not all 18 slots.",
+    "Historical library selection, overlapping windows, modeled M1 execution, not prospective. MC sampled equity block bootstrap 4000 paths per length 12/24/48/96, not controller-in-loop. B2 spread unchanged.",
+    "No complete new 2012–2026 unified replay or new functional cBot build, no full CP172 integration.",
+    "Source15 2014 start ends $9,173/$4,517; five-year target and MC normal fail. No universal robustness claim."
+  ]
+}
