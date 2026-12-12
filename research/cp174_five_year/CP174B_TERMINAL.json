@@ -1,0 +1,98 @@
+{
+  "checkpoint": "CP174B_M5_FIVE_YEAR_NATIVE",
+  "status": "FIVE_YEAR_GROWTH_TARGET_MET_BOTH_COSTS_MC_FAIL_NO_PROMOTION",
+  "parent": "7042c60c5b76d45720e0781c1eadc59c09c06245",
+  "initial": 100,
+  "leverage": 200,
+  "period": "2019-01-01 through 2023-12-29T21:58:00Z (last common market session)",
+  "runtime_artifact": 16600918784,
+  "profile": "CP173A M5 unchanged except start 2019/end 2023 and identifier; no seed, CP172 not integrated",
+  "input_audit": {
+    "xau": {
+      "rows": 2077403,
+      "sha256": "347c7dc6e530431198f5eaa3d129be4485a583b3a968f90ced7d3518d31e2d8b"
+    },
+    "eur": {
+      "rows": 2182177,
+      "sha256": "361074b80a02ef7886aa883fc4bb8d6dab88f46652d6c6dcf96789d8c486dcff"
+    },
+    "btc": {
+      "rows": 2629440,
+      "sha256": "60b3ecf759f5d3a5ae97607aacb15e73792e8d786f9613af173f6288b4a4c4a3"
+    },
+    "old_eur_bytes": 110489849,
+    "repaired_eur_bytes": 125580425,
+    "old_eur_prefix_byte_exact": true,
+    "all_timestamp_monotonic_unique": true
+  },
+  "initial_incomplete_replay": {
+    "cutoff": "2023-03-06T02:13:00Z",
+    "normal": 4712314.3053143555,
+    "stress": 527604.6691593373,
+    "reason": "local prepared EUR CSV truncated; repaired from original raw archive without inventing prices"
+  },
+  "normal": {
+    "end": 12736343.10508691,
+    "dd": 58.000992452118695,
+    "margin": 45.227588074053045,
+    "mc": 81.69689787891126,
+    "pf": 1.601146340770348,
+    "baskets": 668,
+    "orders": 8381,
+    "annual": [
+      3126.477548165116,
+      96818.47351706812,
+      246482.9551401225,
+      1927206.3531649937,
+      12736343.10508691
+    ],
+    "max_logical_children": 239271,
+    "max_modeled_positions": 142,
+    "max_gross_notional": 503632527.4162055,
+    "top3_fraction_net_pnl": 0.5915168079370794
+  },
+  "stress": {
+    "end": 1755028.181483525,
+    "dd": 59.81200047122748,
+    "margin": 44.50675816886353,
+    "mc": 83.1732677981018,
+    "pf": 1.70890932728106,
+    "baskets": 660,
+    "orders": 2639,
+    "annual": [
+      1150.6744751914307,
+      9192.49121067335,
+      18213.3823230987,
+      117167.05676547268,
+      1755028.181483525
+    ],
+    "max_logical_children": 38902,
+    "max_modeled_positions": 26,
+    "max_gross_notional": 70851640.11955762,
+    "top3_fraction_net_pnl": 0.5487358665948544
+  },
+  "integrity": {
+    "both_exit0": true,
+    "errors": 0,
+    "open": 0,
+    "forced_closes": 0,
+    "additional_cashflows": 0,
+    "first_four_annual_exact": true,
+    "closed_months_before_march2023_exact": true
+  },
+  "mc": "Sampled equity circular block bootstrap, 4000 paths per length 12/24/48/96, worst P95; not controller-in-loop",
+  "evidence": {
+    "archive": "RIZAN_CP174_NATIVE_FIVE_YEAR_EVIDENCE.zip",
+    "sha256": "324e2b7518fa8e20ab3b675eac74cb6ccd8a7cee4178474243bae450c53736c7",
+    "bytes": 10955024,
+    "entries": 27,
+    "terminal_sha256": "4a224a65f8a01dbb93d10635790d492f5cf259ff6c97b7bf31853b16652bff41"
+  },
+  "decision": "Retain as historical growth challenger; no promotion. Five-year balance target met for one start, but MC, basket frequency and independent prospective robustness remain unmet. Sideways attr negative across most slots; use independently matured paired-cost evidence, not ex-post directional ban. Preserve CP136A; no production changes.",
+  "limitations": [
+    "Modeled M1, very large logical child sizing, broker capacity not verified.",
+    "One start only; preselected historical strategy library; no independent prospective proof.",
+    "B2 doubles modeled costs but recorded spread unchanged.",
+    "No CP172 full integration or CP136A seed parity."
+  ]
+}
