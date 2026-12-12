@@ -1,0 +1,215 @@
+{
+  "checkpoint": "CP187_INDEPENDENT_NATIVE_REFERENCE",
+  "status": "30_PRIMARY_REPLAYS_3_WARMUP_REGRESSIONS_COMPLETE_NO_PROMOTION",
+  "parent": "7f203a6c8c5990e174a0e5c3cff08afad814df76",
+  "build": "964923b8f9f855cd61c40ad96f004340b86f5623",
+  "workflow": 49033284095,
+  "runtime_artifact": 16642081754,
+  "runtime_sha256": "6d5703692de7c1458f3045ade47f29b3bd734fb7d869bc0b6e57617afc39d8f7",
+  "initial": 100,
+  "leverage": 200,
+  "reference": {
+    "paired_rows": 2745,
+    "source": "CP179 annual seed-only and CP175 M5 growth-only executed reference portfolios",
+    "sha256": "87d517dcaf8f333d5dd68d85f835b0a1ffdd1edac5332bca9d205ead594b1049"
+  },
+  "rows": [
+    {
+      "start": 2012,
+      "end": 2016,
+      "full5": true,
+      "normal": 8803.72,
+      "stress": 2088.57,
+      "ddN": 61.03,
+      "ddS": 76.16,
+      "mcN": 71.33,
+      "mcS": 77.13
+    },
+    {
+      "start": 2013,
+      "end": 2017,
+      "full5": true,
+      "normal": 492.93,
+      "stress": 264.31,
+      "ddN": 51.9,
+      "ddS": 54.73,
+      "mcN": 74.3,
+      "mcS": 75.96
+    },
+    {
+      "start": 2014,
+      "end": 2018,
+      "full5": true,
+      "normal": 77.33,
+      "stress": 59.67,
+      "ddN": 50.15,
+      "ddS": 49.49,
+      "mcN": 75.01,
+      "mcS": 77.73
+    },
+    {
+      "start": 2015,
+      "end": 2019,
+      "full5": true,
+      "normal": 2682.36,
+      "stress": 1441.64,
+      "ddN": 58.59,
+      "ddS": 61.3,
+      "mcN": 74,
+      "mcS": 77.6
+    },
+    {
+      "start": 2016,
+      "end": 2020,
+      "full5": true,
+      "normal": 5192.71,
+      "stress": 3316.24,
+      "ddN": 57.6,
+      "ddS": 62.12,
+      "mcN": 83,
+      "mcS": 78.28
+    },
+    {
+      "start": 2017,
+      "end": 2021,
+      "full5": true,
+      "normal": 30420.65,
+      "stress": 16116.52,
+      "ddN": 58.27,
+      "ddS": 50.81,
+      "mcN": 86.17,
+      "mcS": 85.47
+    },
+    {
+      "start": 2018,
+      "end": 2022,
+      "full5": true,
+      "normal": 1175890.55,
+      "stress": 57909.09,
+      "ddN": 58,
+      "ddS": 61.13,
+      "mcN": 85.21,
+      "mcS": 84.97
+    },
+    {
+      "start": 2019,
+      "end": 2023,
+      "full5": true,
+      "normal": 2292238.15,
+      "stress": 1735314.38,
+      "ddN": 58.8,
+      "ddS": 61.94,
+      "mcN": 83.84,
+      "mcS": 84.92
+    },
+    {
+      "start": 2020,
+      "end": 2024,
+      "full5": true,
+      "normal": 22091452.38,
+      "stress": 2263296.82,
+      "ddN": 64.45,
+      "ddS": 69.12,
+      "mcN": 80.66,
+      "mcS": 83.91
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "full5": true,
+      "normal": 3890217.43,
+      "stress": 498564.12,
+      "ddN": 66.9,
+      "ddS": 67.83,
+      "mcN": 82.31,
+      "mcS": 85.37
+    },
+    {
+      "start": 2022,
+      "end": 2026,
+      "full5": false,
+      "normal": 16820004.26,
+      "stress": 1287471,
+      "ddN": 65.84,
+      "ddS": 67.6,
+      "mcN": 83.84,
+      "mcS": 86.87
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "full5": false,
+      "normal": 16984.88,
+      "stress": 386.39,
+      "ddN": 58.97,
+      "ddS": 54.71,
+      "mcN": 87.33,
+      "mcS": 82.37
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "full5": false,
+      "normal": 124.29,
+      "stress": 117.07,
+      "ddN": 54.41,
+      "ddS": 52.28,
+      "mcN": 79.86,
+      "mcS": 82.47
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "full5": false,
+      "normal": 51.35,
+      "stress": 51.05,
+      "ddN": 49.29,
+      "ddS": 49.65,
+      "mcN": 71.83,
+      "mcS": 72.27
+    },
+    {
+      "start": 2026,
+      "end": 2026,
+      "full5": false,
+      "normal": 66.55,
+      "stress": 65.29,
+      "ddN": 47.15,
+      "ddS": 47.71,
+      "mcN": 63.76,
+      "mcS": 65.44
+    }
+  ],
+  "summary": {
+    "control_geomean": 14355.116182186077,
+    "challenger_geomean": 25051.852957609117,
+    "control_min": 59.46350000002419,
+    "challenger_min": 59.66700000002428,
+    "matched_wins": 14,
+    "profit_both": 9,
+    "million_both": 2,
+    "normal_million": 4,
+    "dd_both": 3,
+    "mc_both": 0,
+    "riskpass": 0,
+    "max_margin": 45.972548608065935,
+    "errors": 0,
+    "open": 0,
+    "forced": 0,
+    "all_contributions_100": true,
+    "max_abs_ledger_residual": 9.57399606704712e-7
+  },
+  "evidence": {
+    "archive": "RIZAN_CP187_ROLLING_REFERENCE_EVIDENCE.zip",
+    "bytes": 41312474,
+    "entries": 154,
+    "sha256": "6e12a73ecc5da8f680d02579184a7c7e2a1fddce62a8af5d7ab7da35fccfad44",
+    "terminal_sha256": "6025fe6269e7d623c18d14243a9245bf1f9db38fbfaca214cd180093cb0b9b11"
+  },
+  "limitations": [
+    "Reference baskets are archived independent reference portfolios, not exhaustive counterfactual native shadows; path-dependent paired execution selection and incomplete coverage. CP175 archived market inputs differ from CP183 canonical inputs.",
+    "Full source market hashes verified; early groups physical end prefixes. B1 2019–21 warmup 2016, B1 2022–23 warmup 2019, B1 2024–26 warmup 2021; B2 2019–26 full history. Short/full B2 2024–26 exact order/basket/equity/annual regression; no full-history parity for shortened B1 2019–23. OOM retries, unchanged strategy settings.",
+    "Fresh simulations within batch. 2022+ truncated Oct 9 2026. Historical M1 modeled, B2 spread unchanged, MC sampled-equity not controller-in-loop. No LIVE changes."
+  ],
+  "decision": "No promotion; higher geomean and 2 paired million-dollar starts unchanged, but all risk fail and late starts weak. Preserve CP183 control and CP187 challenger."
+}
