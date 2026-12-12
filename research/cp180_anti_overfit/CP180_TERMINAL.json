@@ -1,0 +1,189 @@
+{
+  "checkpoint": "CP180_ANTI_OVERFIT_JOINT_AND_SLOT",
+  "parent": "4d192eb02e7fd561ee18a546a0f3ae0135acf192",
+  "status": "14_NATIVE_RUNS_COMPLETE_BOTH_CHALLENGERS_REJECTED",
+  "initial_usd": 100,
+  "leverage": 200,
+  "A": {
+    "commit": "fe44c6c552363292cf2f66e940d050bc8b469192",
+    "workflow": 48958926949,
+    "artifact": 16610172292,
+    "runtime_sha256": "328b276e8c31f9245e8c39b0cac31d19322874d69c88753b6c8dbf83172fb75b",
+    "arms": [
+      {
+        "start": 2012,
+        "end": 2016,
+        "cost": 1,
+        "balance": 4025.07,
+        "dd": 66.58,
+        "mc": 77.58,
+        "margin": 45.01,
+        "baskets": 1125,
+        "btc": 0
+      },
+      {
+        "start": 2015,
+        "end": 2019,
+        "cost": 1,
+        "balance": 1547.83,
+        "dd": 56.15,
+        "mc": 75.02,
+        "margin": 45.68,
+        "baskets": 1312,
+        "btc": 18
+      },
+      {
+        "start": 2019,
+        "end": 2023,
+        "cost": 1,
+        "balance": 249829.76,
+        "dd": 58.62,
+        "mc": 86.97,
+        "margin": 44.92,
+        "baskets": 1617,
+        "btc": 100
+      },
+      {
+        "start": 2021,
+        "end": 2025,
+        "cost": 1,
+        "balance": 145.42,
+        "dd": 53.1,
+        "mc": 85.95,
+        "margin": 44.16,
+        "baskets": 478,
+        "btc": 19
+      },
+      {
+        "start": 2012,
+        "end": 2016,
+        "cost": 2,
+        "balance": 1056.08,
+        "dd": 79.58,
+        "mc": 81.96,
+        "margin": 44.94,
+        "baskets": 907,
+        "btc": 0
+      },
+      {
+        "start": 2015,
+        "end": 2019,
+        "cost": 2,
+        "balance": 553.23,
+        "dd": 53.34,
+        "mc": 75.99,
+        "margin": 44.36,
+        "baskets": 535,
+        "btc": 18
+      },
+      {
+        "start": 2019,
+        "end": 2023,
+        "cost": 2,
+        "balance": 3714.54,
+        "dd": 58.71,
+        "mc": 83.51,
+        "margin": 40.38,
+        "baskets": 1453,
+        "btc": 80
+      },
+      {
+        "start": 2021,
+        "end": 2025,
+        "cost": 2,
+        "balance": 108.28,
+        "dd": 52.29,
+        "mc": 86.11,
+        "margin": 44.88,
+        "baskets": 320,
+        "btc": 17
+      }
+    ],
+    "matched_control_min": 65.79890000000644,
+    "matched_control_geomean": 1039.313270546427,
+    "matched_challenger_min": 108.2774655264038,
+    "matched_challenger_geomean": 1643.3412227289753
+  },
+  "B": {
+    "commit": "c4c19e149ab06a82c84e1c309826ba0d98e8a970",
+    "workflow": 48959363661,
+    "artifact": 16610403101,
+    "runtime_sha256": "bdee2ec909b14145392930d5855508841d1012ee2a770be6188274ddf4316ebc",
+    "arms": [
+      {
+        "start": 2012,
+        "end": 2012,
+        "cost": 1,
+        "balance": 910.38,
+        "dd": 26.62,
+        "mc": 44.77
+      },
+      {
+        "start": 2015,
+        "end": 2015,
+        "cost": 1,
+        "balance": 397.86,
+        "dd": 24.28,
+        "mc": 45.96
+      },
+      {
+        "start": 2019,
+        "end": 2019,
+        "cost": 1,
+        "balance": 73.35,
+        "dd": 44.48,
+        "mc": 66.21
+      },
+      {
+        "start": 2012,
+        "end": 2012,
+        "cost": 2,
+        "balance": 924.4,
+        "dd": 22.17,
+        "mc": 42.01
+      },
+      {
+        "start": 2015,
+        "end": 2015,
+        "cost": 2,
+        "balance": 282.89,
+        "dd": 27.46,
+        "mc": 46.34
+      },
+      {
+        "start": 2019,
+        "end": 2019,
+        "cost": 2,
+        "balance": 67.41,
+        "dd": 44.24,
+        "mc": 63.87
+      }
+    ],
+    "candidate_count_2019": 1449,
+    "admitted_2019": 24
+  },
+  "integrity": {
+    "runs": 14,
+    "exit_codes_all_zero": true,
+    "execution_errors": 0,
+    "open_positions": 0,
+    "forced_closes": 0,
+    "contributions_each": 100,
+    "max_abs_ledger_residual": 2.3283064365386963e-10
+  },
+  "evidence": {
+    "archive": "RIZAN_CP180_ANTI_OVERFIT_EVIDENCE.zip",
+    "bytes": 7553237,
+    "entries": 64,
+    "sha256": "0ec1a3bed24510814152907dd6c2a81d59ae88351d1f9855b3f6be53c8cda88e",
+    "terminal_sha256": "0b9f5675f1070c7d137f4eb06f6ec788b4aa900db61031fb060d5c8f11917840",
+    "promotion_gate_sha256": "6524308f14566dcaebc0033a89da411c6d53ee9787a6b0f9527df1ec616ca177",
+    "gate_selftest": "PASS six fail-closed assertions; no live authorization"
+  },
+  "decision": "No promotion. A improves matched worst balance and geometric mean, but DD/MC fail and early growth collapses. B overly sparse and fails 2019. Next: strategy coverage across pair/side/regime with independently matured paired-cost full basket shadow evidence, one allocator; no year-specific tuning. Evaluate all 15 annual starts and rolling five-year horizons; require sealed unseen prospective period for promotion.",
+  "limitations": [
+    "A joint availability and fixed native ordering, not learned individual competition. B growth proxy gate only, bootstrap unchanged, addon disabled.",
+    "A four five-year starts, B three annual starts; no all-start replay of new variants. Historical windows reused, no independent holdout. B physical prefix ending 2019 with prebuilt indicator tapes; no new perturbation validation.",
+    "MC sampled equity block bootstrap 4000 paths per length 12/24/48/96 not controller-in-loop; M1 modeled fills, no broker capacity validation. No LIVE changes."
+  ]
+}
