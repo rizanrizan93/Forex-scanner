@@ -105,6 +105,15 @@ jobs:
           project="$RUNNER_TEMP/host-compile/RizanBuy050Frozen.csproj"
           test -f "$project"
           cp "$RUNNER_TEMP/cp170-source/native_replay/EarlyRiskPolicy.cs" "$RUNNER_TEMP/host-compile/EarlyRiskPolicy.cs"
+          # The research brain depends on replay Data/Tape, not the cTrader API.
+          # A throwing adapter is intentional for this non-trading diagnostic.
+          cat > "$RUNNER_TEMP/host-compile/AdaptiveGrowthBrainCompileOnly.cs" <<'CS'
+          internal static class AdaptiveGrowthBrain
+          {
+              public static double Factor(string symbol, System.DateTime at)
+                  => throw new System.InvalidOperationException("CP170_COMPILE_ONLY_NO_EXECUTION");
+          }
+          CS
           python - "$RUNNER_TEMP/host-compile" <<'PY'
           import pathlib, sys
           root=pathlib.Path(sys.argv[1])
