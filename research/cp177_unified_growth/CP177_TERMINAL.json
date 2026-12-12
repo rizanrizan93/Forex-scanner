@@ -1,0 +1,105 @@
+{
+  "checkpoint": "CP177_UNIFIED_RECOVERY_AND_CALENDAR_AUDIT",
+  "parent": "138928896712760ccf17945f66d93fa542a61983",
+  "status": "EXACT_INPUT_RECOVERY_FOUR_COMPLETED_ARMS_FULL_REPLAY_INTERRUPTED_NO_PROMOTION",
+  "market_hashes": {
+    "xau": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+    "eur": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+    "btc": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504"
+  },
+  "seed_hashes": {
+    "eur": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+    "xau": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28"
+  },
+  "seed_total": 7618,
+  "post2018": 4137,
+  "cp176_raw_seed_prefix_equal": true,
+  "physical_selector_prefix_equal": true,
+  "daily_hash": "e1c1a4c4dfb11516b476d1a1188d981523ac7708e613e61e4633db914fd9eeb4",
+  "daily_frozen_exact": false,
+  "runtime_cp171_sha256": "c1b3aaf7667514974ac47b9aa1609f33d09b077c6e7c3be520c974e4935aaa98",
+  "full_B1_partial": {
+    "last_observed": "2024-05-01",
+    "balance": 513577180.3527512,
+    "requests": 177539,
+    "switch_at": "2019-06-24T12:55:00Z",
+    "switch_equity": 555159.1854998184,
+    "year_end_2023": 349128074.9844752,
+    "status": "INTERRUPTED_143_NO_TERMINAL_RECEIPT",
+    "B2": "NOT_STARTED",
+    "reason": "bounded turn computational duration; initial OOM recovered by GC configuration; do not report interim balance as ending balance"
+  },
+  "arms": [
+    {
+      "id": "CP177A_ROLL",
+      "start": 2013,
+      "end": 2017,
+      "cost": 1,
+      "balance": 91659.95749995348,
+      "dd": 43.32829787084521,
+      "margin": 36.473545366688896,
+      "mc": 54.568836172673706,
+      "pf": 1.202221269825348,
+      "baskets": 1186
+    },
+    {
+      "id": "CP177A_ROLL",
+      "start": 2013,
+      "end": 2017,
+      "cost": 2,
+      "balance": 23567.157000022227,
+      "dd": 48.221186413478016,
+      "margin": 33.82156149117462,
+      "mc": 57.63578933202859,
+      "pf": 1.1646997800565178,
+      "baskets": 1180
+    },
+    {
+      "id": "CP177B_DATEFREE_M7",
+      "start": 2012,
+      "end": 2016,
+      "cost": 1,
+      "balance": 52.15799999999961,
+      "dd": 51.08964741185308,
+      "margin": 22.981749986508376,
+      "mc": 79.59415422537936,
+      "pf": 0.0797491728860353,
+      "baskets": 15
+    },
+    {
+      "id": "CP177B_DATEFREE_M7",
+      "start": 2012,
+      "end": 2016,
+      "cost": 2,
+      "balance": 52.39700000000329,
+      "dd": 50.75469924811728,
+      "margin": 23.148317599521395,
+      "mc": 79.2127952043333,
+      "pf": 0.075831408103445,
+      "baskets": 14
+    }
+  ],
+  "integrity": "four completed replays exit 0, no execution errors, open positions or forced closes, only initial $100 cash",
+  "builds": {
+    "memory": {
+      "commit": "a57f0235a9d21f99f4a610755879d48f196036ee",
+      "run": 48952071718,
+      "artifact": 16607182736,
+      "status": "PASS_BUILD_SELFTEST_NOT_FINANCIAL_PARITY"
+    },
+    "calendar": {
+      "commit": "275defe88a07051dfc87f37eb4d126d04f4405bd",
+      "run": 48952501733,
+      "artifact": 16607477951,
+      "status": "PASS_BUILD_SELFTEST_AND_DIRECT_M7_TEST_FAIL_GROWTH"
+    }
+  },
+  "decision": "Keep CP177A restored reference, reject date-free M7 direct bootstrap. Date-free donors remain isolated candidate. Need per-contract causal competition instead of exclusive group gate; CP172 not integrated, all strategies not integrated, no functional cBot or LIVE changes.",
+  "limitations": [
+    "2013 five-year growth target fails despite risk pass; no complete new continuous replay or full cost-pair MC",
+    "MC sampled equity block bootstrap, not controller-in-loop; M1 modeled, stress spread unchanged",
+    "BTC unavailable pre-2019",
+    "historical selected catalogue, no prospective or capacity certification",
+    "CP177B changes historical admission gates only, not an end-to-end unified selector"
+  ]
+}
