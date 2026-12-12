@@ -1,0 +1,89 @@
+{
+  "checkpoint": "CP178_ROBUSTNESS_AND_EXECUTION_AUDIT",
+  "parent": "b108a3be46486d8c8c281eb00617ba24433bb4d8",
+  "status": "FIVE_NATIVE_RUNS_COMPLETE_NO_PROMOTION",
+  "initial_usd": 100,
+  "leverage": 200,
+  "period": "2015-2019",
+  "control_runtime_artifact": 16600918784,
+  "arms": [
+    {
+      "goal": 2500,
+      "cost": 1,
+      "balance": 779.439649999328,
+      "dd": 48.673752610363216,
+      "margin": 26.125482146872326,
+      "mc": 60.277954132326784,
+      "baskets": 1358
+    },
+    {
+      "goal": 2500,
+      "cost": 2,
+      "balance": 349.1898500004753,
+      "dd": 59.490731739077994,
+      "margin": 25.855095287001806,
+      "mc": 62.651164369435875,
+      "baskets": 1180
+    },
+    {
+      "goal": 500,
+      "cost": 1,
+      "balance": 1054.6133924405863,
+      "dd": 51.42575463795208,
+      "margin": 41.29762254950674,
+      "mc": 69.29266236214579,
+      "baskets": 1302
+    },
+    {
+      "goal": 500,
+      "cost": 2,
+      "balance": 349.1898500004753,
+      "dd": 59.490731739077994,
+      "margin": 25.855095287001806,
+      "mc": 62.651164369435875,
+      "baskets": 1180
+    }
+  ],
+  "control_annual": [
+    397.85999999994397,
+    836.4344999995361,
+    842.7554999994904,
+    831.2944999994353,
+    779.439649999328
+  ],
+  "goal500_switch": {
+    "at": "2019-06-24T12:55:00Z",
+    "equity": 755.5717499993675,
+    "cost": 1
+  },
+  "goal500_cost2_switches": 0,
+  "integrity": {
+    "execution_errors": 0,
+    "terminal_forced_closes": 0,
+    "open_positions": 0,
+    "additional_cashflows": 0
+  },
+  "runtime_hardening": {
+    "commit": "fa057fb68ada3174826f0ebd624341546ac06c04",
+    "workflow": 48954439748,
+    "artifact": 16608178301,
+    "status": "BUILD_AND_2013_NORMAL_PREFIX_PARITY_PASS",
+    "sha256": "da733f61f4676dfc38ed88ea15f9baa540da50900bb190a5c1563e4baa3f1c6d",
+    "orders_exact": 221,
+    "annual_end": 655.380499999925,
+    "annual_exact": true,
+    "correction": "Leg.Active already includes all positions matching its symbol in normal operation; prior concern about skipped seed positions not demonstrated. Explicit position count guards are defensive when leg accounting blocked, not evidence of prior replay defect."
+  },
+  "evidence": {
+    "name": "RIZAN_CP178_ROBUSTNESS_EVIDENCE.zip",
+    "sha256": "83b0871668507c281d1ceb431ec46c0371bba112879332cbb3d007f7a09ca2aa",
+    "bytes": 1199178,
+    "entries": 53
+  },
+  "decision": "Retain CP177A research control; reject goal500 promotion. Stagnation 2017–2018 unchanged; D1_756 and fixed wallet gate restrict opportunity. Need independently matured per-contract selection in each regime; no universal deploy qualification.",
+  "limitations": [
+    "Historical modeled M1; cost2 spread unchanged; sampled block-bootstrap MC, not controller-in-loop.",
+    "Hardened runtime prefix parity only for 2013 normal, not complete replay.",
+    "No CP172 integration, no LIVE changes, no functional cBot qualification."
+  ]
+}
