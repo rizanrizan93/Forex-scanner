@@ -104,8 +104,25 @@ jobs:
           cp -a "$RUNNER_TEMP/cp170-source/source" "$RUNNER_TEMP/host-compile"
           project="$RUNNER_TEMP/host-compile/RizanBuy050Frozen.csproj"
           test -f "$project"
+          cp "$RUNNER_TEMP/cp170-source/native_replay/EarlyRiskPolicy.cs" "$RUNNER_TEMP/host-compile/EarlyRiskPolicy.cs"
+          python - "$RUNNER_TEMP/host-compile" <<'PY'
+          import pathlib, sys
+          root=pathlib.Path(sys.argv[1])
+          def edit(path, old, new):
+              p=root/path; s=p.read_text(); assert s.count(old)==1,(path,old,s.count(old)); p.write_text(s.replace(old,new))
+          for leg in ['eur','xau']:
+              edit(leg+'/RizanRobot.cs','Host.HistoryForLabel(SymbolName,_state.PendingLabel).ToArray()','History.Where(x=>x.Label==_state.PendingLabel&&x.SymbolName==SymbolName).ToArray()')
+          edit('xau/RizanRobot.cs','Host.HistoryForBasket(SymbolName,Prefix+"|"+b.AtUtc.Ticks+"|").ToArray()','History.Where(t=>t.SymbolName==SymbolName && t.Label.StartsWith(Prefix+"|"+b.AtUtc.Ticks+"|",StringComparison.Ordinal)).ToArray()')
+          # Build-only guard. No broker initialization, no order submission or state mutation.
+          edit('PortfolioHost.cs','protected override void OnStart()\n    {','protected override void OnStart()\n    {\n        Print("CP170 COMPILE ONLY - NOT TRADE ENABLED"); Stop(); return;')
+          edit('PortfolioHost.cs','protected override void OnStop()\n    {','protected override void OnStop()\n    {\n        return; // CP170 compile-only: no persisted state changes')
+          print('CP170_HOST_COMPATIBILITY_PATCH_APPLIED')
+          PY
+          mkdir -p "$RUNNER_TEMP/cp170-host-output"
           dotnet build "$project" -c Release -p:AlgoPublish=false -p:AlgoName=RizanCP170HostBuildOnly 2>&1 | tee "$RUNNER_TEMP/host-build.log"
-          find "$RUNNER_TEMP/host-compile" -name '*.algo' -print
+          find "$RUNNER_TEMP/host-compile" -name '*.algo' -exec cp '{}' "$RUNNER_TEMP/cp170-host-output/" ';'
+          test -n "$(find "$RUNNER_TEMP/cp170-host-output" -name '*.algo' -print -quit)"
+          (cd "$RUNNER_TEMP/cp170-host-output" && sha256sum *.algo > SHA256SUMS)
           echo 'HOST_COMPILE_ONLY_NOT_CAAE_PARITY_NOT_LIVE_QUALIFIED'
       - uses: actions/upload-artifact@v4
         if: always()
@@ -113,6 +130,6 @@ jobs:
           name: cp170-host-build-diagnostic
           path: |
             ${{ runner.temp }}/host-build.log
-            ${{ runner.temp }}/host-compile/bin/Release/**/*.algo
+            ${{ runner.temp }}/cp170-host-output/
           if-no-files-found: warn
           retention-days: 7
