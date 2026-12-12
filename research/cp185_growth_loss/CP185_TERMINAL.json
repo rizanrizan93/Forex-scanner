@@ -1,0 +1,218 @@
+{
+  "checkpoint": "CP185_GROWTH_LOSS_AUDIT",
+  "status": "16_NATIVE_ARMS_COMPLETE_NO_PROMOTION",
+  "parent": "40147b84a99b5241b0dd674e575100e845a4c674",
+  "audit": {
+    "reconciled_cp183_baskets": 19336,
+    "growth_2012_normal": {
+      "XAU_BUY": -6634.03,
+      "XAU_SELL": 2953.94,
+      "EUR_BUY": -2681.72,
+      "EUR_SELL": 789.12,
+      "gross": -3484.7,
+      "fees_swaps": 2087.98,
+      "net": -5572.68
+    },
+    "growth_2014_normal": {
+      "EUR_BUY": -68.43,
+      "EUR_SELL": 18.89,
+      "max_loss_reference_pct": 19.7496
+    },
+    "growth_2026_normal": {
+      "BTC_BUY": -16.81,
+      "BTC_SELL": -8.22,
+      "EUR_BUY": -0.93,
+      "EUR_SELL": -5.07
+    },
+    "root": "CP182 negative donor only vetoed if same-pair/side alternative positive; single-position proxy not full native basket; early mask limits XAU; realized growth losses large relative to wallet. No causal proof that side alone explains losses."
+  },
+  "builds": {
+    "A": {
+      "commit": "fec27276829a5bc37104998de646eaec37f3116f",
+      "run": 48980035125,
+      "artifact": 16618428348,
+      "dll": "ee6e7118a3fad628f553f934d10d661277930454d8305350ed0dd9fee9dded9c"
+    },
+    "B": {
+      "commit": "779017dbb3a9de96a691dea6eca45401f929d302",
+      "run": 48980593007,
+      "artifact": 16619497232,
+      "dll": "41d20aaf98b8f1ed0a3a91d5102cf4aa780522dadb9d3ce328b9e8d3deb92111"
+    }
+  },
+  "rows": [
+    {
+      "start": 2012,
+      "end": 2016,
+      "cost": 1,
+      "A": {
+        "balance": 3550.288816,
+        "dd": 58.7472,
+        "mc": 74.0223,
+        "margin": 45.8083
+      },
+      "B": {
+        "balance": 10879.723474,
+        "dd": 58.9265,
+        "mc": 72.2576,
+        "margin": 45.8072
+      }
+    },
+    {
+      "start": 2012,
+      "end": 2016,
+      "cost": 2,
+      "A": {
+        "balance": 1697.366026,
+        "dd": 60.8988,
+        "mc": 76.551,
+        "margin": 45.611
+      },
+      "B": {
+        "balance": 4027.484316,
+        "dd": 61.4603,
+        "mc": 74.0801,
+        "margin": 45.8072
+      }
+    },
+    {
+      "start": 2014,
+      "end": 2018,
+      "cost": 1,
+      "A": {
+        "balance": 358.628579,
+        "dd": 50.0499,
+        "mc": 73.8967,
+        "margin": 47.5901
+      },
+      "B": {
+        "balance": 466.767579,
+        "dd": 48.4362,
+        "mc": 74.3855,
+        "margin": 44.8976
+      }
+    },
+    {
+      "start": 2014,
+      "end": 2018,
+      "cost": 2,
+      "A": {
+        "balance": 55.387,
+        "dd": 49.0708,
+        "mc": 77.4675,
+        "margin": 43.6327
+      },
+      "B": {
+        "balance": 54.148,
+        "dd": 49.6033,
+        "mc": 76.1058,
+        "margin": 44.4583
+      }
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "cost": 1,
+      "A": {
+        "balance": 225.799029,
+        "dd": 51.4492,
+        "mc": 79.0651,
+        "margin": 43.4503
+      },
+      "B": {
+        "balance": 126.890085,
+        "dd": 54.2275,
+        "mc": 85.9843,
+        "margin": 43.4503
+      }
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "cost": 2,
+      "A": {
+        "balance": 149.835802,
+        "dd": 54.2904,
+        "mc": 84.304,
+        "margin": 44.189
+      },
+      "B": {
+        "balance": 53.36212,
+        "dd": 48.4871,
+        "mc": 80.7138,
+        "margin": 44.189
+      }
+    },
+    {
+      "start": 2026,
+      "end": 2026,
+      "cost": 1,
+      "A": {
+        "balance": 66.545339,
+        "dd": 47.1527,
+        "mc": 63.7551,
+        "margin": 18.0953
+      },
+      "B": {
+        "balance": 65.777339,
+        "dd": 47.2039,
+        "mc": 64.3761,
+        "margin": 18.3183
+      }
+    },
+    {
+      "start": 2026,
+      "end": 2026,
+      "cost": 2,
+      "A": {
+        "balance": 65.294868,
+        "dd": 47.7093,
+        "mc": 65.4404,
+        "margin": 18.3663
+      },
+      "B": {
+        "balance": 64.843368,
+        "dd": 47.4344,
+        "mc": 65.9271,
+        "margin": 18.5007
+      }
+    }
+  ],
+  "summary": {
+    "control": {
+      "geo": 210.58088081052125,
+      "min": 52.36311959719357
+    },
+    "A": {
+      "geo": 254.49443245783615,
+      "min": 55.38700000002161,
+      "wins": 5,
+      "riskpass": 0
+    },
+    "B": {
+      "geo": 274.2313998675101,
+      "min": 53.36211959718964,
+      "wins": 4,
+      "riskpass": 0
+    }
+  },
+  "integrity": {
+    "runs": 16,
+    "exit_zero": true,
+    "errors": 0,
+    "open": 0,
+    "forced": 0,
+    "max_ledger_residual": 3.6834535421803594e-11
+  },
+  "evidence": {
+    "archive": "RIZAN_CP185_GROWTH_LOSS_AUDIT.zip",
+    "bytes": 6154357,
+    "entries": 112,
+    "sha256": "08dcca6146b51c3d0d3f9be2fca0fef4bdc8851c05a76216618483eea28d433b",
+    "terminal_sha256": "6b891ec8f339ae3e31eacf1511b80246bd6d2f0e52b5aed9a26d11a5fa29c98e"
+  },
+  "decision": "No promotion; A improves late 2024, B early 2012, no year-specific switching. Next replace pooled proxy with independently settled native full-basket evidence and risk-normalized capital allocation using original donors.",
+  "limitations": [
+    "Existing entry and sizing configurations unchanged, additional negative-evidence guard only; A both donors B growth only. Four selected starts; 2024/26 truncated Oct 9 2026. Historical data reused. MC sampled equity not controller-in-loop, B2 unchanged spread, no broker capacity or LIVE changes."
+  ]
+}
