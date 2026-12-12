@@ -1,0 +1,287 @@
+{
+  "checkpoint": "CP179_SINGLE_ENGINE_ROLLING",
+  "parent": "12b4cd1b25b2bc3f31ad5aadea99c69d9233710d",
+  "status": "60_NATIVE_REPLAYS_COMPLETE_UNIVERSAL_QUALIFICATION_FAILED",
+  "engine": "CP177A unchanged profile, CP178 hardened runtime artifact 16608178301",
+  "runtime_sha256": "da733f61f4676dfc38ed88ea15f9baa540da50900bb190a5c1563e4baa3f1c6d",
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "yearly": [
+    {
+      "start": 2012,
+      "normal": 910.38,
+      "stress": 924.4
+    },
+    {
+      "start": 2013,
+      "normal": 655.38,
+      "stress": 555.82
+    },
+    {
+      "start": 2014,
+      "normal": 621.18,
+      "stress": 499.29
+    },
+    {
+      "start": 2015,
+      "normal": 397.86,
+      "stress": 282.89
+    },
+    {
+      "start": 2016,
+      "normal": 161.63,
+      "stress": 140.09
+    },
+    {
+      "start": 2017,
+      "normal": 61.98,
+      "stress": 61.66
+    },
+    {
+      "start": 2018,
+      "normal": 106.64,
+      "stress": 87.68
+    },
+    {
+      "start": 2019,
+      "normal": 80.6,
+      "stress": 73.53
+    },
+    {
+      "start": 2020,
+      "normal": 61.57,
+      "stress": 61.95
+    },
+    {
+      "start": 2021,
+      "normal": 138.47,
+      "stress": 65.8
+    },
+    {
+      "start": 2022,
+      "normal": 75.77,
+      "stress": 72.14
+    },
+    {
+      "start": 2023,
+      "normal": 62.81,
+      "stress": 62.69
+    },
+    {
+      "start": 2024,
+      "normal": 65.55,
+      "stress": 65.39
+    },
+    {
+      "start": 2025,
+      "normal": 73.72,
+      "stress": 73.44
+    },
+    {
+      "start": 2026,
+      "normal": 82.5,
+      "stress": 74.92
+    }
+  ],
+  "rolling": [
+    {
+      "start": 2012,
+      "end": 2016,
+      "full5": true,
+      "normal": 479055.4,
+      "stress": 264065.87,
+      "ddN": 36.44,
+      "ddS": 38.42,
+      "mcN": 51.84,
+      "mcS": 56.14
+    },
+    {
+      "start": 2013,
+      "end": 2017,
+      "full5": true,
+      "normal": 91659.96,
+      "stress": 23567.16,
+      "ddN": 43.33,
+      "ddS": 48.22,
+      "mcN": 54.57,
+      "mcS": 57.64
+    },
+    {
+      "start": 2014,
+      "end": 2018,
+      "full5": true,
+      "normal": 9173.09,
+      "stress": 4516.73,
+      "ddN": 43.52,
+      "ddS": 48.06,
+      "mcN": 61.27,
+      "mcS": 55.42
+    },
+    {
+      "start": 2015,
+      "end": 2019,
+      "full5": true,
+      "normal": 779.44,
+      "stress": 349.19,
+      "ddN": 48.67,
+      "ddS": 59.49,
+      "mcN": 60.28,
+      "mcS": 62.65
+    },
+    {
+      "start": 2016,
+      "end": 2020,
+      "full5": true,
+      "normal": 137.86,
+      "stress": 132.75,
+      "ddN": 47.61,
+      "ddS": 42.86,
+      "mcN": 60.38,
+      "mcS": 56.4
+    },
+    {
+      "start": 2017,
+      "end": 2021,
+      "full5": true,
+      "normal": 61.57,
+      "stress": 61.66,
+      "ddN": 38.83,
+      "ddS": 38.34,
+      "mcN": 67.31,
+      "mcS": 69.2
+    },
+    {
+      "start": 2018,
+      "end": 2022,
+      "full5": true,
+      "normal": 106.57,
+      "stress": 86.91,
+      "ddN": 40.4,
+      "ddS": 39.27,
+      "mcN": 60.18,
+      "mcS": 64.97
+    },
+    {
+      "start": 2019,
+      "end": 2023,
+      "full5": true,
+      "normal": 77.57,
+      "stress": 73.53,
+      "ddN": 39.47,
+      "ddS": 39.18,
+      "mcN": 64.54,
+      "mcS": 56.49
+    },
+    {
+      "start": 2020,
+      "end": 2024,
+      "full5": true,
+      "normal": 61.57,
+      "stress": 61.95,
+      "ddN": 38.66,
+      "ddS": 38.26,
+      "mcN": 64.92,
+      "mcS": 64.84
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "full5": true,
+      "normal": 105.35,
+      "stress": 65.8,
+      "ddN": 40.45,
+      "ddS": 38.09,
+      "mcN": 69.15,
+      "mcS": 60.98
+    },
+    {
+      "start": 2022,
+      "end": 2026,
+      "full5": false,
+      "normal": 74.68,
+      "stress": 72.14,
+      "ddN": 39.74,
+      "ddS": 40.03,
+      "mcN": 62,
+      "mcS": 63.68
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "full5": false,
+      "normal": 62.81,
+      "stress": 62.69,
+      "ddN": 38.34,
+      "ddS": 38.35,
+      "mcN": 65.73,
+      "mcS": 65.47
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "full5": false,
+      "normal": 65.55,
+      "stress": 65.39,
+      "ddN": 38.64,
+      "ddS": 38.51,
+      "mcN": 61.99,
+      "mcS": 60.68
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "full5": false,
+      "normal": 72.62,
+      "stress": 73.44,
+      "ddN": 39.31,
+      "ddS": 38.09,
+      "mcN": 63.17,
+      "mcS": 61.25
+    },
+    {
+      "start": 2026,
+      "end": 2026,
+      "full5": false,
+      "normal": 82.5,
+      "stress": 74.92,
+      "ddN": 31.77,
+      "ddS": 38.09,
+      "mcN": 60.92,
+      "mcS": 61.52
+    }
+  ],
+  "qualification": {
+    "full_five_year_starts": 10,
+    "profit_both": 5,
+    "million_both": 0,
+    "mc_both_pass": 2,
+    "all_rolling_dd_lt60": 30,
+    "all_rolling_margin_lte50": 30,
+    "all_rolling_btc_baskets": 0,
+    "all_rolling_selector_switches": 0
+  },
+  "integrity": {
+    "runs": 60,
+    "exit_codes_all_zero": true,
+    "errors": 0,
+    "open": 0,
+    "forced": 0,
+    "contributions_each": 100,
+    "max_abs_ledger_residual": 1.7462298274040222e-10,
+    "all_profiles_equal_except_id_and_start_end": true
+  },
+  "evidence": {
+    "archive": "RIZAN_CP179_SINGLE_ENGINE_ROLLING_EVIDENCE.zip",
+    "sha256": "f4eebc673facbd83d4dab93059b6e0401d74897afc90a44b8f18c52a51a0c649",
+    "bytes": 4622144,
+    "entries": 106
+  },
+  "limitations": [
+    "Full historical data/tapes preloaded, new Simulation per case, not separate process per case; 2026 annual and rolling identical horizons; no new physical-prefix tests for each year.",
+    "Five-year windows overlap; 2022 onward truncated at Oct 9 2026; not all starts through 2026 common-end replay.",
+    "Historical M1 modeled, cost2 spread unchanged, MC circular bootstrap of sampled equity, no controller-in-loop or prospective qualification.",
+    "All BTC basket counts and group switches zero, so no actual universal three-pair portfolio; no LIVE changes."
+  ],
+  "decision": "Reject universal qualification. Keep single control; replace exclusive bootstrap/group selection with causal individual contract competition and affordability, then rerun identical 60-case protocol."
+}
