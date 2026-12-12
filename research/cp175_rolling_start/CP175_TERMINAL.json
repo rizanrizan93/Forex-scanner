@@ -1,0 +1,113 @@
+{
+  "checkpoint": "CP175_ROLLING_START_NATIVE",
+  "status": "ROLLING_START_COMPLETE_NO_PROMOTION",
+  "parent": "1cd9de0eb528d95138d47ac59a9b25290dfa94b8",
+  "initial": 100,
+  "leverage": 200,
+  "profile": "CP174B M5 unchanged except start/end and identifier; fresh process per cost/start; no CP172 integration",
+  "arms": [
+    {
+      "start": 2012,
+      "end": 2016,
+      "cost": 1,
+      "balance": 65.71376315787833,
+      "dd": 51.221811206052195,
+      "margin": 31.473583682135907,
+      "mc": 68.69472083598781,
+      "baskets": 49
+    },
+    {
+      "start": 2012,
+      "end": 2016,
+      "cost": 2,
+      "balance": 64.95384210527288,
+      "dd": 51.15103542134057,
+      "margin": 29.374837938286404,
+      "mc": 69.15591839930427,
+      "baskets": 48
+    },
+    {
+      "start": 2017,
+      "end": 2021,
+      "cost": 1,
+      "balance": 208981.3802329607,
+      "dd": 57.96899256634396,
+      "margin": 45.42863609904584,
+      "mc": 82.28278532182279,
+      "baskets": 439
+    },
+    {
+      "start": 2017,
+      "end": 2021,
+      "cost": 2,
+      "balance": 12309.873235012737,
+      "dd": 57.00287431725768,
+      "margin": 44.37129360301239,
+      "mc": 86.17988783130535,
+      "baskets": 435
+    },
+    {
+      "start": 2019,
+      "end": 2023,
+      "cost": 1,
+      "balance": 12736343.10508691,
+      "dd": 58.000992452118695,
+      "margin": 45.227588074053045,
+      "mc": 81.69689787891126,
+      "baskets": 668
+    },
+    {
+      "start": 2019,
+      "end": 2023,
+      "cost": 2,
+      "balance": 1755028.181483525,
+      "dd": 59.81200047122748,
+      "margin": 44.50675816886353,
+      "mc": 83.1732677981018,
+      "baskets": 660
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "cost": 1,
+      "balance": 3865539.289347307,
+      "dd": 62.91715258600593,
+      "margin": 45.43223354462044,
+      "mc": 81.62063771756857,
+      "baskets": 498
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "cost": 2,
+      "balance": 1187007.1143979132,
+      "dd": 64.54203469667576,
+      "margin": 44.43221339229213,
+      "mc": 83.99230196579835,
+      "baskets": 494
+    }
+  ],
+  "qualification": {
+    "five_year_both_costs_hit": 2,
+    "starts_tested": 4,
+    "all_risk_and_growth_pass": 0,
+    "all_runs_exit_zero": true,
+    "mc_below60": 0,
+    "floating_dd_below60_arms": 6,
+    "margin_at_most50_arms": 8
+  },
+  "evidence": {
+    "archive": "RIZAN_CP175_ROLLING_START_EVIDENCE.zip",
+    "sha256": "072f63ec5bd98b6e0a7946f80f7d0406d7fa95933b3d672910fb3547eb54777b",
+    "bytes": 14430673,
+    "entries": 53
+  },
+  "limitations": [
+    "2019 pair carried forward from CP174B; six new runs; overlapping windows",
+    "No BTC data before 2019; compatibility input not traded before its actual timestamps",
+    "2021 memory failure rerun serially with larger heap; no strategy changes",
+    "Sampled equity block bootstrap not controller-in-loop; B2 modeled costs, spread unchanged",
+    "Historical M1, no broker capacity or prospective certification"
+  ],
+  "decision": "No promotion. Address native bootstrap and BTC dependence before next rolling tests. No production changes."
+}
