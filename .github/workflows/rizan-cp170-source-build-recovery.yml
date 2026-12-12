@@ -1,7 +1,7 @@
-name: CP170 isolated CP136A source recovery and host compilation
+name: CP171 isolated reproducible cBot diagnostic package
 on:
   push:
-    branches: ['research/cp170-source-build-recovery-20261212']
+    branches: ['research/cp171-cbot-build-packaging-20261212']
     paths:
       - '.github/workflows/rizan-cp170-source-build-recovery.yml'
 permissions:
@@ -85,7 +85,7 @@ jobs:
           mv "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: cp170-rebuilt-native-runtime
+          name: cp171-rebuilt-native-runtime
           path: ${{ runner.temp }}/build
           retention-days: 7
           if-no-files-found: error
@@ -93,7 +93,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cp170-exact-reconstructed-source
+          name: cp171-exact-reconstructed-source
           path: ${{ runner.temp }}/cp170-source
           retention-days: 30
           if-no-files-found: error
@@ -123,22 +123,35 @@ jobs:
               edit(leg+'/RizanRobot.cs','Host.HistoryForLabel(SymbolName,_state.PendingLabel).ToArray()','History.Where(x=>x.Label==_state.PendingLabel&&x.SymbolName==SymbolName).ToArray()')
           edit('xau/RizanRobot.cs','Host.HistoryForBasket(SymbolName,Prefix+"|"+b.AtUtc.Ticks+"|").ToArray()','History.Where(t=>t.SymbolName==SymbolName && t.Label.StartsWith(Prefix+"|"+b.AtUtc.Ticks+"|",StringComparison.Ordinal)).ToArray()')
           # Build-only guard. No broker initialization, no order submission or state mutation.
-          edit('PortfolioHost.cs','protected override void OnStart()\n    {','protected override void OnStart()\n    {\n        Print("CP170 COMPILE ONLY - NOT TRADE ENABLED"); Stop(); return;')
-          edit('PortfolioHost.cs','protected override void OnStop()\n    {','protected override void OnStop()\n    {\n        return; // CP170 compile-only: no persisted state changes')
+          edit('PortfolioHost.cs','protected override void OnStart()\n    {','private static bool Cp171CompileOnly() => true;\n    protected override void OnStart()\n    {\n        if (Cp171CompileOnly()) { Print("CP171 COMPILE ONLY - NOT TRADE ENABLED"); Stop(); return; }')
+          edit('PortfolioHost.cs','protected override void OnStop()\n    {','protected override void OnStop()\n    {\n        if (Cp171CompileOnly()) return; // CP171 compile-only: no persisted state changes')
           print('CP170_HOST_COMPATIBILITY_PATCH_APPLIED')
           PY
-          mkdir -p "$RUNNER_TEMP/cp170-host-output"
+          mkdir -p "$RUNNER_TEMP/cp170-host-output" "$RUNNER_TEMP/cp171-host-source"
+          cp -a "$RUNNER_TEMP/host-compile/." "$RUNNER_TEMP/cp171-host-source/"
+          (cd "$RUNNER_TEMP/cp171-host-source" && find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/cp171-host-source.sha256")
+          mv "$RUNNER_TEMP/cp171-host-source.sha256" "$RUNNER_TEMP/cp171-host-source/SHA256SUMS"
           dotnet build "$project" -c Release -p:AlgoPublish=false -p:AlgoName=RizanCP170HostBuildOnly 2>&1 | tee "$RUNNER_TEMP/host-build.log"
-          find "$RUNNER_TEMP/host-compile" -name '*.algo' -exec cp '{}' "$RUNNER_TEMP/cp170-host-output/" ';'
-          test -n "$(find "$RUNNER_TEMP/cp170-host-output" -name '*.algo' -print -quit)"
+          mapfile -t algos < <(find "$RUNNER_TEMP/host-compile" -type f -name '*.algo' | sort)
+          test "${#algos[@]}" -ge 1
+          for a in "${algos[@]}"; do cmp -s "${algos[0]}" "$a"; done
+          cp "${algos[0]}" "$RUNNER_TEMP/cp170-host-output/RizanCP171_DIAGNOSTIC_NO_TRADING.algo"
           (cd "$RUNNER_TEMP/cp170-host-output" && sha256sum *.algo > SHA256SUMS)
           echo 'HOST_COMPILE_ONLY_NOT_CAAE_PARITY_NOT_LIVE_QUALIFIED'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cp170-host-build-diagnostic
+          name: cp171-host-build-diagnostic-no-trading
           path: |
             ${{ runner.temp }}/host-build.log
             ${{ runner.temp }}/cp170-host-output/
           if-no-files-found: warn
           retention-days: 7
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cp171-patched-host-source-no-trading
+          path: ${{ runner.temp }}/cp171-host-source
+          if-no-files-found: error
+          retention-days: 30
