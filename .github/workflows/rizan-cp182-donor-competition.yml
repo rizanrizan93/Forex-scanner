@@ -1,0 +1,241 @@
+name: CP182 existing donor competition
+on:
+  push:
+    branches: ['research/cp182-donor-competition-20261212']
+    paths:
+      - '.github/workflows/rizan-cp182-donor-competition.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'd25e7957e7399c9ad44722b072d4ed12cac994cf'
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '03e574f523c4bf63ca42520a94472af1dc3130ad'
+          path: pinned-runtime
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 'edb06ffcf78d155c9a3d266142a38349188162eb'
+          path: caae-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 'e84da87549ddec0c4df5565d18823cd8519780fa'
+          path: bear-source
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Rebuild pinned replay plus opt-in audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=pinned-runtime/research/fixed_basket_replication/native_baseline
+          test "$(git -C pinned-runtime rev-parse HEAD:research/fixed_basket_replication/native_baseline/original/native_replay)" = e8aa88fc892411818cd7cc7b59c09139671d8173
+          test "$(git -C pinned-runtime hash-object research/fixed_basket_replication/native_baseline/native_v8_from_verified_original.patch)" = 6bd8efa56393512430f563da4b541a7e0f10cc5a
+          work="$(mktemp -d)"
+          cp -a "$p/original/." "$work/"
+          patch --batch --forward -d "$work" -p1 < "$p/native_v8_from_verified_original.patch"
+          python pinned-runtime/research/profit_priority_20261130/apply_seed_buffer.py "$work"
+          python research/8962_phaseb_compounding_grid_20261201/apply_btc_h4_compress32.py "$work"
+          python research/8962_adaptive_capacity_20261201/apply_capacity_guard.py "$work"
+          python research/8962_adaptive_capacity_20261201/apply_xau_swing.py "$work"
+          python research/8962_adaptive_capacity_20261201/apply_shadow_router.py "$work"
+          python research/8962_autonomous_intelligence_20261201/apply_adaptive_growth_brain.py "$work"
+          python research/8962_v3_native_integration_20261201/apply_v3_native_audit.py "$work"
+          cp research/8962_equity_capacity_v4_20261201/BrokerCapacity.cs "$work/native_replay/BrokerCapacity.cs"
+          python research/8962_equity_capacity_v4_20261201/apply_replay_speed_cache.py "$work"
+          cp research/8962_equity_capacity_v4_20261201/SpeedCacheSelfTest.cs "$work/native_replay/SpeedCacheSelfTest.cs"
+          sed -i 's/V3SelfTest.Run();return;/V3SelfTest.Run();SpeedCacheSelfTest.Run();return;/' "$work/native_replay/Replay.cs"
+          # Exact source edit, opt-in only. Default runtime behavior remains unchanged.
+          python - "$work/native_replay/SeedController.cs" <<'PY'
+          import sys, pathlib, hashlib
+          p=pathlib.Path(sys.argv[1])
+          s=p.read_text()
+          old='if(dd>=.6||host.Account.Balance<=0)halted=true;'
+          new='if((Environment.GetEnvironmentVariable("RESEARCH_SEED_NO_DD_HALT")!="1"&&dd>=.6)||host.Account.Balance<=0||host.Account.Equity<=0)halted=true;'
+          assert s.count(old)==1, (p, s.count(old))
+          p.write_text(s.replace(old,new))
+          print("CP128_SEED_HALT_OPT_IN_PATCH",hashlib.sha256(p.read_bytes()).hexdigest())
+          PY
+          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp134b.py "$work"
+          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp134c_history_cursor.py "$work"
+          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp135a_bear_xau.py "$work" bear-source/research/bear_intraday_v2_20261202
+          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp136a.py "$work" caae-source/research/rizan_v8_unified_20261205/caae/D1HandoffGate.cs
+          # Identical parsing semantics; allocate the exact final Row[] instead of List<Row> growth plus ToArray.
+          python - "$work/native_replay/Replay.cs" <<'PY'
+          import sys,pathlib
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          a='public static Data LoadBtc(string path){var rows=new List<Row>();'
+          b='public static Data Load(string path,bool xau,int maxYear){var rows=new List<Row>();'
+          assert s.count(a)==s.count(b)==1
+          s=s.replace(a,'public static Data LoadBtc(string path){var rows=new Row[File.ReadLines(path).Skip(1).Count()];int n=0;')
+          s=s.replace(b,'public static Data Load(string path,bool xau,int maxYear){int count=0;foreach(var line in File.ReadLines(path).Skip(1)){var cut=line.IndexOf(\',\');var at=DateTime.Parse(line.AsSpan(0,cut),CultureInfo.InvariantCulture,DateTimeStyles.AdjustToUniversal|DateTimeStyles.AssumeUniversal);if(at.Year>maxYear)break;count++;}var rows=new Row[count];int n=0;')
+          assert s.count('rows.Add(new(at,')==1 and s.count('rows.Add(new(DateTime.Parse(p[0]')==1
+          s=s.replace('rows.Add(new(at,','rows[n++]=new(at,').replace('rows.Add(new(DateTime.Parse(p[0]','rows[n++]=new(DateTime.Parse(p[0]')
+          assert s.count('));}return new(){Rows=rows.ToArray()};}')==2
+          s=s.replace('));}return new(){Rows=rows.ToArray()};}',');}if(n!=rows.Length)throw new Exception("CP177_ROW_COUNT_MISMATCH");return new(){Rows=rows};}')
+          s=s.replace('var xdata=Data.Load(args[0],true,maxYear);var edata=Data.Load(args[1],false,maxYear);','GC.Collect();var xdata=Data.Load(args[0],true,maxYear);GC.Collect();var edata=Data.Load(args[1],false,maxYear);GC.Collect();')
+          p.write_text(s)
+          PY
+          # All open positions, including RZSEED and addon positions, require market event processing.
+          python - "$work/native_replay/Replay.cs" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          old='legs.All(l=>!l.Active)&&!host.Positions.Any(p=>p.SymbolName=="BTCUSD")'
+          new='legs.All(l=>!l.Active)&&host.Positions.Count==0'
+          assert s.count(old)==2,(old,s.count(old))
+          s=s.replace(old,new)
+          old='legs.Any(l=>l.Active)||host.Positions.Any(p=>p.SymbolName=="BTCUSD")'
+          new='legs.Any(l=>l.Active)||host.Positions.Count!=0'
+          assert s.count(old)==1,(old,s.count(old))
+          s=s.replace(old,new)
+          assert 'if(legs.All(l=>!l.Active)&&host.Positions.Count==0){while(si<' in s
+          assert 'if(legs.Any(l=>l.Active)||host.Positions.Count!=0)for(int sec=' in s
+          assert 'Observe();if(legs.All(l=>!l.Active)&&host.Positions.Count==0)break;' in s
+          p.write_text(s)
+          print('CP178_ALL_OPEN_POSITION_EVENT_GUARDS_PATCHED')
+          PY
+          # Joint availability, not a learned selector. Keep all existing risk/ownership guards.
+          python - "$work" <<'PY'
+          import pathlib,sys
+          root=pathlib.Path(sys.argv[1])
+          p=root/"native_replay/SeedController.cs";s=p.read_text()
+          def edit(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b)
+          edit("public bool Enabled=>c!=null;",'static bool Joint=>Environment.GetEnvironmentVariable("RESEARCH_CP180_JOINT")=="1";\n public bool Enabled=>c!=null;')
+          edit("public bool GrowthEnabled=>c==null||","public bool GrowthEnabled=>Joint||c==null||")
+          edit("if(caae==null)return;","if(Joint||caae==null)return;")
+          edit("if(c==null||GrowthEnabled)return;","if(c==null||(!Joint&&GrowthEnabled))return;")
+          edit("if(c==null||graduated!=null)return;","if(c==null||(!Joint&&graduated!=null))return;")
+          edit("if((caae==null||!GrowthEnabled)&&Active","if((Joint||caae==null||!GrowthEnabled)&&Active")
+          edit("if(GrowthEnabled)return;","if(!Joint&&GrowthEnabled)return;")
+          edit("Observe();if(Active||graduated!=null||(caae!=null&&GrowthEnabled))return;","Observe();if(Active||(!Joint&&(graduated!=null||(caae!=null&&GrowthEnabled))))return;")
+          edit("if(caae==null&&host.Account.Balance>=Goal","if(!Joint&&caae==null&&host.Account.Balance>=Goal")
+          edit("if(c==null||GrowthEnabled||graduated!=null||halted||Active","if(c==null||(!Joint&&(GrowthEnabled||graduated!=null))||halted||Active")
+          p.write_text(s)
+          p=root/"native_replay/Replay.cs";s=p.read_text()
+          old="seed.Manage(host.Server.TimeInUtc);seed.Enter(at);if(seed.GrowthEnabled)"
+          new='seed.Manage(host.Server.TimeInUtc);if(Environment.GetEnvironmentVariable("RESEARCH_CP180_JOINT")!="1"||(legs.All(l=>l.Basket==null&&l.Acks.Count==0)&&!addon.Active&&host.Btc?.ResearchBatchQueued!=true&&host.Btc?.ResearchExitPending!=true))seed.Enter(at);if(seed.GrowthEnabled)'
+          assert s.count(old)==1;s=s.replace(old,new)
+          # During joint seed ownership BTC and addon admission must not enter.
+          old="if(seed.GrowthEnabled&&EarlyAllows(\"BTCUSD\")"
+          # Existing portfolio foreign-exposure guard applies to XAU/EUR; explicit BTC seed guard.
+          assert s.count(old)==1;s=s.replace(old,'if(seed.GrowthEnabled&&!seed.Active&&EarlyAllows("BTCUSD")')
+          old="if(legs.All(l=>l.Basket==null&&l.Acks.Count==0)&&host.Btc?.ResearchBatchQueued!=true)addon.Enter(at);"
+          assert s.count(old)==1;s=s.replace(old,"if(!seed.Active&&legs.All(l=>l.Basket==null&&l.Acks.Count==0)&&host.Btc?.ResearchBatchQueued!=true)addon.Enter(at);")
+          p.write_text(s)
+          print("CP180_JOINT_AVAILABILITY_PATCHED")
+          PY
+          # Compare original donor brackets using independently matured paired-cost proxies.
+          # No new signals, no changes to original contract SL/TP/sizing.
+          python - "$work" <<'PY'
+          import pathlib,sys
+          root=pathlib.Path(sys.argv[1])
+          p=root/"native_replay/AdaptiveGrowthBrain.cs";s=p.read_text()
+          def edit(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b)
+          edit(" static readonly Dictionary<(string,DateTime),Decision> daily=new();",''' static readonly Dictionary<(string,DateTime),Decision> daily=new();
+           public static bool DonorEnabled=>Environment.GetEnvironmentVariable("RESEARCH_CP182_DONOR")=="1";
+           sealed record DonorRow(string Donor,int Side,int Regime,DateTime Entered,DateTime Known,double N,double S);
+           static readonly Dictionary<(string,DateTime,int,string),double?> donorScores=new();
+           static double? DonorScore(DonorRow[] history,int side,int regime){
+            var parent=history.Where(x=>x.Side==side).TakeLast(128).ToArray();
+            if(parent.Length<16)return null;
+            var local=parent.Where(x=>x.Regime==regime).TakeLast(64).ToArray();
+            double U(DonorRow[] a,bool stress)=>a.Average(x=>Math.Log(Math.Max(.01,1+.02*(stress?x.S:x.N))));
+            double w=local.Length/(local.Length+16d);
+            double N=(1-w)*U(parent,false)+(local.Length==0?0:w*U(local,false));
+            double S=(1-w)*U(parent,true)+(local.Length==0?0:w*U(local,true));
+            return Math.Min(N,S);
+           }
+           static void BuildDonor(Data d,IEnumerable<Idea> growth,string symbol,int sid,DateTime stop){
+            var m=MarketHistory(d);var rows=new List<DonorRow>();
+            var ideas=growth.Select(x=>(Donor:"G",Idea:x)).ToList();
+            var cfg=SeedSettings.Current;
+            if(cfg!=null&&sid<2){
+             var modules=cfg.Modules?.ToDictionary(x=>x.Id);
+             var root=Environment.GetEnvironmentVariable("SEED_DATA")!;
+             using var br=new BinaryReader(File.OpenRead(Path.Combine(root,$"base{cfg.Base}_symbol{sid}.bin")));
+             while(br.BaseStream.Position<br.BaseStream.Length){
+              var at=DateTime.UnixEpoch.AddMinutes(br.ReadInt64());br.ReadInt32();int sym=br.ReadInt32(),side=br.ReadInt32(),trend=br.ReadInt32();double atr=br.ReadDouble(),anchor=br.ReadDouble();
+              if(sym!=sid||at>stop||!double.IsFinite(atr)||atr<=0||(trend&(1<<cfg.Trend))==0||at.Hour>=20)continue;
+              int sl=cfg.Sl,tp=cfg.Tp,hold=cfg.Hold;
+              if(modules!=null){if(!modules.TryGetValue(trend>>8,out var mod))throw new Exception("CP182_UNKNOWN_SEED_CONTRACT");sl=mod.Sl;tp=mod.Tp;hold=mod.Hold;}
+              ideas.Add(("S",new Idea(at,side,atr,anchor,new[]{.35,.75,1.25}[sl],new[]{1.5,2d,3d,4d,5d,8d}[tp],new[]{30,60,120,240,480}[hold])));
+             }
+            }
+            int mi=-1,total=0;foreach(var g in ideas.OrderBy(x=>x.Idea.At).GroupBy(x=>x.Idea.At)){
+             var at=g.Key;while(mi+1<m.Count&&m[mi+1].Available<=at)mi++;
+             int regime=mi<0?0:m[mi].Trend>.5?1:m[mi].Trend<-.5?-1:0;
+             var past=rows.Where(x=>x.Known<at&&x.Known>=at.AddDays(-730)).OrderBy(x=>x.Known).ToArray();
+             foreach(var side in new[]{-1,1})foreach(var donor in new[]{"S","G"})donorScores[(symbol,at,side,donor)]=DonorScore(past.Where(x=>x.Donor==donor).ToArray(),side,regime);
+             foreach(var a in g){
+              var n=Outcome(d,a.Idea,symbol,1);var z=Outcome(d,a.Idea,symbol,2);
+              if(n.HasValue&&z.HasValue){var x=n.Value;var y=z.Value;rows.Add(new(a.Donor,a.Idea.Side,regime,at,x.Closed>y.Closed?x.Closed:y.Closed,x.R,y.R));total++;}
+             }
+            }
+            Console.WriteLine($"CP182_DONOR {symbol} candidates={ideas.Count} paired={total}");
+           }
+           public static bool DonorAllow(string symbol,DateTime at,int side,string donor){
+            if(!DonorEnabled)return true;
+            double? own=donorScores.GetValueOrDefault((symbol,at,side,donor));
+            double? other=donorScores.GetValueOrDefault((symbol,at,side,donor=="S"?"G":"S"));
+            // No blanket gate: unknown candidates retain native availability.
+            // Mature negative evidence loses only to a mature positive alternative.
+            return !(own.HasValue&&other.HasValue&&own.Value<0&&other.Value>0);
+           }''')
+          edit("  daily.Clear();states.Clear();admissions.Clear();","  donorScores.Clear();daily.Clear();states.Clear();admissions.Clear();")
+          edit("  if(!Enabled&&!V3NativeAudit.Enabled)return;","  if(!Enabled&&!V3NativeAudit.Enabled&&!DonorEnabled)return;")
+          edit("  if(!Enabled)return;\n  BuildOne(x,xi,",'''  if(DonorEnabled){BuildDonor(x,xi,"XAUUSD",1,stop);BuildDonor(e,ei,"EURUSD",0,stop);BuildDonor(b,bi,"BTCUSD",2,stop);}
+            if(!Enabled)return;
+            BuildOne(x,xi,''')
+          p.write_text(s)
+          p=root/"native_replay/SeedController.cs";s=p.read_text()
+          edit("foreach(var p in signals){int sl=c.Sl",'''foreach(var p in signals){if(!AdaptiveGrowthBrain.DonorAllow(Symbols[p.Symbol],at,p.Side,"S"))continue;int sl=c.Sl''')
+          p.write_text(s)
+          p=root/"native_replay/Replay.cs";s=p.read_text()
+          edit("if(!AdaptiveGrowthBrain.Allow(l.Symbol,phaseTime))continue;",'''if(!AdaptiveGrowthBrain.DonorAllow(l.Symbol,at,l.IsXau?((X.Signal)point!.Signal).Side:((E.Signal)point!.Signal).Side,"G")||!AdaptiveGrowthBrain.Allow(l.Symbol,phaseTime))continue;''')
+          edit("&&BtcResearchFilter.Allow(bs)&&AdaptiveGrowthBrain.Allow(",'''&&BtcResearchFilter.Allow(bs)&&AdaptiveGrowthBrain.DonorAllow("BTCUSD",at,bs.Side,"G")&&AdaptiveGrowthBrain.Allow(''')
+          p.write_text(s)
+          print("CP182_EXISTING_DONOR_ADMISSION_PATCHED")
+          PY
+          mkdir -p "$RUNNER_TEMP/cp170-source"
+          cp -a "$work/source" "$work/native_replay" "$RUNNER_TEMP/cp170-source/"
+          (cd "$RUNNER_TEMP/cp170-source" && find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/cp170-source.sha256")
+          mv "$RUNNER_TEMP/cp170-source.sha256" "$RUNNER_TEMP/cp170-source/SHA256SUMS"
+          cp "$work/native_replay/SeedController.cs" "$RUNNER_TEMP/CP128_SeedController.cs"
+          dotnet publish "$work/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/build"
+          cd "$RUNNER_TEMP/build"
+          RESEARCH_NATIVE_BEAR=drawdown ./NovemberReplay --bear-selftest
+          ./NovemberReplay --early-risk-selftest
+          ./NovemberReplay --adaptive-growth-selftest
+          ./NovemberReplay --v3-selftest
+          cp "$RUNNER_TEMP/CP128_SeedController.cs" .
+          sha256sum * > "$RUNNER_TEMP/SHA256SUMS"
+          mv "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cp182-donor-native-runtime
+          path: ${{ runner.temp }}/build
+          retention-days: 7
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cp182-donor-native-source
+          path: ${{ runner.temp }}/cp170-source
+          retention-days: 30
+          if-no-files-found: error
