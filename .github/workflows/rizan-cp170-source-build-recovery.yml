@@ -1,0 +1,118 @@
+name: CP170 isolated CP136A source recovery and host compilation
+on:
+  push:
+    branches: ['research/cp170-source-build-recovery-20261212']
+    paths:
+      - '.github/workflows/rizan-cp170-source-build-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'd25e7957e7399c9ad44722b072d4ed12cac994cf'
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '03e574f523c4bf63ca42520a94472af1dc3130ad'
+          path: pinned-runtime
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 'edb06ffcf78d155c9a3d266142a38349188162eb'
+          path: caae-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 'e84da87549ddec0c4df5565d18823cd8519780fa'
+          path: bear-source
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Rebuild pinned replay plus opt-in audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=pinned-runtime/research/fixed_basket_replication/native_baseline
+          test "$(git -C pinned-runtime rev-parse HEAD:research/fixed_basket_replication/native_baseline/original/native_replay)" = e8aa88fc892411818cd7cc7b59c09139671d8173
+          test "$(git -C pinned-runtime hash-object research/fixed_basket_replication/native_baseline/native_v8_from_verified_original.patch)" = 6bd8efa56393512430f563da4b541a7e0f10cc5a
+          work="$(mktemp -d)"
+          cp -a "$p/original/." "$work/"
+          patch --batch --forward -d "$work" -p1 < "$p/native_v8_from_verified_original.patch"
+          python pinned-runtime/research/profit_priority_20261130/apply_seed_buffer.py "$work"
+          python research/8962_phaseb_compounding_grid_20261201/apply_btc_h4_compress32.py "$work"
+          python research/8962_adaptive_capacity_20261201/apply_capacity_guard.py "$work"
+          python research/8962_adaptive_capacity_20261201/apply_xau_swing.py "$work"
+          python research/8962_adaptive_capacity_20261201/apply_shadow_router.py "$work"
+          python research/8962_autonomous_intelligence_20261201/apply_adaptive_growth_brain.py "$work"
+          python research/8962_v3_native_integration_20261201/apply_v3_native_audit.py "$work"
+          cp research/8962_equity_capacity_v4_20261201/BrokerCapacity.cs "$work/native_replay/BrokerCapacity.cs"
+          python research/8962_equity_capacity_v4_20261201/apply_replay_speed_cache.py "$work"
+          cp research/8962_equity_capacity_v4_20261201/SpeedCacheSelfTest.cs "$work/native_replay/SpeedCacheSelfTest.cs"
+          sed -i 's/V3SelfTest.Run();return;/V3SelfTest.Run();SpeedCacheSelfTest.Run();return;/' "$work/native_replay/Replay.cs"
+          # Exact source edit, opt-in only. Default runtime behavior remains unchanged.
+          python - "$work/native_replay/SeedController.cs" <<'PY'
+          import sys, pathlib, hashlib
+          p=pathlib.Path(sys.argv[1])
+          s=p.read_text()
+          old='if(dd>=.6||host.Account.Balance<=0)halted=true;'
+          new='if((Environment.GetEnvironmentVariable("RESEARCH_SEED_NO_DD_HALT")!="1"&&dd>=.6)||host.Account.Balance<=0||host.Account.Equity<=0)halted=true;'
+          assert s.count(old)==1, (p, s.count(old))
+          p.write_text(s.replace(old,new))
+          print("CP128_SEED_HALT_OPT_IN_PATCH",hashlib.sha256(p.read_bytes()).hexdigest())
+          PY
+          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp134b.py "$work"
+          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp134c_history_cursor.py "$work"
+          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp135a_bear_xau.py "$work" bear-source/research/bear_intraday_v2_20261202
+          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp136a.py "$work" caae-source/research/rizan_v8_unified_20261205/caae/D1HandoffGate.cs
+          mkdir -p "$RUNNER_TEMP/cp170-source"
+          cp -a "$work/source" "$work/native_replay" "$RUNNER_TEMP/cp170-source/"
+          (cd "$RUNNER_TEMP/cp170-source" && find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/cp170-source.sha256")
+          mv "$RUNNER_TEMP/cp170-source.sha256" "$RUNNER_TEMP/cp170-source/SHA256SUMS"
+          cp "$work/native_replay/SeedController.cs" "$RUNNER_TEMP/CP128_SeedController.cs"
+          dotnet publish "$work/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/build"
+          cd "$RUNNER_TEMP/build"
+          RESEARCH_NATIVE_BEAR=drawdown ./NovemberReplay --bear-selftest
+          ./NovemberReplay --early-risk-selftest
+          ./NovemberReplay --adaptive-growth-selftest
+          ./NovemberReplay --v3-selftest
+          cp "$RUNNER_TEMP/CP128_SeedController.cs" .
+          sha256sum * > "$RUNNER_TEMP/SHA256SUMS"
+          mv "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cp170-rebuilt-native-runtime
+          path: ${{ runner.temp }}/build
+          retention-days: 7
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cp170-exact-reconstructed-source
+          path: ${{ runner.temp }}/cp170-source
+          retention-days: 30
+          if-no-files-found: error
+      - name: Compile recovered cTrader host (not CP136A parity, never deploy)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a "$RUNNER_TEMP/cp170-source/source" "$RUNNER_TEMP/host-compile"
+          project="$RUNNER_TEMP/host-compile/RizanBuy050Frozen.csproj"
+          test -f "$project"
+          dotnet build "$project" -c Release -p:AlgoPublish=false -p:AlgoName=RizanCP170HostBuildOnly 2>&1 | tee "$RUNNER_TEMP/host-build.log"
+          find "$RUNNER_TEMP/host-compile" -name '*.algo' -print
+          echo 'HOST_COMPILE_ONLY_NOT_CAAE_PARITY_NOT_LIVE_QUALIFIED'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cp170-host-build-diagnostic
+          path: |
+            ${{ runner.temp }}/host-build.log
+            ${{ runner.temp }}/host-compile/bin/Release/**/*.algo
+          if-no-files-found: warn
+          retention-days: 7
