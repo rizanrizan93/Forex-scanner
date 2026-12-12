@@ -1,0 +1,143 @@
+{
+  "checkpoint": "CP188_SMALL_WALLET_COMPETITION",
+  "parent": "a4ee846a6eca0d802042236c5f191b3b380c6f84",
+  "status": "38_NATIVE_REPLAYS_COMPLETE_NO_PROMOTION",
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "builds": {
+    "A": {
+      "commit": "4182ede47ca0b2924c37e76545dbf687b86a38b5",
+      "run": 49038790187,
+      "artifact": 16644765249,
+      "dll": "df69d3e373c30505038370b31edf360b20581d869def4a531096d197e91306ee"
+    },
+    "B": {
+      "commit": "9095506794452f2b269b59d82f0b2d1483b26b70",
+      "run": 49039261236,
+      "artifact": 16644805911,
+      "dll": "6b31e18056c71c2bc08c0d05e96885dee4891e43847ff5ce9dc6f283591ee316"
+    },
+    "C": {
+      "commit": "7285439ec3fc7e7d18f3117bc9e3cfbd878e101f",
+      "run": 49039679081,
+      "artifact": 16644087834,
+      "dll": "24818c038661cae01a9b69e5a01757fd7825d05bcfef105622bcdde15cd2a9d7"
+    }
+  },
+  "summary": {
+    "A": {
+      "n": 14,
+      "geo": 244.75957122697244,
+      "control_geo": 261.7483058926593,
+      "wins": 6,
+      "ties": 0,
+      "riskpass": 0
+    },
+    "B": {
+      "n": 8,
+      "geo": 613.9458822642407,
+      "control_geo": 674.3153481966174,
+      "wins": 1,
+      "ties": 5,
+      "riskpass": 0
+    },
+    "C": {
+      "n": 16,
+      "geo": 995.5407527168717,
+      "control_geo": 937.2031852528097,
+      "wins": 2,
+      "ties": 10,
+      "riskpass": 0,
+      "weak14_geo": 280.45012359974794,
+      "weak14_control_geo": 261.7483058926593,
+      "min": 51.050500000009386
+    }
+  },
+  "C_rounded_balance_rows": [
+    [
+      2012,
+      8803.72,
+      2088.57
+    ],
+    [
+      2013,
+      452.22,
+      268.89
+    ],
+    [
+      2014,
+      466.95,
+      58.44
+    ],
+    [
+      2015,
+      2372.07,
+      776.22
+    ],
+    [
+      2020,
+      22091452.38,
+      2263296.82
+    ],
+    [
+      2024,
+      124.29,
+      117.07
+    ],
+    [
+      2025,
+      51.35,
+      51.05
+    ],
+    [
+      2026,
+      66.55,
+      65.29
+    ]
+  ],
+  "growth_regression": {
+    "start": 2020,
+    "normal": 22091452.37872287,
+    "stress": 2263296.821113123,
+    "ledger_order_equity_annual_exact_both": true,
+    "dd": [
+      64.45,
+      69.12
+    ],
+    "mc": [
+      80.65878814317435,
+      83.90903022796134
+    ]
+  },
+  "affordability": {
+    "start2014_normal_control_unaffordable": 1763,
+    "C_unaffordable": 244,
+    "stress_control": 1789,
+    "C_stress": 2009,
+    "seed_tape_rows": 7618,
+    "unique_times": 7099,
+    "collision_times": 478,
+    "all_family_event_unique": true
+  },
+  "integrity": {
+    "replays": 38,
+    "errors": 0,
+    "open": 0,
+    "forced": 0,
+    "contributions_each": 100,
+    "max_abs_ledger_residual": 5.662441253662109e-7
+  },
+  "evidence": {
+    "archive": "RIZAN_CP188_SMALL_WALLET_EVIDENCE.zip",
+    "bytes": 14747671,
+    "entries": 172,
+    "sha256": "10cb72498ace9e2948aa8727f66dd0d674061aff60ceac1d33c84e42d876cab3",
+    "full_terminal_sha256": "ace54c2d7ac7ee19b4eb19c40e88819e2bce5ca254f2e277293cf7ab8a938a96"
+  },
+  "limitations": [
+    "Targeted subset only, not entire 2012–2026 matrix. 2016–2019 and 2021–2023 not rerun. 2024–26 truncated. Late short warmup; 2020 both costs exact CP187 parity. C family-level single-position paired proxy, not independent native evidence for every variant. Historical data reused, MC sampled equity not controller-in-loop, B2 spread unchanged.",
+    "A tests additional 5% risk budget for weak/unknown small-wallet growth; B/C retain original sizing and configs. No new entry signals. No LIVE changes."
+  ],
+  "decision": "No promotion. C preserves 2020 compounding exactly but fails stress 2014 and recent starts, all MC fail. Next expose original raw causal candidates with verified donor geometry and native affordability, independently evaluate paired basket evidence; no year-specific tuning."
+}
