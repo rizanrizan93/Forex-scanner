@@ -1,0 +1,79 @@
+{
+  "checkpoint": "CP173A_DIRECT_GROWTH_SMALL_WALLET",
+  "status": "ACTUAL_NATIVE_DIAGNOSTIC_NO_PROMOTION",
+  "parent": "ee9cf0e82f4374ae0a40988b7988c586981eb3de",
+  "initial_usd": 100,
+  "leverage": 200,
+  "period": "2019-01-01 to 2019-12-31T21:59:00Z; XAU/EUR 2018 warmup, BTC starts 2019",
+  "runtime": {
+    "artifact": 16600918784,
+    "sha256": "c1b3aaf7667514974ac47b9aa1609f33d09b077c6e7c3be520c974e4935aaa98"
+  },
+  "inputs": {
+    "BTCUSD_M1": "fb759de11772c1cf1d321f7863b660c0285367d7e3c5dfa3d36008e78dcc2915",
+    "EURUSD_M1": "720bc73cb83a6113e01ab0755384be3856ce9241249b7f23e1dd3e37b792fe1b",
+    "XAUUSD_M1": "62c823d8e6d260b8f977f6a35264bff6db053ac738b4c0f54da075ea97728dd1"
+  },
+  "comparison": "M5 permits EUR/BTC prior to native equity/balance threshold of $1000; M7 permits all three; otherwise identical direct-growth native profile; no seed",
+  "arms": {
+    "B1M5": {
+      "end": 3126.477548165116,
+      "dd": 53.02628914619134,
+      "margin": 42.76390344786966,
+      "pf": 1.6290921575694377,
+      "baskets": 117,
+      "orders": 337,
+      "mc": 66.48988113914726,
+      "receipt": "86f47d64873a4aa92f36e6d3efb62e6eee6d87b7f165ee06df6e0913957ce54f",
+      "ledger": "bff3ce656e62852fc4fe126122b6f90e964747b8d6f16ab4b92c803299e71b20"
+    },
+    "B1M7": {
+      "end": 1343.7799380129018,
+      "dd": 52.99434816310069,
+      "margin": 41.783928490422035,
+      "pf": 1.453258670194475,
+      "baskets": 134,
+      "orders": 337,
+      "mc": 69.21769451549044,
+      "receipt": "bf7fb970ac577d9a3ea29f0c97e802ac02cf4f01d8086a288b4e87b5c7566bac",
+      "ledger": "3c30ca43d9cc3a17118a68168a349702be7a29c58fdf688fc5681fb635cefd57"
+    },
+    "B2M5": {
+      "end": 1150.6744751914307,
+      "dd": 54.69733764398297,
+      "margin": 41.507891387536425,
+      "pf": 1.4491190101347629,
+      "baskets": 115,
+      "orders": 300,
+      "mc": 68.39653674140007,
+      "receipt": "650bc92ee55df7788c941a8548a60f0b01a014e68abd3199029a101efa66727a",
+      "ledger": "ab4ea0dae06df77b47c463160e7ac353b6f523a3981c6bbd4006296449c95689"
+    },
+    "B2M7": {
+      "end": 821.4562331202874,
+      "dd": 55.953946478372515,
+      "margin": 42.47073542997082,
+      "pf": 1.4059967229769121,
+      "baskets": 132,
+      "orders": 310,
+      "mc": 69.64852876838648,
+      "receipt": "9788d99bfde2bc18336dae1f4689a11e131d79404512e80e2960decf1b8f195f",
+      "ledger": "48fe368bf26d1144468ff77dd505e9a1b89c44f90a2274d5d2d756e82dfc93c7"
+    }
+  },
+  "integrity": {
+    "all_exit_codes": 0,
+    "all_execution_errors": 0,
+    "all_open_positions": 0,
+    "all_additional_cashflows": 0,
+    "all_forced_closes": 0
+  },
+  "mc": "Circular block bootstrap on sampled equity log increments, 4000 paths per block length 12/24/48/96, worst P95; not controller-in-loop",
+  "decision": "Retain M5 only as research comparator for subsequent native rolling start tests, not promote. Both exceed MC 60%. XAU SELL stress PnL negative in both arms; investigate causal regime-dependent admission and friction sensitivity, not ex-post direction removal. Recover original CP136A seed or regenerate provenance-verified native signals before matching incumbent. No five-year fresh-wallet results, CP172 integration not yet performed, no production changes.",
+  "limitations": [
+    "Rebuilt binary hash differs from frozen CP136A; no parity claim.",
+    "One historical year, historically chosen library, no prospective qualification.",
+    "Modeled M1, no certified ticks, stress doubles modeled costs but spread unchanged.",
+    "Basket frequency below 15/month in all arms."
+  ]
+}
