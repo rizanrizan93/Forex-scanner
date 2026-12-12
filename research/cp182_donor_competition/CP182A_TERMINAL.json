@@ -1,0 +1,105 @@
+{
+  "checkpoint": "CP182A_DONOR_RELATIVE_ADMISSION",
+  "status": "12_NATIVE_ANNUAL_ARMS_COMPLETE_NO_PROMOTION",
+  "parent": "d8ad10619438d95416c15501ee0244c0a455d6ff",
+  "workflow": 48970548128,
+  "runtime_artifact": 16615450182,
+  "runtime_sha256": "26074f5aa85debb864fdb3178956c925b66a236b7d66f98a3d45e21bc78d3a6f",
+  "initial": 100,
+  "leverage": 200,
+  "rows": [
+    {
+      "start": 2012,
+      "cost": 1,
+      "control_balance_rounded": 1285.33,
+      "challenger_balance": 1382.7569999999305,
+      "challenger_dd_pct": 25.04,
+      "challenger_mc_pct": 45.84,
+      "challenger_margin_pct": 32.67,
+      "baskets": 254,
+      "btc": 0
+    },
+    {
+      "start": 2012,
+      "cost": 2,
+      "control_balance_rounded": 828,
+      "challenger_balance": 912.62,
+      "challenger_dd_pct": 25.74,
+      "challenger_mc_pct": 47.37,
+      "challenger_margin_pct": 32.74,
+      "baskets": 250,
+      "btc": 0
+    },
+    {
+      "start": 2015,
+      "cost": 1,
+      "control_balance_rounded": 294.23,
+      "challenger_balance": 354.83599999993726,
+      "challenger_dd_pct": 36.24,
+      "challenger_mc_pct": 43.58,
+      "challenger_margin_pct": 45.62,
+      "baskets": 210,
+      "btc": 0
+    },
+    {
+      "start": 2015,
+      "cost": 2,
+      "control_balance_rounded": 163.43,
+      "challenger_balance": 224.43250000006736,
+      "challenger_dd_pct": 36.9,
+      "challenger_mc_pct": 49.92,
+      "challenger_margin_pct": 45.34,
+      "baskets": 202,
+      "btc": 0
+    },
+    {
+      "start": 2019,
+      "cost": 1,
+      "control_balance_rounded": 741.57,
+      "challenger_balance": 1383.286500650112,
+      "challenger_dd_pct": 51.68,
+      "challenger_mc_pct": 74.1,
+      "challenger_margin_pct": 45.58,
+      "baskets": 314,
+      "btc": 18
+    },
+    {
+      "start": 2019,
+      "cost": 2,
+      "control_balance_rounded": 484.63,
+      "challenger_balance": 553.17,
+      "challenger_dd_pct": 60.68,
+      "challenger_mc_pct": 76.31,
+      "challenger_margin_pct": 40.38,
+      "baskets": 301,
+      "btc": 18
+    }
+  ],
+  "summary": {
+    "control_min": 163.43000000007646,
+    "challenger_min": 224.43250000006736,
+    "control_geomean": 513.7726699920235,
+    "challenger_geomean": 652.1081031237559,
+    "control_risk_pass": 2,
+    "challenger_risk_pass": 4,
+    "matched_balance_wins": 6
+  },
+  "integrity": {
+    "runs": 12,
+    "all_exit_zero": true,
+    "no_errors_or_open_positions_or_forced_closes": true,
+    "each_contributions": 100,
+    "max_abs_ledger_residual": 2.1e-11
+  },
+  "evidence": {
+    "archive": "RIZAN_CP182A_DONOR_SELECTOR_EVIDENCE.zip",
+    "bytes": 1992354,
+    "entries": 53,
+    "sha256": "457d7ac7e02f182e4e488e2fba751070d0ee2351e764465bfbbf6f297b264131"
+  },
+  "limitations": [
+    "SOURCE15/CP117 seed vs existing native growth pooled pair-side-regime proxy; not full CP181B individual donor integration. No new alpha or donor geometry change. BTC no seed comparator; native early mask remains.",
+    "Three annual starts only; historical library previously selected, no prospective qualification. Inputs physical cutoff end 2019. MC sampled equity bootstrap, not controller in loop, B2 spread unchanged. No functional cBot or LIVE change."
+  ],
+  "decision": "Keep as research challenger. Six matched wins, risk passes 4/6; 2019 fails MC and stress DD. Do not promote."
+}
