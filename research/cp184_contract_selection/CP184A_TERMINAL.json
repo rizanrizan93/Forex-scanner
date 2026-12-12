@@ -1,0 +1,115 @@
+{
+  "checkpoint": "CP184A_CONTRACT_SPECIFIC_ADMISSION",
+  "status": "8_NATIVE_ARMS_COMPLETE_NO_PROMOTION",
+  "parent": "ccc76b124d1410c34b4b9e6f6eeb2960baa260da",
+  "build_commit": "d1b0563dff53169c6a7eeee4cb360b1832d030f2",
+  "build_run": 48975393988,
+  "runtime_artifact": 16617465926,
+  "initial": 100,
+  "leverage": 200,
+  "rows": [
+    {
+      "start": 2014,
+      "end": 2018,
+      "cost": 1,
+      "control_balance_rounded": 98.43,
+      "balance_rounded": 157.97,
+      "dd": 52.52,
+      "mc": 69.32,
+      "margin": 46.82
+    },
+    {
+      "start": 2014,
+      "end": 2018,
+      "cost": 2,
+      "control_balance_rounded": 59.46,
+      "balance_rounded": 741.18,
+      "dd": 57.6,
+      "mc": 78.98,
+      "margin": 46.76
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "cost": 1,
+      "control_balance_rounded": 129.75,
+      "balance_rounded": 106.29,
+      "dd": 53.8,
+      "mc": 81.11,
+      "margin": 43.45
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "cost": 2,
+      "control_balance_rounded": 52.36,
+      "balance_rounded": 51.94,
+      "dd": 49.86,
+      "mc": 76.47,
+      "margin": 44.19
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "cost": 1,
+      "control_balance_rounded": 98.47,
+      "balance_rounded": 101.07,
+      "dd": 51.24,
+      "mc": 74.33,
+      "margin": 36.05
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "cost": 2,
+      "control_balance_rounded": 62.31,
+      "balance_rounded": 61.78,
+      "dd": 49.48,
+      "mc": 66.62,
+      "margin": 25.67
+    },
+    {
+      "start": 2026,
+      "end": 2026,
+      "cost": 1,
+      "control_balance_rounded": 65.78,
+      "balance_rounded": 65.84,
+      "dd": 47.15,
+      "mc": 64.26,
+      "margin": 18.3
+    },
+    {
+      "start": 2026,
+      "end": 2026,
+      "cost": 2,
+      "control_balance_rounded": 64.84,
+      "balance_rounded": 65.08,
+      "dd": 47.23,
+      "mc": 65.08,
+      "margin": 18.43
+    }
+  ],
+  "summary": {
+    "matched_wins": 5,
+    "geomean_control": 75.36420000708644,
+    "geomean_challenger": 107.0856394680707,
+    "min_control": 52.36311959719357,
+    "min_challenger": 51.93661959718144,
+    "risk_pass": 0,
+    "max_ledger_residual": 4.160938260611147e-11,
+    "errors": 0,
+    "open_positions": 0,
+    "forced_closes": 0
+  },
+  "evidence": {
+    "archive": "RIZAN_CP184A_CONTRACT_SELECTION_EVIDENCE.zip",
+    "sha256": "8f10a99269678d37c74bedafc9b1514690ba97bb0944358442880ff096ca3d51",
+    "bytes": 1021896,
+    "entries": 46
+  },
+  "limitations": [
+    "SOURCE15 original family pooled risk-index variants; growth origin-specific proxy, not full independent native basket evidence. Original early mask unchanged. No new entry or geometry changes.",
+    "2014 full five-year; 2024–2026 truncated at Oct 9 2026. Four starts only, not universal validation. MC sampled-equity bootstrap, B2 spread unchanged. Historical data reused, no LIVE changes."
+  ],
+  "decision": "Retain CP183 growth reference; CP184A diagnostic only. Prioritize executable donor affordability and native individual basket competition; no date-specific tuning."
+}
