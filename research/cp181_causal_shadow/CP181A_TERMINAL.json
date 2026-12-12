@@ -1,0 +1,153 @@
+{
+  "checkpoint": "CP181A_SYMMETRIC_SHADOW_DIAGNOSTIC",
+  "parent": "994cee2bf8aa466106eabd864146f80fffe5578f",
+  "status": "DIAGNOSTIC_COMPLETE_NO_PROMOTION",
+  "input": {
+    "source": "original settlement M1 archives; FX timestamp London correction and XAU spread reindex; original BTC archive checked compressed SHA; no canonical native parity claim",
+    "cutoff": "2026-10-09T20:59:00Z",
+    "rows": {
+      "EURUSD": 5499926,
+      "XAUUSD": 5238193,
+      "BTCUSD": 4087980
+    }
+  },
+  "config": {
+    "signals": "completed H1 breakout20, liquidity sweep20, EMA20/80 pullback; both sides; H4 trend strength threshold +/-0.5 ATR; 1.25 ATR min stop plus bar anchor, TP3R, 480min timeout",
+    "selector": "24 matured parent observations minimum; rolling 128 parent, 64 slot; shrink local toward parent with 12 pseudo observations; min paired log edge minus 0.5 SE; closure strictly before decision; risk 2%",
+    "portfolio": "settled balance with risk/margin reservations; min unit EUR1000 XAU1 BTC0.01; leverage 200, max reserved risk 10%, margin 50% of free reference; no fixed count cap"
+  },
+  "signals": 42530,
+  "admitted": 3397,
+  "slots_generated": 18,
+  "slots_admitted": 17,
+  "zero_admitted_slot": "BTCUSD SELL sideways",
+  "runs": 60,
+  "full_five_year_arms_per_policy": 20,
+  "summary": {
+    "unfiltered": {
+      "min": 10.689700997044373,
+      "geomean": 24.99386082665864,
+      "profitable": 0,
+      "max_closed_balance_dd": 92.01004507176268
+    },
+    "selected": {
+      "min": 54.600142645320226,
+      "geomean": 74.72824767678209,
+      "profitable": 0,
+      "max_closed_balance_dd": 51.256491402805636
+    }
+  },
+  "selected_rolling": [
+    [
+      2012,
+      95.06,
+      81.79
+    ],
+    [
+      2013,
+      87.98,
+      80.19
+    ],
+    [
+      2014,
+      88.54,
+      76.51
+    ],
+    [
+      2015,
+      64.13,
+      54.6
+    ],
+    [
+      2016,
+      69.85,
+      70.51
+    ],
+    [
+      2017,
+      67.83,
+      70.83
+    ],
+    [
+      2018,
+      79.2,
+      70.9
+    ],
+    [
+      2019,
+      90.32,
+      71.92
+    ],
+    [
+      2020,
+      73.67,
+      63.4
+    ],
+    [
+      2021,
+      75.1,
+      74.88
+    ],
+    [
+      2022,
+      63.8,
+      61.42
+    ],
+    [
+      2023,
+      63.85,
+      60.63
+    ],
+    [
+      2024,
+      63.92,
+      63.53
+    ],
+    [
+      2025,
+      64.39,
+      63.04
+    ],
+    [
+      2026,
+      78.12,
+      67.65
+    ]
+  ],
+  "future_outcome_perturbation": [
+    {
+      "year": 2016,
+      "prefix": 6435,
+      "perturbed": 36099
+    },
+    {
+      "year": 2019,
+      "prefix": 11946,
+      "perturbed": 30585
+    },
+    {
+      "year": 2022,
+      "prefix": 23942,
+      "perturbed": 18597
+    },
+    {
+      "year": 2025,
+      "prefix": 35438,
+      "perturbed": 7099
+    }
+  ],
+  "all_four_perturbation_pass": true,
+  "evidence": {
+    "name": "RIZAN_CP181A_CAUSAL_SHADOW_EVIDENCE.zip",
+    "bytes": 4092957,
+    "sha256": "9c81b87686c6af772ef53927f44365c69a57822887e1d3c0cfdbd4c4b2241671",
+    "terminal_sha256": "6f853fbb6044745cbaf9718a2e87973c2bf2ac120c9c296736979819dcabd166",
+    "script_sha256": "5beac5bfdfec6309b4711c553d8908850da336f61c13f2921ebb79489ea1d153"
+  },
+  "decision": "Reject CP181A symmetric generic families as replacement; improve quality of alpha contracts using recovered SOURCE15 and native basket donor strategies rather than adding generic entries or tuning by year. No LIVE changes.",
+  "limitations": [
+    "Diagnostic not native cBot or full basket replay. Closed balance DD is not floating DD, no Monte Carlo. Omitted swaps/funding; paired cost assumptions not identical native model.",
+    "Historical data reused; not independent prospective. Perturbation applies future outcomes, not physical price series. Unresolved shadow trades near last dataset cutoff excluded. No claim of true causal physical prefix parity.",
+    "Native exact market CSV rebuild timed out; used direct archive parsing. No complete CP181 native integration."
+  ]
+}
