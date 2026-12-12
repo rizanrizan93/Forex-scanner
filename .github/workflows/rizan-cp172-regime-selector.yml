@@ -1,0 +1,59 @@
+name: CP172 regime selector and rolling growth diagnostic
+on:
+  push:
+    branches: ['research/cp172-regime-selector-20261212']
+    paths: ['.github/workflows/rizan-cp172-regime-selector.yml','research/cp172_regime_selector/**']
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d4382701dcef99816b20f01cd986a8544e0b6b7c
+          path: evidence
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build and test causal selector
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cp172"
+          dotnet build research/cp172_regime_selector/Selector.csproj -c Release | tee "$RUNNER_TEMP/cp172/build.log"
+          dotnet run --no-build -c Release --project research/cp172_regime_selector/Selector.csproj | tee "$RUNNER_TEMP/cp172/fixtures.log"
+      - name: Diagnose five-year variability from archived receipts (not fresh wallet replay)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, os
+          p=pathlib.Path("evidence/research/rizan_v8_unified_20261205/caae")
+          a=json.loads((p/"CP136A_FULL_NATIVE_2012_2026_TERMINAL.json").read_text())
+          b=json.loads((p/"CP140D_CP136A_FULL_STRESS_B2_TERMINAL.json").read_text())
+          n=[100]+a["annual_ending"][:14]
+          s=[100]+b["result"]["annual"][:14]
+          rows=[dict(start=2012+i,end=2016+i,normal=100*n[i+5]/n[i],stress=100*s[i+5]/s[i]) for i in range(10)]
+          report=dict(status="ARCHIVED_RATIO_ONLY_NOT_FRESH_WALLET_REPLAY",rows=rows,
+                      normal_min=min(x["normal"] for x in rows),stress_min=min(x["stress"] for x in rows),
+                      target_hits=sum(x["normal"]>=1e6 and x["stress"]>=1e6 for x in rows),
+                      independent_replays_completed=0,required_fresh_wallet=100,
+                      required_margin_max_pct=50,required_floating_dd_below_pct=60,required_mc_p95_below_pct=60,
+                      note="Do not promote on ratios. Run physically truncated prefixes, causal warmup, fresh wallet, fresh ownership and risk state, matched normal and stress costs for each start. BTC unavailable before feed start; no invented bars.")
+          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"cp172"/"rolling_diagnostic.json"
+          out.write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cp172-selector-and-rolling-diagnostic
+          path: ${{ runner.temp }}/cp172
+          if-no-files-found: error
+          retention-days: 30
