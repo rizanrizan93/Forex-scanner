@@ -1,0 +1,41 @@
+name: CP176 recover SOURCE15 generator source
+on:
+  push:
+    branches: ['research/cp176-bootstrap-recovery-20261212']
+    paths: ['.github/workflows/rizan-cp176-source-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c93b5be71086224d5520ec8d8f2d705150e5cf8a
+          path: cp136
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 64f4b0a992ec99d2c441b7e804a39bff5e2e3e34
+          path: cp10512
+          persist-credentials: false
+      - name: Recover original raw signal and causal sizing definitions
+        run: |
+          set -euo pipefail
+          mkdir -p bundle/legacy/freeze10512
+          cp cp136/research/rizan_v7_20261204/cp17/cp17_source.py bundle/
+          cp cp136/research/rizan_v7_20261204/cp17/cp17b_seed.py bundle/
+          cp cp136/research/rizan_v7_20261204/cp12/cp12a_seed.py bundle/
+          cp cp136/research/rizan_v7_20261204/cp17/source15/profile.json bundle/source15_profile.json
+          cp cp136/research/rizan_v8_unified_20261205/cp117_frozen/cp103_bootstrap.py bundle/
+          cp cp136/research/rizan_v8_unified_20261205/caae/cp136a_frozen/profile.json bundle/cp136a_profile.json
+          cp cp136/research/rizan_v8_unified_20261205/caae/cp136a_frozen/FREEZE_LOCK.json bundle/cp136a_lock.json
+          cp cp10512/research/phase10m_10512_permanent_freeze/{signal_generators.py,FREEZE_LOCK.json} bundle/legacy/freeze10512/
+          (cd bundle && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../SHA256SUMS)
+          mv SHA256SUMS bundle/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cp176-original-source15-generators
+          path: bundle
+          retention-days: 30
