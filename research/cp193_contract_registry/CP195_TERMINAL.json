@@ -1,0 +1,244 @@
+{
+  "status": "NO_PROMOTION",
+  "precision": "rounded 2 decimals; full receipts in evidence archive",
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "columns": [
+    "start",
+    "normal_balance",
+    "stress_balance",
+    "normal_dd_pct",
+    "stress_dd_pct",
+    "normal_mc_p95_pct",
+    "stress_mc_p95_pct"
+  ],
+  "CP195A": [
+    [
+      2012,
+      4025.07,
+      1056.08,
+      66.58,
+      79.58,
+      77.38,
+      82.35
+    ],
+    [
+      2013,
+      494.95,
+      708.49,
+      69.45,
+      71.05,
+      76.56,
+      80.02
+    ],
+    [
+      2014,
+      589.12,
+      195.12,
+      60.52,
+      56.32,
+      73.51,
+      75.16
+    ],
+    [
+      2015,
+      760.51,
+      276.86,
+      54.21,
+      53.34,
+      74.55,
+      74.48
+    ],
+    [
+      2016,
+      487.4,
+      299.65,
+      47.99,
+      49.22,
+      76.5,
+      75.52
+    ],
+    [
+      2017,
+      982.83,
+      172.82,
+      42.71,
+      45.74,
+      76.51,
+      78.88
+    ],
+    [
+      2018,
+      7436.53,
+      313.93,
+      49.81,
+      46.63,
+      83.34,
+      84.4
+    ],
+    [
+      2019,
+      27221.29,
+      5339.39,
+      58.48,
+      57.94,
+      83.21,
+      84.73
+    ],
+    [
+      2020,
+      256.59,
+      70.23,
+      53.61,
+      47.76,
+      84.62,
+      88.3
+    ],
+    [
+      2021,
+      166.82,
+      65.8,
+      51.96,
+      48.49,
+      88.46,
+      85.45
+    ],
+    [
+      2022,
+      65.76,
+      77.79,
+      49.56,
+      51.5,
+      85.04,
+      86.17
+    ],
+    [
+      2023,
+      63.77,
+      62.32,
+      50.01,
+      50.39,
+      75.6,
+      74.47
+    ],
+    [
+      2024,
+      51.36,
+      50.12,
+      48.66,
+      49.89,
+      81.82,
+      79.97
+    ],
+    [
+      2025,
+      66.52,
+      60.09,
+      48.01,
+      49.18,
+      73.23,
+      75.46
+    ],
+    [
+      2026,
+      79.3,
+      78.7,
+      39.11,
+      39.13,
+      65.23,
+      66.01
+    ]
+  ],
+  "CP195B": [
+    [
+      2024,
+      56.55,
+      50.74,
+      47.9,
+      49.68,
+      79.99,
+      77.32
+    ],
+    [
+      2025,
+      58.61,
+      59.67,
+      49.19,
+      48.89,
+      71.2,
+      70.08
+    ],
+    [
+      2026,
+      76.78,
+      76.22,
+      38.79,
+      39.32,
+      65.45,
+      66.52
+    ]
+  ],
+  "summary": {
+    "A": {
+      "arms": 30,
+      "pairs": 15,
+      "paired_profit": 8,
+      "paired_riskpass": 0,
+      "full5_pairs": 10,
+      "full5_million": 0,
+      "full5_geomean": 615.0811690639587,
+      "max_margin": 49.73933170406094,
+      "max_dd": 79.5784175351123,
+      "max_mc": 88.46452737798529
+    },
+    "B": {
+      "arms": 6,
+      "pairs": 3,
+      "paired_profit": 0,
+      "paired_riskpass": 0,
+      "max_margin": 42.73139606194942
+    }
+  },
+  "parity_C": {
+    "start": 2026,
+    "costs": [
+      1,
+      2
+    ],
+    "exit_codes": [
+      0,
+      0
+    ],
+    "exact_equal": [
+      "OrderLedger",
+      "Ledger",
+      "EquityCurve",
+      "CashLedger",
+      "Annual",
+      "Monthly",
+      "Summary",
+      "NativeDonorAudit",
+      "SeedAudit"
+    ],
+    "scope": "two arms only"
+  },
+  "builds": {
+    "A": 16657418297,
+    "B": 16657920667,
+    "C": 16658485108,
+    "datefree_run": 49070992109
+  },
+  "archive": {
+    "name": "RIZAN_CP195_UNIVERSAL_EVIDENCE.zip",
+    "bytes": 19813439,
+    "sha256": "6c17cb71f60928d087285bffecfa5ef5111e0dac6b9e4c03cc9f8c8c31d03be2"
+  },
+  "limitations": [
+    "2022–2026 truncated, not five-year qualification",
+    "Historical path-dependent reference, diagnostic R05, not exact CP187 configuration; no prospective proof",
+    "Grouped physical warmup parity unproven; M1 modeled, stress spread unchanged, sampled equity MC not controller-in-loop",
+    "No new continuous run or LIVE deployment; CP196A date-free build only, full library independent executable coverage incomplete"
+  ],
+  "decision": "Reject A and B promotion; retain CP187 archived growth benchmark. Prioritize executable contract/configuration library and native independent rolling evidence; verify growth donor recovery, then unified reruns."
+}
