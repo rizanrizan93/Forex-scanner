@@ -684,7 +684,7 @@ jobs:
           edit("native_replay/NativeDonorIntelligence.cs","exactPositive=exactNegative=exactUnknown=0;","exactPositive=exactNegative=exactUnknown=admissionVeto=0;")
           edit("native_replay/NativeDonorIntelligence.cs",'var vote=contract=="UNKNOWN"?0:Vote(h.Where(x=>x.Contract==contract).ToArray(),at,wallet,Classify);','''var own=h.Where(x=>x.Contract==contract).ToArray();
             var vote=contract=="UNKNOWN"?0:AdmissionEnabled?AdmissionVote(own,at,wallet,Classify):Vote(own,at,wallet,Classify);''')
-          edit("native_replay/NativeDonorIntelligence.cs","// Negative votes only rank candidates; never block the portfolio here.\n      return 0;","""// A negative vote can reject only this exact contract, never a pooled family.
+          edit("native_replay/NativeDonorIntelligence.cs","// Negative votes only rank candidates; never block the portfolio here.\n    return 0;","""// A negative vote can reject only this exact contract, never a pooled family.
               if(AdmissionEnabled&&vote<0){admissionVeto++;return -1;}
               return 0;""")
           edit("native_replay/NativeDonorIntelligence.cs","int vote=Vote(h.Where(x=>x.Contract==contract).ToArray(),at,wallet,t=>Regime(symbol,t));","""var own=h.Where(x=>x.Contract==contract).ToArray();
