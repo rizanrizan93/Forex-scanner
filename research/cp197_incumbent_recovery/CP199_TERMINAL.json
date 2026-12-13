@@ -1,0 +1,322 @@
+{
+  "checkpoint": "CP199_INDEPENDENT_SMALL_WALLET_GROWTH",
+  "status": "44_TERMINAL_RECEIPTS_NO_UNIFIED_PROMOTION",
+  "parent": "31640a8f382e12f91e6638fdfbc1bdc215622226",
+  "runtime": {
+    "cp198c_artifact": 16664666395,
+    "dll_sha256": "85d072d74e488b213e34ec0f7ab00c18355b6f5b7fe06e6a4fe8e9b5ae58c0be",
+    "cp199a_commit": "9abcf8acb3bf4711bb7854e677f11aa3a6b4e4c6",
+    "cp199a_run": 49089542463,
+    "cp199a_artifact": 16666300845,
+    "cp199a_dll_sha256": "3e022f21daaafd25aeae50a16ba2e6241ea530451d4011fd3094f7d7e1ad7863"
+  },
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "annual_columns": [
+    "start",
+    "strategy",
+    "balance_normal",
+    "balance_stress",
+    "dd_normal",
+    "dd_stress",
+    "mc_p95_normal",
+    "mc_p95_stress",
+    "baskets_normal",
+    "baskets_stress"
+  ],
+  "annual": [
+    [
+      2024,
+      "G_XAU",
+      630.64,
+      573.43,
+      44.43,
+      45.2,
+      55.19,
+      55.61,
+      82,
+      82
+    ],
+    [
+      2024,
+      "G_BTC",
+      180.63,
+      166.63,
+      30.68,
+      32.9,
+      52.98,
+      56.32,
+      12,
+      12
+    ],
+    [
+      2024,
+      "G_EUR",
+      109.57,
+      101.34,
+      29.49,
+      31.06,
+      52.95,
+      54.96,
+      29,
+      29
+    ],
+    [
+      2024,
+      "S_XAU",
+      91.45,
+      93.78,
+      11.4,
+      11.74,
+      21.83,
+      20.86,
+      9,
+      7
+    ],
+    [
+      2024,
+      "S_EUR",
+      67.4,
+      65.81,
+      38.81,
+      38.53,
+      68.89,
+      62.07,
+      169,
+      105
+    ],
+    [
+      2024,
+      "M5",
+      227.55,
+      197.87,
+      38.48,
+      39.17,
+      62.55,
+      66.72,
+      51,
+      50
+    ],
+    [
+      2025,
+      "G_XAU",
+      119.1,
+      119.54,
+      49.16,
+      48.21,
+      72.71,
+      71.92,
+      39,
+      36
+    ],
+    [
+      2025,
+      "G_BTC",
+      173.85,
+      134.33,
+      36.33,
+      41.09,
+      52.85,
+      59.54,
+      10,
+      9
+    ],
+    [
+      2025,
+      "G_EUR",
+      89.61,
+      86.27,
+      26.39,
+      28.41,
+      49.77,
+      50.85,
+      23,
+      21
+    ],
+    [
+      2025,
+      "S_XAU",
+      118.75,
+      118.41,
+      11.46,
+      11.48,
+      9.55,
+      9.63,
+      3,
+      3
+    ],
+    [
+      2025,
+      "S_EUR",
+      73.72,
+      73.44,
+      38.39,
+      38.09,
+      63.38,
+      62.3,
+      119,
+      80
+    ],
+    [
+      2025,
+      "M5",
+      131.72,
+      126.65,
+      48.39,
+      47.61,
+      67.66,
+      67.1,
+      32,
+      31
+    ],
+    [
+      2026,
+      "G_XAU",
+      248.38,
+      251.96,
+      51.34,
+      50.3,
+      65.77,
+      65.86,
+      19,
+      18
+    ],
+    [
+      2026,
+      "G_BTC",
+      94.08,
+      77.95,
+      38.48,
+      42.31,
+      70.21,
+      64.2,
+      10,
+      4
+    ],
+    [
+      2026,
+      "G_EUR",
+      81.67,
+      80.51,
+      28.9,
+      29.58,
+      45.83,
+      45.81,
+      13,
+      13
+    ],
+    [
+      2026,
+      "S_XAU",
+      100,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2026,
+      "S_EUR",
+      82.5,
+      74.92,
+      31.77,
+      38.09,
+      61.76,
+      63.1,
+      124,
+      118
+    ],
+    [
+      2026,
+      "M5",
+      76.37,
+      65.29,
+      42.26,
+      47.71,
+      63.7,
+      68.16,
+      13,
+      13
+    ]
+  ],
+  "rolling_2024_XAU": [
+    {
+      "cost": 1,
+      "balance": 32926.58671052449,
+      "annual_end": [
+        630.6403499998603,
+        5103.982299999251,
+        32926.58671052449
+      ],
+      "dd": 55.20803370404145,
+      "margin": 44.7671605000308,
+      "mc": 82.28231497054641,
+      "baskets": 243,
+      "batch_exit": 124
+    },
+    {
+      "cost": 2,
+      "balance": 15981.241110525254,
+      "annual_end": [
+        573.433500000017,
+        2789.056249999867,
+        15981.241110525254
+      ],
+      "dd": 56.095353540827,
+      "margin": 44.159565389936404,
+      "mc": 83.35286038785222,
+      "baskets": 238,
+      "batch_exit": 124
+    }
+  ],
+  "provenance": {
+    "parity_replays": 6,
+    "exact_equal": [
+      "Summary",
+      "Ledger",
+      "OrderLedger",
+      "EquityCurve",
+      "CashLedger",
+      "Annual",
+      "Monthly",
+      "SeedAudit"
+    ],
+    "paired_rows": 136,
+    "small_wallet_pairs": 70,
+    "by_year": {
+      "2024": 82,
+      "2025": 36,
+      "2026": 18
+    },
+    "contracts": {
+      "INCUMBENT": 87,
+      "XAU_H1_DISPLACEMENT": 49
+    }
+  },
+  "integrity": {
+    "receipts": 44,
+    "all_contributions_100": true,
+    "errors": 0,
+    "open": 0,
+    "forced": 0,
+    "ledger_residual_lt": 0.000001,
+    "annual_and_parity_process_exit_zero": 42,
+    "rolling_batch_interrupted_after_valid_first_profile": 2
+  },
+  "archive": {
+    "name": "RIZAN_CP199_SMALL_WALLET_EVIDENCE.zip",
+    "bytes": 3005809,
+    "sha256": "10193ea2540d8de7474f80e00b659d42ba07cd11435680244d1334f8ec54afbd",
+    "entries": 131
+  },
+  "limitations": [
+    "2024 and 2025 annual arms complete calendar years; 2026 truncated. 2024 rolling truncated, not full five-year result. Rolling 2025 and M7 incomplete, no result reported.",
+    "Isolation uses SeedOnly or large early threshold to hold instrument mask; diagnostic only, no unified autonomous selector. Grouped warmups, full-history parity not verified. Original CP187 reference unavailable.",
+    "Native reference pairs are executed basket intersections, path dependent, not exhaustive independent per-signal shadows. MC sampled equity bootstrap not controller-in-loop; stress spread unchanged; M1 modeled. Basket frequency low. No LIVE changes."
+  ],
+  "decision": "Protect original donors. G_XAU merits additional cold-wallet native evidence: profitable in all three recent annual pairs; 2024 rolling growth promising, MC fails. G_BTC positive and risk-pass in 2024-25 annual arms. Use family-specific provenance with strict maturity and wallet scope for future unified competition; no year-based selection or financial promotion."
+}
