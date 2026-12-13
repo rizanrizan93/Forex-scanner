@@ -1,0 +1,342 @@
+{
+  "checkpoint": "CP206_FROZEN_CP205C_VALIDATION_AND_RISK_PILOT",
+  "status": "30_MAIN_ARMS_COMPLETE_NO_PROMOTION",
+  "parent": "03628fa1076197a5fe464a33ccd8a0b35aebd140",
+  "freeze": {
+    "branch": "freeze/rizan-cp205c-protected-recovery-20261214",
+    "commit": "62fda384f7e0e8abbbe1483b2a39596fed62bccd",
+    "runtime_artifact": 16684765629,
+    "source_artifact": 16684711102,
+    "dll_sha256": "ae1dc1782e19821d8e07bda20ccf23a363083b5a52903bade41c4f7342ca6170"
+  },
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "normalized_profile_sha256": "0c9ad883e3e2a6c87eb2fe93fbd0102618ebb854effda07c8f7f38339c77c579",
+  "columns": [
+    "start",
+    "normal",
+    "stress",
+    "dd_normal",
+    "dd_stress",
+    "mc_p95_normal",
+    "mc_p95_stress",
+    "margin_normal",
+    "margin_stress"
+  ],
+  "rows": [
+    [
+      2012,
+      55564.97,
+      10136.47,
+      41.06,
+      51.83,
+      63.13,
+      64.96,
+      43.74,
+      43.78
+    ],
+    [
+      2013,
+      12639.7,
+      5082.11,
+      43.19,
+      47.9,
+      60.8,
+      61.35,
+      42.65,
+      41.42
+    ],
+    [
+      2014,
+      4284.29,
+      1142.33,
+      46.23,
+      46.66,
+      61.08,
+      63.85,
+      46.12,
+      43.8
+    ],
+    [
+      2015,
+      6382.31,
+      295.59,
+      55.65,
+      60.49,
+      68.88,
+      68.83,
+      44.16,
+      44.88
+    ],
+    [
+      2016,
+      10749.7,
+      520.12,
+      59.92,
+      58.14,
+      82.83,
+      72.87,
+      43.81,
+      42.54
+    ],
+    [
+      2017,
+      949.52,
+      695.02,
+      50.36,
+      50.04,
+      75.59,
+      76.51,
+      44.46,
+      45.39
+    ],
+    [
+      2018,
+      13490.44,
+      182.44,
+      50.41,
+      51.8,
+      78.9,
+      82.47,
+      44.89,
+      43.76
+    ],
+    [
+      2019,
+      3580638.38,
+      1238016.37,
+      60.26,
+      60.78,
+      82.13,
+      84.34,
+      43.74,
+      44.55
+    ],
+    [
+      2020,
+      6079370.62,
+      658520.7,
+      63.52,
+      65.52,
+      77.34,
+      81.6,
+      45.05,
+      44.82
+    ],
+    [
+      2021,
+      1469377.56,
+      37530.39,
+      58.89,
+      59.66,
+      82.2,
+      85.55,
+      43.3,
+      43.24
+    ],
+    [
+      2022,
+      1041815.43,
+      481924.95,
+      58.78,
+      59.49,
+      82.81,
+      83.28,
+      42.64,
+      42.6
+    ],
+    [
+      2023,
+      1669870.59,
+      89276.38,
+      58.74,
+      59.16,
+      81.24,
+      84.54,
+      42.7,
+      42.99
+    ],
+    [
+      2024,
+      26402.41,
+      10030.08,
+      56.13,
+      56.5,
+      80.79,
+      81.99,
+      41.39,
+      41.23
+    ],
+    [
+      2025,
+      96.28,
+      94.12,
+      51.69,
+      51.34,
+      71.05,
+      71.63,
+      32.73,
+      29.99
+    ],
+    [
+      2026,
+      256.85,
+      253.71,
+      50.71,
+      51.2,
+      64.4,
+      65.3,
+      27.77,
+      27.72
+    ]
+  ],
+  "summary": {
+    "arms": 30,
+    "paired_starts": 15,
+    "new_arms": 26,
+    "carried_arms": 4,
+    "full5_pairs": 10,
+    "paired_profit": 14,
+    "full5_paired_profit": 10,
+    "full5_paired_million": 1,
+    "riskpass_pairs": 0,
+    "full5_geomean": 16735.15351205553,
+    "CP203A_full5_geomean": 12074.226649546137,
+    "max_dd": 65.52425308599636,
+    "max_mc": 85.55285638255083,
+    "max_margin": 46.12425149701233,
+    "worst_balance": 94.11650018544398,
+    "both_costs_win": 5
+  },
+  "risk_pilot": {
+    "commit": "d694a4418362cec2988299e2b96984d43c1e1c20",
+    "workflow": 49172887650,
+    "runtime_artifact": 16699619865,
+    "source_artifact": 16700437499,
+    "dll_sha256": "dae408c01e9b96d88590c76fb65ee2938677a54dc7cbba0a5d934571301dc4af",
+    "start": 2023,
+    "normal": {
+      "balance": 1977640.4937720464,
+      "dd": 59.15620136990153,
+      "mc": 81.18464482974413,
+      "margin": 42.69592160353213,
+      "reduced": 190,
+      "evaluations": 406
+    },
+    "stress": {
+      "balance": 106449.22210667671,
+      "dd": 59.581590383668804,
+      "mc": 84.49398843764732,
+      "margin": 42.98926620161721,
+      "reduced": 187,
+      "evaluations": 382
+    },
+    "policy": "Opt-in growth entry risk feedback using shared observed equity DD; onset 25%, min factor .4, neutral balance below $1000. Experimental, not frozen CP205C."
+  },
+  "latency_pilot": {
+    "start": 2026,
+    "cost": 2,
+    "fill": "next M1 open",
+    "balance": 245.09599999999494,
+    "dd": 51.12892821857042,
+    "mc": 64.00857278160504,
+    "margin": 30.672089737828806,
+    "baskets": 37
+  },
+  "P2": {
+    "horizon_days": 4018,
+    "cohorts": 15,
+    "paths_per_width": 500,
+    "block_widths": [
+      30,
+      90,
+      180
+    ],
+    "scenarios": [
+      "joint_blocks",
+      "half_positive_edge",
+      "half_edge_plus_annual_shock"
+    ],
+    "return_level_simulations": 13500,
+    "policies": [
+      "CP203A-like no feedback",
+      "growth drawdown feedback",
+      "positive-edge cash and feedback"
+    ],
+    "worst_p95_dd_pct": {
+      "no_feedback": {
+        "joint": [
+          79.89,
+          82.21
+        ],
+        "half_edge": [
+          99.85,
+          99.91
+        ],
+        "annual_shock": [
+          99.97,
+          99.98
+        ]
+      },
+      "feedback": {
+        "joint": [
+          75.33,
+          76.92
+        ],
+        "half_edge": [
+          99.85,
+          99.91
+        ],
+        "annual_shock": [
+          99.97,
+          99.98
+        ]
+      },
+      "cash_feedback": {
+        "joint": [
+          72.48,
+          76.09
+        ],
+        "half_edge": [
+          92.62,
+          94.08
+        ],
+        "annual_shock": [
+          93.91,
+          95.02
+        ]
+      }
+    },
+    "limits": "Hypothetical daily return-level CP203A-style selector, not exact CP205C, no broker/lot/margin/native order modeling; overlapping selected historical cohorts. Native 2026 latency pilot is separate."
+  },
+  "integrity": {
+    "new_native": 29,
+    "carried": 4,
+    "accepted": 33,
+    "exit_zero": 33,
+    "extra_cashflows": 0,
+    "execution_errors": 0,
+    "open": 0,
+    "forced": 0,
+    "max_abs_ledger_residual": 1.4854595065116882e-7,
+    "verified_group_market_hashes": 27,
+    "cohorts": 15,
+    "previous_cohort_byte_exact": 6,
+    "oom_retries": 1,
+    "controlled_interruptions": 1
+  },
+  "archive": {
+    "name": "RIZAN_CP206_UNIVERSAL_VALIDATION_EVIDENCE.zip",
+    "bytes": 100784958,
+    "sha256": "b2256b55ef8a558420fab681a7ee77f4d3d08032b4e8bad8c04dd304d7f4ab92",
+    "entries": 349,
+    "detailed_report_sha256": "99041b2d1dd47417c62cd219d93a8543937c9db2b9d9fe7cb8d667564ed51f94"
+  },
+  "limitations": [
+    "Exact CP187 reference unavailable, M5 surrogate. Offline native shadows with strictly prior cohort marks; no live persistent contexts or independent prospective qualification. Original calendar gates remain.",
+    "2022-2026 partial; grouped warmup, full-history parity unproven; modeled M1, doubled costs but unchanged spread; sampled-equity MC not native controller-in-loop. No continuous replay.",
+    "2020 normal OOM and stress controlled interruption; rerun both exit zero. Experimental drawdown authority and cash simulation no universal qualification. No LIVE change."
+  ],
+  "decision": "Freeze CP205C unchanged. Full5 paired profit 10/10 and 14/15 all starts; 38.6% geomean improvement vs CP203A, but 2017-18 regression, 2025 loss, MC all fail. Protect CP206A research-only risk pilot; 2023 paired growth up but tail risk not improved materially. Continue cost resilience, real edge-decay controls and native controller-in-loop stress, no financial/LIVE promotion."
+}
