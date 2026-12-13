@@ -1,0 +1,135 @@
+{
+  "checkpoint": "CP192_NATIVE_DONOR_INTELLIGENCE",
+  "parent": "09e944b84da6648f8a2451e54e8e54d62bc85ff0",
+  "status": "96_NATIVE_RUNS_COMPLETE_NO_PROMOTION",
+  "builds": {
+    "A": {
+      "commit": "8d84364767cfbb1de8f2282980afd51848fc717a",
+      "run": 49052081711,
+      "artifact": 16649489568,
+      "dll": "b80d0ebf4b877ceceea765b2f9f34898559dc7f544612cc208527464498cd67c"
+    },
+    "B": {
+      "commit": "abd5031199e32a89f78d626d506584b36c49d0c4",
+      "run": 49052912294,
+      "artifact": 16649862669,
+      "dll": "855634ba24970e9d0be6064aa5e8a16876db56d6e1d3d92600795b9a9b2965de",
+      "failed_patch_run": 49052781432
+    }
+  },
+  "reference": {
+    "runs": 72,
+    "paired_scopes": 36,
+    "observations": 2024,
+    "unique_signal_events": 1889,
+    "sha256": "6f8ea6a3444688c7a8480095b02808e11d3c40c849f83264a9dd07ce05e22104",
+    "coverage": "annual isolated S_EUR/S_XAU/G_EUR 2012–18; isolated five donor-pair scopes 2023,2024,2025 to cutoff"
+  },
+  "A": {
+    "combined_runs": 8,
+    "geo": 179.52612655213974,
+    "control_geo": 179.7087687079061,
+    "wins": 0,
+    "ties": 6,
+    "riskpass": 0
+  },
+  "B": {
+    "combined_runs": 16,
+    "geo": 1031.0885397712334,
+    "control_geo": 937.2031852528097,
+    "weak14_geo": 291.92363310018385,
+    "weak14_control_geo": 261.7483058926593,
+    "wins": 6,
+    "ties": 6,
+    "riskpass": 0,
+    "maxmargin": 48.25960484210868,
+    "max_ledger_residual": 5.662441253662109e-7,
+    "rows": [
+      [
+        2012,
+        8803.72,
+        2088.57
+      ],
+      [
+        2013,
+        279.75,
+        217.95
+      ],
+      [
+        2014,
+        144.59,
+        288.67
+      ],
+      [
+        2015,
+        2722.7,
+        1380.56
+      ],
+      [
+        2020,
+        22091452.37872287,
+        2263296.821113123
+      ],
+      [
+        2024,
+        133.07,
+        120.11
+      ],
+      [
+        2025,
+        52.48,
+        50.92
+      ],
+      [
+        2026,
+        66.55,
+        65.29
+      ]
+    ]
+  },
+  "regression2020": {
+    "both_costs_exact_ledger_orders_equity_annual": true,
+    "unknown_votes": [
+      530,
+      547
+    ],
+    "interpretation": "CP187 fallback, not novel positive-edge selection"
+  },
+  "architecture": {
+    "active_profile": "CP177A_UNIFIED_CONTINUOUS_SOURCE15_V4",
+    "seed_modules": 38,
+    "seed_families": 15,
+    "single_global_RP_C": true,
+    "preselector_collision_loss": [
+      "ResearchXau.Attach",
+      "ResearchBtc.Attach",
+      "EntryFamilies.MergeBtc"
+    ],
+    "calendar_gates": [
+      "source/eur/FrozenCore.cs",
+      "source/CompressionEntry.cs",
+      "source/EntryFamilies.cs",
+      "native_replay/ResearchXau.cs"
+    ],
+    "limitation": "Archived names do not establish independent executable strategy contracts; full strategy library not verified."
+  },
+  "integrity": {
+    "runs": 96,
+    "all_exit_zero": true,
+    "errors": 0,
+    "open": 0,
+    "forced": 0,
+    "contributions_each": 100
+  },
+  "evidence": {
+    "archive": "RIZAN_CP192_NATIVE_DONOR_INTELLIGENCE_EVIDENCE.zip",
+    "bytes": 19532903,
+    "entries": 192,
+    "sha256": "f2a34ca2d1fb84de8f504ffac75fb286a32695eac0d4906d6229175190d33a72",
+    "terminal_sha256": "6306d5da704d880f0ba899c00685aaf86b0f382acf266d74ea3a73398b4d31d7"
+  },
+  "limitations": [
+    "Targeted combined replay only, not 30-arm annual matrix; B 2016–19 and 2021–23 not rerun. 2024–26 truncated Oct 9. Reference portfolios not exhaustive per-signal shadows, missing new 2019–22 references. Inherited calendar gates not removed. 2020 B2 short warmup exact parity. MC sampled equity, B2 spread unchanged, no LIVE changes."
+  ],
+  "decision": "No promotion. Keep CP187. Migrate to collision-free native contract intent registry with immutable per-basket configuration and causal availability rather than repeating blanket risk changes."
+}
