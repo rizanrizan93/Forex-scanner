@@ -1,0 +1,25 @@
+{
+  "id": "RIZAN_CP205C_PROTECTED_RECOVERY_FREEZE_20261214",
+  "status": "RESEARCH_CHALLENGER_ONLY_NOT_LIVE",
+  "frozen_terminal_commit": "03628fa1076197a5fe464a33ccd8a0b35aebd140",
+  "build_commit": "831830f8933cf27d33e2999429dbe3609130dcf9",
+  "workflow_run": 49133708353,
+  "runtime_artifact": 16684765629,
+  "source_artifact": 16684711102,
+  "dll_sha256": "ae1dc1782e19821d8e07bda20ccf23a363083b5a52903bade41c4f7342ca6170",
+  "evidence": {
+    "file": "RIZAN_CP205_PROTECTED_RECOVERY_EVIDENCE.zip",
+    "sha256": "1b1c3978503073078e1e6cc6588454b163dfc9a35b3ec35a101065efa32b53c3"
+  },
+  "verified_arms": {
+    "2012": {
+      "normal": 55564.97268417803,
+      "stress": 10136.473578956535
+    },
+    "2023": {
+      "normal": 1669870.5864731085,
+      "stress": 89276.37596709542
+    }
+  },
+  "policy": "Preserve CP205C unchanged as research benchmark. No LIVE promotion. Further work on separate research branch. Exact CP187 reference still unavailable; M5 surrogate. Four C arms only, all MC P95 >60%. No universal qualification or forward guarantee."
+}
