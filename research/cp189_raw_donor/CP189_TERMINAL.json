@@ -1,0 +1,134 @@
+{
+  "checkpoint": "CP189_RAW_DONOR_AND_WALLET_CONDITIONED_SELECTION",
+  "parent": "8da8fb2dc8a3091c89270345d932e044fd962ba9",
+  "status": "22_NATIVE_REPLAYS_COMPLETE_NO_PROMOTION",
+  "initial": 100,
+  "leverage": 200,
+  "builds": {
+    "A": {
+      "commit": "23a67cb990095e757c5ebf20b766289f36e1fd6c",
+      "run": 49041718836,
+      "artifact": 16645242354,
+      "dll": "abf444984f9bb4b76a29d062ec93cf17aaa38f9d0cd4b4d24671f2d019eb6eb5"
+    },
+    "B": {
+      "commit": "574b8044a10c5384b2974d69369be9aab9a7573a",
+      "run": 49042113551,
+      "artifact": 16645601984,
+      "dll": "18ebdacde6fbefe4978fe27937f90f403c08f732f31144b7dc84a3c476392992"
+    }
+  },
+  "A": {
+    "replays": 10,
+    "exact_order_equity_annual_parity_CP188C": true,
+    "raw_rows": 9264,
+    "selected_rows": 7618,
+    "omitted_rows": 1646,
+    "qualified_supplemental": 0
+  },
+  "B": {
+    "replays": 12,
+    "weak10_geo": 114.8846438086866,
+    "CP187_weak10_geo": 99.96512270501267,
+    "CP188C_weak10_geo": 118.58644962219692,
+    "weak_wins_vs187": 7,
+    "ties_vs187": 2,
+    "weak_min": 52.05250000000778,
+    "weak_additional_entries": 89,
+    "regression2020_additional_entries": 7,
+    "rows": [
+      {
+        "start": 2013,
+        "normal": 592.41,
+        "stress": 312.44,
+        "ddN": 60.87,
+        "ddS": 51.1,
+        "mcN": 76.3439,
+        "mcS": 77.0037
+      },
+      {
+        "start": 2014,
+        "normal": 115.94,
+        "stress": 103.89,
+        "ddN": 51.52,
+        "ddS": 51.14,
+        "mcN": 73.1436,
+        "mcS": 75.9909
+      },
+      {
+        "start": 2020,
+        "normal": 13055337.241839543,
+        "stress": 2263286.5843577324,
+        "ddN": 66.11130579508158,
+        "ddS": 69.11951871812778,
+        "mcN": 82.40528652642827,
+        "mcS": 83.76527759816351
+      },
+      {
+        "start": 2024,
+        "normal": 130.11,
+        "stress": 112.78,
+        "ddN": 54.21,
+        "ddS": 54.72,
+        "mcN": 80.2783,
+        "mcS": 81.9336
+      },
+      {
+        "start": 2025,
+        "normal": 54.13,
+        "stress": 52.05,
+        "ddN": 49.34,
+        "ddS": 49.86,
+        "mcN": 66.7975,
+        "mcS": 70.0062
+      },
+      {
+        "start": 2026,
+        "normal": 66.55,
+        "stress": 65.29,
+        "ddN": 47.15,
+        "ddS": 47.71,
+        "mcN": 63.7232,
+        "mcS": 65.6301
+      }
+    ]
+  },
+  "affordability2026_stress": {
+    "xau_raw_events": 275,
+    "xau_affordable_at100_full_risk": 0,
+    "median_required_full_risk": 426.8269025558574,
+    "eur_raw_events": 282,
+    "eur_affordable_at100_full_risk": 278,
+    "eur_affordable_at100_guard": 16,
+    "eur_affordable_at60_guard": 0,
+    "median_eur_guard_required": 176.73416274423482,
+    "initial_two_BTC_losses": [
+      -18.215566004599907,
+      -10.035712859783228
+    ],
+    "balance_after": 71.7487211356172,
+    "first_sampled_dd_ge38": 38.99412011731446,
+    "seed_entries": 0,
+    "seed_minlot_failures": 254
+  },
+  "integrity": {
+    "replays": 22,
+    "execution_errors": 0,
+    "terminal_open": 0,
+    "forced_closes": 0,
+    "margin_all_le50": true,
+    "riskpass": 0,
+    "max_ledger_residual": 1.471489667892456e-7
+  },
+  "evidence": {
+    "archive": "RIZAN_CP189_AFFORDABILITY_EVIDENCE.zip",
+    "bytes": 9675338,
+    "entries": 85,
+    "sha256": "33c2146e0494870383147f2b8e0634acdf0a882e5bca6095bb5a296029732d7b"
+  },
+  "limitations": [
+    "Five weak starts only, plus 2020 B normal/stress regression. 2024–26 truncated. B uses modeled single-position native-style seed shadow, not independent full basket. Additional events change idle sampling. Archived data reused; stress spread unchanged; sampled equity MC; no LIVE changes.",
+    "Affordability counts are planning estimates at static reference balance, not actual native order attempts or expected profits."
+  ],
+  "decision": "No promotion. B improves weak start balances versus CP187 but fails to retain normal compounding. Next opportunity-cost-aware portfolio admission to preserve affordable recovery capital; no year-specific selection."
+}
