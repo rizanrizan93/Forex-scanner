@@ -1,0 +1,151 @@
+{
+  "checkpoint": "CP191_EVIDENCE_RESERVE_AND_RISK_UTILITY",
+  "parent": "473313c4a88ec1c9a8a49d4d13073f3006dc8ce9",
+  "status": "20_NATIVE_TARGETED_REPLAYS_COMPLETE_NO_PROMOTION",
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "builds": {
+    "A": {
+      "commit": "b0a393d499c649d8992f7d51feae59ad5d97c8c3",
+      "run": 49049920110,
+      "artifact": 16648851427,
+      "dll": "d28686bf69b2c58ef0d53f263a138613f6efc52b6afd7a9451fdb59dbea7a259"
+    },
+    "B": {
+      "commit": "99c2e97c1e029c98c02a483fc94f0557a4d50ccb",
+      "run": 49050526803,
+      "artifact": 16649137589,
+      "dll": "c529504127a189b3e2bf11b64cbb9003077b2dfd75dd17c21525b595427c25bd",
+      "failed_build_run": 49050418364
+    }
+  },
+  "rows": [
+    {
+      "start": 2014,
+      "A": {
+        "normal": 77.32,
+        "stress": 57.63
+      },
+      "B": {
+        "normal": 690.09,
+        "stress": 64.04
+      }
+    },
+    {
+      "start": 2015,
+      "A": {
+        "normal": 441.48,
+        "stress": 302.31
+      },
+      "B": {
+        "normal": 512.15,
+        "stress": 299
+      }
+    },
+    {
+      "start": 2024,
+      "A": {
+        "normal": 126.24,
+        "stress": 119.77
+      },
+      "B": {
+        "normal": 60.33,
+        "stress": 53.04
+      }
+    },
+    {
+      "start": 2025,
+      "A": {
+        "normal": 50.62,
+        "stress": 51.27
+      },
+      "B": {
+        "normal": 51.3,
+        "stress": 50.77
+      }
+    },
+    {
+      "start": 2026,
+      "A": {
+        "normal": 65.74,
+        "stress": 65.46
+      },
+      "B": {
+        "normal": 73.62,
+        "stress": 70.31
+      }
+    }
+  ],
+  "summary": {
+    "CP187_geo": 140.31221561415813,
+    "A_geo": 100.04201463947584,
+    "B_geo": 111.30744971870755,
+    "A_wins": 4,
+    "B_wins": 4,
+    "A_riskpass": 0,
+    "B_riskpass": 1,
+    "A_maxmargin": 45.53517670579339,
+    "B_maxmargin": 45.276667807449925
+  },
+  "diagnostic": {
+    "reference_rows": 2745,
+    "BTC_SELL": 25,
+    "growth_reference_2016": 0,
+    "growth_reference_2026": 0,
+    "first_two_BTC_2026_proxy": [
+      0.0025911466779078582,
+      0.00009230152268444362
+    ],
+    "native_reference_votes": [
+      0,
+      0
+    ],
+    "B_optimal_proxy_risk": [
+      0,
+      0
+    ],
+    "B_2026_seed_entries": [
+      60,
+      52
+    ],
+    "B_2026_seed_pnl": [
+      -18.598,
+      -22.084
+    ],
+    "B_2026_BTC_pnl": [
+      0,
+      0
+    ],
+    "B_2026_dd": [
+      38.85,
+      39.58
+    ],
+    "B_2026_mc": [
+      58.097166882596305,
+      60.865967791558546
+    ],
+    "restricted_hindsight_envelope_full5_both_million": 3
+  },
+  "integrity": {
+    "replays": 20,
+    "all_exit_zero": true,
+    "errors": 0,
+    "open": 0,
+    "forced": 0,
+    "contributions_each": 100,
+    "max_abs_ledger_residual": 3.1604940886609256e-11
+  },
+  "evidence": {
+    "archive": "RIZAN_CP191_EVIDENCE_RESERVE_AUDIT.zip",
+    "bytes": 3692915,
+    "entries": 72,
+    "sha256": "5d2c524d170a3121d2d9e18df2202d5eb356e75e7b0f3445da321cd168d2027e"
+  },
+  "limitations": [
+    "Five targeted starts only, not 30-arm matrix or preservation regression on 2020. 2024-26 truncated. Early end prefix 2019 and late warmup 2021, parity not independently established for CP191.",
+    "Proxy is single-position shadow, not actual independent native basket; risk utility uses 50 steps from .005 to .25, zero optimum fallback 5%, positive reference bypass; B2 spread unchanged; sampled equity MC.",
+    "Restricted hindsight envelope compares only archived complete engine configurations, not a deployable selector or ceiling of strategy library. Historical data reused, no LIVE changes."
+  ],
+  "decision": "Reject A and B. Keep CP187 growth reference. Next prioritize coverage of independent native donor contracts at executable capital tiers and paired cost; avoid further blanket risk constraints."
+}
