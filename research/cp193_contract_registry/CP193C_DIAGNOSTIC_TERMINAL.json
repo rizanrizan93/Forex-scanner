@@ -1,0 +1,124 @@
+{
+  "checkpoint": "CP193C_DIAGNOSTIC_REJECTION_AND_UNIVERSAL_QUALIFICATION",
+  "status": "SIX_NATIVE_DIAGNOSTIC_ARMS_COMPLETE_NO_PROMOTION",
+  "runtime": "CP193B",
+  "runtime_commit": "09538396ca5c0e84bd8bc26d2b13ce93f83aa093",
+  "runtime_sha256": "00bee95afeba674c45530d7ef8a2b79babc226675fa7879a7ae261492a709b8b",
+  "cp193c_build_commit": "89e05b0b4870b8161af4097abbd33ca5a181b2ee",
+  "cp193c_build_run": 49060311807,
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "physical_input_from": "2025-01-01",
+  "market_sha256": {
+    "XAUUSD": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+    "EURUSD": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+    "BTCUSD": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504"
+  },
+  "seed_sha256": {
+    "EURUSD": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+    "XAUUSD": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28"
+  },
+  "rows": [
+    {
+      "config": "CONTROL",
+      "cost": 1,
+      "balance": 65.6803394627922,
+      "dd": 47.286775688420704,
+      "margin": 18.346848538219497,
+      "baskets": 21,
+      "seed_entries": 8,
+      "unaffordable": 472,
+      "xau_baskets": 0,
+      "receipt_sha256": "9099428ec96e83ebe9192fed526386d2ae7ddbedb17110b287a1044cfb10fa2b"
+    },
+    {
+      "config": "CONTROL",
+      "cost": 2,
+      "balance": 65.47436774844174,
+      "dd": 46.891038213131594,
+      "margin": 18.313438526681317,
+      "baskets": 20,
+      "seed_entries": 7,
+      "unaffordable": 476,
+      "xau_baskets": 0,
+      "receipt_sha256": "247a4c8812462fe8e1495241616a1c9a412dc3f96804c622baf899f195180c51"
+    },
+    {
+      "config": "SL075",
+      "cost": 1,
+      "balance": 65.01133946279195,
+      "dd": 47.685017846619516,
+      "margin": 23.82710907022104,
+      "baskets": 23,
+      "seed_entries": 10,
+      "unaffordable": 462,
+      "xau_baskets": 0,
+      "receipt_sha256": "310346f9d2ecb07a9c3c9dbfd93efd1f9c61ac55c77cad9172fb9173902b9613"
+    },
+    {
+      "config": "SL075",
+      "cost": 2,
+      "balance": 64.99936774844218,
+      "dd": 47.28824223122607,
+      "margin": 18.45403024839804,
+      "baskets": 21,
+      "seed_entries": 8,
+      "unaffordable": 472,
+      "xau_baskets": 0,
+      "receipt_sha256": "91704136f46d557add885b6a46bef68689d092914032733a4e9b7bfc12625ea4"
+    },
+    {
+      "config": "SL035",
+      "cost": 1,
+      "balance": 64.792339462791,
+      "dd": 47.00445541102764,
+      "margin": 35.771319327218606,
+      "baskets": 24,
+      "seed_entries": 11,
+      "unaffordable": 462,
+      "xau_baskets": 0,
+      "receipt_sha256": "573fb2e92c36de4d9413f32f9d3be4ed79713a7951e644126b86d52b12482c68"
+    },
+    {
+      "config": "SL035",
+      "cost": 2,
+      "balance": 63.891367748442434,
+      "dd": 47.15846355236404,
+      "margin": 29.786109840979453,
+      "baskets": 20,
+      "seed_entries": 8,
+      "unaffordable": 473,
+      "xau_baskets": 0,
+      "receipt_sha256": "460034405f8b77c916a6f625dc4816611d2e03d54db726c2373fac0efb3aa56b"
+    }
+  ],
+  "control_audit": {
+    "considered": 480,
+    "unaffordable": 472,
+    "eur_considered": 218,
+    "eur_unaffordable": 210,
+    "xau_considered": 262,
+    "xau_unaffordable": 262,
+    "eur_seed_pnl": -3.287,
+    "eur_guard47_pnl": -5.997,
+    "btc_incumbent_pnl": -25.035660537202805,
+    "registry_count": 954,
+    "registry_colliding_events": 110
+  },
+  "integrity": {
+    "completed": 6,
+    "errors": 0,
+    "open": 0,
+    "forced": 0,
+    "contributions_each": 100,
+    "max_abs_ledger_residual": 4.973799150320701e-13
+  },
+  "limitations": [
+    "CP193B runtime with recovered diagnostic profile, not exact CP192B profile/reference; RESEARCH_CP192_INTEL and CP193 ranking disabled. Full historical market hashes verified before using physical warmup from 2025; not a full-history parity proof.",
+    "2025 diagnostic batch timed out without terminal receipt; no reported 2025 result.",
+    "MC not recomputed for these six arms, historical modeled M1, stress spread unchanged.",
+    "CP193C new code built successfully, but these six arms are NOT CP193C financial replay results. Inherited calendar gates remain. No cBot LIVE change."
+  ],
+  "decision": "Reject global SL cap variants. Preserve CP187 reference. CP193C exact-config evidence and affordability audit should generate independent native paired-cost contract evidence before selector promotion. Universal matrix 2012–2026 required."
+}
