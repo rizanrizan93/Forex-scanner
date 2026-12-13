@@ -1,0 +1,240 @@
+{
+  "checkpoint": "CP194A_BTC_SINGLE_ORDER_RISK",
+  "status": "13_COMPLETE_PROFILE_RECEIPTS_3_INTERRUPTED_NO_PROMOTION",
+  "parent": "89e05b0b4870b8161af4097abbd33ca5a181b2ee",
+  "build": {
+    "commit": "9c944665018224c10c65cb1a2088697d1b2d66a2",
+    "run": 49061282928,
+    "source": 16653258712,
+    "runtime": 16653792109,
+    "dll": "470381271cffba3b5e84b98a3e4ead23b265f2e570af1b22becac339ab8cf4bf"
+  },
+  "control_runtime_sha256": "a6487e5b0024e29495b73f75fd77beb137fc2d8408977f0c002994b65a7ebf55",
+  "initial": 100,
+  "leverage": 200,
+  "start": 2026,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "warmup": "2025-01-01 onward",
+  "rows": [
+    {
+      "version": "CP194",
+      "config": "ALL",
+      "cost": 1,
+      "balance": 66.07103302,
+      "dd": 46.95290298,
+      "mc_p95": 69.60450132,
+      "margin": 31.00651347,
+      "pf": 0.13146914,
+      "baskets": 17,
+      "seed_entries": 4,
+      "unaffordable": 484,
+      "receipt_sha256": "33a57d9c52766a64da3aad321deeb1c913984ce3affce4c294c7ba5ac75ec143"
+    },
+    {
+      "version": "CP194",
+      "config": "ALL_LOWBTC",
+      "cost": 1,
+      "balance": 66.07103302,
+      "dd": 46.95290298,
+      "mc_p95": 69.60450132,
+      "margin": 31.00651347,
+      "pf": 0.13146914,
+      "baskets": 17,
+      "seed_entries": 4,
+      "unaffordable": 484,
+      "receipt_sha256": "ac74e80d53b05bd320f11a6985c2a56c7be8dd67e554460b065d4dd15d8635c8"
+    },
+    {
+      "version": "CP194",
+      "config": "CONTROL",
+      "cost": 1,
+      "balance": 65.68033946,
+      "dd": 47.28677569,
+      "mc_p95": 66.24694664,
+      "margin": 18.34684854,
+      "pf": 0.2456467,
+      "baskets": 21,
+      "seed_entries": 8,
+      "unaffordable": 472,
+      "receipt_sha256": "f90d784dac0593728609dfe083a50e06497f4daabebb4d459203c8d664603938"
+    },
+    {
+      "version": "CP194",
+      "config": "LOWBTC",
+      "cost": 1,
+      "balance": 65.68033946,
+      "dd": 47.28677569,
+      "mc_p95": 66.24694664,
+      "margin": 18.34684854,
+      "pf": 0.2456467,
+      "baskets": 21,
+      "seed_entries": 8,
+      "unaffordable": 472,
+      "receipt_sha256": "7e8561163b75d380770feaef1dbca91b5a72cedd40e28f70645491730c5a3f97"
+    },
+    {
+      "version": "CP194",
+      "config": "ALL",
+      "cost": 2,
+      "balance": 65.23008061,
+      "dd": 47.10138484,
+      "mc_p95": 70.40566731,
+      "margin": 31.69574561,
+      "pf": 0.10469689,
+      "baskets": 16,
+      "seed_entries": 3,
+      "unaffordable": 485,
+      "receipt_sha256": "6fadb478c80db80d94f71f9323cf5bf2224b196e20122c14333051b61fe72584"
+    },
+    {
+      "version": "CP194",
+      "config": "ALL_LOWBTC",
+      "cost": 2,
+      "balance": 65.23008061,
+      "dd": 47.10138484,
+      "mc_p95": 70.40566731,
+      "margin": 31.69574561,
+      "pf": 0.10469689,
+      "baskets": 16,
+      "seed_entries": 3,
+      "unaffordable": 485,
+      "receipt_sha256": "c836e28c24dd531134b07313681c5607db933db4846ad64f5884a178a8618688"
+    },
+    {
+      "version": "CP194",
+      "config": "CONTROL",
+      "cost": 2,
+      "balance": 65.47436775,
+      "dd": 46.89103821,
+      "mc_p95": 66.30030864,
+      "margin": 18.31343853,
+      "pf": 0.22364819,
+      "baskets": 20,
+      "seed_entries": 7,
+      "unaffordable": 476,
+      "receipt_sha256": "635e9c543fee703ba595a6fc336525989d41aa82ec3e874ead44ba1193378ee1"
+    },
+    {
+      "version": "CP194",
+      "config": "LOWBTC",
+      "cost": 2,
+      "balance": 65.47436775,
+      "dd": 46.89103821,
+      "mc_p95": 66.30030864,
+      "margin": 18.31343853,
+      "pf": 0.22364819,
+      "baskets": 20,
+      "seed_entries": 7,
+      "unaffordable": 476,
+      "receipt_sha256": "ab5315d7202142f2f1f04d2d9f7e47c8f59bcbfd8832d22363519a503b622b9"
+    },
+    {
+      "version": "CP194A",
+      "config": "CONTROL",
+      "cost": 1,
+      "balance": 65.68033946,
+      "dd": 47.28677569,
+      "mc_p95": 66.24694664,
+      "margin": 18.34684854,
+      "pf": 0.2456467,
+      "baskets": 21,
+      "seed_entries": 8,
+      "unaffordable": 472,
+      "receipt_sha256": "ce36b58d79efb42d10ca7efef5a64f4ebb1d112b8a6a2ce16bbf574946b9680d"
+    },
+    {
+      "version": "CP194A",
+      "config": "R05",
+      "cost": 1,
+      "balance": 79.29733952,
+      "dd": 39.11128785,
+      "mc_p95": 65.22805423,
+      "margin": 38.47164607,
+      "pf": 0.87456012,
+      "baskets": 135,
+      "seed_entries": 119,
+      "unaffordable": 210,
+      "receipt_sha256": "f1052ebcf5d581ec3de9a7b3dcd421d3b7f8012d91157b680921980bdbbff372"
+    },
+    {
+      "version": "CP194A",
+      "config": "CONTROL",
+      "cost": 2,
+      "balance": 65.47436775,
+      "dd": 46.89103821,
+      "mc_p95": 66.30030864,
+      "margin": 18.31343853,
+      "pf": 0.22364819,
+      "baskets": 20,
+      "seed_entries": 7,
+      "unaffordable": 476,
+      "receipt_sha256": "a47ef4741f47417466aa683026e9c22a23dab1cc4c14f846d4a3d4c4c1bdf0b5"
+    },
+    {
+      "version": "CP194A",
+      "config": "R05",
+      "cost": 2,
+      "balance": 78.70383082,
+      "dd": 39.12505015,
+      "mc_p95": 66.01431598,
+      "margin": 36.23899081,
+      "pf": 0.83942187,
+      "baskets": 111,
+      "seed_entries": 97,
+      "unaffordable": 244,
+      "receipt_sha256": "25259753f68bc90c387a1c59d03b08e4d5484db66deec4de236d938715969492"
+    },
+    {
+      "version": "CP194A",
+      "config": "R10",
+      "cost": 2,
+      "balance": 76.86736537,
+      "dd": 39.13378097,
+      "mc_p95": 64.91385202,
+      "margin": 35.04894345,
+      "pf": 0.83596094,
+      "baskets": 119,
+      "seed_entries": 103,
+      "unaffordable": 239,
+      "receipt_sha256": "fc4f35cd0deb941e7a7fc8d1877e2dead32966b5292ca166e1674ad3bcd8ea78"
+    }
+  ],
+  "interrupted": [
+    "CP194A R10 normal",
+    "CP194A R15 normal",
+    "CP194A R15 stress"
+  ],
+  "r05_pnl": {
+    "normal": {
+      "EUR_SEED": -1.8430000000573363,
+      "EUR_GUARD47": -19.609473684218514,
+      "BTC_INCUMBENT": 0.7498131997054172
+    },
+    "stress": {
+      "EUR_SEED": -0.5874999999774144,
+      "EUR_GUARD47": -20.458315789471765,
+      "BTC_INCUMBENT": -0.2503533871780891
+    }
+  },
+  "integrity": {
+    "completed_profiles": 13,
+    "open": 0,
+    "errors": 0,
+    "forced": 0,
+    "contributions_each": 100,
+    "ledger_residual_lt": 0.000001
+  },
+  "evidence": {
+    "archive": "RIZAN_CP194A_SINGLE_RISK_EVIDENCE.zip",
+    "sha256": "73bcb9deab5e76eb3b4c6710690f22b87cca2ca70fbf371598effa7d2d7892aa",
+    "bytes": 609290,
+    "entries_excluding_readme_and_manifest": 30
+  },
+  "limitations": [
+    "Recovered diagnostic configuration, not exact CP187/CP192B reference profiles; native reference selector disabled.",
+    "CP194A per-profile terminal receipts checked, but batch timed out before process exit; no claims from interrupted profiles.",
+    "MC max P95 over 4000 sampled equity bootstrap paths per block width 12,24,48,96; not controller-in-loop. B2 spread unchanged; physical warmup parity unproven.",
+    "Only 2026 start, historical five-year universal matrix remains incomplete. No LIVE changes."
+  ],
+  "decision": "Reject blanket EarlyMask change and BTC batch-risk change; R05 paired improvement but negative return and MC fail. Keep CP187 reference. Next prioritize exact paired-cost independently executed EUR seed and growth contract evidence across all eligible start windows, not additional global risk caps."
+}
