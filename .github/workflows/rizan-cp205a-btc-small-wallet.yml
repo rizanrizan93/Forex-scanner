@@ -1,0 +1,716 @@
+name: CP205A BTC small wallet risk ablation
+on:
+  push:
+    branches: ['research/cp197-incumbent-recovery-20261213']
+    paths:
+      - '.github/workflows/rizan-cp205a-btc-small-wallet.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'd25e7957e7399c9ad44722b072d4ed12cac994cf'
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '03e574f523c4bf63ca42520a94472af1dc3130ad'
+          path: pinned-runtime
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 'edb06ffcf78d155c9a3d266142a38349188162eb'
+          path: caae-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 'e84da87549ddec0c4df5565d18823cd8519780fa'
+          path: bear-source
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Rebuild pinned replay plus opt-in audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=pinned-runtime/research/fixed_basket_replication/native_baseline
+          test "$(git -C pinned-runtime rev-parse HEAD:research/fixed_basket_replication/native_baseline/original/native_replay)" = e8aa88fc892411818cd7cc7b59c09139671d8173
+          test "$(git -C pinned-runtime hash-object research/fixed_basket_replication/native_baseline/native_v8_from_verified_original.patch)" = 6bd8efa56393512430f563da4b541a7e0f10cc5a
+          work="$(mktemp -d)"
+          cp -a "$p/original/." "$work/"
+          patch --batch --forward -d "$work" -p1 < "$p/native_v8_from_verified_original.patch"
+          python pinned-runtime/research/profit_priority_20261130/apply_seed_buffer.py "$work"
+          python research/8962_phaseb_compounding_grid_20261201/apply_btc_h4_compress32.py "$work"
+          python research/8962_adaptive_capacity_20261201/apply_capacity_guard.py "$work"
+          python research/8962_adaptive_capacity_20261201/apply_xau_swing.py "$work"
+          python research/8962_adaptive_capacity_20261201/apply_shadow_router.py "$work"
+          python research/8962_autonomous_intelligence_20261201/apply_adaptive_growth_brain.py "$work"
+          python research/8962_v3_native_integration_20261201/apply_v3_native_audit.py "$work"
+          cp research/8962_equity_capacity_v4_20261201/BrokerCapacity.cs "$work/native_replay/BrokerCapacity.cs"
+          python research/8962_equity_capacity_v4_20261201/apply_replay_speed_cache.py "$work"
+          cp research/8962_equity_capacity_v4_20261201/SpeedCacheSelfTest.cs "$work/native_replay/SpeedCacheSelfTest.cs"
+          sed -i 's/V3SelfTest.Run();return;/V3SelfTest.Run();SpeedCacheSelfTest.Run();return;/' "$work/native_replay/Replay.cs"
+          # Exact source edit, opt-in only. Default runtime behavior remains unchanged.
+          python - "$work/native_replay/SeedController.cs" <<'PY'
+          import sys, pathlib, hashlib
+          p=pathlib.Path(sys.argv[1])
+          s=p.read_text()
+          old='if(dd>=.6||host.Account.Balance<=0)halted=true;'
+          new='if((Environment.GetEnvironmentVariable("RESEARCH_SEED_NO_DD_HALT")!="1"&&dd>=.6)||host.Account.Balance<=0||host.Account.Equity<=0)halted=true;'
+          assert s.count(old)==1, (p, s.count(old))
+          p.write_text(s.replace(old,new))
+          print("CP128_SEED_HALT_OPT_IN_PATCH",hashlib.sha256(p.read_bytes()).hexdigest())
+          PY
+          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp134b.py "$work"
+          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp134c_history_cursor.py "$work"
+          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp135a_bear_xau.py "$work" bear-source/research/bear_intraday_v2_20261202
+          python caae-source/research/rizan_v8_unified_20261205/caae/apply_cp136a.py "$work" caae-source/research/rizan_v8_unified_20261205/caae/D1HandoffGate.cs
+          # Identical parsing semantics; allocate the exact final Row[] instead of List<Row> growth plus ToArray.
+          python - "$work/native_replay/Replay.cs" <<'PY'
+          import sys,pathlib
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          a='public static Data LoadBtc(string path){var rows=new List<Row>();'
+          b='public static Data Load(string path,bool xau,int maxYear){var rows=new List<Row>();'
+          assert s.count(a)==s.count(b)==1
+          s=s.replace(a,'public static Data LoadBtc(string path){var rows=new Row[File.ReadLines(path).Skip(1).Count()];int n=0;')
+          s=s.replace(b,'public static Data Load(string path,bool xau,int maxYear){int count=0;foreach(var line in File.ReadLines(path).Skip(1)){var cut=line.IndexOf(\',\');var at=DateTime.Parse(line.AsSpan(0,cut),CultureInfo.InvariantCulture,DateTimeStyles.AdjustToUniversal|DateTimeStyles.AssumeUniversal);if(at.Year>maxYear)break;count++;}var rows=new Row[count];int n=0;')
+          assert s.count('rows.Add(new(at,')==1 and s.count('rows.Add(new(DateTime.Parse(p[0]')==1
+          s=s.replace('rows.Add(new(at,','rows[n++]=new(at,').replace('rows.Add(new(DateTime.Parse(p[0]','rows[n++]=new(DateTime.Parse(p[0]')
+          assert s.count('));}return new(){Rows=rows.ToArray()};}')==2
+          s=s.replace('));}return new(){Rows=rows.ToArray()};}',');}if(n!=rows.Length)throw new Exception("CP177_ROW_COUNT_MISMATCH");return new(){Rows=rows};}')
+          s=s.replace('var xdata=Data.Load(args[0],true,maxYear);var edata=Data.Load(args[1],false,maxYear);','GC.Collect();var xdata=Data.Load(args[0],true,maxYear);GC.Collect();var edata=Data.Load(args[1],false,maxYear);GC.Collect();')
+          p.write_text(s)
+          PY
+          # All open positions, including RZSEED and addon positions, require market event processing.
+          python - "$work/native_replay/Replay.cs" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          old='legs.All(l=>!l.Active)&&!host.Positions.Any(p=>p.SymbolName=="BTCUSD")'
+          new='legs.All(l=>!l.Active)&&host.Positions.Count==0'
+          assert s.count(old)==2,(old,s.count(old))
+          s=s.replace(old,new)
+          old='legs.Any(l=>l.Active)||host.Positions.Any(p=>p.SymbolName=="BTCUSD")'
+          new='legs.Any(l=>l.Active)||host.Positions.Count!=0'
+          assert s.count(old)==1,(old,s.count(old))
+          s=s.replace(old,new)
+          assert 'if(legs.All(l=>!l.Active)&&host.Positions.Count==0){while(si<' in s
+          assert 'if(legs.Any(l=>l.Active)||host.Positions.Count!=0)for(int sec=' in s
+          assert 'Observe();if(legs.All(l=>!l.Active)&&host.Positions.Count==0)break;' in s
+          p.write_text(s)
+          print('CP178_ALL_OPEN_POSITION_EVENT_GUARDS_PATCHED')
+          PY
+          # Joint availability, not a learned selector. Keep all existing risk/ownership guards.
+          python - "$work" <<'PY'
+          import pathlib,sys
+          root=pathlib.Path(sys.argv[1])
+          p=root/"native_replay/SeedController.cs";s=p.read_text()
+          def edit(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b)
+          edit("public bool Enabled=>c!=null;",'static bool Joint=>Environment.GetEnvironmentVariable("RESEARCH_CP180_JOINT")=="1";\n public bool Enabled=>c!=null;')
+          edit("public bool GrowthEnabled=>c==null||","public bool GrowthEnabled=>Joint||c==null||")
+          edit("if(caae==null)return;","if(Joint||caae==null)return;")
+          edit("if(c==null||GrowthEnabled)return;","if(c==null||(!Joint&&GrowthEnabled))return;")
+          edit("if(c==null||graduated!=null)return;","if(c==null||(!Joint&&graduated!=null))return;")
+          edit("if((caae==null||!GrowthEnabled)&&Active","if((Joint||caae==null||!GrowthEnabled)&&Active")
+          edit("if(GrowthEnabled)return;","if(!Joint&&GrowthEnabled)return;")
+          edit("Observe();if(Active||graduated!=null||(caae!=null&&GrowthEnabled))return;","Observe();if(Active||(!Joint&&(graduated!=null||(caae!=null&&GrowthEnabled))))return;")
+          edit("if(caae==null&&host.Account.Balance>=Goal","if(!Joint&&caae==null&&host.Account.Balance>=Goal")
+          edit("if(c==null||GrowthEnabled||graduated!=null||halted||Active","if(c==null||(!Joint&&(GrowthEnabled||graduated!=null))||halted||Active")
+          p.write_text(s)
+          p=root/"native_replay/Replay.cs";s=p.read_text()
+          old="seed.Manage(host.Server.TimeInUtc);seed.Enter(at);if(seed.GrowthEnabled)"
+          new='seed.Manage(host.Server.TimeInUtc);if(Environment.GetEnvironmentVariable("RESEARCH_CP180_JOINT")!="1"||(legs.All(l=>l.Basket==null&&l.Acks.Count==0)&&!addon.Active&&host.Btc?.ResearchBatchQueued!=true&&host.Btc?.ResearchExitPending!=true))seed.Enter(at);if(seed.GrowthEnabled)'
+          assert s.count(old)==1;s=s.replace(old,new)
+          # During joint seed ownership BTC and addon admission must not enter.
+          old="if(seed.GrowthEnabled&&EarlyAllows(\"BTCUSD\")"
+          # Existing portfolio foreign-exposure guard applies to XAU/EUR; explicit BTC seed guard.
+          assert s.count(old)==1;s=s.replace(old,'if(seed.GrowthEnabled&&!seed.Active&&EarlyAllows("BTCUSD")')
+          old="if(legs.All(l=>l.Basket==null&&l.Acks.Count==0)&&host.Btc?.ResearchBatchQueued!=true)addon.Enter(at);"
+          assert s.count(old)==1;s=s.replace(old,"if(!seed.Active&&legs.All(l=>l.Basket==null&&l.Acks.Count==0)&&host.Btc?.ResearchBatchQueued!=true)addon.Enter(at);")
+          p.write_text(s)
+          print("CP180_JOINT_AVAILABILITY_PATCHED")
+          PY
+          # Compare original donor brackets using independently matured paired-cost proxies.
+          # No new signals, no changes to original contract SL/TP/sizing.
+          python - "$work" <<'PY'
+          import pathlib,sys
+          root=pathlib.Path(sys.argv[1])
+          p=root/"native_replay/AdaptiveGrowthBrain.cs";s=p.read_text()
+          def edit(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b)
+          edit(" static readonly Dictionary<(string,DateTime),Decision> daily=new();",''' static readonly Dictionary<(string,DateTime),Decision> daily=new();
+           public static bool DonorEnabled=>Environment.GetEnvironmentVariable("RESEARCH_CP182_DONOR")=="1";
+           sealed record DonorRow(string Donor,int Side,int Regime,DateTime Entered,DateTime Known,double N,double S);
+           static readonly Dictionary<(string,DateTime,int,string),double?> donorScores=new();
+           static double? DonorScore(DonorRow[] history,int side,int regime){
+            var parent=history.Where(x=>x.Side==side).TakeLast(128).ToArray();
+            if(parent.Length<16)return null;
+            var local=parent.Where(x=>x.Regime==regime).TakeLast(64).ToArray();
+            double U(DonorRow[] a,bool stress)=>a.Average(x=>Math.Log(Math.Max(.01,1+.02*(stress?x.S:x.N))));
+            double w=local.Length/(local.Length+16d);
+            double N=(1-w)*U(parent,false)+(local.Length==0?0:w*U(local,false));
+            double S=(1-w)*U(parent,true)+(local.Length==0?0:w*U(local,true));
+            return Math.Min(N,S);
+           }
+           static void BuildDonor(Data d,IEnumerable<Idea> growth,string symbol,int sid,DateTime stop){
+            var m=MarketHistory(d);var rows=new List<DonorRow>();
+            var ideas=growth.Select(x=>(Donor:"G",Idea:x)).ToList();
+            var cfg=SeedSettings.Current;
+            if(cfg!=null&&sid<2){
+             var modules=cfg.Modules?.ToDictionary(x=>x.Id);
+             var root=Environment.GetEnvironmentVariable("SEED_DATA")!;
+             using var br=new BinaryReader(File.OpenRead(Path.Combine(root,$"base{cfg.Base}_symbol{sid}.bin")));
+             while(br.BaseStream.Position<br.BaseStream.Length){
+              var at=DateTime.UnixEpoch.AddMinutes(br.ReadInt64());br.ReadInt32();int sym=br.ReadInt32(),side=br.ReadInt32(),trend=br.ReadInt32();double atr=br.ReadDouble(),anchor=br.ReadDouble();
+              if(sym!=sid||at>stop||!double.IsFinite(atr)||atr<=0||(trend&(1<<cfg.Trend))==0||at.Hour>=20)continue;
+              int sl=cfg.Sl,tp=cfg.Tp,hold=cfg.Hold;
+              if(modules!=null){if(!modules.TryGetValue(trend>>8,out var mod))throw new Exception("CP182_UNKNOWN_SEED_CONTRACT");sl=mod.Sl;tp=mod.Tp;hold=mod.Hold;}
+              ideas.Add(("S",new Idea(at,side,atr,anchor,new[]{.35,.75,1.25}[sl],new[]{1.5,2d,3d,4d,5d,8d}[tp],new[]{30,60,120,240,480}[hold])));
+             }
+            }
+            int mi=-1,total=0;foreach(var g in ideas.OrderBy(x=>x.Idea.At).GroupBy(x=>x.Idea.At)){
+             var at=g.Key;while(mi+1<m.Count&&m[mi+1].Available<=at)mi++;
+             int regime=mi<0?0:m[mi].Trend>.5?1:m[mi].Trend<-.5?-1:0;
+             var past=rows.Where(x=>x.Known<at&&x.Known>=at.AddDays(-730)).OrderBy(x=>x.Known).ToArray();
+             foreach(var side in new[]{-1,1})foreach(var donor in new[]{"S","G"})donorScores[(symbol,at,side,donor)]=DonorScore(past.Where(x=>x.Donor==donor).ToArray(),side,regime);
+             foreach(var a in g){
+              var n=Outcome(d,a.Idea,symbol,1);var z=Outcome(d,a.Idea,symbol,2);
+              if(n.HasValue&&z.HasValue){var x=n.Value;var y=z.Value;rows.Add(new(a.Donor,a.Idea.Side,regime,at,x.Closed>y.Closed?x.Closed:y.Closed,x.R,y.R));total++;}
+             }
+            }
+            Console.WriteLine($"CP182_DONOR {symbol} candidates={ideas.Count} paired={total}");
+           }
+           public static bool DonorAllow(string symbol,DateTime at,int side,string donor){
+            if(!DonorEnabled)return true;
+            double? own=donorScores.GetValueOrDefault((symbol,at,side,donor));
+            double? other=donorScores.GetValueOrDefault((symbol,at,side,donor=="S"?"G":"S"));
+            // No blanket gate: unknown candidates retain native availability.
+            // Mature negative evidence loses only to a mature positive alternative.
+            return !(own.HasValue&&other.HasValue&&own.Value<0&&other.Value>0);
+           }''')
+          edit("  daily.Clear();states.Clear();admissions.Clear();","  donorScores.Clear();daily.Clear();states.Clear();admissions.Clear();")
+          edit("  if(!Enabled&&!V3NativeAudit.Enabled)return;","  if(!Enabled&&!V3NativeAudit.Enabled&&!DonorEnabled)return;")
+          edit("  if(!Enabled)return;\n  BuildOne(x,xi,",'''  if(DonorEnabled){BuildDonor(x,xi,"XAUUSD",1,stop);BuildDonor(e,ei,"EURUSD",0,stop);BuildDonor(b,bi,"BTCUSD",2,stop);}
+            if(!Enabled)return;
+            BuildOne(x,xi,''')
+          p.write_text(s)
+          p=root/"native_replay/SeedController.cs";s=p.read_text()
+          edit("foreach(var p in signals){int sl=c.Sl",'''foreach(var p in signals){if(!AdaptiveGrowthBrain.DonorAllow(Symbols[p.Symbol],at,p.Side,"S"))continue;int sl=c.Sl''')
+          p.write_text(s)
+          p=root/"native_replay/Replay.cs";s=p.read_text()
+          edit("if(!AdaptiveGrowthBrain.Allow(l.Symbol,phaseTime))continue;",'''if(!AdaptiveGrowthBrain.DonorAllow(l.Symbol,at,l.IsXau?((X.Signal)point!.Signal).Side:((E.Signal)point!.Signal).Side,"G")||!AdaptiveGrowthBrain.Allow(l.Symbol,phaseTime))continue;''')
+          edit("&&BtcResearchFilter.Allow(bs)&&AdaptiveGrowthBrain.Allow(",'''&&BtcResearchFilter.Allow(bs)&&AdaptiveGrowthBrain.DonorAllow("BTCUSD",at,bs.Side,"G")&&AdaptiveGrowthBrain.Allow(''')
+          p.write_text(s)
+          print("CP182_EXISTING_DONOR_ADMISSION_PATCHED")
+          PY
+          # Research-only independent historical native reference portfolios.
+          # Only exact paired-cost matches, matured at later of the two basket closes.
+          # No changes to native signal/entry/SL/TP/child geometry or position sizing.
+          python - "$work" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1])/"native_replay/AdaptiveGrowthBrain.cs";s=p.read_text()
+          def edit(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a))
+              s=s.replace(a,b)
+          edit(" static double? DonorScore(DonorRow[] history,int side,int regime){",''' public static bool ReferenceEnabled=>Environment.GetEnvironmentVariable("RESEARCH_CP187_REFERENCE")=="1";
+           sealed record RefBasket(string Donor,DateTime At,string Symbol,int Side,DateTime Known,double N,double S);
+           static readonly Dictionary<(string,DateTime,int,string),int> refVotes=new();
+           static RefBasket[] reference=Array.Empty<RefBasket>();
+           static void ReadReference(){
+            var p=Environment.GetEnvironmentVariable("CP187_REFERENCE_FILE")??throw new Exception("CP187_MISSING_REFERENCE");
+            reference=File.ReadLines(p).Skip(1).Select(line=>{
+             var v=line.Split(',');
+             if(v.Length!=8)throw new Exception("CP187_BAD_REFERENCE");
+             DateTime Parse(string t)=>DateTimeOffset.Parse(t,System.Globalization.CultureInfo.InvariantCulture).UtcDateTime;
+             double D(string t)=>double.Parse(t,System.Globalization.CultureInfo.InvariantCulture);
+             var r=new RefBasket(v[0],Parse(v[1]),v[2],int.Parse(v[3]),Parse(v[4]),D(v[5]),D(v[6]));
+             if((r.Donor!="S"&&r.Donor!="G")||(r.Side!=1&&r.Side!=-1)||r.Known<r.At||!double.IsFinite(r.N)||!double.IsFinite(r.S)||r.N<=-1||r.S<=-1)throw new Exception("CP187_INVALID_REFERENCE_ROW");
+             return r;
+            }).OrderBy(r=>r.Known).ToArray();
+            if(reference.Select(r=>(r.Donor,r.At,r.Symbol,r.Side)).Distinct().Count()!=reference.Length)throw new Exception("CP187_DUPLICATE_REFERENCE");
+           }
+           static int ReferenceVote(DonorRow[] history,int side,int regime,DateTime at){
+            var parent=history.Where(x=>x.Known<at&&x.Known>=at.AddDays(-730)&&x.Side==side).OrderBy(x=>x.Known).TakeLast(64).ToArray();
+            var local=parent.Where(x=>x.Regime==regime).ToArray();
+            var a=local.Length>=16?local:parent;
+            if(a.Length<(local.Length>=16?16:32))return 0;
+            (double Mean,double Se) Stats(bool stress){
+             var v=a.Select(x=>Math.Log(1+(stress?x.S:x.N))).ToArray();
+             var mean=v.Average();var se=Math.Sqrt(v.Sum(x=>(x-mean)*(x-mean))/(v.Length-1)/v.Length);
+             return(mean,se);
+            }
+            var n=Stats(false);var z=Stats(true);
+            bool localPositive=local.Length<4||(local.Average(x=>x.N)>0&&local.Average(x=>x.S)>0);
+            bool localNegative=local.Length<4||(local.Average(x=>x.N)<0&&local.Average(x=>x.S)<0);
+            if(localPositive&&n.Mean-n.Se>0&&z.Mean-z.Se>0)return 1;
+            if(localNegative&&n.Mean+n.Se<0&&z.Mean+z.Se<0)return -1;
+            return 0;
+           }
+           public static void ReferenceSelfTest(){
+            var t=DateTime.UnixEpoch.AddDays(10000);
+            var r=Enumerable.Range(1,16).Select(i=>new DonorRow("G",1,1,t.AddDays(-i-1),t.AddDays(-i),.02,.01)).ToArray();
+            if(ReferenceVote(r,1,1,t)!=1)throw new Exception("CP187_POSITIVE");
+            if(ReferenceVote(r.Select(x=>x with{N=-.02,S=-.01}).ToArray(),1,1,t)!=-1)throw new Exception("CP187_NEGATIVE");
+            if(ReferenceVote(r,1,-1,t)!=0||ReferenceVote(r,-1,1,t)!=0)throw new Exception("CP187_SCOPE");
+            if(ReferenceVote(r.Take(15).ToArray(),1,1,t)!=0)throw new Exception("CP187_SPARSE");
+            if(ReferenceVote(r.Append(new DonorRow("G",1,1,t,t,-.99,-.99)).ToArray(),1,1,t)!=1)throw new Exception("CP187_SAME_TIME");
+            if(ReferenceVote(r.Append(new DonorRow("G",1,1,t,t.AddDays(1),-.99,-.99)).ToArray(),1,1,t)!=1)throw new Exception("CP187_FUTURE");
+            if(ReferenceVote(r.Select(x=>x with{S=-.01}).ToArray(),1,1,t)!=0)throw new Exception("CP187_COST_DISAGREEMENT");
+            Console.WriteLine("CP187 PASS 7 reference voting checks");
+           }
+           static double? DonorScore(DonorRow[] history,int side,int regime){''')
+          edit("var m=MarketHistory(d);var rows=new List<DonorRow>();","""var m=MarketHistory(d);var rows=new List<DonorRow>();
+           var refs=new List<DonorRow>();int ri=-1;
+           if(ReferenceEnabled)foreach(var rr in reference.Where(r=>r.Symbol==symbol).OrderBy(r=>r.At)){
+            while(ri+1<m.Count&&m[ri+1].Available<=rr.At)ri++;
+            int reg=ri<0?0:m[ri].Trend>.5?1:m[ri].Trend<-.5?-1:0;
+            refs.Add(new(rr.Donor,rr.Side,reg,rr.At,rr.Known,rr.N,rr.S));
+           }""")
+          edit('foreach(var side in new[]{-1,1})foreach(var donor in new[]{"S","G"})donorScores[(symbol,at,side,donor)]=DonorScore(past.Where(x=>x.Donor==donor).ToArray(),side,regime);','''foreach(var side in new[]{-1,1})foreach(var donor in new[]{"S","G"}){
+            donorScores[(symbol,at,side,donor)]=DonorScore(past.Where(x=>x.Donor==donor).ToArray(),side,regime);
+            if(ReferenceEnabled){
+              int vote=ReferenceVote(refs.Where(x=>x.Donor==donor).ToArray(),side,regime,at);
+              if(vote!=0)refVotes[(symbol,at,side,donor)]=vote;
+            }
+           }''')
+          edit("if(!DonorEnabled)return true;","if(!DonorEnabled)return true;\n  if(ReferenceEnabled&&refVotes.TryGetValue((symbol,at,side,donor),out var vote))return vote>0;")
+          edit("donorScores.Clear();daily.Clear();","refVotes.Clear();reference=Array.Empty<RefBasket>();if(ReferenceEnabled)ReadReference();donorScores.Clear();daily.Clear();")
+          edit('Console.WriteLine($"CP182_DONOR {symbol} candidates={ideas.Count} paired={total}");','Console.WriteLine($"CP182_DONOR {symbol} candidates={ideas.Count} paired={total} CP187_reference={refs.Count} positive_votes={refVotes.Count(x=>x.Key.Item1==symbol&&x.Value>0)} negative_votes={refVotes.Count(x=>x.Key.Item1==symbol&&x.Value<0)}");')
+          p.write_text(s)
+          p=p.parent/"Replay.cs";s=p.read_text()
+          edit('if(args.Length==1&&args[0]=="--early-risk-selftest")','if(args.Length==1&&args[0]=="--cp187-selftest"){AdaptiveGrowthBrain.ReferenceSelfTest();return;}\nif(args.Length==1&&args[0]=="--early-risk-selftest")')
+          p.write_text(s)
+          print("CP187_INDEPENDENT_REFERENCE_VOTES_PATCHED")
+          PY
+          # CP198A: preserve original CAAE handoff and seed admission by default.
+          # During seed mode, permit individual growth opportunities only on
+          # strictly matured paired-cost proxy evidence. This is a prototype,
+          # not a full reproduction of CP187 independent native references.
+          python - "$work" <<'PY'
+          import pathlib,sys
+          root=pathlib.Path(sys.argv[1])
+          def edit(path,a,b):
+              p=root/path;s=p.read_text();assert s.count(a)==1,(path,a,s.count(a));p.write_text(s.replace(a,b))
+          edit("native_replay/AdaptiveGrowthBrain.cs"," public static bool DonorEnabled=>",''' public static bool HybridEnabled=>Environment.GetEnvironmentVariable("RESEARCH_CP198_HYBRID")=="1";
+           static long hybridChecks,hybridPermits;
+           static bool Opportunity(double? g,double? s)=>g.HasValue&&s.HasValue&&double.IsFinite(g.Value)&&double.IsFinite(s.Value)&&g.Value>0&&g.Value>s.Value;
+           public static bool HybridOpportunity(string symbol,DateTime at,int side){
+            if(!HybridEnabled)return false;
+            hybridChecks++;
+            var g=donorScores.GetValueOrDefault((symbol,at,side,"G"));
+            var s=donorScores.GetValueOrDefault((symbol,at,side,"S"));
+            if(ReferenceEnabled&&refVotes.TryGetValue((symbol,at,side,"G"),out var v)&&v<0)return false;
+            bool ok=Opportunity(g,s);
+            if(ok)hybridPermits++;
+            return ok;
+           }
+           public static object HybridAudit()=>new{Enabled=HybridEnabled,Checks=hybridChecks,Permits=hybridPermits,NativeReference=ReferenceEnabled,Policy="matured paired-cost proxy relative edge; original CAAE fallback"};
+           public static void HybridSelfTest(){
+            if(!Opportunity(.02,.01)||!Opportunity(.02,-.01)||Opportunity(.01,.02)||Opportunity(null,.01)||Opportunity(.01,null)||Opportunity(-.01,-.02)||Opportunity(double.NaN,0)||Opportunity(.01,.01))throw new Exception("CP198_OPPORTUNITY");
+            Console.WriteLine("CP198A PASS positive relative edge, sparse/negative/nonfinite/tie fallback");
+           }
+           public static bool DonorEnabled=>''')
+          edit("native_replay/AdaptiveGrowthBrain.cs",'public static bool DonorEnabled=>Environment.GetEnvironmentVariable("RESEARCH_CP182_DONOR")=="1";','public static bool DonorEnabled=>HybridEnabled||Environment.GetEnvironmentVariable("RESEARCH_CP182_DONOR")=="1";')
+          edit("native_replay/AdaptiveGrowthBrain.cs","if(!DonorEnabled)return true;","if(HybridEnabled||!DonorEnabled)return true;")
+          edit("native_replay/AdaptiveGrowthBrain.cs","refVotes.Clear();reference=Array.Empty<RefBasket>();","hybridChecks=hybridPermits=0;refVotes.Clear();reference=Array.Empty<RefBasket>();")
+          # Do not use the future January BTC technical warmup to truncate early EUR/XAU shadows.
+          # The inherited stop convention is kept for parity; independent horizon fix is a separate test.
+          edit("native_replay/Replay.cs",'if(args.Length==1&&args[0]=="--cp187-selftest")','if(args.Length==1&&args[0]=="--cp198-selftest"){AdaptiveGrowthBrain.HybridSelfTest();return;}\nif(args.Length==1&&args[0]=="--cp187-selftest")')
+          edit("native_replay/Replay.cs","if(seed.GrowthEnabled&&EarlyAllows(l.Symbol)&&l.Basket==null&&hasSignal&&host.PortfolioReady&&host.NoForeignExposure()",'''if((seed.GrowthEnabled||(AdaptiveGrowthBrain.HybridEnabled&&hasSignal&&host.Positions.Count==0&&legs.All(k=>!k.Active&&k.Basket==null&&k.Acks.Count==0)&&!addon.Active&&host.Btc?.ResearchBatchQueued!=true&&host.Btc?.ResearchExitPending!=true&&host.Btc?.ResearchFaulted!=true&&AdaptiveGrowthBrain.HybridOpportunity(l.Symbol,at,l.IsXau?((X.Signal)point!.Signal).Side:((E.Signal)point!.Signal).Side)))&&EarlyAllows(l.Symbol)&&l.Basket==null&&hasSignal&&host.PortfolioReady&&host.NoForeignExposure()''')
+          edit("native_replay/Replay.cs",'if(Environment.GetEnvironmentVariable("RESEARCH_CP180_JOINT")!="1"||(legs.All','if((!AdaptiveGrowthBrain.HybridEnabled&&Environment.GetEnvironmentVariable("RESEARCH_CP180_JOINT")!="1")||(legs.All')
+          # Record audit alongside existing seed audit, independent from performance metrics.
+          p=root/"native_replay/Replay.cs";s=p.read_text()
+          assert s.count("SeedAudit=seed.Audit()")==1
+          p.write_text(s.replace("SeedAudit=seed.Audit()","HybridAudit=AdaptiveGrowthBrain.HybridAudit(),SeedAudit=seed.Audit()"))
+          print("CP198A_CAUSAL_OPPORTUNITY_PATCHED")
+          PY
+          # CP198B: native-only EUR growth admission at comparable wallet size.
+          # No proxy permission, no year rule, no seed veto, preserve original handoff.
+          # Evidence CSV is a diagnostic reconstruction, NOT the missing CP187 original.
+          python - "$work" <<'PY'
+          import pathlib,sys
+          root=pathlib.Path(sys.argv[1])
+          def edit(path,a,b):
+              p=root/path;s=p.read_text();assert s.count(a)==1,(path,a,s.count(a));p.write_text(s.replace(a,b))
+          edit("native_replay/AdaptiveGrowthBrain.cs",'public static bool DonorEnabled=>HybridEnabled||Environment.GetEnvironmentVariable("RESEARCH_CP182_DONOR")=="1";','public static bool DonorEnabled=>Environment.GetEnvironmentVariable("RESEARCH_CP182_DONOR")=="1";')
+          p=root/"native_replay/AdaptiveGrowthBrain.cs";s=p.read_text()
+          start=s.index(" public static bool HybridOpportunity(")
+          end=s.index(" public static bool DonorEnabled=>",start)
+          s=s[:start]+''' sealed record NativePair(DateTime At,DateTime Known,int Side,string Contract,double N,double S,double WalletN,double WalletS,int Start);
+           static NativePair[] nativePairs=Array.Empty<NativePair>();
+           static List<Market> nativeMarket=new();
+           static int NativeRegime(DateTime at){
+            int lo=0,hi=nativeMarket.Count;
+            while(lo<hi){int mid=lo+(hi-lo)/2;if(nativeMarket[mid].Available<=at)lo=mid+1;else hi=mid;}
+            return lo==0?int.MinValue:nativeMarket[lo-1].Trend>.5?1:nativeMarket[lo-1].Trend<-.5?-1:0;
+           }
+           static void LoadNativePairs(Data e){
+            nativePairs=Array.Empty<NativePair>();nativeMarket=new();
+            if(!HybridEnabled)return;
+            string path=Environment.GetEnvironmentVariable("CP198_NATIVE_FILE")??throw new Exception("CP198B_REFERENCE_REQUIRED");
+            DateTime T(string a)=>DateTimeOffset.Parse(a,System.Globalization.CultureInfo.InvariantCulture).UtcDateTime;
+            double D(string a)=>double.Parse(a,System.Globalization.CultureInfo.InvariantCulture);
+            var rows=new List<NativePair>();
+            foreach(var line in File.ReadLines(path).Skip(1)){
+             var v=line.Split(',');if(v.Length!=11)throw new Exception("CP198B_REFERENCE_COLUMNS");
+             if(v[0]!="G"||v[1]!="EURUSD")continue;
+             var r=new NativePair(T(v[3]),T(v[4]),int.Parse(v[2]),v[9],D(v[5]),D(v[6]),D(v[7]),D(v[8]),int.Parse(v[10]));
+             if(r.Known<r.At||r.Side is not (1 or -1)||r.Contract is not ("CORE" or "ASIA")||!double.IsFinite(r.N)||!double.IsFinite(r.S)||r.N<=-1||r.S<=-1||!double.IsFinite(r.WalletN)||!double.IsFinite(r.WalletS)||r.WalletN<=0||r.WalletS<=0)throw new Exception("CP198B_BAD_NATIVE_PAIR");
+             rows.Add(r);
+            }
+            nativePairs=rows.ToArray();nativeMarket=MarketHistory(e);
+           }
+           static bool NativeOpportunity(IEnumerable<NativePair> history,DateTime at,int side,string contract,double wallet,Func<DateTime,int> regime){
+            if(!double.IsFinite(wallet)||wallet<=0)return false;
+            int current=regime(at);if(current==int.MinValue)return false;
+            var rows=history.Where(r=>r.Known<at&&r.Known>=at.AddDays(-730)&&r.Side==side&&r.Contract==contract&&r.WalletN>=wallet*.5&&r.WalletN<=wallet*2&&r.WalletS>=wallet*.5&&r.WalletS<=wallet*2&&regime(r.At)==current)
+              .GroupBy(r=>r.At).Select(g=>g.OrderBy(r=>Math.Max(Math.Abs(Math.Log(r.WalletN/wallet)),Math.Abs(Math.Log(r.WalletS/wallet)))).ThenBy(r=>r.Known).ThenBy(r=>r.Start).First()).OrderBy(r=>r.Known).TakeLast(32).ToArray();
+            if(rows.Length<8)return false;
+            double Lower(bool stress){var a=rows.Select(r=>Math.Log(1+(stress?r.S:r.N))).ToArray();double m=a.Average();return m-1.5*Math.Sqrt(a.Sum(v=>(v-m)*(v-m))/(a.Length-1)/a.Length);}
+            return Lower(false)>0&&Lower(true)>0;
+           }
+           public static bool HybridOpportunity(string symbol,DateTime at,int side,string contract,double wallet){
+            if(!HybridEnabled||symbol!="EURUSD")return false;
+            hybridChecks++;
+            bool ok=NativeOpportunity(nativePairs,at,side,contract,wallet,NativeRegime);
+            if(ok)hybridPermits++;return ok;
+           }
+           public static object HybridAudit()=>new{Enabled=HybridEnabled,Checks=hybridChecks,Permits=hybridPermits,ReferenceRows=nativePairs.Length,Policy="native paired-cost exact EUR family, same regime, comparable wallet, matured evidence; original CAAE fallback"};
+           public static void HybridSelfTest(){
+            var t=DateTime.UnixEpoch.AddDays(10000);
+            var a=Enumerable.Range(1,8).Select(i=>new NativePair(t.AddDays(-i-1),t.AddDays(-i),1,"CORE",.03,.02,100,100,2012)).ToArray();
+            bool OK(IEnumerable<NativePair> x,double w=100,string c="CORE",Func<DateTime,int>? r=null)=>NativeOpportunity(x,t,1,c,w,r??(_=>1));
+            if(!OK(a)||OK(a.Take(7))||OK(a.Take(4).Concat(a.Take(4)))||OK(a,1000)||OK(a,100,"ASIA")||OK(a.Select(x=>x with{S=-.01}))||OK(a.Select(x=>x with{Known=t}))||OK(a,100,"CORE",z=>z==t?1:0))throw new Exception("CP198B_NATIVE_OPPORTUNITY");
+            Console.WriteLine("CP198B PASS native pair maturity, wallet, regime, cost agreement, exact family, duplicate and sparse guards");
+           }
+          '''+s[end:]
+          p.write_text(s)
+          edit("native_replay/AdaptiveGrowthBrain.cs","hybridChecks=hybridPermits=0;refVotes.Clear();","hybridChecks=hybridPermits=0;LoadNativePairs(e);refVotes.Clear();")
+          edit("native_replay/Replay.cs","AdaptiveGrowthBrain.HybridOpportunity(l.Symbol,at,l.IsXau?((X.Signal)point!.Signal).Side:((E.Signal)point!.Signal).Side)","!l.IsXau&&AdaptiveGrowthBrain.HybridOpportunity(l.Symbol,at,((E.Signal)point!.Signal).Side,((E.Signal)point!.Signal).AsiaExtra?\"ASIA\":\"CORE\",Math.Min(host.Account.Balance,host.Account.Equity))")
+          print("CP198B_NATIVE_ONLY_OPPORTUNITY_PATCHED")
+          PY
+          # CP198C: mandatory fresh native signal tapes, no cross-run cache reuse.
+          # Legacy cache key is just a filename, and XAU origin was not serialized.
+          # First recover correctness; reintroduce optimization only after exact parity.
+          python - "$work" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1])/"native_replay/Replay.cs";s=p.read_text()
+          for a,b in [
+            ('TapeCache.LoadOrBuild(Path.Combine(Path.GetDirectoryName(args[2])!,"../fresh_xau_tape.json"),true,()=>Data.XauTape(xdata))','Data.XauTape(xdata)'),
+            ('TapeCache.LoadOrBuild(Path.Combine(Path.GetDirectoryName(args[2])!,"../fresh_eur_tape.json"),false,()=>Data.EurTape(edata))','Data.EurTape(edata)'),
+            ('Console.WriteLine($"TAPES XAU={xtape.Signals.Count} EUR={etape.Signals.Count}");','''Console.WriteLine($"CP198C_FRESH_TAPES XAU={xtape.Signals.Count} EUR={etape.Signals.Count} START={Period.StartYear} MAX={maxYear}");
+              if(xtape.Signals.Keys.Any(t=>t<xdata.Rows[0].At||t>xdata.Rows[^1].At.AddMinutes(1))||etape.Signals.Keys.Any(t=>t<edata.Rows[0].At||t>edata.Rows[^1].At.AddMinutes(1)))throw new Exception("CP198C_OUTSIDE_INPUT_TAPE");''')]:
+            assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
+          p.write_text(s)
+          print("CP198C_UNKEYED_TAPE_CACHE_DISABLED")
+          PY
+          # CP199A: audit actual selected native signals, before portfolio admission.
+          # Export is not an input to strategy decisions; preserve trading behavior.
+          python - "$work" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1])/"native_replay/Replay.cs";s=p.read_text()
+          a=" var engine=new Simulation(scenario,xdata,edata,xauSelected,etape,bdata,selectedBtc);"
+          b=""" if(Environment.GetEnvironmentVariable("RESEARCH_CP199_PROVENANCE")=="1"){
+              var nativeProvenance=new{
+                Schema="CP199A_NATIVE_SELECTED_TAPES_V1",
+                Profile=profile.Id,Start=profile.Year,End=profile.EndYear??profile.Year,Cost=cost,
+                Xau=xauSelected.Signals.OrderBy(k=>k.Key).Select(k=>new{At=k.Key,Signal=(X.Signal)k.Value.Signal,Added=ResearchXau.IsAdded(k.Key)}).ToArray(),
+                Eur=etape.Signals.OrderBy(k=>k.Key).Select(k=>new{At=k.Key,Signal=(E.Signal)k.Value.Signal}).ToArray(),
+                Btc=selectedBtc.OrderBy(k=>k.Key).Select(k=>new{At=k.Key,Signal=k.Value}).ToArray()};
+              string auditPath=Path.Combine(Path.GetDirectoryName(args[2])!,profile.Id+"_"+way+"_cost"+cost.ToString(CultureInfo.InvariantCulture)+".provenance.json.gz");
+              using(var f=File.Create(auditPath))using(var gz=new System.IO.Compression.GZipStream(f,System.IO.Compression.CompressionLevel.Fastest))JsonSerializer.Serialize(gz,nativeProvenance);
+            }
+            var engine=new Simulation(scenario,xdata,edata,xauSelected,etape,bdata,selectedBtc);"""
+          assert s.count(a)==1,(a,s.count(a));p.write_text(s.replace(a,b))
+          print("CP199A_SELECTED_NATIVE_TAPE_PROVENANCE_PATCHED")
+          PY
+          # CP201A: additional XAU donor at portfolio-flat opportunities only.
+          # Reuse original native growth sizing, not a new contract or calendar router.
+          python - "$work" <<'PY'
+          import pathlib,sys
+          root=pathlib.Path(sys.argv[1])
+          def edit(path,a,b):
+              p=root/path;s=p.read_text();assert s.count(a)==1,(path,a,s.count(a));p.write_text(s.replace(a,b))
+          f="native_replay/AdaptiveGrowthBrain.cs"
+          edit(f,"static List<Market> nativeMarket=new();","""static List<Market> nativeMarket=new(),xauMarket=new();
+           static NativePair[] xauPairs=Array.Empty<NativePair>();
+           static long xauChecks,xauPermits;
+           internal static bool TriplePilot=>HybridEnabled&&Environment.GetEnvironmentVariable("RESEARCH_CP201_XAU")=="1";""")
+          edit(f,"static int NativeRegime(DateTime at){\n  int lo=0,hi=nativeMarket.Count;\n  while(lo<hi){int mid=lo+(hi-lo)/2;if(nativeMarket[mid].Available<=at)lo=mid+1;else hi=mid;}\n  return lo==0?int.MinValue:nativeMarket[lo-1].Trend>.5?1:nativeMarket[lo-1].Trend<-.5?-1:0;\n }","""static int MarketRegimeAt(List<Market> market,DateTime at){
+            int lo=0,hi=market.Count;
+            while(lo<hi){int mid=lo+(hi-lo)/2;if(market[mid].Available<=at)lo=mid+1;else hi=mid;}
+            return lo==0?int.MinValue:market[lo-1].Trend>.5?1:market[lo-1].Trend<-.5?-1:0;
+           }
+           static int NativeRegime(DateTime at)=>MarketRegimeAt(nativeMarket,at);""")
+          edit(f,"static void LoadNativePairs(Data e){\n  nativePairs=Array.Empty<NativePair>();nativeMarket=new();","static void LoadNativePairs(Data x,Data e){\n  nativePairs=Array.Empty<NativePair>();nativeMarket=new();xauPairs=Array.Empty<NativePair>();xauMarket=new();xauChecks=xauPermits=0;")
+          edit(f,"var rows=new List<NativePair>();","var rows=new List<NativePair>();var gold=new List<NativePair>();")
+          edit(f,'if(v[0]!="G"||v[1]!="EURUSD")continue;','if(v[0]!="G"||!(v[1]=="EURUSD"||(TriplePilot&&v[1]=="XAUUSD")))continue;')
+          edit(f,'r.Contract is not ("CORE" or "ASIA")','(v[1]=="EURUSD"?r.Contract is not ("CORE" or "ASIA"):r.Contract!="PORTFOLIO_XAU")')
+          edit(f,"rows.Add(r);\n  }\n  nativePairs=rows.ToArray();nativeMarket=MarketHistory(e);","if(v[1]==\"XAUUSD\")gold.Add(r);else rows.Add(r);\n  }\n  nativePairs=rows.ToArray();nativeMarket=MarketHistory(e);if(TriplePilot){xauPairs=gold.ToArray();xauMarket=MarketHistory(x);}")
+          edit(f,'if(!HybridEnabled||symbol!="EURUSD")return false;','''if(!HybridEnabled)return false;
+            if(symbol=="XAUUSD"&&TriplePilot){
+              xauChecks++;
+              bool permit=NativeOpportunity(xauPairs,at,side,"PORTFOLIO_XAU",wallet,t=>MarketRegimeAt(xauMarket,t));
+              if(permit)xauPermits++;
+              return permit;
+            }
+            if(symbol!="EURUSD")return false;''')
+          edit(f,"ReferenceRows=nativePairs.Length,Policy=","ReferenceRows=nativePairs.Length,XauPilot=TriplePilot,XauReferenceRows=xauPairs.Length,XauChecks=xauChecks,XauPermits=xauPermits,Policy=")
+          edit(f,"LoadNativePairs(e);","LoadNativePairs(x,e);")
+          f="native_replay/Replay.cs"
+          p=root/f;s=p.read_text()
+          a='if((seed.GrowthEnabled||(AdaptiveGrowthBrain.HybridEnabled&&hasSignal&&host.Positions.Count==0&&legs.All(k=>!k.Active&&k.Basket==null&&k.Acks.Count==0)&&!addon.Active&&host.Btc?.ResearchBatchQueued!=true&&host.Btc?.ResearchExitPending!=true&&host.Btc?.ResearchFaulted!=true&&!l.IsXau&&AdaptiveGrowthBrain.HybridOpportunity(l.Symbol,at,((E.Signal)point!.Signal).Side,((E.Signal)point!.Signal).AsiaExtra?"ASIA":"CORE",Math.Min(host.Account.Balance,host.Account.Equity))))&&EarlyAllows(l.Symbol)&&l.Basket==null&&hasSignal&&host.PortfolioReady&&host.NoForeignExposure()'
+          b='''bool originalGrowth=seed.GrowthEnabled&&EarlyAllows(l.Symbol);
+              bool additionalGrowth=!originalGrowth&&AdaptiveGrowthBrain.HybridEnabled&&hasSignal&&host.Positions.Count==0&&legs.All(k=>!k.Active&&k.Basket==null&&k.Acks.Count==0)&&!addon.Active&&host.Btc?.ResearchBatchQueued!=true&&host.Btc?.ResearchExitPending!=true&&host.Btc?.ResearchFaulted!=true&&
+                (l.IsXau?AdaptiveGrowthBrain.TriplePilot&&AdaptiveGrowthBrain.HybridOpportunity(l.Symbol,at,((X.Signal)point!.Signal).Side,((X.Signal)point!.Signal).Origin,Math.Min(host.Account.Balance,host.Account.Equity)):
+                EarlyAllows(l.Symbol)&&AdaptiveGrowthBrain.HybridOpportunity(l.Symbol,at,((E.Signal)point!.Signal).Side,((E.Signal)point!.Signal).AsiaExtra?"ASIA":"CORE",Math.Min(host.Account.Balance,host.Account.Equity)));
+              if((originalGrowth||additionalGrowth)&&l.Basket==null&&hasSignal&&host.PortfolioReady&&host.NoForeignExposure()'''
+          assert s.count(a)==1,(a,s.count(a));p.write_text(s.replace(a,b))
+          print("CP201A_XAU_PAIRED_DONOR_OPPORTUNITY_PATCHED")
+          PY
+          # CP201B: three-path shared-wallet portfolio selector. M5 is explicitly
+          # a surrogate, NOT the missing exact CP187 reference.
+          cat > "$work/native_replay/CP201PortfolioSelector.cs" <<'CS'
+          using System.Globalization;
+          sealed class CP201PortfolioSelector {
+            record Mark(DateTime At,double N,double S);
+            record Score(string Donor,string Cohort,double N,double S,double RN,double RS,double DD,double Distance,DateTime Known);
+            readonly Dictionary<(string Donor,string Cohort),Mark[]> paths=new();
+            readonly List<object> switches=new();
+            DateTime lastDay,lastSwitch;
+            int evaluations,unknown;
+            public bool Enabled{get;}
+            public string Mode{get;private set;}="I";
+            public CP201PortfolioSelector(){
+              Enabled=Environment.GetEnvironmentVariable("RESEARCH_CP201_PORTFOLIO")=="1";
+              if(!Enabled)return;
+              var file=Environment.GetEnvironmentVariable("CP201_SHADOW_FILE")??throw new Exception("CP201_SHADOW_REQUIRED");
+              var rows=File.ReadLines(file).Skip(1).Select(l=>{
+                var v=l.Split(',');if(v.Length!=5||v[1] is not ("I" or "X" or "M"))throw new Exception("CP201_SHADOW_SCHEMA");
+                var t=DateTimeOffset.Parse(v[0],CultureInfo.InvariantCulture).UtcDateTime;
+                double n=double.Parse(v[3],CultureInfo.InvariantCulture),s=double.Parse(v[4],CultureInfo.InvariantCulture);
+                if(!double.IsFinite(n)||!double.IsFinite(s)||n<=0||s<=0)throw new Exception("CP201_SHADOW_EQUITY");
+                return (Donor:v[1],Cohort:v[2],Mark:new Mark(t,n,s));
+              }).GroupBy(r=>(r.Donor,r.Cohort));
+              foreach(var g in rows){
+                var a=g.Select(r=>r.Mark).OrderBy(m=>m.At).ToArray();
+                if(a.Select(m=>m.At).Distinct().Count()!=a.Length)throw new Exception("CP201_SHADOW_DUP");
+                paths.Add(g.Key,a);
+              }
+              if(paths.Count==0)throw new Exception("CP201_SHADOW_EMPTY");
+            }
+            static int Prior(Mark[] a,DateTime at){
+              int lo=0,hi=a.Length;while(lo<hi){int m=(lo+hi)/2;if(a[m].At<at)lo=m+1;else hi=m;}return lo-1;
+            }
+            static Score? Evaluate(string donor,string cohort,Mark[] a,DateTime at,double wallet){
+              if(!double.IsFinite(wallet)||wallet<=0)return null;
+              int e=Prior(a,at);if(e<0||a[e].At<at.AddDays(-7))return null;
+              int b=Prior(a,a[e].At.AddDays(-89));if(b<0||a[b].At<a[e].At.AddDays(-97)||e-b<60)return null;
+              var z=a[e];var x=a[b];
+              if(z.N<wallet*.25||z.N>wallet*4||z.S<wallet*.25||z.S>wallet*4)return null;
+              double rn=Math.Log(z.N/x.N),rs=Math.Log(z.S/x.S);
+              double pn=x.N,ps=x.S,dn=0,ds=0;
+              for(int i=b+1;i<=e;i++){pn=Math.Max(pn,a[i].N);ps=Math.Max(ps,a[i].S);dn=Math.Max(dn,1-a[i].N/pn);ds=Math.Max(ds,1-a[i].S/ps);}
+              return new Score(donor,cohort,rn-.5*dn,rs-.5*ds,rn,rs,Math.Max(dn,ds),Math.Max(Math.Abs(Math.Log(z.N/wallet)),Math.Abs(Math.Log(z.S/wallet))),z.At);
+            }
+            static string Choose(Score? incumbent,Score[] alternatives){
+              if(incumbent==null)return "I";
+              return alternatives.Where(s=>s.RN>0&&s.RS>0&&s.DD<.50&&s.N>incumbent.N+.05&&s.S>incumbent.S+.05)
+                .OrderByDescending(s=>Math.Min(s.N,s.S)).ThenBy(s=>s.Donor,StringComparer.Ordinal).Select(s=>s.Donor).FirstOrDefault()??"I";
+            }
+            public void Advance(DateTime at,double wallet,bool idle){
+              if(!Enabled||!idle||at.Date==lastDay)return;
+              lastDay=at.Date;evaluations++;
+              var best=paths.Select(k=>Evaluate(k.Key.Donor,k.Key.Cohort,k.Value,at.Date,wallet)).OfType<Score>()
+                .GroupBy(s=>s.Donor).Select(g=>g.OrderBy(s=>s.Distance).ThenByDescending(s=>s.Known).ThenBy(s=>s.Cohort,StringComparer.Ordinal).First()).ToArray();
+              var incumbent=best.FirstOrDefault(s=>s.Donor=="I");
+              if(incumbent==null)unknown++;
+              string want=Choose(incumbent,best.Where(s=>s.Donor!="I").ToArray());
+              if(want==Mode||lastSwitch!=default&&at<lastSwitch.AddDays(14))return;
+              switches.Add(new{At=at,From=Mode,To=want,Wallet=wallet,Evidence=best});Mode=want;lastSwitch=at;
+            }
+            public object Audit()=>new{Enabled,Mode,Cohorts=paths.Count,Evaluations=evaluations,Unknown=unknown,Switches=switches,Policy="paired native archived daily equity; 90d trailing log growth minus drawdown; nearest comparable cohort; strict prior time; flat switch 14d dwell; M5 surrogate"};
+            public static void SelfTest(){
+              var t=DateTime.UnixEpoch.AddDays(12000);
+              var a=Enumerable.Range(0,101).Select(i=>new Mark(t.AddDays(i-100),100*Math.Exp(i*.003),100*Math.Exp(i*.002))).ToArray();
+              var b=Evaluate("X","A",a,t,100)!;
+              var altered=a.Select(m=>m.At>=t?m with{N=1e99,S=1e99}:m).ToArray();
+              var c=Evaluate("X","A",altered,t,100);
+              if(b==null||b!=c||Evaluate("X","A",a,t,10000)!=null||Evaluate("X","A",a.TakeLast(20).ToArray(),t,100)!=null||Choose(null,new[]{b})!="I")throw new Exception("CP201_PORTFOLIO_CAUSAL");
+              var i=b with{Donor="I",N=-.1,S=-.1};
+              if(Choose(i,new[]{b})!="X"||Choose(i,new[]{b with{RS=-.1}})!="I"||Choose(i,new[]{b with{DD=.6}})!="I")throw new Exception("CP201_PORTFOLIO_CHOOSE");
+              Console.WriteLine("CP201B PASS future perturbation, sparse/wallet fallback, paired relative growth and risk");
+            }
+          }
+          CS
+          python - "$work" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1])/"native_replay/Replay.cs";s=p.read_text()
+          def edit(a,b):
+            global s
+            assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
+          edit('if(args.Length==1&&args[0]=="--cp198-selftest")','if(args.Length==1&&args[0]=="--cp201-selftest"){CP201PortfolioSelector.SelfTest();return;}\nif(args.Length==1&&args[0]=="--cp198-selftest")')
+          edit("readonly SeedController seed;readonly XauAddonController addon;","readonly SeedController seed;readonly XauAddonController addon;readonly CP201PortfolioSelector portfolioSelector=new();")
+          edit('if(Environment.GetEnvironmentVariable("RESEARCH_CAAE_SHADOW") is {Length:>0})\n    seed.SelectCaae', '''portfolioSelector.Advance(at,Math.Min(host.Account.Balance,host.Account.Equity),host.Positions.Count==0&&legs.All(l=>!l.Active&&l.Basket==null&&l.Acks.Count==0)&&!addon.Active&&host.Btc?.ResearchBatchQueued!=true&&host.Btc?.ResearchExitPending!=true&&host.Btc?.ResearchFaulted!=true&&host.PortfolioReady&&host.NoForeignExposure());
+            if(Environment.GetEnvironmentVariable("RESEARCH_CAAE_SHADOW") is {Length:>0})
+             seed.SelectCaae''')
+          edit("bool originalGrowth=seed.GrowthEnabled&&EarlyAllows(l.Symbol);","bool originalGrowth=portfolioSelector.Mode==\"X\"?l.IsXau:portfolioSelector.Mode==\"M\"?EarlyAllows(l.Symbol):seed.GrowthEnabled&&EarlyAllows(l.Symbol);")
+          edit("bool additionalGrowth=!originalGrowth&&AdaptiveGrowthBrain.HybridEnabled","bool additionalGrowth=!portfolioSelector.Enabled&&!originalGrowth&&AdaptiveGrowthBrain.HybridEnabled")
+          edit("if((!AdaptiveGrowthBrain.HybridEnabled&&Environment.GetEnvironmentVariable(\"RESEARCH_CP180_JOINT\")!=\"1\")||(legs.All(l=>l.Basket==null&&l.Acks.Count==0)&&!addon.Active&&host.Btc?.ResearchBatchQueued!=true&&host.Btc?.ResearchExitPending!=true))seed.Enter(at);","if(portfolioSelector.Mode==\"I\"&&((!AdaptiveGrowthBrain.HybridEnabled&&Environment.GetEnvironmentVariable(\"RESEARCH_CP180_JOINT\")!=\"1\")||(legs.All(l=>l.Basket==null&&l.Acks.Count==0)&&!addon.Active&&host.Btc?.ResearchBatchQueued!=true&&host.Btc?.ResearchExitPending!=true)))seed.Enter(at);")
+          edit('if(seed.GrowthEnabled&&!seed.Active&&EarlyAllows("BTCUSD")&&hb','if((portfolioSelector.Mode=="M"||portfolioSelector.Mode=="I"&&seed.GrowthEnabled)&&!seed.Active&&EarlyAllows("BTCUSD")&&hb')
+          edit("HybridAudit=AdaptiveGrowthBrain.HybridAudit(),SeedAudit=","PortfolioSelectorAudit=portfolioSelector.Audit(),HybridAudit=AdaptiveGrowthBrain.HybridAudit(),SeedAudit=")
+          p.write_text(s)
+          print("CP201B_PORTFOLIO_SELECTOR_PATCHED")
+          PY
+          # CP202A: preserve selected donor when evidence becomes sparse, compare
+          # with the current donor, not a permanently favored baseline. Opt-in.
+          python - "$work" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1])/"native_replay/CP201PortfolioSelector.cs";s=p.read_text()
+          def edit(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
+          edit("int evaluations,unknown;","int evaluations,unknown,heldMissing,heldNoEdge; readonly bool persistent=Environment.GetEnvironmentVariable(\"RESEARCH_CP202_PERSIST\") == \"1\";")
+          edit("  public void Advance(DateTime at,double wallet,bool idle){",'''  static string ChoosePersistent(string current,Score? active,Score[] alternatives){
+              if(active==null)return current;
+              return alternatives.Where(s=>s.Donor!=current&&s.RN>0&&s.RS>0&&s.DD<.50&&s.N>active.N+.05&&s.S>active.S+.05)
+                .OrderByDescending(s=>Math.Min(s.N,s.S)).ThenBy(s=>s.Donor,StringComparer.Ordinal).Select(s=>s.Donor).FirstOrDefault()??current;
+            }
+            public void Advance(DateTime at,double wallet,bool idle){''')
+          edit('string want=Choose(incumbent,best.Where(s=>s.Donor!="I").ToArray());','''var active=best.FirstOrDefault(s=>s.Donor==Mode);
+              string want=persistent?ChoosePersistent(Mode,active,best):Choose(incumbent,best.Where(s=>s.Donor!="I").ToArray());
+              if(persistent&&want==Mode){if(active==null)heldMissing++;else heldNoEdge++;}''')
+          edit("Unknown=unknown,Switches=switches,Policy=","Unknown=unknown,Persistent=persistent,HeldMissing=heldMissing,HeldNoEdge=heldNoEdge,Switches=switches,Policy=")
+          edit('Console.WriteLine("CP201B PASS future perturbation, sparse/wallet fallback, paired relative growth and risk");','''if(ChoosePersistent("X",null,new[]{i})!="X"||
+               ChoosePersistent("X",b,new[]{i})!="X"||
+               ChoosePersistent("X",b,new[]{i with{N=b.N+.10,S=b.S+.10,RN=.10,RS=.10}})!="I"||
+               ChoosePersistent("I",i,new[]{b})!="X"||
+               ChoosePersistent("M",null,Array.Empty<Score>())!="M")throw new Exception("CP202_PERSISTENCE");
+              Console.WriteLine("CP202A PASS keep current on missing evidence, require paired relative improvement, reversible donor competition");
+              Console.WriteLine("CP201B PASS future perturbation, sparse/wallet fallback, paired relative growth and risk");''')
+          p.write_text(s)
+          print("CP202A_PERSISTENT_DONOR_PATCHED")
+          PY
+          # CP203A: independent native shadow paths (separate process per donor/cost)
+          # are exported by a replay harness. Consume only timestamped prior marks.
+          # Exact CP187 is not available: M is the recovered M5 surrogate.
+          python - "$work" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1])/"native_replay/CP201PortfolioSelector.cs";s=p.read_text()
+          def edit(a,b):
+              global s
+              assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
+          edit("  public bool Enabled{get;}","""  readonly bool fresh=Environment.GetEnvironmentVariable("RESEARCH_CP203_FRESH")=="1";
+            int freshEvaluations,freshUnavailable;
+            public bool Enabled{get;}""")
+          edit("    if(paths.Count==0)throw new Exception(\"CP201_SHADOW_EMPTY\");",'''    if(paths.Count==0)throw new Exception("CP201_SHADOW_EMPTY");
+              if(fresh&&(!paths.Keys.Any(k=>k.Cohort=="FRESH"&&k.Donor=="I")||!paths.Keys.Any(k=>k.Cohort=="FRESH"&&k.Donor=="X")||!paths.Keys.Any(k=>k.Cohort=="FRESH"&&k.Donor=="M")))throw new Exception("CP203_THREE_FRESH_COHORTS_REQUIRED");''')
+          edit("  static string ChoosePersistent(",'''  // Common timestamps across the three continuously running native shadows.
+            // Comparability is explicit: fresh same-start portfolios may grow apart.
+            // The wallet ratio is reported; do not use scaled synthetic P&L as fills.
+            static Score[] FreshScores(Dictionary<(string Donor,string Cohort),Mark[]> p,DateTime at,double wallet){
+              if(!double.IsFinite(wallet)||wallet<=0)return Array.Empty<Score>();
+              var donors=new[]{"I","X","M"};
+              var maps=donors.Select(d=>p[(d,"FRESH")].Where(m=>m.At<at&&m.At>=at.AddDays(-100)).ToDictionary(m=>m.At)).ToArray();
+              var common=maps[0].Keys.Where(t=>maps[1].ContainsKey(t)&&maps[2].ContainsKey(t)).OrderBy(t=>t).ToArray();
+              if(common.Length<22||common[^1]<at.AddDays(-7))return Array.Empty<Score>();
+              int e=common.Length-1,b=Array.FindLastIndex(common,t=>t<=common[e].AddDays(-28));
+              if(b<0||common[b]<common[e].AddDays(-35)||e-b<20)return Array.Empty<Score>();
+              int slow=Array.FindLastIndex(common,t=>t<=common[e].AddDays(-89));
+              if(slow<0||common[slow]<common[e].AddDays(-97)||e-slow<60)slow=b;
+              var result=new List<Score>();
+              for(int d=0;d<3;d++){
+                var a=maps[d];var z=a[common[e]];var x=a[common[b]];var w=a[common[slow]];
+                double rn=Math.Log(z.N/x.N),rs=Math.Log(z.S/x.S);
+                double pn=w.N,ps=w.S,dn=0,ds=0;
+                for(int i=slow+1;i<=e;i++){var m=a[common[i]];pn=Math.Max(pn,m.N);ps=Math.Max(ps,m.S);dn=Math.Max(dn,1-m.N/pn);ds=Math.Max(ds,1-m.S/ps);}
+                double n=rn*.6+Math.Log(z.N/w.N)*28/Math.Max(28,(z.At-w.At).TotalDays)*.4-.5*dn;
+                double s=rs*.6+Math.Log(z.S/w.S)*28/Math.Max(28,(z.At-w.At).TotalDays)*.4-.5*ds;
+                result.Add(new Score(donors[d],"FRESH",n,s,rn,rs,Math.Max(dn,ds),Math.Max(Math.Abs(Math.Log(z.N/wallet)),Math.Abs(Math.Log(z.S/wallet))),z.At));
+              }
+              return result.ToArray();
+            }
+            static string ChooseFresh(string current,Score[] all){
+              var active=all.FirstOrDefault(s=>s.Donor==current);
+              if(active==null)return current;
+              return all.Where(s=>s.Donor!=current&&s.RN>0&&s.RS>0&&s.DD<.50&&s.N>active.N+.025&&s.S>active.S+.025)
+                 .OrderByDescending(s=>Math.Min(s.N,s.S)).ThenBy(s=>s.Donor,StringComparer.Ordinal).Select(s=>s.Donor).FirstOrDefault()??current;
+            }
+            static string ChoosePersistent(''')
+          edit("    var incumbent=best.FirstOrDefault(s=>s.Donor==\"I\");",'''    if(fresh){
+                var scores=FreshScores(paths,at.Date,wallet);
+                if(scores.Length==3){best=scores;freshEvaluations++;}
+                else {freshUnavailable++;best=best.Where(s=>s.Cohort!="FRESH").ToArray();}
+              }
+              var incumbent=best.FirstOrDefault(s=>s.Donor=="I");''')
+          edit("string want=persistent?ChoosePersistent(Mode,active,best):Choose(incumbent,best.Where(s=>s.Donor!=\"I\").ToArray());",'''string want=fresh&&best.Length==3&&best.All(s=>s.Cohort=="FRESH")?ChooseFresh(Mode,best):persistent||fresh?ChoosePersistent(Mode,active,best):Choose(incumbent,best.Where(s=>s.Donor!="I").ToArray());''')
+          edit("Persistent=persistent,HeldMissing=","Persistent=persistent,Fresh=fresh,FreshEvaluations=freshEvaluations,FreshUnavailable=freshUnavailable,HeldMissing=")
+          edit('Console.WriteLine("CP202A PASS keep current on missing evidence, require paired relative improvement, reversible donor competition");','''var fd=new Dictionary<(string Donor,string Cohort),Mark[]>();
+              fd[("I","FRESH")]=a.Select(m=>m with{N=100,S=100}).ToArray();
+              fd[("X","FRESH")]=a;
+              fd[("M","FRESH")]=a.Select(m=>m with{N=100,S=100}).ToArray();
+              var f1=FreshScores(fd,t,100);
+              if(f1.Length!=3||ChooseFresh("I",f1)!="X"||ChooseFresh("X",Array.Empty<Score>())!="X")throw new Exception("CP203_FRESH_COMPETITION");
+              fd[("X","FRESH")]=altered;
+              if(!f1.SequenceEqual(FreshScores(fd,t,100)))throw new Exception("CP203_FUTURE_PERTURBATION");
+              fd[("M","FRESH")]=a.TakeLast(10).ToArray();
+              if(FreshScores(fd,t,100).Length!=0)throw new Exception("CP203_SPARSE_COMMON_MARKS");
+              Console.WriteLine("CP203A PASS common native shadow timestamps, paired relative edge, future perturbation, sparse fallback");
+              Console.WriteLine("CP202A PASS keep current on missing evidence, require paired relative improvement, reversible donor competition");''')
+          p.write_text(s)
+          print("CP203A_FRESH_NATIVE_SHADOW_PATCHED")
+          PY
+          # CP205A: opt-in replay-only small-wallet BTC single-entry risk ablation.
+          # Preserve entry, stop, target, batch settings and growth risk otherwise.
+          python - "$work" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1])/"source/BtcEngine.cs";s=p.read_text()
+          a="risk*=_earlyRiskFactor;\n        double riskUnit="
+          b="""risk*=_earlyRiskFactor;
+                  // Research only. Use current wallet, not calendar or future results.
+                  if(replay&&Environment.GetEnvironmentVariable("RESEARCH_CP205_BTC_COLD")=="1"&&reference<1000)
+                      risk=Math.Min(risk,.05);
+                  double riskUnit="""
+          assert s.count(a)==1,(a,s.count(a));p.write_text(s.replace(a,b))
+          print("CP205A_BTC_COLD_SINGLE_RISK_PATCHED")
+          PY
+          mkdir -p "$RUNNER_TEMP/cp170-source"
+          cp -a "$work/source" "$work/native_replay" "$RUNNER_TEMP/cp170-source/"
+          (cd "$RUNNER_TEMP/cp170-source" && find . -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/cp170-source.sha256")
+          mv "$RUNNER_TEMP/cp170-source.sha256" "$RUNNER_TEMP/cp170-source/SHA256SUMS"
+          cp "$work/native_replay/SeedController.cs" "$RUNNER_TEMP/CP128_SeedController.cs"
+          dotnet publish "$work/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/build"
+          cd "$RUNNER_TEMP/build"
+          RESEARCH_NATIVE_BEAR=drawdown ./NovemberReplay --bear-selftest
+          ./NovemberReplay --cp201-selftest
+          ./NovemberReplay --cp198-selftest
+          ./NovemberReplay --cp187-selftest
+          ./NovemberReplay --early-risk-selftest
+          ./NovemberReplay --adaptive-growth-selftest
+          ./NovemberReplay --v3-selftest
+          cp "$RUNNER_TEMP/CP128_SeedController.cs" .
+          sha256sum * > "$RUNNER_TEMP/SHA256SUMS"
+          mv "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cp205a-btc-cold-runtime
+          path: ${{ runner.temp }}/build
+          retention-days: 7
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cp205a-btc-cold-source
+          path: ${{ runner.temp }}/cp170-source
+          retention-days: 30
+          if-no-files-found: error
