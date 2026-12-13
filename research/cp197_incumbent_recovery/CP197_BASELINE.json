@@ -1,0 +1,210 @@
+{
+  "checkpoint": "CP197_INCUMBENT_RECOVERY",
+  "status": "REFERENCE_RECOVERED_NO_PROMOTION",
+  "parent": "61a876801be5df44e400e3e9a4fe8d3fc0eb3b8a",
+  "protected_donors": {
+    "CP136A": {
+      "runtime_dll_sha256": "4988e253776a4bd9b93e18b0c3b84e8aa021b5235f169ee645b8e46799e39c23",
+      "profile_sha256": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+      "daily_sha256": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+      "continuous": {
+        "normal": 2730925883.614055,
+        "stress": 2256008259.1810226,
+        "ddN": 54.50870718811779,
+        "ddS": 58.58470725201988,
+        "mcN": 71.81597135291132,
+        "mcS": 78.32497624824637,
+        "marginN": 45.66964838298155,
+        "marginS": 43.48470394340994
+      },
+      "rolling": [
+        [
+          2012,
+          479055.4,
+          264065.87
+        ],
+        [
+          2013,
+          91659.96,
+          23567.16
+        ],
+        [
+          2014,
+          9173.09,
+          4516.73
+        ],
+        [
+          2015,
+          779.44,
+          349.19
+        ],
+        [
+          2016,
+          137.86,
+          132.75
+        ],
+        [
+          2017,
+          61.57,
+          61.66
+        ],
+        [
+          2018,
+          106.57,
+          86.91
+        ],
+        [
+          2019,
+          77.57,
+          73.53
+        ],
+        [
+          2020,
+          61.57,
+          61.95
+        ],
+        [
+          2021,
+          105.35,
+          65.8
+        ]
+      ],
+      "provenance": "CP147B archive native receipts, full replay audited historically, not newly rerun"
+    },
+    "CP187": {
+      "runtime_artifact": 16642081754,
+      "source_artifact": 16641089977,
+      "runtime_dll_sha256": "6d5703692de7c1458f3045ade47f29b3bd734fb7d869bc0b6e57617afc39d8f7",
+      "reference_sha256": "87d517dcaf8f333d5dd68d85f835b0a1ffdd1edac5332bca9d205ead594b1049",
+      "reference_status": "not recovered",
+      "rolling": [
+        [
+          2012,
+          8803.72,
+          2088.57
+        ],
+        [
+          2013,
+          492.93,
+          264.31
+        ],
+        [
+          2014,
+          77.33,
+          59.67
+        ],
+        [
+          2015,
+          2682.36,
+          1441.64
+        ],
+        [
+          2016,
+          5192.71,
+          3316.24
+        ],
+        [
+          2017,
+          30420.65,
+          16116.52
+        ],
+        [
+          2018,
+          1175890.55,
+          57909.09
+        ],
+        [
+          2019,
+          2292238.15,
+          1735314.38
+        ],
+        [
+          2020,
+          22091452.38,
+          2263296.82
+        ],
+        [
+          2021,
+          3890217.43,
+          498564.12
+        ],
+        [
+          2022,
+          16820004.26,
+          1287471
+        ],
+        [
+          2023,
+          16984.88,
+          386.39
+        ],
+        [
+          2024,
+          124.29,
+          117.07
+        ],
+        [
+          2025,
+          51.35,
+          51.05
+        ],
+        [
+          2026,
+          66.55,
+          65.29
+        ]
+      ],
+      "provenance": "CP187 archived terminal; full qualification failed"
+    }
+  },
+  "new_replay_2026_CP136A": [
+    {
+      "cost": 1,
+      "balance": 82.50199999993633,
+      "dd": 31.765623509046435,
+      "margin": 33.302544012621645,
+      "pf": 0.888468562067597,
+      "mc_p95": 62.4113651184363,
+      "baskets": 124,
+      "xau": 0,
+      "eur": 124,
+      "btc": 0,
+      "errors": 0,
+      "open": 0,
+      "forced": 0,
+      "contributions": 100,
+      "ledger_residual": 3.694822225952521e-13,
+      "receipt_sha256": "0b032853d5d3f221e8f483212e2865266e1798ba972f41408bcb24399e74ed10",
+      "warmup": "2019 onward",
+      "batch_exit_code": null
+    },
+    {
+      "cost": 2,
+      "balance": 74.91550000003028,
+      "dd": 38.08585194917087,
+      "margin": 29.345372175625,
+      "pf": 0.8183460726559711,
+      "mc_p95": 62.4851508187171,
+      "baskets": 118,
+      "xau": 0,
+      "eur": 118,
+      "btc": 0,
+      "errors": 0,
+      "open": 0,
+      "forced": 0,
+      "contributions": 100,
+      "ledger_residual": 3.410605131648481e-13,
+      "receipt_sha256": "6a9c66f28a684ca6f085ac50fe168958de721ae39658b273205354e4e72083e6",
+      "warmup": "2025 onward",
+      "batch_exit_code": 0
+    }
+  ],
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "policy": "Never replace a protected donor with an unqualified diagnostic. Historical per-arm maxima are offline regression references only, never runtime strategy routing. Require identical candidate identity across starts; match canonical data, costs and physical prefix before claiming parity. Optimize geometric growth with hard risk constraints. Retain CP195 technical changes only after ablation parity.",
+  "limitations": [
+    "CP136A full source not recovered, runtime/profile/seed and daily input recovered. CP187 exact reference file not recovered. STATIC08/Frozen V4 original binary reproduction not performed.",
+    "CP136A new 2026 cost1 per-profile terminal receipt verified, later batch interrupted; cost2 process exit zero. Warmup differs, no full-history parity. Both fail growth and MC. No new continuous replay. Sampled equity MC not controller-in-loop. No LIVE change."
+  ]
+}
