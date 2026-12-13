@@ -1,0 +1,256 @@
+{
+  "checkpoint": "CP201_TRIPLE_PATH_PILOT",
+  "status": "20_NATIVE_TERMINAL_RECEIPTS_NO_PROMOTION",
+  "parent": "e75a81ed566f40c7e61d6a554a23bb1eab2cf527",
+  "initial": 100,
+  "leverage": 200,
+  "builds": {
+    "A": {
+      "commit": "135e343a8ba5fabb2a6e8e3ffbd383ca73cbab57",
+      "run": 49094163423,
+      "artifact": 16668340276,
+      "dll_sha256": "cb79bef27eefcaa6243e3908ce4974afd99e5fa39920b7ef405df233dfa4d585"
+    },
+    "B": {
+      "commit": "39616bda6b6c45ad67f4708c1bd641f8064d8974",
+      "run": 49094643990,
+      "artifact": 16668146940,
+      "dll_sha256": "c20ce34e8ac7bdc1e9a3aa1a3003017e83b4743879ff6a0eff1b5a0cef7ce2cd"
+    }
+  },
+  "reference": {
+    "A": {
+      "xau_rows": 2714,
+      "unique_xau_events": 890,
+      "small_wallet_rows": 1336,
+      "eur_rows": 212,
+      "sha256": "9d5ca7eb495e4f7ca35294f3bca4dd2c967340c62fcdf971854c4dbf80ca1430"
+    },
+    "B": {
+      "daily_marks": 44710,
+      "cohorts": 34,
+      "CP136A_control": 13,
+      "CP200": 17,
+      "M5": 4,
+      "sha256": "adf2e69834cb2aed23a4733a4ece33bb6e194ef22b53854265d822e18430e706"
+    }
+  },
+  "B_columns": [
+    "start",
+    "end",
+    "cost",
+    "balance",
+    "dd",
+    "mc_p95",
+    "margin",
+    "baskets",
+    "unknown",
+    "switches"
+  ],
+  "B_rows": [
+    [
+      2012,
+      2016,
+      1,
+      479055.3974999354,
+      36.442062968674,
+      51.10581043261071,
+      37.21041774012722,
+      1213,
+      55,
+      0
+    ],
+    [
+      2012,
+      2016,
+      2,
+      264065.8735001413,
+      38.41626578028637,
+      55.18338158538203,
+      33.85744393597467,
+      1215,
+      55,
+      0
+    ],
+    [
+      2019,
+      2023,
+      1,
+      423.0369069118145,
+      55.497545113881245,
+      71.9406455705676,
+      45.247841153563634,
+      793,
+      938,
+      13
+    ],
+    [
+      2019,
+      2023,
+      2,
+      62.62810000003135,
+      48.198856915964434,
+      81.82487014222085,
+      27.263128655976807,
+      137,
+      0,
+      29
+    ],
+    [
+      2024,
+      2026,
+      1,
+      113.70760540805188,
+      46.77231350789705,
+      71.76752444378278,
+      32.73653245266733,
+      192,
+      55,
+      11
+    ],
+    [
+      2024,
+      2026,
+      2,
+      104.28860867869827,
+      47.08450401512835,
+      72.68029405857197,
+      31.990047250766658,
+      164,
+      55,
+      13
+    ],
+    [
+      2024,
+      2024,
+      1,
+      127.91309999996183,
+      36.61483789973012,
+      57.45117803376824,
+      25.96347956554972,
+      97,
+      0,
+      5
+    ],
+    [
+      2024,
+      2024,
+      2,
+      126.34335000001683,
+      36.56569067558234,
+      56.390990906355874,
+      25.760925376539873,
+      93,
+      0,
+      5
+    ],
+    [
+      2025,
+      2025,
+      1,
+      101.87480540810616,
+      46.13062706501012,
+      64.089824254691,
+      32.1814759844942,
+      67,
+      0,
+      6
+    ],
+    [
+      2025,
+      2025,
+      2,
+      93.98155867867904,
+      48.478606538722225,
+      67.24074607221601,
+      31.360209163995155,
+      66,
+      0,
+      6
+    ],
+    [
+      2026,
+      2026,
+      1,
+      85.61899999993949,
+      31.55930123934568,
+      61.16969306728011,
+      33.84127753512153,
+      117,
+      55,
+      2
+    ],
+    [
+      2026,
+      2026,
+      2,
+      76.62850000003117,
+      36.914855923315706,
+      62.00972424964172,
+      27.510602932729242,
+      116,
+      55,
+      2
+    ]
+  ],
+  "controls_and_A": {
+    "control_2024": [
+      65.5538,
+      65.3927
+    ],
+    "A_2024": [
+      65.5263,
+      59.4017
+    ],
+    "control_2025": [
+      73.7155,
+      73.437
+    ],
+    "A_2026_control_parity": [
+      82.502,
+      74.9155
+    ]
+  },
+  "parity": {
+    "B_2012": [
+      "Ledger",
+      "OrderLedger",
+      "CashLedger",
+      "Annual",
+      "Monthly",
+      "EndingBalance"
+    ],
+    "B_2012_equity_curve_equal": false,
+    "A_2026": [
+      "Ledger",
+      "OrderLedger",
+      "EquityCurve",
+      "CashLedger",
+      "Annual",
+      "Monthly"
+    ]
+  },
+  "integrity": {
+    "receipts": 20,
+    "exit_zero": 14,
+    "process_exit_not_captured": 6,
+    "max_abs_ledger_residual": 1.7462298274040222e-10,
+    "all_initial_contributions": 100,
+    "errors": 0,
+    "open": 0,
+    "forced": 0
+  },
+  "evidence": {
+    "archive": "RIZAN_CP201_TRIPLE_PATH_EVIDENCE.zip",
+    "bytes": 2110900,
+    "sha256": "203b1e7e3bfac31ae8d71c45c4c79d3d62fee91ae741e1e4893287304cf87e72"
+  },
+  "limitations": [
+    "Exact CP187 reference missing; M5 is surrogate, not full triple donor integration.",
+    "Archived historically selected paths, strictly prior daily observation selection; no prospective/live shadow or physical-prefix parity proof. Different input warmups compared to archival donor results.",
+    "Sampled equity Monte Carlo, not controller-in-loop; M1 modeled stress spread unchanged. 2024 rolling and 2026 partial until Oct9.",
+    "Six long-window terminal receipts complete but shell timeout prevented capture of process exit. No full 15-start matrix or continuous replay, no LIVE changes.",
+    "90d lookback, .5 drawdown penalty, .25–4x wallet match, .05 relative score improvement, 14d dwell are experimental choices."
+  ],
+  "decision": "Reject A and B as financial replacement. Preserve CP136A, CP187 and CP200 donors. B preserves early ledger/compounding and improves 2024 annual paired risk and growth but fails 2019 and recent rolling growth. Next prioritize native donor-state preservation, fresh wallet-matched counterfactual shadows, and prevent loss of profitable compounding when evidence becomes unavailable."
+}
