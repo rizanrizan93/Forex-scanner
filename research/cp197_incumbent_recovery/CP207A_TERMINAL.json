@@ -1,0 +1,105 @@
+{
+  "checkpoint": "CP207A_PAIRED_EDGE_DECAY_PILOT",
+  "parent": "39b28e33e97269af239bdcb1cc1d871c6ded64a8",
+  "status": "FOUR_NATIVE_RECEIPTS_NO_PROMOTION",
+  "frozen_incumbent": "62fda384f7e0e8abbbe1483b2a39596fed62bccd",
+  "incumbent_dll_sha256": "ae1dc1782e19821d8e07bda20ccf23a363083b5a52903bade41c4f7342ca6170",
+  "growth_challenger_dll_sha256": "dae408c01e9b96d88590c76fb65ee2938677a54dc7cbba0a5d934571301dc4af",
+  "build": "e6ca411867a0071f6434eef58745f2b0c1a13765",
+  "workflow": 49177904657,
+  "runtime_artifact": 16701704937,
+  "source_artifact": 16702926526,
+  "dll_sha256": "34f5d7805a588c6533dc2fecba06b38d12bac9245cf589c63c8286bb27f16b43",
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "policy": "Opt-in flat-only pause at observed wallet DD>=15% and all three complete fresh paired 28d raw returns nonpositive both costs; resume on any positive raw and risk-adjusted paired score with DD<50%; preserve pause on missing evidence; no forced liquidation. Experimental threshold.",
+  "columns": [
+    "start",
+    "cost",
+    "balance",
+    "dd_pct",
+    "mc_p95_pct",
+    "margin_pct",
+    "pause_days",
+    "pause_entries",
+    "pause_exits",
+    "paused_at_end",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      2025,
+      1,
+      117.57022870968832,
+      41.46773308500775,
+      63.46566438131591,
+      34.03754498596242,
+      309,
+      2,
+      1,
+      true,
+      "07258652816cc431b4dfa7dc473e522a80a18033e9f5fcf7a21c27fb2d5b7b35"
+    ],
+    [
+      2025,
+      2,
+      127.11673151404021,
+      35.70099152558913,
+      60.9082605846607,
+      40.29422562454317,
+      312,
+      2,
+      1,
+      true,
+      "da3a4140968189043e3aba54b3ab07952da18fe53a058070b415f079a1363653"
+    ],
+    [
+      2026,
+      1,
+      280.0600999999907,
+      47.07601772460656,
+      61.28484344853092,
+      27.766432692706402,
+      81,
+      3,
+      2,
+      true,
+      "7b1973b5b6778954eec8fbdc88c13691cbce74d302e0c4ccc6f59fbe0c1143d7"
+    ],
+    [
+      2026,
+      2,
+      277.8846000000003,
+      47.355347451945136,
+      62.07071714751211,
+      27.719220314648794,
+      79,
+      2,
+      1,
+      true,
+      "bb5c0b0e2ae7ba5439fe4460f488d6760f3ee595f3a7f2976f903aa9fb13d476"
+    ]
+  ],
+  "integrity": {
+    "accepted": 4,
+    "exit_zero": 4,
+    "extra_cashflows": 0,
+    "errors": 0,
+    "open": 0,
+    "forced": 0,
+    "matched_profile_reference_input_paths": true
+  },
+  "archive": {
+    "name": "RIZAN_CP207A_EDGE_DECAY_EVIDENCE.zip",
+    "bytes": 1245099,
+    "sha256": "e518042bcbbf49f288c3f6ccdcaeb3d0b5a72bd8c1cad933dae2dfea769fd481",
+    "detailed_report_sha256": "8e9e1d51d51c9447928ecc68abffd7bdf45efe88e88ff7178bacebca3c0c8e9b"
+  },
+  "limitations": [
+    "Only starts 2025/26 tested, incomplete horizons; all four MC P95 still >=60%; all arms paused at end of dataset; opportunity cost and frequency need audit. PauseDays counts daily flat evaluations in paused state, not necessarily consecutive calendar days.",
+    "Prior CP206 fresh shadow paths; no new independent physical-prefix or prospective test. M5 surrogate CP187, old calendar gates, modeled M1 and unchanged stress spread.",
+    "Sampled-equity block MC 4000 paths per width 12/24/48/96, not controller-in-loop. No full 15-start matrix, continuous replay, forward qualification or LIVE changes."
+  ],
+  "decision": "Keep frozen CP205C incumbent, CP206A growth challenger. Protect CP207A as research-only edge-decay challenger. Full paired rolling profitability, capital growth, DD and MC P95 hard gates required before promotion."
+}
