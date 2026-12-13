@@ -1,0 +1,198 @@
+{
+  "checkpoint": "CP202A_PERSISTENT_DONOR_AND_LONG_HORIZON_STRESS",
+  "status": "SIX_NATIVE_RECEIPTS_NO_PROMOTION",
+  "parent": "9a08d0baa741544a49e5c662f213f5622981bf35",
+  "build": "c4d68f8a932d6a7a5c13ae0de73058cea2001e98",
+  "workflow": 49111006892,
+  "runtime_artifact": 16674024972,
+  "runtime_dll_sha256": "2688eed748b19b8e96dba6ceb01ab51a962d6470558d7f6e8c07433f27969a82",
+  "shadow_sha256": "adf2e69834cb2aed23a4733a4ece33bb6e194ef22b53854265d822e18430e706",
+  "initial": 100,
+  "leverage": 200,
+  "columns": [
+    "start",
+    "end",
+    "cost",
+    "balance",
+    "dd_pct",
+    "mc_p95_pct",
+    "margin_pct",
+    "baskets",
+    "held_missing",
+    "switches",
+    "exit_code",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      2024,
+      2024,
+      1,
+      112.93247070300794,
+      41.643407076193434,
+      56.26585196888721,
+      23.61195639385413,
+      60,
+      0,
+      6,
+      null,
+      "886fc5a7829fdc896d1fe2fdb08a189d85ddadb8ccc39164518d8bc5839ac393"
+    ],
+    [
+      2024,
+      2024,
+      2,
+      105.40969796846906,
+      39.78090445878867,
+      59.914946359833856,
+      28.366077818165337,
+      60,
+      0,
+      6,
+      null,
+      "594402a1b291ed7ccacd07caa3b8f0d102562c38f7c8a1dcc90680408fc50c50"
+    ],
+    [
+      2024,
+      2026,
+      1,
+      92.4606341672624,
+      46.673744775539056,
+      67.44993421258889,
+      40.43519652102154,
+      92,
+      113,
+      10,
+      null,
+      "f9fc378130614bcb1523f0c098b64d6878c6b60749a2127f8d934ea64ccf389a"
+    ],
+    [
+      2024,
+      2026,
+      2,
+      84.52218664637196,
+      47.18193568550289,
+      70.87007898577944,
+      38.1866762515216,
+      87,
+      113,
+      10,
+      null,
+      "df102eba633912627c0a53f3907c5997dfb43301b67b48339b0d952a06028d7e"
+    ],
+    [
+      2026,
+      2026,
+      1,
+      85.73599999994263,
+      38.48824987537638,
+      64.42325902382797,
+      32.636146992595584,
+      114,
+      55,
+      2,
+      0,
+      "2b359eddd3a55c11631be88162023a4a22e8175c7a3a2b6dd539eb202b5b887a"
+    ],
+    [
+      2026,
+      2026,
+      2,
+      83.87000000002475,
+      39.95088387543517,
+      61.98660684171541,
+      27.870223770315768,
+      107,
+      55,
+      2,
+      0,
+      "46a3148fd983e2c32bb91e8209b30fef5c03191b56dfe604477e25eaaa376eb9"
+    ]
+  ],
+  "integrity": {
+    "matched_CP201_input_hashes": true,
+    "all_contributions_100": true,
+    "errors": 0,
+    "open": 0,
+    "forced": 0,
+    "ledger_residual_max": 5.684341886080802e-13,
+    "full_terminal_receipts": 6,
+    "exit_zero_recorded": 2,
+    "exit_not_recorded": 4
+  },
+  "future_stress": {
+    "status": "EXPLORATORY_RETURN_LEVEL_ONLY_NOT_FORECAST",
+    "horizon_days": 4018,
+    "source_years": [
+      2019,
+      2024,
+      2025,
+      2026
+    ],
+    "aligned_daily_returns": 1374,
+    "block_days": [
+      30,
+      90,
+      180
+    ],
+    "paths_per_width": 500,
+    "scenarios": [
+      "joint_blocks",
+      "half_positive_edge",
+      "half_edge_plus_annual_shock"
+    ],
+    "comparison_policies": 2,
+    "policy": "weekly selector using preceding 90 days only, 14 day dwell, both costs; current donor or fixed incumbent comparison. No broker simulation, wallet matching or idle gate.",
+    "persistent": {
+      "joint_blocks": {
+        "worst_dd_p95_normal": 83.99,
+        "worst_dd_p95_stress": 85.13,
+        "paired_profit_pct_range": [
+          100,
+          100
+        ],
+        "paired_dd_below60_pct_range": [
+          18.6,
+          30.6
+        ]
+      },
+      "half_positive_edge": {
+        "worst_dd_p95_normal": 99.05,
+        "worst_dd_p95_stress": 99.63,
+        "paired_profit_pct_range": [
+          16.2,
+          34.8
+        ],
+        "paired_dd_below60_pct_range": [
+          0,
+          0.2
+        ]
+      },
+      "half_edge_plus_annual_shock": {
+        "worst_dd_p95_normal": 99.82,
+        "worst_dd_p95_stress": 99.91,
+        "paired_profit_pct_range": [
+          2,
+          10.6
+        ],
+        "paired_dd_below60_pct_range": [
+          0,
+          0
+        ]
+      }
+    },
+    "notes": "Half edge halves positive log returns; common additional 15% loss every 365 days in shock scenario. Arbitrary hypothetical stress, not calibrated probabilities or price forecast. M5 surrogate, historical selected paths; only four common annual cohorts."
+  },
+  "archive": {
+    "name": "RIZAN_CP202_PERSISTENCE_STRESS_EVIDENCE.zip",
+    "bytes": 561110,
+    "sha256": "987915fb6ca3a3cdc6d067717e5d4bb41d243ff0b3ea123fb3444010f10a3445",
+    "detailed_report_sha256": "4080528188764d4270e84f73c013281ea8d44d4e8a837a6789fb7fc76fbb4cf8"
+  },
+  "limitations": [
+    "CP187 exact reference unavailable, M5 surrogate, no full independent donor state or real-time shadow execution.",
+    "Four 2024 receipts complete but tool timeout prevented exit capture. No new complete 2012–2026 rolling matrix or continuous replay. 2024 rolling and 2026 truncated Oct9.",
+    "Sampled-equity MC, not native controller-in-loop; M1 modeled and stress spread unchanged. No LIVE changes."
+  ],
+  "decision": "Reject CP202A financial replacement; rolling 2024 regresses. Preserve original CP136A/CP187/CP200 donors. Next prioritize actual persistent donor contexts, fresh wallet-matched paired native shadow cohorts and controller-in-loop stress, not further tuning static historical score thresholds."
+}
