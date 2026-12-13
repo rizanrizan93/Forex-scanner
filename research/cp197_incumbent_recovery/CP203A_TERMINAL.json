@@ -1,0 +1,212 @@
+{
+  "checkpoint": "CP203A_FRESH_INDEPENDENT_NATIVE_SHADOW",
+  "parent": "a231719e80cd0f5653433381b4c3890ca2c719f7",
+  "status": "15_NEW_EXIT_ZERO_2_CARRIED_NO_PROMOTION",
+  "build": "274938f90b4ff6ea2ad8f04dbff831e5d40b5e5e",
+  "workflow": 49113845850,
+  "runtime_artifact": 16675694592,
+  "source_artifact": 16676605175,
+  "runtime_dll_sha256": "bc2c8c9cf998196f29adad6fc97b5b4bf84620122d4b85201ea83fa03666ed8a",
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "shadow": {
+    "2024": {
+      "marks": 3039,
+      "archive_marks": 878,
+      "reference_sha256": "36d2e6169f1d7855e736e120ac43168cfb496e05f0fd90d81eaf78ba366d586a",
+      "balances": {
+        "I": [
+          65.55379999996876,
+          65.39270000001589
+        ],
+        "X": [
+          32926.58671052449,
+          15981.241110525254
+        ],
+        "M": [
+          234.87238841307558,
+          168.84248077063913
+        ]
+      },
+      "carried_X": "CP199 exact normalized profile and all three input hashes, older CP198C runtime, complete terminal receipts; two new X runs timed out 124 without terminal receipt"
+    },
+    "2026": {
+      "marks": 846,
+      "archive_marks": 990,
+      "reference_sha256": "5b18d591549933a0ab5760cc9d28af6905a7d08fff7590cb229e80743220a3bf",
+      "balances": {
+        "I": [
+          82.50199999993633,
+          74.91550000003028
+        ],
+        "X": [
+          248.3802999999958,
+          251.95629999999005
+        ],
+        "M": [
+          76.37071269321187,
+          65.29486774843988
+        ]
+      }
+    },
+    "execution": "Independent process per donor and cost; same-start native wallets; prior daily cash or equity marks (equity +1 minute availability), archival fallback cut before deployment. CP187 exact unavailable; M5 surrogate."
+  },
+  "main_columns": [
+    "start",
+    "cost",
+    "balance",
+    "dd",
+    "mc_p95",
+    "margin",
+    "baskets",
+    "switches",
+    "fresh_evaluations",
+    "annual_end",
+    "receipt_sha256"
+  ],
+  "main_rows": [
+    [
+      2024,
+      1,
+      9866.224072974697,
+      56.96241075822117,
+      81.5272850466315,
+      42.05595492786681,
+      247,
+      14,
+      652,
+      [
+        379.92540436128314,
+        2340.2145278692906,
+        9866.224072974697
+      ],
+      "c6c885e7093709967c078634751cdb065bb021b210e4bd1474b71d6b2a696308"
+    ],
+    [
+      2024,
+      2,
+      4163.148110843861,
+      54.96495979686655,
+      82.47217230209795,
+      41.694423379996714,
+      217,
+      14,
+      654,
+      [
+        322.43649882912234,
+        996.7530328666742,
+        4163.148110843861
+      ],
+      "efac733214c64c182847419213b6863375e6afc27ee437b5b125e1bb2ca83a09"
+    ],
+    [
+      2026,
+      1,
+      258.7895999999818,
+      51.60549068349426,
+      63.52733276722389,
+      27.627096532421028,
+      55,
+      4,
+      172,
+      [
+        258.7895999999818
+      ],
+      "2dc6389275303671d443645a778a77889567ab5d2afaf41b311e2c5e3b388f43"
+    ],
+    [
+      2026,
+      2,
+      263.29960000000426,
+      50.42855705098926,
+      62.42036632868631,
+      27.77456497818351,
+      54,
+      4,
+      172,
+      [
+        263.29960000000426
+      ],
+      "d1e29ecda09d765bf96b7a9542baf2ef7ce0dcff4122a57cd9daa0e985cbb88c"
+    ]
+  ],
+  "prefix": {
+    "cost": 1,
+    "physical_market_end_exclusive": "2026-07-01T00:00:00Z",
+    "comparison_cutoff": "2026-06-29T00:00:00Z",
+    "identical": {
+      "OrderLedger": 49,
+      "Ledger": 46,
+      "CashLedger": 95,
+      "EquityCurve": 275,
+      "Switches": 3
+    },
+    "receipt_sha256": "f6aac9c25fefb6f816dc325ad83e59e02083df296c408515bff09853585eee14",
+    "limitation": "Reference truncated from full shadow receipts; independent prefix shadow generation not tested"
+  },
+  "integrity": {
+    "new_exit_zero": 15,
+    "carried": 2,
+    "accepted_receipts": 17,
+    "forced": 0,
+    "errors": 0,
+    "open": 0,
+    "additional_cashflows": 0,
+    "max_abs_ledger_residual": 7.275957614183426e-11
+  },
+  "future_stress": {
+    "status": "EXPLORATORY_RETURN_LEVEL_ONLY",
+    "paths": 4500,
+    "horizon_days": 4018,
+    "block_days": [
+      30,
+      90,
+      180
+    ],
+    "worst_p95_dd_pct": {
+      "joint_blocks": [
+        88.45592724627168,
+        86.80505793898999
+      ],
+      "half_positive_edge": [
+        99.56973170734787,
+        99.7414300711524
+      ],
+      "half_edge_plus_annual_shock": [
+        99.90214383883973,
+        99.94129536050129
+      ]
+    },
+    "paired_profit_pct_ranges": {
+      "joint_blocks": [
+        100,
+        100
+      ],
+      "half_positive_edge": [
+        8.8,
+        30.6
+      ],
+      "half_edge_plus_annual_shock": [
+        1.4,
+        11.8
+      ]
+    },
+    "notes": "Matched CP202 resampling seeds, 4 archived annual cohorts, approximate CP203A weekly selector, no native broker/idle/lot simulation; not forecast"
+  },
+  "archive": {
+    "name": "RIZAN_CP203A_NATIVE_SHADOW_EVIDENCE.zip",
+    "bytes": 36290793,
+    "sha256": "f2c26a7de269e3228bdadf37be45e4809e59d29dc724e153b86adf580c760df4",
+    "entries": 121,
+    "full_report_sha256": "1e095e04c3779c4d2352900d79dd27c9b8a0517805b88d146ebd7b6a3516e15e",
+    "includes_native_runtime": true
+  },
+  "limitations": [
+    "CP187 exact reference missing, M5 surrogate. Separate replay shadow processes produce timestamped marks offline; no live concurrent donor contexts or live cBot integration.",
+    "Fresh wallet size divergence is reported but not enforced in score. Original strategy calendar gates remain. Experimental 28/89d weighting, .025 relative improvement, .5 DD penalty and 14d dwell; not optimized or prospective-qualified.",
+    "2024 and 2026 partial. No full rolling 15-start or continuous replay. Sampled equity MC, M1 modeled, B2 spread unchanged. 2024 X carry old runtime with matched data/profile, new reruns timeout.",
+    "Main prefix passes one normal arm only; independent shadow prefix parity not proved. No LIVE changes."
+  ],
+  "decision": "Protect CP203A as research challenger, preserve CP136A/CP187/CP200/M5. Both recent pairs improve CP201/202; 2026 beats individual shadows; 2024 below isolated X; both fail MC. Next run complete rolling with same policy, strengthen native state and risk authority before promotion."
+}
