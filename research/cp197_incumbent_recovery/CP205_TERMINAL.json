@@ -1,0 +1,193 @@
+{
+  "checkpoint": "CP205A_B_C_COLD_WALLET_RECOVERY",
+  "status": "13_NEW_NATIVE_EXIT_ZERO_NO_PROMOTION",
+  "parent": "c87b31e3e1aeb0b6b0063b6158f3097ed4c55228",
+  "initial": 100,
+  "leverage": 200,
+  "builds": {
+    "A": {
+      "commit": "b1f238a69688f2b8cd9add95a5df6a6c3d38e453",
+      "run": 49132365554,
+      "runtime_artifact": 16684185865,
+      "source_artifact": 16683862388,
+      "dll_sha256": "04e8973bad2aa72d24e0ef2301efc1c6d3fec8316c5db43762ad348cb038baf9"
+    },
+    "B": {
+      "commit": "ff64de6447f290c6326b244c2b548dd611a41ca8",
+      "run": 49132754349,
+      "runtime_artifact": 16684345472,
+      "source_artifact": 16683807097,
+      "dll_sha256": "f38b5ffd5ea296b4c213d76f6f86a95857e5e05bd644a354029ad3d8cdcb5086"
+    },
+    "C": {
+      "commit": "831830f8933cf27d33e2999429dbe3609130dcf9",
+      "run": 49133708353,
+      "runtime_artifact": 16684765629,
+      "source_artifact": 16684711102,
+      "dll_sha256": "ae1dc1782e19821d8e07bda20ccf23a363083b5a52903bade41c4f7342ca6170"
+    }
+  },
+  "columns": [
+    "variant",
+    "start",
+    "cost",
+    "balance",
+    "dd_pct",
+    "mc_p95_pct",
+    "margin_pct"
+  ],
+  "rows": [
+    [
+      "A",
+      2025,
+      1,
+      62.10554999998444,
+      49.593333279234656,
+      77.47457656397397,
+      30.521554588524882
+    ],
+    [
+      "A",
+      2025,
+      2,
+      60.48555000000957,
+      50.04909571392574,
+      78.10475993790978,
+      31.0944648882375
+    ],
+    [
+      "B",
+      2012,
+      1,
+      119.35749999997809,
+      41.78492258393969,
+      60.15842933951861,
+      28.27358782715458
+    ],
+    [
+      "B",
+      2021,
+      1,
+      1469377.5629137643,
+      58.88721932627173,
+      82.20320298240115,
+      43.29880754387864
+    ],
+    [
+      "B",
+      2021,
+      2,
+      37530.39459870412,
+      59.660518747840875,
+      85.55285638255083,
+      43.23732630344114
+    ],
+    [
+      "B",
+      2023,
+      1,
+      1669870.5864731085,
+      58.74103621221507,
+      81.23896909178826,
+      42.69545743076752
+    ],
+    [
+      "B",
+      2023,
+      2,
+      89276.37596709542,
+      59.15572199337944,
+      84.53613306000226,
+      42.98926620161721
+    ],
+    [
+      "B",
+      2025,
+      1,
+      96.2809275836663,
+      51.6934809033364,
+      71.05249369817268,
+      32.73216388000802
+    ],
+    [
+      "B",
+      2025,
+      2,
+      94.11650018544398,
+      51.33910637382119,
+      71.62998051759813,
+      29.9944293495648
+    ],
+    [
+      "C",
+      2012,
+      1,
+      55564.97268417803,
+      41.060587217837444,
+      63.12980793163546,
+      43.743405174472024
+    ],
+    [
+      "C",
+      2012,
+      2,
+      10136.473578956535,
+      51.82879241251999,
+      64.95640517810997,
+      43.784522840092826
+    ],
+    [
+      "C",
+      2023,
+      1,
+      1669870.5864731085,
+      58.74103621221507,
+      81.23896909178826,
+      42.69545743076752
+    ],
+    [
+      "C",
+      2023,
+      2,
+      89276.37596709542,
+      59.15572199337944,
+      84.53613306000226,
+      42.98926620161721
+    ]
+  ],
+  "integrity": {
+    "accepted": 13,
+    "exit_zero": 13,
+    "extra_contributions": 0,
+    "errors": 0,
+    "open": 0,
+    "forced": 0,
+    "max_abs_ledger_residual": 4.423782229423523e-9,
+    "parity": {
+      "C_2012_both": "CP203A",
+      "C_2023_both": "CP205B",
+      "fields": [
+        "Ledger",
+        "OrderLedger",
+        "CashLedger",
+        "EquityCurve",
+        "Annual",
+        "Monthly"
+      ]
+    }
+  },
+  "archive": {
+    "name": "RIZAN_CP205_PROTECTED_RECOVERY_EVIDENCE.zip",
+    "bytes": 43252905,
+    "sha256": "1b1c3978503073078e1e6cc6588454b163dfc9a35b3ec35a101065efa32b53c3",
+    "entries": 135,
+    "detailed_report_sha256": "1d0f9378a13f13bdbde8d5ae99e3d5f149bddb829ff3eec746ea2d1822507276",
+    "includes_C_native_runtime": true
+  },
+  "limitations": [
+    "A 5% BTC cap under $1000 is main-only ablation with unchanged shadow. B uses comparable wallet cohorts and positive adjusted score; C activates recovery below/equal starting $100 on differing supported decision and releases at $1000. Experimental choices informed by observed historical failures, not prospective validated.",
+    "B/C use historical CP204 shadow cohorts with strictly prior marks, not independent online contexts or newly tested physical-prefix parity. Exact CP187 missing; M5 surrogate. Original calendar gates remain.",
+    "2023 and 2025 truncated Oct 9 2026; grouped warmup and modeled M1, stress spread unchanged; MC sampled-equity bootstrap, not controller-in-loop. No full 15-start C matrix, continuous replay, new 2027–2037 stress or LIVE changes."
+  ],
+  "decision": "Reject A and global B. Protect C as research challenger. C 2012 both exact CP203A, C 2023 both exact B. B 2021 restored profit, C 2021/2025 not tested. All MC fail. Next test same C profile across 15 starts and risk authority without sacrificing growth."
+}
