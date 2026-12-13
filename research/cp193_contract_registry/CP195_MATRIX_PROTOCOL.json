@@ -1,0 +1,201 @@
+{
+  "checkpoint": "CP195_UNIVERSAL_NATIVE_MATRIX_PROTOCOL",
+  "parent": "7b8abc485080f3d903c7d58015ee3fee7396abf5",
+  "status": "RESEARCH_ONLY",
+  "runtime_a": {
+    "commit": "86b1472db86ce59a80c528997f828d9a76ba9ad5",
+    "run": 49069747998,
+    "artifact": 16657418297,
+    "dll_sha256": "1135cd04a5d9bf422bc6e77d13dc0eba3ec45baec58b0c29e9fdeba2b19a6822"
+  },
+  "runtime_b": {
+    "commit": "c8281f77227bad10248a6f38efa4a592c997c5a7",
+    "run": 49070254356,
+    "artifact": 16657920667,
+    "dll_sha256": "4757df58d74f90092bab20493940b455fccaa26468dc74093f5a76cf3ce91b28"
+  },
+  "runtime_c": {
+    "commit": "84c33bc5508cd9d56f57e362af25c06b810d2fbd",
+    "run": 49070569370,
+    "artifact": 16658485108,
+    "status": "BUILD_PASS_FINANCIAL_PARITY_PENDING"
+  },
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "profile_canonical_sha256": "c2ff3a81d0cb6e31b28527e0baade5f080e15b9b9cdd1d74736c3b2990e34869",
+  "profile": {
+    "source": "CP194A R05 diagnostic",
+    "BtcColdSingleRisk": 0.05,
+    "EarlyMask": 5,
+    "EarlyThreshold": 1000
+  },
+  "reference_a": {
+    "rows": 5124,
+    "unique_events": 1995,
+    "contracts": 33,
+    "last_matured": "2021-12-28T20:00:00Z",
+    "sha256": "0fe6890140ddfa99647cc195cc1e5f373e67501b685b21351835c69069e9b607",
+    "source": "CP147B 20 seed portfolio receipts, unique timestamp/side/symbol seed module mapping, equal seed profile, ambiguous matches excluded"
+  },
+  "reference_b": {
+    "rows": 5807,
+    "new_rows": 683,
+    "new_seed": 506,
+    "new_eur_growth": 177,
+    "last_matured": "2025-12-18T09:18:16Z",
+    "sha256": "187431ece35a9c10cc07b57150bbbcb4bf63a76df330877bf265610abecb897e",
+    "source": "CP195A completed paired mixed portfolio receipts, exact seed execution evidence and EUR guard47 CORE/ASIA matched to signal tape, no closes in 2026"
+  },
+  "arms": [
+    {
+      "start": 2012,
+      "end": 2016,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": true
+    },
+    {
+      "start": 2013,
+      "end": 2017,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": true
+    },
+    {
+      "start": 2014,
+      "end": 2018,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": true
+    },
+    {
+      "start": 2015,
+      "end": 2019,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": true
+    },
+    {
+      "start": 2016,
+      "end": 2020,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": true
+    },
+    {
+      "start": 2017,
+      "end": 2021,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": true
+    },
+    {
+      "start": 2018,
+      "end": 2022,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": true
+    },
+    {
+      "start": 2019,
+      "end": 2023,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": true
+    },
+    {
+      "start": 2020,
+      "end": 2024,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": true
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": true
+    },
+    {
+      "start": 2022,
+      "end": 2026,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": false
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": false
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": false
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": false
+    },
+    {
+      "start": 2026,
+      "end": 2026,
+      "costs": [
+        1,
+        2
+      ],
+      "full5": false
+    }
+  ],
+  "gates": {
+    "full5_min_balance": 1000000,
+    "continuous_min_balance": 10000000000,
+    "partial_min_exclusive": 100,
+    "dd_strict_max": 60,
+    "mc_strict_max": 60,
+    "margin_inclusive_max": 50
+  },
+  "limitations": [
+    "CP195A rank-only; CP195B exact admission uses same-regime >=8 events, paired cost mean log return with 1.5 standard error heuristic; no pooled veto. Both low-wallet scope only. Evidence from path-dependent archived/combined portfolios, not independent per-signal shadows; historical data reused; do not describe as prospective.",
+    "Physical grouped warmups, parity with full input not proven. Inherited calendar gates, EarlyMask, missing full independently executable strategy library, no macro vintage validation. M1 modeled; cost2 spread unchanged. MC sampled equity bootstrap not controller-in-loop.",
+    "Native replay ActualCutoff may be exclusive Jan 1 of next year; five-year window horizon valid only when terminal boundary covers full period, no year-specific strategy selection. 2022–26 incomplete by cutoff."
+  ],
+  "decision": "Do not promote either candidate unless complete identical-profile validation passes. CP187 remains archived growth benchmark; exact CP187 reference inputs not yet recovered."
+}
