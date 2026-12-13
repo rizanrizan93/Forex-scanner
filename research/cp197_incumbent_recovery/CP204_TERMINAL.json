@@ -1,0 +1,235 @@
+{
+  "checkpoint": "CP204_CP203A_VS_CP200_UNIVERSAL_ROLLING",
+  "status": "60_MAIN_RECEIPTS_COMPLETE_NO_PROMOTION",
+  "parent": "1fa7adef484ad4dbd95fe5791bf6197967e30b84",
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "runtime_sha256": "bc2c8c9cf998196f29adad6fc97b5b4bf84620122d4b85201ea83fa03666ed8a",
+  "normalized_profile_sha256": "0c9ad883e3e2a6c87eb2fe93fbd0102618ebb854effda07c8f7f38339c77c579",
+  "counts": {
+    "new_main": 26,
+    "new_shadows": 52,
+    "carried_CP203A_main": 4,
+    "carried_CP200_main": 30,
+    "comparison_arms": 60,
+    "new_accepted_receipts": 78
+  },
+  "columns": [
+    "start",
+    "CP203A_normal",
+    "CP203A_stress",
+    "CP200_normal",
+    "CP200_stress",
+    "CP203A_dd_normal",
+    "CP203A_dd_stress",
+    "CP203A_mc_normal",
+    "CP203A_mc_stress"
+  ],
+  "rows": [
+    [
+      2012,
+      55564.97,
+      10136.47,
+      51.85,
+      51.79,
+      41.06,
+      51.83,
+      63.13,
+      64.96
+    ],
+    [
+      2013,
+      12639.7,
+      5082.11,
+      58.2,
+      55.62,
+      43.19,
+      47.9,
+      60.8,
+      61.35
+    ],
+    [
+      2014,
+      4284.29,
+      1142.33,
+      64.4,
+      63.84,
+      46.23,
+      46.66,
+      61.08,
+      63.85
+    ],
+    [
+      2015,
+      6382.31,
+      295.59,
+      138.72,
+      51.48,
+      55.65,
+      60.49,
+      68.88,
+      68.83
+    ],
+    [
+      2016,
+      10749.7,
+      136.62,
+      190.71,
+      179.93,
+      59.92,
+      57.39,
+      82.83,
+      82.65
+    ],
+    [
+      2017,
+      15183.5,
+      3113.15,
+      156.3,
+      119.05,
+      56.26,
+      52.24,
+      85.2,
+      84.77
+    ],
+    [
+      2018,
+      37554.82,
+      279.7,
+      224.09,
+      189.28,
+      58.41,
+      53.5,
+      84.63,
+      85.5
+    ],
+    [
+      2019,
+      3580638.38,
+      1238016.37,
+      399.17,
+      206.16,
+      60.26,
+      60.78,
+      82.13,
+      84.34
+    ],
+    [
+      2020,
+      2999029.75,
+      129249.24,
+      6742.74,
+      118.38,
+      63.46,
+      64.51,
+      77.48,
+      80.99
+    ],
+    [
+      2021,
+      194972.52,
+      53.15,
+      295007.16,
+      43842.2,
+      58.78,
+      49.99,
+      83.79,
+      84.31
+    ],
+    [
+      2022,
+      1041815.43,
+      481924.95,
+      906506.97,
+      341198.25,
+      58.78,
+      59.49,
+      82.81,
+      83.28
+    ],
+    [
+      2023,
+      11333.36,
+      64.49,
+      103403.97,
+      61267,
+      56.72,
+      50.68,
+      84.44,
+      76.4
+    ],
+    [
+      2024,
+      9866.22,
+      4163.15,
+      32926.59,
+      15981.24,
+      56.96,
+      54.96,
+      81.53,
+      82.47
+    ],
+    [
+      2025,
+      77.92,
+      57.64,
+      119.1,
+      119.54,
+      51.5,
+      49.61,
+      72.46,
+      78.78
+    ],
+    [
+      2026,
+      258.79,
+      263.3,
+      248.38,
+      251.96,
+      51.61,
+      50.43,
+      63.53,
+      62.42
+    ]
+  ],
+  "summary": {
+    "CP203A": {
+      "paired_profit": 12,
+      "full5_paired_profit": 9,
+      "full5_paired_million": 1,
+      "paired_risk_pass": 0,
+      "full5_geomean": 12074.226649546137,
+      "max_dd": 64.51080769363823,
+      "max_mc": 85.49981962783639,
+      "max_margin": 46.12425149701233,
+      "worst_balance": 53.14866660328359
+    },
+    "CP200": {
+      "paired_profit": 11,
+      "full5_paired_profit": 6,
+      "full5_paired_million": 0,
+      "paired_risk_pass": 0,
+      "full5_geomean": 274.4382178910049,
+      "max_dd": 60.187101833947544,
+      "max_mc": 88.7268068066023,
+      "max_margin": 45.1590648504102,
+      "worst_balance": 51.481000000016024
+    },
+    "CP203A_both_costs_win": 10,
+    "CP203A_both_costs_loss": 4
+  },
+  "archive": {
+    "name": "RIZAN_CP204_COMPLETE_ROLLING_EVIDENCE.zip",
+    "bytes": 68025314,
+    "sha256": "1496ae09bc3046efc2a58515677ae97af911eede6fd9de39f8906e9a69808a45",
+    "entries": 834
+  },
+  "limitations": [
+    "CP203A uses M5 surrogate for CP187. Independent offline shadow processes, not live persistent contexts.",
+    "2022-2026 partial horizon; grouped warmup full-history parity not proven; original calendar gates remain; CP200 older runtime carried. CP200 four older receipts carried from CP199, two rolling 2024 batch exit 124 after completed profile.",
+    "All 78 new accepted receipts reconciled and final group exit zero; previous OOM/timeouts rerun. No extra deposits, open positions, forced closes or execution errors.",
+    "MC sampled equity block bootstrap, not controller-in-loop; stress spread unchanged; M1 modeled. No LIVE changes or prospective proof."
+  ],
+  "decision": "Retain CP203A as research challenger; no promotion. Prioritize small-wallet affordability, donor-state fidelity, paired cost resilience, tail risk while preserving growth."
+}
