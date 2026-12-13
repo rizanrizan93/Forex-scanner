@@ -1,0 +1,127 @@
+{
+  "checkpoint": "CP198BC_NATIVE_REFERENCE_AND_TAPE_INTEGRITY",
+  "status": "SIX_VALID_TERMINAL_RECEIPTS_NO_FINANCIAL_PROMOTION",
+  "parent": "a05362978494cf03044e1b570dc8fbd9c1ea331a",
+  "builds": {
+    "B": {
+      "commit": "dc99e471a37b8bbc6e8d75cee341f1017604c789",
+      "run": 49086352436,
+      "runtime_artifact": 16664811189,
+      "source_artifact": 16664517265,
+      "dll_sha256": "5d14960e12fde2f7b25de231f5b0858435d578e325e3670b63fff53235ff8cc9"
+    },
+    "C": {
+      "commit": "ef7b8e5dd9520b06c1f572882b00e4a15f64d232",
+      "run": 49086686718,
+      "runtime_artifact": 16664666395,
+      "source_artifact": 16663849578,
+      "dll_sha256": "85d072d74e488b213e34ec0f7ab00c18355b6f5b7fe06e6a4fe8e9b5ae58c0be"
+    }
+  },
+  "m5": {
+    "runtime_sha256": "c1b3aaf7667514974ac47b9aa1609f33d09b077c6e7c3be520c974e4935aaa98",
+    "full_five_year_inputs": {
+      "xau": "347c7dc6e530431198f5eaa3d129be4485a583b3a968f90ced7d3518d31e2d8b",
+      "eur": "361074b80a02ef7886aa883fc4bb8d6dab88f46652d6c6df96789d8c486dcff",
+      "btc": "60b3ecf759f5d3a5ae97607aacb15e73792e8d786f9613af173f6288b4a4c4a3"
+    },
+    "full_five_year_status": "interrupted; exact first annual balance, no terminal five-year claim",
+    "annual_2019": [
+      {
+        "cost": 1,
+        "balance": 3126.477548165116,
+        "dd": 53.02628914619134,
+        "margin": 42.76390344786966,
+        "mc": 62.03979643944445,
+        "baskets": 117,
+        "pf": 1.6290921575694377,
+        "exit": null,
+        "receipt": "8d2d1aeb168d404ba0aad92a4b58db2d97fadba300a8b8256562d53cb230e55c"
+      },
+      {
+        "cost": 2,
+        "balance": 1150.6744751914307,
+        "dd": 54.69733764398297,
+        "margin": 41.507891387536425,
+        "mc": 67.64696464816424,
+        "baskets": 115,
+        "pf": 1.4491190101347629,
+        "exit": 0,
+        "receipt": "65dfa8aefc1e88d8eea70b0ed4eaf3d3b9ee7847c8b029bced7217cc69f86e30"
+      }
+    ]
+  },
+  "hybrid_2026": [
+    {
+      "cost": 1,
+      "balance": 82.50199999993633,
+      "dd": 31.765623509046435,
+      "margin": 33.302544012621645,
+      "mc": 62.4113651184363,
+      "checks": 21,
+      "permits": 0
+    },
+    {
+      "cost": 2,
+      "balance": 74.91550000003028,
+      "dd": 38.08585194917087,
+      "margin": 29.345372175625,
+      "mc": 62.4851508187171,
+      "checks": 22,
+      "permits": 0
+    }
+  ],
+  "reference": {
+    "old_rows": 5807,
+    "new_paired_M5_EUR_rows": 35,
+    "total_rows": 5842,
+    "wallet_both_50_200": 4,
+    "sha256": "a4d8febbd32d7ffe7c0e4bd176209efe143a2176a2689994abce6d250d323ab9",
+    "source": "paired native executed baskets, EUR side and family mapped against orders and fresh tape, later close timestamp, not original CP187 CSV"
+  },
+  "cache": {
+    "bug": "Legacy unkeyed fresh_xau_tape.json/fresh_eur_tape.json shared across distinct dataset windows and missing XAU Origin in serialization",
+    "invalidated": 2,
+    "observed_stale_tape": {
+      "xau": 1332,
+      "eur": 221,
+      "hybrid_checks": 0
+    },
+    "correct_fresh_tape": {
+      "xau": 515,
+      "eur": 65
+    },
+    "fix": "CP198C bypasses legacy tape cache and checks bounds",
+    "parity_2026": {
+      "costs": [
+        1,
+        2
+      ],
+      "identical": [
+        "Summary",
+        "OrderLedger",
+        "Ledger",
+        "CashLedger",
+        "EquityCurve",
+        "Annual",
+        "Monthly",
+        "SeedAudit"
+      ],
+      "reference_rows_B": 177,
+      "reference_rows_C": 212,
+      "permitted_B": 0,
+      "permitted_C": 0
+    }
+  },
+  "archive": {
+    "name": "RIZAN_CP198BC_EVIDENCE.zip",
+    "bytes": 1218331,
+    "sha256": "4fc57ad388e370f983cc8a2473328c68d0e2f957eeed04637d4e7614a4376252"
+  },
+  "limitations": [
+    "Original CP187 reference remains unavailable; CP198B native reference is path-dependent and EUR-only; insufficient comparable low-wallet observations. CP198C reproduces two fresh 2026 arms, not all historic runs.",
+    "2026 truncated to Oct 9; annual M5 normal receipt complete but process exit not recorded. MC sampled equity block bootstrap, not controller-in-loop; stress spread unchanged. No full five-year M5 terminal reproduction or universal hybrid matrix.",
+    "Legacy cross-window cache is demonstrated on these two discarded arms; historical matrices must be audited for cache key isolation before asserting their invalidity or parity. No LIVE change."
+  ],
+  "decision": "Promote CP198C only as replay-integrity correction. Keep CP136A and M5 as protected donors, CP187 archived benchmark. Do not promote financial hybrid. Generate native paired growth-only and seed-only evidence across independent small-wallet starts, then test full common-input rolling matrix."
+}
