@@ -1,0 +1,44 @@
+name: CP211 verify protected CP187 snapshot
+on:
+  push:
+    branches: ['research/cp208-donor-risk-20261214']
+    paths: ['.github/workflows/rizan-cp211-protected-cp187-verify.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '3d6c64aa5766ff72fdcfaea12ed3dd9e1e61415d'
+          path: frozen
+          persist-credentials: false
+      - name: Validate frozen source and runtime and run original self-test
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$GITHUB_WORKSPACE/frozen/research/cp187_frozen_snapshot"
+          cd "$p"
+          sha256sum -c RUNTIME_ARCHIVE_SHA256SUMS
+          echo '44934d9a6f06ddc6d686705ab98e3e0b329ee513d58d27d3752f19133eba69ac  exact_source/SHA256SUMS' | sha256sum -c
+          (cd exact_source && sha256sum -c SHA256SUMS)
+          mkdir -p "$RUNNER_TEMP/cp187"
+          tar -xzf CP187_linux_x64_runtime.tar.gz -C "$RUNNER_TEMP/cp187"
+          manifest="$(find "$RUNNER_TEMP/cp187" -name SHA256SUMS -type f -print -quit)"
+          test -n "$manifest"
+          cd "$(dirname "$manifest")"
+          echo 'c0700a5be3aa0d5e049cbe969cc012995b05614ad189f77afa89438c7bc4e33a  SHA256SUMS' | sha256sum -c
+          sha256sum -c SHA256SUMS
+          echo '6d5703692de7c1458f3045ade47f29b3bd734fb7d869bc0b6e57617afc39d8f7  NovemberReplay.dll' | sha256sum -c
+          chmod +x NovemberReplay
+          ./NovemberReplay --cp187-selftest | tee "$RUNNER_TEMP/cp187-selftest.log"
+          grep -F 'CP187 PASS 7 reference voting checks' "$RUNNER_TEMP/cp187-selftest.log"
+          echo 'REFERENCE_MISSING: protected donor registered but ineligible for exact replay or live activation'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cp211-cp187-integrity-selftest
+          path: ${{ runner.temp }}/cp187-selftest.log
+          retention-days: 30
