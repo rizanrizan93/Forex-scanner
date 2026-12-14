@@ -2,12 +2,12 @@
 """CP212H: isolated native rolling runner. No LIVE, no synthetic market data.
 Manifest is a private JSON with 'files': {relative_path: sha256}, 'runtime'
 (path to NovemberReplay), 'xau','eur','btc','profile','seed_dir','market_dir',
-'macro','paired' (paths relative to manifest). Include every file in runtime,
+'macro','paired' (paths relative to manifest), and 'execution': {'path':'B','flags': {...}} from a pinned donor launch receipt. Include every file in runtime,
 seed and market dirs. Hash integrity alone does not certify causal provenance.
 """
 import argparse, csv, datetime as dt, gzip, hashlib, json, os, pathlib, subprocess, sys
 UTC=dt.timezone.utc
-CUTOFF=dt.datetime(2026,10,9,21,0,tzinfo=UTC)
+CUTOFF=dt.datetime(2026,10,9,20,59,tzinfo=UTC)
 def stamp(s):
     t=dt.datetime.fromisoformat(s.strip().replace("Z","+00:00"))
     if t.tzinfo is None: raise ValueError("naive timestamp")
@@ -37,7 +37,15 @@ def preflight(path):
     p=json.loads(req["profile"].read_text())
     if len(p)!=1 or not p[0].get("Seed") or p[0]["Seed"].get("HandoffGate","off")!="off" or p[0]["Seed"].get("SeedOnly",False):
         raise ValueError("require one CAAE native profile with no date gate")
-    return req,p[0]
+    execution=m["execution"]; way=execution["path"]; flags=execution["flags"]
+    if way not in ("A","B") or not isinstance(flags,dict): raise ValueError("invalid pinned execution")
+    forbidden={"RESEARCH_CONFIGS","RESEARCH_PATH","RESEARCH_COST","RESEARCH_CAAE_SHADOW",
+        "RESEARCH_CP212_ADMISSION","RESEARCH_GROWTH_BRAIN","RESEARCH_CP198_HYBRID",
+        "RESEARCH_CP182_DONOR","RESEARCH_CP187_REFERENCE","RESEARCH_CP180_JOINT",
+        "RESEARCH_SEED_NO_DD_HALT","RESEARCH_ROUTER_EXPORT_ONLY","RESEARCH_GROWTH_BRAIN_EXPORT_ONLY"}
+    if any(not k.startswith("RESEARCH_") or k in forbidden or not isinstance(v,str) for k,v in flags.items()):
+        raise ValueError("invalid/conflicting research flags")
+    return req,p[0],way,flags
 def prefix(src,dst,end):
     count=0; last=None
     with src.open("r",encoding="utf-8",newline="") as f,dst.open("x",encoding="utf-8",newline="") as g:
@@ -52,7 +60,7 @@ def prefix(src,dst,end):
     if not count or last<end-dt.timedelta(days=7): raise ValueError(f"insufficient coverage {src}: {last}")
     return {"rows":count,"last":last.isoformat(),"sha256":digest(dst)}
 def run(manifest,out):
-    req,base=preflight(manifest)
+    req,base,way,flags=preflight(manifest)
     out.mkdir(parents=True,exist_ok=False)
     rows=plan()
     (out/"plan.json").write_text(json.dumps(rows,indent=2))
@@ -66,15 +74,18 @@ def run(manifest,out):
             config=a/"profile.json"
             config.write_text(json.dumps([{**base,"Id":arm["id"],"Year":arm["start"],"EndYear":arm["end"]}],separators=(",",":")))
             env={k:v for k,v in os.environ.items() if not k.startswith(("RESEARCH_","CP1","CP2","RIZAN_","BTC_","SEED_","MACRO_"))}
+            env.update(flags)
             env.update(BTC_INPUT=str(d/"btc.csv"),SEED_DATA=str(req["seed_dir"]),MACRO_DATA=str(req["macro"]),
                 RESEARCH_CAAE_SHADOW=str(req["market_dir"]),RESEARCH_CONFIGS=str(config),
-                RESEARCH_COST=str(arm["cost"]),RESEARCH_PATH="A",RESEARCH_CP212_ADMISSION="1",
+                RESEARCH_COST=str(arm["cost"]),RESEARCH_PATH=way,RESEARCH_CP212_ADMISSION="1",
                 CP212_PROFILE_SHA256=digest(config),CP212_PAIRED_FILE=str(req["paired"]),
                 CP212_PAIRED_SHA256=digest(req["paired"]),CP212G_TRACE_FILE=str(a/"attempts.json"))
             cmd=[str(req["runtime"]),str(d/"xau.csv"),str(d/"eur.csv"),str(a/"result.json"),"full",str(arm["start"]),str(arm["end"])]
+            (a/"run_identity.json").write_text(json.dumps({"command":cmd,"flags":flags,"path":way,
+                "manifest_sha256":digest(manifest),"profile_sha256":digest(config),"input_prefix":meta},indent=2))
             with (a/"run.log").open("w") as log:
                 rc=subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT,cwd=a).returncode
-            receipt=a/(arm["id"]+"_A_cost"+str(arm["cost"])+".json.gz")
+            receipt=a/(arm["id"]+"_"+way+"_cost"+str(arm["cost"])+".json.gz")
             record={**arm,"exit":rc,"status":"FAILED_OR_MISSING_RECEIPT"}
             if rc==0 and receipt.is_file():
                 with gzip.open(receipt,"rt") as f: data=json.load(f)
