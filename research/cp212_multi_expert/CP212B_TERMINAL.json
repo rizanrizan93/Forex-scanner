@@ -1,0 +1,152 @@
+{
+  "checkpoint": "CP212B_NATIVE_EXPERT_RECOVERY_AND_RECEIPT_ADAPTER",
+  "parent": "dc3e6c4e007d4f920999c36703b5ef31043e1c26",
+  "status": "TWO_ORIGINAL_NATIVE_RUNTIMES_RECOVERED_196_RECEIPT_PREFIX_CHECKS_NO_NEW_FINANCIAL_REPLAY",
+  "runtime": {
+    "CP136A": {
+      "artifact": 16252414687,
+      "dll_sha256": "4988e253776a4bd9b93e18b0c3b84e8aa021b5235f169ee645b8e46799e39c23",
+      "archive_sha256": "7df98e5ede5429873c4b77d89798e99b0c08885b1567c28c7b787072bd10bd28",
+      "manifest_verified": 188,
+      "profile_commit": "6403284eb7cffcb1e9dad996ab44a17e5dcf33c1",
+      "profile_git_blob": "e13dfbc60302f6553b7727db9e5581c3044a1aee",
+      "profile_path": "research/rizan_v8_unified_20261205/caae/cp136a_frozen/profile.json",
+      "profile_expected_sha256": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+      "freeze_commit": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+      "launcher_commit": "a8d81fdcfda701adf3a11fffab28a0613e04b14e",
+      "native_selftests": [
+        "v3-selftest exit0",
+        "adaptive-growth-selftest exit0"
+      ],
+      "blocked": "exact corrected XAU/EUR, seed binaries, market daily input required"
+    },
+    "CP200": {
+      "artifact": 16664666395,
+      "dll_sha256": "85d072d74e488b213e34ec0f7ab00c18355b6f5b7fe06e6a4fe8e9b5ae58c0be",
+      "archive_sha256": "129337eb4d93d61f71e939590e123fdfce415fa2eb5191b9aa1d2ff9a12ea5bd",
+      "manifest_verified": 188,
+      "source_artifact": 16663849578,
+      "build_commit": "ef7b8e5dd9520b06c1f572882b00e4a15f64d232",
+      "profile_expected_sha256": "05451d8346e3abb1335f6fcc3b31ca376fc8a5b858df9aa5f078aad6b086bfda",
+      "native_selftests": [
+        "v3-selftest exit0",
+        "adaptive-growth-selftest exit0"
+      ],
+      "blocked": "exact profile and original inputs not recovered; original calendar gates in receipt; no unified adapter"
+    }
+  },
+  "historical_benchmark": {
+    "CP136A": {
+      "normal": 2730925883.614055,
+      "stress": 2256008259.1810226,
+      "mc_normal": 71.81597135291132,
+      "mc_stress": 78.32497624824637,
+      "source": "CP136A and CP140D terminal receipts, not fresh replay"
+    },
+    "CP200": {
+      "paired_profit": 11,
+      "full5_paired_profit": 6,
+      "paired_risk_pass": 0,
+      "source": "CP200 terminal receipt; 2022+ partial"
+    }
+  },
+  "adapter": {
+    "source_archive": "RIZAN_CP211C_NATIVE_DIAGNOSTIC_EVIDENCE.zip",
+    "source_archive_sha256": "188e078ab754466eedc267d31d65254cec9db7c540f4a2257e863d6239ca97fd",
+    "method": "group actual orders by label signal ticks and symbol; verify side, entry and close bounds and sum net PnL; exclude overlapping basket intervals; normalize by strictly prior cash mark and reconcile ending balance; match across costs by entry,symbol,origin,side; only later close is known; strict maturity before decision; pooled min16 per origin/symbol/side, last64 within730d; no regime features available",
+    "columns": [
+      "arm",
+      "original_B1",
+      "original_B2",
+      "excluded_overlap_B1",
+      "excluded_overlap_B2",
+      "matched",
+      "unmatched_B1",
+      "unmatched_B2",
+      "unknown",
+      "positive",
+      "positive_votes_both_profitable",
+      "small_wallet_50_200_both_costs"
+    ],
+    "rows": [
+      [
+        "M5",
+        51,
+        51,
+        2,
+        2,
+        49,
+        0,
+        0,
+        39,
+        10,
+        6,
+        5
+      ],
+      [
+        "M7",
+        51,
+        51,
+        2,
+        2,
+        49,
+        0,
+        0,
+        39,
+        10,
+        6,
+        5
+      ],
+      [
+        "F45",
+        51,
+        51,
+        2,
+        2,
+        49,
+        0,
+        0,
+        39,
+        10,
+        6,
+        5
+      ],
+      [
+        "F40",
+        51,
+        50,
+        2,
+        0,
+        49,
+        0,
+        1,
+        39,
+        10,
+        6,
+        5
+      ]
+    ],
+    "prefix_checks_passed": 196,
+    "unique_underlying_family": 1,
+    "identical_M5_M7": true,
+    "overlap_diagnostic": "Summary.OverlapMinutes=0 yet overlapping basket timestamp intervals observed in seven of eight arms; not proof of concurrent position occupancy throughout those intervals; exclude from wallet normalization",
+    "limitations": "Path-dependent executed intersections and repeated variants, not 196 independent evidence samples; only five small wallet pairs per variant; no CP187 original reference recovered; no claim of live maturity latency or alpha."
+  },
+  "evidence": {
+    "name": "RIZAN_CP212B_NATIVE_EXPERT_EVIDENCE.zip",
+    "bytes": 15586,
+    "entries": 9,
+    "sha256": "884aefa9347bfc6868bf953f6c5bd781d7f19b22829dc7e5292edae2eef2ca84",
+    "adapter_sha256": "584a98ccd958297411969cee6409c70e2a965e1e1dc4f1ce38009acaf4a47ab5",
+    "adapter_report_sha256": "70d960b1ac95738dc4228cea4f71b3536787ad199cb4e26e70a634e5e5251ff4",
+    "observations_sha256": "17028b38f082d037fff8c320ba3d7b8064873619c242362f0b5027500f3c56c5",
+    "storage": "session archive, not GitHub binary"
+  },
+  "limitations": [
+    "No C# SDK available locally; ran original binaries only, no new C# adapter compiled.",
+    "No new financial replay or MC; no native shared-wallet integration.",
+    "CP187 missing reference remains 922 by count.",
+    "No live changes. No donor promotion."
+  ],
+  "decision": "Preserve original CP136A and CP200 native identities, use receipt adapter only for research evidence; recover canonical inputs and seed data, verify exact profiles and expose native trade intents before integration. Do not tune CP211C variants as independent alpha."
+}
