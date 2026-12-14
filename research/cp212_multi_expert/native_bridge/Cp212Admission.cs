@@ -13,7 +13,10 @@ sealed class Cp212Admission {
  public Cp212Admission() {
   enabled=Environment.GetEnvironmentVariable("RESEARCH_CP212_ADMISSION")=="1";
   if(!enabled){rows=Array.Empty<Pair>();scoped=new();return;}
-  if(AdaptiveGrowthBrain.HybridEnabled||AdaptiveGrowthBrain.DonorEnabled||AdaptiveGrowthBrain.ReferenceEnabled||Environment.GetEnvironmentVariable("RESEARCH_CP180_JOINT")=="1"||Environment.GetEnvironmentVariable("RESEARCH_CAAE_SHADOW") is not {Length:>0})throw new Exception("CP212_REQUIRES_ORIGINAL_CAAE_FALLBACK");
+  if(AdaptiveGrowthBrain.Enabled||AdaptiveGrowthBrain.HybridEnabled||AdaptiveGrowthBrain.DonorEnabled||AdaptiveGrowthBrain.ReferenceEnabled||Environment.GetEnvironmentVariable("RESEARCH_CP180_JOINT")=="1"||Environment.GetEnvironmentVariable("RESEARCH_CAAE_SHADOW") is not {Length:>0})throw new Exception("CP212_REQUIRES_ORIGINAL_CAAE_FALLBACK");
+  var profile=Environment.GetEnvironmentVariable("RESEARCH_CONFIGS")??throw new Exception("CP212_MISSING_PROFILE");
+  var profileHash=Environment.GetEnvironmentVariable("CP212_PROFILE_SHA256")??throw new Exception("CP212_MISSING_PROFILE_HASH");
+  if(!Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(profile))).Equals(profileHash,StringComparison.OrdinalIgnoreCase))throw new Exception("CP212_PROFILE_HASH");
   var path=Environment.GetEnvironmentVariable("CP212_PAIRED_FILE")??throw new Exception("CP212_MISSING_REFERENCE");
   var expected=Environment.GetEnvironmentVariable("CP212_PAIRED_SHA256")??throw new Exception("CP212_MISSING_REFERENCE_HASH");
   byte[] bytes=File.ReadAllBytes(path);
