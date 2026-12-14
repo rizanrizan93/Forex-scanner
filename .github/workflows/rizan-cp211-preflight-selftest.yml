@@ -1,0 +1,42 @@
+name: CP211 protected reference preflight
+on:
+  push:
+    branches: ['research/cp208-donor-risk-20261214']
+    paths: ['.github/workflows/rizan-cp211-preflight-selftest.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '45447a3cdd11013c72965b590feb9c01d7f8f441'
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '3d6c64aa5766ff72fdcfaea12ed3dd9e1e61415d'
+          path: frozen
+          persist-credentials: false
+      - name: Assert protected original rejects missing or substituted reference
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$GITHUB_WORKSPACE/frozen/research/cp187_frozen_snapshot"
+          (cd "$p" && sha256sum -c RUNTIME_ARCHIVE_SHA256SUMS)
+          mkdir -p "$RUNNER_TEMP/rt"
+          tar -xzf "$p/CP187_linux_x64_runtime.tar.gz" -C "$RUNNER_TEMP/rt"
+          dll="$(find "$RUNNER_TEMP/rt" -name NovemberReplay.dll -print -quit)"
+          script="$GITHUB_WORKSPACE/research/research/cp197_incumbent_recovery/cp211_cp187_preflight.py"
+          printf 'donor,entry_utc,symbol,side,known_utc,normal_return,stress_return,provenance\n' > "$RUNNER_TEMP/not-original.csv"
+          set +e
+          python3 "$script" --runtime-dll "$dll" > "$RUNNER_TEMP/missing.json"
+          a=$?
+          python3 "$script" --runtime-dll "$dll" --reference "$RUNNER_TEMP/not-original.csv" > "$RUNNER_TEMP/substituted.json"
+          b=$?
+          set -e
+          test "$a" -eq 2 && test "$b" -eq 2
+          grep -F CP187_REFERENCE_MISSING "$RUNNER_TEMP/missing.json"
+          grep -F CP187_REFERENCE_HASH_MISMATCH "$RUNNER_TEMP/substituted.json"
+          echo "CP211 PASS: exact-reference eligibility fail-closed"
