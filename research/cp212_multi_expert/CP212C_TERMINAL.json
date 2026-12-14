@@ -1,0 +1,646 @@
+{
+  "checkpoint": "CP212C_NATIVE_SHARED_WALLET_CONTRACT",
+  "parent": "1d029f0ce1fc30b96dded950d7ece897ff63bf01",
+  "status": "CSHARP_OFFLINE_CONTRACT_COMPILED_16_FIXTURES_PASS_NO_DONOR_INTEGRATION",
+  "source": {
+    "core": "5de7fe8652394603af1f5832beeeb21be85e7b17",
+    "fixtures": "0a6901e8d2262d81c46d2bccaa5358b2e753d021",
+    "project": "9767b542d710062ffea26366b759d660aa0b1fc5",
+    "workflow": "ab6a8b1d492a1946309af862a087a981e325c64c",
+    "run": 49286565856,
+    "job": 151642680992,
+    "build": "success, 0 errors, 0 warnings",
+    "fixtures_passed": 16,
+    "fixtures_failed": 0
+  },
+  "recovery": {
+    "archive": "RIZAN_REPLAY_SETTLEMENT_2016_2026_20261017.zip",
+    "sha256": "8aede88d0be49ac8f134ad983d00ae67313fca35edd676f903b7d6b6016a3ecb",
+    "expected_archive_hash_match": true,
+    "xau_actual": "3fda8011082e2691b6ebe1a8a4da5fff8e4bf0fc07baf57506b7894d95fc1808",
+    "xau_target": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+    "eur_actual": "3c74ac5ccaeeac64f44693bc6bd4406e9225a9ef61dbb5f80756530f050506ec",
+    "eur_target": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+    "corrected_csv_verified": false,
+    "missing": "Frozen 10512 preparation with UTC correction, original seed binaries and daily market input; CP187 original CSV; CP200 exact profile"
+  },
+  "benchmark": {
+    "scope": "Retrospective best observed donor per start maximizing min(normal,stress); NOT causal, not common-input parity, not a unified replay, not an upper bound on combinations. CP136A only 2012 full five-year continuous-prefix pair, M5 four starts. 2022-26 partial.",
+    "stats": {
+      "paired_profit": 15,
+      "full5_million_both": 3,
+      "full5_pairs": 10,
+      "partial_pairs": 5
+    },
+    "rows": [
+      {
+        "start": 2012,
+        "full5": true,
+        "winner": {
+          "id": "CP136A",
+          "normal": 479055.3974999354,
+          "stress": 264065.8735001413,
+          "mc": null
+        },
+        "available_donors": [
+          "CP136A",
+          "CP205C",
+          "CP187",
+          "M5",
+          "CP200"
+        ],
+        "min_both": 264065.8735001413,
+        "all": [
+          {
+            "id": "CP136A",
+            "normal": 479055.3974999354,
+            "stress": 264065.8735001413,
+            "mc": null
+          },
+          {
+            "id": "CP205C",
+            "normal": 55564.97,
+            "stress": 10136.47,
+            "mc": 64.96
+          },
+          {
+            "id": "CP187",
+            "normal": 8803.72,
+            "stress": 2088.57,
+            "mc": 77.13
+          },
+          {
+            "id": "M5",
+            "normal": 65.71376315787833,
+            "stress": 64.95384210527288,
+            "mc": 69.15591839930427
+          },
+          {
+            "id": "CP200",
+            "normal": 51.85,
+            "stress": 51.79,
+            "mc": 74.13
+          }
+        ]
+      },
+      {
+        "start": 2013,
+        "full5": true,
+        "winner": {
+          "id": "CP205C",
+          "normal": 12639.7,
+          "stress": 5082.11,
+          "mc": 61.35
+        },
+        "available_donors": [
+          "CP205C",
+          "CP187",
+          "CP200"
+        ],
+        "min_both": 5082.11,
+        "all": [
+          {
+            "id": "CP205C",
+            "normal": 12639.7,
+            "stress": 5082.11,
+            "mc": 61.35
+          },
+          {
+            "id": "CP187",
+            "normal": 492.93,
+            "stress": 264.31,
+            "mc": 75.96
+          },
+          {
+            "id": "CP200",
+            "normal": 58.2,
+            "stress": 55.62,
+            "mc": 77.58
+          }
+        ]
+      },
+      {
+        "start": 2014,
+        "full5": true,
+        "winner": {
+          "id": "CP205C",
+          "normal": 4284.29,
+          "stress": 1142.33,
+          "mc": 63.85
+        },
+        "available_donors": [
+          "CP205C",
+          "CP200",
+          "CP187"
+        ],
+        "min_both": 1142.33,
+        "all": [
+          {
+            "id": "CP205C",
+            "normal": 4284.29,
+            "stress": 1142.33,
+            "mc": 63.85
+          },
+          {
+            "id": "CP200",
+            "normal": 64.4,
+            "stress": 63.84,
+            "mc": 70.72
+          },
+          {
+            "id": "CP187",
+            "normal": 77.33,
+            "stress": 59.67,
+            "mc": 77.73
+          }
+        ]
+      },
+      {
+        "start": 2015,
+        "full5": true,
+        "winner": {
+          "id": "CP187",
+          "normal": 2682.36,
+          "stress": 1441.64,
+          "mc": 77.6
+        },
+        "available_donors": [
+          "CP187",
+          "CP205C",
+          "CP200"
+        ],
+        "min_both": 1441.64,
+        "all": [
+          {
+            "id": "CP187",
+            "normal": 2682.36,
+            "stress": 1441.64,
+            "mc": 77.6
+          },
+          {
+            "id": "CP205C",
+            "normal": 6382.31,
+            "stress": 295.59,
+            "mc": 68.88
+          },
+          {
+            "id": "CP200",
+            "normal": 138.72,
+            "stress": 51.48,
+            "mc": 80.89
+          }
+        ]
+      },
+      {
+        "start": 2016,
+        "full5": true,
+        "winner": {
+          "id": "CP187",
+          "normal": 5192.71,
+          "stress": 3316.24,
+          "mc": 83
+        },
+        "available_donors": [
+          "CP187",
+          "CP205C",
+          "CP200"
+        ],
+        "min_both": 3316.24,
+        "all": [
+          {
+            "id": "CP187",
+            "normal": 5192.71,
+            "stress": 3316.24,
+            "mc": 83
+          },
+          {
+            "id": "CP205C",
+            "normal": 10749.7,
+            "stress": 520.12,
+            "mc": 82.83
+          },
+          {
+            "id": "CP200",
+            "normal": 190.71,
+            "stress": 179.93,
+            "mc": 81.26
+          }
+        ]
+      },
+      {
+        "start": 2017,
+        "full5": true,
+        "winner": {
+          "id": "CP187",
+          "normal": 30420.65,
+          "stress": 16116.52,
+          "mc": 86.17
+        },
+        "available_donors": [
+          "CP187",
+          "M5",
+          "CP205C",
+          "CP200"
+        ],
+        "min_both": 16116.52,
+        "all": [
+          {
+            "id": "CP187",
+            "normal": 30420.65,
+            "stress": 16116.52,
+            "mc": 86.17
+          },
+          {
+            "id": "M5",
+            "normal": 208981.3802329607,
+            "stress": 12309.873235012737,
+            "mc": 86.17988783130535
+          },
+          {
+            "id": "CP205C",
+            "normal": 949.52,
+            "stress": 695.02,
+            "mc": 76.51
+          },
+          {
+            "id": "CP200",
+            "normal": 156.3,
+            "stress": 119.05,
+            "mc": 88.73
+          }
+        ]
+      },
+      {
+        "start": 2018,
+        "full5": true,
+        "winner": {
+          "id": "CP187",
+          "normal": 1175890.55,
+          "stress": 57909.09,
+          "mc": 85.21
+        },
+        "available_donors": [
+          "CP187",
+          "CP200",
+          "CP205C"
+        ],
+        "min_both": 57909.09,
+        "all": [
+          {
+            "id": "CP187",
+            "normal": 1175890.55,
+            "stress": 57909.09,
+            "mc": 85.21
+          },
+          {
+            "id": "CP200",
+            "normal": 224.09,
+            "stress": 189.28,
+            "mc": 82.67
+          },
+          {
+            "id": "CP205C",
+            "normal": 13490.44,
+            "stress": 182.44,
+            "mc": 82.47
+          }
+        ]
+      },
+      {
+        "start": 2019,
+        "full5": true,
+        "winner": {
+          "id": "M5",
+          "normal": 12736343.10508691,
+          "stress": 1755028.181483525,
+          "mc": 83.1732677981018
+        },
+        "available_donors": [
+          "M5",
+          "CP187",
+          "CP205C",
+          "CP200"
+        ],
+        "min_both": 1755028.181483525,
+        "all": [
+          {
+            "id": "M5",
+            "normal": 12736343.10508691,
+            "stress": 1755028.181483525,
+            "mc": 83.1732677981018
+          },
+          {
+            "id": "CP187",
+            "normal": 2292238.15,
+            "stress": 1735314.38,
+            "mc": 84.92
+          },
+          {
+            "id": "CP205C",
+            "normal": 3580638.38,
+            "stress": 1238016.37,
+            "mc": 84.34
+          },
+          {
+            "id": "CP200",
+            "normal": 399.17,
+            "stress": 206.16,
+            "mc": 84.36
+          }
+        ]
+      },
+      {
+        "start": 2020,
+        "full5": true,
+        "winner": {
+          "id": "CP187",
+          "normal": 22091452.38,
+          "stress": 2263296.82,
+          "mc": 83.91
+        },
+        "available_donors": [
+          "CP187",
+          "CP205C",
+          "CP200"
+        ],
+        "min_both": 2263296.82,
+        "all": [
+          {
+            "id": "CP187",
+            "normal": 22091452.38,
+            "stress": 2263296.82,
+            "mc": 83.91
+          },
+          {
+            "id": "CP205C",
+            "normal": 6079370.62,
+            "stress": 658520.7,
+            "mc": 81.6
+          },
+          {
+            "id": "CP200",
+            "normal": 6742.74,
+            "stress": 118.38,
+            "mc": 78.87
+          }
+        ]
+      },
+      {
+        "start": 2021,
+        "full5": true,
+        "winner": {
+          "id": "M5",
+          "normal": 3865539.289347307,
+          "stress": 1187007.1143979132,
+          "mc": 83.99230196579835
+        },
+        "available_donors": [
+          "M5",
+          "CP187",
+          "CP200",
+          "CP205C"
+        ],
+        "min_both": 1187007.1143979132,
+        "all": [
+          {
+            "id": "M5",
+            "normal": 3865539.289347307,
+            "stress": 1187007.1143979132,
+            "mc": 83.99230196579835
+          },
+          {
+            "id": "CP187",
+            "normal": 3890217.43,
+            "stress": 498564.12,
+            "mc": 85.37
+          },
+          {
+            "id": "CP200",
+            "normal": 295007.16,
+            "stress": 43842.2,
+            "mc": 84.68
+          },
+          {
+            "id": "CP205C",
+            "normal": 1469377.56,
+            "stress": 37530.39,
+            "mc": 85.55
+          }
+        ]
+      },
+      {
+        "start": 2022,
+        "full5": false,
+        "winner": {
+          "id": "CP187",
+          "normal": 16820004.26,
+          "stress": 1287471,
+          "mc": 86.87
+        },
+        "available_donors": [
+          "CP187",
+          "CP205C",
+          "CP200"
+        ],
+        "min_both": 1287471,
+        "all": [
+          {
+            "id": "CP187",
+            "normal": 16820004.26,
+            "stress": 1287471,
+            "mc": 86.87
+          },
+          {
+            "id": "CP205C",
+            "normal": 1041815.43,
+            "stress": 481924.95,
+            "mc": 83.28
+          },
+          {
+            "id": "CP200",
+            "normal": 906506.97,
+            "stress": 341198.25,
+            "mc": 83.75
+          }
+        ]
+      },
+      {
+        "start": 2023,
+        "full5": false,
+        "winner": {
+          "id": "CP205C",
+          "normal": 1669870.59,
+          "stress": 89276.38,
+          "mc": 84.54
+        },
+        "available_donors": [
+          "CP205C",
+          "CP200",
+          "CP187"
+        ],
+        "min_both": 89276.38,
+        "all": [
+          {
+            "id": "CP205C",
+            "normal": 1669870.59,
+            "stress": 89276.38,
+            "mc": 84.54
+          },
+          {
+            "id": "CP200",
+            "normal": 103403.97,
+            "stress": 61267,
+            "mc": 82.77
+          },
+          {
+            "id": "CP187",
+            "normal": 16984.88,
+            "stress": 386.39,
+            "mc": 87.33
+          }
+        ]
+      },
+      {
+        "start": 2024,
+        "full5": false,
+        "winner": {
+          "id": "CP200",
+          "normal": 32926.59,
+          "stress": 15981.24,
+          "mc": 83.35
+        },
+        "available_donors": [
+          "CP200",
+          "CP205C",
+          "CP187"
+        ],
+        "min_both": 15981.24,
+        "all": [
+          {
+            "id": "CP200",
+            "normal": 32926.59,
+            "stress": 15981.24,
+            "mc": 83.35
+          },
+          {
+            "id": "CP205C",
+            "normal": 26402.41,
+            "stress": 10030.08,
+            "mc": 81.99
+          },
+          {
+            "id": "CP187",
+            "normal": 124.29,
+            "stress": 117.07,
+            "mc": 82.47
+          }
+        ]
+      },
+      {
+        "start": 2025,
+        "full5": false,
+        "winner": {
+          "id": "CP200",
+          "normal": 119.1,
+          "stress": 119.54,
+          "mc": 72.21
+        },
+        "available_donors": [
+          "CP200",
+          "CP205C",
+          "CP187"
+        ],
+        "min_both": 119.1,
+        "all": [
+          {
+            "id": "CP200",
+            "normal": 119.1,
+            "stress": 119.54,
+            "mc": 72.21
+          },
+          {
+            "id": "CP205C",
+            "normal": 96.28,
+            "stress": 94.12,
+            "mc": 71.63
+          },
+          {
+            "id": "CP187",
+            "normal": 51.35,
+            "stress": 51.05,
+            "mc": 72.27
+          }
+        ]
+      },
+      {
+        "start": 2026,
+        "full5": false,
+        "winner": {
+          "id": "CP205C",
+          "normal": 256.85,
+          "stress": 253.71,
+          "mc": 65.3
+        },
+        "available_donors": [
+          "CP205C",
+          "CP200",
+          "CP187"
+        ],
+        "min_both": 253.71,
+        "all": [
+          {
+            "id": "CP205C",
+            "normal": 256.85,
+            "stress": 253.71,
+            "mc": 65.3
+          },
+          {
+            "id": "CP200",
+            "normal": 248.38,
+            "stress": 251.96,
+            "mc": 65.86
+          },
+          {
+            "id": "CP187",
+            "normal": 66.55,
+            "stress": 65.29,
+            "mc": 65.44
+          }
+        ]
+      }
+    ]
+  },
+  "qualification": {
+    "initial": 100,
+    "leverage": 200,
+    "continuous_target": 10000000000,
+    "rolling_target": 1000000,
+    "rolling_full_starts": [
+      2012,
+      2021
+    ],
+    "rolling_partial_starts": [
+      2022,
+      2026
+    ],
+    "cutoff": "2026-10-09T20:59:00Z",
+    "required_rolling_arms": 30,
+    "required_continuous_arms": 2,
+    "new_financial_arms": 0,
+    "dd_lt": 60,
+    "mc_both_lt": 60,
+    "margin_lte": 50,
+    "avg_baskets_month_gte": 15,
+    "no_resets": true,
+    "no_calendar_routing": true,
+    "one_wallet": true,
+    "no_live_changes": true
+  },
+  "limitations": [
+    "SharedWallet.cs is offline C# contract only, no native adapters, no cTrader API calls, no .algo build.",
+    "Caller supplied verified flags, risk snapshot, close receipts and stress budget are trusted inputs; persistent disk state/restart reconciliation, full correlation risk, actual broker risk, partial fill and pending order handling not certified.",
+    "No actual CP212C financial replay or controller-in-loop MC. Do not promote.",
+    "Existing donor receipts differ in feeds, profile and warmup; use only diagnostic benchmark. No guaranteed profit."
+  ],
+  "next": "Recover exact donor inputs; add native intent adapters and process ownership/lifecycle state; single-donor forced parity; then run unified 30 rolling + two continuous arms, same binary and config except start/end/cost."
+}
