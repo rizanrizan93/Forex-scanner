@@ -1,0 +1,193 @@
+{
+  "checkpoint": "CP211C_NATIVE_FINANCIAL_DIAGNOSTIC_AND_MARGIN_BUFFER",
+  "parent": "377ed1adb15af29a5009e09406a8736d39024a35",
+  "status": "8_COMPLETE_NATIVE_FINANCIAL_DIAGNOSTIC_ARMS_NO_PROMOTION",
+  "initial": 100,
+  "leverage": 200,
+  "protected_incumbent": "62fda384f7e0e8abbbe1483b2a39596fed62bccd",
+  "protected_growth_challenger": "d694a4418362cec2988299e2b96984d43c1e1c20",
+  "runtime": {
+    "artifact": 16600918784,
+    "dll_sha256": "c1b3aaf7667514974ac47b9aa1609f33d09b077c6e7c3be520c974e4935aaa98",
+    "changes": "none"
+  },
+  "data": {
+    "archive": "RIZAN_FROZEN_TICK_AUDIT.zip",
+    "archive_sha256": "241e1288889e57596202658b45dcb9e2711f77710645ca0c5d3eef52729d247c",
+    "XAU2019": "6ad4bc5e09939371834dab0433901ede2670eebabe659baa7bf8021ea45c319b",
+    "EUR2019": "e39cff653427c337b652dfd53c186d0a1a8858b4b35d8a4c7aa7daf5646ca2f7",
+    "BTC2019": "fb759de11772c1cf1d321f7863b660c0285367d7e3c5dfa3d36008e78dcc2915",
+    "XAU2019_2023": "9c335e9fcbb656c1226f848892326bb01d543e5ec056da33bb6b3c0ef439b15e",
+    "EUR2019_2023": "b26281b2760452c151ff8c3d754e7ee6034e9aec82d196775567b24864a61750",
+    "BTC2019_2023": "60b3ecf759f5d3a5ae97607aacb15e73792e8d786f9613af173f6288b4a4c4a3",
+    "xau_eur_exact_CP174B": false,
+    "btc_exact_CP174B": true
+  },
+  "profile": {
+    "Id": "DIAG_M5",
+    "Mode": "off",
+    "Year": 2019,
+    "EndYear": 2019,
+    "Seed": null,
+    "EarlyMask": 5,
+    "EarlyThreshold": 1000,
+    "remaining": "native defaults; not original full profile parity",
+    "M7": "EarlyMask 7",
+    "margin_buffers": [
+      0.45,
+      0.4
+    ],
+    "path": "A",
+    "cost": [
+      1,
+      2
+    ]
+  },
+  "columns": [
+    "arm",
+    "ending",
+    "floating_dd_pct",
+    "max_margin_pct",
+    "baskets",
+    "diagnostic_mc_worst_p95",
+    "eur_pnl",
+    "btc_pnl",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      "M5_B1",
+      1590.6874026194794,
+      48.919917083256884,
+      51.192665854393184,
+      51,
+      62.27454540775061,
+      455.00618421034676,
+      1035.6812184091364,
+      "9cb8a0bb661b69c229c503f80be70924681db2b9cc99eae5bd1c5dcf80af495c"
+    ],
+    [
+      "M5_B2",
+      1440.0401143105,
+      48.788111782113766,
+      51.401076156996126,
+      51,
+      62.003335429705466,
+      426.02800000007,
+      914.0121143104126,
+      "247e28bddb15d599ced8a778da5bfd49ac73015baa2ec1e07adee539ce3845fb"
+    ],
+    [
+      "M5_F40_B1",
+      1485.2279950516327,
+      48.573523709978495,
+      41.3152659496844,
+      51,
+      61.50090081393909,
+      402.3236315787907,
+      982.9043634728405,
+      "5dbd730014a20bdb7080564f11763c257e66c64ca7209b8fffa28e326d638a6a"
+    ],
+    [
+      "M5_F40_B2",
+      1260.4262733054095,
+      48.415214222869565,
+      41.025532273681776,
+      50,
+      61.80602978627781,
+      347.2071842105847,
+      813.2190890948137,
+      "59db89b41e4cd699026ba9199adccecc34a1fb316409aacc65d7bd7283732c21"
+    ],
+    [
+      "M5_F45_B1",
+      1600.8631489118522,
+      49.03761576424424,
+      47.17792946938609,
+      51,
+      62.05941287598255,
+      484.06518421035764,
+      1016.7979647014998,
+      "2552fdc17f90dd1db6d4b0e0460b590c8c53f4c1834fb21ccff87ab4976fb0cf"
+    ],
+    [
+      "M5_F45_B2",
+      1364.697652499268,
+      48.74354993518383,
+      47.11642819846835,
+      51,
+      61.75669995729034,
+      400.744894736909,
+      863.9527577623447,
+      "6a5a1762a61e231311a0dd3388feeaa3dc1a379744fc55e8fc398cab64a71460"
+    ],
+    [
+      "M7_B1",
+      1590.6874026194794,
+      48.919917083256884,
+      51.192665854393184,
+      51,
+      62.27454540775061,
+      455.00618421034676,
+      1035.6812184091364,
+      "f9d66797071caa7b7ae13c2d95bae4b0f3cbce6ddbe1bff7fe6a4029841c1b39"
+    ],
+    [
+      "M7_B2",
+      1440.0401143105,
+      48.788111782113766,
+      51.401076156996126,
+      51,
+      62.003335429705466,
+      426.02800000007,
+      914.0121143104126,
+      "c087acb6cd20f07e495d2bd612c152046ea41bb1d7f40306bb7649de3179ab8e"
+    ]
+  ],
+  "integrity": {
+    "completed_native_arms": 8,
+    "exit_zero": 8,
+    "extra_capital": 0,
+    "errors": 0,
+    "forced": 0,
+    "open": 0,
+    "max_absolute_ledger_residual_lt": 1e-9,
+    "M5_M7_both_cost_ledger_cash_order_equity_exact": true
+  },
+  "xau_base_signal_flags": {
+    "count": 203,
+    "matched": 203,
+    "allowed": 0,
+    "xau_fills": 0
+  },
+  "mc_method": "4000 circular block resamples per width 12/24/48/96, sample-equity log increments, RNG seed 21103+width, prepend initial equity 100; diagnostic, original RNG/implementation parity not established, not controller-in-loop",
+  "five_year_attempt": {
+    "status": "OUTER_TIMEOUT_NO_TERMINAL_RECEIPT",
+    "F45_progress_log_date": "2021-01-04",
+    "normal_progress_balance": 22810.4715710192,
+    "stress_progress_balance": 15176.977601301445,
+    "accepted_financial_results": 0
+  },
+  "reference": {
+    "reconstructed_carried": 1823,
+    "new_rows": 0,
+    "missing_count_difference": 922,
+    "exact": false
+  },
+  "evidence": {
+    "name": "RIZAN_CP211C_NATIVE_DIAGNOSTIC_EVIDENCE.zip",
+    "bytes": 2992808,
+    "sha256": "188e078ab754466eedc267d31d65254cec9db7c540f4a2257e863d6239ca97fd",
+    "entries": 90,
+    "audit_sha256": "eb8e03cf7e3d115d8b3564e6697414d5abfc51c760c9a90110d623fbc910cbf4",
+    "storage": "session file; GitHub terminal only"
+  },
+  "limitations": [
+    "Noncanonical XAU/EUR and missing original macro/permission inputs, no exact donor replay",
+    "No additional CP187 reference rows",
+    "No native independent persistent context integration or controller-in-loop MC",
+    "No full rolling or continuous replay; 5Y attempt incomplete",
+    "No LIVE changes"
+  ],
+  "decision": "Retain F45 as diagnostic challenger only, not promote. XAU permission recovery precedes full growth comparisons. F40 sacrifices more growth without materially resolving MC. Preserve original donors; next exact input/profile recovery and donor-specific tail attribution."
+}
