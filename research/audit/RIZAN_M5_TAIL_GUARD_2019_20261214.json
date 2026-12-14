@@ -1,0 +1,366 @@
+{
+  "checkpoint": "M5_NATIVE_TAIL_GUARD_DIAGNOSTIC_2019",
+  "parent": "578866751d6899be78df176e1ca6a0727046f5f2",
+  "scope": "Fresh 2019 start, $100, 1:200, one wallet, isolated caches, path B, exact CP173A inputs, legacy geometry diagnostic not original M5. Margin entry buffer 0.40 in all arms.",
+  "artifact": 16600918784,
+  "archive_sha256": "1e357db88e488a7ca8044bdae21252bcf54e61195daf9a5e2220a5c8cffcb5a3",
+  "runtime_dll_sha256": "c1b3aaf7667514974ac47b9aa1609f33d09b077c6e7c3be520c974e4935aaa98",
+  "input_sha256": {
+    "BTCUSD_M1.csv": "fb759de11772c1cf1d321f7863b660c0285367d7e3c5dfa3d36008e78dcc2915",
+    "eur_2012_2026.csv": "720bc73cb83a6113e01ab0755384be3856ce9241249b7f23e1dd3e37b792fe1b",
+    "xau_2012_2026.csv": "62c823d8e6d260b8f977f6a35264bff6db053ac738b4c0f54da075ea97728dd1"
+  },
+  "profile": [
+    {
+      "Id": "diag_legacy_growth_m5",
+      "Mode": "off",
+      "Year": 2019,
+      "EndYear": 2019,
+      "Seed": null,
+      "GrowthRisk": 20.75,
+      "EarlyMask": 5,
+      "EarlyThreshold": 1000,
+      "XauRisk": 1.65,
+      "EurRisk": 0.8,
+      "BtcBatchOrders": 128,
+      "BtcBatchSeconds": 600,
+      "BtcBatchRisk": 0.025,
+      "BtcBuyTarget": 18,
+      "BtcBuyHours": 72,
+      "EarlyRiskMask": 0,
+      "Addon": null
+    }
+  ],
+  "reproduction": "Use parent replay recipe with RESEARCH_ENTRY_MARGIN=0.40 in all arms. Set RESEARCH_ADMISSION_DD_GUARD=1 only in tail arms; omit for controls. Both costs in separate fresh processes.",
+  "comparison": {
+    "control_B1": {
+      "cost": 1,
+      "balance": 3193.5319693369233,
+      "float_dd": 53.13742604090822,
+      "margin": 41.70996001746,
+      "baskets": 109,
+      "mc_p95": 65.14645102491917,
+      "mc_by_width": {
+        "12": {
+          "paths": 4000,
+          "p95": 58.057927291935194,
+          "p99": 68.3035908432875,
+          "breach60": 148
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 61.944708490165326,
+          "p99": 71.09918222855136,
+          "breach60": 248
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 61.345548724388166,
+          "p99": 72.44407650212682,
+          "breach60": 240
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 65.14645102491917,
+          "p99": 73.9405150978622,
+          "breach60": 353
+        }
+      },
+      "admission": {
+        "DDGuard": false,
+        "Peak": 4958.026338485551,
+        "Halted": false,
+        "HaltBlocks": 0,
+        "ReducedChecks": 0
+      },
+      "peak_to_trough": {
+        "MaxDDPeakAt": "2019-06-26T18:46:40Z",
+        "MaxDDTroughAt": "2019-08-14T14:14:40Z",
+        "MaxDDRecoveredAt": "2019-10-03T14:04:20Z"
+      },
+      "peak_to_trough_realized": {
+        "XAUUSD": {
+          "child_closes": 23,
+          "net_realized": -122.84299999998328
+        },
+        "EURUSD": {
+          "child_closes": 15,
+          "net_realized": -60.49865789474533
+        },
+        "BTCUSD": {
+          "child_closes": 6,
+          "net_realized": -434.20878827661863
+        }
+      },
+      "last_entry": "2019-12-31T16:45:16Z",
+      "clean_tapes": {
+        "xau": "00a40c54884acbee676487f5040b842302cdf98ba3932c3866d92b7716aaadcf",
+        "eur": "49354d05cc96ff21af8b59012f9536fd74e475584487201178174e272a3c83be"
+      },
+      "receipt_sha256": "c333ccab1839dea3d30dc8abf0d003e0b90e5478710cc7c2088a3fc1216c027b"
+    },
+    "tail_B1": {
+      "cost": 1,
+      "balance": 1471.9885843715233,
+      "float_dd": 50.28054734935827,
+      "margin": 41.70996001746,
+      "baskets": 44,
+      "mc_p95": 65.36313856870146,
+      "mc_by_width": {
+        "12": {
+          "paths": 4000,
+          "p95": 57.32183709634307,
+          "p99": 66.33017327698639,
+          "breach60": 136
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 62.16100854424326,
+          "p99": 72.83700247728,
+          "breach60": 254
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 63.097930925068454,
+          "p99": 72.85420400054704,
+          "breach60": 289
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 65.36313856870146,
+          "p99": 74.38312521255673,
+          "breach60": 392
+        }
+      },
+      "admission": {
+        "DDGuard": true,
+        "Peak": 2950.759725132627,
+        "Halted": true,
+        "HaltBlocks": 96,
+        "ReducedChecks": 82
+      },
+      "peak_to_trough": {
+        "MaxDDPeakAt": "2019-06-26T18:46:40Z",
+        "MaxDDTroughAt": "2019-07-24T15:02:40Z",
+        "MaxDDRecoveredAt": null
+      },
+      "peak_to_trough_realized": {
+        "XAUUSD": {
+          "child_closes": 6,
+          "net_realized": -47.73789999999456
+        },
+        "EURUSD": {
+          "child_closes": 5,
+          "net_realized": -13.788157894738255
+        },
+        "BTCUSD": {
+          "child_closes": 3,
+          "net_realized": -481.4927624504653
+        }
+      },
+      "last_entry": "2019-07-24T15:00:10Z",
+      "clean_tapes": {
+        "xau": "00a40c54884acbee676487f5040b842302cdf98ba3932c3866d92b7716aaadcf",
+        "eur": "49354d05cc96ff21af8b59012f9536fd74e475584487201178174e272a3c83be"
+      },
+      "receipt_sha256": "941534e93242e82dd30fcab52d14a1c5ef36c4aeb1f8d70747fe2bbf776a6589"
+    },
+    "control_B2": {
+      "cost": 2,
+      "balance": 1190.4678213203188,
+      "float_dd": 53.959954355125184,
+      "margin": 42.44193804172648,
+      "baskets": 107,
+      "mc_p95": 66.97500407038429,
+      "mc_by_width": {
+        "12": {
+          "paths": 4000,
+          "p95": 61.70210000626595,
+          "p99": 71.78196200971098,
+          "breach60": 261
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 64.932471521366,
+          "p99": 74.6684521368156,
+          "breach60": 371
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 64.88958781973896,
+          "p99": 75.06203034945473,
+          "breach60": 414
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 66.97500407038429,
+          "p99": 73.59420173937899,
+          "breach60": 521
+        }
+      },
+      "admission": {
+        "DDGuard": false,
+        "Peak": 2585.7225044972165,
+        "Halted": false,
+        "HaltBlocks": 0,
+        "ReducedChecks": 0
+      },
+      "peak_to_trough": {
+        "MaxDDPeakAt": "2019-06-26T18:46:40Z",
+        "MaxDDTroughAt": "2019-12-31T18:28:17Z",
+        "MaxDDRecoveredAt": null
+      },
+      "peak_to_trough_realized": {
+        "XAUUSD": {
+          "child_closes": 108,
+          "net_realized": -264.0369499998752
+        },
+        "EURUSD": {
+          "child_closes": 74,
+          "net_realized": -34.50426315786552
+        },
+        "BTCUSD": {
+          "child_closes": 9,
+          "net_realized": -287.4351512175917
+        }
+      },
+      "last_entry": "2019-12-31T16:45:10Z",
+      "clean_tapes": {
+        "xau": "00a40c54884acbee676487f5040b842302cdf98ba3932c3866d92b7716aaadcf",
+        "eur": "49354d05cc96ff21af8b59012f9536fd74e475584487201178174e272a3c83be"
+      },
+      "receipt_sha256": "163632dfc85fc29d4bf4a4b66099de64fbfa537ce2a574908267a57b454e47ee"
+    },
+    "tail_B2": {
+      "cost": 2,
+      "balance": 1291.5154886977082,
+      "float_dd": 50.05204593874863,
+      "margin": 42.44193804172648,
+      "baskets": 43,
+      "mc_p95": 66.60623552696663,
+      "mc_by_width": {
+        "12": {
+          "paths": 4000,
+          "p95": 58.454756123089126,
+          "p99": 68.68455570389852,
+          "breach60": 162
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 63.07417392973762,
+          "p99": 73.11657032043396,
+          "breach60": 294
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 64.34777104357998,
+          "p99": 72.73211117701524,
+          "breach60": 356
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 66.60623552696663,
+          "p99": 74.9018046405697,
+          "breach60": 453
+        }
+      },
+      "admission": {
+        "DDGuard": true,
+        "Peak": 2585.7225044972165,
+        "Halted": true,
+        "HaltBlocks": 97,
+        "ReducedChecks": 84
+      },
+      "peak_to_trough": {
+        "MaxDDPeakAt": "2019-06-26T18:46:40Z",
+        "MaxDDTroughAt": "2019-07-23T07:07:20Z",
+        "MaxDDRecoveredAt": null
+      },
+      "peak_to_trough_realized": {
+        "XAUUSD": {
+          "child_closes": 5,
+          "net_realized": -43.324899999993136
+        },
+        "EURUSD": {
+          "child_closes": 5,
+          "net_realized": -13.295315789472198
+        },
+        "BTCUSD": {
+          "child_closes": 3,
+          "net_realized": -428.3084812084538
+        }
+      },
+      "last_entry": "2019-07-23T07:00:02Z",
+      "clean_tapes": {
+        "xau": "00a40c54884acbee676487f5040b842302cdf98ba3932c3866d92b7716aaadcf",
+        "eur": "49354d05cc96ff21af8b59012f9536fd74e475584487201178174e272a3c83be"
+      },
+      "receipt_sha256": "e0607ca11221fa9a7e8ddd6c11f2f3cf9b9b5ebd8c7517e1136ecde35bef23d6"
+    }
+  },
+  "monte_carlo_method": "Non-circular sampled equity block bootstrap: 4,000 paths per width 12/24/48/96, worst P95. Not directly identical to benchmark circular MC and not controller-in-loop.",
+  "common_window_baseline_realized": {
+    "1": {
+      "2019-06-26T18:46:40Z/2019-08-14T14:14:40Z": {
+        "XAUUSD": {
+          "count": 23,
+          "net_realized": -122.84299999998328
+        },
+        "EURUSD": {
+          "count": 15,
+          "net_realized": -60.49865789474533
+        },
+        "BTCUSD": {
+          "count": 6,
+          "net_realized": -434.20878827661863
+        }
+      },
+      "2019-08-14T14:14:40Z/2019-12-31T18:28:17Z": {
+        "XAUUSD": {
+          "count": 101,
+          "net_realized": 1334.6403500002386
+        },
+        "EURUSD": {
+          "count": 74,
+          "net_realized": 95.63718421028831
+        },
+        "BTCUSD": {
+          "count": 3,
+          "net_realized": 358.1504765810331
+        }
+      }
+    },
+    "2": {
+      "2019-06-26T18:46:40Z/2019-08-14T14:14:40Z": {
+        "XAUUSD": {
+          "count": 21,
+          "net_realized": -113.39799999997969
+        },
+        "EURUSD": {
+          "count": 15,
+          "net_realized": -50.7388157894674
+        },
+        "BTCUSD": {
+          "count": 6,
+          "net_realized": -395.84460104068614
+        }
+      },
+      "2019-08-14T14:14:40Z/2019-12-31T18:28:17Z": {
+        "XAUUSD": {
+          "count": 87,
+          "net_realized": -150.63894999989554
+        },
+        "EURUSD": {
+          "count": 59,
+          "net_realized": 16.234552631601883
+        },
+        "BTCUSD": {
+          "count": 3,
+          "net_realized": 108.40944982309448
+        }
+      }
+    }
+  },
+  "interpretation": "Controls reproduce prior financial metrics. The guard permanently stops admitting orders after its peak-equity trigger; it changes native risk admission, not the underlying signal tapes. It lowers historical floating DD but does not pass MC, reduces activity and sacrifices normal-cost growth. Reject blanket stop as a growth allocation rule. The dated windows are descriptive post-run, not rules or causal attribution of floating/MC drawdown; test a reversible risk policy on genuinely distinct starts.",
+  "no_live_changes": true
+}
