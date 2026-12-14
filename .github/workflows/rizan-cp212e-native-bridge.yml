@@ -1,0 +1,48 @@
+name: CP212E native admission bridge
+on:
+  push:
+    branches: ['research/cp212-multi-expert-20261214']
+    paths: ['.github/workflows/rizan-cp212e-native-bridge.yml','research/cp212_multi_expert/native_bridge/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp198c-fresh-tape-source
+          run-id: 49086686718
+          github-token: ${{ github.token }}
+          path: native-base
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Verify and compile native replay with opt-in bridge
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cp212e"
+          (cd native-base && sha256sum -c SHA256SUMS) | tee "$RUNNER_TEMP/cp212e/source-check.log"
+          python research/cp212_multi_expert/native_bridge/apply_cp212e.py native-base
+          dotnet publish native-base/native_replay/NovemberReplay.csproj -c Release -r linux-x64 --self-contained true -o "$RUNNER_TEMP/cp212e/runtime" | tee "$RUNNER_TEMP/cp212e/build.log"
+          p="$RUNNER_TEMP/cp212e/runtime/NovemberReplay"
+          "$p" --cp212e-selftest | tee "$RUNNER_TEMP/cp212e/fixtures.log"
+          grep -Fx 'CP212E PASS 11/11' "$RUNNER_TEMP/cp212e/fixtures.log"
+          "$p" --v3-selftest | tee "$RUNNER_TEMP/cp212e/v3.log"
+          "$p" --adaptive-growth-selftest | tee "$RUNNER_TEMP/cp212e/adaptive.log"
+          "$p" --cp187-selftest | tee "$RUNNER_TEMP/cp212e/reference.log"
+          "$p" --cp198-selftest | tee "$RUNNER_TEMP/cp212e/hybrid.log"
+          (cd "$RUNNER_TEMP/cp212e/runtime" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cp212e-native-bridge
+          path: ${{ runner.temp }}/cp212e
+          if-no-files-found: error
+          retention-days: 30
