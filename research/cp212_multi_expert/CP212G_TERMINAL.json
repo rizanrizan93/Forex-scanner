@@ -1,0 +1,78 @@
+{
+  "checkpoint": "CP212G_NATIVE_PROVENANCE_RECOVERY_AND_TRACE_STAGE",
+  "parent": "8b81df7d66a954a327f61469769dec6261f68c59",
+  "status": "RECOVERED_PINNED_RUNTIME_AND_SOURCE_TRACE_PATCH_STAGED_NO_FINANCIAL_REPLAY",
+  "protected_financial_terminal": "CP212E_TERMINAL.json",
+  "trace_patch": {
+    "path": "research/cp212_multi_expert/native_bridge/apply_cp212g_trace.py",
+    "commit": "fb041cba20f535de2cb18ad6c9bee78362eca4d4",
+    "blob": "68b18b588278c94b8b40a2672315758cb32e2266",
+    "enabled_by_default": false,
+    "build": "NOT_RUN",
+    "scope": "optional research-only attempt sidecar, not qualified paired evidence"
+  },
+  "recovered": [
+    {
+      "artifact": 16813898659,
+      "run": 49404324826,
+      "archive_sha256": "7f57eb4d6d4b639795f0a7f04e2cd19bd23441077986336071b89c7997514ac2",
+      "dll_sha256": "6f4ebd737ad902be87352acd6a71cd96bd08cda0ab9ded515101e59a76c45309",
+      "manifest_verified": 187,
+      "local_selftest": "CP212E PASS 11/11"
+    },
+    {
+      "artifact": 16663849578,
+      "archive_sha256": "0819e3545282742a55c3668496f7fb50c2fdea417110dddabffead150381800f",
+      "manifest_verified": 47,
+      "role": "original CP198C source"
+    },
+    {
+      "artifact": 16752439849,
+      "run": 49291697345,
+      "archive_sha256": "dfa0aa6bf0b4d655fb912649855bc170f95a9767ece811ed2786bc572d3bdc97",
+      "manifest_verified": 11,
+      "role": "CP136A input recovery recipe; not market data"
+    }
+  ],
+  "source_audit": [
+    "Replay.cs Trade.Origin defaults to GUARD47; Record(Leg) omits origin argument for XAU and EUR; CP212E selector instead uses exact XAU Signal.Origin and EUR ASIA/CORE. Do not map GUARD47 to either without source identity.",
+    "BTC native RecordBtc emits ReferenceBalance=0 in both branches, preventing direct comparable-wallet evidence. XAU/EUR EntryBalance stores cash balance, not min(balance,equity) used by selector.",
+    "Record() captures settled basket only; CP212G trace captures attempted native entry signal/tape/decision time, side, origin, balance/equity/min wallet, selected flag, growth and idle state. Attempts are not fills; require exact receipt/order ledger reconciliation, strict maturity, paired costs, hashes, and no forced-close evidence before admission.",
+    "Base Replay.cs four relevant insertion anchors each occur once; existing CP212E patch changes first and last anchors as expected from source inspection. New trace patch has not been applied or compiled in this session."
+  ],
+  "missing": {
+    "bundle": {
+      "file": "RIZAN_CP212F_RESUME_BUNDLE.zip",
+      "bytes": 45692254,
+      "sha256": "4cc8c123c7eebfd4c9f9119c78d078d1d2e3910cd4aec02b378ef4239493d5df",
+      "status": "not mounted; not found in Library/Drive searches"
+    },
+    "parity": {
+      "file": "RIZAN_CP212E_PARITY_EVIDENCE.zip",
+      "sha256": "3137fbc9e4b0032509c16e1a6b8d6c581341571f088d4b05d945c36ad5e0e354"
+    },
+    "inputs_2012": {
+      "xau": "2143275e1e3ad330dffe7f9a40fd2f939f22b21e64bb849836fdfcf6f2e1937f",
+      "eur": "8ac77d62984e79d30ae71d59fb35a8f345a495cc4d90ed519cf49ff045dcbb94",
+      "btc": "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567",
+      "profile": "2a0c1c5fb23b270dbb19199880e8434ab6e27b43e40b4cf81bbcba4fa5a86788",
+      "empty_reference": "13d76c133a72046896bc3b05583ce9a93b8e8187c159a01aa08f67703a5a7f85"
+    },
+    "full_period": "canonical full-period data and original CP187 reference (922 rows missing by prior count) not recovered",
+    "compiler": "no dotnet SDK/csc in local runtime; existing runtime self-contained"
+  },
+  "financial": {
+    "new_arms": 0,
+    "old_arms_reused": 6,
+    "challenger_promoted": false,
+    "new_mc": false,
+    "algo": false
+  },
+  "next": [
+    "Materialize private bundle, run its preflight; keep existing receipts unchanged. Recover only missing original full-period inputs/reference.",
+    "Apply CP212E patch to verified CP198C source, then CP212G trace patch, compile with REPLAY only because source changed. Verify trace-on/off native receipt parity on new experiment; no promotion until actual paired positive challenger test.",
+    "Generate independent persistent shadow contract observations for low-wallet cohorts, do not use M5 diagnostics as canonical evidence or multiply observations. Reconcile sidecar with settled order ledger; strict known<decision, distinct native signals, no future data.",
+    "Run positive challenger vs protected baseline paired costs, then integrate donor contracts and full rolling/continuous validation, controller-in-loop MC. Retain all START_HERE fixed targets."
+  ],
+  "live_changes": false
+}
