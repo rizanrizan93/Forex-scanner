@@ -1,0 +1,61 @@
+{
+  "checkpoint": "DONOR_RUNTIME_AND_CP174B_INPUT_PREFLIGHT_20261214",
+  "references": {
+    "cp211b": "377ed1adb15af29a5009e09406a8736d39024a35",
+    "cp174b": "1cd9de0eb528d95138d47ac59a9b25290dfa94b8"
+  },
+  "runtime_verification": {
+    "16600918784": {
+      "workflow_zip_sha256": "1e357db88e488a7ca8044bdae21252bcf54e61195daf9a5e2220a5c8cffcb5a3",
+      "dll_sha256": "c1b3aaf7667514974ac47b9aa1609f33d09b077c6e7c3be520c974e4935aaa98",
+      "manifest_members_verified": 188,
+      "bytes": 33771114
+    },
+    "16608178301": {
+      "workflow_zip_sha256": "15a871a5c8b71cc6c92c4eb9c732f1512b4715a49b812be6e0c231151d8ca8a9",
+      "dll_sha256": "da733f61f4676dfc38ed88ea15f9baa540da50900bb190a5c1563e4baa3f1c6d",
+      "manifest_members_verified": 188,
+      "bytes": 33771208
+    }
+  },
+  "input_verification": {
+    "xau": {
+      "rows": 2077403,
+      "sha256": "347c7dc6e530431198f5eaa3d129be4485a583b3a968f90ced7d3518d31e2d8b"
+    },
+    "eur": {
+      "rows": 2182177,
+      "sha256": "361074b80a02ef7886aa883fc4bb8d6dab88f46652d6c6dcf96789d8c486dcff"
+    },
+    "btc": {
+      "rows": 2629440,
+      "sha256": "60b3ecf759f5d3a5ae97607aacb15e73792e8d786f9613af173f6288b4a4c4a3"
+    },
+    "old_eur_bytes": 110489849,
+    "repaired_eur_bytes": 125580425,
+    "old_eur_prefix_byte_exact": true,
+    "all_timestamp_monotonic_unique": true
+  },
+  "all_three_cp174b_input_hashes_matched": true,
+  "native_btc_export_comparison": {
+    "16600918784": {
+      "exit": 0,
+      "btc_signals": 148,
+      "btc_signal_sha256": "ba5dd95557e0c5f55960d45bbbaafa2da0c4a8ebec816eeefca52416ecc33443",
+      "pre_2019_12_31_20Z_signals": 28
+    },
+    "16608178301": {
+      "exit": 0,
+      "btc_signals": 148,
+      "btc_signal_sha256": "ba5dd95557e0c5f55960d45bbbaafa2da0c4a8ebec816eeefca52416ecc33443",
+      "pre_2019_12_31_20Z_signals": 28
+    },
+    "five_year_btc_signal_parity": true
+  },
+  "reproduction": "Use full LF CSV bytes without reformatting. Preserve the header. XAU/EUR: select rows with date >= 2018-01-01 and < 2024-01-01. BTC: select date >= 2019-01-01 and < 2024-01-01. Check all hashes and counts. Verify artifact ZIP, SHA256SUMS and NovemberReplay.dll. In separate clean working directories, set BTC_INPUT to the verified five-year BTC CSV, then execute NovemberReplay unused unused <output-prefix> btc_export 2019 2023. Require both exit codes 0 and compare output bytes.",
+  "limitations": [
+    "No trading replay, orders, balances or DD/Monte Carlo in this test.",
+    "Default BTC signal equality does not imply strategy selection, execution or portfolio equivalence.",
+    "Exact CP187 reference and benchmark profile of CP174B not established by this preflight."
+  ]
+}
