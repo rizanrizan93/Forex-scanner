@@ -1,0 +1,175 @@
+{
+  "checkpoint": "CP212D_ORIGINAL_NATIVE_RECOVERY",
+  "status": "TERMINAL_PARTIAL_RESEARCH_NOT_RELEASE",
+  "parent": "acb846107c702b30ec55dccd4764440ef6b9aff7",
+  "source_bundle": {
+    "commit": "ca8a103d0690f64cff8df7fd7a39897b61d50dea",
+    "run": 49291697345,
+    "artifact": 16752439849
+  },
+  "cp136a": {
+    "freeze": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+    "runtime": "4988e253776a4bd9b93e18b0c3b84e8aa021b5235f169ee645b8e46799e39c23",
+    "inputs": {
+      "xau": {
+        "rows": 5238193,
+        "sha256": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e"
+      },
+      "eur": {
+        "rows": 5499926,
+        "sha256": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865"
+      },
+      "btc": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504",
+      "d1": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+      "seed_eur": {
+        "rows": 4424,
+        "sha256": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875"
+      },
+      "seed_xau": {
+        "rows": 3194,
+        "sha256": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28"
+      },
+      "profile": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276"
+    },
+    "full_input_identity": "8/8 incl runtime",
+    "new_full_continuous_replay": false
+  },
+  "arms": [
+    {
+      "donor": "CP136A",
+      "start": 2012,
+      "end": 2016,
+      "cost": 1,
+      "ending": 479055.3974999354,
+      "dd": 36.44206,
+      "margin": 37.21042,
+      "baskets": 1213,
+      "orders": 1213,
+      "mc_p95": 52.52028,
+      "receipt": "fb15e9d2fbf009213b3a0c4909d78db959495e3dfbc560328f1c5da3d42bedb3",
+      "historical_receipt_byte_exact": true
+    },
+    {
+      "donor": "CP136A",
+      "start": 2012,
+      "end": 2016,
+      "cost": 2,
+      "ending": 264065.8735001413,
+      "dd": 38.41627,
+      "margin": 33.85744,
+      "baskets": 1215,
+      "orders": 1215,
+      "mc_p95": 56.41232,
+      "receipt": "a06691ad7128a7ae40adf97efb5327b447d59c6478cc224f54980f2cd1caffb6"
+    },
+    {
+      "donor": "CP136A",
+      "start": 2013,
+      "end": 2017,
+      "cost": 1,
+      "ending": 91659.95749995348,
+      "dd": 43.32829787084521,
+      "margin": 36.473545366688896,
+      "baskets": 1186,
+      "mc_p95": 55.36122346730303,
+      "receipt": "77da2ae777ec94791f220735eb8cc04fbba846addebffe6754e0a53424d747a2"
+    },
+    {
+      "donor": "CP136A",
+      "start": 2013,
+      "end": 2017,
+      "cost": 2,
+      "ending": 23567.157000022227,
+      "dd": 48.221186413478016,
+      "margin": 33.82156149117462,
+      "baskets": 1180,
+      "mc_p95": 58.26357070367629,
+      "receipt": "b49a35465aa26b58279d6edfc39243b0755a4734acbe41857e6751e9ef1802de"
+    },
+    {
+      "donor": "M5",
+      "start": 2019,
+      "end": 2019,
+      "cost": 1,
+      "ending": 3126.477548165116,
+      "dd": 53.02628914619134,
+      "margin": 42.76390344786966,
+      "baskets": 117,
+      "orders": 337,
+      "mc_p95": 63.34108709884642,
+      "receipt": "d80a6fde108c3e5ed99a38b20880286ccd0990cf53137098a496a33dec13a1fa"
+    },
+    {
+      "donor": "M5",
+      "start": 2019,
+      "end": 2019,
+      "cost": 2,
+      "ending": 1150.6744751914307,
+      "dd": 54.69733764398297,
+      "margin": 41.507891387536425,
+      "baskets": 115,
+      "orders": 300,
+      "mc_p95": 66.7089733115768,
+      "receipt": "62aeae8363b42f24f69c94eb6dfa00fe6bd6305d7297e849928e7615213e1241"
+    }
+  ],
+  "all_arms": {
+    "initial": 100,
+    "leverage": 200,
+    "exit_code": 0,
+    "contributions": 100,
+    "errors": 0,
+    "open_positions": 0,
+    "terminal_forced_closes": 0
+  },
+  "mc": {
+    "method": "sampled equity circular block bootstrap, 4000 paths per width 12/24/48/96, seed 21204+width, 16000 per arm, 96000 total, not controller-in-loop"
+  },
+  "m5": {
+    "runtime": "c1b3aaf7667514974ac47b9aa1609f33d09b077c6e7c3be520c974e4935aaa98",
+    "input_hashes_exact": 6,
+    "annual_metrics_exact_CP173A": true,
+    "profile": "reconstructed, no original receipt byte parity",
+    "fresh_five_year_replay": false
+  },
+  "learner_diagnostic": {
+    "paired_executed_baskets": 1142,
+    "families": 15,
+    "prefix_checks": 2284,
+    "small_wallet_pairs": 78,
+    "negative_family_votes": 26,
+    "both_costs_positive_after_negative_vote": 9,
+    "scope": "path-dependent paired executed observations; not independent shadows or allocation replay",
+    "recommendation": "do not apply absolute negative-score veto to incumbent; require supported challenger",
+    "integrated": false
+  },
+  "cp187": {
+    "original_rows": 2745,
+    "reconstructed_rows": 1823,
+    "missing_by_count": 922,
+    "new_original_rows_recovered": 0
+  },
+  "evidence": {
+    "filename": "RIZAN_CP212D_NATIVE_RECOVERY_EVIDENCE.zip",
+    "sha256": "6c744461ac61f1598a1d19ff07c8fcac147c2e3a4fdb1c8746d51081c56ba140",
+    "bytes": 2648951,
+    "files": 124,
+    "location": "session download, not uploaded to GitHub; raw M1 and runtimes excluded"
+  },
+  "limitations": [
+    "No unified native engine integration or final cBot build",
+    "No new continuous terminal replay",
+    "Only two full five-year standalone start pairs; no 15/15 proof",
+    "No $1M per five-year or $10B continuous proof",
+    "M5 annual MC and basket frequency fail",
+    "CP187 exact reference unresolved",
+    "D1 correction script not rerun after serialization fix; actual recovered file hash verified",
+    "No LIVE changes"
+  ],
+  "next": [
+    "Keep CP136A native contract immutable",
+    "Run exact M5 five-year replay with recovered data",
+    "Integrate native donor callbacks and compare forced parity before allocation",
+    "Run paired rolling 2012–2026 and continuous 2012–2026; controller-in-loop MC"
+  ]
+}
