@@ -1,0 +1,65 @@
+{
+  "schema": "RIZAN_PROTECTED_DONOR_REGISTRY_V1",
+  "checkpoint": "CP211",
+  "scope": "research_only",
+  "shared_wallet_authority": "unified engine; not yet connected to registry",
+  "routing_policy": "causal evidence; no calendar routing; no substitute identity",
+  "donors": [
+    {
+      "id": "CP205C",
+      "role": "protected_incumbent",
+      "freeze_commit": "62fda384f7e0e8abbbe1483b2a39596fed62bccd",
+      "dll_sha256": "ae1dc1782e19821d8e07bda20ccf23a363083b5a52903bade41c4f7342ca6170",
+      "live_qualified": false
+    },
+    {
+      "id": "CP206A",
+      "role": "protected_growth_challenger",
+      "source_commit": "d694a4418362cec2988299e2b96984d43c1e1c20",
+      "dll_sha256": "dae408c01e9b96d88590c76fb65ee2938677a54dc7cbba0a5d934571301dc4af",
+      "live_qualified": false
+    },
+    {
+      "id": "CP187",
+      "role": "protected_growth_donor",
+      "freeze_branch": "freeze/rizan-cp187-native-reference-20261214",
+      "freeze_commit": "3d6c64aa5766ff72fdcfaea12ed3dd9e1e61415d",
+      "snapshot": "research/cp187_frozen_snapshot",
+      "dll_sha256": "6d5703692de7c1458f3045ade47f29b3bd734fb7d869bc0b6e57617afc39d8f7",
+      "reference_sha256": "87d517dcaf8f333d5dd68d85f835b0a1ffdd1edac5332bca9d205ead594b1049",
+      "reference_rows": 2745,
+      "source_files_verified": 47,
+      "runtime_files_verified": 188,
+      "integrity_run": 49241562152,
+      "exact_replay_eligible": false,
+      "blocked_reason": "original reference missing",
+      "live_qualified": false
+    },
+    {
+      "id": "M5_CP175",
+      "role": "protected_independent_growth_donor",
+      "runtime_artifact": 16600918784,
+      "dll_sha256": "c1b3aaf7667514974ac47b9aa1609f33d09b077c6e7c3be520c974e4935aaa98",
+      "contract": {
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000,
+        "Seed": null
+      },
+      "is_cp187": false,
+      "live_qualified": false
+    },
+    {
+      "id": "CP136A",
+      "role": "protected_cold_start_donor",
+      "dll_sha256": "4988e253776a4bd9b93e18b0c3b84e8aa021b5235f169ee645b8e46799e39c23",
+      "live_qualified": false
+    }
+  ],
+  "limits": {
+    "floating_dd_lt": 60,
+    "mc_p95_normal_lt": 60,
+    "mc_p95_stress_lt": 60,
+    "max_margin_lte": 50
+  },
+  "disclaimer": "Registry metadata and preflight only; no claim of shared-wallet integration or financial qualification."
+}
