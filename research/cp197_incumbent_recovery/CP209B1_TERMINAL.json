@@ -1,0 +1,139 @@
+{
+  "checkpoint": "CP209B1_ANYTIME_NATIVE_JOINT_ABLATION",
+  "status": "SIX_NATIVE_RECEIPTS_BOUNDARY_PASS_JOINT_FINANCIAL_REJECT",
+  "parent": "def2198583fde2976c3fe78c5ce513a92240cb8c",
+  "build_commit": "448c68764aadcb6147292d3c8deaae117d693c6f",
+  "workflow_run": 49216314236,
+  "runtime_artifact": 16718682595,
+  "source_artifact": 16719335803,
+  "runtime_sha256": "dfef818dcc1c26daaa3f7aa7b6ffac81c48838672d7452a52a621b79b8238524",
+  "CP208B_runtime_sha256": "022985f1395c646ea4d3960835a2b335f053686a4616de3fa05ee1441d91a9cc",
+  "flags": {
+    "RESEARCH_CP180_JOINT": 1,
+    "RESEARCH_CP182_DONOR": 1,
+    "RESEARCH_CP187_REFERENCE": 0,
+    "RESEARCH_CP201_PORTFOLIO": 0
+  },
+  "initial": 100,
+  "leverage": 200,
+  "columns": [
+    "start",
+    "cost",
+    "balance",
+    "dd",
+    "mc_p95",
+    "margin",
+    "baskets",
+    "orders",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      "2025-01-01",
+      1,
+      103.28046665823084,
+      53.65283574341716,
+      71.82278777373884,
+      32.89434196330487,
+      112,
+      128,
+      "1a88f2fd3371b3ace5b44af99fd0134acb730f19aa68b777ed08cfb9e9495583"
+    ],
+    [
+      "2025-01-01",
+      2,
+      105.96154790265348,
+      51.60240109926385,
+      72.3380150620073,
+      33.70445806923908,
+      115,
+      133,
+      "a09535e2766cc469f0f050b199ccc88252bc99c87b8412975739beead0a32c8e"
+    ],
+    [
+      "2025-07-15T12:30:00Z",
+      1,
+      112.98310193818634,
+      46.864050793359866,
+      71.1613294579419,
+      42.390245000914156,
+      139,
+      156,
+      "637158041cdcc65c0082cb91a3ee462e7a8addc4721a5d6da8f2a6cbe37fc2a8"
+    ],
+    [
+      "2025-07-15T12:30:00Z",
+      2,
+      78.73238438303638,
+      49.22804720720716,
+      73.5559644114492,
+      44.15522382931014,
+      105,
+      116,
+      "6c7ed5a88e2a4473b1299cc94263abee572d497aa69acfe29ede46efd6971133"
+    ],
+    [
+      "2012-01-01",
+      1,
+      9659.608999995884,
+      61.89538174502016,
+      69.78078936645913,
+      44.97800079026829,
+      1093,
+      1573,
+      "af32c7d43723091c1629f4b93e71d79672cfd95d6566486cdde5a817f2d3e785"
+    ],
+    [
+      "2012-01-01",
+      2,
+      2360.204026320088,
+      76.05451453534077,
+      76.08799023325179,
+      45.05754963395658,
+      797,
+      1203,
+      "579837cf51c58d35cdad6ef38c63b1a2fb385ef3799feff5a492287f88aa93b4"
+    ]
+  ],
+  "inputs": {
+    "pilot": {
+      "xau": "bfcc9ff45bd08e3808254f99deeb715308634a123e5d7e8913fff81d9686d0ee",
+      "eur": "894d36c075da0059961b38304546ca2f44369583316994f13b695c8f42ab9214",
+      "btc": "3cb81878c2f3ec3589840f55c7c6f3007d88282557cd6879ce55458530204eb1"
+    },
+    "early": {
+      "xau": "84b7505f3c0b83dd57498218f0a54514e67b6929ab0af632bab0a20765abc561",
+      "eur": "04f2c47b96407a16b31deadf3c9ed3aba582f504eb94995a169c861aba346156",
+      "btc": "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567"
+    }
+  },
+  "profiles": {
+    "2012": "1752c5446e855ea31f88ef99c0f016e606903f4d8c2169087c5e3bfbf43e8a11",
+    "2025": "f452839cabef1b5a9cf6f6c81df58287f462d57272dd8726907ff2fe96130c39"
+  },
+  "boundary": {
+    "midyear_first_order": "2025-07-15T12:50:02Z",
+    "before_start_orders": 0,
+    "extra_contribution": 0,
+    "cutoff": "2026-10-09T20:59:00Z",
+    "early_cutoff": "2016-12-30T21:49:00Z"
+  },
+  "integrity": {
+    "exit_zero": 6,
+    "ledger_reconciliation": "PASS",
+    "extra_cashflows": 0
+  },
+  "archive": {
+    "name": "RIZAN_CP209B1_ANYTIME_EVIDENCE.zip",
+    "sha256": "c4c52cd782383ee2b2a467d94c13f232c5e27f3f69e0042e1e6abc28424744e1",
+    "bytes": 1068406,
+    "terminal_sha256": "e9b862edd9a2f5a1f367363b3ccb79904b8b74082b40c83bad127ed92e493cf0"
+  },
+  "limitations": [
+    "CP182 bracket proxies not exact native independent strategy contexts; original CP187 reference and CP206 cohort unavailable.",
+    "Only one midyear start tested; not anytime certification, full rolling or continuous replay.",
+    "Legacy calendar gates remain; early BTC compatibility data from 2019. Sampled equity MC, not controller-in-loop.",
+    "No LIVE changes."
+  ],
+  "decision": "Preserve arbitrary UTC replay harness, reject unconditional joint competition. CP205C and CP206A remain protected. CP209B2 local evidence challenger."
+}
