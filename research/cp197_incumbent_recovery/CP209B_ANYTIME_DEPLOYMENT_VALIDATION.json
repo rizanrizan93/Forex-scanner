@@ -1,0 +1,1496 @@
+{
+  "id": "CP209B_ANYTIME_DEPLOYMENT_VALIDATION_V1",
+  "status": "OFFLINE_VALIDATION_MANIFEST_ONLY_NO_NEW_NATIVE_REPLAY",
+  "parent": "a87382c4d88f19b544087dd512200f2796555e01",
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "annual_regression_floors": [
+    {
+      "year": 2012,
+      "reference": "CP136A",
+      "normal": 479055.4,
+      "stress": 264065.87
+    },
+    {
+      "year": 2013,
+      "reference": "CP136A",
+      "normal": 91659.96,
+      "stress": 23567.16
+    },
+    {
+      "year": 2014,
+      "reference": "CP136A",
+      "normal": 9173.09,
+      "stress": 4516.73
+    },
+    {
+      "year": 2015,
+      "reference": "CP205C",
+      "normal": 6382.31,
+      "stress": 295.59
+    },
+    {
+      "year": 2016,
+      "reference": "CP205C",
+      "normal": 10749.7,
+      "stress": 520.12
+    },
+    {
+      "year": 2017,
+      "reference": "CP205C",
+      "normal": 949.52,
+      "stress": 695.02
+    },
+    {
+      "year": 2018,
+      "reference": "CP205C",
+      "normal": 13490.44,
+      "stress": 182.44
+    },
+    {
+      "year": 2019,
+      "reference": "CP205C",
+      "normal": 3580638.38,
+      "stress": 1238016.37
+    },
+    {
+      "year": 2020,
+      "reference": "CP205C",
+      "normal": 6079370.62,
+      "stress": 658520.7
+    },
+    {
+      "year": 2021,
+      "reference": "CP205C",
+      "normal": 1469377.56,
+      "stress": 37530.39
+    },
+    {
+      "year": 2022,
+      "reference": "CP205C",
+      "normal": 1041815.43,
+      "stress": 481924.95
+    },
+    {
+      "year": 2023,
+      "reference": "CP205C",
+      "normal": 1669870.59,
+      "stress": 89276.38
+    },
+    {
+      "year": 2024,
+      "reference": "CP205C",
+      "normal": 26402.41,
+      "stress": 10030.08
+    },
+    {
+      "year": 2025,
+      "reference": "CP205C",
+      "normal": 96.28,
+      "stress": 94.12
+    },
+    {
+      "year": 2026,
+      "reference": "CP205C",
+      "normal": 256.85,
+      "stress": 253.71
+    }
+  ],
+  "annual_CP209A_audit": [
+    {
+      "year": 2012,
+      "normal_retention": 0.9923672387367637,
+      "stress_retention": 0.582469875793152,
+      "paired_growth_floor_pass": false,
+      "paired_profit": true,
+      "paired_numeric_risk_pass": true
+    },
+    {
+      "year": 2013,
+      "normal_retention": 0.9999999727247696,
+      "stress_retention": 0.9999685155115094,
+      "paired_growth_floor_pass": false,
+      "paired_profit": true,
+      "paired_numeric_risk_pass": true
+    },
+    {
+      "year": 2014,
+      "normal_retention": 0.9999996729556425,
+      "stress_retention": 1.0000001107006666,
+      "paired_growth_floor_pass": true,
+      "paired_profit": true,
+      "paired_numeric_risk_pass": false
+    },
+    {
+      "year": 2015,
+      "normal_retention": 0.12212234285068066,
+      "stress_retention": 1.1157806421070988,
+      "paired_growth_floor_pass": false,
+      "paired_profit": true,
+      "paired_numeric_risk_pass": false
+    },
+    {
+      "year": 2016,
+      "normal_retention": 0.012824674176944233,
+      "stress_retention": 0.25522860109218287,
+      "paired_growth_floor_pass": false,
+      "paired_profit": true,
+      "paired_numeric_risk_pass": false
+    },
+    {
+      "year": 2017,
+      "normal_retention": 0.11166392188228781,
+      "stress_retention": 0.10720797026508908,
+      "paired_growth_floor_pass": false,
+      "paired_profit": false,
+      "paired_numeric_risk_pass": false
+    },
+    {
+      "year": 2018,
+      "normal_retention": 0.008212954011277708,
+      "stress_retention": 0.6959308801769954,
+      "paired_growth_floor_pass": false,
+      "paired_profit": true,
+      "paired_numeric_risk_pass": false
+    },
+    {
+      "year": 2019,
+      "normal_retention": 0.000028702015179153643,
+      "stress_retention": 0.00008555528223557659,
+      "paired_growth_floor_pass": false,
+      "paired_profit": true,
+      "paired_numeric_risk_pass": false
+    },
+    {
+      "year": 2020,
+      "normal_retention": 0.00003310774801879569,
+      "stress_retention": 0.0002633526090001835,
+      "paired_growth_floor_pass": false,
+      "paired_profit": true,
+      "paired_numeric_risk_pass": false
+    },
+    {
+      "year": 2021,
+      "normal_retention": 0.00009053472954896948,
+      "stress_retention": 0.0031171924938712004,
+      "paired_growth_floor_pass": false,
+      "paired_profit": true,
+      "paired_numeric_risk_pass": false
+    },
+    {
+      "year": 2022,
+      "normal_retention": 0.00016364419751386614,
+      "stress_retention": 0.00023655135514368957,
+      "paired_growth_floor_pass": false,
+      "paired_profit": true,
+      "paired_numeric_risk_pass": false
+    },
+    {
+      "year": 2023,
+      "normal_retention": 0.000046395417406502766,
+      "stress_retention": 0.000876625606337047,
+      "paired_growth_floor_pass": false,
+      "paired_profit": false,
+      "paired_numeric_risk_pass": false
+    },
+    {
+      "year": 2024,
+      "normal_retention": 0.007695994342052484,
+      "stress_retention": 0.00629033013020045,
+      "paired_growth_floor_pass": false,
+      "paired_profit": false,
+      "paired_numeric_risk_pass": false
+    },
+    {
+      "year": 2025,
+      "normal_retention": 0.6740961215304814,
+      "stress_retention": 0.6382917556737833,
+      "paired_growth_floor_pass": false,
+      "paired_profit": false,
+      "paired_numeric_risk_pass": false
+    },
+    {
+      "year": 2026,
+      "normal_retention": 0.377013207459057,
+      "stress_retention": 0.37044219099643894,
+      "paired_growth_floor_pass": false,
+      "paired_profit": false,
+      "paired_numeric_risk_pass": false
+    }
+  ],
+  "summary": {
+    "monthly_starts": 178,
+    "full_five_year_monthly": 118,
+    "partial_monthly": 60,
+    "quarterly_starts": 60,
+    "paired_monthly_arms": 356,
+    "CP209A_paired_growth_floor_pass": 1,
+    "CP209A_paired_profitable": 10,
+    "CP209A_paired_numeric_risk_pass": 2
+  },
+  "monthly_start_manifest": [
+    {
+      "start": "2012-01-01T00:00:00Z",
+      "end_exclusive": "2017-01-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2012-02-01T00:00:00Z",
+      "end_exclusive": "2017-02-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2012-03-01T00:00:00Z",
+      "end_exclusive": "2017-03-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2012-04-01T00:00:00Z",
+      "end_exclusive": "2017-04-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2012-05-01T00:00:00Z",
+      "end_exclusive": "2017-05-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2012-06-01T00:00:00Z",
+      "end_exclusive": "2017-06-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2012-07-01T00:00:00Z",
+      "end_exclusive": "2017-07-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2012-08-01T00:00:00Z",
+      "end_exclusive": "2017-08-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2012-09-01T00:00:00Z",
+      "end_exclusive": "2017-09-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2012-10-01T00:00:00Z",
+      "end_exclusive": "2017-10-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2012-11-01T00:00:00Z",
+      "end_exclusive": "2017-11-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2012-12-01T00:00:00Z",
+      "end_exclusive": "2017-12-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2013-01-01T00:00:00Z",
+      "end_exclusive": "2018-01-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2013-02-01T00:00:00Z",
+      "end_exclusive": "2018-02-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2013-03-01T00:00:00Z",
+      "end_exclusive": "2018-03-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2013-04-01T00:00:00Z",
+      "end_exclusive": "2018-04-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2013-05-01T00:00:00Z",
+      "end_exclusive": "2018-05-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2013-06-01T00:00:00Z",
+      "end_exclusive": "2018-06-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2013-07-01T00:00:00Z",
+      "end_exclusive": "2018-07-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2013-08-01T00:00:00Z",
+      "end_exclusive": "2018-08-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2013-09-01T00:00:00Z",
+      "end_exclusive": "2018-09-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2013-10-01T00:00:00Z",
+      "end_exclusive": "2018-10-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2013-11-01T00:00:00Z",
+      "end_exclusive": "2018-11-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2013-12-01T00:00:00Z",
+      "end_exclusive": "2018-12-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2014-01-01T00:00:00Z",
+      "end_exclusive": "2019-01-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2014-02-01T00:00:00Z",
+      "end_exclusive": "2019-02-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2014-03-01T00:00:00Z",
+      "end_exclusive": "2019-03-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2014-04-01T00:00:00Z",
+      "end_exclusive": "2019-04-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2014-05-01T00:00:00Z",
+      "end_exclusive": "2019-05-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2014-06-01T00:00:00Z",
+      "end_exclusive": "2019-06-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2014-07-01T00:00:00Z",
+      "end_exclusive": "2019-07-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2014-08-01T00:00:00Z",
+      "end_exclusive": "2019-08-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2014-09-01T00:00:00Z",
+      "end_exclusive": "2019-09-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2014-10-01T00:00:00Z",
+      "end_exclusive": "2019-10-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2014-11-01T00:00:00Z",
+      "end_exclusive": "2019-11-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2014-12-01T00:00:00Z",
+      "end_exclusive": "2019-12-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2015-01-01T00:00:00Z",
+      "end_exclusive": "2020-01-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2015-02-01T00:00:00Z",
+      "end_exclusive": "2020-02-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2015-03-01T00:00:00Z",
+      "end_exclusive": "2020-03-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2015-04-01T00:00:00Z",
+      "end_exclusive": "2020-04-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2015-05-01T00:00:00Z",
+      "end_exclusive": "2020-05-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2015-06-01T00:00:00Z",
+      "end_exclusive": "2020-06-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2015-07-01T00:00:00Z",
+      "end_exclusive": "2020-07-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2015-08-01T00:00:00Z",
+      "end_exclusive": "2020-08-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2015-09-01T00:00:00Z",
+      "end_exclusive": "2020-09-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2015-10-01T00:00:00Z",
+      "end_exclusive": "2020-10-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2015-11-01T00:00:00Z",
+      "end_exclusive": "2020-11-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2015-12-01T00:00:00Z",
+      "end_exclusive": "2020-12-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2016-01-01T00:00:00Z",
+      "end_exclusive": "2021-01-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2016-02-01T00:00:00Z",
+      "end_exclusive": "2021-02-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2016-03-01T00:00:00Z",
+      "end_exclusive": "2021-03-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2016-04-01T00:00:00Z",
+      "end_exclusive": "2021-04-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2016-05-01T00:00:00Z",
+      "end_exclusive": "2021-05-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2016-06-01T00:00:00Z",
+      "end_exclusive": "2021-06-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2016-07-01T00:00:00Z",
+      "end_exclusive": "2021-07-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2016-08-01T00:00:00Z",
+      "end_exclusive": "2021-08-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2016-09-01T00:00:00Z",
+      "end_exclusive": "2021-09-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2016-10-01T00:00:00Z",
+      "end_exclusive": "2021-10-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2016-11-01T00:00:00Z",
+      "end_exclusive": "2021-11-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2016-12-01T00:00:00Z",
+      "end_exclusive": "2021-12-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2017-01-01T00:00:00Z",
+      "end_exclusive": "2022-01-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2017-02-01T00:00:00Z",
+      "end_exclusive": "2022-02-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2017-03-01T00:00:00Z",
+      "end_exclusive": "2022-03-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2017-04-01T00:00:00Z",
+      "end_exclusive": "2022-04-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2017-05-01T00:00:00Z",
+      "end_exclusive": "2022-05-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2017-06-01T00:00:00Z",
+      "end_exclusive": "2022-06-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2017-07-01T00:00:00Z",
+      "end_exclusive": "2022-07-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2017-08-01T00:00:00Z",
+      "end_exclusive": "2022-08-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2017-09-01T00:00:00Z",
+      "end_exclusive": "2022-09-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2017-10-01T00:00:00Z",
+      "end_exclusive": "2022-10-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2017-11-01T00:00:00Z",
+      "end_exclusive": "2022-11-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2017-12-01T00:00:00Z",
+      "end_exclusive": "2022-12-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2018-01-01T00:00:00Z",
+      "end_exclusive": "2023-01-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2018-02-01T00:00:00Z",
+      "end_exclusive": "2023-02-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2018-03-01T00:00:00Z",
+      "end_exclusive": "2023-03-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2018-04-01T00:00:00Z",
+      "end_exclusive": "2023-04-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2018-05-01T00:00:00Z",
+      "end_exclusive": "2023-05-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2018-06-01T00:00:00Z",
+      "end_exclusive": "2023-06-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2018-07-01T00:00:00Z",
+      "end_exclusive": "2023-07-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2018-08-01T00:00:00Z",
+      "end_exclusive": "2023-08-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2018-09-01T00:00:00Z",
+      "end_exclusive": "2023-09-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2018-10-01T00:00:00Z",
+      "end_exclusive": "2023-10-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2018-11-01T00:00:00Z",
+      "end_exclusive": "2023-11-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2018-12-01T00:00:00Z",
+      "end_exclusive": "2023-12-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2019-01-01T00:00:00Z",
+      "end_exclusive": "2024-01-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2019-02-01T00:00:00Z",
+      "end_exclusive": "2024-02-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2019-03-01T00:00:00Z",
+      "end_exclusive": "2024-03-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2019-04-01T00:00:00Z",
+      "end_exclusive": "2024-04-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2019-05-01T00:00:00Z",
+      "end_exclusive": "2024-05-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2019-06-01T00:00:00Z",
+      "end_exclusive": "2024-06-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2019-07-01T00:00:00Z",
+      "end_exclusive": "2024-07-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2019-08-01T00:00:00Z",
+      "end_exclusive": "2024-08-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2019-09-01T00:00:00Z",
+      "end_exclusive": "2024-09-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2019-10-01T00:00:00Z",
+      "end_exclusive": "2024-10-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2019-11-01T00:00:00Z",
+      "end_exclusive": "2024-11-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2019-12-01T00:00:00Z",
+      "end_exclusive": "2024-12-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2020-01-01T00:00:00Z",
+      "end_exclusive": "2025-01-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2020-02-01T00:00:00Z",
+      "end_exclusive": "2025-02-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2020-03-01T00:00:00Z",
+      "end_exclusive": "2025-03-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2020-04-01T00:00:00Z",
+      "end_exclusive": "2025-04-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2020-05-01T00:00:00Z",
+      "end_exclusive": "2025-05-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2020-06-01T00:00:00Z",
+      "end_exclusive": "2025-06-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2020-07-01T00:00:00Z",
+      "end_exclusive": "2025-07-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2020-08-01T00:00:00Z",
+      "end_exclusive": "2025-08-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2020-09-01T00:00:00Z",
+      "end_exclusive": "2025-09-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2020-10-01T00:00:00Z",
+      "end_exclusive": "2025-10-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2020-11-01T00:00:00Z",
+      "end_exclusive": "2025-11-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2020-12-01T00:00:00Z",
+      "end_exclusive": "2025-12-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2021-01-01T00:00:00Z",
+      "end_exclusive": "2026-01-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2021-02-01T00:00:00Z",
+      "end_exclusive": "2026-02-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2021-03-01T00:00:00Z",
+      "end_exclusive": "2026-03-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2021-04-01T00:00:00Z",
+      "end_exclusive": "2026-04-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2021-05-01T00:00:00Z",
+      "end_exclusive": "2026-05-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2021-06-01T00:00:00Z",
+      "end_exclusive": "2026-06-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2021-07-01T00:00:00Z",
+      "end_exclusive": "2026-07-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2021-08-01T00:00:00Z",
+      "end_exclusive": "2026-08-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2021-09-01T00:00:00Z",
+      "end_exclusive": "2026-09-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2021-10-01T00:00:00Z",
+      "end_exclusive": "2026-10-01T00:00:00Z",
+      "partial_cutoff": null,
+      "full_five_year": true,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2021-11-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2021-12-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2022-01-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2022-02-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2022-03-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2022-04-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2022-05-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2022-06-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2022-07-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2022-08-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2022-09-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2022-10-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2022-11-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2022-12-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2023-01-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2023-02-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2023-03-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2023-04-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2023-05-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2023-06-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2023-07-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2023-08-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2023-09-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2023-10-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2023-11-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2023-12-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2024-01-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2024-02-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2024-03-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2024-04-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2024-05-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2024-06-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2024-07-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2024-08-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2024-09-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2024-10-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2024-11-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2024-12-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2025-01-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2025-02-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2025-03-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2025-04-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2025-05-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2025-06-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2025-07-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2025-08-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2025-09-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2025-10-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2025-11-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2025-12-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2026-01-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2026-02-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2026-03-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2026-04-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2026-05-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2026-06-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2026-07-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    },
+    {
+      "start": "2026-08-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2026-09-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": false
+    },
+    {
+      "start": "2026-10-01T00:00:00Z",
+      "end_exclusive": null,
+      "partial_cutoff": "2026-10-09T20:59:00Z",
+      "full_five_year": false,
+      "quarterly_screen": true
+    }
+  ],
+  "requirements": {
+    "one_config": true,
+    "one_shared_wallet": true,
+    "calendar_strategy_routing": false,
+    "history_warmup": "Only bars and publication timestamps strictly prior to start. No trading or cashflow during warmup; do not import historical wallet or future-trained state. Pin warmup policy and validate physical prefix.",
+    "missing_features": "Explicit unavailable mask; BTC before actual available history; no imputation from future data.",
+    "restart": "Restore strategy state, orders, balance, equity, margin and broker reconciliation from real deployment checkpoint; no wallet reset.",
+    "qualification": "Annual paired growth floor is a regression target, not evidence of attainability; all full five-year starts target >=1e6 each cost, all paired starts profitable; floating DD and MC P95 <60%, margin <=50%; continuous target >=1e10; no deployment approval from historical replay alone.",
+    "extra_tests": "Pre-register random day/time starts and regime-specific starts, walk-forward, prefix and future perturbation, controller-in-loop MC, execution and cost stress, demo prospective. No selection of favorable start dates after results."
+  },
+  "limitations": [
+    "Monthly/quarterly manifest not executed.",
+    "Historical donor floors may not be jointly achievable by one causal engine; use for regression diagnostics only.",
+    "Full five-year windows end before anniversary, partial ends at cutoff. Actual first trade depends on tradable quotes and warmup availability.",
+    "No changes to LIVE or protected incumbent."
+  ]
+}
