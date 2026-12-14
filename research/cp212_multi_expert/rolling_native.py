@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """CP212H: isolated native rolling runner. No LIVE, no synthetic market data.
 Manifest is a private JSON with 'files': {relative_path: sha256}, 'runtime'
-(path to NovemberReplay), 'xau','eur','btc','profile','seed_dir','market_dir',
+(path to NovemberReplay), 'xau','eur','btc','btc_loader','profile','seed_dir','market_dir',
 'macro','paired' (paths relative to manifest), and 'execution': {'path':'B','flags': {...}} from a pinned donor launch receipt. Include every file in runtime,
 seed and market dirs. Hash integrity alone does not certify causal provenance.
 """
-import argparse, csv, datetime as dt, gzip, hashlib, json, os, pathlib, subprocess, sys
+import argparse, csv, datetime as dt, gzip, hashlib, json, os, pathlib, subprocess, sys, shutil
 UTC=dt.timezone.utc
 CUTOFF=dt.datetime(2026,10,9,20,59,tzinfo=UTC)
-def stamp(s):
+def stamp(s,btc_utc=False):
     t=dt.datetime.fromisoformat(s.strip().replace("Z","+00:00"))
-    if t.tzinfo is None: raise ValueError("naive timestamp")
+    if t.tzinfo is None:
+        if not btc_utc: raise ValueError("naive timestamp")
+        t=t.replace(tzinfo=UTC)
     return t.astimezone(UTC)
 def digest(p):
     with p.open("rb") as f: return hashlib.file_digest(f,"sha256").hexdigest()
@@ -27,8 +29,8 @@ def preflight(path):
     files={resolve(k):v.lower() for k,v in m["files"].items()}
     for p,h in files.items():
         if not p.is_file() or digest(p)!=h: raise ValueError(f"missing/hash mismatch: {p}")
-    req={k:resolve(m[k]) for k in ("runtime","xau","eur","btc","profile","seed_dir","market_dir","macro","paired")}
-    for k in ("runtime","xau","eur","btc","profile","macro","paired"):
+    req={k:resolve(m[k]) for k in ("runtime","xau","eur","btc","btc_loader","profile","seed_dir","market_dir","macro","paired")}
+    for k in ("runtime","xau","eur","btc","btc_loader","profile","macro","paired"):
         if req[k] not in files: raise ValueError(f"unpinned {k}")
     for d in (req["runtime"].parent,req["seed_dir"],req["market_dir"]):
         if not d.is_dir() or any(p.resolve() not in files for p in d.rglob("*") if p.is_file()):
@@ -46,14 +48,14 @@ def preflight(path):
     if any(not k.startswith("RESEARCH_") or k in forbidden or not isinstance(v,str) for k,v in flags.items()):
         raise ValueError("invalid/conflicting research flags")
     return req,p[0],way,flags
-def prefix(src,dst,end):
+def prefix(src,dst,end,btc_utc=False):
     count=0; last=None
     with src.open("r",encoding="utf-8",newline="") as f,dst.open("x",encoding="utf-8",newline="") as g:
         header=f.readline()
         if not header: raise ValueError("empty input")
         g.write(header)
         for line in f:
-            at=stamp(line.split(",",1)[0])
+            at=stamp(line.split(",",1)[0],btc_utc)
             if last is not None and at<=last: raise ValueError(f"nonmonotonic {src}")
             if at>=end: break
             last=at;count+=1;g.write(line)
@@ -67,7 +69,20 @@ def run(manifest,out):
     results=[]
     for end in sorted({r["cutoff"] for r in rows}):
         d=out/("prefix_"+stamp(end).strftime("%Y%m%dT%H%M%S"));d.mkdir()
-        meta={k:prefix(req[k],d/(k+".csv"),stamp(end)) for k in ("xau","eur","btc")}
+        target=stamp(end)
+        meta={k:prefix(req[k],d/(k+".csv"),target) for k in ("xau","eur")}
+        with req["btc"].open() as f:
+            next(f); first=stamp(next(f).split(",",1)[0],True)
+        if target<=first:
+            # Original CP136A loader-only January 2019 input. No BTC event may
+            # execute in pre-2019 windows; validate the original hash.
+            if digest(req["btc_loader"])!="14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567":
+                raise ValueError("unverified BTC loader")
+            shutil.copyfile(req["btc_loader"],d/"btc.csv")
+            meta["btc"]={"sha256":digest(d/"btc.csv"),"loader_only":True,"first_real_utc":first.isoformat()}
+        else:
+            meta["btc"]=prefix(req["btc"],d/"btc.csv",target,True)
+            meta["btc"]["loader_only"]=False
         (d/"input_hashes.json").write_text(json.dumps(meta,indent=2))
         for arm in [r for r in rows if r["cutoff"]==end]:
             a=out/arm["id"];a.mkdir()
@@ -91,7 +106,7 @@ def run(manifest,out):
                 with gzip.open(receipt,"rt") as f: data=json.load(f)
                 s=data["Summary"];actual=stamp(s["ActualCutoff"]);target=stamp(end)
                 coverage=target-dt.timedelta(days=7)<=actual<=target and (arm["full5"] or actual==target)
-                valid=s["TotalContributions"]==100 and s["ErrorCount"]==0 and s["OpenPositions"]==0 and not s.get("AccountingBlock",False) and not s.get("Quarantined",False) and coverage
+                valid=s["TotalContributions"]==100 and s["ErrorCount"]==0 and s["OpenPositions"]==0 and not s.get("AccountingBlock",False) and not s.get("Quarantined",False) and coverage and (not meta["btc"]["loader_only"] or s["BtcBaskets"]==0)
                 record.update(status="NATIVE_RECEIPT_UNQUALIFIED_MC_PENDING" if valid else "INVALID_RECEIPT",
                     receipt_sha256=digest(receipt),profile_sha256=digest(config),ending=s["EndingBalance"],
                     dd=s["MaxEquityDDPct"],margin=s["MaxObservedMarginPct"],baskets=s["Baskets"],
