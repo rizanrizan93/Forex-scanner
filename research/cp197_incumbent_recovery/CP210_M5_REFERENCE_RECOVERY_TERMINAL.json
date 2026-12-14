@@ -1,0 +1,161 @@
+{
+  "checkpoint": "CP210_M5_ORIGINAL_AND_CP187_PARTIAL_REFERENCE_RECOVERY",
+  "status": "6_NATIVE_ARMS_COMPLETE_REFERENCE_PARTIAL_NO_PROMOTION",
+  "parent": "ded5263fdd3cbdbe0b3a50a24157b672af0329cd",
+  "lineage": {
+    "CP187_terminal": "a4ee846a6eca0d802042236c5f191b3b380c6f84",
+    "CP175_terminal": "bb0ed8c5d47e4be9522adec21baf3cd380b37d81",
+    "CP179_terminal": "4d192eb02e7fd561ee18a546a0f3ae0135acf192",
+    "CP173A_terminal": "7042c60c5b76d45720e0781c1eadc59c09c06245"
+  },
+  "runtime": {
+    "M5": {
+      "artifact": 16600918784,
+      "dll_sha256": "c1b3aaf7667514974ac47b9aa1609f33d09b077c6e7c3be520c974e4935aaa98"
+    },
+    "CP187": {
+      "artifact": 16642081754,
+      "source_artifact": 16641089977,
+      "dll_sha256": "6d5703692de7c1458f3045ade47f29b3bd734fb7d869bc0b6e57617afc39d8f7",
+      "reference_selftest": "7/7 PASS"
+    }
+  },
+  "inputs_2019": {
+    "xau": "62c823d8e6d260b8f977f6a35264bff6db053ac738b4c0f54da075ea97728dd1",
+    "eur": "720bc73cb83a6113e01ab0755384be3856ce9241249b7f23e1dd3e37b792fe1b",
+    "btc": "fb759de11772c1cf1d321f7863b660c0285367d7e3c5dfa3d36008e78dcc2915"
+  },
+  "inputs_2025": {
+    "xau": "bfcc9ff45bd08e3808254f99deeb715308634a123e5d7e8913fff81d9686d0ee",
+    "eur": "894d36c075da0059961b38304546ca2f44369583316994f13b695c8f42ab9214",
+    "btc": "3cb81878c2f3ec3589840f55c7c6f3007d88282557cd6879ce55458530204eb1"
+  },
+  "profile_hashes": {
+    "M5_2019": "b025f8fcf8807b3b54849ff3c3675594209f76522da00b7954d74a4cb064232d",
+    "M5_2025": "a05d2191dc0f52914ef6cdc631d021035911f4fca3a24053bf771da446962d2f",
+    "CP210R_2019": "e00f4de56d76438b1c873c0d6370941dea8da061ff711879494bf034c9191626"
+  },
+  "original_reference": {
+    "rows": 2745,
+    "sha256": "87d517dcaf8f333d5dd68d85f835b0a1ffdd1edac5332bca9d205ead594b1049",
+    "recovered": false
+  },
+  "reconstructed_reference": {
+    "seed_rows": 1348,
+    "growth_rows": 126,
+    "total_rows": 1474,
+    "sha256": "1f0c3349ec8bc84202b9ef70ccf4c39ef91b2105020794c370a76313566f6aed",
+    "growth_sources": [
+      {
+        "year": 2019,
+        "paired_growth_rows": 114
+      },
+      {
+        "year": 2025,
+        "paired_growth_rows": 12
+      }
+    ],
+    "seed_reference_sha256": "c9bf457d4b781aeed6d19ecdeb0f7de1f9fe4b354e391a9789d35be72cddc352"
+  },
+  "columns": [
+    "engine",
+    "start",
+    "cost",
+    "balance",
+    "dd",
+    "mc_p95",
+    "margin",
+    "baskets",
+    "orders"
+  ],
+  "rows": [
+    [
+      "M5",
+      2019,
+      1,
+      3126.477548165116,
+      53.02628914619134,
+      62.03979643944445,
+      42.76390344786966,
+      117,
+      337
+    ],
+    [
+      "M5",
+      2019,
+      2,
+      1150.6744751914307,
+      54.69733764398297,
+      67.64696464816424,
+      41.507891387536425,
+      115,
+      300
+    ],
+    [
+      "M5",
+      2025,
+      1,
+      159.73064754600625,
+      36.32520683291723,
+      66.27635353771448,
+      8.308502542251073,
+      22,
+      22
+    ],
+    [
+      "M5",
+      2025,
+      2,
+      105.82969849550551,
+      48.40614218263877,
+      69.92779146323909,
+      4.891677968048127,
+      12,
+      12
+    ],
+    [
+      "CP210R",
+      2019,
+      1,
+      1250.1962075957915,
+      51.702002319094206,
+      71.1565790210354,
+      45.56762643638827,
+      301,
+      460
+    ],
+    [
+      "CP210R",
+      2019,
+      2,
+      577.69557086289,
+      60.69450989204817,
+      74.5613572022583,
+      42.365806148907815,
+      289,
+      408
+    ]
+  ],
+  "integrity": {
+    "exit_zero_arms": 6,
+    "contributions": 100,
+    "errors": 0,
+    "forced_closes": 0,
+    "open_positions": 0,
+    "mc_paths_per_arm": 16000,
+    "original_M5_2019_balance_exact": true
+  },
+  "evidence": {
+    "archive": "RIZAN_CP210_M5_REFERENCE_RECOVERY_EVIDENCE.zip",
+    "sha256": "6634864eb3f63edf75ede1dd3e561f75a0ff33ecdf5b5046d607fff9dd306bb2",
+    "bytes": 2258817,
+    "terminal_sha256": "4f024139d9489782923e152ba19cebe95e09ed1d0b665464c60b196bc2b31fc3"
+  },
+  "limitations": [
+    "Original CP187 reference CSV missing. Partial reconstruction is not equivalent.",
+    "2019 one year only, 2025 partial to Oct 9 2026. No new complete rolling/continuous replay.",
+    "M5 exact historic balance not full ledger parity. Sampled equity MC, not controller-in-loop.",
+    "No LIVE changes."
+  ],
+  "decision": "Protect original M5, CP205C and CP206A. Reject partial CP210R promotion; recover exact CP175 reference receipts and CP179 seed coverage. Integrate original native contracts, not M proxy."
+}
