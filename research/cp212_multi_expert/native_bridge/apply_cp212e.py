@@ -30,6 +30,7 @@ edit(p,old,new)
 edit(p,'if((seed.GrowthEnabled||(AdaptiveGrowthBrain.HybridEnabled&&hasSignal', 'if((seed.GrowthEnabled||cp212Symbol==l.Symbol||(AdaptiveGrowthBrain.HybridEnabled&&hasSignal')
 edit(p,'))))&&EarlyAllows(l.Symbol)&&l.Basket==null&&hasSignal', '))))&&(EarlyAllows(l.Symbol)||cp212Symbol==l.Symbol)&&l.Basket==null&&hasSignal')
 edit(p,'if(seed.GrowthEnabled&&!seed.Active&&EarlyAllows("BTCUSD")&&hb&&cfg.Btc', 'if((seed.GrowthEnabled||cp212Symbol=="BTCUSD")&&!seed.Active&&(EarlyAllows("BTCUSD")||cp212Symbol=="BTCUSD")&&hb&&cfg.Btc')
+edit(p,'seed.Manage(host.Server.TimeInUtc);if((!AdaptiveGrowthBrain.HybridEnabled&&Environment.GetEnvironmentVariable("RESEARCH_CP180_JOINT")!="1")', 'seed.Manage(host.Server.TimeInUtc);if((Environment.GetEnvironmentVariable("RESEARCH_CP212_ADMISSION")!="1"&&!AdaptiveGrowthBrain.HybridEnabled&&Environment.GetEnvironmentVariable("RESEARCH_CP180_JOINT")!="1")')
 # Growth-native basket management remains active independent of admission. BTC Manage unchanged.
 edit(p,'  Summary=new{cfg,','  cp212.Finish();\n  Summary=new{cfg,')
 print('CP212E_PATCH_APPLIED')
