@@ -1,0 +1,139 @@
+{
+  "checkpoint": "CP212H_ROLLING_RUNNER_STORAGE_AND_VALIDATION_AUDIT",
+  "scope": "Public staged runner only. Already finished private CP212H receipts are not affected, not repeated, and do not establish active donor benefit.",
+  "upstream": {
+    "terminal": "f1fe5f9a2ab41923ba0280bfa52363eb30e05601",
+    "runner": "086841c6b590d74e9dff62429d8ce7adb260ebf6",
+    "runner_blob": "ef96f8e8607278464066e093c804772dcd1f09aa"
+  },
+  "patched_runner_commit": "1158c6bee58a38d32df7807718c9287377e6c9f7",
+  "storage": {
+    "one_physical_prefix_bytes_by_cutoff": {
+      "2017-01-01T00:00:00": 246425905,
+      "2018-01-01T00:00:00": 294343688,
+      "2019-01-01T00:00:00": 342485749,
+      "2020-01-01T00:00:00": 432403976,
+      "2021-01-01T00:00:00": 523061226,
+      "2022-01-01T00:00:00": 614518838,
+      "2023-01-01T00:00:00": 706255363,
+      "2024-01-01T00:00:00": 791593715,
+      "2025-01-01T00:00:00": 883572654,
+      "2026-01-01T00:00:00": 976420558,
+      "2026-10-09T20:59:00": 1047164572
+    },
+    "per_file_prefix_bytes": {
+      "xau_2012_2026.csv": [
+        136302322,
+        162833090,
+        189532815,
+        217628083,
+        245856830,
+        274008265,
+        302247860,
+        326973466,
+        355305671,
+        383506750,
+        405297887
+      ],
+      "eur_2012_2026.csv": [
+        110123583,
+        131510598,
+        152952934,
+        174395290,
+        195819140,
+        217077317,
+        238526247,
+        257090993,
+        278520807,
+        299932329,
+        316413286
+      ],
+      "BTCUSD_M1.csv": [
+        0,
+        0,
+        0,
+        40380603,
+        81385256,
+        123433256,
+        165481256,
+        207529256,
+        249746176,
+        292981479,
+        325453399
+      ]
+    },
+    "all_prefixes_lower_bound": 6858246244,
+    "max_single_prefix_bytes": 1047164572,
+    "free_space_at_check": 1283035136,
+    "notes": "Measured on full prices with all three CP136A SHA-256 values confirmed. Lower bound excludes the BTC loader copies, native sidecars and receipts. Peak requires additional headroom for outputs; hard interruptions can leave a temp prefix in that run's output."
+  },
+  "synthetic_fixture": [
+    {
+      "mode": "rolling_native",
+      "arm_calls": [
+        {
+          "start": 2020,
+          "cost": 1,
+          "prefix_groups": 1,
+          "cache_root_is_arm": false
+        },
+        {
+          "start": 2020,
+          "cost": 2,
+          "prefix_groups": 1,
+          "cache_root_is_arm": false
+        },
+        {
+          "start": 2021,
+          "cost": 1,
+          "prefix_groups": 2,
+          "cache_root_is_arm": false
+        },
+        {
+          "start": 2021,
+          "cost": 2,
+          "prefix_groups": 2,
+          "cache_root_is_arm": false
+        }
+      ],
+      "prefix_groups_left": 2,
+      "accepted_receipts": 4,
+      "mock_receipts_not_financial_replay": true
+    },
+    {
+      "mode": "rolling_lean",
+      "arm_calls": [
+        {
+          "start": 2020,
+          "cost": 1,
+          "prefix_groups": 1,
+          "cache_root_is_arm": true
+        },
+        {
+          "start": 2020,
+          "cost": 2,
+          "prefix_groups": 1,
+          "cache_root_is_arm": true
+        },
+        {
+          "start": 2021,
+          "cost": 1,
+          "prefix_groups": 1,
+          "cache_root_is_arm": true
+        },
+        {
+          "start": 2021,
+          "cost": 2,
+          "prefix_groups": 1,
+          "cache_root_is_arm": true
+        }
+      ],
+      "prefix_groups_left": 0,
+      "accepted_receipts": 2,
+      "mock_receipts_not_financial_replay": true
+    }
+  ],
+  "fixture_recipe": "Use two starts 2020 and 2021, each at costs 1 and 2. Physical price fixtures include rows one minute before both cutoffs and one at second exclusive cutoff. Mock native process writes zero forced closes on cost 1 and one forced close on cost 2. Assert one prefix group at a time, no leftover prefix groups, preserved run-identity files and rejection of forced receipts. No native execution in this fixture.",
+  "pinned_source_check": "Original CP198C source artifact 16663849578, all manifest members verified. CP212H inherited fresh XAU/EUR regeneration, not legacy reads. Private outer directories are nevertheless isolated in this runner as a safeguard.",
+  "decision": "Use a new output directory and --starts 2014 (or explicitly remaining starts; do not rerun 2012/2013) only after private manifest and native runtime preflight. Record terminal receipt, equity MC and active admission status separately. One full cutoff still needs about 1.05 GB for raw prefixes plus receipt headroom."
+}
