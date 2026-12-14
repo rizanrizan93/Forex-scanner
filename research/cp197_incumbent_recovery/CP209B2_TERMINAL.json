@@ -1,0 +1,79 @@
+{
+  "checkpoint": "CP209B2_LOCAL_COMPETITION_2025",
+  "status": "TWO_NATIVE_RECEIPTS_REJECT",
+  "parent": "e411a3461e7a36682f51cbcb15895e3293869a3c",
+  "build": "c3fe16e0edb651acdbf9a46e718ada016dce9305",
+  "run": 49217023792,
+  "runtime_artifact": 16719765495,
+  "source_artifact": 16718883347,
+  "dll_sha256": "47be57a7d0dee9b2dd83fe8bcf2b078d297e40e08cfec4a04e4a37f675ffd544",
+  "initial": 100,
+  "leverage": 200,
+  "start": "2025-01-01T00:00:00Z",
+  "cutoff": "2026-10-09T20:59:00Z",
+  "columns": [
+    "cost",
+    "balance",
+    "dd",
+    "mc_p95",
+    "margin",
+    "baskets",
+    "orders",
+    "PF",
+    "checks",
+    "permits",
+    "seed_baskets",
+    "non_seed_baskets",
+    "unaffordable",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      1,
+      66.65879999994729,
+      44.26768713430529,
+      71.471286986043,
+      24.52583042955254,
+      182,
+      185,
+      0.8312401931504134,
+      650,
+      87,
+      174,
+      8,
+      719,
+      "a5bc43bd75ffce89b4c027ea52c57c2d7c9dc04c95983baf56261907e125801c"
+    ],
+    [
+      2,
+      66.92580000002006,
+      44.046558057936736,
+      67.94209130638068,
+      24.714717097695573,
+      115,
+      118,
+      0.7514862346719199,
+      675,
+      90,
+      107,
+      8,
+      867,
+      "1443ba500b80a54870095f2d6d4c32155a20873daf7981b810652635467fb232"
+    ]
+  ],
+  "integrity": {
+    "exit_zero": 2,
+    "ledger_reconciliation": "PASS"
+  },
+  "archive": {
+    "name": "RIZAN_CP209B2_LOCAL_COMPETITION_EVIDENCE.zip",
+    "bytes": 95692,
+    "sha256": "7d1f3456a3a90a47e1f0183f7178f2411d57e7fca2d8705281865ecf2b58d892",
+    "terminal_sha256": "5879220ac7b24f1976287feb55f5c16e367cb9a943da8019d9d93b5bb04a6ca9"
+  },
+  "decision": "Reject; preserve B1 UTC replay harness, protected CP205C/CP206A. Need exact donor contexts and family-level affordability, native intent competition. No LIVE changes.",
+  "limitations": [
+    "CP182 approximate paired proxy, not exact native counterfactual execution.",
+    "Only start 2025 tested, no annual rolling or continuous matrix for B2; no controller-in-loop MC."
+  ]
+}
