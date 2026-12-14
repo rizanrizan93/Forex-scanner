@@ -1,0 +1,122 @@
+{
+  "checkpoint": "CP208B_NATIVE_CONTRACT_PARITY_2025",
+  "status": "FOUR_NATIVE_RECEIPTS_M_FORCED_PARITY_PASS_ADAPTIVE_REJECT",
+  "parent": "242d027becfaa22c1207ba412010d11001313893",
+  "branch": "research/cp208-donor-risk-20261214",
+  "build_commit": "ba74a94fed89561bd4cce0b478e0590ab6f1f3a8",
+  "workflow_run": 49206465921,
+  "runtime_artifact": 16714139477,
+  "source_artifact": 16714508111,
+  "runtime_sha256": "022985f1395c646ea4d3960835a2b335f053686a4616de3fa05ee1441d91a9cc",
+  "runtime_zip_sha256": "28e341c20fb828ede83074fc573c2612359e01d16719e27b1ef9d6e9c19e8bed",
+  "source_zip_sha256": "7523b34da693913bee82e535861027f3e9e56d9e1bca200615d13d72b6de252f",
+  "initial": 100,
+  "leverage": 200,
+  "start": 2025,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "inputs": {
+    "xau": "bfcc9ff45bd08e3808254f99deeb715308634a123e5d7e8913fff81d9686d0ee",
+    "eur": "894d36c075da0059961b38304546ca2f44369583316994f13b695c8f42ab9214",
+    "btc": "3cb81878c2f3ec3589840f55c7c6f3007d88282557cd6879ce55458530204eb1"
+  },
+  "profile_sha256": "f452839cabef1b5a9cf6f6c81df58287f462d57272dd8726907ff2fe96130c39",
+  "cohort_sha256": "c399419e79be375625bf48f53d28dea9c9ab3e59349d7960380d749027a43974",
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "dd",
+    "mc_p95",
+    "margin",
+    "baskets",
+    "orders",
+    "PF",
+    "exit",
+    "receipt_sha256",
+    "ledger_residual"
+  ],
+  "rows": [
+    [
+      "M",
+      1,
+      185.19733979243614,
+      55.3231598605653,
+      72.55807057248357,
+      34.544568672084345,
+      97,
+      139,
+      1.1856921378032423,
+      0,
+      "e84f92336b642826d9783763e7a97777d25d757fe09fabcd66c9203a4e9b360e",
+      -1.4210854715202004e-13
+    ],
+    [
+      "M",
+      2,
+      150.16575305695244,
+      53.93291281685154,
+      76.44825201614496,
+      36.17730475763256,
+      90,
+      117,
+      1.1238159489644608,
+      0,
+      "b12058dfc37d6e7232be942531f47845577dc285ffa66d8fa24d50afab9a5a7b",
+      1.0800249583553523e-12
+    ],
+    [
+      "B",
+      1,
+      65.13724040584245,
+      49.58550428954801,
+      84.45556506736145,
+      29.964109225007107,
+      61,
+      71,
+      0.8127082506488906,
+      0,
+      "2627d7e073f13c144ed91e6069259df3298a58d1d7d98f62002d845eef8af737",
+      2.5579538487363607e-13
+    ],
+    [
+      "B",
+      2,
+      65.08619427584267,
+      50.218561419813234,
+      83.7733380505583,
+      29.644282210448587,
+      58,
+      71,
+      0.8073056661130378,
+      0,
+      "6289f0a51f8d95b6908eefe738dde122b4330aed27b18c635a5f5e81149c31a1",
+      1.1368683772161603e-13
+    ]
+  ],
+  "integrity": {
+    "forced_M_parity_fields": [
+      "Ledger",
+      "OrderLedger",
+      "CashLedger",
+      "EquityCurve",
+      "Annual",
+      "Monthly"
+    ],
+    "both_costs": true,
+    "adaptive_switches_per_arm": 6,
+    "adaptive_incremental_rotations": 0
+  },
+  "archive": {
+    "name": "RIZAN_CP208B_NATIVE_PARITY_EVIDENCE.zip",
+    "sha256": "71b5910c569c7346b9094cdfefc05210ef796bf2d2aa900390000525ea252fe1",
+    "bytes": 534089
+  },
+  "limitations": [
+    "M growth-all proxy, not exact CP187/M5; forced I/X untested",
+    "Reconstructed cohort not exact CP206; no universal rolling or continuous replay",
+    "Sampled-equity MC, not controller-in-loop",
+    "No LIVE changes"
+  ],
+  "decision": "Protect CP205C and CP206A; preserve CP208B contract fix as research-only, reject adaptive financial promotion.",
+  "next": "CP208C persistent donor context and state/affordability provenance; CP209 causal cold-start and switching intelligence."
+}
