@@ -1,0 +1,162 @@
+{
+  "checkpoint": "CP208A_FRESH2025_PAIRED_ABLATION",
+  "status": "8_NEW_TERMINAL_RECEIPTS_NO_PROMOTION",
+  "source_commit": "b8a523bfbef476e2be274f8a47c2d53145fbec34",
+  "runtime_artifact": 16709086511,
+  "source_artifact": 16709250830,
+  "runtime_sha256": "fce0e4b21d4a1dc1786616ce1a32cc54af797d381fad5f69bc5c22ca677847ed",
+  "start": 2025,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "cohort_sha256": "c399419e79be375625bf48f53d28dea9c9ab3e59349d7960380d749027a43974",
+  "cohort_rows": 1938,
+  "inputs": {
+    "eur": "894d36c075da0059961b38304546ca2f44369583316994f13b695c8f42ab9214",
+    "xau": "bfcc9ff45bd08e3808254f99deeb715308634a123e5d7e8913fff81d9686d0ee",
+    "btc": "3cb81878c2f3ec3589840f55c7c6f3007d88282557cd6879ce55458530204eb1"
+  },
+  "profile_hashes": {
+    "I": "f452839cabef1b5a9cf6f6c81df58287f462d57272dd8726907ff2fe96130c39",
+    "X": "a1b59fa8b8e485fd075158acd207cc7859516058adc92995116bc97970c0077d",
+    "M": "ae1dc7cf564b5cc64047bd1f1b27c8eece3eaf01434c5f924a3a43f777d9dd75"
+  },
+  "columns": [
+    "arm",
+    "cost",
+    "balance",
+    "DD_pct",
+    "MC_P95_pct",
+    "margin_pct",
+    "baskets",
+    "orders",
+    "PF",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      "X",
+      1,
+      119.09549999997648,
+      49.1592062133203,
+      71.73449475319387,
+      21.462214775492882,
+      39,
+      44,
+      1.084037367153253,
+      "70dd4704c1998589c39addd12cd828f57e26b024f6c6ea796b0f4d7291a691fd"
+    ],
+    [
+      "X",
+      2,
+      119.54000000000076,
+      48.20889828663451,
+      72.21227106112566,
+      22.25451803108809,
+      36,
+      41,
+      1.087958665729165,
+      "c8184c8360f99c4f81fcd648c233f1639bcfce602a068da97dfc52c67690f510"
+    ],
+    [
+      "M",
+      1,
+      185.19733979243614,
+      55.3231598605653,
+      72.55807057248357,
+      34.544568672084345,
+      97,
+      139,
+      1.1856921378032423,
+      "e8f8b6997954990f689495e3637ecda5b668ce3653ffdd69f9d39e996d3d5976"
+    ],
+    [
+      "M",
+      2,
+      150.16575305695244,
+      53.93291281685154,
+      76.44825201614496,
+      36.17730475763256,
+      90,
+      117,
+      1.1238159489644608,
+      "f8fa9a8be8664781a76466340261f78f7a690e86b37af4d24430a122978512bb"
+    ],
+    [
+      "C",
+      1,
+      64.95708293572126,
+      46.23626788280657,
+      70.89637570750791,
+      40.63708673952539,
+      50,
+      64,
+      0.6421296422966472,
+      "381d5ae859c45ba51c7356db5c41cf430e904a0d940092d024e0efaa2c38a663"
+    ],
+    [
+      "C",
+      2,
+      60.74579670230519,
+      47.6607663866916,
+      68.9616853435205,
+      34.197421257816,
+      47,
+      64,
+      0.5230508326565341,
+      "405333131c224ea3e328a61625db8a717d605d6eb14018cca19b431c3e441730"
+    ],
+    [
+      "A",
+      1,
+      64.95708293572126,
+      46.23626788280657,
+      70.89637570750791,
+      40.63708673952539,
+      50,
+      64,
+      0.6421296422966472,
+      "dbe7386649ced46eb221c8a0831f9bca4f10a39f11433cba4eb20c204badddcb"
+    ],
+    [
+      "A",
+      2,
+      60.74579670230519,
+      47.6607663866916,
+      68.9616853435205,
+      34.197421257816,
+      47,
+      64,
+      0.5230508326565341,
+      "84ef0c2e372b02299ff5dc3ad9eba9310e4dd8d7a85b16bd80af5f13ffcc9acc"
+    ]
+  ],
+  "integrity": {
+    "all_exit_zero": true,
+    "extra_cashflows": 0,
+    "errors": 0,
+    "forced": 0,
+    "max_abs_ledger_residual": 1.0800249583553523e-12,
+    "parity_fields": [
+      "Summary",
+      "Ledger",
+      "OrderLedger",
+      "CashLedger",
+      "EquityCurve",
+      "Annual",
+      "Monthly"
+    ],
+    "risk_evaluations_per_arm": 437,
+    "risk_rotations_per_arm": 0
+  },
+  "archive": {
+    "name": "RIZAN_CP208A_FRESH2025_EVIDENCE.zip",
+    "sha256": "2d977e3e576a96beb2acd2b4ff9011ca09470fde0bcf5d6d5d257e2e6b888952",
+    "bytes": 777577
+  },
+  "limitations": [
+    "Reconstructed fresh cohort, not CP206 exact profile/reference.",
+    "M growth-all proxy, not M5/CP187. M shadow mask7 differs from main mask5 until graduation.",
+    "Partial 2025 horizon; no full five-year or continuous matrix.",
+    "Sampled equity MC, not controller-in-loop. No LIVE changes."
+  ],
+  "decision": "Reject promotion; zero incremental risk rotations, fix shadow-execution contract parity and opportunity attribution before universal qualification."
+}
