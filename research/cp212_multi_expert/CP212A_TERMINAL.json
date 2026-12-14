@@ -1,0 +1,208 @@
+{
+  "checkpoint": "CP212A",
+  "status": "EXECUTED_RESEARCH_CONTRACT_FIXTURES_ONLY_NO_NATIVE_INTEGRATION",
+  "parent": "3f48dd1ee2fe1b64322a456a56fc908175a06cc3",
+  "source_commit": "ea3b0f2b77159966e9e2f7a8ff4f2d7e4545f372",
+  "source_blob": "9ee0f5eb8c67c28b3b953ab5900e2ecbf50d8ba5",
+  "tests": {
+    "passed": 20,
+    "failed": 0,
+    "names": [
+      "independent donor state",
+      "future and same-time exclusion",
+      "later cost close and receipt maturity",
+      "symbol and side isolation",
+      "sparse samples unknown",
+      "paired-cost disagreement abstains",
+      "duplicate and mismatched observation rejected",
+      "malformed return and time rejected",
+      "protected cold start",
+      "unverified donor cannot enter",
+      "positive alternative wins duplicate opportunity",
+      "multiple independent opportunities admitted",
+      "margin reservation atomic within batch",
+      "aggregate stress budget respected",
+      "no artificial position count cap",
+      "pending reconciliation fails closed",
+      "unaffordable higher edge cannot suppress affordable incumbent",
+      "unknown or invalid snapshot fails closed",
+      "negative incumbent not blindly retained",
+      "calendar translation invariance"
+    ]
+  },
+  "receipt_analysis": {
+    "source": "RIZAN_CP211C_NATIVE_DIAGNOSTIC_EVIDENCE.zip",
+    "sha256": "188e078ab754466eedc267d31d65254cec9db7c540f4a2257e863d6239ca97fd",
+    "period": "2019",
+    "monthly_returns_rounded_8dp": {
+      "M5": [
+        [
+          -0.01874215,
+          1.38226995,
+          0.72191118,
+          1.91474934,
+          0.00472658,
+          0.08428747,
+          0.0279601,
+          -0.05699706,
+          0.30746205,
+          0.13596928,
+          -0.06627577,
+          -0.0742306
+        ],
+        [
+          -0.03810227,
+          1.3637692,
+          0.7178545,
+          1.8967096,
+          0.00153334,
+          0.07699051,
+          0.01908508,
+          -0.06586251,
+          0.2522187,
+          0.13191413,
+          -0.06750735,
+          -0.06219687
+        ]
+      ],
+      "F45": [
+        [
+          -0.01874215,
+          1.33263977,
+          0.73273596,
+          1.94422503,
+          0.00474896,
+          0.08468475,
+          0.02703689,
+          -0.05787384,
+          0.29587842,
+          0.13682351,
+          -0.06419262,
+          -0.05698191
+        ],
+        [
+          -0.05060227,
+          1.29411111,
+          0.71101366,
+          1.89446474,
+          0.00173553,
+          0.08112411,
+          0.01849593,
+          -0.07112081,
+          0.24652231,
+          0.12737194,
+          -0.06240601,
+          -0.06282043
+        ]
+      ],
+      "F40": [
+        [
+          -0.02904215,
+          1.29445706,
+          0.62520815,
+          1.93573237,
+          0.00678188,
+          0.09137051,
+          0.02990683,
+          -0.06183454,
+          0.32984577,
+          0.13804617,
+          -0.05991229,
+          -0.07493373
+        ],
+        [
+          -0.05060227,
+          1.2075457,
+          0.6042023,
+          1.8941483,
+          0.00417934,
+          0.0824183,
+          0.02632938,
+          -0.07599262,
+          0.26258863,
+          0.13168352,
+          -0.06286697,
+          -0.06152453
+        ]
+      ],
+      "M7": [
+        [
+          -0.01874215,
+          1.38226995,
+          0.72191118,
+          1.91474934,
+          0.00472658,
+          0.08428747,
+          0.0279601,
+          -0.05699706,
+          0.30746205,
+          0.13596928,
+          -0.06627577,
+          -0.0742306
+        ],
+        [
+          -0.03810227,
+          1.3637692,
+          0.7178545,
+          1.8967096,
+          0.00153334,
+          0.07699051,
+          0.01908508,
+          -0.06586251,
+          0.2522187,
+          0.13191413,
+          -0.06750735,
+          -0.06219687
+        ]
+      ]
+    },
+    "correlations": [
+      {
+        "variant": "M7",
+        "normal_r": 1,
+        "stress_r": 1,
+        "identical_rounded_returns": true
+      },
+      {
+        "variant": "F45",
+        "normal_r": 0.9995820445991193,
+        "stress_r": 0.9996305249189733,
+        "identical_rounded_returns": false
+      },
+      {
+        "variant": "F40",
+        "normal_r": 0.9983460054705218,
+        "stress_r": 0.9972610431347476,
+        "identical_rounded_returns": false
+      }
+    ],
+    "n": 12,
+    "scope": "descriptive only; noncanonical diagnostics, same underlying strategy; not proof of future correlation"
+  },
+  "design_choices": {
+    "local_min": 8,
+    "parent_min": 16,
+    "window_days": 730,
+    "max_observations": 64,
+    "score": "minimum of normal and stressed log-return lower confidence estimates; not calibrated confidence interval",
+    "fallback": "protected incumbent only when unknown/uncertain; no negative-edge fallback",
+    "risk": "50% margin and externally supplied aggregate stress-loss budget, not MC certification",
+    "allocation": "rank native trade intents; no modification of native sizing or contracts; not full weight optimizer"
+  },
+  "donor_integration": {
+    "CP136A": "not attached",
+    "CP187": "not attached; exact reference missing",
+    "CP200": "not attached",
+    "M5": "not attached; noncanonical receipts available",
+    "CP205C": "not attached; protected"
+  },
+  "limitations": [
+    "20 deterministic fixtures, not native C# or market replay",
+    "No real broker reconciliations or live orders",
+    "No new ending balance, DD or MC",
+    "No proof of future optimal profit",
+    "No persistent disk state or synchronized native donor adapters yet",
+    "Prototype caller must supply verified identity, trusted affordability and risk snapshot; not a production trust boundary"
+  ],
+  "decision": "No promotion. Preserve incumbent; implement native adapters, exact donor parity and controller-in-loop validation next."
+}
