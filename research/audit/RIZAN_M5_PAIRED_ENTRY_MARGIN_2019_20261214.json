@@ -1,0 +1,186 @@
+{
+  "checkpoint": "LEGACY_GEOMETRY_M5_PAIRED_ENTRY_MARGIN_2019",
+  "prior_1x": "5d8b0e9ca580444a047025f0302688defbae4d1b",
+  "scope": "Two new terminal native cost-2x runs from USD 100, path B, exact CP173A inputs with 2018 warm-up for XAU/EUR; borrow CP136A profile geometry with no seed/addon; not original M5 reproduction.",
+  "archive_artifact": 16600918784,
+  "archive_sha256": "1e357db88e488a7ca8044bdae21252bcf54e61195daf9a5e2220a5c8cffcb5a3",
+  "runtime_dll_sha256": "c1b3aaf7667514974ac47b9aa1609f33d09b077c6e7c3be520c974e4935aaa98",
+  "input_sha256": {
+    "BTCUSD_M1.csv": "fb759de11772c1cf1d321f7863b660c0285367d7e3c5dfa3d36008e78dcc2915",
+    "eur_2012_2026.csv": "720bc73cb83a6113e01ab0755384be3856ce9241249b7f23e1dd3e37b792fe1b",
+    "xau_2012_2026.csv": "62c823d8e6d260b8f977f6a35264bff6db053ac738b4c0f54da075ea97728dd1"
+  },
+  "profile": [
+    {
+      "Id": "diag_legacy_growth_m5",
+      "Mode": "off",
+      "Year": 2019,
+      "EndYear": 2019,
+      "Seed": null,
+      "GrowthRisk": 20.75,
+      "EarlyMask": 5,
+      "EarlyThreshold": 1000,
+      "XauRisk": 1.65,
+      "EurRisk": 0.8,
+      "BtcBatchOrders": 128,
+      "BtcBatchSeconds": 600,
+      "BtcBatchRisk": 0.025,
+      "BtcBuyTarget": 18,
+      "BtcBuyHours": 72,
+      "EarlyRiskMask": 0,
+      "Addon": null
+    }
+  ],
+  "actual_cutoff": "2019-12-31T21:59:00Z",
+  "reproduction": "GitHub Actions artifact 16600918784; verify runtime and use the exact CP173A 2019 input hashes above. For each arm freshly create a distinct work directory and out subdirectory. Environment only PATH, HOME, LC_ALL=C, BTC_INPUT, MACRO_DATA pointing to a JSON array [], RESEARCH_PATH=B, RESEARCH_COST, RESEARCH_CONFIGS. Run NovemberReplay <XAU> <EUR> <work>/out/receipt.json replay 2019 2019. Use independent caches per arm. Require terminal exit and balance reconciliation. Set RESEARCH_COST=2 in both arms. Omit RESEARCH_ENTRY_MARGIN in the baseline; set it to 0.40 in the guarded arm. All other settings unchanged.",
+  "monte_carlo_method": "Non-circular sampled equity block bootstrap: 4,000 paths per width 12/24/48/96, worst P95. Not directly identical to benchmark circular MC and not controller-in-loop.",
+  "result_2x": {
+    "baseline": {
+      "exit": 0,
+      "cost": 2,
+      "entry_margin_override": null,
+      "balance": 1293.7306251980233,
+      "dd_pct": 55.26510830602464,
+      "margin_pct": 51.43086550174187,
+      "baskets": 106,
+      "baskets_per_month": 8.833333333333334,
+      "request_count": 301,
+      "closed_orders": 301,
+      "asset_realized_attribution": {
+        "XAUUSD": {
+          "closed_orders": 167,
+          "net_pnl": 6.876750000231057
+        },
+        "EURUSD": {
+          "closed_orders": 118,
+          "net_pnl": 202.01152631584515
+        },
+        "BTCUSD": {
+          "closed_orders": 16,
+          "net_pnl": 984.8423488819267
+        }
+      },
+      "mc_p95_pct": 66.95023946014426,
+      "mc_by_width": {
+        "12": {
+          "paths": 4000,
+          "p95": 62.155061772094946,
+          "p99": 71.26182709529226,
+          "breach60": 270
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 65.380998144717,
+          "p99": 73.7006252406189,
+          "breach60": 401
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 66.11138846438503,
+          "p99": 76.02476682593924,
+          "breach60": 444
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 66.95023946014426,
+          "p99": 75.04467032559069,
+          "breach60": 548
+        }
+      },
+      "receipt_sha256": "31082e1d12690df2e5ab22d0c17b9cac629739a1dcfa3670eda165c93e977f23",
+      "tape_sha256": {
+        "xau": "00a40c54884acbee676487f5040b842302cdf98ba3932c3866d92b7716aaadcf",
+        "eur": "49354d05cc96ff21af8b59012f9536fd74e475584487201178174e272a3c83be"
+      },
+      "cash_reconciliation_residual": -2.0463630789890885e-11
+    },
+    "guarded": {
+      "exit": 0,
+      "cost": 2,
+      "entry_margin_override": 0.4,
+      "balance": 1190.4678213203188,
+      "dd_pct": 53.959954355125184,
+      "margin_pct": 42.44193804172648,
+      "baskets": 107,
+      "baskets_per_month": 8.916666666666666,
+      "request_count": 290,
+      "closed_orders": 290,
+      "asset_realized_attribution": {
+        "XAUUSD": {
+          "closed_orders": 164,
+          "net_pnl": 42.461450000208664
+        },
+        "EURUSD": {
+          "closed_orders": 110,
+          "net_pnl": 162.04052631583866
+        },
+        "BTCUSD": {
+          "closed_orders": 16,
+          "net_pnl": 885.9658450042482
+        }
+      },
+      "mc_p95_pct": 66.97500407038429,
+      "mc_by_width": {
+        "12": {
+          "paths": 4000,
+          "p95": 61.70210000626595,
+          "p99": 71.78196200971098,
+          "breach60": 261
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 64.932471521366,
+          "p99": 74.6684521368156,
+          "breach60": 371
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 64.88958781973896,
+          "p99": 75.06203034945473,
+          "breach60": 414
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 66.97500407038429,
+          "p99": 73.59420173937899,
+          "breach60": 521
+        }
+      },
+      "receipt_sha256": "163632dfc85fc29d4bf4a4b66099de64fbfa537ce2a574908267a57b454e47ee",
+      "tape_sha256": {
+        "xau": "00a40c54884acbee676487f5040b842302cdf98ba3932c3866d92b7716aaadcf",
+        "eur": "49354d05cc96ff21af8b59012f9536fd74e475584487201178174e272a3c83be"
+      },
+      "cash_reconciliation_residual": -2.319211489520967e-11
+    }
+  },
+  "result_1x_already_verified": {
+    "baseline": {
+      "cost": 1,
+      "entry_margin_fraction_override": null,
+      "ending_balance": 3454.5757909895556,
+      "margin_pct": 52.26480264432963,
+      "dd_pct": 53.224079205608035,
+      "accepted_baskets": 110,
+      "exit": 0,
+      "mc_non_circular_p95_pct": 65.91245552998697,
+      "receipt_sha256": "5b0b27e15ea39ad15c88929ed4188d08f429db07e08e1f85e94178dc07dc37e7"
+    },
+    "guarded": {
+      "cost": 1,
+      "entry_margin_fraction_override": 0.4,
+      "ending_balance": 3193.5319693369233,
+      "margin_pct": 41.70996001746,
+      "dd_pct": 53.13742604090822,
+      "accepted_baskets": 109,
+      "exit": 0,
+      "mc_non_circular_p95_pct": 65.14645102491917,
+      "receipt_sha256": "c333ccab1839dea3d30dc8abf0d003e0b90e5478710cc7c2088a3fc1216c027b"
+    }
+  },
+  "decision": "Keep 0.40 as diagnostic margin control only. Both costs meet measured margin limit with the guard, but fail 60% sampled MC P95 and basket frequency. Seek donor-native tail-loss controls rather than further tightening entry margin alone. No LIVE, frozen, or main changes.",
+  "related_not_equivalent": {
+    "CP211C": "3f48dd1ee2fe1b64322a456a56fc908175a06cc3 uses different XAU/EUR hashes, path A and no XAU fills",
+    "CP212D": "b8489de87e8aa31e30a0ac4f851334af35897be4 reproduced original M5 annual totals using reconstructed settings; not matched to this diagnostic or a complete five-year replication."
+  }
+}
