@@ -30,7 +30,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/cp212e"
           (cd native-base && sha256sum -c SHA256SUMS) | tee "$RUNNER_TEMP/cp212e/source-check.log"
           python research/cp212_multi_expert/native_bridge/apply_cp212e.py native-base
-          dotnet publish native-base/native_replay/NovemberReplay.csproj -c Release -r linux-x64 --self-contained true -o "$RUNNER_TEMP/cp212e/runtime" | tee "$RUNNER_TEMP/cp212e/build.log"
+          dotnet publish native-base/native_replay/NovemberReplay.csproj -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/cp212e/runtime" | tee "$RUNNER_TEMP/cp212e/build.log"
           p="$RUNNER_TEMP/cp212e/runtime/NovemberReplay"
           "$p" --cp212e-selftest | tee "$RUNNER_TEMP/cp212e/fixtures.log"
           grep -Fx 'CP212E PASS 11/11' "$RUNNER_TEMP/cp212e/fixtures.log"
