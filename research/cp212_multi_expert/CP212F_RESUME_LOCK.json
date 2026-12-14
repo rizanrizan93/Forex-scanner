@@ -1,0 +1,73 @@
+{
+  "checkpoint": "CP212F_RESUME_HANDOFF_AND_COLD_WALLET_EVIDENCE_AUDIT",
+  "parent": "51a58cbe5c3f2e54eb9fac46f4444b41bc052e8c",
+  "status": "RESUME_PREFLIGHT_PASS_NO_NEW_FINANCIAL_REPLAY",
+  "branch": "research/cp212-multi-expert-20261214",
+  "terminal": "research/cp212_multi_expert/CP212E_TERMINAL.json",
+  "runtime": {
+    "artifact": 16813898659,
+    "run": 49404324826,
+    "archive_sha256": "7f57eb4d6d4b639795f0a7f04e2cd19bd23441077986336071b89c7997514ac2",
+    "dll_sha256": "6f4ebd737ad902be87352acd6a71cd96bd08cda0ab9ded515101e59a76c45309",
+    "manifest_members": 187
+  },
+  "verified": {
+    "bundle_files": 17,
+    "runtime_members": 187,
+    "existing_arms_reused": 6,
+    "new_arms": 0
+  },
+  "audit": {
+    "source": "CP212B M5 executed diagnostic pairs, 2019, noncanonical",
+    "pairs": 49,
+    "groups": [
+      [
+        "BTCUSD",
+        "Sell",
+        "INCUMBENT",
+        5,
+        1
+      ],
+      [
+        "EURUSD",
+        "Buy",
+        "GUARD47",
+        26,
+        3
+      ],
+      [
+        "BTCUSD",
+        "Buy",
+        "INCUMBENT",
+        3,
+        1
+      ],
+      [
+        "EURUSD",
+        "Sell",
+        "GUARD47",
+        8,
+        0
+      ],
+      [
+        "BTCUSD",
+        "Buy",
+        "BTC_H4_BREAK40_ALL",
+        7,
+        0
+      ]
+    ],
+    "columns": [
+      "symbol",
+      "side",
+      "origin",
+      "all_pairs",
+      "both_wallets_50_200"
+    ],
+    "min_required": 8,
+    "max_eligible_at_100": 3,
+    "decision": "Do not promote noncanonical evidence or duplicate variants; need native paired low-wallet observations by contract, with exact signal provenance."
+  },
+  "next": "Resume from existing CP212E runtime, not recreate CP136A/CP187/CP200; qualify positive challenger evidence and compare paired baseline vs active. Continue full donor integration then rolling and continuous matrix. Preserve CP205C and frozen donors. No live deployment.",
+  "scope": "Private resume bundle includes 2012 inputs, seed, market, profile, prior receipts, compiled runtime and base/recovery source archives. It does not contain all 2012–2026 inputs or missing CP187 original reference. No .algo. No new financial replay."
+}
