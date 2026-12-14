@@ -1,0 +1,168 @@
+{
+  "checkpoint": "CP211B_NATIVE_RUNTIME_RECOVERY_BTC_PREFIX",
+  "status": "THREE_ORIGINAL_NATIVE_RUNTIMES_VERIFIED_12_EXPORTS_COMPLETE_NO_FINANCIAL_REPLAY",
+  "parent": "2532f4c68d341ec73c8d39b20cbeaeddd4473e66",
+  "harness_commit": "a4b49f8da69e573fe89fd35c3d5254fbfe261cb0",
+  "harness_sha256": "6985914bfcfc772e1160a180a30e1f5bcca63cc678d7b6f87a6872515e33e733",
+  "initial": 100,
+  "leverage": 200,
+  "benchmark_cutoff": "2026-10-09T20:59:00Z",
+  "protected": {
+    "CP205C": "62fda384f7e0e8abbbe1483b2a39596fed62bccd",
+    "CP206A": "d694a4418362cec2988299e2b96984d43c1e1c20",
+    "CP187_freeze": "3d6c64aa5766ff72fdcfaea12ed3dd9e1e61415d"
+  },
+  "runtime": {
+    "CP187": {
+      "artifact": 16642081754,
+      "dll_sha256": "6d5703692de7c1458f3045ade47f29b3bd734fb7d869bc0b6e57617afc39d8f7",
+      "archive_sha256": "b431b014d8b223c9018bdfb63e6ce6a629b7fe62969806ffb8e13e6eb932027a",
+      "manifest_files_ok": 188,
+      "selftest": [
+        "CP187 7/7",
+        "adaptive growth",
+        "early risk",
+        "V3 eight-kernel",
+        "V3 prefix integration fixtures",
+        "V4 broker capacity",
+        "V4 speed mark"
+      ]
+    },
+    "M5": {
+      "artifact": 16600918784,
+      "dll_sha256": "c1b3aaf7667514974ac47b9aa1609f33d09b077c6e7c3be520c974e4935aaa98",
+      "archive_sha256": "1e357db88e488a7ca8044bdae21252bcf54e61195daf9a5e2220a5c8cffcb5a3",
+      "manifest_files_ok": 188,
+      "selftest": [
+        "adaptive growth",
+        "V3 eight-kernel",
+        "V3 prefix integration fixtures",
+        "V4 broker capacity",
+        "V4 speed mark"
+      ]
+    },
+    "CP179": {
+      "artifact": 16608178301,
+      "dll_sha256": "da733f61f4676dfc38ed88ea15f9baa540da50900bb190a5c1563e4baa3f1c6d",
+      "archive_sha256": "15a871a5c8b71cc6c92c4eb9c732f1512b4715a49b812be6e0c231151d8ca8a9",
+      "manifest_files_ok": 188,
+      "selftest": [
+        "adaptive growth",
+        "V3 eight-kernel",
+        "V3 prefix integration fixtures",
+        "V4 broker capacity",
+        "V4 speed mark"
+      ]
+    }
+  },
+  "source": {
+    "artifact": 16641089977,
+    "archive_sha256": "814c4b3242487d8854ac7ad2900dea19aeece13e29a56df5d952d296926860cd",
+    "manifest_files_ok": 47
+  },
+  "data": {
+    "BTC": {
+      "source": [
+        "RIZAN_BTC_RAW_20261113_PART_1.zip",
+        "RIZAN_BTC_RAW_20261113_PART_2.zip"
+      ],
+      "compressed_sha256": "cb2742468de731d3ac785e0ad2bd96d3f419bbbc8cbef1ec7eaefb083b7fd6b4",
+      "raw_sha256": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504",
+      "raw_rows": 4096800,
+      "raw_end": "2026-10-15T23:59:00Z",
+      "slices": {
+        "2019": {
+          "rows": 525600,
+          "sha256": "fb759de11772c1cf1d321f7863b660c0285367d7e3c5dfa3d36008e78dcc2915",
+          "matches": "CP173A/CP210"
+        },
+        "2019_2020": {
+          "sha256": "3e0e5921342076b088dd491d3e53bc93f4c25e4dd9e8c5193cc5739b3845790d"
+        },
+        "2019_2023": {
+          "rows": 2629440,
+          "sha256": "60b3ecf759f5d3a5ae97607aacb15e73792e8d786f9613af173f6288b4a4c4a3",
+          "matches": "CP174B"
+        },
+        "2019_cutoff": {
+          "rows": 4087980,
+          "sha256": "1a789e0f8f461addc40bb03adf57eb387d55492816548f28db0160786941caeb",
+          "matches": "CP209A"
+        }
+      }
+    },
+    "XAU": "not recovered",
+    "EUR": "not recovered"
+  },
+  "reference": {
+    "original_rows": 2745,
+    "reconstructed_rows_carried_from_CP211": 1823,
+    "missing_count_difference": 922,
+    "new_rows": 0,
+    "original_sha256": "87d517dcaf8f333d5dd68d85f835b0a1ffdd1edac5332bca9d205ead594b1049",
+    "exact": false
+  },
+  "native_prefix": {
+    "scope": "default BTC source tape export; not strategy execution",
+    "cutoff": "2019-12-31T20:00:00Z",
+    "fresh_processes_per_batch": 6,
+    "batches": 2,
+    "exit_zero": 12,
+    "CP187": {
+      "2019": {
+        "signals": 28,
+        "sha256": "d30ff8a1e7e1af339edc1d08b50aaf12aa260c7f0a2c634780ba3379236dd12f"
+      },
+      "20192020": {
+        "signals": 63,
+        "sha256": "6447d059f20423c2cf5519811c473f60a73bbc3a4d391fb8f3e43b2eaf417e87"
+      },
+      "prefix_equal": true,
+      "compared_signals": 28
+    },
+    "M5": {
+      "2019": {
+        "signals": 28,
+        "sha256": "d30ff8a1e7e1af339edc1d08b50aaf12aa260c7f0a2c634780ba3379236dd12f"
+      },
+      "20192020": {
+        "signals": 63,
+        "sha256": "6447d059f20423c2cf5519811c473f60a73bbc3a4d391fb8f3e43b2eaf417e87"
+      },
+      "prefix_equal": true,
+      "compared_signals": 28
+    },
+    "CP179": {
+      "2019": {
+        "signals": 28,
+        "sha256": "d30ff8a1e7e1af339edc1d08b50aaf12aa260c7f0a2c634780ba3379236dd12f"
+      },
+      "20192020": {
+        "signals": 63,
+        "sha256": "6447d059f20423c2cf5519811c473f60a73bbc3a4d391fb8f3e43b2eaf417e87"
+      },
+      "prefix_equal": true,
+      "compared_signals": 28
+    },
+    "cross_runtime_equal": true,
+    "report_sha256": "b110f9367328698d2988d338713e5409027aa7478b358f2e84e44d16743ebebb"
+  },
+  "source_findings": [
+    "AdaptiveGrowthBrain has static dictionaries/states and Build clears them; independent in-process persistent donor contexts require refactoring or isolated processes.",
+    "Replay uses unkeyed ../fresh_xau_tape.json and ../fresh_eur_tape.json; TapeCache reads existing cache without input identity. Isolate cache per runtime/input/profile/start in research harness.",
+    "SeedSettings.Current, Period.StartYear and EarlyPolicy are global static configuration; do not multiplex donor contexts directly."
+  ],
+  "evidence": {
+    "archive": "RIZAN_CP211B_NATIVE_RECOVERY_EVIDENCE.zip",
+    "sha256": "31211eba5b127ec408dbf18b808f1b19ac93188a0917a2bf757c87c720cd4d1a",
+    "bytes": 18470,
+    "contains": "manifest check outputs, native selftests, six native export logs and signal tapes, report and harness; no runtime or raw market files"
+  },
+  "limitations": [
+    "No additional CP187 reference observations recovered. CP175 raw ledger archive not accessible; older BTC artifact 12168391422 returned 404, recovered BTC from Library instead.",
+    "BTC signal parity alone does not establish donor execution parity, full causality, growth or risk qualification. No new balance, DD or MC; no XAU/EUR data, exact profile or seed tape for financial replay.",
+    "M5 and CP179 artifacts downloaded locally but not newly persisted as GitHub binaries. CP187 protected frozen archive already exists.",
+    "No LIVE changes."
+  ],
+  "decision": "Preserve all donors and protected incumbent. Native runtime and BTC data recovery succeeded. Next recover CP174B exact XAU/EUR market inputs, exact M5 profiles, run paired original native growth-only ledger replay and recover reference only with true evidence."
+}
