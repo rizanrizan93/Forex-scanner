@@ -1,0 +1,88 @@
+{
+  "checkpoint": "CP209B_DONOR_RECOVERY_AUDIT",
+  "status": "AUDIT_COMPLETE_NO_NEW_FINANCIAL_REPLAY",
+  "parent": "3340cffcec3c8d6e5c30cc18fc0a456d4dc73d4b",
+  "protected_incumbent": "CP205C",
+  "protected_growth_challenger": "CP206A",
+  "audit": {
+    "native_receipts": 30,
+    "selector_enabled_arms": 0,
+    "seed_handoff_change_arms": 0,
+    "native_growth_enabled_at_end_arms": 0,
+    "starts_2017_2026_seed_negative_arms": 20,
+    "starts_2017_2026_nonseed_positive_arms": 17,
+    "starts_2016_2026_seed_unaffordable_minlot_rejections": 36142,
+    "normal_attribution_examples": [
+      [
+        2017,
+        -77.63,
+        83.66
+      ],
+      [
+        2018,
+        -77.71,
+        88.5
+      ],
+      [
+        2019,
+        -32.34,
+        35.12
+      ],
+      [
+        2020,
+        -168.51,
+        269.79
+      ],
+      [
+        2021,
+        -32.37,
+        65.4
+      ],
+      [
+        2022,
+        -39.93,
+        110.42
+      ],
+      [
+        2023,
+        -62.13,
+        39.6
+      ],
+      [
+        2024,
+        -198.12,
+        301.31
+      ],
+      [
+        2025,
+        -17.54,
+        -17.56
+      ],
+      [
+        2026,
+        -14.7,
+        11.53
+      ]
+    ]
+  },
+  "CP187": {
+    "runtime_artifact": 16642081754,
+    "source_artifact": 16641089977,
+    "dll_sha256": "6d5703692de7c1458f3045ade47f29b3bd734fb7d869bc0b6e57617afc39d8f7",
+    "reference_sha256_expected": "87d517dcaf8f333d5dd68d85f835b0a1ffdd1edac5332bca9d205ead594b1049",
+    "reference_recovered": false,
+    "source_runtime_manifest_checks": "PASS",
+    "reference_voting_selftest": "7/7 PASS"
+  },
+  "evidence": {
+    "name": "CP209B_DONOR_RECOVERY_AUDIT.json",
+    "sha256": "016bf5c683bd82ac13e8b761e879a4eaa4d597fedf57358993d587b368bff961"
+  },
+  "acceptance": "Protect CP136A early rolling normal and stress and CP205C subsequent rolling growth; assess all starts using identical configuration, no calendar routing. Historical references not prospective proof. No financial promotion until paired risk qualification.",
+  "decision": "Do not use CP209A as new base; restore CP205C selector and protect original donor contracts. Recover exact CP187 reference, then independent strategy execution and event-local comparative allocation. No LIVE changes.",
+  "limitations": [
+    "Historical attribution is not counterfactual replay.",
+    "No new financial replay or selector implementation in this checkpoint.",
+    "Exact CP187 reference unavailable."
+  ]
+}
