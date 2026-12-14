@@ -1,0 +1,295 @@
+{
+  "legacy_geometry_probe": {
+    "cost": 1,
+    "ending_balance": 3454.5757909895556,
+    "margin_pct": 52.26480264432963,
+    "dd_pct": 53.224079205608035,
+    "accepted_baskets": 110,
+    "profile": [
+      {
+        "Id": "diag_legacy_growth_m5",
+        "Mode": "off",
+        "Year": 2019,
+        "EndYear": 2019,
+        "Seed": null,
+        "GrowthRisk": 20.75,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000,
+        "XauRisk": 1.65,
+        "EurRisk": 0.8,
+        "BtcBatchOrders": 128,
+        "BtcBatchSeconds": 600,
+        "BtcBatchRisk": 0.025,
+        "BtcBuyTarget": 18,
+        "BtcBuyHours": 72,
+        "EarlyRiskMask": 0,
+        "Addon": null
+      }
+    ],
+    "scope": "CP136A archived profile with seed/addon removed, only M5 normal arm as control recovery probe; no archived CP136A env switches enabled. Not CP173A parity."
+  },
+  "checkpoint": "M5_DEFAULT_PARAMETERS_MASK_ABLATION_2019",
+  "scope": "Native CP171/M5 runtime, CP173A exact XAU/EUR/BTC inputs. One cold start, same native path B and all source code defaults except EarlyMask (5 vs 7); no seed/addon, macro off, no adaptive brain or environment overrides. Diagnostic, not the original CP173A profile; no CP174B full run.",
+  "native_workflow_zip_sha256": "1e357db88e488a7ca8044bdae21252bcf54e61195daf9a5e2220a5c8cffcb5a3",
+  "dll_sha256": "c1b3aaf7667514974ac47b9aa1609f33d09b077c6e7c3be520c974e4935aaa98",
+  "inputs_sha256": {
+    "BTCUSD_M1.csv": "fb759de11772c1cf1d321f7863b660c0285367d7e3c5dfa3d36008e78dcc2915",
+    "eur_2012_2026.csv": "720bc73cb83a6113e01ab0755384be3856ce9241249b7f23e1dd3e37b792fe1b",
+    "xau_2012_2026.csv": "62c823d8e6d260b8f977f6a35264bff6db053ac738b4c0f54da075ea97728dd1"
+  },
+  "profiles": {
+    "5": [
+      {
+        "Id": "diag_m5",
+        "Mode": "off",
+        "Year": 2019,
+        "EndYear": 2019,
+        "EarlyMask": 5,
+        "EarlyThreshold": 1000
+      }
+    ],
+    "7": [
+      {
+        "Id": "diag_m7",
+        "Mode": "off",
+        "Year": 2019,
+        "EndYear": 2019,
+        "EarlyMask": 7,
+        "EarlyThreshold": 1000
+      }
+    ]
+  },
+  "actual_cutoff": "2019-12-31T21:59:00Z",
+  "mc_method": "Non-circular sampled equity block bootstrap: 4,000 paths per width 12/24/48/96, worst P95. Not directly identical to benchmark circular MC and not controller-in-loop.",
+  "arms": [
+    {
+      "mask": 5,
+      "cost": 1,
+      "exit": 0,
+      "balance": 2560.0763821129785,
+      "benchmark_cp173a_balance": 3126.477548165116,
+      "balance_delta": -566.4011660521373,
+      "floating_dd_pct": 52.46421979229508,
+      "margin_pct": 51.27946688502841,
+      "accepted_baskets": 108,
+      "accepted_baskets_per_month": 9.0,
+      "mc_non_circular_p95_pct": 63.78080829020888,
+      "mc_by_block": {
+        "12": {
+          "paths": 4000,
+          "p95": 60.78212340265562,
+          "p99": 70.23260865923021,
+          "breach60": 224
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 63.1595263712541,
+          "p99": 72.67210650476083,
+          "breach60": 317
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 61.42357794980049,
+          "p99": 71.28069838113848,
+          "breach60": 244
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 63.78080829020888,
+          "p99": 72.12630644295476,
+          "breach60": 336
+        }
+      },
+      "closed_orders_by_symbol": {
+        "BTCUSD": 16,
+        "EURUSD": 122,
+        "XAUUSD": 183
+      },
+      "request_count": 321,
+      "first_balance_equity_1000": "2019-04-02T05:19:25Z",
+      "receipt_sha256": "9fd0b2f6ee777b3e307c66d91ff4e10afbff322c453be68cc1a9c9abb3b0c42d",
+      "fresh_tape_hashes": {
+        "xau": "00a40c54884acbee676487f5040b842302cdf98ba3932c3866d92b7716aaadcf",
+        "eur": "49354d05cc96ff21af8b59012f9536fd74e475584487201178174e272a3c83be"
+      }
+    },
+    {
+      "mask": 5,
+      "cost": 2,
+      "exit": 0,
+      "balance": 941.3160091606208,
+      "benchmark_cp173a_balance": 1150.6744751914307,
+      "balance_delta": -209.35846603080995,
+      "floating_dd_pct": 55.52182528077019,
+      "margin_pct": 51.52205244309338,
+      "accepted_baskets": 104,
+      "accepted_baskets_per_month": 8.666666666666666,
+      "mc_non_circular_p95_pct": 67.60259469383591,
+      "mc_by_block": {
+        "12": {
+          "paths": 4000,
+          "p95": 64.48867175062102,
+          "p99": 74.5151568783074,
+          "breach60": 370
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 67.41523090734137,
+          "p99": 76.73574847015432,
+          "breach60": 512
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 67.27003426864114,
+          "p99": 76.08895996924637,
+          "breach60": 545
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 67.60259469383591,
+          "p99": 75.70755371666145,
+          "breach60": 543
+        }
+      },
+      "closed_orders_by_symbol": {
+        "BTCUSD": 16,
+        "EURUSD": 105,
+        "XAUUSD": 157
+      },
+      "request_count": 278,
+      "first_balance_equity_1000": "2019-04-02T05:19:25Z",
+      "receipt_sha256": "4581e72bc4aa5b00331f66ec9e8a621f7b79d5fdff4147c22ea7d5fee5b6affd",
+      "fresh_tape_hashes": {
+        "xau": "00a40c54884acbee676487f5040b842302cdf98ba3932c3866d92b7716aaadcf",
+        "eur": "49354d05cc96ff21af8b59012f9536fd74e475584487201178174e272a3c83be"
+      }
+    },
+    {
+      "mask": 7,
+      "cost": 1,
+      "exit": 0,
+      "balance": 2162.1382012699737,
+      "benchmark_cp173a_balance": 1343.7799380129018,
+      "balance_delta": 818.3582632570719,
+      "floating_dd_pct": 52.42249611711739,
+      "margin_pct": 51.381843905493085,
+      "accepted_baskets": 124,
+      "accepted_baskets_per_month": 10.333333333333334,
+      "mc_non_circular_p95_pct": 63.642619217456605,
+      "mc_by_block": {
+        "12": {
+          "paths": 4000,
+          "p95": 60.56725481542124,
+          "p99": 71.27873508590056,
+          "breach60": 224
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 62.89234453630519,
+          "p99": 72.9721633883797,
+          "breach60": 308
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 61.549259372308754,
+          "p99": 71.49805906673376,
+          "breach60": 248
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 63.642619217456605,
+          "p99": 73.06293731622586,
+          "breach60": 309
+        }
+      },
+      "closed_orders_by_symbol": {
+        "XAUUSD": 206,
+        "BTCUSD": 16,
+        "EURUSD": 121
+      },
+      "request_count": 343,
+      "first_balance_equity_1000": "2019-06-24T18:54:36Z",
+      "receipt_sha256": "64f1f793bda7c2b639cd05d9f42df708c9465745cfec9fee18f1d68fb11408d0",
+      "fresh_tape_hashes": {
+        "xau": "00a40c54884acbee676487f5040b842302cdf98ba3932c3866d92b7716aaadcf",
+        "eur": "49354d05cc96ff21af8b59012f9536fd74e475584487201178174e272a3c83be"
+      }
+    },
+    {
+      "mask": 7,
+      "cost": 2,
+      "exit": 0,
+      "balance": 782.5933637365524,
+      "benchmark_cp173a_balance": 821.4562331202874,
+      "balance_delta": -38.86286938373496,
+      "floating_dd_pct": 52.29235507753638,
+      "margin_pct": 51.30856934638905,
+      "accepted_baskets": 122,
+      "accepted_baskets_per_month": 10.166666666666666,
+      "mc_non_circular_p95_pct": 66.13507947702408,
+      "mc_by_block": {
+        "12": {
+          "paths": 4000,
+          "p95": 66.13507947702408,
+          "p99": 75.59046066055176,
+          "breach60": 408
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 65.67535840847239,
+          "p99": 74.85454510674484,
+          "breach60": 464
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 65.35855766197555,
+          "p99": 74.27608565291324,
+          "breach60": 418
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 64.4521920889582,
+          "p99": 72.87365788799755,
+          "breach60": 387
+        }
+      },
+      "closed_orders_by_symbol": {
+        "XAUUSD": 193,
+        "BTCUSD": 16,
+        "EURUSD": 108
+      },
+      "request_count": 317,
+      "first_balance_equity_1000": "2019-06-24T18:54:36Z",
+      "receipt_sha256": "f7531eaa210ead64797c9c7b8d7168ff89f3d61312830a0bf4eb9e18a9aca1e2",
+      "fresh_tape_hashes": {
+        "xau": "00a40c54884acbee676487f5040b842302cdf98ba3932c3866d92b7716aaadcf",
+        "eur": "49354d05cc96ff21af8b59012f9536fd74e475584487201178174e272a3c83be"
+      }
+    }
+  ],
+  "no_live_changes": true,
+  "reproduction": "GitHub Actions artifact 16600918784; verify runtime and use the exact CP173A 2019 input hashes above. For each arm freshly create a distinct work directory and out subdirectory. Environment only PATH, HOME, LC_ALL=C, BTC_INPUT, MACRO_DATA pointing to a JSON array [], RESEARCH_PATH=B, RESEARCH_COST, RESEARCH_CONFIGS. Run NovemberReplay <XAU> <EUR> <work>/out/receipt.json replay 2019 2019. Use independent caches per arm. Require terminal exit and balance reconciliation.",
+  "legacy_without_entry_margin": {
+    "cost": 1,
+    "entry_margin_fraction_override": null,
+    "ending_balance": 3454.5757909895556,
+    "margin_pct": 52.26480264432963,
+    "dd_pct": 53.224079205608035,
+    "accepted_baskets": 110,
+    "exit": 0,
+    "mc_non_circular_p95_pct": 65.91245552998697,
+    "receipt_sha256": "5b0b27e15ea39ad15c88929ed4188d08f429db07e08e1f85e94178dc07dc37e7"
+  },
+  "legacy_with_entry_margin": {
+    "cost": 1,
+    "entry_margin_fraction_override": 0.4,
+    "ending_balance": 3193.5319693369233,
+    "margin_pct": 41.70996001746,
+    "dd_pct": 53.13742604090822,
+    "accepted_baskets": 109,
+    "exit": 0,
+    "mc_non_circular_p95_pct": 65.14645102491917,
+    "receipt_sha256": "c333ccab1839dea3d30dc8abf0d003e0b90e5478710cc7c2088a3fc1216c027b"
+  },
+  "decision": "No candidate passes. Preserve archived CP173A profile as distinct from these defaults and borrowing older geometry. Entry cap sensitivity materially improves observed margin for 1x alone; next pair the same legacy configuration with/without entry cap at 2x, not a promotion. No full five-year financial claim."
+}
