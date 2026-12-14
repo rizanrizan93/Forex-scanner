@@ -1,0 +1,50 @@
+name: CP212H provenance native candidate build
+on:
+  push:
+    branches: ['research/cp212-multi-expert-20261214']
+    paths: ['.github/workflows/rizan-cp212h-provenance-build.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-research-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp198c-fresh-tape-source
+          run-id: 49086686718
+          github-token: ${{ github.token }}
+          path: native-base
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Apply verified CP212E and staged CP212G trace
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cp212h"
+          mkdir -p "$out"
+          (cd native-base && sha256sum -c SHA256SUMS) | tee "$out/source-check.log"
+          python research/cp212_multi_expert/native_bridge/apply_cp212e.py native-base
+          python research/cp212_multi_expert/native_bridge/apply_cp212g_trace.py native-base
+          dotnet publish native-base/native_replay/NovemberReplay.csproj -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$out/runtime" | tee "$out/build.log"
+          p="$out/runtime/NovemberReplay"
+          "$p" --cp212e-selftest | tee "$out/fixtures.log"
+          grep -Fx 'CP212E PASS 11/11' "$out/fixtures.log"
+          "$p" --v3-selftest | tee "$out/v3.log"
+          "$p" --adaptive-growth-selftest | tee "$out/adaptive.log"
+          "$p" --cp187-selftest | tee "$out/reference.log"
+          "$p" --cp198-selftest | tee "$out/hybrid.log"
+          (cd "$out/runtime" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cp212h-provenance-candidate
+          path: ${{ runner.temp }}/cp212h
+          if-no-files-found: error
+          retention-days: 30
