@@ -1,0 +1,105 @@
+{
+  "id": "RIZAN_CP187_NATIVE_REFERENCE_FREEZE_20261214",
+  "status": "ORIGINAL_CODE_AND_RUNTIME_VERIFIED_REFERENCE_CSV_MISSING",
+  "source_commit": "964923b8f9f855cd61c40ad96f004340b86f5623",
+  "original_branch": "research/cp187-independent-reference-20261213",
+  "build_workflow": ".github/workflows/rizan-cp187-reference-evidence.yml",
+  "workflow_run": 49033284095,
+  "source_artifact": 16641089977,
+  "runtime_artifact": 16642081754,
+  "source_manifest_sha256": "44934d9a6f06ddc6d686705ab98e3e0b329ee513d58d27d3752f19133eba69ac",
+  "runtime_manifest_sha256": "c0700a5be3aa0d5e049cbe969cc012995b05614ad189f77afa89438c7bc4e33a",
+  "runtime_dll_sha256": "6d5703692de7c1458f3045ade47f29b3bd734fb7d869bc0b6e57617afc39d8f7",
+  "reference_sha256": "87d517dcaf8f333d5dd68d85f835b0a1ffdd1edac5332bca9d205ead594b1049",
+  "reference_status": "not recovered",
+  "rolling": [
+    [
+      2012,
+      8803.72,
+      2088.57
+    ],
+    [
+      2013,
+      492.93,
+      264.31
+    ],
+    [
+      2014,
+      77.33,
+      59.67
+    ],
+    [
+      2015,
+      2682.36,
+      1441.64
+    ],
+    [
+      2016,
+      5192.71,
+      3316.24
+    ],
+    [
+      2017,
+      30420.65,
+      16116.52
+    ],
+    [
+      2018,
+      1175890.55,
+      57909.09
+    ],
+    [
+      2019,
+      2292238.15,
+      1735314.38
+    ],
+    [
+      2020,
+      22091452.38,
+      2263296.82
+    ],
+    [
+      2021,
+      3890217.43,
+      498564.12
+    ],
+    [
+      2022,
+      16820004.26,
+      1287471
+    ],
+    [
+      2023,
+      16984.88,
+      386.39
+    ],
+    [
+      2024,
+      124.29,
+      117.07
+    ],
+    [
+      2025,
+      51.35,
+      51.05
+    ],
+    [
+      2026,
+      66.55,
+      65.29
+    ]
+  ],
+  "provenance": "CP187 archived terminal; full qualification failed",
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "rolling_columns": [
+    "start_year",
+    "ending_balance_normal",
+    "ending_balance_stress"
+  ],
+  "full_five_year_starts": "2012–2021; later partial to cutoff",
+  "reference_required": "Original 2745-row CP187 native paired-cost reference CSV with exact hash; later CP195/CP198/CP201 references are not interchangeable.",
+  "snapshot_destination": "research/cp187_frozen_snapshot/",
+  "policy": "Research donor only. No LIVE deployment. Do not call M5 identical to CP187. Exact financial replay parity not established without the original reference."
+}
