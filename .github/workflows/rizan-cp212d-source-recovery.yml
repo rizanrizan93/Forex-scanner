@@ -1,0 +1,51 @@
+name: CP212D pinned source recovery bundle
+on:
+  push:
+    branches: ['research/cp212-multi-expert-20261214']
+    paths: ['.github/workflows/rizan-cp212d-source-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '8cc75f41eec185c204dd38487807287334c04585'
+          path: cp117
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '64f4b0a992ec99d2c441b7e804a39bff5e2e3e34'
+          path: cp10512
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '6403284eb7cffcb1e9dad996ab44a17e5dcf33c1'
+          path: cp136a
+          persist-credentials: false
+      - name: Collect exact source only
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/cp212d"
+          mkdir -p "$p"
+          v=cp117/research/rizan_v8_unified_20261205
+          f=cp10512/research/phase10m_10512_permanent_freeze
+          s=cp117/research/rizan_v7_20261204
+          test "$(git -C cp117 rev-parse HEAD:research/rizan_v7_20261204/cp17/cp17_source.py)" = aeff74b6b758b56a13a38483cb151069805f0de2
+          test "$(git -C cp10512 rev-parse HEAD:research/phase10m_10512_permanent_freeze/signal_generators.py)" = 2882a076736936c130929acade7ec1f2ac99a2d0
+          test "$(git -C cp117 rev-parse HEAD:research/rizan_v8_unified_20261205/cp117_frozen/cp103_bootstrap.py)" = a1130d0a66b5b5194455392d3dc0ab3f04bb31ee
+          cp "$s/cp17/cp17_source.py" "$s/cp17/cp17b_seed.py" "$s/cp12/cp12a_seed.py" "$v/cp117_frozen/cp103_bootstrap.py" "$v/CP48_SOURCE15_FIXED_POLICY.json" "$v/regenerate_source15.py" "$f/signal_generators.py" "$f/prepare_inputs.py" "$f/FREEZE_LOCK.json" "$p/"
+          cp "$s/cp17/source15/profile.json" "$p/source15_profile.json"
+          cp cp136a/research/rizan_v8_unified_20261205/caae/cp136a_frozen/profile.json "$p/cp136a_profile.json"
+          test "$(sha256sum "$p/cp136a_profile.json" | cut -d' ' -f1)" = 00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276
+          cd "$p"
+          sha256sum * > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cp212d-pinned-source-recovery
+          path: ${{ runner.temp }}/cp212d
+          if-no-files-found: error
+          retention-days: 30
