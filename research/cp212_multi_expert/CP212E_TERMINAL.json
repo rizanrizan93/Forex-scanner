@@ -1,0 +1,84 @@
+{
+  "checkpoint": "CP212E_NATIVE_ADMISSION_BRIDGE",
+  "parent": "b8489de87e8aa31e30a0ac4f851334af35897be4",
+  "status": "COMPILED_NATIVE_FALLBACK_PARITY_NO_POSITIVE_CHALLENGER_REPLAY_NO_PROMOTION",
+  "base": {
+    "CP198C_build": "ef7b8e5dd9520b06c1f572882b00e4a15f64d232",
+    "source_artifact": 16663849578,
+    "source_archive_sha256": "0819e3545282742a55c3668496f7fb50c2fdea417110dddabffead150381800f",
+    "runtime_sha256": "85d072d74e488b213e34ec0f7ab00c18355b6f5b7fe06e6a4fe8e9b5ae58c0be"
+  },
+  "build": {
+    "source": "6de11aa8913520ebeaa03c8945f37939b6e7b1d7",
+    "patch": "98dca51a46cec4d7a79c65a9b4c32712d7b15bb5",
+    "workflow": "56b3335e6a8bf2bdc6d3c970d3263e99a9b4aaa1",
+    "run": 49404324826,
+    "job": 152062321305,
+    "artifact": 16813898659,
+    "archive_sha256": "7f57eb4d6d4b639795f0a7f04e2cd19bd23441077986336071b89c7997514ac2",
+    "dll_sha256": "6f4ebd737ad902be87352acd6a71cd96bd08cda0ab9ded515101e59a76c45309",
+    "manifest_verified": 187,
+    "fixtures": "11/11, legacy V3, adaptive, CP187 and CP198 selftests pass",
+    "initial_build_failed": "49404140240 missing original REPLAY compile constant; fixed"
+  },
+  "design": {
+    "opt_in": "RESEARCH_CP212_ADMISSION=1",
+    "guards": "original CAAE fallback; conflicting adaptive flags rejected, profile and reference hash required, no seed signal, flat/no pending ownership, original native risk/entry/exit, paired normal+stress log edge with >=8 distinct matured entries same symbol/side/origin and comparable wallet",
+    "rank": "highest min paired lower estimate; no regime feature yet; no persistent donor states; no CP212C allocator integration; early mask may be bypassed only for selected candidate",
+    "reference": "header-only for fallback tests; caller-provided hash does not certify evidence provenance"
+  },
+  "validation": {
+    "period": "2012",
+    "initial": 100,
+    "leverage": 200,
+    "arms": 6,
+    "exit0": 6,
+    "financial_receipt_byte_parity": "all three modes equal within each cost, 20 receipt fields; no new challenger trade",
+    "rows": [
+      {
+        "cost": 1,
+        "ending": 910.3819999999616,
+        "dd": 26.61751902784549,
+        "margin": 23.511122610356267,
+        "pf": 2.0266043900219786,
+        "baskets": 240,
+        "receipt_gzip_sha256": "3c4dcf53ba6266e66a4b908d28aa110069dcdb57d81080637f28c8e20ff12363",
+        "enabled_checks": 57,
+        "permits": 0
+      },
+      {
+        "cost": 2,
+        "ending": 924.395500000139,
+        "dd": 22.167676629381294,
+        "margin": 21.92435997062955,
+        "pf": 1.9323520813202584,
+        "baskets": 240,
+        "receipt_gzip_sha256": "61a7a8cca199bcbe0804e1d6a33dca148125b53e07dd404c9bdfd3e2cc56ad30",
+        "enabled_checks": 56,
+        "permits": 0
+      }
+    ],
+    "profile_sha256": "2a0c1c5fb23b270dbb19199880e8434ab6e27b43e40b4cf81bbcba4fa5a86788",
+    "input_hashes": {
+      "xau": "2143275e1e3ad330dffe7f9a40fd2f939f22b21e64bb849836fdfcf6f2e1937f",
+      "eur": "8ac77d62984e79d30ae71d59fb35a8f345a495cc4d90ed519cf49ff045dcbb94",
+      "btc": "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567",
+      "empty": "13d76c133a72046896bc3b05583ce9a93b8e8187c159a01aa08f67703a5a7f85"
+    },
+    "note": "Interrupted empty B1 attempt had complete receipt but missing exit; separately rerun, exit0 confirmed. No new MC."
+  },
+  "evidence": {
+    "file": "RIZAN_CP212E_PARITY_EVIDENCE.zip",
+    "bytes": 342834,
+    "entries": 40,
+    "sha256": "3137fbc9e4b0032509c16e1a6b8d6c581341571f088d4b05d945c36ad5e0e354",
+    "storage": "private session download"
+  },
+  "limitations": [
+    "Not a cTrader .algo, not a full original CP136A/CP187/CP200 donor integration",
+    "No active challenger financial effect tested; original CP187 reference remains incomplete",
+    "No regime-conditioned or independent persistent shadow integration, no full rolling/continuous tests or new MC",
+    "Research only; no LIVE changes"
+  ],
+  "next": "Qualify contract-specific paired native evidence with provenance and maturity, test actual challenger fills vs protected baseline in common-input paired costs, implement independently persistent state and full rolling validation before cBot port."
+}
