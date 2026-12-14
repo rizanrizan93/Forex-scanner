@@ -1,0 +1,142 @@
+{
+  "checkpoint": "CP209A_PARTIAL_NATIVE_2012_2025_2026",
+  "status": "6_NATIVE_CP209A_ARMS_AND_2_CP208C1_ARMS_NO_PROMOTION",
+  "parent": "ad9579eb0ce8f610df0b2b290f5d32af82687919",
+  "builds": {
+    "CP208C1": {
+      "commit": "96c829c52c8300906c8628081d48d7c6b934fe06",
+      "run": 49208619936,
+      "runtime_artifact": 16716025893,
+      "source_artifact": 16715004566,
+      "dll_sha256": "b1a91dd323088079991fff60b932e296a793dfb43d72e6897170b108c3d2a2b0"
+    },
+    "CP209A": {
+      "commit": "59517e3417b991db1a56be7efea7430c8ca81ec0",
+      "run": 49209328844,
+      "runtime_artifact": 16715768781,
+      "source_artifact": 16715942270,
+      "dll_sha256": "4c4bf38ac5b04b88f0849259c6a9b8e587e6320b44b7b838252b4cd8ed337d82"
+    }
+  },
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "inputs_full": {
+    "xau": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+    "eur": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+    "btc": "1a789e0f8f461addc40bb03adf57eb387d55492816548f28db0160786941caeb"
+  },
+  "columns": [
+    "start",
+    "cost",
+    "balance",
+    "dd_pct",
+    "mc_p95_pct",
+    "margin_pct",
+    "baskets",
+    "receipt_sha256"
+  ],
+  "rows_CP208C1": [
+    [
+      2025,
+      1,
+      65.4282999999928,
+      42.29647137679521,
+      68.77675873989126,
+      22.20371311727149,
+      16,
+      "9d9562a5c5a73e1acef47d156d7113b8489009ed04d221f24bb5f3daf63130d8"
+    ],
+    [
+      2025,
+      2,
+      62.221300000001264,
+      42.81603543824398,
+      70.65875717603906,
+      25.009181437385415,
+      19,
+      "c85a94c06e459cbd89152a6867537aaa74d531edc768fcc345262cca09b328f5"
+    ]
+  ],
+  "rows_CP209A": [
+    [
+      2012,
+      1,
+      475398.88449993584,
+      36.404615024372276,
+      51.631400377850014,
+      37.247377890680326,
+      1215,
+      "969e3cafa7b21c69e9f7a9f0dccb3bc04b54dab5130c4c9dd32caa06fd860afe"
+    ],
+    [
+      2012,
+      2,
+      153810.41450011064,
+      40.55707986895845,
+      57.63781127548305,
+      33.756743622477885,
+      1214,
+      "40f19cc2d02109de3048fa9c5c7c295f2a2f1982ba5bcf8e8ef3006edc87c729"
+    ],
+    [
+      2025,
+      1,
+      64.90197458095474,
+      50.25432580516402,
+      85.65367526120143,
+      31.472543783199924,
+      134,
+      "74262bbc4c7df2f33b6b634acf78ea9c524372d5b978cf0ec19a4fb0cdff4a4b"
+    ],
+    [
+      2025,
+      2,
+      60.07602004401649,
+      49.351875155217314,
+      79.18462216630566,
+      24.394342214464604,
+      97,
+      "f6a4f9a28c43a5b4d20cecac0e9fe51712a1dac4e3fd58e8f47dbeafce4e4f77"
+    ],
+    [
+      2026,
+      1,
+      96.8358423358588,
+      45.501182526614045,
+      70.27019969586622,
+      29.109915184184466,
+      50,
+      "8a0d9bdb07011babc4308a927157c8644ea82afa668488283020d6f27cb9c64e"
+    ],
+    [
+      2026,
+      2,
+      93.98488827770653,
+      46.86180475148667,
+      70.97290877380044,
+      28.957599959445012,
+      41,
+      "10424cdd29b44e4c80fb6bab690ecf02dd96c6746774d767196612854e075c37"
+    ]
+  ],
+  "integrity": {
+    "all_8_exit_zero": true,
+    "extra_cashflows": 0,
+    "errors": 0,
+    "open": 0,
+    "forced": 0
+  },
+  "archive": {
+    "name": "RIZAN_CP209A_PARTIAL_EVIDENCE.zip",
+    "sha256": "6afdf1d023a27bbea8c5ca0ecbae912a876122b9e77b2d394a8646e9f909d769",
+    "bytes": 889273,
+    "manifest_sha256": "cea5f2e8ae4a25e2d105f9a7fd53678fca90c17450c14848e64c5a078c5eda9d"
+  },
+  "limitations": [
+    "CP208C1 full donor reconstruction interrupted exit143 in 2022, no terminal receipt.",
+    "CP209A 2012 physical prefix with Jan 2019 BTC compatibility feed; recent 2025/26 partial. Not exact CP206 cohort.",
+    "CP209A event recovery is not independent native counterfactual shadow. MC sampled equity, fixed spread stress, no LIVE."
+  ],
+  "decision": "No promotion. 2012 paired numerical risk gates pass, stress growth regresses CP136A. 2025 and 2026 paired losses. Protect frozen CP205C/CP206A. Remaining starts require native replay."
+}
