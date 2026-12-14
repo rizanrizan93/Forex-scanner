@@ -1,0 +1,89 @@
+{
+  "checkpoint": "CP211_PROTECTED_CP187_RECOVERY_AND_SEED_REFERENCE",
+  "status": "FROZEN_INTEGRITY_PASS_10_CLEAN_NATIVE_SEED_ARMS_ORIGINAL_REFERENCE_MISSING",
+  "parent": "d77415e6f0140cc2c5d128cf9f249fba83ad2deb",
+  "freeze_commit": "3d6c64aa5766ff72fdcfaea12ed3dd9e1e61415d",
+  "freeze_archive_sha256": "8b0150eabcdc92377c3b587eb90cd619c5e05d7329a50fac0126e537feac9aba",
+  "dll_sha256": "6d5703692de7c1458f3045ade47f29b3bd734fb7d869bc0b6e57617afc39d8f7",
+  "integrity": {
+    "source_files": 47,
+    "runtime_files": 188,
+    "original_selftest": "7/7 PASS",
+    "snapshot_run": 49241562152,
+    "reference_preflight_run": 49242728232
+  },
+  "registry_commit": "2fd5c4800881557d8aeaa9031deb8c3b01aef9ac",
+  "preflight_commit": "45447a3cdd11013c72965b590feb9c01d7f8f441",
+  "seed_runtime": {
+    "artifact": 16608178301,
+    "sha256": "da733f61f4676dfc38ed88ea15f9baa540da50900bb190a5c1563e4baa3f1c6d"
+  },
+  "columns": [
+    "start",
+    "normal",
+    "stress",
+    "paired_baskets"
+  ],
+  "seed_annual_rows": [
+    [
+      2022,
+      75.77459999998878,
+      72.13695000001175,
+      36
+    ],
+    [
+      2023,
+      62.81099999999223,
+      62.693000000004254,
+      29
+    ],
+    [
+      2024,
+      65.55379999996876,
+      65.39270000001589,
+      88
+    ],
+    [
+      2025,
+      73.7154999999643,
+      73.43700000001392,
+      78
+    ],
+    [
+      2026,
+      82.50199999993633,
+      74.91550000003028,
+      118
+    ]
+  ],
+  "reference": {
+    "original_rows": 2745,
+    "original_sha256": "87d517dcaf8f333d5dd68d85f835b0a1ffdd1edac5332bca9d205ead594b1049",
+    "original_recovered": false,
+    "new_seed_rows": 349,
+    "total_reconstructed": 1823,
+    "seed": 1697,
+    "growth": 126,
+    "reconstructed_sha256": "76eaa6595eb5d4201946a169c38c07a8fc3db7ab0cb9b0c910786e5577f58e26"
+  },
+  "cache_audit": {
+    "discarded_m5_exit": 143,
+    "accepted_m5_terminal": false,
+    "fresh_2023_2026_arms": 8,
+    "ledger_parity": true,
+    "order_ledger_parity": true,
+    "equity_curve_and_seed_audit_different": true,
+    "full_m5_input_hashes_match": true
+  },
+  "evidence": {
+    "archive": "RIZAN_CP211_PROTECTED_CP187_RECOVERY_EVIDENCE.zip",
+    "sha256": "ff01e3ea1aaffff9221be741801fe3dccab9a56313a04c275026475fc33c8fa3",
+    "bytes": 270311,
+    "terminal_sha256": "4c47ce184e95475ee5a4c8d3c5d9ae5e5cdb894263993a3812ff78390eb54297"
+  },
+  "decision": "Protected donor registry only, native shared-wallet integration not completed. Exact reference remains missing. Fresh isolated CP175 growth evidence next. No LIVE changes.",
+  "limitations": [
+    "Annual seed balances match rounded CP179 history, not exact original ledger hash.",
+    "No new MC qualification or full unified rolling replay. 2026 partial."
+  ]
+}
