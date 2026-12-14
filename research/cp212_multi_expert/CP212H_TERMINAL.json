@@ -1,0 +1,167 @@
+{
+  "checkpoint": "CP212H",
+  "status": "NATIVE_CANDIDATE_BUILT_4_ROLLING_FALLBACK_ARMS_AND_2_REJECTED_COLD_DIAGNOSTICS_COMPLETE_NOT_UNIFIED",
+  "previous": "CP212G",
+  "build": {
+    "commit": "6bfde9fca7c96e4752e043a0841f42ba78ab47c7",
+    "workflow_run": 49408344613,
+    "job": 152076502304,
+    "artifact": 16816511267,
+    "archive_sha256": "a115737e55672157224757399f26e8d40843b54e2d269894331c2bf8e52830a7",
+    "dll_sha256": "e711d69805c6de34dfa52c4e5416fc4576c63af959d7d2072b5fbbdb42e181ee",
+    "manifest_verified": 187,
+    "native_selftest": "11/11",
+    "source_artifact": 16663849578,
+    "recovery_artifact": 16752439849
+  },
+  "rolling_runner": {
+    "commit": "086841c6b590d74e9dff62429d8ce7adb260ebf6",
+    "path": "research/cp212_multi_expert/rolling_native.py",
+    "status": "staged; actual arms executed by private run_first_pair.py and run_rolling_pair.py"
+  },
+  "raw_archives": [
+    [
+      "RIZAN_REPLAY_SETTLEMENT_2016_2026_20261017.zip",
+      "8aede88d0be49ac8f134ad983d00ae67313fca35edd676f903b7d6b6016a3ecb"
+    ],
+    [
+      "RIZAN_BTC_RAW_20261113_PART_1.zip",
+      "3f71fc9d81b6fc894321f451f3afd92f6ed6d4910eec4ac7cc79e189ae4afa79"
+    ],
+    [
+      "RIZAN_BTC_RAW_20261113_PART_2.zip",
+      "9f3659e3fb82a4cfb8eeb1aed1cb241194c500e4004f44ce652aa0ecc3e62e99"
+    ]
+  ],
+  "verified_cp136a_inputs": {
+    "xau": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+    "eur": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+    "btc": "c217e367a22cab5f157d6d8a38828b9ada249f5a2d0657f20d204fee881c9504",
+    "seed0": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+    "seed1": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+    "daily": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+    "profile": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276"
+  },
+  "prefix_hashes": {
+    "2012-2016": {
+      "xau": "84b7505f3c0b83dd57498218f0a54514e67b6929ab0af632bab0a20765abc561",
+      "eur": "04f2c47b96407a16b31deadf3c9ed3aba582f504eb94995a169c861aba346156",
+      "daily": "13a5454372e1dfff0754cd9274a32cd334d93c1fe8d63ee064d19195b8b5fedd",
+      "profile": "324705946c5c94270d6332bd3416230d92320b65775d0d38499736de6d75e426"
+    },
+    "2013-2017": {
+      "xau": "1e6f1fd485677b155161410c2a4d1d2440cfb831f47fea79726ca047715177e1",
+      "eur": "37db691aeac41c0cc15f04f40875a881595ed42062425fc81c46bde66f549273",
+      "daily": "24b501579788dba641e960a67491606b3e7278f272e15f0a6cd523609d3dbcc6",
+      "profile": "a6751174ff6756a3f5438df63288069251cc9e4dfd24aed4d0d9f98f5ccaf51e"
+    },
+    "btc_loader_only_before_2019": "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567",
+    "empty_paired": "13d76c133a72046896bc3b05583ce9a93b8e8187c159a01aa08f67703a5a7f85"
+  },
+  "results_fields": [
+    "start",
+    "end",
+    "cost",
+    "ending_balance",
+    "floating_dd_pct",
+    "margin_pct",
+    "baskets",
+    "receipt_sha256"
+  ],
+  "rolling_fallback": [
+    [
+      2012,
+      2016,
+      1,
+      479055.3974999354,
+      36.442062968674,
+      37.21041774012722,
+      1213,
+      "9b21f5dd032a33e7cd8945024715e7a635934145b5a2437fe063b08f931bdd2b"
+    ],
+    [
+      2012,
+      2016,
+      2,
+      264065.8735001413,
+      38.41626578028637,
+      33.85744393597467,
+      1215,
+      "c05c415fffd8d56101db4dbace66980b32b42c8d112b100cade89581c59ca124"
+    ],
+    [
+      2013,
+      2017,
+      1,
+      91659.95749995348,
+      43.32829787084521,
+      36.473545366688896,
+      1186,
+      "5b9c9d246f4a668967af8b9750e6902c874d9b71fcad6942f4c3ceac1759c026"
+    ],
+    [
+      2013,
+      2017,
+      2,
+      23567.157000022227,
+      48.221186413478016,
+      33.82156149117462,
+      1180,
+      "ff092675b1499f051119a3cc74ca1d8d05a363c45249b6e953510e77e72b5954"
+    ]
+  ],
+  "cold_diagnostic": [
+    [
+      2012,
+      2016,
+      1,
+      52.94099999999978,
+      50.35540135033754,
+      22.981749986508376,
+      30,
+      "994208e8d37add741bd0df9f9bb3925b67292e2cda7848384d7bbcdacf3c468e"
+    ],
+    [
+      2012,
+      2016,
+      2,
+      53.35600000000577,
+      49.853383458641254,
+      23.148317599521395,
+      27,
+      "49b22354e6b62e7d22dc8022294a896e45bb3b22ba94fee64584961e7078ef21"
+    ]
+  ],
+  "cold_attempt_counts": [
+    437,
+    439
+  ],
+  "cold_decision": "reject no-bootstrap direct growth; attempted signals not settled evidence; reconcile strict maturity and exact order ledger before admission",
+  "all_six_exit_zero": true,
+  "all_six_contributions": 100,
+  "all_six_errors_open_positions_terminal_forced_closes": 0,
+  "rolling_cutoffs": [
+    "2016-12-30T21:49:00Z",
+    "2017-12-29T21:58:00Z"
+  ],
+  "rolling_trace_attempts": 0,
+  "rolling_permits": 0,
+  "mc": "not recalculated",
+  "rolling_complete_pairs": 2,
+  "rolling_required_pairs": 15,
+  "remaining_starts": "2014-2026",
+  "qualification": "not met; no active challenger, no final single-wallet multi-expert integration or .algo",
+  "missing": [
+    "CP187 exact original remaining 922 rows",
+    "CP200 exact profile and inputs",
+    "active challenger paired native settled evidence and final unified rolling matrix"
+  ],
+  "private_bundle": {
+    "name": "RIZAN_CP212H_RESUME_BUNDLE.zip",
+    "bytes": 35532747,
+    "sha256": "8113ec4dbbd9f78a630a1f0bc72da2a8849fdb5ceea097409c3d87bcd0c81d3a",
+    "raw_prices_included": false,
+    "storage": "private user attachment only; raw archive Library references inside manifest"
+  },
+  "live_changes": false
+}
