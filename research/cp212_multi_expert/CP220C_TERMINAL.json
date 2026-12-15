@@ -1,0 +1,191 @@
+{
+  "checkpoint": "CP220C_NATIVE_INTENT_INTEGRATION",
+  "parent": "8b929f47f6b354f8317b2b4a64f647a60a6a8b1e",
+  "status": "EIGHT_NATIVE_RECEIPTS_FOUR_PARITY_COMPARISONS_ACTUAL_MIXED_AWARDS_NO_PROMOTION",
+  "source_freeze": "7e5a7f89a03b3c054c64379d42de0e259baca0d8",
+  "cp214a_freeze": "112bd9defee3f046b46a83ebe80eff6ec42c2d69",
+  "implementation": {
+    "native_intents": "cp220/Cp220NativeIntents.cs",
+    "patch": "cp220/apply_cp220c.py",
+    "commit_intents": "7cb68f4cdf7ee636e15d836e1548fdafa4331625",
+    "commit_patch": "87a03b56ee979508639ffd9a26cc87df788b5f62",
+    "scope": "read-only native seed plan via same PlanOrEnter computation; XAU preview and PrepareBasket share CalculateBasket; actual mixed admission uses portable Selector and Capacity, prior to native PrepareBasket or seed.Enter; original native send and queue ACK authority retained; no production edits"
+  },
+  "build": {
+    "first_failed_anchor_run": 49460648531,
+    "commit": "72262d6bd501c475c8a56971fc242a74762f9571",
+    "run": 49460744914,
+    "job": 152256891125,
+    "artifact": 16843205180,
+    "archive_sha256": "49be418bb6af4398ab870dce61d586ec0542a52d4f9e3856fe3bd28cd6dd04bf",
+    "dll_sha256": "7cde8b5c1cc51dc9680b8c96af949295d17803e0adaa9c889ae161500fb93888",
+    "verified_files": 187,
+    "core_and_coordinator_prior_fixtures": 39
+  },
+  "inputs": {
+    "period": "2024 annual, warmup 2021, physical cutoff 2024-12-31T21:59:00Z",
+    "xau": "9fcb7a96934927ecfa9de05b1aaa0daf08b2fca0be6ff1832dac177d7b130a9b",
+    "eur": "0f5ed9a9c30e9d7709e16b24960b100406d106901039275ee35ac47b7e06e53a",
+    "btc": "c18b5f49975a9e14b2e847e2701278c28efa5ad269e7201e2e6889758c0997f6",
+    "daily_physical_prefix": "3cb830871b722cd94d63adee1bd6f8bd5b7d52bd0d115043f29bde39b37e86a2",
+    "seed_profile": "933d26b8d2478d7db9f09a5bb3350201f1f2bc17b46e1918377fda8b921437fa",
+    "cp200_profile": "5067aa51761db84c55879ebb0d7408c86d9a5c736b8e75d1d450d4e472eb1a15",
+    "initial": 100,
+    "leverage": 200,
+    "path": "B",
+    "costs": [
+      1,
+      2
+    ]
+  },
+  "columns": [
+    "kind",
+    "cost",
+    "ending",
+    "dd",
+    "margin",
+    "baskets",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      "XAU_AUDIT",
+      1,
+      630.6403499998603,
+      44.432925998568706,
+      26.34985556361434,
+      82,
+      "bff465749862f8e8c323c8668c05302c3d01b3f45bb98cca6716b2b2bff3db23"
+    ],
+    [
+      "XAU_AUDIT",
+      2,
+      573.433500000017,
+      45.20369039836693,
+      25.224598353389634,
+      82,
+      "2eabe07e63062c6ba58007d7a7ac71ed70c921975ed475b737023b63ac45cc51"
+    ],
+    [
+      "SEED_CONTROL",
+      1,
+      65.55379999996876,
+      38.636814653697854,
+      24.89061183445024,
+      93,
+      "3ab852cedb395773243ae38f95073efc2c7a955f9fefbcb1a5ded33ad84e99e3"
+    ],
+    [
+      "SEED_CONTROL",
+      2,
+      65.39270000001589,
+      38.50931443395035,
+      24.719122480099305,
+      88,
+      "c370b531c11f54ae41a70c3f045c7a422cabb7b727260c4244ce2dd62191c2a8"
+    ],
+    [
+      "SEED_AUDIT",
+      1,
+      65.55379999996876,
+      38.636814653697854,
+      24.89061183445024,
+      93,
+      "063e09cc060dd5464eee1687e7de323bd85ed882026d41320467fa0ea4560717"
+    ],
+    [
+      "SEED_AUDIT",
+      2,
+      65.39270000001589,
+      38.50931443395035,
+      24.719122480099305,
+      88,
+      "3497de3e33435c0e592d1946ccce1ca44d0c5f9613c7c2e7a4a4387bd14a6cd9"
+    ],
+    [
+      "MIXED",
+      1,
+      210.11789999980294,
+      43.486653818800484,
+      28.732353396306397,
+      267,
+      "c3b77f76fc45257e48bdd80fcf1cd11c1ef2a47491c70b02612848388fe45439"
+    ],
+    [
+      "MIXED",
+      2,
+      250.44355000006254,
+      42.64916873853854,
+      26.016344090150263,
+      262,
+      "f039fdf8c904f932bff643e51d0bb206a0ec981f4ffa60e11a8bead2202fca43"
+    ]
+  ],
+  "parity": {
+    "comparisons": 4,
+    "fields": [
+      "Summary",
+      "Ledger",
+      "OrderLedger",
+      "CashLedger",
+      "EquityCurve",
+      "Annual",
+      "Monthly",
+      "SeedAudit"
+    ],
+    "all_equal": true,
+    "cp200_reference": "CP220A audit on exact same input/profile",
+    "seed_reference": "original CP198C runtime with CP136A profile and matching 2024 data; not full historic CP136A forced parity"
+  },
+  "mixed": {
+    "policy": "empty independent book, explicitly neutral exploratory choice; sole feasible native intent eligible, alternate when simultaneously feasible; only pre-handoff flat portfolio admission; full native desired volume required by capacity preview, no silent downsizing",
+    "normal": {
+      "seed_offers": 196,
+      "xau_offers": 73,
+      "contested": 2,
+      "seed_awards_prepared_settled": 195,
+      "xau_awards_prepared_settled": 72,
+      "capacity_blocked": 0,
+      "seed_pnl": -128.01830000014036,
+      "xau_pnl": 238.13619999994262,
+      "mc_p95": 74.14962047589401
+    },
+    "stress": {
+      "seed_offers": 192,
+      "xau_offers": 72,
+      "contested": 2,
+      "seed_awards_prepared_settled": 191,
+      "xau_awards_prepared_settled": 71,
+      "capacity_blocked": 0,
+      "seed_pnl": -50.039849999944025,
+      "xau_pnl": 200.4834000000077,
+      "mc_p95": 69.41773173935258
+    },
+    "mc_method": "4000 paths each 12/24/48/96 block width, 16000 per arm, sampled equity circular bootstrap; not controller-in-loop",
+    "integrity": {
+      "receipts": 8,
+      "exit_zero": 8,
+      "contributions_each": 100,
+      "errors_open_forced": 0,
+      "max_ledger_residual": 3.751665644813329e-12
+    }
+  },
+  "evidence": {
+    "file": "RIZAN_CP220C_NATIVE_INTENT_EVIDENCE.zip",
+    "bytes": 425434,
+    "entries": 108,
+    "sha256": "546a3ec766b1fdfbb3392c6b5267e69711bb431fbe2444ff6485cba824ab298f",
+    "results_sha256": "c4f7d9027765f4ac9472f7a56e0f0735cf163dfe7e757b9e2430f2bb7b423182",
+    "manifest_sha256": "6bdb2a52b0d5af44b1c00202fa9f263d31d04f8c5358fd15557014d9dff91fb3",
+    "runner_sha256": "c55d0ecba2fc5771aa74084d5627ef3a3e8667c3c42c4f8354791630569c7de9",
+    "storage": "private downloadable evidence, no raw prices/runtime"
+  },
+  "decision": "Accept native preview/actual admission connectivity only. Reject neutral mixed configuration for promotion: both profitable, DD and margin pass, frequency >15/month; both MC fail, seed reduces profit and standalone CP200 superior. Only two same-time contested opportunities per cost. No trained selector, no cross-expert concurrent reservation authority.",
+  "limitations": [
+    "Native seed and early XAU state connected; same XAU leg reused for native post-handoff growth; not fully independent donor contexts or CP220B coordinator actual broker reconciliation. Flat pre-handoff auction only; native XAU handoff and queue remain native.",
+    "No independent evidence, CP187/M5/STATIC08 original recovery incomplete. No full historical forced donor parity, full rolling, .algo or LIVE authorization."
+  ],
+  "next": "CP220D: actual Coordinator reservation and broker ACK lifecycle, independent native strategy contexts, causal shadow evidence and selective risk/compounding. Improve seed selection without date routing; preserve native controls. Do not rerun completed parity just to restore context.",
+  "live_changes": false,
+  "algo_built": false
+}
