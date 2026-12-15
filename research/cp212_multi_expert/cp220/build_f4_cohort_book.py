@@ -77,7 +77,7 @@ def read_arm(base,arm,birth,initial,cost,cutoff,expected_id):
     with gzip.open(p,"rt") as f:r=json.load(f)
     require(r["Summary"]["cfg"]["Name"]==expected_id+"_B","native profile ID mismatch")
     return marks(r,birth,initial,cost,cutoff)
-def build(manifest,out,cohort_out):
+def build(manifest,out,cohort_out,primary_override=None):
     m=json.loads(manifest.read_text());base=manifest.parent
     require(m["schema"]=="CP220F4C_NATIVE_COHORT_V1","manifest schema")
     require(m.get("provenance")=="ACTUAL_NATIVE_REPLAY","native receipts required")
@@ -88,7 +88,7 @@ def build(manifest,out,cohort_out):
     require(len(specs)==len(plan["cohorts"]),"duplicate planned cohort")
     records={x["id"]:x for x in m["cohorts"]}
     require(len(records)==len(m["cohorts"]) and records.keys()==specs.keys(),"all planned cohorts required")
-    primary=plan["primary_id"]; require(primary in specs,"primary cohort")
+    primary=primary_override or plan["primary_id"]; require(primary in specs,"primary cohort")
     primary_rows=[];cohort_rows=[];audit={}
     for cid in sorted(records):
         x=records[cid]; spec=specs[cid]; birth=timestamp(spec["birth_utc"]);initial=spec["capital"];cutoff=timestamp(spec["cutoff_utc"])
@@ -129,8 +129,8 @@ def selftest():
     else: raise AssertionError("cash contribution mismatch")
     print("F4C_BOOK PASS 7 fixtures (synthetic provenance/mark tests only)")
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--manifest",type=Path);p.add_argument("--pairwise",type=Path);p.add_argument("--cohort",type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--manifest",type=Path);p.add_argument("--pairwise",type=Path);p.add_argument("--cohort",type=Path);p.add_argument("--primary");a=p.parse_args()
     if a.selftest:selftest()
     else:
         if not all((a.manifest,a.pairwise,a.cohort)):p.error("manifest, pairwise and cohort required")
-        print(json.dumps(build(a.manifest,a.pairwise,a.cohort),indent=2))
+        print(json.dumps(build(a.manifest,a.pairwise,a.cohort,a.primary),indent=2))
