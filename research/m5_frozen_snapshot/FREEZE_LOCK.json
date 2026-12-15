@@ -1,0 +1,77 @@
+{
+  "freeze_id": "RIZAN_M5_NATIVE_PARITY_FREEZE_20261215",
+  "status": "RESEARCH_DONOR_FINANCIAL_PARITY_BOTH_COSTS_NO_LIVE",
+  "profile": {
+    "path": "research/cp212_multi_expert/cp220/M5_RECOVERED_PROFILE.json",
+    "sha256": "7cb640055d521e0a4e692beae5b178d90c8744d4eee326e7eeb0073e7f8e3dc7",
+    "original_profile_bytes_recovered": false
+  },
+  "runtime": {
+    "verified_financial_parity_on_cp205c": true,
+    "original_M5_runtime_artifact": 16600918784,
+    "original_M5_dll_sha256": "c1b3aaf7667514974ac47b9aa1609f33d09b077c6e7c3be520c974e4935aaa98",
+    "reproduced_runtime_artifact": 16684765629,
+    "reproduced_source_artifact": 16684711102,
+    "run": 49133708353,
+    "dll_sha256": "ae1dc1782e19821d8e07bda20ccf23a363083b5a52903bade41c4f7342ca6170",
+    "runtime_archive_sha256": "cc5e8db7498102c3e34f506d1126d4ab884f7cc82ae43f04ab6307b3716f32ce",
+    "source_archive_sha256": "99f6a0848136d990bd1cecad89a32430b9ef123589968d34cdb84e1da7f3c4e8"
+  },
+  "inputs": {
+    "xau": "347c7dc6e530431198f5eaa3d129be4485a583b3a968f90ced7d3518d31e2d8b",
+    "eur": "361074b80a02ef7886aa883fc4bb8d6dab88f46652d6c6dcf96789d8c486dcff",
+    "btc": "60b3ecf759f5d3a5ae97607aacb15e73792e8d786f9613af173f6288b4a4c4a3",
+    "period": "2019-01-01 to 2023-12-29T21:58:00Z, XAU/EUR 2018 warmup, BTC 2019"
+  },
+  "env": {
+    "RESEARCH_PATH": "B",
+    "RESEARCH_ENTRY_MARGIN": "0.40",
+    "RESEARCH_XAU_H2_COMPRESS32": "1",
+    "RESEARCH_XAU_H4_SWEEP16": "1",
+    "RESEARCH_XAU_H4_TREND24": "1",
+    "RESEARCH_BTC_H4_COMPRESS32": "1",
+    "RESEARCH_SHADOW_ROUTER": "1",
+    "RESEARCH_V3_SHADOW_AUDIT": "0",
+    "RESEARCH_NATIVE_BEAR": "off",
+    "selector": "disabled"
+  },
+  "parity": {
+    "original_terminal": "1cd9de0eb528d95138d47ac59a9b25290dfa94b8",
+    "normal": {
+      "end": 12736343.10508691,
+      "dd": 58.000992452118695,
+      "margin": 45.227588074053045,
+      "baskets": 668,
+      "orders": 8381,
+      "receipt": "f28d422edad547ff07abb379d995fd8e266b4ac71223e17b4fc4afe41c64ceb3",
+      "annual": [
+        3126.477548165116,
+        96818.47351706812,
+        246482.9551401225,
+        1927206.3531649937,
+        12736343.10508691
+      ]
+    },
+    "stress": {
+      "end": 1755028.181483525,
+      "dd": 59.81200047122748,
+      "margin": 44.50675816886353,
+      "baskets": 660,
+      "orders": 2639,
+      "receipt": "9db25eff2055d7403638955db519e3519c84c3bdcee5a07437d585680f70297b",
+      "annual": [
+        1150.6744751914307,
+        9192.49121067335,
+        18213.3823230987,
+        117167.05676547268,
+        1755028.181483525
+      ]
+    },
+    "both_exit_zero": true,
+    "original_receipt_byte_parity": false
+  },
+  "limitations": [
+    "Original M5 profile bytes not recovered; reconstructed explicit native profile has exact financial and annual metric parity on CP205C native runtime with selector disabled.",
+    "Historical MC fails; this freeze is a research donor, not qualified for live or every rolling start."
+  ]
+}
