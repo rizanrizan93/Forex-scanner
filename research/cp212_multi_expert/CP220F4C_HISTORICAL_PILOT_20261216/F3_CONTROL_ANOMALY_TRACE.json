@@ -1,0 +1,891 @@
+{
+  "scope": "Native F3 controls using one physical 2020-origin price prefix and one common-mark builder policy.",
+  "cutoff": "2026-10-09T20:59:00Z",
+  "2023_frozen_runtime_financial_trace_parity": {
+    "1": {
+      "Ledger": true,
+      "OrderLedger": true,
+      "CashLedger": true,
+      "EquityCurve": true,
+      "Monthly": true,
+      "Annual": true,
+      "EndingBalance": true
+    },
+    "2": {
+      "Ledger": true,
+      "OrderLedger": true,
+      "CashLedger": true,
+      "EquityCurve": true,
+      "Monthly": true,
+      "Annual": true,
+      "EndingBalance": true
+    }
+  },
+  "adaptive_control_selectors": {
+    "2023/1": {
+      "balance": 509.4677691002404,
+      "dd": 51.81599761543474,
+      "margin": 43.275842634686484,
+      "baskets": 183,
+      "receipt_sha256": "edb1de9e3ab38321442b2617dff30a76bb1314b8c31987c3aae415262d3b02b1",
+      "ledger_residual": 2.3305801732931286e-12,
+      "order_ledger_residual": 2.3305801732931286e-12,
+      "evaluations": 884,
+      "missing": 789,
+      "switches": [
+        {
+          "At": "2023-01-18T15:10:00Z",
+          "From": "I",
+          "To": "M",
+          "Wallet": 78.7959999999959
+        },
+        {
+          "At": "2023-10-27T10:20:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 156.14312374547004
+        },
+        {
+          "At": "2023-12-12T12:50:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 180.8542237454715
+        }
+      ],
+      "rejection_counters": {
+        "seed_minimum_lot": 9,
+        "addon_minimum_lot": 0,
+        "margin_or_budget": 101,
+        "rejected_fills": 0,
+        "slot_guard": 0,
+        "halt_guard": 0,
+        "selector_reasons": {
+          "INSUFFICIENT_COMMON_MARKS": 10,
+          "INCUMBENT_UNAVAILABLE": 789,
+          "FEWER_THAN_TWO_ELIGIBLE": 593,
+          "WALLET_MISMATCH_M": 780,
+          "WALLET_MISMATCH_I": 576,
+          "FAST_ANCHOR_MISSING": 7,
+          "WALLET_MISMATCH_X": 447
+        }
+      }
+    },
+    "2023/2": {
+      "balance": 259.0889991937653,
+      "dd": 52.456615574182166,
+      "margin": 43.08122565227792,
+      "baskets": 169,
+      "receipt_sha256": "b92c58320293c162d1b5eb09586fd8c5eb1fa79ffa2a7b40dd4f4fc564c290b0",
+      "ledger_residual": 1.6484591469634324e-12,
+      "order_ledger_residual": 1.7053025658242404e-12,
+      "evaluations": 890,
+      "missing": 797,
+      "switches": [
+        {
+          "At": "2023-01-18T15:10:00Z",
+          "From": "I",
+          "To": "M",
+          "Wallet": 79.63300000000176
+        },
+        {
+          "At": "2023-10-27T10:20:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 152.93598951673997
+        },
+        {
+          "At": "2023-12-12T12:50:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 179.85258951674442
+        }
+      ],
+      "rejection_counters": {
+        "seed_minimum_lot": 9,
+        "addon_minimum_lot": 0,
+        "margin_or_budget": 132,
+        "rejected_fills": 1,
+        "slot_guard": 0,
+        "halt_guard": 0,
+        "selector_reasons": {
+          "INSUFFICIENT_COMMON_MARKS": 10,
+          "INCUMBENT_UNAVAILABLE": 797,
+          "FEWER_THAN_TWO_ELIGIBLE": 590,
+          "WALLET_MISMATCH_M": 788,
+          "WALLET_MISMATCH_I": 548,
+          "WALLET_MISMATCH_X": 462,
+          "FAST_ANCHOR_MISSING": 7
+        }
+      }
+    },
+    "2024/1": {
+      "balance": 19543.862713041,
+      "dd": 55.905616790964366,
+      "margin": 44.569890614878645,
+      "baskets": 305,
+      "receipt_sha256": "90528fe67150694f5bf42391f7b4b2625178d660e70f249400481e9cd3cdd5f3",
+      "ledger_residual": 5.820766091346741e-11,
+      "order_ledger_residual": 5.4569682106375694e-11,
+      "evaluations": 664,
+      "missing": 299,
+      "switches": [
+        {
+          "At": "2024-01-25T10:30:00Z",
+          "From": "I",
+          "To": "M",
+          "Wallet": 86.81604999999266
+        },
+        {
+          "At": "2024-02-08T00:00:00Z",
+          "From": "M",
+          "To": "I",
+          "Wallet": 86.81604999999266
+        },
+        {
+          "At": "2024-02-16T14:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Wallet": 86.81604999999266
+        },
+        {
+          "At": "2024-03-20T09:20:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 126.66700764529371
+        },
+        {
+          "At": "2024-05-14T07:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 255.11855764528383
+        },
+        {
+          "At": "2024-05-23T07:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 272.61292156999
+        },
+        {
+          "At": "2024-07-08T16:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 370.0833215699706
+        },
+        {
+          "At": "2024-07-24T12:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 409.7110192234057
+        },
+        {
+          "At": "2024-10-29T08:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 332.89316922334905
+        },
+        {
+          "At": "2024-11-14T10:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 423.7547968561396
+        },
+        {
+          "At": "2025-05-14T07:50:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 900.3075968559993
+        },
+        {
+          "At": "2025-06-03T08:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 796.1884546031002
+        },
+        {
+          "At": "2025-10-06T08:20:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 641.6240046030458
+        }
+      ],
+      "rejection_counters": {
+        "seed_minimum_lot": 17,
+        "addon_minimum_lot": 0,
+        "margin_or_budget": 397,
+        "rejected_fills": 0,
+        "slot_guard": 0,
+        "halt_guard": 0,
+        "selector_reasons": {
+          "INSUFFICIENT_COMMON_MARKS": 9,
+          "INCUMBENT_UNAVAILABLE": 240,
+          "FEWER_THAN_TWO_ELIGIBLE": 299,
+          "FAST_ANCHOR_MISSING": 2,
+          "WALLET_MISMATCH_I": 563,
+          "WALLET_MISMATCH_M": 288,
+          "WALLET_MISMATCH_X": 9
+        }
+      }
+    },
+    "2024/2": {
+      "balance": 15101.123438760125,
+      "dd": 55.37950531005169,
+      "margin": 44.14364536310518,
+      "baskets": 308,
+      "receipt_sha256": "c5bb792d64d51225df65151ea4383d94df13480c11f2ab4ae33fe5f3a30f8956",
+      "ledger_residual": 6.366462912410498e-11,
+      "order_ledger_residual": 6.184563972055912e-11,
+      "evaluations": 663,
+      "missing": 282,
+      "switches": [
+        {
+          "At": "2024-01-25T10:30:00Z",
+          "From": "I",
+          "To": "M",
+          "Wallet": 89.15570000000356
+        },
+        {
+          "At": "2024-02-08T00:00:00Z",
+          "From": "M",
+          "To": "I",
+          "Wallet": 89.15570000000356
+        },
+        {
+          "At": "2024-02-16T14:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Wallet": 89.15570000000356
+        },
+        {
+          "At": "2024-03-20T09:20:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 125.99633615451545
+        },
+        {
+          "At": "2024-05-14T07:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 251.56788615451535
+        },
+        {
+          "At": "2024-05-23T07:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 264.6261971516853
+        },
+        {
+          "At": "2024-07-08T16:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 337.9691971516855
+        },
+        {
+          "At": "2024-07-24T12:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 374.9097757527525
+        },
+        {
+          "At": "2024-10-29T08:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 288.92267575275395
+        },
+        {
+          "At": "2024-11-14T10:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 336.60506269026
+        },
+        {
+          "At": "2025-04-01T04:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 606.2211626902716
+        },
+        {
+          "At": "2025-06-03T08:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 922.9690301635776
+        },
+        {
+          "At": "2025-10-06T08:20:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 735.83768016358
+        }
+      ],
+      "rejection_counters": {
+        "seed_minimum_lot": 17,
+        "addon_minimum_lot": 0,
+        "margin_or_budget": 400,
+        "rejected_fills": 0,
+        "slot_guard": 0,
+        "halt_guard": 0,
+        "selector_reasons": {
+          "INSUFFICIENT_COMMON_MARKS": 9,
+          "INCUMBENT_UNAVAILABLE": 261,
+          "FEWER_THAN_TWO_ELIGIBLE": 282,
+          "FAST_ANCHOR_MISSING": 2,
+          "WALLET_MISMATCH_I": 561,
+          "WALLET_MISMATCH_M": 271,
+          "WALLET_MISMATCH_X": 9
+        }
+      }
+    }
+  },
+  "2024_controlled_book_sha256": "8601c195f20195bee0f31e8aa9ed8088eb1e971014046d89de118e89f25ef1c2",
+  "divergence": {
+    "2023/F3_CONTROL/cost_1x_versus_2x": {
+      "identical_financial_order_prefix": 0,
+      "first_financial_order": [
+        {
+          "EntryTime": "2023-01-04T07:20:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Sell",
+          "Label": "RZSEED|638084136000000000|0|1",
+          "ClosingTime": "2023-01-04T07:25:12Z",
+          "VolumeInUnits": 2000,
+          "GrossProfit": -1.468000000000469,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": -1.588000000000469
+        },
+        {
+          "EntryTime": "2023-01-04T07:20:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Sell",
+          "Label": "RZSEED|638084136000000000|0|1",
+          "ClosingTime": "2023-01-04T07:25:11Z",
+          "VolumeInUnits": 2000,
+          "GrossProfit": -1.471,
+          "Commissions": -0.12000000000000001,
+          "Swap": 0,
+          "NetProfit": -1.7110000000000003
+        }
+      ],
+      "identical_intent_prefix": 23,
+      "first_intent_mismatch": [
+        {
+          "EntryTime": "2023-03-10T14:00:06Z",
+          "SymbolName": "EURUSD",
+          "Side": "Sell",
+          "Label": "RZEF245|638140419000000000|2|3|1",
+          "ClosingTime": "2023-03-10T14:03:35Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -0.47950000000041015,
+          "Commissions": -0.030000000000000002,
+          "Swap": 0,
+          "NetProfit": -0.5395000000004102
+        },
+        {
+          "EntryTime": "2023-04-10T08:15:04Z",
+          "SymbolName": "EURUSD",
+          "Side": "Sell",
+          "Label": "RZEF245|638167113000000000|0|1|5",
+          "ClosingTime": "2023-04-10T12:15:00Z",
+          "VolumeInUnits": 5000,
+          "GrossProfit": 22.250000000000327,
+          "Commissions": -0.3,
+          "Swap": 0,
+          "NetProfit": 21.650000000000325
+        }
+      ],
+      "prior_wallet_at_first_intent_mismatch": [
+        {
+          "prior_balance": 132.65887068432534,
+          "prior_equity": 123.6868706843251,
+          "prior_equity_at": "2023-03-10T14:00:00Z",
+          "active_mode_from_switch_log": "M",
+          "last_switch_at": "2023-01-18T15:10:00Z"
+        },
+        {
+          "prior_balance": 131.30220306083675,
+          "prior_equity": 121.55720306083752,
+          "prior_equity_at": "2023-03-10T14:00:00Z",
+          "active_mode_from_switch_log": "M",
+          "last_switch_at": "2023-01-18T15:10:00Z"
+        }
+      ],
+      "identical_intent_and_volume_prefix": 4,
+      "first_intent_or_size_mismatch": [
+        {
+          "EntryTime": "2023-01-06T07:30:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|638085870000000000|0|5",
+          "ClosingTime": "2023-01-06T07:40:13Z",
+          "VolumeInUnits": 3000,
+          "GrossProfit": -1.4295000000006386,
+          "Commissions": -0.09,
+          "Swap": 0,
+          "NetProfit": -1.6095000000006388
+        },
+        {
+          "EntryTime": "2023-01-06T07:30:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|638085870000000000|0|5",
+          "ClosingTime": "2023-01-06T07:40:13Z",
+          "VolumeInUnits": 2000,
+          "GrossProfit": -0.9929999999997996,
+          "Commissions": -0.12000000000000001,
+          "Swap": 0,
+          "NetProfit": -1.2329999999997998
+        }
+      ],
+      "identical_basket_prefix": 0,
+      "first_basket_mismatch": [
+        {
+          "Entry": "2023-01-04T07:20:02Z",
+          "Exit": "2023-01-04T07:25:12Z",
+          "Symbol": "EURUSD",
+          "Pnl": -1.588000000000469,
+          "BalanceAfter": 98.41199999999952,
+          "Children": 1,
+          "ReferenceBalance": 0,
+          "AcceptedChildren": 1,
+          "Origin": "SEED"
+        },
+        {
+          "Entry": "2023-01-04T07:20:02Z",
+          "Exit": "2023-01-04T07:25:11Z",
+          "Symbol": "EURUSD",
+          "Pnl": -1.7110000000000003,
+          "BalanceAfter": 98.289,
+          "Children": 1,
+          "ReferenceBalance": 0,
+          "AcceptedChildren": 1,
+          "Origin": "SEED"
+        }
+      ],
+      "first_matched_order_net_pnl_decomposition": {
+        "net_pnl_change": -0.12299999999953126,
+        "embedded_charges_excluding_swap_change": -0.1200000000000001,
+        "reported_commission_field_change": -0.060000000000000005,
+        "swap_change": 0,
+        "gross_execution_change": -0.0029999999995311555
+      }
+    },
+    "2024/F3_CONTROL/cost_1x_versus_2x": {
+      "identical_financial_order_prefix": 0,
+      "first_financial_order": [
+        {
+          "EntryTime": "2024-01-02T17:00:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|638398116000000000|0|1",
+          "ClosingTime": "2024-01-02T20:00:00Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -1.024000000000358,
+          "Commissions": -0.030000000000000002,
+          "Swap": 0,
+          "NetProfit": -1.084000000000358
+        },
+        {
+          "EntryTime": "2024-01-02T17:00:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|638398116000000000|0|1",
+          "ClosingTime": "2024-01-02T20:00:00Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -1.044000000000045,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": -1.164000000000045
+        }
+      ],
+      "identical_intent_prefix": 26,
+      "first_intent_mismatch": [
+        {
+          "EntryTime": "2024-02-23T10:00:34Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZEF245|638442792000000000|0|2|1",
+          "ClosingTime": "2024-02-23T14:00:00Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": 1.3449999999997075,
+          "Commissions": -0.030000000000000002,
+          "Swap": 0,
+          "NetProfit": 1.2849999999997075
+        },
+        {
+          "EntryTime": "2024-02-23T10:00:10Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZEF245|638442792000000000|0|2|1",
+          "ClosingTime": "2024-02-23T14:00:00Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": 1.2600000000000389,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": 1.1400000000000388
+        }
+      ],
+      "prior_wallet_at_first_intent_mismatch": [
+        {
+          "prior_balance": 86.72604999999265,
+          "prior_equity": 87.1990499999928,
+          "prior_equity_at": "2024-02-23T10:00:00Z",
+          "active_mode_from_switch_log": "M",
+          "last_switch_at": "2024-02-16T14:00:00Z"
+        },
+        {
+          "prior_balance": 88.97570000000356,
+          "prior_equity": 89.31370000000435,
+          "prior_equity_at": "2024-02-23T10:00:00Z",
+          "active_mode_from_switch_log": "M",
+          "last_switch_at": "2024-02-16T14:00:00Z"
+        }
+      ],
+      "identical_intent_and_volume_prefix": 8,
+      "first_intent_or_size_mismatch": [
+        {
+          "EntryTime": "2024-01-09T07:10:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|638403810000000000|0|9",
+          "ClosingTime": "2024-01-09T08:11:28Z",
+          "VolumeInUnits": 2000,
+          "GrossProfit": -1.632000000000744,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": -1.752000000000744
+        },
+        {
+          "EntryTime": "2024-01-09T07:10:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|638403810000000000|0|9",
+          "ClosingTime": "2024-01-09T08:11:28Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -0.8360000000000589,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": -0.956000000000059
+        }
+      ],
+      "identical_basket_prefix": 0,
+      "first_basket_mismatch": [
+        {
+          "Entry": "2024-01-02T17:00:02Z",
+          "Exit": "2024-01-02T20:00:00Z",
+          "Symbol": "EURUSD",
+          "Pnl": -1.084000000000358,
+          "BalanceAfter": 98.91599999999964,
+          "Children": 1,
+          "ReferenceBalance": 0,
+          "AcceptedChildren": 1,
+          "Origin": "SEED"
+        },
+        {
+          "Entry": "2024-01-02T17:00:02Z",
+          "Exit": "2024-01-02T20:00:00Z",
+          "Symbol": "EURUSD",
+          "Pnl": -1.164000000000045,
+          "BalanceAfter": 98.83599999999996,
+          "Children": 1,
+          "ReferenceBalance": 0,
+          "AcceptedChildren": 1,
+          "Origin": "SEED"
+        }
+      ],
+      "first_matched_order_net_pnl_decomposition": {
+        "net_pnl_change": -0.07999999999968699,
+        "embedded_charges_excluding_swap_change": -0.06000000000000005,
+        "reported_commission_field_change": -0.030000000000000002,
+        "swap_change": 0,
+        "gross_execution_change": -0.019999999999686935
+      }
+    },
+    "controlled_2023_versus_2024/1": {
+      "aligned_from": "2024-01-01T00:00:00+00:00",
+      "wallet_at_aligned_start": [
+        {
+          "prior_balance": 185.8742237454712,
+          "prior_equity": 185.8742237454712,
+          "prior_equity_at": "2023-12-29T14:00:00Z",
+          "active_mode_from_switch_log": "M",
+          "last_switch_at": "2023-12-12T12:50:00Z"
+        },
+        {
+          "prior_balance": 100,
+          "prior_equity": null,
+          "prior_equity_at": null,
+          "active_mode_from_switch_log": "I",
+          "last_switch_at": null
+        }
+      ],
+      "first_aligned_divergence": {
+        "identical_financial_order_prefix": 0,
+        "first_financial_order": [
+          {
+            "EntryTime": "2024-01-02T04:00:02Z",
+            "SymbolName": "BTCUSD",
+            "Side": "Buy",
+            "Label": "RZBTC8500283|638397648000000000",
+            "ClosingTime": "2024-01-03T11:30:07Z",
+            "VolumeInUnits": 0.02,
+            "GrossProfit": -22.407552499999873,
+            "Commissions": -0.45507988419999995,
+            "Swap": -0.35658336666666707,
+            "NetProfit": -23.66309185881654
+          },
+          {
+            "EntryTime": "2024-01-02T17:00:02Z",
+            "SymbolName": "EURUSD",
+            "Side": "Buy",
+            "Label": "RZSEED|638398116000000000|0|1",
+            "ClosingTime": "2024-01-02T20:00:00Z",
+            "VolumeInUnits": 1000,
+            "GrossProfit": -1.024000000000358,
+            "Commissions": -0.030000000000000002,
+            "Swap": 0,
+            "NetProfit": -1.084000000000358
+          }
+        ],
+        "identical_intent_prefix": 0,
+        "first_intent_mismatch": [
+          {
+            "EntryTime": "2024-01-02T04:00:02Z",
+            "SymbolName": "BTCUSD",
+            "Side": "Buy",
+            "Label": "RZBTC8500283|638397648000000000",
+            "ClosingTime": "2024-01-03T11:30:07Z",
+            "VolumeInUnits": 0.02,
+            "GrossProfit": -22.407552499999873,
+            "Commissions": -0.45507988419999995,
+            "Swap": -0.35658336666666707,
+            "NetProfit": -23.66309185881654
+          },
+          {
+            "EntryTime": "2024-01-02T17:00:02Z",
+            "SymbolName": "EURUSD",
+            "Side": "Buy",
+            "Label": "RZSEED|638398116000000000|0|1",
+            "ClosingTime": "2024-01-02T20:00:00Z",
+            "VolumeInUnits": 1000,
+            "GrossProfit": -1.024000000000358,
+            "Commissions": -0.030000000000000002,
+            "Swap": 0,
+            "NetProfit": -1.084000000000358
+          }
+        ],
+        "prior_wallet_at_first_intent_mismatch": [
+          {
+            "prior_balance": 185.8742237454712,
+            "prior_equity": 184.63937546127133,
+            "prior_equity_at": "2024-01-02T04:00:00Z",
+            "active_mode_from_switch_log": "M",
+            "last_switch_at": "2023-12-12T12:50:00Z"
+          },
+          {
+            "prior_balance": 100,
+            "prior_equity": 100,
+            "prior_equity_at": "2024-01-02T04:00:00Z",
+            "active_mode_from_switch_log": "I",
+            "last_switch_at": null
+          }
+        ],
+        "identical_intent_and_volume_prefix": 0,
+        "first_intent_or_size_mismatch": [
+          {
+            "EntryTime": "2024-01-02T04:00:02Z",
+            "SymbolName": "BTCUSD",
+            "Side": "Buy",
+            "Label": "RZBTC8500283|638397648000000000",
+            "ClosingTime": "2024-01-03T11:30:07Z",
+            "VolumeInUnits": 0.02,
+            "GrossProfit": -22.407552499999873,
+            "Commissions": -0.45507988419999995,
+            "Swap": -0.35658336666666707,
+            "NetProfit": -23.66309185881654
+          },
+          {
+            "EntryTime": "2024-01-02T17:00:02Z",
+            "SymbolName": "EURUSD",
+            "Side": "Buy",
+            "Label": "RZSEED|638398116000000000|0|1",
+            "ClosingTime": "2024-01-02T20:00:00Z",
+            "VolumeInUnits": 1000,
+            "GrossProfit": -1.024000000000358,
+            "Commissions": -0.030000000000000002,
+            "Swap": 0,
+            "NetProfit": -1.084000000000358
+          }
+        ],
+        "identical_basket_prefix": 0,
+        "first_basket_mismatch": [
+          {
+            "Entry": "2024-01-02T04:00:00Z",
+            "Exit": "2024-01-03T11:30:07Z",
+            "Symbol": "BTCUSD",
+            "Pnl": -23.66309185881654,
+            "BalanceAfter": 162.2111318866545,
+            "Children": 1,
+            "ReferenceBalance": 0,
+            "AcceptedChildren": 1,
+            "Origin": "INCUMBENT"
+          },
+          {
+            "Entry": "2024-01-02T17:00:02Z",
+            "Exit": "2024-01-02T20:00:00Z",
+            "Symbol": "EURUSD",
+            "Pnl": -1.084000000000358,
+            "BalanceAfter": 98.91599999999964,
+            "Children": 1,
+            "ReferenceBalance": 0,
+            "AcceptedChildren": 1,
+            "Origin": "SEED"
+          }
+        ],
+        "first_matched_order_net_pnl_decomposition": null
+      }
+    },
+    "controlled_2023_versus_2024/2": {
+      "aligned_from": "2024-01-01T00:00:00+00:00",
+      "wallet_at_aligned_start": [
+        {
+          "prior_balance": 184.71258951674474,
+          "prior_equity": 184.71258951674474,
+          "prior_equity_at": "2023-12-29T14:00:00Z",
+          "active_mode_from_switch_log": "M",
+          "last_switch_at": "2023-12-12T12:50:00Z"
+        },
+        {
+          "prior_balance": 100,
+          "prior_equity": null,
+          "prior_equity_at": null,
+          "active_mode_from_switch_log": "I",
+          "last_switch_at": null
+        }
+      ],
+      "first_aligned_divergence": {
+        "identical_financial_order_prefix": 0,
+        "first_financial_order": [
+          {
+            "EntryTime": "2024-01-02T04:00:02Z",
+            "SymbolName": "BTCUSD",
+            "Side": "Buy",
+            "Label": "RZBTC8500283|638397648000000000",
+            "ClosingTime": "2024-01-03T11:29:40Z",
+            "VolumeInUnits": 0.02,
+            "GrossProfit": -22.548305799999945,
+            "Commissions": -0.9102507298000001,
+            "Swap": -0.7127966916666675,
+            "NetProfit": -25.059055645466614
+          },
+          {
+            "EntryTime": "2024-01-02T17:00:02Z",
+            "SymbolName": "EURUSD",
+            "Side": "Buy",
+            "Label": "RZSEED|638398116000000000|0|1",
+            "ClosingTime": "2024-01-02T20:00:00Z",
+            "VolumeInUnits": 1000,
+            "GrossProfit": -1.044000000000045,
+            "Commissions": -0.060000000000000005,
+            "Swap": 0,
+            "NetProfit": -1.164000000000045
+          }
+        ],
+        "identical_intent_prefix": 0,
+        "first_intent_mismatch": [
+          {
+            "EntryTime": "2024-01-02T04:00:02Z",
+            "SymbolName": "BTCUSD",
+            "Side": "Buy",
+            "Label": "RZBTC8500283|638397648000000000",
+            "ClosingTime": "2024-01-03T11:29:40Z",
+            "VolumeInUnits": 0.02,
+            "GrossProfit": -22.548305799999945,
+            "Commissions": -0.9102507298000001,
+            "Swap": -0.7127966916666675,
+            "NetProfit": -25.059055645466614
+          },
+          {
+            "EntryTime": "2024-01-02T17:00:02Z",
+            "SymbolName": "EURUSD",
+            "Side": "Buy",
+            "Label": "RZSEED|638398116000000000|0|1",
+            "ClosingTime": "2024-01-02T20:00:00Z",
+            "VolumeInUnits": 1000,
+            "GrossProfit": -1.044000000000045,
+            "Commissions": -0.060000000000000005,
+            "Swap": 0,
+            "NetProfit": -1.164000000000045
+          }
+        ],
+        "prior_wallet_at_first_intent_mismatch": [
+          {
+            "prior_balance": 184.71258951674474,
+            "prior_equity": 182.93160898694478,
+            "prior_equity_at": "2024-01-02T04:00:00Z",
+            "active_mode_from_switch_log": "M",
+            "last_switch_at": "2023-12-12T12:50:00Z"
+          },
+          {
+            "prior_balance": 100,
+            "prior_equity": 100,
+            "prior_equity_at": "2024-01-02T04:00:00Z",
+            "active_mode_from_switch_log": "I",
+            "last_switch_at": null
+          }
+        ],
+        "identical_intent_and_volume_prefix": 0,
+        "first_intent_or_size_mismatch": [
+          {
+            "EntryTime": "2024-01-02T04:00:02Z",
+            "SymbolName": "BTCUSD",
+            "Side": "Buy",
+            "Label": "RZBTC8500283|638397648000000000",
+            "ClosingTime": "2024-01-03T11:29:40Z",
+            "VolumeInUnits": 0.02,
+            "GrossProfit": -22.548305799999945,
+            "Commissions": -0.9102507298000001,
+            "Swap": -0.7127966916666675,
+            "NetProfit": -25.059055645466614
+          },
+          {
+            "EntryTime": "2024-01-02T17:00:02Z",
+            "SymbolName": "EURUSD",
+            "Side": "Buy",
+            "Label": "RZSEED|638398116000000000|0|1",
+            "ClosingTime": "2024-01-02T20:00:00Z",
+            "VolumeInUnits": 1000,
+            "GrossProfit": -1.044000000000045,
+            "Commissions": -0.060000000000000005,
+            "Swap": 0,
+            "NetProfit": -1.164000000000045
+          }
+        ],
+        "identical_basket_prefix": 0,
+        "first_basket_mismatch": [
+          {
+            "Entry": "2024-01-02T04:00:00Z",
+            "Exit": "2024-01-03T11:29:40Z",
+            "Symbol": "BTCUSD",
+            "Pnl": -25.059055645466614,
+            "BalanceAfter": 159.65353387127772,
+            "Children": 1,
+            "ReferenceBalance": 0,
+            "AcceptedChildren": 1,
+            "Origin": "INCUMBENT"
+          },
+          {
+            "Entry": "2024-01-02T17:00:02Z",
+            "Exit": "2024-01-02T20:00:00Z",
+            "Symbol": "EURUSD",
+            "Pnl": -1.164000000000045,
+            "BalanceAfter": 98.83599999999996,
+            "Children": 1,
+            "ReferenceBalance": 0,
+            "AcceptedChildren": 1,
+            "Origin": "SEED"
+          }
+        ],
+        "first_matched_order_net_pnl_decomposition": null
+      }
+    }
+  }
+}

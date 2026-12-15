@@ -91,13 +91,17 @@ def from_accepted(evidence, year, path):
             receipts = list(directory.glob("*.json.gz"))
             require(len(receipts) == 1, f"{mode} {cost}: expected one native receipt")
             arms[mode, cost] = receipts[0], record["receipt_sha256"]
-    return rebuild(arms, year, 2026, path, ORIGINAL_2023 if year == 2023 else None)
+    plan_file = evidence / "plan.json"
+    plan = json.loads(plan_file.read_text()) if plan_file.exists() else {}
+    spec = next((x for x in plan.get("cohorts", []) if x["id"] == f"Y{year}_C100"), {})
+    expected = ORIGINAL_2023 if year == 2023 else plan.get("original_book_sha256")
+    return rebuild(arms, year, spec.get("end_year", 2026), path, expected)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, required=True)
-    parser.add_argument("--year", type=int, choices=(2023, 2024), required=True)
+    parser.add_argument("--year", type=int, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     from_accepted(args.evidence, args.year, args.out)
