@@ -1,0 +1,104 @@
+{
+  "checkpoint": "CP216A_NATIVE_PROVENANCE",
+  "parent": "8e7e9adcf3a600bf5eae7b7a65477bca2e74fcc7",
+  "status": "CP214A_FROZEN_AND_PRESERVED_TRACE_PARITY_PASS_NO_NEW_STRATEGY_PROMOTION",
+  "freeze": {
+    "id": "RIZAN_CP214A_MASK5_FREEZE_20261215",
+    "branch": "freeze/rizan-cp214a-mask5-20261215",
+    "commit": "112bd9defee3f046b46a83ebe80eff6ec42c2d69",
+    "workflow": 49443352897,
+    "archive": "research/cp214a_frozen_snapshot/CP214A_linux_x64_runtime.tar.gz",
+    "archive_sha256": "c6540ecd4284b26ff3e6ad551b71cda46a192332c9bd8e46e1fb59c22ef3c79c",
+    "dll_sha256": "a400b8229636cfb817ad4fbbe27180ac99e7f32ad70b61d7a8ba33723f64c351",
+    "profile_sha256": "1a71ef63a38f01fae122b0d71262274280397c2e6f2dba0773816f8a9b5e6dd8",
+    "runtime_files_verified": 187,
+    "source": "research/cp214a_frozen_snapshot/exact_source",
+    "scope": "permanent original binary and source, not production .algo; CP215 and CP214A terminal summaries on GitHub, full private receipt archives identified in FREEZE_LOCK.json"
+  },
+  "audit": {
+    "commit": "4876f16cbc6722e40d3a12dcb54369ea77d7b250",
+    "receipts": 30,
+    "baskets": 17015,
+    "zero_reference": 12084,
+    "zero_seed": 11070,
+    "zero_btc": 1014,
+    "positive_seed_arms": 9,
+    "negative_seed_arms": 21,
+    "positive_growth_arms": 17,
+    "negative_growth_arms": 13,
+    "scope": "overlapping windows and path-dependent executed trades, no independent native shadow labels"
+  },
+  "implementation": {
+    "patch": "0495d13752ca77f1e9d9cabc74aec3b09d648579",
+    "validator": "e0c72f11c14f0ce2d2ec85f72eee05b3a87a76ce",
+    "build": "fa9962316ceb39571ecc17635ee8f22b22be7662",
+    "run": 49443774773,
+    "artifact": 16834967565,
+    "archive_sha256": "61f50052c24d70e4acab2420b6c98f9a5ee5fbb781925e23bad11064457a4fd0",
+    "dll_sha256": "4259d42350f64d18dfc15d3828fc9b93427466a082dd358f19dbf066341a3abd",
+    "verified_files": 187,
+    "trace": "CP216_TRACE_FILE optional, single profile/path, create-new JSONL: header, seed intent (module/risk/geometry/reference), growth intent (native signal origin), native fill pre-wallet/equity/margin and exact label, protection, settlement, terminal. No trade decision changes."
+  },
+  "parity": {
+    "profile_sha256": "1a71ef63a38f01fae122b0d71262274280397c2e6f2dba0773816f8a9b5e6dd8",
+    "period": "2019 annual, exact CP214A Mask5 original input identities",
+    "fields": [
+      "Summary",
+      "Ledger",
+      "OrderLedger",
+      "CashLedger",
+      "EquityCurve",
+      "Annual",
+      "Monthly",
+      "SeedAudit",
+      "CP214Audit"
+    ],
+    "rows": [
+      {
+        "cost": 1,
+        "exit": 0,
+        "ending": 732.8564820644335,
+        "fill": 262,
+        "settle": 262,
+        "seed_fills": 178,
+        "distinct_seed_modules": 23,
+        "growth_intents": 27,
+        "protect": 249,
+        "receipt_and_original_sha256": "3ec79a7f79fe5886c3e7c40c18b5d7bf0527b65459946fcc3f2782729ff5f50c",
+        "trace_sha256": "e7eb993450005d963e96a7772b151f233e0223d4de7349550890743dcef008f5",
+        "pnl_residual": 6.821210263296962e-13
+      },
+      {
+        "cost": 2,
+        "exit": 0,
+        "ending": 378.65614549791064,
+        "fill": 246,
+        "settle": 246,
+        "seed_fills": 171,
+        "distinct_seed_modules": 23,
+        "growth_intents": 27,
+        "protect": 231,
+        "receipt_and_original_sha256": "c5551f7db01ac83578dd85eacbfe05dd1cc7c7678db83317261cffeae9b37410",
+        "trace_sha256": "3734d89fa40faa82c96bbe83fab1c4d44a51cce93146f70bbd3fb63793b77561",
+        "pnl_residual": 2.2737367544323206e-13
+      }
+    ],
+    "byte_exact_receipts": true,
+    "all_fills_matched_to_settlement": 508,
+    "all_fills_positive_wallet": true,
+    "order_ledger_multiset_equal": true
+  },
+  "evidence": {
+    "file": "RIZAN_CP216A_PROVENANCE_EVIDENCE.zip",
+    "bytes": 1079402,
+    "sha256": "ae0424fdb14d4b13f64955db70cde22d3c815a22e9cea49dc5a380337da589fb",
+    "entries": 38,
+    "storage": "private session artifact; GitHub checkpoint and code only"
+  },
+  "next": "Use trace provenance to recover exact contract-specific paired native outcomes from forced standalone donor replays, not overlapping mixed receipts. Establish CP136A, CP187, CP200, M5, STATIC08 exact contract/profile parity; native independent state and pre-order arbitration. Preserve frozen CP214A. No calendar routing, no relaxation of risk constraints. No new financial growth claim or LIVE changes.",
+  "limitations": [
+    "Trace only captures executed orders and logged intents, not full independent counterfactual shadows; BTC origin resolved through native ledger/tape, not a separate intent hook.",
+    "No new rolling or controller-in-loop MC, final .algo not built; old CP214A risk failure remains. CP187 reference and donor configuration recovery unresolved."
+  ],
+  "live_changes": false
+}
