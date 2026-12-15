@@ -1,0 +1,55 @@
+{
+  "checkpoint": "CP219A_STATIC08_ORIGINAL_RUNTIME_HANDOFF",
+  "scope": "Reused preserved original remote build bytes; no financial replay or runtime rebuild in this audit.",
+  "registry_reference": "29068c09f97981053b8511862520f68d99f05135",
+  "freeze": "79fc26624cdc6f128fcc3370e9e315c770cdcc5b",
+  "source": "92e9cf77dd1b5e090f3c63b5f9fab19a2e0c56bb",
+  "workflow_run": 47032384495,
+  "workflow_artifact": 15683404227,
+  "workflow_artifact_retrieval": "404 at audit; locally retained ZIP verified against original build receipt",
+  "zip_sha256": "95c4a0da5facb336c7aecfdb8dd6c03ee734f0c1b42cceface7098ccf573bdc5",
+  "dll_sha256": "5261e6e8968f0341e72eb6a2a81dc13a63118f8301418182595169e81c5716fe",
+  "manifest_entries": 187,
+  "local_bundled_selftests": {
+    "early_risk": 0,
+    "adaptive_growth": 0,
+    "v3_native_capacity_speed": 0
+  },
+  "reference_assets_verified_locally": {
+    "profile_sha256": "a423771dbf12cec790c864a9e41a66a7636388ec6eed79b09486ba28a4283748",
+    "seed0_sha256": "4afa823b6d468025bb4354d77a42956f45cafc4491067580b6762e5c2f389688",
+    "seed1_sha256": "a4841e5758b729962539dd466b0ead9af6c9761f7fb160834496e536f16997ac",
+    "gate_sha256": "2a98eb2f6e5adb00a2e7e292838b66afbe9a9abeefcea7a4e18b13e35ae74156",
+    "market_sha256": {
+      "xau": "defcbd64ab625156f7594f8a357591bc3d2fea2a0e8deb4c9144ae88e4e8fea7",
+      "eur": "710f10ed97e709f48e284e79511981e4e85638deca6958a668908d6f418285c5",
+      "btc": "9257332636450a0c93d20c45757016ae359feb208d7b91ac82fac173a64f8c51"
+    }
+  },
+  "launcher": {
+    "path": "research/rizan_v5_20261202/run_cp33_full_static08_margin40_reference.sh",
+    "sha256": "4151010c30c6c73e2d0b46c07c3490e6e2e808ece46d021ce6c0c9d042db5ece"
+  },
+  "benchmark": {
+    "terminal_path": "research/rizan_v5_20261202/CP33C_FULL_STATIC08_MARGIN40_PAIRED_TERMINAL_20261203.json",
+    "cutoff": "2026-11-13T03:00:00Z",
+    "rows": [
+      {
+        "ending": 1729243897.4872763,
+        "mc_p95": 55.97757893254456,
+        "receipt_sha256": "33e0d5136244c6042a16ca43d178be822839c4eaa4ae1899429cb6b2dffe70ea"
+      },
+      {
+        "ending": 952783682.1639642,
+        "mc_p95": 61.64539482644534,
+        "receipt_sha256": "a74edc2b50a7b8a45592c758dcba2d69dc3ee855045e842c6d9d0c9ec70e62b2"
+      }
+    ]
+  },
+  "integration_boundary": [
+    "STATIC08 is the constant 8% stressed-symbol capacity policy in CP33, layered on CP17 native signal and order behavior. Do not count it as independent alpha alongside the same CP17 signals.",
+    "The research full-reference flag is restricted to start 2012 and lastyear 2026, a non-null seed and exact .40 entry margin. Source reviewed. The archived 2015-2019 guard probe rejected as designed, no receipt. This is a harness restriction, not an allowable strategy calendar rule.",
+    "The nearby CP17 runtime DLL SHA 967d4c398ba15123ee14749c5c5ce6d1de92c0ad9abb475a80088b41b70666d5 and six CP17 rolling receipts must not be labeled STATIC08. Carry forward original archived benchmark without rerun. Port the capacity policy separately and require forced-choice native parity before shared-wallet use."
+  ],
+  "archive_persistence": "Local copy verified; storage quota blocked private Library duplicate. Only sanitized handoff is committed. No raw data/runtime/receipts published; no LIVE/frozen/main changes."
+}
