@@ -1,0 +1,55 @@
+{
+  "checkpoint": "RIZAN_CP220F3_FINAL_20261215",
+  "parent_commit": "676e64911b07c46813301768983cf922c130f196",
+  "base_branch": "research/cp212-multi-expert-20261214",
+  "rolling": {
+    "completed": 15,
+    "full_five_year_windows": 10,
+    "partial_windows": 5
+  },
+  "continuous": {
+    "start": 2012,
+    "end": 2026,
+    "cutoff_utc": "2026-10-09T20:59:00Z",
+    "verified_receipts": 8,
+    "common_shadow_days": 5171,
+    "shadow_book_sha256": "c9b5fc1c1f9c3dee00346183f31a2eb780d456270f134186b2b082e2443a9dae"
+  },
+  "settings": {
+    "initial_usd": 100,
+    "leverage": 200,
+    "replay_path": "B",
+    "cost_multipliers": [
+      1,
+      2
+    ],
+    "monte_carlo": "deferred"
+  },
+  "runtime": {
+    "f3": {
+      "build_commit": "a7730f33f5aec3cbfc59bca2ba3dda5925eca194",
+      "actions_run": 49473767714,
+      "artifact": 16847329671,
+      "dll_sha256": "ad732a4fec6b20406f92df41deb5686bca73281456bf67b33a5c453b90639a3e"
+    },
+    "cp205c_reference": {
+      "actions_run": 49133708353,
+      "artifact": 16684765629,
+      "dll_sha256": "ae1dc1782e19821d8e07bda20ccf23a363083b5a52903bade41c4f7342ca6170"
+    }
+  },
+  "original_runner_sha256": "43c6db414314b3c6f16f06c246c927679d03be953c5e8a3043dd1c04d01e66b6",
+  "full_reproduction_archive": {
+    "file_name": "RIZAN_CP220F3_CONTINUATION_20261215.zip",
+    "bytes": 208432845,
+    "sha256": "c4f37f66d47a2952775f9c03c1104fb16d1be20e2f4ff90093d84c11ba61af69",
+    "storage": "ChatGPT workspace download"
+  },
+  "files_sha256": {
+    "README.md": "3907bc438404025713ef4c482aa21fcf848d8a9dcf03d6ad55b97e6814473d98",
+    "CP220F3_ROLLING_PROGRESS_V3.csv": "d8ad36584af53b7ac9fa0488c6ce1b59374983a2c8b083e06427a867d8306148",
+    "CP220F3_ROLLING_CONTINUATION_AUDIT.json": "7ad97c717c68362bfad501b9c78b106a325b9f32ec14b3560de202b2e91888e1",
+    "EXT_2012_RESULTS.json": "08b04988b87363beae6679c1e27042f5cd18152387be186f14cda51f77709b1f",
+    "CP220F3_2016_COST_PATH_DIAGNOSIS.json": "41857671437dc67931a7dd21f8657f9d31e7b6a10231b899168fa4ff0f8a67b9"
+  }
+}

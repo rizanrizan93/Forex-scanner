@@ -1,0 +1,130 @@
+{
+  "scope": "Observed path decomposition at final M admission, not a counterfactual causal attribution.",
+  "start": 2016,
+  "matched_switch_count": 12,
+  "final_shared_switch": [
+    "2019-02-06T08:45:00Z",
+    "X",
+    "M"
+  ],
+  "arms": {
+    "1": {
+      "f3_wallet_at_switch": 157.14139999996402,
+      "F3": {
+        "before_pnl": 57.14139999996522,
+        "before_baskets": 300,
+        "across_switch_baskets": 0,
+        "after_pnl": 123488.97070923567,
+        "after_baskets": 276,
+        "after_by_symbol": {
+          "BTCUSD": {
+            "baskets": 46,
+            "pnl": 72885.37891713085,
+            "orders": 46,
+            "filled_entry_notional": 2046116.0128862653
+          },
+          "EURUSD": {
+            "baskets": 67,
+            "pnl": 14125.745210521196,
+            "orders": 263,
+            "filled_entry_notional": 27288579.17118421
+          },
+          "XAUUSD": {
+            "baskets": 163,
+            "pnl": 36477.84658158362,
+            "orders": 566,
+            "filled_entry_notional": 65442133.59178948
+          }
+        },
+        "ending_balance": 123646.11210923435
+      },
+      "standalone_M": {
+        "before_pnl": -36.153273654883535,
+        "before_baskets": 31,
+        "across_switch_baskets": 0,
+        "after_pnl": 21904.98825473561,
+        "after_baskets": 213,
+        "after_by_symbol": {
+          "BTCUSD": {
+            "baskets": 46,
+            "pnl": 13281.752378420011,
+            "orders": 46,
+            "filled_entry_notional": 365691.58804152196
+          },
+          "EURUSD": {
+            "baskets": 67,
+            "pnl": 2359.3875263148584,
+            "orders": 202,
+            "filled_entry_notional": 5008710.6524736835
+          },
+          "XAUUSD": {
+            "baskets": 100,
+            "pnl": 6263.848350000742,
+            "orders": 305,
+            "filled_entry_notional": 10808757.562099993
+          }
+        },
+        "ending_balance": 21968.834981080723
+      }
+    },
+    "2": {
+      "f3_wallet_at_switch": 117.15655000006726,
+      "F3": {
+        "before_pnl": 17.15655000006862,
+        "before_baskets": 240,
+        "across_switch_baskets": 0,
+        "after_pnl": 6088.368914898952,
+        "after_baskets": 273,
+        "after_by_symbol": {
+          "BTCUSD": {
+            "baskets": 46,
+            "pnl": 4098.294228056151,
+            "orders": 46,
+            "filled_entry_notional": 126066.30847575601
+          },
+          "EURUSD": {
+            "baskets": 66,
+            "pnl": 729.945236842252,
+            "orders": 191,
+            "filled_entry_notional": 1655370.4231315786
+          },
+          "XAUUSD": {
+            "baskets": 161,
+            "pnl": 1260.1294500005497,
+            "orders": 407,
+            "filled_entry_notional": 4193196.9824999995
+          }
+        },
+        "ending_balance": 6205.525464899021
+      },
+      "standalone_M": {
+        "before_pnl": -37.802845771311056,
+        "before_baskets": 31,
+        "across_switch_baskets": 0,
+        "after_pnl": 14440.227263875044,
+        "after_baskets": 200,
+        "after_by_symbol": {
+          "BTCUSD": {
+            "baskets": 46,
+            "pnl": 8703.678866505485,
+            "orders": 46,
+            "filled_entry_notional": 255868.02315780098
+          },
+          "EURUSD": {
+            "baskets": 67,
+            "pnl": 1571.2289473687033,
+            "orders": 195,
+            "filled_entry_notional": 3425319.3367631575
+          },
+          "XAUUSD": {
+            "baskets": 87,
+            "pnl": 4165.319450000858,
+            "orders": 274,
+            "filled_entry_notional": 7287742.759199998
+          }
+        },
+        "ending_balance": 14502.424418103827
+      }
+    }
+  }
+}
