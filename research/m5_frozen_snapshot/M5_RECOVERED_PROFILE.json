@@ -1,0 +1,20 @@
+[
+  {
+    "Id": "M",
+    "Mode": "off",
+    "Year": 2019,
+    "EndYear": 2023,
+    "Seed": null,
+    "GrowthRisk": 20.75,
+    "EarlyMask": 5,
+    "EarlyThreshold": 1000,
+    "XauRisk": 1.65,
+    "EurRisk": 0.8,
+    "BtcBatchOrders": 128,
+    "BtcBatchSeconds": 600,
+    "BtcBatchRisk": 0.025,
+    "BtcBuyTarget": 18,
+    "BtcBuyHours": 72,
+    "EarlyRiskMask": 0
+  }
+]
