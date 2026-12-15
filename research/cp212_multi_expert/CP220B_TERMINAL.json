@@ -1,0 +1,111 @@
+{
+  "checkpoint": "CP220B_UNIFIED_CORE_COORDINATOR",
+  "parent": "f646711eef1d9e32e069f9bf4e9ec55fe9c88412",
+  "status": "CORE_AND_COORDINATOR_COMPILED_39_FIXTURES_CP200_AUDIT_PARITY_NO_EXECUTION_PROMOTION",
+  "scope": "first internal milestone of combined CP220–223 mandate; shared C# core, not finished unified engine",
+  "source_freeze": "7e5a7f89a03b3c054c64379d42de0e259baca0d8",
+  "cp214a_freeze": "112bd9defee3f046b46a83ebe80eff6ec42c2d69",
+  "builds": {
+    "A": {
+      "core_commit": "c204268a7ed396395cb6fd3c6d1fd1126c8be59d",
+      "patch": "ed3c08349bfa6d6dcc461a226ce973ef33dade01",
+      "build": "37b5145558439c69d1aed3f9b28bc3412a011c08",
+      "run": 49457361226,
+      "artifact": 16840429625,
+      "archive_sha256": "b6936ebba25dc83846c889d57332860f3235bd0b6057bf9fb692b2102c4f5343",
+      "dll_sha256": "00f3fc5db70f48fb36d22d3f801ee1b9af5bcaae7ebf9d4d55151e31b42d1b3e",
+      "verified_files": 187,
+      "core_fixtures": 26
+    },
+    "B": {
+      "coordinator_commit": "bd4333dfb3ea07105bcf9c2c11cab84f2b5b944f",
+      "tests_commit": "670efe138a46a2d07006fd8463846c40266e5626",
+      "build": "5c554dd33805a8eeb80a8b2fcfd21210de8c8411",
+      "run": 49457759049,
+      "artifact": 16841251021,
+      "archive_sha256": "0e47231a11e65dbbc5acc933fe518333423cd0a05beaa7eda69fc673102e2a3a",
+      "dll_sha256": "a89b9791d5ed815ef0b9e5dbb62dd0f45e3200d4f9e07d1778c905284a69513b",
+      "verified_files": 187,
+      "core_fixtures": 26,
+      "coordinator_fixtures": 13,
+      "native_replay": "not yet executed; coordinator not called from actual host"
+    }
+  },
+  "policy": {
+    "book": "strict identity, independent provenance supplied by caller, prior-only maturity, 730d, last32, >=8 matched pairs, wallet .5–2x, lower mean log return minus 1SE both costs, unknown feasible incumbent fallback",
+    "allocator": "downsize native desired volume by min lot step, broker supplied linearized margin, friction, projected equity floor .4*peak, no artificial count cap",
+    "risk": "atomic pending reservations, versioned wallet, definitive reject releases, acknowledged fills reconcile into actual snapshot, ambiguous execution fails closed; conservative sum of stress losses, no netting credit",
+    "ownership": "CP220B collect from adapter interface; exact contract owns symbol through settlement, permits different symbol and same owner add-ons subject to budgets; no calendar routing",
+    "limitations": "Fixture-tested portable components; independent native donor state, verified evidence generation, actual broker snapshot/acknowledgement adapter, calibrated tail loss and configuration optimization still absent. No claim of global optimization."
+  },
+  "native_audit_A": {
+    "scope": "read-only actual native CP200 Send boundary, no changed execution decisions",
+    "period": "start 2024, warmup 2021, physical cutoff 2024-12-31T21:59:00Z",
+    "profile_sha256": "5067aa51761db84c55879ebb0d7408c86d9a5c736b8e75d1d450d4e472eb1a15",
+    "inputs": {
+      "xau": "9fcb7a96934927ecfa9de05b1aaa0daf08b2fca0be6ff1832dac177d7b130a9b",
+      "eur": "0f5ed9a9c30e9d7709e16b24960b100406d106901039275ee35ac47b7e06e53a",
+      "btc": "c18b5f49975a9e14b2e847e2701278c28efa5ad269e7201e2e6889758c0997f6"
+    },
+    "parity_fields": [
+      "Summary",
+      "Ledger",
+      "OrderLedger",
+      "CashLedger",
+      "EquityCurve",
+      "Annual",
+      "Monthly",
+      "SeedAudit"
+    ],
+    "rows": [
+      {
+        "cost": 1,
+        "ending": 630.6403499998603,
+        "dd": 44.432925998568706,
+        "margin": 26.34985556361434,
+        "baskets": 82,
+        "orders": 134,
+        "full": 134,
+        "reduced": 0,
+        "blocked": 0,
+        "invalid": 0,
+        "receipt_sha256": "5b0e02cce10f91c2ad57856a18626a2c731e0db62d25a3e096d1fe7838e9a9ee",
+        "original": "ac9fa11d42982cc1a8cdd4f0edd031a07297d28649632818d97b027b0cf32a99"
+      },
+      {
+        "cost": 2,
+        "ending": 573.433500000017,
+        "dd": 45.20369039836693,
+        "margin": 25.224598353389634,
+        "baskets": 82,
+        "orders": 134,
+        "full": 134,
+        "reduced": 0,
+        "blocked": 0,
+        "invalid": 0,
+        "receipt_sha256": "c33140a49a761955136b1bad258350bd378653b29706300d35a2247c2d96b6f1",
+        "original": "5f6c9b92b303dc4ccc1bad2cfd69f691b6ea8986d60b49bb7a90074c74ae46de"
+      }
+    ],
+    "all_exit_zero": true,
+    "all_contributions_100": true,
+    "all_zero_errors_open_forced": true,
+    "all_parity_fields_equal": true,
+    "limitation": "Hypothetical per-send capacity only, 2x stop-risk/friction heuristic, no competing donor pending reservations in sample; neither execution authority nor MC certification."
+  },
+  "evidence": {
+    "file": "RIZAN_CP220_CORE_COORDINATOR_EVIDENCE.zip",
+    "bytes": 156763,
+    "entries": 47,
+    "sha256": "ff13b06614aedb5557b5f0b7e7ee142d1b695ba42667965cc05d38293367ad3a",
+    "manifest_sha256": "935faf098d48d2f1debb138191bc0b45bf533fedcc811c9745547da83253786c",
+    "runner_sha256": "0049cbd09aa32ba26f5c0aa27fffa74ac168caa66d7394b0cbc8b9823a34cfb2",
+    "storage": "private downloadable archive, code in GitHub, original price/runtime reuse"
+  },
+  "next": "CP220C: implement real native adapters for recovered CP200 and CP136A, capture independent intents before mutation, preserve native state and owner through basket lifecycle, connect broker-derived aggregate pending risk and exact fill reconciliation, then forced expert parity before mixed native replay. Recover CP187 reference/M5/STATIC08; no unsupported challenger promotion. Complete real selector/allocation and tail risk before CP221 .algo. Do not repeat completed CP220A audit for context.",
+  "no_new_growth_claim": true,
+  "no_new_rolling": true,
+  "no_new_mc": true,
+  "algo_built": false,
+  "live_changes": false
+}
