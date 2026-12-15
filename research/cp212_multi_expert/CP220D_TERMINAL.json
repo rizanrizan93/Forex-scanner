@@ -1,0 +1,206 @@
+{
+  "checkpoint": "CP220D_NATIVE_ORDER_LIFECYCLE",
+  "parent": "46bf358e5f939a932a47fbedce0e146b71e8c520",
+  "status": "SIX_ACTUAL_LIFECYCLE_REPLAYS_1045_RECONCILED_ORDERS_PLUS_TWO_SEED_TRACE_RECEIPTS_NO_PROMOTION",
+  "source_freeze": "7e5a7f89a03b3c054c64379d42de0e259baca0d8",
+  "cp214a_freeze": "112bd9defee3f046b46a83ebe80eff6ec42c2d69",
+  "implementation": {
+    "adapter": "cp220/Cp220Execution.cs",
+    "adapter_commit": "e15caaa68780331a3ec65b0815eba8de88f5196d",
+    "patch": "cp220/apply_cp220d.py",
+    "patch_commit": "99c60edc9e61dbdd83499a9518d20762f7936d08",
+    "scope": "actual persistent CP220B Coordinator/Authority at synchronous replay host Send; dynamically registered native order-owner adapter; exact requested volume reserved before Send, exact position identity and volume reconciled after fill, confirmed no-fill releases reservation, actual close history reconciles net PnL and ownership; terminal rejects unreconciled orders; capacity breach fails experiment, no silent resizing. Native basket lifecycle, pre-entry CP220C selector and protective orders unchanged. Replay only."
+  },
+  "build": {
+    "commit": "a2dd21b1668ca7b457204264288e4ecd4946df55",
+    "run": 49465573296,
+    "job": 152273038878,
+    "artifact": 16844757225,
+    "archive_sha256": "cf52b95bb693aa4a2097cc01a8d57a2b875bdb2bd3206fe10d347453b29ed248",
+    "dll_sha256": "0dda893a138d3bf2656fb3841fa2be747ab80974d1da0cef5d096d78e72308e0",
+    "verified_files": 187,
+    "inherited_fixtures": 39
+  },
+  "inputs": {
+    "period": "2024 annual, warmup 2021, physical cutoff 2024-12-31T21:59:00Z",
+    "same_cp220c_profiles_and_inputs": true,
+    "xau": "9fcb7a96934927ecfa9de05b1aaa0daf08b2fca0be6ff1832dac177d7b130a9b",
+    "eur": "0f5ed9a9c30e9d7709e16b24960b100406d106901039275ee35ac47b7e06e53a",
+    "btc": "c18b5f49975a9e14b2e847e2701278c28efa5ad269e7201e2e6889758c0997f6",
+    "seed_profile": "933d26b8d2478d7db9f09a5bb3350201f1f2bc17b46e1918377fda8b921437fa",
+    "cp200_profile": "5067aa51761db84c55879ebb0d7408c86d9a5c736b8e75d1d450d4e472eb1a15",
+    "initial": 100,
+    "leverage": 200,
+    "path": "B",
+    "costs": [
+      1,
+      2
+    ]
+  },
+  "columns": [
+    "kind",
+    "cost",
+    "ending",
+    "orders_reserved_filled_settled",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      "MIXED",
+      1,
+      210.11789999980294,
+      302,
+      "1972d520b3620bef522f5c807a876173575a4f7d87564270147b94f828d7a73b"
+    ],
+    [
+      "MIXED",
+      2,
+      250.44355000006254,
+      294,
+      "239be85da4a64cfb8670525223dfdf41e8a6007fe10d31edb963a3eca8ba1589"
+    ],
+    [
+      "XAU_AUDIT",
+      1,
+      630.6403499998603,
+      134,
+      "61b7326393716117535baa9d395a2324ddef7658d78466f12b77a338e3d5f0ac"
+    ],
+    [
+      "XAU_AUDIT",
+      2,
+      573.433500000017,
+      134,
+      "52782081bd20f1a698d22e75096b281ead939952794c9697944fe646e277eed9"
+    ],
+    [
+      "SEED_AUDIT",
+      1,
+      65.55379999996876,
+      93,
+      "4c84eb68316d23303dfac7bc78c44c58be9f5c232eceae86c059052fab6f786d"
+    ],
+    [
+      "SEED_AUDIT",
+      2,
+      65.39270000001589,
+      88,
+      "f7babc13d42350c17cb023dc70b44c8650997dab67ceb7aa4572c9092a0d40a1"
+    ]
+  ],
+  "lifecycle": {
+    "requests": 1045,
+    "reserved": 1045,
+    "filled": 1045,
+    "settled": 1045,
+    "rejected": 0,
+    "blocked": 0,
+    "ambiguous": 0,
+    "unreconciled": 0,
+    "max_active": 3,
+    "max_pending": 1,
+    "max_pnl_residual": 3.979039320256561e-12,
+    "parity_fields": [
+      "Summary",
+      "Ledger",
+      "OrderLedger",
+      "CashLedger",
+      "EquityCurve",
+      "Annual",
+      "Monthly",
+      "SeedAudit",
+      "CP220C"
+    ],
+    "all_54_checks_equal": true,
+    "all_six_exit_zero": true,
+    "contributions_each": 100,
+    "errors_open_forced": 0
+  },
+  "seed_trace": {
+    "runtime": "CP216A",
+    "dll_sha256": "4259d42350f64d18dfc15d3828fc9b93427466a082dd358f19dbf066341a3abd",
+    "normal": {
+      "fills": 93,
+      "settlements": 93,
+      "receipt_sha256": "433ebbf55056c803fa4d1e5386dfa29ff7ad1c34f8806abca741b5510da89ae4",
+      "trace_sha256": "9bc986c2cbce8a17c6fe4d4fd4a2ea0ba737a8c94a6af070f684ae56777bafcd"
+    },
+    "stress": {
+      "fills": 88,
+      "settlements": 88,
+      "receipt_sha256": "df3ea4bf738ac8e5c961b78336ecf09d68d19811425b5f2952573b0f2af437c3",
+      "trace_sha256": "d5b859c86a63e129bc8b7b5980b82f81fc86a42a3a0575366b629861a820a9f7"
+    },
+    "all_16_parity_checks_equal": true,
+    "order_multiset_equal": true,
+    "exit_zero": true,
+    "note": "one immediate stress close shares second with fill; ordered trace proves fill precedes close, known strictly after signal. Corrected initial overstrict timestamp assertion; receipts untouched."
+  },
+  "evidence_book": {
+    "seed_pairs": 88,
+    "seed_modules": 12,
+    "seed_groups": 12,
+    "seed_unmatched_normal": 5,
+    "seed_unmatched_stress": 0,
+    "prior_cp200_pairs": 82,
+    "combined_pairs": 170,
+    "combined_groups": 16,
+    "wallet_50_200_pairs": 114,
+    "prefix_score_checks": 170,
+    "diagnostic_positive": 1,
+    "diagnostic_negative": 2,
+    "authorized_independent_groups": 0,
+    "negative_groups": [
+      {
+        "expert": "CP136A",
+        "module": 1020,
+        "symbol": "EURUSD",
+        "side": "Buy",
+        "n": 13,
+        "lower": -0.011681358011036942
+      },
+      {
+        "expert": "CP136A",
+        "module": 1060,
+        "symbol": "EURUSD",
+        "side": "Buy",
+        "n": 23,
+        "lower": -0.012501625094251949
+      }
+    ],
+    "positive_group": {
+      "expert": "CP200",
+      "family": "INCUMBENT",
+      "symbol": "XAUUSD",
+      "side": "Buy",
+      "n": 13,
+      "lower": 0.010383030269559345
+    },
+    "scope": "paired executed standalone portfolio paths; independent per-intent counterfactual not established; no authorization to change native strategy based on these retrospective diagnostics"
+  },
+  "evidence": {
+    "file": "RIZAN_CP220D_LIFECYCLE_EVIDENCE.zip",
+    "bytes": 672678,
+    "entries": 138,
+    "sha256": "c26468a1d25ed57cf8ff3f49bf5fac7d87216538f71329b315b769b6ccf8081e",
+    "manifest_sha256": "425cbef1987b10f2bcad82d525773da0f48566e44302bded4a857dcb7035d781",
+    "results_sha256": "f6809f7c6d3e56631473570eb86fcf139467cf75c1bf39389b7cd1f030558eae",
+    "book_sha256": "d6f9ffebd3628797e99cb74c0d816f7e6ef5a06909910330e2c628da000ae911",
+    "seed_pairs_sha256": "ed36309334e47b650696fbaef937a450fc5e6ee343a5f3b91817eadb7de07385",
+    "book_audit_sha256": "6d1e094b4a21f0964fc868b7349ef3254bf84836435fc53c1794b24cde0bf72c",
+    "runner_sha256": "1c76c06428a813787d703d486aa8669faf17a39f75cb385970cd0ac1ca46bb7a",
+    "trace_runner_sha256": "20dfcfebfb319924e1e5fc50a7d116ad659e4b785cecee69b49f95b5f2cf3709",
+    "pair_extractor_sha256": "25e0ccd6bab9fc54cb4214678f0033bf8501f6f8ea50af89455b2c5c1cc3d1bb",
+    "storage": "private downloadable archive; original inputs/runtime excluded, code and summaries GitHub"
+  },
+  "limitations": [
+    "All native order lifecycle tests synchronous replay, max pending 1; concurrent atomic reservation proven by prior fixtures only. No real broker ACK, restart recovery, persistent WAL, partial fill or network fault qualification. Actual no-fill/ambiguous branches not exercised by these six receipts.",
+    "Capacity uses conservative 2x stop/friction heuristic, not calibrated portfolio tail risk. Fail on insufficient capacity rather than graceful cancellation; do not deploy this replay gate LIVE.",
+    "CP220C neutral exploratory admission unchanged; no new financial improvement. Existing mixed equity curves byte-value identical to prior MC diagnostic failure (74.14962/69.41773%). No new MC or rolling.",
+    "Exact independent expert contexts and per-intent shadow evidence, CP187/M5/STATIC08 integration, dynamic compounding and final algo remain incomplete."
+  ],
+  "decision": "Accept synchronous native order lifecycle connectivity, preserve original frozen donors. No financial promotion.",
+  "next": "CP220E: independent native shadow lifecycle and causal paired evidence by exact contract and regime, connect real selector to verified matured evidence; add graceful risk denial and actual failure/partial-fill/async ACK/restart handling before production. Evaluate on additional starts and required rolling; do not repeat completed CP220D solely to restore context.",
+  "algo_built": false,
+  "live_changes": false
+}
