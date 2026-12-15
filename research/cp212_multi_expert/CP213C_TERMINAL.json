@@ -1,0 +1,129 @@
+{
+  "checkpoint": "CP213C_PAIRED_PILOT_REJECTION",
+  "parent": "6809157abb6b1abd532cb139d508ff74619d00ed",
+  "status": "2_TERMINAL_NATIVE_ARMS_REJECTED_CONTROL_TIMEOUT",
+  "runtime_dll_sha256": "86d847840abc3e53e05c258f4cc5f85f9e3ab7d27d947a49bd272f274a438bb7",
+  "profile_sha256": "f6701fb0d6c8c4ab9c2b977bb44302ffcc7b187679aba1c91426493fedd5abed",
+  "period": "2019-01-01 to 2019-12-31T21:59:00Z",
+  "warmup": "2018 XAU/EUR; BTC2019. Three price hashes match CP173A M5 annual benchmark; no full history or exact profile parity",
+  "inputs": {
+    "xau": "62c823d8e6d260b8f977f6a35264bff6db053ac738b4c0f54da075ea97728dd1",
+    "eur": "720bc73cb83a6113e01ab0755384be3856ce9241249b7f23e1dd3e37b792fe1b",
+    "btc": "fb759de11772c1cf1d321f7863b660c0285367d7e3c5dfa3d36008e78dcc2915",
+    "daily": "b26838bce1cfa9231d5dce9d7cf958c0243e206ec446fc7ebf7a0ba06b1ae845"
+  },
+  "columns": [
+    "cost",
+    "ending",
+    "dd_pct",
+    "margin_pct",
+    "baskets",
+    "seed_baskets",
+    "growth_baskets",
+    "checks_XAU_EUR_BTC",
+    "permits_XAU_EUR_BTC",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      1,
+      76.88405223894274,
+      46.60937639350662,
+      37.9785986257944,
+      103,
+      98,
+      5,
+      [
+        310,
+        36,
+        34
+      ],
+      [
+        1,
+        19,
+        9
+      ],
+      "c7e36781f6cde1e2abb7b3a51a224a1185f611bb43aba7bf7365cceb80f72f36"
+    ],
+    [
+      2,
+      73.32464910471273,
+      46.031727788417506,
+      30.452362373018158,
+      91,
+      86,
+      5,
+      [
+        315,
+        38,
+        34
+      ],
+      [
+        1,
+        21,
+        9
+      ],
+      "dc4a563a7046f8b01b6312f68e2043a9f29aa65417b21727573c01fc8e4092aa"
+    ]
+  ],
+  "attribution": {
+    "normal": {
+      "EURUSD_SEED": [
+        77,
+        13.24199999996962
+      ],
+      "XAUUSD_SEED": [
+        21,
+        -24.232849999994205
+      ],
+      "EURUSD_GUARD47": [
+        3,
+        -8.199000000002032
+      ],
+      "BTCUSD_INCUMBENT": [
+        2,
+        -3.9260977610306353
+      ]
+    },
+    "stress": {
+      "EURUSD_SEED": [
+        69,
+        5.678000000013968
+      ],
+      "XAUUSD_SEED": [
+        17,
+        -30.179999999993115
+      ],
+      "EURUSD_GUARD47": [
+        4,
+        4.500000000000465
+      ],
+      "BTCUSD_INCUMBENT": [
+        1,
+        -6.673350895308325
+      ]
+    }
+  },
+  "integrity": {
+    "both_exit_zero": true,
+    "both_contributions_100": true,
+    "errors": 0,
+    "open_positions": 0,
+    "forced_closes": 0,
+    "seed_growth_false_both": true
+  },
+  "control": {
+    "profile_sha256": "5fbbcc0e2bef6332847a98e9af632205bc59c84846180ce1bb50ccf2c4c01bad",
+    "scope": "same CP213B runtime and path A; Seed null, EarlyMask5, CP213/CP182 off; no exact M5 configuration parity",
+    "status": "timeout; no terminal receipt",
+    "last_progress_date": "2019-06-03"
+  },
+  "evidence": {
+    "archive": "RIZAN_CP213C_NATIVE_EVIDENCE.zip",
+    "bytes": 191510,
+    "sha256": "cbd5d35b3fdae8a4dcbc21b21ef86c95db082bc6900998d681882d0bec9e96de",
+    "entries": 28,
+    "local_terminal_sha256": "fba52d973a4b5904a3168140a5f7876a4e5b1e1469248c057f33d6b22e08bf78"
+  },
+  "decision": "Reject CP213B as growth candidate. 184/194 baskets still seed, no XAU growth fills; 5 growth fills each cost; all growth PnL combined negative. Fix strategy arbitration before order ownership rather than loosening proxy cutoff. Verify exact M5 standalone parity and independent donor state; frozen contracts, no year-based routing. No new MC, no .algo, no live changes."
+}
