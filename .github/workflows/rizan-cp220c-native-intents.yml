@@ -1,4 +1,4 @@
-name: CP220C native intent integration
+name: CP220C native intent integration verified anchors
 on:
   push:
     branches: ['research/cp212-multi-expert-20261214']
