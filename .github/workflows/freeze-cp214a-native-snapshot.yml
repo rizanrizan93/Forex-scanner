@@ -1,0 +1,52 @@
+name: Preserve CP214A exact native snapshot
+on:
+  push:
+    branches: ['freeze/rizan-cp214a-mask5-20261215']
+    paths: ['.github/workflows/freeze-cp214a-native-snapshot.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp214a-native-pilot
+          run-id: 49436842313
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/frozen-runtime
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp198c-fresh-tape-source
+          run-id: 49086686718
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/frozen-source
+      - name: Verify exact binary and preserve source without recompilation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/freeze/rizan-cp214a-mask5-20261215
+          d=research/cp214a_frozen_snapshot
+          r="$RUNNER_TEMP/frozen-runtime"
+          s="$RUNNER_TEMP/frozen-source"
+          echo "1a71ef63a38f01fae122b0d71262274280397c2e6f2dba0773816f8a9b5e6dd8  $d/M5MASK.json" | sha256sum -c
+          echo "a400b8229636cfb817ad4fbbe27180ac99e7f32ad70b61d7a8ba33723f64c351  $r/runtime/NovemberReplay.dll" | sha256sum -c
+          (cd "$r/runtime" && sha256sum -c SHA256SUMS && test "$(wc -l < SHA256SUMS)" -eq 187)
+          (cd "$s" && sha256sum -c SHA256SUMS)
+          python research/cp212_multi_expert/cp214/apply_cp214a.py "$s"
+          cp -a "$s" "$d/exact_source"
+          (cd "$d/exact_source" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          chmod +x "$r/runtime/NovemberReplay"
+          "$r/runtime/NovemberReplay" --cp214-selftest | tee "$d/SELFTEST.log"
+          tar -czf "$d/CP214A_linux_x64_runtime.tar.gz" -C "$r" runtime
+          test "$(stat -c %s "$d/CP214A_linux_x64_runtime.tar.gz")" -lt 100000000
+          (cd "$d" && sha256sum CP214A_linux_x64_runtime.tar.gz M5MASK.json FREEZE_LOCK.json > SNAPSHOT_SHA256SUMS)
+          cp "$r/runtime/SHA256SUMS" "$d/RUNTIME_FILE_SHA256SUMS"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$d"
+          git commit -m "Freeze CP214A: persist original verified native binary and patched source"
+          git push origin HEAD:refs/heads/freeze/rizan-cp214a-mask5-20261215
