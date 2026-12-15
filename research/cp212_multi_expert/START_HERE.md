@@ -1,6 +1,6 @@
-# RIZAN — Resume here first (CP212H)
+# RIZAN — Resume here first (CP212I)
 
-Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP212H_TERMINAL.json, CP212G_TERMINAL.json and CP212F_RESUME_LOCK.json, then inspect the current branch HEAD and any newer terminal checkpoint. Never restart the research from an old conversation summary.
+Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP212I_TERMINAL.json, CP212H_TERMINAL.json, CP212G_TERMINAL.json and CP212F_RESUME_LOCK.json, then inspect the current branch HEAD and any newer terminal checkpoint. Never restart the research from an old conversation summary.
 
 - Protected native baseline: CP212E terminal commit 51a58cbe5c3f2e54eb9fac46f4444b41bc052e8c. Build 56b3335e6a8bf2bdc6d3c970d3263e99a9b4aaa1; workflow 49404324826; artifact 16813898659.
 - Existing six paired-cost fallback receipts are byte-identical by cost, exit 0. Reuse them. Do not rerun solely because a chat changed.
@@ -8,6 +8,12 @@ Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP
 - Extract the bundle and run `python preflight.py`. A PASS means the existing runtime, inputs and receipts can be reused, not that a new replay was performed.
 - Rebuild only if a required binary is missing/expired or source changes; use the pinned source and original build recipe with REPLAY flag, not an approximation. Do not reconstruct all donor engines as a default.
 - If a full-period dataset or original reference is missing, report the exact missing item and hash; recover only that item. The private bundle includes 2012 data, not the whole 2012–2026 feed.
+
+## CP212I — rolling native results (2026-12-15)
+- Latest checkpoint: CP212I_TERMINAL.json, commit c10f783d08f4a0c08999f41f08a28e5c08c0c436. Existing CP212H native binary unchanged; 26 outcomes for start 2014–2026 at both costs. Eight independent physical-prefix arms (2014, 2015, 2016, 2026); 18 batch native outcomes (2017–2025), batch exit 0 both costs. 2017–2021 shared 2026 precomputation, not independently prefix certified. 2022–2025 shared final cutoff, independent start isolation not proven for each. Paired 2016 and 2026 financial ledger/curve parity exact, 2016 cutoff metadata differs. Preserve results and limitations.
+- 3/13 profitable at both costs (2014–2016); with old 2012/13, 5/15. 0/10 full five-year pairs reach $1M. All 26 DD<60 and margin<=50 but frequency passes both costs only for 2014 and 2015. No new MC. Zero growth switches, BTC baskets, or challenger permits in all new results. 2026 $82.502/$74.9155, both losses. No final unified engine or .algo. No promotion.
+- Private RIZAN_CP212I_RESUME_BUNDLE.zip 38342859 bytes, SHA256 af11f1dc983190fe9b87a63cfae54a05447a176fb5e62a53a8cc1eba4b82af32; 297 entries. Contains CP212H bundle contents plus new native receipts, exact hash locks, scripts, logs, results CSV/JSON. Read cp212_private/CP212I_RESUME_README.md. Large prices omitted, recover using original Library references only if missing. Initial 2026 OOM fixed with larger heap and serial independent retry. No repeat completed arms for chat changes.
+- Primary next research: affordable small-wallet donor selection and actual qualifying paired evidence, no relaxation of risk or broker minima. Complete independent validation 2017–2025 if needed for exact matrix, and retain original CP136A, CP187, CP200, STATIC08, M5 contracts. No year-based routing, no LIVE changes.
 
 ## CP212H — actual native continuation (2026-12-15)
 - Latest evidence checkpoint: CP212H_TERMINAL.json, commit f1fe5f9a2ab41923ba0280bfa52363eb30e05601. Build 6bfde9fca7c96e4752e043a0841f42ba78ab47c7, Actions run 49408344613, artifact 16816511267, DLL SHA256 e711d69805c6de34dfa52c4e5416fc4576c63af959d7d2072b5fbbdb42e181ee; native 11/11, 187/187 verified.
