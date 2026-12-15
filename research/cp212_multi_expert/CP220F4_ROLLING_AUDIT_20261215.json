@@ -1,0 +1,1187 @@
+{
+  "checkpoint": "CP220F4_ROLLING_AUDIT_20261215",
+  "status": "F3_BASELINE_DIAGNOSTIC_ONLY_NO_NEW_FINANCIAL_REPLAY",
+  "sources": {
+    "final": "8dd14e536db599d34422854508d26553f61523db",
+    "parent": "676e64911b07c46813301768983cf922c130f196",
+    "build": "a7730f33f5aec3cbfc59bca2ba3dda5925eca194",
+    "files": [
+      "CP220F3_ROLLING_PROGRESS_V3.csv",
+      "CP220F3_ROLLING_CONTINUATION_AUDIT.json",
+      "CP220F3_ROLLING_EXTENSION_TERMINAL.json",
+      "CP220F3_ROLLING_EXTENSION2_TERMINAL.json",
+      "CP220F_TERMINAL.json",
+      "START_HERE.md"
+    ]
+  },
+  "settings": {
+    "capital": 100,
+    "leverage": 200,
+    "cutoff": "2026-10-09T20:59:00Z",
+    "costs": [
+      1,
+      2
+    ],
+    "MC": "deferred research only"
+  },
+  "summary": {
+    "starts": 15,
+    "full": 10,
+    "paired_profitable": 14,
+    "paired_dd_pass": 12,
+    "paired_margin_pass": 15,
+    "full_million_both": 1
+  },
+  "rows": [
+    {
+      "start": 2012,
+      "end": 2016,
+      "full5": "True",
+      "status": "complete",
+      "source": "prior_CP220F_TERMINAL_5f52733e",
+      "normal": 479055.3974999354,
+      "stress": 264065.8735001413,
+      "dd_normal": 36.442062968674,
+      "dd_stress": 38.41626578028637,
+      "margin_normal": 37.21041774012722,
+      "margin_stress": 33.85744393597467,
+      "baskets_normal": 1213,
+      "baskets_stress": 1215,
+      "switches_normal": 0,
+      "switches_stress": 0,
+      "stress_retention": 0.5512219982871124,
+      "profit_both": true,
+      "dd_pass_both": true,
+      "margin_pass_both": true,
+      "million_both": false,
+      "reference": {
+        "reference": {
+          "I": [
+            479055.3974999354,
+            264065.8735001413
+          ]
+        },
+        "note": "I parity 14/14; full donor references not recovered in terminal summary"
+      },
+      "donor_comparisons": [
+        {
+          "mode": "I",
+          "normal": 479055.3974999354,
+          "stress": 264065.8735001413,
+          "normal_ratio_to_F3": 1,
+          "stress_ratio_to_F3": 1
+        }
+      ]
+    },
+    {
+      "start": 2013,
+      "end": 2017,
+      "full5": "True",
+      "status": "complete",
+      "source": "current_native_extension",
+      "normal": 35743.71849997623,
+      "stress": 213.7280000001368,
+      "dd_normal": 42.95194823471481,
+      "dd_stress": 45.41291061261243,
+      "margin_normal": 37.05434009052657,
+      "margin_stress": 33.29115490610041,
+      "baskets_normal": 1162,
+      "baskets_stress": 419,
+      "switches_normal": 6,
+      "switches_stress": 10,
+      "stress_retention": 0.005979456222504632,
+      "profit_both": true,
+      "dd_pass_both": true,
+      "margin_pass_both": true,
+      "million_both": false,
+      "reference": {
+        "reference": {
+          "I": [
+            91659.95749995348,
+            23567.157000022227
+          ],
+          "X": [
+            58.20450000001284,
+            55.62150000001759
+          ],
+          "M": [
+            56.73097368418958,
+            57.561552631592406
+          ]
+        },
+        "attribution": {
+          "I": [
+            35661.779499976175,
+            120.33400000012986
+          ],
+          "X": [
+            -18.060999999999673,
+            -6.6059999999909875
+          ],
+          "note": "entry-mode attribution, not causal ablation; only 4/9 X baskets yet compounding divergence large; missed seed opportunities and path dependence require counterfactual tests"
+        }
+      },
+      "donor_comparisons": [
+        {
+          "mode": "I",
+          "normal": 91659.95749995348,
+          "stress": 23567.157000022227,
+          "normal_ratio_to_F3": 2.564365470257786,
+          "stress_ratio_to_F3": 110.26705438691768
+        },
+        {
+          "mode": "X",
+          "normal": 58.20450000001284,
+          "stress": 55.62150000001759,
+          "normal_ratio_to_F3": 0.0016283840194201268,
+          "stress_ratio_to_F3": 0.26024432924082
+        },
+        {
+          "mode": "M",
+          "normal": 56.73097368418958,
+          "stress": 57.561552631592406,
+          "normal_ratio_to_F3": 0.0015871592566460957,
+          "stress_ratio_to_F3": 0.26932153312413704
+        }
+      ]
+    },
+    {
+      "start": 2014,
+      "end": 2018,
+      "full5": "True",
+      "status": "complete",
+      "source": "CP220F3_extension2",
+      "normal": 7885.535999993813,
+      "stress": 2597.670000002875,
+      "dd_normal": 45.841099056162435,
+      "dd_stress": 47.430553258412985,
+      "margin_normal": 33.441526413884446,
+      "margin_stress": 31.08472676930147,
+      "baskets_normal": 1249,
+      "baskets_stress": 1238,
+      "switches_normal": 6,
+      "switches_stress": 6,
+      "stress_retention": 0.32942212171815755,
+      "profit_both": true,
+      "dd_pass_both": true,
+      "margin_pass_both": true,
+      "million_both": false,
+      "reference": {
+        "reference": {
+          "I": [
+            9173.086999992674,
+            4516.730500005022
+          ],
+          "X": [
+            64.40200000000868,
+            63.84350000001177
+          ],
+          "M": [
+            66.20934210524177,
+            61.31950000001187
+          ]
+        },
+        "missing": [
+          [
+            875,
+            1033
+          ],
+          [
+            853,
+            1033
+          ]
+        ],
+        "switches": null
+      },
+      "donor_comparisons": [
+        {
+          "mode": "I",
+          "normal": 9173.086999992674,
+          "stress": 4516.730500005022,
+          "normal_ratio_to_F3": 1.1632800864773012,
+          "stress_ratio_to_F3": 1.7387622369277171
+        },
+        {
+          "mode": "X",
+          "normal": 64.40200000000868,
+          "stress": 63.84350000001177,
+          "normal_ratio_to_F3": 0.008167104937452471,
+          "stress_ratio_to_F3": 0.02457721727545882
+        },
+        {
+          "mode": "M",
+          "normal": 66.20934210524177,
+          "stress": 61.31950000001187,
+          "normal_ratio_to_F3": 0.00839630205293511,
+          "stress_ratio_to_F3": 0.023605577305794812
+        }
+      ]
+    },
+    {
+      "start": 2015,
+      "end": 2019,
+      "full5": "True",
+      "status": "complete",
+      "source": "CP220F3_extension3",
+      "normal": 1626.1692316404988,
+      "stress": 492.7101287707568,
+      "dd_normal": 52.461627716733005,
+      "dd_stress": 53.43019023150275,
+      "margin_normal": 41.27879936519843,
+      "margin_stress": 40.19685791980205,
+      "baskets_normal": 1292,
+      "baskets_stress": 1100,
+      "switches_normal": 3,
+      "switches_stress": 6,
+      "stress_retention": 0.3029882248317446,
+      "profit_both": true,
+      "dd_pass_both": true,
+      "margin_pass_both": true,
+      "million_both": false,
+      "reference": {
+        "reference": {
+          "I": [
+            779.439649999328,
+            349.1898500004753
+          ],
+          "X": [
+            138.72480000004253,
+            51.481000000016024
+          ],
+          "M": [
+            438.99433185062924,
+            383.6105279442926
+          ]
+        },
+        "missing": [
+          [
+            838,
+            1093
+          ],
+          [
+            762,
+            1090
+          ]
+        ],
+        "terminal_mode": [
+          "M",
+          "I"
+        ],
+        "first_M": [
+          "2019-05-06T09:15:00Z",
+          "2019-03-26T07:10:00Z"
+        ]
+      },
+      "donor_comparisons": [
+        {
+          "mode": "I",
+          "normal": 779.439649999328,
+          "stress": 349.1898500004753,
+          "normal_ratio_to_F3": 0.4793102924552447,
+          "stress_ratio_to_F3": 0.7087125464046282
+        },
+        {
+          "mode": "X",
+          "normal": 138.72480000004253,
+          "stress": 51.481000000016024,
+          "normal_ratio_to_F3": 0.08530772646589514,
+          "stress_ratio_to_F3": 0.1044853697821353
+        },
+        {
+          "mode": "M",
+          "normal": 438.99433185062924,
+          "stress": 383.6105279442926,
+          "normal_ratio_to_F3": 0.2699561173026048,
+          "stress_ratio_to_F3": 0.7785724415719796
+        }
+      ]
+    },
+    {
+      "start": 2016,
+      "end": 2020,
+      "full5": "True",
+      "status": "complete",
+      "source": "CP220F3_extension3",
+      "normal": 123646.11210923435,
+      "stress": 6205.525464899021,
+      "dd_normal": 58.091552287047996,
+      "dd_stress": 57.44717278892036,
+      "margin_normal": 43.640529475870416,
+      "margin_stress": 42.56865527981086,
+      "baskets_normal": 576,
+      "baskets_stress": 513,
+      "switches_normal": 12,
+      "switches_stress": 12,
+      "stress_retention": 0.050187792879543114,
+      "profit_both": true,
+      "dd_pass_both": true,
+      "margin_pass_both": true,
+      "million_both": false,
+      "reference": {
+        "reference": {
+          "I": [
+            137.86139999989743,
+            132.74950000006615
+          ],
+          "X": [
+            190.71005000005817,
+            179.93400000008114
+          ],
+          "M": [
+            21968.834981080723,
+            14502.424418103827
+          ]
+        },
+        "missing": [
+          [
+            427,
+            1095
+          ],
+          [
+            409,
+            1095
+          ]
+        ],
+        "terminal_mode": [
+          "M",
+          "M"
+        ],
+        "first_M": [
+          "2019-02-06T08:45:00Z",
+          "2019-02-06T08:45:00Z"
+        ]
+      },
+      "donor_comparisons": [
+        {
+          "mode": "I",
+          "normal": 137.86139999989743,
+          "stress": 132.74950000006615,
+          "normal_ratio_to_F3": 0.0011149675282802638,
+          "stress_ratio_to_F3": 0.021392144911974234
+        },
+        {
+          "mode": "X",
+          "normal": 190.71005000005817,
+          "stress": 179.93400000008114,
+          "normal_ratio_to_F3": 0.0015423861433797176,
+          "stress_ratio_to_F3": 0.02899577175500465
+        },
+        {
+          "mode": "M",
+          "normal": 21968.834981080723,
+          "stress": 14502.424418103827,
+          "normal_ratio_to_F3": 0.17767509714880883,
+          "stress_ratio_to_F3": 2.3370179528124484
+        }
+      ]
+    },
+    {
+      "start": 2017,
+      "end": 2021,
+      "full5": "True",
+      "status": "complete",
+      "source": "CP220F3_extension3",
+      "normal": 192719.55472182386,
+      "stress": 29787.330823071632,
+      "dd_normal": 57.11669908917746,
+      "dd_stress": 58.09123568062061,
+      "margin_normal": 45.420856765056264,
+      "margin_stress": 42.68421817297322,
+      "baskets_normal": 529,
+      "baskets_stress": 448,
+      "switches_normal": 4,
+      "switches_stress": 4,
+      "stress_retention": 0.15456309488711406,
+      "profit_both": true,
+      "dd_pass_both": true,
+      "margin_pass_both": true,
+      "million_both": false,
+      "reference": {
+        "reference": {
+          "I": [
+            61.568499999989044,
+            61.66200000000846
+          ],
+          "X": [
+            156.29985000005777,
+            119.0503500000788
+          ],
+          "M": [
+            208981.3802329607,
+            12309.873235012737
+          ]
+        },
+        "missing": [
+          [
+            628,
+            1093
+          ],
+          [
+            628,
+            1093
+          ]
+        ],
+        "terminal_mode": [
+          "M",
+          "M"
+        ],
+        "first_M": [
+          "2019-02-06T08:45:00Z",
+          "2019-02-06T08:45:00Z"
+        ]
+      },
+      "donor_comparisons": [
+        {
+          "mode": "I",
+          "normal": 61.568499999989044,
+          "stress": 61.66200000000846,
+          "normal_ratio_to_F3": 0.0003194719917698986,
+          "stress_ratio_to_F3": 0.0020700747027742566
+        },
+        {
+          "mode": "X",
+          "normal": 156.29985000005777,
+          "stress": 119.0503500000788,
+          "normal_ratio_to_F3": 0.0008110222661403759,
+          "stress_ratio_to_F3": 0.003996677335985704
+        },
+        {
+          "mode": "M",
+          "normal": 208981.3802329607,
+          "stress": 12309.873235012737,
+          "normal_ratio_to_F3": 1.0843807756540822,
+          "stress_ratio_to_F3": 0.41325868733019155
+        }
+      ]
+    },
+    {
+      "start": 2018,
+      "end": 2022,
+      "full5": "True",
+      "status": "complete",
+      "source": "CP220F3_extension3",
+      "normal": 1440571.8999783436,
+      "stress": 2162.7550470189253,
+      "dd_normal": 57.09738162448602,
+      "dd_stress": 55.1523045357592,
+      "margin_normal": 45.45247554101675,
+      "margin_stress": 41.27426133071327,
+      "baskets_normal": 678,
+      "baskets_stress": 442,
+      "switches_normal": 4,
+      "switches_stress": 5,
+      "stress_retention": 0.0015013169749121431,
+      "profit_both": true,
+      "dd_pass_both": true,
+      "margin_pass_both": true,
+      "million_both": false,
+      "reference": {
+        "reference": {
+          "I": [
+            106.57474999997568,
+            86.9130000000301
+          ],
+          "X": [
+            224.09495000005865,
+            189.27560000007827
+          ],
+          "M": [
+            1554030.1466576774,
+            46377.41216701303
+          ]
+        },
+        "missing": [
+          [
+            868,
+            1137
+          ],
+          [
+            880,
+            1192
+          ]
+        ],
+        "terminal_mode": [
+          "M",
+          "X"
+        ],
+        "first_M": [
+          "2019-02-06T08:45:00Z",
+          "2019-02-06T08:45:00Z"
+        ]
+      },
+      "donor_comparisons": [
+        {
+          "mode": "I",
+          "normal": 106.57474999997568,
+          "stress": 86.9130000000301,
+          "normal_ratio_to_F3": 0.00007398086135206291,
+          "stress_ratio_to_F3": 0.04018624306059453
+        },
+        {
+          "mode": "X",
+          "normal": 224.09495000005865,
+          "stress": 189.27560000007827,
+          "normal_ratio_to_F3": 0.00015555971208617043,
+          "stress_ratio_to_F3": 0.08751596731260432
+        },
+        {
+          "mode": "M",
+          "normal": 1554030.1466576774,
+          "stress": 46377.41216701303,
+          "normal_ratio_to_F3": 1.0787591696610488,
+          "stress_ratio_to_F3": 21.443673073813063
+        }
+      ]
+    },
+    {
+      "start": 2019,
+      "end": 2023,
+      "full5": "True",
+      "status": "complete",
+      "source": "prior_CP220F_TERMINAL_5f52733e",
+      "normal": 12917543.646310134,
+      "stress": 1755322.1827006333,
+      "dd_normal": 57.945116167162084,
+      "dd_stress": 59.80961235720075,
+      "margin_normal": 45.13355178345846,
+      "margin_stress": 44.50805110523167,
+      "baskets_normal": 700,
+      "baskets_stress": 692,
+      "switches_normal": 1,
+      "switches_stress": 1,
+      "stress_retention": 0.1358866848653565,
+      "profit_both": true,
+      "dd_pass_both": true,
+      "margin_pass_both": true,
+      "million_both": true,
+      "reference": {
+        "reference": {
+          "M": [
+            12736343.10508691,
+            1755028.181483525
+          ]
+        },
+        "note": "M5 financial parity reference in START_HERE; other donors not recovered here"
+      },
+      "donor_comparisons": [
+        {
+          "mode": "M",
+          "normal": 12736343.10508691,
+          "stress": 1755028.181483525,
+          "normal_ratio_to_F3": 0.985972523400377,
+          "stress_ratio_to_F3": 0.9998325086870059
+        }
+      ]
+    },
+    {
+      "start": 2020,
+      "end": 2024,
+      "full5": "True",
+      "status": "complete",
+      "source": "CP220F3_extension3",
+      "normal": 808584.3986317539,
+      "stress": 120134.85459174715,
+      "dd_normal": 63.21637851081423,
+      "dd_stress": 64.88440127834865,
+      "margin_normal": 44.47628077018258,
+      "margin_stress": 44.60411132918431,
+      "baskets_normal": 417,
+      "baskets_stress": 399,
+      "switches_normal": 7,
+      "switches_stress": 7,
+      "stress_retention": 0.14857429205291786,
+      "profit_both": true,
+      "dd_pass_both": false,
+      "margin_pass_both": true,
+      "million_both": false,
+      "reference": {
+        "reference": {
+          "I": [
+            61.57254999999013,
+            61.95355000000465
+          ],
+          "X": [
+            6742.743599998406,
+            118.3766500000188
+          ],
+          "M": [
+            17855918.815303177,
+            3949763.7787598167
+          ]
+        },
+        "missing": [
+          [
+            966,
+            1150
+          ],
+          [
+            977,
+            1152
+          ]
+        ],
+        "terminal_mode": [
+          "M",
+          "M"
+        ],
+        "first_M": [
+          "2020-01-24T10:00:00Z",
+          "2020-01-24T10:00:00Z"
+        ]
+      },
+      "donor_comparisons": [
+        {
+          "mode": "I",
+          "normal": 61.57254999999013,
+          "stress": 61.95355000000465,
+          "normal_ratio_to_F3": 0.00007614857534251232,
+          "stress_ratio_to_F3": 0.0005157000456740108
+        },
+        {
+          "mode": "X",
+          "normal": 6742.743599998406,
+          "stress": 118.3766500000188,
+          "normal_ratio_to_F3": 0.008338948428151891,
+          "stress_ratio_to_F3": 0.0009853647420001194
+        },
+        {
+          "mode": "M",
+          "normal": 17855918.815303177,
+          "stress": 3949763.7787598167,
+          "normal_ratio_to_F3": 22.082937595034075,
+          "stress_ratio_to_F3": 32.877750526125425
+        }
+      ]
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "full5": "True",
+      "status": "complete",
+      "source": "CP220F3_extension3",
+      "normal": 3678305.4774858416,
+      "stress": 19810.699287967844,
+      "dd_normal": 62.67868723823125,
+      "dd_stress": 57.68662152513851,
+      "margin_normal": 43.65617581273718,
+      "margin_stress": 43.1914090814471,
+      "baskets_normal": 576,
+      "baskets_stress": 389,
+      "switches_normal": 22,
+      "switches_stress": 19,
+      "stress_retention": 0.005385822196993996,
+      "profit_both": true,
+      "dd_pass_both": false,
+      "margin_pass_both": true,
+      "million_both": false,
+      "reference": {
+        "reference": {
+          "I": [
+            105.35354999994742,
+            65.79890000000644
+          ],
+          "X": [
+            295007.1641657448,
+            43842.2037499977
+          ],
+          "M": [
+            3865539.289347307,
+            1187007.1143979132
+          ]
+        },
+        "missing": [
+          [
+            661,
+            1153
+          ],
+          [
+            790,
+            1193
+          ]
+        ],
+        "terminal_mode": [
+          "M",
+          "X"
+        ],
+        "first_M": [
+          "2021-02-27T23:00:00Z",
+          "2021-02-27T23:00:00Z"
+        ]
+      },
+      "donor_comparisons": [
+        {
+          "mode": "I",
+          "normal": 105.35354999994742,
+          "stress": 65.79890000000644,
+          "normal_ratio_to_F3": 0.000028641870732269255,
+          "stress_ratio_to_F3": 0.003321381998866129
+        },
+        {
+          "mode": "X",
+          "normal": 295007.1641657448,
+          "stress": 43842.2037499977,
+          "normal_ratio_to_F3": 0.08020192068642029,
+          "stress_ratio_to_F3": 2.213056849367531
+        },
+        {
+          "mode": "M",
+          "normal": 3865539.289347307,
+          "stress": 1187007.1143979132,
+          "normal_ratio_to_F3": 1.0509021920575887,
+          "stress_ratio_to_F3": 59.91747677068874
+        }
+      ]
+    },
+    {
+      "start": 2022,
+      "end": 2026,
+      "full5": "False",
+      "status": "complete",
+      "source": "CP220F3_extension2",
+      "normal": 16714917.646241073,
+      "stress": 1255258.9178489025,
+      "dd_normal": 62.49243397203884,
+      "dd_stress": 63.79851654299827,
+      "margin_normal": 45.96783156938271,
+      "margin_stress": 45.49191263143492,
+      "baskets_normal": 600,
+      "baskets_stress": 590,
+      "switches_normal": 14,
+      "switches_stress": 16,
+      "stress_retention": 0.07509812159506457,
+      "profit_both": true,
+      "dd_pass_both": false,
+      "margin_pass_both": true,
+      "million_both": true,
+      "reference": {
+        "reference": {
+          "I": [
+            74.67959999998838,
+            72.13695000001175
+          ],
+          "X": [
+            906506.9744130949,
+            341198.2507289187
+          ],
+          "M": [
+            18877364.59482252,
+            4467300.793842865
+          ]
+        },
+        "missing": [
+          [
+            709,
+            1100
+          ],
+          [
+            613,
+            1106
+          ]
+        ],
+        "switches": null
+      },
+      "donor_comparisons": [
+        {
+          "mode": "I",
+          "normal": 74.67959999998838,
+          "stress": 72.13695000001175,
+          "normal_ratio_to_F3": 0.000004467841336734476,
+          "stress_ratio_to_F3": 0.00005746778531048444
+        },
+        {
+          "mode": "X",
+          "normal": 906506.9744130949,
+          "stress": 341198.2507289187,
+          "normal_ratio_to_F3": 0.0542334095565798,
+          "stress_ratio_to_F3": 0.271815038218266
+        },
+        {
+          "mode": "M",
+          "normal": 18877364.59482252,
+          "stress": 4467300.793842865,
+          "normal_ratio_to_F3": 1.129372276570429,
+          "stress_ratio_to_F3": 3.5588679995186467
+        }
+      ]
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "full5": "False",
+      "status": "complete",
+      "source": "CP220F3_extension2",
+      "normal": 509.4677691002404,
+      "stress": 259.0889991937653,
+      "dd_normal": 51.81599761543474,
+      "dd_stress": 52.456615574182166,
+      "margin_normal": 43.275842634686484,
+      "margin_stress": 43.08122565227792,
+      "baskets_normal": 183,
+      "baskets_stress": 169,
+      "switches_normal": 3,
+      "switches_stress": 3,
+      "stress_retention": 0.5085483614622699,
+      "profit_both": true,
+      "dd_pass_both": true,
+      "margin_pass_both": true,
+      "million_both": false,
+      "reference": {
+        "reference": {
+          "I": [
+            62.81099999999223,
+            62.693000000004254
+          ],
+          "X": [
+            103403.97083683622,
+            61266.99603157498
+          ],
+          "M": [
+            4649827.329088913,
+            8672.425434174134
+          ]
+        },
+        "missing": [
+          [
+            789,
+            884
+          ],
+          [
+            797,
+            890
+          ]
+        ],
+        "switches": [
+          "2023-01-18 I->M",
+          "2023-10-27 M->X",
+          "2023-12-12 X->M"
+        ]
+      },
+      "donor_comparisons": [
+        {
+          "mode": "I",
+          "normal": 62.81099999999223,
+          "stress": 62.693000000004254,
+          "normal_ratio_to_F3": 0.12328748511593055,
+          "stress_ratio_to_F3": 0.2419747661810911
+        },
+        {
+          "mode": "X",
+          "normal": 103403.97083683622,
+          "stress": 61266.99603157498,
+          "normal_ratio_to_F3": 202.96469592071674,
+          "stress_ratio_to_F3": 236.4708506429296
+        },
+        {
+          "mode": "M",
+          "normal": 4649827.329088913,
+          "stress": 8672.425434174134,
+          "normal_ratio_to_F3": 9126.833160223008,
+          "stress_ratio_to_F3": 33.47276596521288
+        }
+      ]
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "full5": "False",
+      "status": "complete",
+      "source": "prior_CP220F_TERMINAL_5f52733e",
+      "normal": 19543.862713041,
+      "stress": 15101.123438760125,
+      "dd_normal": 55.905616790964366,
+      "dd_stress": 55.37950531005169,
+      "margin_normal": 44.569890614878645,
+      "margin_stress": 44.14364536310518,
+      "baskets_normal": 305,
+      "baskets_stress": 308,
+      "switches_normal": 13,
+      "switches_stress": 13,
+      "stress_retention": 0.7726785467380317,
+      "profit_both": true,
+      "dd_pass_both": true,
+      "margin_pass_both": true,
+      "million_both": false,
+      "reference": {
+        "reference": {},
+        "note": "F3 below CP200 standalone both costs per CP220F_TERMINAL; numeric reference not recovered. Old F normal 31489.559152558995, stress 13490.367299072997."
+      },
+      "donor_comparisons": []
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "full5": "False",
+      "status": "complete",
+      "source": "current_native_extension",
+      "normal": 88.26028195345626,
+      "stress": 79.55224000727947,
+      "dd_normal": 51.422667012006244,
+      "dd_stress": 52.88407816534241,
+      "margin_normal": 32.29844903289557,
+      "margin_stress": 28.938819749606566,
+      "baskets_normal": 70,
+      "baskets_stress": 70,
+      "switches_normal": 6,
+      "switches_stress": 6,
+      "stress_retention": 0.9013367989151797,
+      "profit_both": false,
+      "dd_pass_both": true,
+      "margin_pass_both": true,
+      "million_both": false,
+      "reference": {
+        "reference": {
+          "I": [
+            72.6204999999639,
+            73.43700000001392
+          ],
+          "X": [
+            119.09549999997648,
+            119.54000000000076
+          ],
+          "M": [
+            116.89094654736435,
+            117.31512163574327
+          ]
+        },
+        "attribution": {
+          "I": [
+            -4.222500000013897,
+            -5.271999999993908
+          ],
+          "X": [
+            -21.697450000005716,
+            -18.08204999999934
+          ],
+          "M": [
+            14.180231953476273,
+            2.906290007272844
+          ]
+        }
+      },
+      "donor_comparisons": [
+        {
+          "mode": "I",
+          "normal": 72.6204999999639,
+          "stress": 73.43700000001392,
+          "normal_ratio_to_F3": 0.8227993202906383,
+          "stress_ratio_to_F3": 0.923129254352788
+        },
+        {
+          "mode": "X",
+          "normal": 119.09549999997648,
+          "stress": 119.54000000000076,
+          "normal_ratio_to_F3": 1.3493668654127013,
+          "stress_ratio_to_F3": 1.5026603900664794
+        },
+        {
+          "mode": "M",
+          "normal": 116.89094654736435,
+          "stress": 117.31512163574327,
+          "normal_ratio_to_F3": 1.3243889999015228,
+          "stress_ratio_to_F3": 1.474692876341487
+        }
+      ]
+    },
+    {
+      "start": 2026,
+      "end": 2026,
+      "full5": "False",
+      "status": "complete",
+      "source": "current_native_extension",
+      "normal": 293.5815999999694,
+      "stress": 287.28910000001,
+      "dd_normal": 44.84082021368634,
+      "dd_stress": 45.41003588025768,
+      "margin_normal": 26.0209952774639,
+      "margin_stress": 26.481445269997646,
+      "baskets_normal": 92,
+      "baskets_stress": 92,
+      "switches_normal": 4,
+      "switches_stress": 4,
+      "stress_retention": 0.9785664360438119,
+      "profit_both": true,
+      "dd_pass_both": true,
+      "margin_pass_both": true,
+      "million_both": false,
+      "reference": {
+        "reference": {
+          "I": [
+            82.50199999993633,
+            74.91550000003028
+          ],
+          "X": [
+            248.3802999999958,
+            251.95629999999005
+          ],
+          "M": [
+            76.37071269321187,
+            65.29486774843988
+          ]
+        },
+        "attribution": null
+      },
+      "donor_comparisons": [
+        {
+          "mode": "I",
+          "normal": 82.50199999993633,
+          "stress": 74.91550000003028,
+          "normal_ratio_to_F3": 0.2810189739409586,
+          "stress_ratio_to_F3": 0.2607669417323096
+        },
+        {
+          "mode": "X",
+          "normal": 248.3802999999958,
+          "stress": 251.95629999999005,
+          "normal_ratio_to_F3": 0.8460349694940749,
+          "stress_ratio_to_F3": 0.8770130854250344
+        },
+        {
+          "mode": "M",
+          "normal": 76.37071269321187,
+          "stress": 65.29486774843988,
+          "normal_ratio_to_F3": 0.26013453395314906,
+          "stress_ratio_to_F3": 0.22727930766756416
+        }
+      ]
+    }
+  ],
+  "continuous": {
+    "start": 2012,
+    "end": 2026,
+    "reference": {
+      "I": [
+        2730925883.614055,
+        2256008259.1810226
+      ],
+      "X": [
+        52.45250000000294,
+        52.234000000004016
+      ],
+      "M": [
+        1348052821.904217,
+        877867621.8335457
+      ]
+    },
+    "adaptive": [
+      {
+        "EndingBalance": 2730925883.614055,
+        "MaxEquityDDPct": 54.50870718811779,
+        "MaxObservedMarginPct": 45.66964838298155,
+        "Baskets": 3001,
+        "ActualCutoff": "2026-10-09T20:59:00Z",
+        "OpenPositions": 0,
+        "ErrorCount": 0,
+        "TotalContributions": 100,
+        "TerminalForcedCloses": 0,
+        "AccountingBlock": false,
+        "Quarantined": false,
+        "year": 2012,
+        "end": 2026,
+        "phase": "F3",
+        "cost": 1,
+        "mode": "F3",
+        "receipt_sha256": "3a6688fe2e8f853899763582f4893361b063c2a1ee6859ff30a6bdb37b8cff22",
+        "receipt": "EXT_2012_F3_B1/2012_F3_B_cost1.json.gz",
+        "exit": 0,
+        "ledger_residual": 0.0010242462158203125,
+        "valid": true,
+        "switches": 1,
+        "selector_evaluations": 3222,
+        "selector_missing": 3028,
+        "first_m_admission": "2026-06-05T07:00:00Z",
+        "terminal_mode": "M"
+      },
+      {
+        "EndingBalance": 2256008259.1810226,
+        "MaxEquityDDPct": 58.58470725201988,
+        "MaxObservedMarginPct": 43.48470394340994,
+        "Baskets": 2994,
+        "ActualCutoff": "2026-10-09T20:59:00Z",
+        "OpenPositions": 0,
+        "ErrorCount": 0,
+        "TotalContributions": 100,
+        "TerminalForcedCloses": 0,
+        "AccountingBlock": false,
+        "Quarantined": false,
+        "year": 2012,
+        "end": 2026,
+        "phase": "F3",
+        "cost": 2,
+        "mode": "F3",
+        "receipt_sha256": "42e5a702aa472e20dd050291b639ea281e7b71dabf4a5ca56fde5ac7bf0d88c5",
+        "receipt": "EXT_2012_F3_B2/2012_F3_B_cost2.json.gz",
+        "exit": 0,
+        "ledger_residual": 0.0009565353393554688,
+        "valid": true,
+        "switches": 1,
+        "selector_evaluations": 3223,
+        "selector_missing": 3001,
+        "first_m_admission": "2026-04-20T13:00:00Z",
+        "terminal_mode": "M"
+      }
+    ],
+    "receipts": 8,
+    "prior_scores": 4,
+    "prefix_checks": 2,
+    "common_shadow_days": 5171,
+    "input_hashes": {
+      "xau.csv": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+      "eur.csv": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+      "btc.csv": "1a789e0f8f461addc40bb03adf57eb387d55492816548f28db0160786941caeb",
+      "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e"
+    },
+    "book_sha256": "c9b5fc1c1f9c3dee00346183f31a2eb780d456270f134186b2b082e2443a9dae",
+    "parity_vs_donor_i": [
+      {
+        "cost": 1,
+        "donor_i_balance": 2730925883.614055,
+        "same_ending_balance": true,
+        "same_floating_dd": true,
+        "same_peak_margin": true,
+        "same_monthly_trajectory": true,
+        "f3_monthly_mark_count": 178,
+        "donor_monthly_mark_count": 178,
+        "same_native_receipt_fields": {
+          "Ledger": true,
+          "OrderLedger": true,
+          "CashLedger": true,
+          "EquityCurve": true,
+          "Annual": true,
+          "Monthly": true
+        }
+      },
+      {
+        "cost": 2,
+        "donor_i_balance": 2256008259.1810226,
+        "same_ending_balance": true,
+        "same_floating_dd": true,
+        "same_peak_margin": true,
+        "same_monthly_trajectory": true,
+        "f3_monthly_mark_count": 178,
+        "donor_monthly_mark_count": 178,
+        "same_native_receipt_fields": {
+          "Ledger": true,
+          "OrderLedger": true,
+          "CashLedger": true,
+          "EquityCurve": true,
+          "Annual": true,
+          "Monthly": true
+        }
+      }
+    ]
+  },
+  "confirmed_source_failure_modes": [
+    "All three donor common-date intersection required by original Scores; upstream extension book itself pre-intersects six portfolios",
+    "Fast-anchor paired wallet filter 0.25x–4x for each donor, both cost paths",
+    "Best/Advance requires incumbent score; missing -> preserve current and clear challenger",
+    "BTC prior bar readiness for new M only; paired return, trailing DD, dwell, two confirmations",
+    "Main uses shared native context, unlike standalone reference paths"
+  ],
+  "limitations": [
+    "No fresh native replay performed",
+    "Private granular archive not recovered in current Library search",
+    "2023 vs 2024 source book builder differs: same F3 binary, but no exact original book-generation parity",
+    "Donor endpoint comparisons retrospective; missing percentages not causal attribution",
+    "2012/2019/2024 donor reference coverage partial",
+    "Native cohort data must be produced before F4B financial replay"
+  ]
+}
