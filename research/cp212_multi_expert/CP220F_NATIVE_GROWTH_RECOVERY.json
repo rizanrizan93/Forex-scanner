@@ -1,0 +1,103 @@
+{
+  "checkpoint": "CP220F_NATIVE_GROWTH_RECOVERY",
+  "status": "INTERMEDIATE_VERIFIED_RECEIPTS_NO_PROMOTION",
+  "parent": "6c17fd3e30e126585879beecfcd872c0203a055e",
+  "mandate": "CP220F_GROWTH_PRIORITY_OVERRIDE.json",
+  "m5": {
+    "freeze": "3e4e9f87dd66f2f23a588e10a6120c7777cf5839",
+    "branch": "freeze/rizan-m5-native-parity-20261215",
+    "profile": "cp220/M5_RECOVERED_PROFILE.json",
+    "profile_sha256": "7cb640055d521e0a4e692beae5b178d90c8744d4eee326e7eeb0073e7f8e3dc7",
+    "frozen_archive_sha256": "b127d1289ef8496eec6a1cb7bd84deb7137614fa624c9d050c59aedb1ba04664",
+    "original_m5_terminal": "1cd9de0eb528d95138d47ac59a9b25290dfa94b8",
+    "restored_parameters": {
+      "BtcBatchOrders": 128,
+      "BtcBatchSeconds": 600,
+      "BtcBatchRisk": 0.025,
+      "BtcBuyTarget": 18,
+      "BtcBuyHours": 72
+    },
+    "new_receipts": [
+      "f28d422edad547ff07abb379d995fd8e266b4ac71223e17b4fc4afe41c64ceb3",
+      "9db25eff2055d7403638955db519e3519c84c3bdcee5a07437d585680f70297b"
+    ],
+    "financial_parity_exact": true,
+    "old_receipt_byte_parity": false
+  },
+  "basis": "CP205C original native runtime restored artifact16684765629 and source16684711102; new F runtime source preserves native CP205 I/X/M modes, CP220D lifecycle opt-in disabled during growth pilots",
+  "columns": [
+    "start",
+    "mode",
+    "normal",
+    "stress",
+    "ddN",
+    "ddS",
+    "marginN",
+    "marginS",
+    "basketsN",
+    "basketsS"
+  ],
+  "completed": [
+    [
+      2012,
+      "I",
+      479055.3974999354,
+      264065.8735001413,
+      36.442062968674,
+      38.41626578028637,
+      37.21041774012722,
+      33.85744393597467,
+      1213,
+      1215
+    ],
+    [
+      2012,
+      "F",
+      52664.13821049595,
+      17586.922684225574,
+      41.58112129620436,
+      45.7949078109164,
+      43.849953443908205,
+      43.83274082268563,
+      1156,
+      1152
+    ],
+    [
+      2019,
+      "M",
+      12736343.10508691,
+      1755028.181483525,
+      58.000992452118695,
+      59.81200047122748,
+      45.227588074053045,
+      44.50675816886353,
+      668,
+      660
+    ],
+    [
+      2019,
+      "F",
+      8626239.446197117,
+      1785793.2322765526,
+      57.788794725091876,
+      60.19159199659915,
+      45.42226015742798,
+      44.188578926834,
+      652,
+      645
+    ],
+    [
+      2024,
+      "X",
+      32926.58671052449,
+      15981.241110525254,
+      55.20803370404145,
+      56.095353540827,
+      44.7671605000308,
+      44.159565389936404,
+      243,
+      238
+    ]
+  ],
+  "correction": "F2 all-wallet comparability compiled, F3 additionally uses prior actual BTC feed availability for new M admission. No calendar routing. F2 not financially tested separately; F3 pending. No promotion; F stress 2019 DD breaches 60; F2012 regresses vs I; 2024 partial. No new MC, .algo or LIVE changes."
+}
