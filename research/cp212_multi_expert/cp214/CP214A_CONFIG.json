@@ -1,0 +1,80 @@
+{
+  "checkpoint": "CP214A",
+  "scope": "research-only causal proxy and native execution ordering pilot; NOT exact unified donor parity",
+  "base": "CP213B M5_XAU profile",
+  "profile_identity": {
+    "CP213B_M5_XAU": "f6701fb0d6c8c4ab9c2b977bb44302ffcc7b187679aba1c91426493fedd5abed"
+  },
+  "variants": {
+    "MASK7": {
+      "EarlyMask": 7,
+      "EarlyThreshold": 1000
+    },
+    "MASK5": {
+      "EarlyMask": 5,
+      "EarlyThreshold": 1000
+    }
+  },
+  "seed": "original CP136A Seed object unchanged",
+  "mode": "off",
+  "path": "A",
+  "costs": [
+    1,
+    2
+  ],
+  "env": {
+    "RESEARCH_CP214_SYMMETRIC": "1",
+    "RESEARCH_CP182_DONOR": "1",
+    "RESEARCH_XAU_H2_COMPRESS32": "1",
+    "RESEARCH_XAU_H4_SWEEP16": "1",
+    "RESEARCH_XAU_H4_TREND24": "1",
+    "RESEARCH_BTC_H4_COMPRESS32": "1",
+    "RESEARCH_SHADOW_ROUTER": "1",
+    "RESEARCH_V3_SHADOW_AUDIT": "0",
+    "RESEARCH_ENTRY_MARGIN": "0.40",
+    "RESEARCH_NATIVE_BEAR": "off"
+  },
+  "required_paths": [
+    "RESEARCH_CONFIGS",
+    "SEED_DATA",
+    "MACRO_DATA",
+    "BTC_INPUT",
+    "RESEARCH_CAAE_SHADOW"
+  ],
+  "policy": {
+    "paired_proxy_window_days": 730,
+    "max_parent": 64,
+    "min_parent": 32,
+    "min_local": 16,
+    "z": 1,
+    "normalized_proxy_risk": 0.02,
+    "neutral": "native opportunity, not proof of positive edge",
+    "negative": "veto own signal only when both upper mean+SE bounds <0",
+    "positive": "both lower mean-SE bounds >0",
+    "maturity": "known strictly before decision",
+    "ownership": "XAU/EUR native ordering; eligible BTC growth before seed, flat portfolio only; queue/conflict checks before seed"
+  },
+  "risk": {
+    "initial": 100,
+    "leverage": 200,
+    "margin_limit": 0.5,
+    "dd_target": 0.6,
+    "mc_p95_target": 0.6,
+    "no_extra_cash": true
+  },
+  "disabled": [
+    "RESEARCH_CP213_EARLY",
+    "RESEARCH_CP212_ADMISSION",
+    "RESEARCH_CP180_JOINT",
+    "RESEARCH_CP187_REFERENCE",
+    "RESEARCH_CP198_HYBRID",
+    "RESEARCH_SEED_NO_DD_HALT"
+  ],
+  "limitations": [
+    "No exact CP187 reference parity, CP200/M5 exact settings unresolved, STATIC08 not integrated",
+    "Proxy not full native counterfactual and no independent donor states",
+    "Fixed growth order rather than full joint arbitration; symmetric veto also applies after seed graduation; must regression-test incumbent",
+    "2019 is a reused development period; no year-based routing or out-of-sample claim",
+    "No LIVE changes"
+  ]
+}
