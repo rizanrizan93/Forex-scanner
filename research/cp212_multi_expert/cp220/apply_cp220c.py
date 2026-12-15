@@ -27,7 +27,7 @@ p=root/"source/xau/RizanRobot.cs";s=p.read_text()
 a=s.index("        var side=s.Side==1 ? TradeType.Buy : TradeType.Sell;double entry=Quote(s.Side)",s.index("    private void PrepareBasket("))
 b=s.index("        _state.LastSignalUtc=s.AtUtc;Changed();",a)
 calc=s[a:b]
-assert calc.count("ExecutionContract")==2
+assert calc.count("ExecutionContract")==3
 calc=calc.replace("ExecutionContract","execution")
 helper="""    private Basket? CalculateBasket(Signal s,DateTime now,FrozenContract execution)
     {
@@ -68,11 +68,11 @@ edit("native_replay/Replay.cs","    foreach(var l in legs){bool has=l.IsXau?hx:h
     foreach(var l in legs){bool has=l.IsXau?hx:he;''')
 edit("native_replay/Replay.cs","if((seed.GrowthEnabled||(AdaptiveGrowthBrain.HybridEnabled&&hasSignal","if((seed.GrowthEnabled||(Cp220NativeIntents.Mixed&&nativeAward==\"XAU\"&&l.IsXau)||(AdaptiveGrowthBrain.HybridEnabled&&hasSignal")
 edit("native_replay/Replay.cs","&&EarlyAllows(l.Symbol)&&l.Basket==null&&hasSignal","&&(EarlyAllows(l.Symbol)||(Cp220NativeIntents.Mixed&&nativeAward==\"XAU\"&&l.IsXau&&!seed.GrowthEnabled))&&l.Basket==null&&hasSignal")
-edit("native_replay/Replay.cs",'l.Call("PrepareBasket",point.Signal,phaseTime);if(l.Basket!=null)l.Tracked=l.Basket;', 'l.Call("PrepareBasket",point.Signal,phaseTime);if(nativeAward=="XAU"&&!seed.GrowthEnabled)Cp220NativeIntents.Prepared("XAU",l.Basket!=null);if(l.Basket!=null)l.Tracked=l.Basket;')
+edit("native_replay/Replay.cs",'l.Call("PrepareBasket",point.Signal,phaseTime);if(l.Basket!=null)l.Tracked=l.Basket;', 'l.Call("PrepareBasket",point.Signal,phaseTime);if(nativeAward=="XAU"&&!seed.GrowthEnabled)Cp220NativeIntents.Prepared("XAU",at,l.Basket!=null);if(l.Basket!=null)l.Tracked=l.Basket;')
 edit("native_replay/Replay.cs",'seed.Enter(at);if(seed.GrowthEnabled){addon.Manage', '''{
      // Never steal a queued or unsettled native XAU basket.
      if(!Cp220NativeIntents.Mixed||seed.GrowthEnabled||(nativeAward=="SEED"&&legs.All(k=>!k.Active&&k.Basket==null&&k.Acks.Count==0))){
-      int before=host.Requests;seed.Enter(at);if(nativeAward=="SEED")Cp220NativeIntents.Prepared("SEED",host.Requests>before);
+      int before=host.Requests;seed.Enter(at);if(nativeAward=="SEED")Cp220NativeIntents.Prepared("SEED",at,host.Requests>before);
      }
     }if(seed.GrowthEnabled){addon.Manage''')
 edit("native_replay/Replay.cs","CP220Audit=Cp220NativeAudit.Report(),SeedAudit=","CP220Audit=Cp220NativeAudit.Report(),CP220C=Cp220NativeIntents.Report(),SeedAudit=")
