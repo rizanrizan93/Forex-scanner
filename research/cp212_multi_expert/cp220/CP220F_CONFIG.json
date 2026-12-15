@@ -1,0 +1,65 @@
+{
+  "candidate": "CP220F_GROWTH_FIRST_NATIVE_PORTFOLIO",
+  "parent_mandate": "f6bab2bb32ff03a90c704cc87d7e48379dcbf8d1",
+  "status": "RESEARCH_ONLY",
+  "source": {
+    "base": "CP205C protected recovery",
+    "freeze": "62fda384f7e0e8abbbe1483b2a39596fed62bccd",
+    "artifact": 16684711102,
+    "source_sha256": "99f6a0848136d990bd1cecad89a32430b9ef123589968d34cdb84e1da7f3c4e8",
+    "original_dll_sha256": "ae1dc1782e19821d8e07bda20ccf23a363083b5a52903bade41c4f7342ca6170"
+  },
+  "native_modes": {
+    "I": "CP136A exact profile + CAAE, unchanged native state",
+    "X": "CP200-style XAU native only, same XAU geometry",
+    "M": "recovered exact financial parity M5, EUR/BTC until shared wallet graduates at 1000; all instruments thereafter"
+  },
+  "reference_profiles": {
+    "I": "base CP136A",
+    "X": "base CP136A with Seed=null,EarlyMask=2,EarlyThreshold=1e100",
+    "M": "base CP136A with Seed=null, all explicit geometry retained"
+  },
+  "same_start_shadow": "3 separate native standalone portfolios each cost, shared exact price prefix, no actual cash transfer; sampled marks known strictly earlier, omitted stale open marks; no exhaustive independent per-intent evidence",
+  "policy": {
+    "horizons_days": [
+      14,
+      28,
+      84
+    ],
+    "weights": [
+      0.5,
+      0.3,
+      0.2
+    ],
+    "score": "paired log equity returns normalized to 28-day periods; no MC penalty; challenger positive recent and weighted both costs; relative score exceeds incumbent by .025 on both; trailing sampled DD<60%",
+    "cold_wallet": "below 1000, compare starting capital of 14d window within .25–4x current wallet for both cost streams",
+    "minimum_observations": 10,
+    "decision": "only flat/idle, daily prior UTC marks, 7d minimum dwell and 2 confirmed evaluations within 4 days, retain on missing",
+    "calendar_routing": false
+  },
+  "build": {
+    "commit": "a6e591b98da81cf5cd9b1c5ac63e9c126f34037d",
+    "run": 49472526083,
+    "artifact": 16846568770,
+    "archive_sha256": "6a83d7f82f25af7fce23ad3cb7a2b3994de72d102ed7dcf00200026cb3e651cd",
+    "dll_sha256": "99a8af96c84a1cfcf055f180d242ba871f4ce009d7ed704d348fe083cb798707",
+    "verified_files": 187,
+    "new_fixtures": 8
+  },
+  "scope": "Native shared wallet portfolio-mode selection; native contexts reused across modes, not yet independent running in main or cTrader. CP220D portable lifecycle available opt-in; initial growth pilots use native host and do not apply additional CP220D capacity gate. DD<60,margin<=50 evaluated on receipt; MC deferred research filter, not production authorization.",
+  "planned_sentinels": [
+    [
+      2019,
+      2023
+    ],
+    [
+      2012,
+      2016
+    ],
+    [
+      2024,
+      2026
+    ]
+  ],
+  "no_live_changes": true
+}
