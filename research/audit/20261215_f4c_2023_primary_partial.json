@@ -1,0 +1,58 @@
+{
+  "checkpoint": "CP220F4C_2023_PRIMARY_PARTIAL",
+  "reference_f3_final": "8dd14e536db599d34422854508d26553f61523db",
+  "input_audit": "40e6880ab931b6cbe3440351f3426f8e7548118a",
+  "plan_sha256": "7c4c177d38394beb09ce5b138921dfb97c303911a946822c6b652de2c3675009",
+  "runtime_artifact": 16903721619,
+  "initial_usd": 100,
+  "status": "THREE_OF_SIX_NATIVE_REFERENCE_BALANCES_MATCH_EXACTLY",
+  "accepted": [
+    {
+      "mode": "I",
+      "cost": 1,
+      "ending": 62.81099999999223,
+      "dd": 38.33928071820807,
+      "margin": 17.937499290120165,
+      "baskets": 30,
+      "extra_contribution": 0,
+      "open": 0,
+      "error": 0,
+      "forced": 0,
+      "receipt_sha256": "da4cf778401b5253652d1482d205f5f712b8b543efc94651552c9d7dbaf568b2",
+      "profile_sha256": "5387b581f3932f03a731b449fe47f0e7c5a58a8323d55da71b56520c36bc6536"
+    },
+    {
+      "mode": "I",
+      "cost": 2,
+      "ending": 62.693000000004254,
+      "dd": 38.3537532694803,
+      "margin": 17.971690061507427,
+      "baskets": 29,
+      "extra_contribution": 0,
+      "open": 0,
+      "error": 0,
+      "forced": 0,
+      "receipt_sha256": "4bda19dc24f955a6ed65c8e291966191982e205a66db22f2d636a1780fce5e52",
+      "profile_sha256": "5387b581f3932f03a731b449fe47f0e7c5a58a8323d55da71b56520c36bc6536"
+    },
+    {
+      "mode": "X",
+      "cost": 1,
+      "ending": 103403.97083683622,
+      "dd": 56.864089369587376,
+      "margin": 44.869426596520455,
+      "baskets": 313,
+      "extra_contribution": 0,
+      "open": 0,
+      "error": 0,
+      "forced": 0,
+      "receipt_sha256": "8c1aecc97147196a6e31306a4e8a95d5fae291cfa7bc227da23efa93fbeb1eeb",
+      "profile_sha256": "ece9287e0947c155ab05c82d82b15715506c4fd8a7a982bcbf62f924de1b16a5"
+    }
+  ],
+  "outer_timeout_seconds": 220,
+  "batch_exit": 124,
+  "incomplete": "X cost 2 stopped by outer deadline with no terminal receipt; M costs 1 and 2 not launched. No replay process remaining.",
+  "next": "Preserve accepted cases where available. Quarantine incomplete X/2 log directory before resuming the exact same parity-only plan; the runner opens a new log exclusively. Complete remaining three before expanding 36 arms. F3 original 2023 shadow book still needed for original-book ablation; not needed for donor reference gate.",
+  "not_claimed": "No adaptive challenger P&L, no deployment, no change to frozen or live."
+}
