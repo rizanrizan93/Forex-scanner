@@ -1,6 +1,6 @@
-# RIZAN — Resume here first (CP213B configured native pilot)
+# RIZAN — Resume here first (CP213C rejected pilot)
 
-Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP213B_TERMINAL.json, CP213A_DONOR_FIRST_CORRECTION.json, CP212I_TERMINAL.json, CP212H_TERMINAL.json, CP212G_TERMINAL.json and CP212F_RESUME_LOCK.json, then inspect the current branch HEAD and any newer terminal checkpoint. Never restart the research from an old conversation summary.
+Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP213C_TERMINAL.json, CP213B_TERMINAL.json, CP213A_DONOR_FIRST_CORRECTION.json, CP212I_TERMINAL.json, CP212H_TERMINAL.json, CP212G_TERMINAL.json and CP212F_RESUME_LOCK.json, then inspect the current branch HEAD and any newer terminal checkpoint. Never restart the research from an old conversation summary.
 
 - Protected native baseline: CP212E terminal commit 51a58cbe5c3f2e54eb9fac46f4444b41bc052e8c. Build 56b3335e6a8bf2bdc6d3c970d3263e99a9b4aaa1; workflow 49404324826; artifact 16813898659.
 - Existing six paired-cost fallback receipts are byte-identical by cost, exit 0. Reuse them. Do not rerun solely because a chat changed.
@@ -8,6 +8,11 @@ Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP
 - Extract the bundle and run `python preflight.py`. A PASS means the existing runtime, inputs and receipts can be reused, not that a new replay was performed.
 - Rebuild only if a required binary is missing/expired or source changes; use the pinned source and original build recipe with REPLAY flag, not an approximation. Do not reconstruct all donor engines as a default.
 - If a full-period dataset or original reference is missing, report the exact missing item and hash; recover only that item. The private bundle includes 2012 data, not the whole 2012–2026 feed.
+
+## CP213C — paired pilot rejection (2026-12-15)
+- Latest CP213C_TERMINAL.json commit 1ac7f3c54feafb478064c7b3c4e14d4d33a34c1f. Two completed CP213B M5_XAU 2019 native pilots with original CP173A price hashes (2018 warmup XAU/EUR, BTC2019). Both exit zero: $76.884052/$73.324649, DD 46.61/46.03%, margin 37.98/30.45%, seed 98/86 of 103/91 baskets. Five growth baskets each; no XAU growth fills. Reject candidate. Not full-history parity or exact donor configuration parity.
+- Direct growth control seed=null mask5 CP213/CP182 off stopped during June 2019, no terminal result, not exact M5 parity. Do not treat progress balance as financial result. No new MC or final .algo. 
+- Private RIZAN_CP213C_NATIVE_EVIDENCE.zip 191510 bytes, SHA256 cbd5d35b3fdae8a4dcbc21b21ef86c95db082bc6900998d681882d0bec9e96de, 28 entries including receipts, logs, configuration and runner. Preserve these. Next verify original donor native parity and implement independent native intents with joint arbitration before order ownership; no blind relaxation of proxy gates, no calendar routing, no LIVE changes.
 
 ## CP213B — configured native pilot (2026-12-15)
 - Latest checkpoint: CP213B_TERMINAL.json, commit 8f08042201120a3115cee77341386fd832f21ea3. Config cp213/CP213B_CONFIG.json; reproducible profile generator cp213/build_profile.py; source patch cp213/apply_cp213b.py. Build 23d7641ce89e9bd9ecbad08d390796d34bacae04, run 49434714054, artifact 16830821007, archive SHA256 82dee44cde5032a91a35988134b71486ad35d8153e36010b5b75f5b43a9232c8, DLL SHA256 86d847840abc3e53e05c258f4cc5f85f9e3ab7d27d947a49bd272f274a438bb7. 187 manifest entries verified, inherited selftests passed.
