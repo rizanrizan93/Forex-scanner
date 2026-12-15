@@ -14,9 +14,10 @@ static class Cp220NativeIntents {
  static double peak=100;
  static long version,seedOffers,xauOffers,contested,seedAwards,xauAwards,blocked,seedPrepared,xauPrepared,seedActual,xauActual;
  static bool rotate;
+ static readonly HashSet<DateTime> earlyXau=new();
  static readonly EvidenceBook empty=new(Array.Empty<Outcome>());
  public static void Reset(AnnualCase p,char way){
-  peak=100;version=seedOffers=xauOffers=contested=seedAwards=xauAwards=blocked=seedPrepared=xauPrepared=seedActual=xauActual=0;rotate=false;
+  peak=100;version=seedOffers=xauOffers=contested=seedAwards=xauAwards=blocked=seedPrepared=xauPrepared=seedActual=xauActual=0;rotate=false;earlyXau.Clear();
   if(!Enabled)return;
   if(Mode!="audit"&&!Mixed)throw new Exception("CP220C_INVALID_MODE");
   if(way!='B'||p.Mode!="off"||p.Addon!=null||AdaptiveGrowthBrain.Enabled||AdaptiveGrowthBrain.DonorEnabled||AdaptiveGrowthBrain.ReferenceEnabled||AdaptiveGrowthBrain.HybridEnabled||Environment.GetEnvironmentVariable("RESEARCH_CP180_JOINT")=="1")throw new Exception("CP220C_REQUIRES_PINNED_NATIVE_PATH");
@@ -56,7 +57,7 @@ static class Cp220NativeIntents {
   if(selected.Intent.Contract.Expert=="CP136A_SEED"){seedAwards++;return "SEED";}
   xauAwards++;return "XAU";
  }
- public static void Prepared(string owner,bool yes){if(!Mixed||!yes)return;if(owner=="SEED")seedPrepared++;else if(owner=="XAU")xauPrepared++;}
- public static void Settled(Trade t){if(!Mixed)return;if(t.Origin=="SEED")seedActual++;else if(t.Symbol=="XAUUSD")xauActual++;}
+ public static void Prepared(string owner,DateTime at,bool yes){if(!Mixed||!yes)return;if(owner=="SEED")seedPrepared++;else if(owner=="XAU"){xauPrepared++;earlyXau.Add(at);}}
+ public static void Settled(Trade t){if(!Mixed)return;if(t.Origin=="SEED")seedActual++;else if(t.Symbol=="XAUUSD"&&earlyXau.Remove(t.Entry))xauActual++;}
  public static object Report()=>new{Mode,SeedOffers=seedOffers,XauOffers=xauOffers,Contested=contested,SeedAwards=seedAwards,XauAwards=xauAwards,CapacityBlocked=blocked,SeedPrepared=seedPrepared,XauPrepared=xauPrepared,SeedSettlements=seedActual,XauSettlements=xauActual,Policy="native preview and pre-mutation admission, neutral research exploration only; native host keeps actual send/ACK risk authority"};
 }
