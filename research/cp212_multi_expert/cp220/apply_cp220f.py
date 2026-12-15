@@ -19,7 +19,7 @@ edit("source/Coordinator.cs"," public void ReplaceEvidence",''' public void Regi
  }
  public void ReplaceEvidence''')
 p=root/"native_replay/Replay.cs";s=p.read_text()
-assert s.count("portfolioSelector.Mode")==4
+assert s.count("portfolioSelector.Mode")==5
 s=s.replace("portfolioSelector.Mode","ActiveMode")
 assert s.count("!portfolioSelector.Enabled")==1
 s=s.replace("!portfolioSelector.Enabled","!portfolioSelector.Enabled&&!growthSelector.Enabled")
