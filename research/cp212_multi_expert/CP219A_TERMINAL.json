@@ -1,0 +1,277 @@
+{
+  "checkpoint": "CP219A_NATIVE_EXPERT_RECOVERY",
+  "parent": "52a762fa96378e444222b1911c356e828ecab2ef",
+  "status": "CP200_FINANCIAL_PARITY_AND_PERMANENT_FREEZE_12_NATIVE_RECEIPTS_NO_PROMOTION",
+  "registry_commit": "29068c09f97981053b8511862520f68d99f05135",
+  "cp214a_freeze": "112bd9defee3f046b46a83ebe80eff6ec42c2d69",
+  "cp200_freeze": {
+    "commit": "7e5a7f89a03b3c054c64379d42de0e259baca0d8",
+    "branch": "freeze/rizan-cp200-native-20261215",
+    "run": 49455396602,
+    "archive_sha256": "d727523f0cb6b3ad271b6994e7974c024a0d42322284eaebdb4787027c749a95",
+    "dll_sha256": "85d072d74e488b213e34ec0f7ab00c18355b6f5b7fe06e6a4fe8e9b5ae58c0be",
+    "profile_sha256": "c9aeba3fe069513bbc413eb5cb3ef55d94b9e6515bc247cd8f7f7a9a4a9db993",
+    "runtime_manifest_count": 188,
+    "financial_parity_annual": {
+      "normal": [
+        630.6403499998603,
+        5103.982299999251,
+        32926.58671052449
+      ],
+      "stress": [
+        573.433500000017,
+        2789.056249999867,
+        15981.241110525254
+      ]
+    },
+    "original_profile_bytes": false,
+    "original_receipt_bytes": false
+  },
+  "m5": {
+    "runtime_sha256": "c1b3aaf7667514974ac47b9aa1609f33d09b077c6e7c3be520c974e4935aaa98",
+    "original_2019_input_hashes": true,
+    "original_cp173a_target": [
+      3126.477548165116,
+      1150.6744751914307
+    ],
+    "original_parity": false,
+    "A_F040_prior_control": {
+      "exact_fields": [
+        "Ledger",
+        "OrderLedger",
+        "CashLedger",
+        "EquityCurve",
+        "Annual",
+        "Monthly",
+        "SeedAudit"
+      ],
+      "summary_excluding_cfg": true
+    },
+    "scope": "Four explicit reconstruction variants; not out-of-sample optimization; F45 is not promoted."
+  },
+  "initial": 100,
+  "leverage": 200,
+  "periods": {
+    "CP200": "2024-01 to 2026-10-09T20:59:00Z, warmup 2021, partial 5-year",
+    "M5": "2019 annual, warmup 2018"
+  },
+  "columns": [
+    "expert",
+    "path",
+    "entry_margin_buffer",
+    "cost",
+    "ending",
+    "dd_pct",
+    "max_margin_pct",
+    "diagnostic_mc_p95",
+    "baskets",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      "CP200",
+      "B",
+      0.4,
+      1,
+      32926.58671052449,
+      55.20803370404145,
+      44.7671605000308,
+      83.33211456633245,
+      243,
+      "4f74ce78b18671eb7c57dabc37e89e1f1833409efc3886bb9695cf1428e14661"
+    ],
+    [
+      "CP200",
+      "B",
+      0.4,
+      2,
+      15981.241110525254,
+      56.095353540827,
+      44.159565389936404,
+      84.08424811579768,
+      238,
+      "38bd3e9c3866bb7c9a35a41f216b3debab3320b136b0dc81ac94a01ef15682af"
+    ],
+    [
+      "M5",
+      "A",
+      0.4,
+      1,
+      2349.8802950913787,
+      50.9060244460837,
+      41.29783562575638,
+      64.78357301879937,
+      114,
+      "9fc736320ec1b3fec918c560ae4ddafbe7cd5281aaf4df4cea9b16ed71697e15"
+    ],
+    [
+      "M5",
+      "A",
+      0.4,
+      2,
+      1775.7772041024123,
+      50.58310384635101,
+      41.237726535683244,
+      66.93116082527482,
+      115,
+      "a0ff4fb4eeeb04fe7c9aaa74afa70abace4f5bdea983ef4a3e084c08c11733ac"
+    ],
+    [
+      "M5",
+      "A",
+      0.45,
+      1,
+      2710.876155077357,
+      50.235954817933106,
+      47.411210419398785,
+      64.50207669054062,
+      116,
+      "9723f36a412412fb864febc6c78b5fe0685d8d2ea9657dce55e468ada5baf76e"
+    ],
+    [
+      "M5",
+      "A",
+      0.45,
+      2,
+      1838.121478786081,
+      50.84842788749864,
+      46.75493325651483,
+      66.82487096391975,
+      114,
+      "1153ff17abc78eef0e36151f7e5feea602e678a6a5da1ab86402f9d5c2c6b1f5"
+    ],
+    [
+      "M5",
+      "B",
+      0.4,
+      1,
+      2404.37804749721,
+      52.90634927626125,
+      41.195968305878665,
+      64.64047156511377,
+      116,
+      "6ce59d88306e66cf3943e84d23df4601646db9b92245915c4daebc6ee1093b7c"
+    ],
+    [
+      "M5",
+      "B",
+      0.4,
+      2,
+      970.048495593051,
+      52.699424383123095,
+      42.432426798104856,
+      69.0798230737643,
+      114,
+      "e0f7b6cdc2c7e3cbf592b1ba4cbc4ac61d6762bbbca968a8e1adb064bc540ed9"
+    ],
+    [
+      "M5",
+      "B",
+      0.42,
+      1,
+      1371.6887679200886,
+      52.81438690960272,
+      44.54484041754069,
+      65.87670378769779,
+      116,
+      "f191716762b4011ea1a6535191d404687a0bd7cd17e5b8a17deb020ec9b9309e"
+    ],
+    [
+      "M5",
+      "B",
+      0.42,
+      2,
+      1045.4592475461386,
+      52.60685597322915,
+      44.697704312726145,
+      68.82106078429847,
+      115,
+      "bf7b2c599ee6e04a3bfbe8b87b291e480157765e463a5eb9fd3407de718f31f0"
+    ]
+  ],
+  "trace": {
+    "runtime_dll_sha256": "4259d42350f64d18dfc15d3828fc9b93427466a082dd358f19dbf066341a3abd",
+    "period": "CP200 physical prefix 2021-2024, start 2024",
+    "prefix_hashes": {
+      "xau": "9fcb7a96934927ecfa9de05b1aaa0daf08b2fca0be6ff1832dac177d7b130a9b",
+      "eur": "0f5ed9a9c30e9d7709e16b24960b100406d106901039275ee35ac47b7e06e53a",
+      "btc": "c18b5f49975a9e14b2e847e2701278c28efa5ad269e7201e2e6889758c0997f6"
+    },
+    "exact_original_full_prefix_fields": [
+      "Ledger",
+      "OrderLedger",
+      "CashLedger",
+      "EquityCurve",
+      "Annual",
+      "Monthly"
+    ],
+    "normal": {
+      "ending": 630.6403499998603,
+      "fill": 134,
+      "settle": 134,
+      "intents": 151,
+      "receipt_sha256": "ac9fa11d42982cc1a8cdd4f0edd031a07297d28649632818d97b027b0cf32a99",
+      "trace_sha256": "42add051621dc60d18fb38158c96de88786df26e78d262910d483f7069c4fcfb"
+    },
+    "stress": {
+      "ending": 573.433500000017,
+      "fill": 134,
+      "settle": 134,
+      "intents": 151,
+      "receipt_sha256": "5f6c9b92b303dc4ccc1bad2cfd69f691b6ea8986d60b49bb7a90074c74ae46de",
+      "trace_sha256": "8afb5ab6ff37d87f4f7654d7529272b4f2ff72fc8838278c3745f876db629268"
+    },
+    "intent_families": {
+      "INCUMBENT": 69,
+      "XAU_H1_DISPLACEMENT": 62,
+      "XAU_H4_SWEEP16_D1": 10,
+      "XAU_H4_TREND24_D1": 10
+    },
+    "matched_pairs": 82,
+    "native_signal_mismatch": 0,
+    "executed_families": {
+      "INCUMBENT": 47,
+      "XAU_H1_DISPLACEMENT": 35
+    },
+    "wallet100_band_pairs": 26,
+    "diagnostic_positive_groups": 1,
+    "positive_group": {
+      "family": "INCUMBENT",
+      "side": "Buy",
+      "n": 13,
+      "lower_score": 0.010383030269559345
+    },
+    "authorized_groups": 0,
+    "prefix_checks": 82,
+    "scope": "standalone portfolio path-dependent native evidence, not exhaustive independent per-signal counterfactuals; do not authorize trades"
+  },
+  "integrity": {
+    "new_standalone_receipts": 10,
+    "new_prefix_trace_receipts": 2,
+    "all_exit_zero": true,
+    "all_contributions_100": true,
+    "all_zero_errors_open_forced": true,
+    "all_standalone_mc_fail": true
+  },
+  "evidence": {
+    "file": "RIZAN_CP219A_NATIVE_EXPERT_EVIDENCE.zip",
+    "bytes": 4279978,
+    "entries": 164,
+    "sha256": "dcd6bb5ff9134d273a87ea3af193094b169f1c17d7863f70efb77e9f3cdfad75",
+    "manifest_sha256": "ba376fe734736c890437394e876036f2c1235a80a3abba371458d9d1e84ecba5",
+    "results_sha256": "751a3b3bf6a8cb4bdc866b833fcef1da6d0818e26eacd68cc8be2e92b6550aa8",
+    "paired_json_sha256": "1197c425e89c28202636df26403ddc1a2ba58eb3988c42c8931729798f6461ad",
+    "pair_audit_sha256": "936e7468f2c7ed0a3a82aae111c34598c18135385a67717c67c10260bdb226c6",
+    "runner_sha256": "e78061f5b0ea854c92d42b1e0e4e333ae3a746f5ea3512a050ea34755",
+    "trace_runner_sha256": "e97794f8634147c5256e350be710b225467f78977b62a8dee5b8f937ed82ab6e",
+    "pair_extractor_sha256": "b2c018911791300d1682f363c2aa919b2bbfb6ab49e10e19f5a9744775e4e492",
+    "storage": "private downloadable evidence archive; raw price data and runtimes excluded; frozen CP200 runtime/source in GitHub"
+  },
+  "limitations": [
+    "CP200 original 15-profile JSON and original receipts not recovered; exact historical financial/annual metrics reproduced, physical prefix parity newly verified for 2024 against new original-runtime full replay.",
+    "MC uses sampled-equity block bootstrap, not controller-in-loop. M5 A/F40 MC carried from verified identical equity curve; others recomputed. CP200 frequency field from reused annual MC helper must not be read as monthly frequency.",
+    "M5 original CP173A financial parity unresolved, CP187 original reference incomplete, STATIC08 not restored in current checkpoint.",
+    "Registry has no native shared-wallet execution authority; no new unified rolling/continuous replay or .algo. No LIVE changes."
+  ],
+  "next": "Preserve CP200 native exact isolated contract; recover exact M5 and CP187 input profiles, then implement independent native intent/state adapters and pre-order shared-wallet arbitration; forced expert parity before integrated rolling 2012–2026. No calendar routing, no relaxed risk thresholds."
+}
