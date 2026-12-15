@@ -22,7 +22,7 @@ internal static class Cp220ShadowCapital {
  }
  internal static double Initial=>Parse(Environment.GetEnvironmentVariable("CP220F4_SHADOW_CAPITAL"),
   Environment.GetEnvironmentVariable("CP220F4_REFERENCE_ONLY")=="1",
-  Environment.GetEnvironmentVariable("RESEARCH_CP220F_GROWTH")=="1"||Environment.GetEnvironmentVariable("RESEARCH_CP201_SELECTOR")=="1"||Environment.GetEnvironmentVariable("CP201_SHADOW_FILE")!=null);
+  Environment.GetEnvironmentVariable("RESEARCH_CP220F_GROWTH")=="1"||Environment.GetEnvironmentVariable("RESEARCH_CP201_PORTFOLIO")=="1"||Environment.GetEnvironmentVariable("CP201_SHADOW_FILE")!=null);
  internal static void SelfTest(){
   int n=0;void T(bool ok,string msg){if(!ok)throw new Exception(msg);n++;}
   void Reject(string value,bool s,bool a){try{Parse(value,s,a);}catch(Exception){n++;return;}throw new Exception("F4C_FAIL_CLOSED");}
