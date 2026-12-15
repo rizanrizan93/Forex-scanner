@@ -1,0 +1,35 @@
+{
+  "candidate": "CP220E_CAUSAL_STANDALONE_SHADOW_GATE",
+  "scope": "REPLAY_ONLY_EXPERIMENT",
+  "parent": "CP220D",
+  "source_book": {
+    "checkpoint": "CP220D_TERMINAL.json",
+    "file": "CP220D_STANDALONE_BOOK.json",
+    "sha256": "d6f9ffebd3628797e99cb74c0d816f7e6ef5a06909910330e2c628da000ae911",
+    "rows": 170,
+    "latest_settlement": "2024-12-27T19:59:00Z",
+    "provenance": "separate native standalone portfolio paths, not exhaustive independent per-signal counterfactuals; do not upgrade independent flag"
+  },
+  "policy": {
+    "window_days": 730,
+    "last_pairs": 32,
+    "minimum_pairs": 8,
+    "matching": "exact native contract geometry, symbol, side, both historical wallets within 0.5–2 times current wallet",
+    "maturity": "known strictly before decision",
+    "negative_veto": "upper mean log return plus one standard error is negative on BOTH costs",
+    "positive_tie": "prefer qualified XAU over unqualified seed or lower-scored qualified seed at a simultaneous feasible intent",
+    "unknown": "keep native incumbent exploration",
+    "dates": "no year-based routing; 2024 diagnostic, 2025 frozen-book temporal holdout",
+    "risk": "original CP220D native reservation; fail on capacity breach; no silent resizing"
+  },
+  "build": {
+    "commit": "f0040634e12b6a962930a8ce9abfc868ba55c6fd",
+    "run": 49467074250,
+    "artifact": 16843904477,
+    "archive_sha256": "92c18806a123f46838260e5760964f86d88e5bbfa4eed2169b4ae99253a728b3",
+    "dll_sha256": "fb279cbf9d37d4fbe7510ed3d3c87d46c39f3748c16e904db109e02e404d62b2",
+    "verified_files": 187,
+    "fixtures": 53
+  },
+  "qualifications": "No independent per-intent evidence or production authorization. No live changes; no claim of profit or MC qualification before terminal receipts."
+}
