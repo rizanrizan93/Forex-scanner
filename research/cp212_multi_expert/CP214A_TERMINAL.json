@@ -1,0 +1,165 @@
+{
+  "checkpoint": "CP214A_SYMMETRIC_OWNERSHIP_DIAGNOSTIC",
+  "parent": "a97638573fb759bc92bbe5287033780fc415a5c9",
+  "status": "6_NEW_TERMINAL_NATIVE_ARMS_IMPROVED_OVER_CP213C_NO_PROMOTION",
+  "patch": "3e58528a4a99d43e578b9b8c6cfff9dce8fc65ef",
+  "config": "ca5700d1d4295068c1b81642cb0163b8c2597c22",
+  "build": {
+    "commit": "bf5a448d98b3b9c042f5d6adf6d4734c927cd95a",
+    "run": 49436842313,
+    "job": 152175900382,
+    "artifact": 16830424528,
+    "archive_sha256": "8e1eaf674e48799d842abef9c3785aa90ede12d78b45b9630fe20fcd661eebdd",
+    "dll_sha256": "a400b8229636cfb817ad4fbbe27180ac99e7f32ad70b61d7a8ba33723f64c351",
+    "verified_files": 187,
+    "cp214_selftests": 8
+  },
+  "period": "2019 annual, 2018 XAU/EUR warmup, BTC starts 2019, common exclusive cutoff 2019-12-31T21:59:00Z",
+  "inputs": {
+    "xau": "62c823d8e6d260b8f977f6a35264bff6db053ac738b4c0f54da075ea97728dd1",
+    "eur": "720bc73cb83a6113e01ab0755384be3856ce9241249b7f23e1dd3e37b792fe1b",
+    "btc": "fb759de11772c1cf1d321f7863b660c0285367d7e3c5dfa3d36008e78dcc2915",
+    "daily": "b26838bce1cfa9231d5dce9d7cf958c0243e206ec446fc7ebf7a0ba06b1ae845"
+  },
+  "profiles": {
+    "direct": {
+      "hash": "5fbbcc0e2bef6332847a98e9af632205bc59c84846180ce1bb50ccf2c4c01bad",
+      "runtime": "CP213B",
+      "seed": null,
+      "mask": 5
+    },
+    "mask7": {
+      "hash": "f6701fb0d6c8c4ab9c2b977bb44302ffcc7b187679aba1c91426493fedd5abed",
+      "runtime": "CP214A",
+      "seed": "CP136A exact object",
+      "mask": 7
+    },
+    "mask5": {
+      "hash": "1a71ef63a38f01fae122b0d71262274280397c2e6f2dba0773816f8a9b5e6dd8",
+      "runtime": "CP214A",
+      "seed": "CP136A exact object",
+      "mask": 5
+    }
+  },
+  "initial": 100,
+  "leverage": 200,
+  "columns": [
+    "variant",
+    "cost",
+    "balance",
+    "dd_pct",
+    "margin_pct",
+    "diagnostic_mc_p95",
+    "baskets",
+    "seed_baskets",
+    "seed_pnl",
+    "growth_pnl",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      "DIRECT",
+      1,
+      2349.8802950913787,
+      50.9060244460837,
+      41.29783562575638,
+      64.78357301879937,
+      114,
+      0,
+      0,
+      2249.880295091386,
+      "7233910699fbd5e5fa06487a17d7c6054d31af07d79e6c3ba1654d1d81347730"
+    ],
+    [
+      "DIRECT",
+      2,
+      1775.7772041024123,
+      50.58310384635101,
+      41.237726535683244,
+      66.93116082527482,
+      115,
+      0,
+      0,
+      1675.7772041023854,
+      "6bd53a74ca5333ab6255ffcfccf25786f864f2e0d1a516f14268313e59332159"
+    ],
+    [
+      "MASK7",
+      1,
+      640.0659617561024,
+      48.99649154089701,
+      45.42392068154287,
+      68.29342888701699,
+      250,
+      171,
+      -286.5377500002508,
+      826.6037117563513,
+      "374a560ed95db82ca97291dc92b638811e6c608cb3fa94419a458dc67a3ad9f7"
+    ],
+    [
+      "MASK7",
+      2,
+      305.02550326118825,
+      51.34109347177444,
+      41.68794124126958,
+      70.24351800822564,
+      237,
+      159,
+      -255.44529999989805,
+      460.47080326109034,
+      "81b35dab22e116b06061ec5e97162034f2c11123761ceed32ce307df7c0a8448"
+    ],
+    [
+      "MASK5",
+      1,
+      732.8564820644335,
+      47.09993749920013,
+      45.143371192993705,
+      64.86798796399424,
+      224,
+      178,
+      -256.90125000024756,
+      889.7577320646818,
+      "3ec79a7f79fe5886c3e7c40c18b5d7bf0527b65459946fcc3f2782729ff5f50c"
+    ],
+    [
+      "MASK5",
+      2,
+      378.65614549791064,
+      47.79960211395347,
+      41.862638121450566,
+      70.76034181144293,
+      216,
+      171,
+      -321.50659999979104,
+      600.1627454977018,
+      "c5551f7db01ac83578dd85eacbfe05dd1cc7c7678db83317261cffeae9b37410"
+    ]
+  ],
+  "integrity": {
+    "exit_zero": 6,
+    "contributions_each": 100,
+    "errors": 0,
+    "forced_closes": 0,
+    "open_positions": 0,
+    "max_ledger_residual_lt": 0.000001,
+    "all_dd_margin_pass": true,
+    "all_diagnostic_mc_fail": true
+  },
+  "mc": "4000 circular block bootstrap paths per width 12/24/48/96, 16000 per arm; sampled equity log returns, seed 21400+width, worst P95; not controller-in-loop",
+  "evidence": {
+    "file": "RIZAN_CP214A_NATIVE_EVIDENCE.zip",
+    "bytes": 2980171,
+    "sha256": "a637b856fe0649076c2c66c45e83e69a12dcfb7bcbe0b58aab1d4801069f5a8d",
+    "entries": 56,
+    "results_sha256": "5f4d4d6d1a949bc3d94f136674e4e8a9af3c54dadb2c818a0310027d4398e783",
+    "scope": "private session artifact, no market prices"
+  },
+  "decision": "Preserve CP136A and direct-growth control. Both mixed variants improve CP213C and pass frequency but underperform direct growth and fail diagnostic MC. Mask5 higher balance/lower DD than mask7 in this reused period but higher stress MC. No promotion. Next implement independent native donor states and comparable settled paired evidence, portfolio arbitration and selective risk; do not indiscriminately suppress seed or tune by year.",
+  "limitations": [
+    "Direct comparison changes seed, mask, and admission; not isolated pure seed ablation or exact original M5 parity.",
+    "Proxy evidence remains coarse and not full native shadows; no positive growth votes in 2019 mixed candidates, neutral opportunity restored fills. Seed loses substantially under both masks; fixed ordering remains and veto also changes post-graduation.",
+    "CP187 exact missing reference, CP200 original profile parity and STATIC08 integration unresolved. Only one reused year, no new continuous or rolling or final .algo."
+  ],
+  "live_changes": false
+}
