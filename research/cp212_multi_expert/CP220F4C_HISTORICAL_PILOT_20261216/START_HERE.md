@@ -1,33 +1,29 @@
-# CP220F4C historical pilot
+# CP220F4C historical ablation checkpoint
 
-The previous research checkpoint is `3419a49a40d993e68b90ca21f66e4ff87be6726c`. This checkpoint records actual native donor parity and private input recovery. It does not certify an increase in adaptive financial performance. The frozen F3 full rolling matrix and continuous reconciliation remain available in [CP220F3_FINAL_20261215](../CP220F3_FINAL_20261215).
+The 2023 native pilot confirms that comparable-wallet cohort evidence improved the actual $100 shared-wallet replay at both costs. Pairwise fallback and the expanded primary book alone preserved the F3 endpoints.
 
-## Verified before cohort expansion
+| 2023 variant | Normal USD | Stress USD | Floating DD normal / stress |
+|---|---:|---:|---:|
+| Frozen F3 control | 509.4677691002404 | 259.0889991937653 | 51.82% / 52.46% |
+| Expanded book control | 509.4677691002404 | 259.0889991937653 | 51.82% / 52.46% |
+| F4A original | 509.4677691002404 | 259.0889991937653 | 51.82% / 52.46% |
+| F4A expanded | 509.4677691002404 | 259.0889991937653 | 51.82% / 52.46% |
+| F4B original | 30826.99168034275 | 17935.352148807928 | 56.47% / 56.62% |
+| F4A+B expanded | 30826.99168034275 | Terminal unconfirmed | 56.47% / unconfirmed |
 
-- The corrected XAU, EUR and BTC price prefixes, market daily, EUR seed and XAU seed all match the six existing historical input locks. The 2023 and 2024 experiment uses the same 2020-origin physical prefix and the existing cutoff of October 9, 2026 at 20:59 UTC.
-- F4C reproduced the six exact start-2023, $100 standalone checkpoints for I, X and M under both 1× and 2× cost. Receipt hashes, profile hashes and results are in [EXACT_RECOVERY_GATE.json](EXACT_RECOVERY_GATE.json).
-- Those six receipts reproduce the actual F3 2023 original book SHA-256 `33be9c3269744468e12d6e73ae285f5b5a740246c97144c368e2ae14732e0787` and 1,269 common daily marks.
-- The private replacement handoff ZIP is `RIZAN_CP220F4C_EXACT_PILOT_INPUTS_20261216.zip`. It contains the pilot inputs, profiles, six protected receipts, the exact original book and the seed recipe references. The former 208,432,845-byte continuation ZIP did not materialize in this workspace. No raw price data, seed binary, shadow books, full native receipts or credentials are in this commit.
+F4B original improved the 2023 terminal balance by 60.51× at 1× and 69.23× at 2×. Maximum margin was 44.58% and 42.80%, respectively. The stress run increased baskets from 169 to 284. Its first 97 order intents matched the F3 trace. On March 20, 2024, the new selector used strictly prior native evidence from Y2024_C100 and moved from M to X at a wallet of $191.27. The baseline remained in M. The first different XAUUSD order came the next day. This isolates a material effect of cohort-based strategy admission in the tested partial window.
 
-## Resume the historical experiment
+[HISTORICAL_ABLATION_PROGRESS.json](HISTORICAL_ABLATION_PROGRESS.json) and [HISTORICAL_ABLATION_2023.csv](HISTORICAL_ABLATION_2023.csv) retain the observed terminal values and the interrupted arm status. The controlled 2024 comparison reproduced the frozen F3 financial trace at both costs. Its balance was $19,543.86 and $15,101.12. The six 2025 $100 standalone endpoints and the 637-day original book also matched exactly. The 2018 corrected price and market daily hashes were restored.
 
-All 36 predeclared native reference arms are accepted. The two X reference arms for 2024 / $2,500 were interrupted by a host SIGKILL during concurrency and accepted after individual retry. The other 34 receipts were reused unchanged. See [NATIVE_COHORTS.csv](NATIVE_COHORTS.csv) and [NATIVE_COHORT_AND_BOOK_EVIDENCE.json](NATIVE_COHORT_AND_BOOK_EVIDENCE.json).
+The Work native execution host went offline during the experiment. The host recovery failed and the outstanding native process receipts could not be retrieved. Private backups contain the exact pilot inputs and all 36 native cohort receipts, with their manifests and SHA-256 checks. The observed adaptive financial metrics are preserved here. Export of the adaptive raw receipts was interrupted.
 
-The 2023 and 2024 F4C controls reproduce the corresponding archived F3 balances to full precision. For each controlled input and book, both costs match the frozen F3 runtime across order, basket, cash and equity ledgers, monthly rows, annual rows, and ending balance. See [CONTROL_FINDINGS.md](CONTROL_FINDINGS.md).
+## Resume in Work
 
-The private archive `RIZAN_CP220F4C_NATIVE_COHORT_RECEIPTS_20261216.zip` has the full 36-arm manifest. Extract it alongside the two private input ZIP parts under one root. Existing accepted receipts resume by SHA-256. The input and cohort ZIPs are in owner-only My Drive.
+1. Read [EXACT_RECOVERY_GATE.json](EXACT_RECOVERY_GATE.json), [NATIVE_COHORT_AND_BOOK_EVIDENCE.json](NATIVE_COHORT_AND_BOOK_EVIDENCE.json), and [CONTROL_FINDINGS.md](CONTROL_FINDINGS.md). Restore the owner-only My Drive ZIPs by the exact filenames and checksums in those manifests. Use the checked-in path and direct artifact IDs for the native runtimes. The 36 native donor arms can be reused.
+2. Recover any saved adaptive receipt paths first. Complete the 2023 2× F4A+B arm and the 2024 challenger arms with the original ablation runner. Preserve the frozen F3 controls and compare the actual financial traces. The 2024 control book uses the original causal builder and the controlled physical price prefix.
+3. Qualify the F4B candidate against priority starts. Use the existing F4E cross-wallet artifact only as an isolated comparison. Use the disabled-runtime AB trace parity before the cross-wallet trial. Check physical prefix invariance and paired-cost performance before extending to the full rolling and continuous matrices.
+4. Use the [frozen F3 rolling archive](../CP220F3_FINAL_20261215/CP220F3_ROLLING_PROGRESS_V3.csv) as the numerical baseline. Starts 2012–2021 are complete five-year windows. Starts 2022–2026 are partial through October 9, 2026. The new 2023 result is a targeted partial-window improvement. The full rolling growth target, continuous milestone, independent native execution state and controller-in-loop Monte Carlo remain open.
 
-Run the 12 initial native adaptive arms with the exact F4C runtime, Actions run `49589278602` and artifact `16903721619`. For 2023 use `pilot/f3_original_2023.csv`. For 2024 use [the original-method book rebuild](../cp220/rebuild_f3_shadow_book.py) on the 2024 $100 receipts. Supply frozen F3 runtime artifact `16847329671` to verify the financial trace. Keep the same actual $100 wallet and 1×/2× costs.
+Research only. The actual wallet stays $100 at leverage 1:200. No deployment or production change occurred.
 
-```bash
-DOTNET_GCHeapHardLimit=0x65000000 DOTNET_gcServer=0 DOTNET_PROCESSOR_COUNT=1 \
-python cp220/run_f4_2023_ablation.py --plan pilot/f4c_pilot_plan.json \
-  --manifest native/native_manifest.json --original-book pilot/f3_original_2023.csv \
-  --runtime f4c/runtime --legacy-runtime f3/runtime --out ablation/2023 --jobs 3
-```
-
-Use the F4E runtime artifact `16937056927` only for the isolated cross-wallet comparison after the F4C financial arms. The opt-in candidate seeks comparable incumbent and challenger histories across independent shadow cohorts at the same prior dates. The new build passed 31 selector fixtures. Financial qualification is pending.
-
-The [recovery script](../cp220/recover_f4c_historical_inputs.py) accepts the three private Library ZIPs. Use artifact `16752439849` for the checked CP136 recipe. Add `geometry_freeze.json` from `research/phase10m_10512_permanent_freeze/FREEZE_LOCK.json` at `64f4b0a992ec99d2c441b7e804a39bff5e2e3e34` and `cp117_profile.json` from `research/rizan_v8_unified_20261205/cp117_frozen/profile.json` at `8cc75f41eec185c204dd38487807287334c04585`. The reproduced input locks are authoritative. Python 3.12, pandas 2.2.3, numpy 2.3.5 and numba 0.64 were used.
-
-This is research with $100 actual capital and leverage 1:200. Monte Carlo remains deferred during research. Production qualification requires native cTrader and the full risk, causality and prospective DEMO validation.
+The GitHub handoff bundle contains the known results, the selected manifests and the baseline rolling table. [RIZAN_CP220F4C_GITHUB_HANDOFF_20261216.zip](RIZAN_CP220F4C_GITHUB_HANDOFF_20261216.zip)

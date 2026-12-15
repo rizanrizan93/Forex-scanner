@@ -1,0 +1,192 @@
+{
+  "checkpoint": "CP220F4C_HISTORICAL_ABLATION_PROGRESS_20261216",
+  "status": "PARTIAL_HISTORICAL_ABLATION_CONFIRMED_EXECUTOR_OFFLINE",
+  "parent": "e8eb6da0ece3c58c1c62c92311e73944e17f94f7",
+  "scope": {
+    "simulation": "actual native historical replays",
+    "input_price_prefix_start": 2020,
+    "start": 2023,
+    "cutoff_utc": "2026-10-09T20:59:00Z",
+    "partial_window": true,
+    "actual_wallet_usd": 100,
+    "leverage": 200,
+    "live_actions": 0,
+    "monte_carlo": "deferred"
+  },
+  "historical_2023": {
+    "planned_arms": 12,
+    "verified_arms": 11,
+    "measurements": "Risk fields are rounded where the full precision had not been exported from the native session. Ending balances retain the observed native precision.",
+    "rows": [
+      {
+        "variant": "F3_CONTROL",
+        "cost_multiple": 1,
+        "ending_balance_usd": 509.4677691002404,
+        "floating_dd_pct": 51.81599761543474,
+        "max_margin_pct": 43.275842634686484,
+        "baskets": 183,
+        "terminal_verified": true
+      },
+      {
+        "variant": "F3_CONTROL",
+        "cost_multiple": 2,
+        "ending_balance_usd": 259.0889991937653,
+        "floating_dd_pct": 52.456615574182166,
+        "max_margin_pct": 43.08122565227792,
+        "baskets": 169,
+        "terminal_verified": true
+      },
+      {
+        "variant": "EXPANDED_BOOK_CONTROL",
+        "cost_multiple": 1,
+        "ending_balance_usd": 509.4677691002404,
+        "floating_dd_pct": 51.82,
+        "max_margin_pct": 43.28,
+        "baskets": 183,
+        "terminal_verified": true
+      },
+      {
+        "variant": "EXPANDED_BOOK_CONTROL",
+        "cost_multiple": 2,
+        "ending_balance_usd": 259.0889991937653,
+        "floating_dd_pct": 52.46,
+        "max_margin_pct": 43.08,
+        "baskets": 169,
+        "terminal_verified": true
+      },
+      {
+        "variant": "A_ORIGINAL",
+        "cost_multiple": 1,
+        "ending_balance_usd": 509.4677691002404,
+        "floating_dd_pct": 51.82,
+        "max_margin_pct": 43.28,
+        "baskets": 183,
+        "terminal_verified": true
+      },
+      {
+        "variant": "A_ORIGINAL",
+        "cost_multiple": 2,
+        "ending_balance_usd": 259.0889991937653,
+        "floating_dd_pct": 52.46,
+        "max_margin_pct": 43.08,
+        "baskets": 169,
+        "terminal_verified": true
+      },
+      {
+        "variant": "A_EXPANDED",
+        "cost_multiple": 1,
+        "ending_balance_usd": 509.4677691002404,
+        "floating_dd_pct": 51.82,
+        "max_margin_pct": 43.28,
+        "baskets": 183,
+        "terminal_verified": true
+      },
+      {
+        "variant": "A_EXPANDED",
+        "cost_multiple": 2,
+        "ending_balance_usd": 259.0889991937653,
+        "floating_dd_pct": 52.46,
+        "max_margin_pct": 43.08,
+        "baskets": 169,
+        "terminal_verified": true
+      },
+      {
+        "variant": "B_ORIGINAL",
+        "cost_multiple": 1,
+        "ending_balance_usd": 30826.99168034275,
+        "floating_dd_pct": 56.47,
+        "max_margin_pct": 44.58,
+        "baskets": 287,
+        "terminal_verified": true
+      },
+      {
+        "variant": "B_ORIGINAL",
+        "cost_multiple": 2,
+        "ending_balance_usd": 17935.352148807928,
+        "floating_dd_pct": 56.61831810186953,
+        "max_margin_pct": 42.803456065876574,
+        "baskets": 284,
+        "terminal_verified": true
+      },
+      {
+        "variant": "AB_EXPANDED",
+        "cost_multiple": 1,
+        "ending_balance_usd": 30826.99168034275,
+        "floating_dd_pct": 56.47,
+        "max_margin_pct": 44.58,
+        "baskets": 287,
+        "terminal_verified": true
+      }
+    ],
+    "pending": [
+      "AB_EXPANDED at 2x; terminal receipt could not be collected"
+    ]
+  },
+  "cohort_b_effect_2023": {
+    "ending_balance_multiple_vs_f3": {
+      "normal": 60.50822750727806,
+      "stress": 69.22467648035719
+    },
+    "stress_retention": 0.5818067599585025,
+    "cohort_fallback_switches": {
+      "normal": 7,
+      "stress": 11
+    },
+    "stress_first_divergence": {
+      "matching_entry_intents": 97,
+      "pre_divergence_wallet_usd": 191.2656844580962,
+      "enabled_change_at_utc": "2024-03-20T09:20:00Z",
+      "baseline_mode": "M",
+      "candidate_mode": "X",
+      "native_cohort": "Y2024_C100",
+      "new_first_order": {
+        "entry_at_utc": "2024-03-21T12:45:04Z",
+        "symbol": "XAUUSD",
+        "volume_in_units": 1,
+        "net_pnl_usd": -4.708000000000192
+      },
+      "actual_wallet_pnl_by_active_mode_usd": {
+        "I": -20.36699999999821,
+        "M": 3074.154188282807,
+        "X": 14781.564960525166
+      }
+    }
+  },
+  "historical_2024": {
+    "confirmed_arm": "F3_CONTROL 1x and 2x; frozen F3 financial traces matched both",
+    "ending_balance_usd": {
+      "normal": 19543.862713041,
+      "stress": 15101.123438760125
+    },
+    "challenged_variants": "no accepted terminal result retrieved",
+    "original_method_controlled_book_sha256": "8601c195f20195bee0f31e8aa9ed8088eb1e971014046d89de118e89f25ef1c2"
+  },
+  "priority_recovery": {
+    "2018": {
+      "verified_original_raw_input_hashes": 4,
+      "standalone_and_ablation": "pending"
+    },
+    "2025": {
+      "standalone_arms_exact": 6,
+      "standalone_balances": {
+        "I": [
+          72.6204999999639,
+          73.43700000001392
+        ],
+        "X": [
+          119.09549999997648,
+          119.54000000000076
+        ],
+        "M": [
+          116.89094654736435,
+          117.31512163574327
+        ]
+      },
+      "original_book_days": 637,
+      "original_book_sha256": "3ff05a40d0601bc3d3a995fe21fd733a29cd39553db9302e0029945cad307b31",
+      "f3_control": "terminal unconfirmed"
+    }
+  },
+  "execution_blocker": "Selected Work execution environment went offline. Its exec server failed to resume and the active process outputs were unavailable after recovery timed out. No alternative native execution host was available.",
+  "evidence_retention": "The full 36-cohort receipt manifest and receipts were backed up in owner-only My Drive. This checkpoint retains reported 2023 adaptive results; the 2023 adaptive raw receipts were not exported to durable storage before the executor disconnected."
+}
