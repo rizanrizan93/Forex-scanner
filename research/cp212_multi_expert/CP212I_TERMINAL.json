@@ -1,0 +1,368 @@
+{
+  "checkpoint": "CP212I",
+  "parent": "bc72613372663b4b19fd16e9eb8969988eed47a1",
+  "status": "ROLLING_26_RESULTS_COMPLETE_MIXED_VALIDATION_FALLBACK_REJECT_FOR_PROMOTION",
+  "runtime_dll_sha256": "e711d69805c6de34dfa52c4e5416fc4576c63af959d7d2072b5fbbdb42e181ee",
+  "runtime_artifact": 16816511267,
+  "initial": 100,
+  "leverage": 200,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "scope": {
+    "independent_starts": [
+      2014,
+      2015,
+      2016,
+      2026
+    ],
+    "batch_shared_later_feed": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "batch_common_final_cutoff": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "batch_exit_codes": [
+      0,
+      0
+    ],
+    "sentinel_pairs": [
+      2016,
+      2026
+    ],
+    "sentinel_financial_series_equal": "Annual, Monthly, CashLedger, EquityCurve, OrderLedger, Ledger exact for all four comparisons; 2016 actual cutoff differs (2021-01-01 00:00 vs 2020-12-31 21:59), 2026 exact. Not full causal validation of batch.",
+    "runtime_failures": "Initial 2026 .NET heap exhaustion, stress killed; both independently retried successfully with 0xB8000000 heap, serial. No strategy change."
+  },
+  "columns": [
+    "start",
+    "end",
+    "cost",
+    "ending",
+    "dd_pct",
+    "margin_pct",
+    "baskets",
+    "min_lot_rejects",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      2014,
+      2018,
+      1,
+      9173.086999992674,
+      43.522590330440664,
+      34.94151628601124,
+      1278,
+      15,
+      "2b7c1dc1886278f10d8e6ce0966a496de1e0deb096694d83008e23d201f11ffd"
+    ],
+    [
+      2014,
+      2018,
+      2,
+      4516.730500005022,
+      48.06001424705508,
+      33.198328002149594,
+      1264,
+      24,
+      "d24c276c76ed8246dae38552cadb8c59109bb093184f4810ab166c6241dcf67f"
+    ],
+    [
+      2015,
+      2019,
+      1,
+      779.439649999328,
+      48.673752610363216,
+      26.125482146872326,
+      1358,
+      58,
+      "ec64f34270cdd3a246e35b6bdd42f9e2d463792954e17091dcffbb46dcf6f850"
+    ],
+    [
+      2015,
+      2019,
+      2,
+      349.1898500004753,
+      59.490731739077994,
+      25.855095287001806,
+      1180,
+      368,
+      "1da8b6bccd828d82913e92dbb94c43b3f69d9bf94c5b1a757d87e7727b468078"
+    ],
+    [
+      2016,
+      2020,
+      1,
+      137.86139999989743,
+      47.61062621637369,
+      20.678105171036506,
+      380,
+      2045,
+      "68d742b588ab9e862da2aa6db74f2af64a2a638a8cc2b8593da1c806079833ac"
+    ],
+    [
+      2016,
+      2020,
+      2,
+      132.74950000006615,
+      42.85979027996145,
+      18.1187970116972,
+      255,
+      2293,
+      "95cb977ed7ad2218ecc9aebd06fd9f9ee5b92da7ac53289f8e2996babdbc7233"
+    ],
+    [
+      2017,
+      2021,
+      1,
+      61.568499999989044,
+      38.83032627271207,
+      28.40780339634804,
+      84,
+      2525,
+      "e3297d87904d258c7f9fa8b14f698d21bb9f86068789b708d45de4d544f376b4"
+    ],
+    [
+      2017,
+      2021,
+      2,
+      61.66200000000846,
+      38.33830830845006,
+      20.695043701328576,
+      58,
+      2584,
+      "c677bdd1f91c92c9d087173a999a163b0125ee172dff0bcbb8a0217bc6e9aa0f"
+    ],
+    [
+      2018,
+      2022,
+      1,
+      106.57474999997568,
+      40.40319467863626,
+      34.32968695064409,
+      159,
+      2532,
+      "793792caa6e19ff98cc85ae8441606afc0e17677c11315e65c539ab089323876"
+    ],
+    [
+      2018,
+      2022,
+      2,
+      86.9130000000301,
+      39.26853488649472,
+      29.886965755520706,
+      124,
+      2595,
+      "496b9012bbe0a621d6cfae7e2280b6cd98ebe61d9db0b2e6ceadda4c76c44348"
+    ],
+    [
+      2019,
+      2023,
+      1,
+      77.57399999995681,
+      39.47083445889309,
+      33.303301138834904,
+      163,
+      2244,
+      "3c528f0edf3eefde4d8778bffb16ee33406471fbc1f0d13e726534532dca0e93"
+    ],
+    [
+      2019,
+      2023,
+      2,
+      73.52680000002007,
+      39.18429127962689,
+      20.07193057181981,
+      87,
+      2378,
+      "907f1eac4f8c57922cb8406e2e2ec8e69c0d223436ba9f1b672fe3babc1800bf"
+    ],
+    [
+      2020,
+      2024,
+      1,
+      61.57254999999013,
+      38.66053994820656,
+      24.110907255219637,
+      34,
+      2372,
+      "dd663298144741fe18ff10f17e8e4b4a5aeceb1c77aca7a02d80fb21a9a332ee"
+    ],
+    [
+      2020,
+      2024,
+      2,
+      61.95355000000465,
+      38.256378313728646,
+      23.808558245099217,
+      30,
+      2382,
+      "ac269b6183adc806da29a85e66b0b782caa3fab8d2e0801cefe4043d94c8277c"
+    ],
+    [
+      2021,
+      2025,
+      1,
+      105.35354999994742,
+      40.45472912025269,
+      35.3178354830806,
+      187,
+      2075,
+      "5d5fde3cd76f158490bccd4a743bd454faab8d851fd92184b5081dce978b1360"
+    ],
+    [
+      2021,
+      2025,
+      2,
+      65.79890000000644,
+      38.08677405998876,
+      22.93096111657388,
+      41,
+      2365,
+      "d44657df1fee9768ffd0ccde426f6d7b9b783c8b14ef16b59bbb43b75ad63d9c"
+    ],
+    [
+      2022,
+      2026,
+      1,
+      74.67959999998838,
+      39.738067379472064,
+      23.666524641984317,
+      39,
+      2405,
+      "010aefdb03943717ed3dde87844c87737f824f77202e4744f6849f0f45ff365a"
+    ],
+    [
+      2022,
+      2026,
+      2,
+      72.13695000001175,
+      40.02930491240926,
+      22.733951404042223,
+      36,
+      2417,
+      "362217637dea946f3be636cfb100bb8112d1be6b2611fae1feb3ea59e13ba47b"
+    ],
+    [
+      2023,
+      2026,
+      1,
+      62.81099999999223,
+      38.33928071820807,
+      17.937499290120165,
+      30,
+      1854,
+      "c38305d24b254c0cb62a04f3c13d5608bf15a8b5aa7a9d318b1b6652755e5049"
+    ],
+    [
+      2023,
+      2026,
+      2,
+      62.693000000004254,
+      38.3537532694803,
+      17.971690061507427,
+      29,
+      1855,
+      "e11d30519f9375f7529c082f89a0fd1e6da55186ee965f39f9abdb1cae6c157f"
+    ],
+    [
+      2024,
+      2026,
+      1,
+      65.55379999996876,
+      38.636814653697854,
+      24.89061183445024,
+      93,
+      1401,
+      "7c4b3b5296fa0bcff8149e5ac96c51e8dab4d0f0a0fdad819b25f8f10e6d29a3"
+    ],
+    [
+      2024,
+      2026,
+      2,
+      65.39270000001589,
+      38.50931443395035,
+      24.719122480099305,
+      88,
+      1409,
+      "5c5424a3ec716f2022fd928980e5f437ba01ecee621514c90a23e9864fe072f7"
+    ],
+    [
+      2025,
+      2026,
+      1,
+      72.6204999999639,
+      39.309696425239174,
+      23.76410379707915,
+      121,
+      811,
+      "a2507eb2b7b26ce8cb5721c20f707d385635f657fa03151234c0bf3169ae299f"
+    ],
+    [
+      2025,
+      2026,
+      2,
+      73.43700000001392,
+      38.087670563032496,
+      23.427555655877978,
+      80,
+      913,
+      "21261b3794657f40fe7337defdd344a2f5949aaafa7fd754a2260b2500a2fb82"
+    ],
+    [
+      2026,
+      2026,
+      1,
+      82.50199999993633,
+      31.765623509046435,
+      33.302544012621645,
+      124,
+      209,
+      "11a661dde349f9ed5334340828323f6b448ea1a08c4689121fbcb2f1ba744d52"
+    ],
+    [
+      2026,
+      2026,
+      2,
+      74.91550000003028,
+      38.08585194917087,
+      29.345372175625,
+      118,
+      228,
+      "3a13a6fa8fc3fbe68c488742cc700646cfff2e1c024a9aab6787b17120b44eec"
+    ]
+  ],
+  "checks": {
+    "new_independent_arms": 8,
+    "new_batch_arms": 18,
+    "paired_profit_2014_2026": 3,
+    "paired_profit_with_2012_2013": 5,
+    "all_dd_lt60": true,
+    "all_margin_le50": true,
+    "full_five_year_million_pairs": 0,
+    "frequency_pairs_pass_2014_2026": 2,
+    "all_26_no_errors_no_open_no_forced_close": true,
+    "all_26_growth_enabled": false,
+    "all_26_btc_baskets": 0,
+    "all_26_no_challenger": true,
+    "new_mc": false,
+    "algo": false
+  },
+  "evidence": {
+    "bundle": "RIZAN_CP212I_RESUME_BUNDLE.zip",
+    "bytes": 38342859,
+    "sha256": "af11f1dc983190fe9b87a63cfae54a05447a176fb5e62a53a8cc1eba4b82af32",
+    "entries": 297,
+    "results_json_sha256": "bf9b4052fe6b49df94ae6c02b2edfde09ddeb65be4a5df6fb32fc9cd64278be5",
+    "results_csv_sha256": "c09ca1cde50f66d49b420d71ae0f1fd347eb089b899edef3a6d71d8c7ec8a290",
+    "prefix_lock_sha256": "41e5da5fd5d1b90cb017c7f46bac706dd2826b19c97ada7f1dca2b7521db1b94",
+    "storage": "private user artifact; no raw market upload"
+  },
+  "next": "Preserve all receipts. Do not repeat completed physical arms. Independent physical prefix still needed 2017–2025. Primary research issue: small wallet minimum-lot affordability and zero qualifying challenger, preserve broker/risk constraints; exact donor contract integration CP187 CP200 STATIC08 M5, no calendar routing. No promotion until actual growth and all validation targets.",
+  "live_changes": false
+}
