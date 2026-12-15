@@ -38,6 +38,7 @@ static class Cp220CoordinatorTests {
   var ex=new Fake(b){ThrowOnAward=true};ex.Intents.Add(I("throw",b));var r2=new Authority();var q=new Coordinator(new[]{ex},r2,good);q.Observe(W(1),Array.Empty<string>());
   bool threw=false;try{q.Decide();}catch(Exception){threw=true;}Check(threw&&r2.Faulted&&r2.PendingCount==1&&q.Decide()==null,"callback error fail closed");
   var r3=new Authority();var q3=new Coordinator(new[]{new Fake(b)},r3,good);q3.Observe(W(1),Array.Empty<string>());threw=false;try{q3.Observe(W(2),new[]{"foreign"});}catch(InvalidOperationException){threw=true;}Check(threw&&r3.Faulted,"foreign acknowledgement rejected");
+  var ff=new Fake(b);ff.Intents.Add(I("future",b));var r4=new Authority();var q4=new Coordinator(new[]{ff},r4,good);q4.Observe(W(1),Array.Empty<string>());q4.Decide();q4.Observe(W(2,10,5),new[]{"future"});threw=false;try{q4.Settle("future",at.AddMinutes(1),1);}catch(InvalidOperationException){threw=true;}Check(threw&&r4.Faulted&&ff.Settlements==0,"future settlement rejected");
   Console.WriteLine("CP220B PASS "+n+" fixtures");
  }
 }
