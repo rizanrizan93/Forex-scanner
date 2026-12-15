@@ -1,0 +1,50 @@
+{
+  "checkpoint": "CP213A_DONOR_FIRST_CORRECTION",
+  "parent": "e188e746f6e3d4caf9c01039122bf7a1fb6ac497",
+  "status": "SOURCE_AND_TERMINAL_AUDIT_ONLY_NO_NEW_ENGINE_OR_REPLAY",
+  "rejected": "CP212H/CP212I as unified strategy; all 26 new rolling arms had zero challenger admissions, zero BTC baskets, zero growth switches",
+  "donors": {
+    "CP136A": {
+      "freeze": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+      "role": "preserve seed contract and original high-capital compounding",
+      "benchmark": "2012-16 479055.3975/264065.8735"
+    },
+    "CP187": {
+      "source": "3d6c64aa5766ff72fdcfaea12ed3dd9e1e61415d",
+      "terminal": "a4ee846a6eca0d802042236c5f191b3b380c6f84",
+      "runtime_artifact": 16642081754,
+      "reference_sha256": "87d517dcaf8f333d5dd68d85f835b0a1ffdd1edac5332bca9d205ead594b1049",
+      "role": "matured paired seed/growth reference selection; preserve exact source; missing 922 reference rows",
+      "benchmark": "2020-24 22091452.38/2263296.82, DD and MC fail"
+    },
+    "CP200": {
+      "terminal_path": "research/cp197_incumbent_recovery/CP200_TERMINAL.json",
+      "ref": "73e9320f36094ad4d53667e923c18beb7bd2eb8f",
+      "runtime_artifact": 16664666395,
+      "profile_sha256": "05451d8346e3abb1335f6fcc3b31ca376fc8a5b858df9aa5f078aad6b086bfda",
+      "role": "G_XAU independent growth, no seed, mask 2 threshold 1e100; exact profile file remains unverified",
+      "benchmark": "2024-partial 32926.59/15981.24; MC fail"
+    },
+    "M5": {
+      "terminal": "1cd9de0eb528d95138d47ac59a9b25290dfa94b8",
+      "annual_terminal": "7042c60c5b76d45720e0781c1eadc59c09c06245",
+      "runtime_artifact": 16600918784,
+      "role": "direct growth EUR/BTC below threshold 1000; preserve original native availability, not gated by CP136A seed",
+      "benchmark": "2019-23 12736343.1051/1755028.1815; MC fail"
+    },
+    "STATIC08": {
+      "branch": "freeze/v5-static08-margin40-1729243897-20261203",
+      "role": "recover native compounding and sizing identity; not yet audited here"
+    }
+  },
+  "implementation_mandate": [
+    "Use independently stateful original donor contracts with their own signal generators, settings, sizing, SL/TP and exit lifecycle; no donor global seed graduation dependency.",
+    "Same shared live-sim wallet, choose available affordable native intents by current market regime and paired matured evidence; independent persistent shadow states not funded as real capital; not retrospective winner-per-year.",
+    "Do not lower broker minimum volume, 50% margin limit, or 60% risk targets; use feasible other symbols/contracts when incumbent cannot afford native minimum.",
+    "Forced single donor parity before mixed replay; log exact donor, signal identity, veto reasons, native sizing, accepted/settled trades and realized PnL per donor. Prove integrated donor entry paths are exercised in targeted parity/ablation; absence of activity alone in a genuine regime not necessarily failure.",
+    "No blind minimum-eight exact-match global freeze: candidate-specific causal warmup and hierarchical evidence with conservative risk controls must be tested, not assume evidence of edge from sparse or future returns.",
+    "Paired native 2019, 2020, 2024, 2026 regression experiments followed by 15 rolling starts and continuous; retain existing results; full prefix, future perturbation and controller-in-loop MC; targets not guarantees."
+  ],
+  "financial_replays": 0,
+  "live_changes": false
+}
