@@ -1,0 +1,69 @@
+{
+  "checkpoint": "CP213B",
+  "parent": "cc633d1724f070ca6c01b8e17a5c00d40420bb0e",
+  "status": "NATIVE_MIXED_ENTRY_PILOT_COMPILED_CONFIGURED_ANNUAL_ATTEMPT_TIMEOUT_NO_TERMINAL",
+  "design": {
+    "patch_commit": "e1408f5432bade3b0e1d2245fed59687cd9796ab",
+    "config_commit": "5e7e4c485e5ff4e55140f311b8fbe50fe1ba2a1e",
+    "generator_commit": "eeff0dd9344bab2cc5563968cd418155b56e732e",
+    "cp180_rejected_reference": "994cee2bf8aa466106eabd864146f80fffe5578f",
+    "policy": "Preserve CP136A CAAE/seed, allow XAU/EUR/BTC growth before seed graduation only when idle and positive matured CP182 paired proxy exceeds seed proxy if available; no CP212 admission or blind CP180 joint. CP213Permit allows attempts not fills. Growth path remains original at CAAE graduation. Seed unchanged except entry queue conflict guard."
+  },
+  "build": {
+    "commit": "23d7641ce89e9bd9ecbad08d390796d34bacae04",
+    "run": 49434714054,
+    "job": 152168560317,
+    "artifact": 16830821007,
+    "archive_sha256": "82dee44cde5032a91a35988134b71486ad35d8153e36010b5b75f5b43a9232c8",
+    "dll_sha256": "86d847840abc3e53e05c258f4cc5f85f9e3ab7d27d947a49bd272f274a438bb7",
+    "manifest_verified": 187,
+    "tests": [
+      "v3",
+      "adaptive-growth",
+      "cp187",
+      "cp198",
+      "early-risk"
+    ],
+    "scope": "inherited native selftests, no CP213-specific fixture parity"
+  },
+  "profiles": {
+    "M5_XAU": {
+      "sha256": "f6701fb0d6c8c4ab9c2b977bb44302ffcc7b187679aba1c91426493fedd5abed",
+      "year": 2019,
+      "path": "A",
+      "mask": 7,
+      "threshold": 1000,
+      "seed": "exact CP136A Seed object, growth native defaults (not exact M5/CP200 profile proven)"
+    },
+    "CP136_GEOMETRY": {
+      "sha256": "df8e3066c4cccf07545bea971db56cab5ec4d07e393a66c300a7f4d7930e718a",
+      "year": 2019,
+      "path": "B",
+      "mask": 7,
+      "threshold": 1000,
+      "seed": "exact CP136A Seed and all other growth fields retained"
+    }
+  },
+  "attempt": {
+    "variant": "M5_XAU",
+    "cost": 1,
+    "start": 2019,
+    "end": 2019,
+    "input_prefix_hashes": {
+      "xau": "3b5c365f59f9f7e79cbf709eb91de078c02a2b11da4b182840d21aecbe75e13c",
+      "eur": "b2096ed7a1b738f0827afda57663af7cd460498ed50ffc2f3e26356f5931f151",
+      "btc": "fb759de11772c1cf1d321f7863b660c0285367d7e3c5dfa3d36008e78dcc2915",
+      "daily": "b26838bce1cfa9231d5dce9d7cf958c0243e206ec446fc7ebf7a0ba06b1ae845"
+    },
+    "last_log": "INPUT XAU=2884162 EUR=3032098",
+    "status": "outer tool timeout; process no longer running; no terminal receipt, no financial result"
+  },
+  "limitations": [
+    "CP213B is per-signal early growth admission, not yet full independent native donor state or exact CP187 reference integration.",
+    "CP182 scores are paired single-position M1 proxies, not settled full native basket returns. Unknown growth abstains; must verify no renewed inactivity.",
+    "M5/CP200 exact configuration parity missing; STATIC08 separate compounding not integrated.",
+    "No new native financial terminal, no new MC or .algo. Risk limits are qualification gates not certified results."
+  ],
+  "next": "Use pinned runtime and generated profiles; run independent paired pilot on 2019/2020/2024/2026 with sufficient execution budget; inspect checks/permits and actual donor fills/PNL. Recover original CP187 reference and exact donor profiles before claiming unified; do not repeat CP212 fallback or CP180 joint.",
+  "live_changes": false
+}
