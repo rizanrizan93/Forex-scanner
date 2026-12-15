@@ -49,6 +49,6 @@ jobs:
         if: always()
         with:
           name: cp220b-coordinator-runtime
-          path: ${{ runner.temp }}/cp220a
+          path: ${{ runner.temp }}/cp220b
           if-no-files-found: error
           retention-days: 30
