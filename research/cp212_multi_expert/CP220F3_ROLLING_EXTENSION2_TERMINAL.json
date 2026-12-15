@@ -1,0 +1,269 @@
+{
+  "checkpoint": "CP220F3_ROLLING_EXTENSION2",
+  "parent": "7441c55cd495ce1773f027d0bddbb0ace61032f4",
+  "prior_terminal": "3d906f2c5c9f12ef2f348751b67a27c0f4800fac",
+  "status": "THREE_NEW_PAIRED_STARTS_24_NATIVE_TERMINAL_RECEIPTS_NINE_OF_FIFTEEN_COMPLETE",
+  "mandate": "CP220F_GROWTH_PRIORITY_OVERRIDE.json",
+  "runtime": {
+    "F3": {
+      "artifact": 16847329671,
+      "dll_sha256": "ad732a4fec6b20406f92df41deb5686bca73281456bf67b33a5c453b90639a3e",
+      "manifest_files": 187
+    },
+    "reference": {
+      "artifact": 16684765629,
+      "dll_sha256": "ae1dc1782e19821d8e07bda20ccf23a363083b5a52903bade41c4f7342ca6170",
+      "manifest_files": 188
+    }
+  },
+  "settings": {
+    "runner_sha256": "43c6db414314b3c6f16f06c246c927679d03be953c5e8a3043dd1c04d01e66b6",
+    "same_previous_extension_runner": true,
+    "profile_sha256": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+    "initial": 100,
+    "leverage": 200,
+    "path": "B",
+    "costs": [
+      1,
+      2
+    ],
+    "RESEARCH_CP220F_GROWTH": "1",
+    "RESEARCH_CP220F_MATCH_ALL": "1",
+    "extra_CP220D_lifecycle": "disabled, native host retained",
+    "shadow": "I/X/M as prior extension, exact same reconstructed mark builder from prior archive",
+    "canonical_prices_seed_daily_verified": true
+  },
+  "columns": [
+    "start",
+    "end",
+    "normal",
+    "stress",
+    "ddN",
+    "ddS",
+    "marginN",
+    "marginS",
+    "basketsN",
+    "basketsS",
+    "switchesN",
+    "switchesS"
+  ],
+  "new_rows": [
+    [
+      2014,
+      2018,
+      7885.535999993813,
+      2597.670000002875,
+      45.841099056162435,
+      47.430553258412985,
+      33.441526413884446,
+      31.08472676930147,
+      1249,
+      1238,
+      6,
+      6
+    ],
+    [
+      2022,
+      2026,
+      16714917.646241073,
+      1255258.9178489025,
+      62.49243397203884,
+      63.79851654299827,
+      45.96783156938271,
+      45.49191263143492,
+      600,
+      590,
+      14,
+      16
+    ],
+    [
+      2023,
+      2026,
+      509.4677691002404,
+      259.0889991937653,
+      51.81599761543474,
+      52.456615574182166,
+      43.275842634686484,
+      43.08122565227792,
+      183,
+      169,
+      3,
+      3
+    ]
+  ],
+  "new": {
+    "2014": {
+      "warmup": 2011,
+      "cutoff": "2018-12-31T21:59:00Z",
+      "common_marks": 1824,
+      "book_sha256": "67d111a8308d574136f801303dfa2c8007636713e67b33c01f9a2dc7e17a6e37",
+      "reference": {
+        "I": [
+          9173.086999992674,
+          4516.730500005022
+        ],
+        "X": [
+          64.40200000000868,
+          63.84350000001177
+        ],
+        "M": [
+          66.20934210524177,
+          61.31950000001187
+        ]
+      },
+      "receipt_sha256": [
+        "ddd3277df725661cef1604faada4f68175e93d80b98319e3315ff6d83516625b",
+        "941cc8ea0e540be00538bce6c59e8d249b791f92fbfeb673ce22a19ff6058812"
+      ],
+      "input_hashes": {
+        "xau": "2f253e709abc6d3f520d73836fbb91817f4a7de673ec038d150cdd6244a021a9",
+        "eur": "550c784a3365e2179bb046da66a1e7f285212fe663d2e6e0cbce232921171ed5",
+        "btc": "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567",
+        "daily": "d74845926c504313beaac68d7b9167f337a219bb0a24b02986c78f033e999cf8"
+      },
+      "evaluations": [
+        1033,
+        1033
+      ],
+      "missing": [
+        875,
+        853
+      ]
+    },
+    "2022": {
+      "warmup": 2019,
+      "cutoff": "2026-10-09T20:59:00Z",
+      "common_marks": 1622,
+      "book_sha256": "64d69fa1117386b7adc6089471bd2ac72dd76b341e5feb06082908a3e5d17356",
+      "reference": {
+        "I": [
+          74.67959999998838,
+          72.13695000001175
+        ],
+        "X": [
+          906506.9744130949,
+          341198.2507289187
+        ],
+        "M": [
+          18877364.59482252,
+          4467300.793842865
+        ]
+      },
+      "receipt_sha256": [
+        "db8796bcfdf4fe90f34300de152814fd7b9a7d007c7663f43cec2d0f748258e0",
+        "6555d8169b8b5c35c7ba2bcc384439841f57e9499d0638abaf70d8052076ec1b"
+      ],
+      "input_hashes": {
+        "xau": "4e3c5fe5d2dbf35e9ab84b2326fb84e8c658475bad66b0bae46ca90f899a47f2",
+        "eur": "cbfd5a083e190877c7bc99b07d8c1a88519834d635434909f41e152596b8ec56",
+        "btc": "1a789e0f8f461addc40bb03adf57eb387d55492816548f28db0160786941caeb",
+        "daily": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e"
+      },
+      "evaluations": [
+        1100,
+        1106
+      ],
+      "missing": [
+        709,
+        613
+      ]
+    },
+    "2023": {
+      "warmup": 2020,
+      "cutoff": "2026-10-09T20:59:00Z",
+      "common_marks": 1269,
+      "book_sha256": "33be9c3269744468e12d6e73ae285f5b5a740246c97144c368e2ae14732e0787",
+      "reference": {
+        "I": [
+          62.81099999999223,
+          62.693000000004254
+        ],
+        "X": [
+          103403.97083683622,
+          61266.99603157498
+        ],
+        "M": [
+          4649827.329088913,
+          8672.425434174134
+        ]
+      },
+      "receipt_sha256": [
+        "4ad41ec9c29fd0eb23abfd423a6ce15ce244b34434da74ccafff983ec4e4ed48",
+        "fbe206515522ccfd5cd5ad9daece650bbad733d65950aebad27e78dfb99c6776"
+      ],
+      "input_hashes": {
+        "xau": "71f1b926e217c7b4c88bee6dfe942ea9019aff83696b03c2aea225e656b0df2c",
+        "eur": "85562b87aac7eeca4b26e651db97abd6e1bc76f819527845019ac35b6941a6e2",
+        "btc": "e03431adc12dd66374cb75ce6ced0589e6bd546d4d13a3d635336f80cf6e472c",
+        "daily": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e"
+      },
+      "evaluations": [
+        884,
+        890
+      ],
+      "missing": [
+        789,
+        797
+      ],
+      "switches_both": [
+        "2023-01-18 I->M",
+        "2023-10-27 M->X",
+        "2023-12-12 X->M"
+      ]
+    }
+  },
+  "integrity": {
+    "new_receipts": 24,
+    "reference_receipts": 18,
+    "adaptive_receipts": 6,
+    "all_exit_zero": true,
+    "contributions_each": 100,
+    "all_errors_open_forced_zero": true,
+    "max_ledger_residual": 5.532056093215942e-7,
+    "paired_inputs_profile_match": true,
+    "new_prior_score_checks": 126,
+    "new_book_prefix_checks": 48,
+    "cumulative_extension_prior_score_checks": 216,
+    "cumulative_extension_book_prefix_checks": 84,
+    "max_score_diff": 1.1102230246251565e-16,
+    "MC_performed": false
+  },
+  "qualification": {
+    "completed_starts": 9,
+    "paired_profitable": 8,
+    "dd_margin_pass": 8,
+    "margin_pass": 9,
+    "full5_completed": 4,
+    "million_both_full5": 1,
+    "million_both_all_completed": 2,
+    "pending": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2020,
+      2021
+    ],
+    "continuous_complete": false,
+    "algo_built": false,
+    "live_changes": false
+  },
+  "evidence": {
+    "file": "RIZAN_CP220F3_ROLLING_EXTENSION2.zip",
+    "bytes": 17290437,
+    "entries": 140,
+    "sha256": "ce3ed321692377b447fd6e0ac9835e2bf0ca89a5d88c55306ab7a7ad665497b7",
+    "manifest_sha256": "d8db9dc5fee3bdcf7644895d6bf10ac2dc47b9f16ebe9f96bffeaecd80791a1c",
+    "csv_sha256": "288cafee1f307e7535b4d7bb8945675ae701a0ead76c34e6730c823a686bcb22",
+    "results_sha256": "e61e6bddac089ad9d67d770d4eb82d450b4da7ccf289db29c6ab19ed59b5f37d",
+    "storage": "private downloadable archive, raw data/runtime excluded"
+  },
+  "limitations": [
+    "2015 reference batch stopped before terminal; do not count. No replay processes remain.",
+    "Modern shortened warmup, same prior extension reconstructed mark builder; original pre-extension F3 book builder not recovered. Scope is rolling diagnostics, not exact full-history parity.",
+    "Missing evaluations combine evidence coverage, wallet comparability, and availability; 2023 789/884 normal and 797/890 stress missing. Cannot attribute all missing to wallet filter without further instrumentation.",
+    "Reference paths not exhaustive per-intent counterfactual or online live context; score-level prefix checks not whole-engine perturbation.",
+    "2022 fails floating DD both costs; MC deferred, no deployment."
+  ],
+  "decision": "Keep F3 as growth challenger, not final qualification. Complete remaining six starts before continuous. Prioritize causal comparable-wallet shadow cohorts and compounding persistence to reduce missing score coverage and opportunity cost; retain strong donor configurations. No year routing or MC tuning during growth search."
+}
