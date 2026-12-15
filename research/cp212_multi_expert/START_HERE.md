@@ -1,6 +1,6 @@
-# RIZAN — Resume here first (CP213A donor-first correction)
+# RIZAN — Resume here first (CP213B configured native pilot)
 
-Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP213A_DONOR_FIRST_CORRECTION.json, CP212I_TERMINAL.json, CP212H_TERMINAL.json, CP212G_TERMINAL.json and CP212F_RESUME_LOCK.json, then inspect the current branch HEAD and any newer terminal checkpoint. Never restart the research from an old conversation summary.
+Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP213B_TERMINAL.json, CP213A_DONOR_FIRST_CORRECTION.json, CP212I_TERMINAL.json, CP212H_TERMINAL.json, CP212G_TERMINAL.json and CP212F_RESUME_LOCK.json, then inspect the current branch HEAD and any newer terminal checkpoint. Never restart the research from an old conversation summary.
 
 - Protected native baseline: CP212E terminal commit 51a58cbe5c3f2e54eb9fac46f4444b41bc052e8c. Build 56b3335e6a8bf2bdc6d3c970d3263e99a9b4aaa1; workflow 49404324826; artifact 16813898659.
 - Existing six paired-cost fallback receipts are byte-identical by cost, exit 0. Reuse them. Do not rerun solely because a chat changed.
@@ -8,6 +8,12 @@ Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP
 - Extract the bundle and run `python preflight.py`. A PASS means the existing runtime, inputs and receipts can be reused, not that a new replay was performed.
 - Rebuild only if a required binary is missing/expired or source changes; use the pinned source and original build recipe with REPLAY flag, not an approximation. Do not reconstruct all donor engines as a default.
 - If a full-period dataset or original reference is missing, report the exact missing item and hash; recover only that item. The private bundle includes 2012 data, not the whole 2012–2026 feed.
+
+## CP213B — configured native pilot (2026-12-15)
+- Latest checkpoint: CP213B_TERMINAL.json, commit 8f08042201120a3115cee77341386fd832f21ea3. Config cp213/CP213B_CONFIG.json; reproducible profile generator cp213/build_profile.py; source patch cp213/apply_cp213b.py. Build 23d7641ce89e9bd9ecbad08d390796d34bacae04, run 49434714054, artifact 16830821007, archive SHA256 82dee44cde5032a91a35988134b71486ad35d8153e36010b5b75f5b43a9232c8, DLL SHA256 86d847840abc3e53e05c258f4cc5f85f9e3ab7d27d947a49bd272f274a438bb7. 187 manifest entries verified, inherited selftests passed.
+- Candidate per-signal XAU/EUR/BTC growth before seed graduation: positive matured CP182 paired M1 proxy exceeds seed score if known, only idle; native broker checks unchanged. CP136A CAAE seed fallback. NOT full independent native donor state integration; CP187 original reference unavailable, M5/CP200 exact profiles not proven, STATIC08 still absent. CP180 blind joint rejected historically; do not simply enable it again.
+- Two native profiles: M5_XAU (native growth defaults plus pinned CP136A seed, path A), CP136_GEOMETRY (original CP136A parameters except all-symbol early mask, path B). Both use 0.40 growth entry margin buffer; hard targets unchanged. First M5_XAU 2019 B1 attempt stopped by outer time limit during tape preparation, no terminal receipt. No new financial result or new MC or .algo.
+- Use original verified CP212I price/seed artifacts; preserve old receipts. Run actual paired early-entry pilots, verify fills and positive incremental performance, then integrate exact donors, complete rolling and causality tests. No LIVE changes.
 
 ## CP213A — donor-first correction (2026-12-15)
 - Audit checkpoint db218eb6d9dcb2ee3a1562f074b6088c6602aef6: CP213A_DONOR_FIRST_CORRECTION.json. CP212H/I rejected as unified strategy, retain runtime/data infrastructure and all prior receipts.
