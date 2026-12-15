@@ -1,0 +1,45 @@
+{
+  "freeze": "RIZAN_CP214A_MASK5_FREEZE_20261215",
+  "scope": "research checkpoint, not LIVE or final .algo; failed risk qualification",
+  "frozen_build": "bf5a448d98b3b9c042f5d6adf6d4734c927cd95a",
+  "base_checkpoint": "8e7e9adcf3a600bf5eae7b7a65477bca2e74fcc7",
+  "original_runtime": {
+    "run": 49436842313,
+    "artifact": 16830424528,
+    "archive_sha256": "8e1eaf674e48799d842abef9c3785aa90ede12d78b45b9630fe20fcd661eebdd",
+    "dll_sha256": "a400b8229636cfb817ad4fbbe27180ac99e7f32ad70b61d7a8ba33723f64c351",
+    "files": 187
+  },
+  "profile": {
+    "file": "M5MASK.json",
+    "sha256": "1a71ef63a38f01fae122b0d71262274280397c2e6f2dba0773816f8a9b5e6dd8"
+  },
+  "source": {
+    "original_artifact": 16663849578,
+    "patch": "research/cp212_multi_expert/cp214/apply_cp214a.py",
+    "config": "research/cp212_multi_expert/cp214/CP214A_CONFIG.json"
+  },
+  "evidence": {
+    "annual": {
+      "file": "RIZAN_CP214A_NATIVE_EVIDENCE.zip",
+      "sha256": "a637b856fe0649076c2c66c45e83e69a12dcfb7bcbe0b58aab1d4801069f5a8d",
+      "checkpoint": "research/cp212_multi_expert/CP214A_TERMINAL.json"
+    },
+    "rolling": {
+      "file": "RIZAN_CP215_ROLLING_EVIDENCE.zip",
+      "sha256": "1991d610d5c691d17b395e68d262bc756c1f458dc06ad5b74601b2e23ff52870",
+      "checkpoint": "research/cp212_multi_expert/CP215_TERMINAL.json"
+    },
+    "storage": "receipt ZIPs private local artifacts; checkpoint summaries in GitHub; original market data not uploaded"
+  },
+  "qualification": {
+    "rolling_profit_pairs": 12,
+    "rolling_pairs": 15,
+    "full5_million_pairs": 0,
+    "mc_pass_pairs": 0,
+    "max_mc": 91.80288347815514,
+    "max_dd": 74.96765404951117,
+    "max_margin": 50.14621595014806
+  },
+  "live_changes": false
+}
