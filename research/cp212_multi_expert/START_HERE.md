@@ -1,6 +1,6 @@
-# RIZAN — Resume here first (CP212I)
+# RIZAN — Resume here first (CP213A donor-first correction)
 
-Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP212I_TERMINAL.json, CP212H_TERMINAL.json, CP212G_TERMINAL.json and CP212F_RESUME_LOCK.json, then inspect the current branch HEAD and any newer terminal checkpoint. Never restart the research from an old conversation summary.
+Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP213A_DONOR_FIRST_CORRECTION.json, CP212I_TERMINAL.json, CP212H_TERMINAL.json, CP212G_TERMINAL.json and CP212F_RESUME_LOCK.json, then inspect the current branch HEAD and any newer terminal checkpoint. Never restart the research from an old conversation summary.
 
 - Protected native baseline: CP212E terminal commit 51a58cbe5c3f2e54eb9fac46f4444b41bc052e8c. Build 56b3335e6a8bf2bdc6d3c970d3263e99a9b4aaa1; workflow 49404324826; artifact 16813898659.
 - Existing six paired-cost fallback receipts are byte-identical by cost, exit 0. Reuse them. Do not rerun solely because a chat changed.
@@ -8,6 +8,11 @@ Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP
 - Extract the bundle and run `python preflight.py`. A PASS means the existing runtime, inputs and receipts can be reused, not that a new replay was performed.
 - Rebuild only if a required binary is missing/expired or source changes; use the pinned source and original build recipe with REPLAY flag, not an approximation. Do not reconstruct all donor engines as a default.
 - If a full-period dataset or original reference is missing, report the exact missing item and hash; recover only that item. The private bundle includes 2012 data, not the whole 2012–2026 feed.
+
+## CP213A — donor-first correction (2026-12-15)
+- Audit checkpoint db218eb6d9dcb2ee3a1562f074b6088c6602aef6: CP213A_DONOR_FIRST_CORRECTION.json. CP212H/I rejected as unified strategy, retain runtime/data infrastructure and all prior receipts.
+- Original CP187 frozen source/runtime branch and CP187, CP200, M5 historical terminal receipts located and pinned. CP187 reference still missing 922 exact rows; CP200 exact profile file unverified. No new binary or financial replay in this checkpoint.
+- Implement independent native donor state/intent lifecycles before further rolling tests. M5 EUR/BTC and CP200 G_XAU must be eligible without CP136A global graduation; retain CP136A geometry and STATIC08 compounding. Forced donor parity, affordable intent admission, exact per-donor attribution and real mixed native replay before any unified claim. No calendar routing, no relaxing hard risk constraints, no LIVE changes.
 
 ## CP212I — rolling native results (2026-12-15)
 - Latest checkpoint: CP212I_TERMINAL.json, commit c10f783d08f4a0c08999f41f08a28e5c08c0c436. Existing CP212H native binary unchanged; 26 outcomes for start 2014–2026 at both costs. Eight independent physical-prefix arms (2014, 2015, 2016, 2026); 18 batch native outcomes (2017–2025), batch exit 0 both costs. 2017–2021 shared 2026 precomputation, not independently prefix certified. 2022–2025 shared final cutoff, independent start isolation not proven for each. Paired 2016 and 2026 financial ledger/curve parity exact, 2016 cutoff metadata differs. Preserve results and limitations.
