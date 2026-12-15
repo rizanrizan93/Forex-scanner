@@ -32,8 +32,8 @@ static class Cp220CoordinatorTests {
   Check(co.Decide()==null,"owner remains through active basket");
   fd.Intents.Add(I("d",d,true));Check(co.Decide()?.Reservation.Id=="d","different instrument allowed without arbitrary position cap");
   co.Reject("d");Check(co.Active().Length==1&&risk.PendingCount==0,"definitive rejected award released");
-  co.Settle("b",at.AddMinutes(1),2);Check(fb.Settlements==1&&co.Active().Length==0,"settlement releases ownership");
-  co.Observe(W(3),Array.Empty<string>());Check(co.Decide()?.Reservation.Id=="a","incumbent reeligible after settlement");
+  co.Observe(W(3) with{At=at.AddMinutes(1)},Array.Empty<string>());co.Settle("b",at.AddMinutes(1),2);Check(fb.Settlements==1&&co.Active().Length==0,"settlement releases ownership");
+  fa.Intents[0]=fa.Intents[0] with{At=at.AddMinutes(1)};co.Observe(W(4) with{At=at.AddMinutes(1)},Array.Empty<string>());Check(co.Decide()?.Reservation.Id=="a","incumbent reeligible after settlement");
   co.Ambiguous();Check(co.Decide()==null&&risk.PendingCount==1,"ambiguous retains reservation and blocks new orders");
   var ex=new Fake(b){ThrowOnAward=true};ex.Intents.Add(I("throw",b));var r2=new Authority();var q=new Coordinator(new[]{ex},r2,good);q.Observe(W(1),Array.Empty<string>());
   bool threw=false;try{q.Decide();}catch(Exception){threw=true;}Check(threw&&r2.Faulted&&r2.PendingCount==1&&q.Decide()==null,"callback error fail closed");
