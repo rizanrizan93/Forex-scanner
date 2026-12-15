@@ -1,0 +1,75 @@
+{
+  "freeze_id": "RIZAN_CP200_NATIVE_PARITY_FREEZE_20261215",
+  "status": "RESEARCH_ONLY_FINANCIAL_HEADLINE_PARITY_BOTH_COSTS_NOT_LIVE",
+  "original": {
+    "terminal": "research/cp197_incumbent_recovery/CP200_TERMINAL.json",
+    "ref": "73e9320f36094ad4d53667e923c18beb7bd2eb8f",
+    "runtime_artifact": 16664666395,
+    "source_artifact": 16663849578,
+    "run": 49086686718,
+    "runtime_archive_sha256": "129337eb4d93d61f71e939590e123fdfce415fa2eb5191b9aa1d2ff9a12ea5bd",
+    "source_archive_sha256": "0819e3545282742a55c3668496f7fb50c2fdea417110dddabffead150381800f",
+    "dll_sha256": "85d072d74e488b213e34ec0f7ab00c18355b6f5b7fe06e6a4fe8e9b5ae58c0be",
+    "runtime_manifest_count": 188,
+    "original_profile_sha256": "05451d8346e3abb1335f6fcc3b31ca376fc8a5b858df9aa5f078aad6b086bfda"
+  },
+  "reconstructed_profile": {
+    "file": "research/cp212_multi_expert/cp219/CP200_PARITY_PROFILE.json",
+    "sha256": "c9aeba3fe069513bbc413eb5cb3ef55d94b9e6515bc247cd8f7f7a9a4a9db993",
+    "note": "Not byte identical original 15-profile file. Native defaults and isolated mask2 threshold 1e100, Seed=null, path B, margin 0.40; matched 2024 rolling financial and annual metrics."
+  },
+  "env": {
+    "RESEARCH_PATH": "B",
+    "RESEARCH_ENTRY_MARGIN": "0.40",
+    "RESEARCH_XAU_H2_COMPRESS32": "1",
+    "RESEARCH_XAU_H4_SWEEP16": "1",
+    "RESEARCH_XAU_H4_TREND24": "1",
+    "RESEARCH_BTC_H4_COMPRESS32": "1",
+    "RESEARCH_SHADOW_ROUTER": "1",
+    "RESEARCH_V3_SHADOW_AUDIT": "0",
+    "RESEARCH_NATIVE_BEAR": "off",
+    "macro": "[]\\n",
+    "no_seed": true
+  },
+  "input": {
+    "warmup": 2021,
+    "start": 2024,
+    "cutoff": "2026-10-09T20:59:00Z",
+    "hashes": {
+      "eur": "3705f55d40f022ef282a13597d83cf2c0aca9b06bd97c108f74078b1a822998e",
+      "xau": "458567c75435b16882c113bff1e1f38573f7f57213ddf42622d3e009d24c32fc",
+      "btc": "b9b447d6e0b3172af8ef53e56f88c74fa28b747e1d698e7c76bcda5aa74b45f8"
+    }
+  },
+  "financial_parity": {
+    "normal": {
+      "ending": 32926.58671052449,
+      "dd": 55.20803370404145,
+      "margin": 44.7671605000308,
+      "baskets": 243,
+      "annual": [
+        630.6403499998603,
+        5103.982299999251,
+        32926.58671052449
+      ],
+      "receipt": "4f74ce78b18671eb7c57dabc37e89e1f1833409efc3886bb9695cf1428e14661"
+    },
+    "stress": {
+      "ending": 15981.241110525254,
+      "dd": 56.095353540827,
+      "margin": 44.159565389936404,
+      "baskets": 238,
+      "annual": [
+        573.433500000017,
+        2789.056249999867,
+        15981.241110525254
+      ],
+      "receipt": "38bd3e9c3866bb7c9a35a41f216b3debab3320b136b0dc81ac94a01ef15682af"
+    }
+  },
+  "limitations": [
+    "Partial 5-year window only; original receipt byte parity not established.",
+    "Original historical MC exceeds 60% and frequency low. No promotion or LIVE changes.",
+    "Exact source/runtime preserved as independent research donor, not yet shared-wallet .algo."
+  ]
+}
