@@ -53,7 +53,7 @@ p.write_text(s)
 edit("native_replay/Replay.cs","var engine=new Simulation(scenario,","Cp220NativeIntents.Reset(profile,way);\n var engine=new Simulation(scenario,")
 edit("native_replay/Replay.cs","void Observe(){host.Mark();","void Observe(){host.Mark();Cp220NativeIntents.Mark(host);")
 edit("native_replay/Replay.cs","void RecordV5(Trade t){trades.Add(t);","void RecordV5(Trade t){Cp220NativeIntents.Settled(t);trades.Add(t);")
-edit("native_replay/Replay.cs","    foreach(var l in legs){bool has=l.IsXau?hx:he;",'''    string nativeAward="NATIVE";
+edit("native_replay/Replay.cs","foreach(var l in legs){bool has=l.IsXau?hx:he;",'''    string nativeAward="NATIVE";
     if(Cp220NativeIntents.Enabled&&host.Positions.Count==0&&legs.All(k=>!k.Active&&k.Basket==null&&k.Acks.Count==0)&&!addon.Active&&host.Btc?.ResearchBatchQueued!=true&&host.Btc?.ResearchExitPending!=true&&host.Btc?.ResearchFaulted!=true&&host.PortfolioReady&&host.NoForeignExposure()){
      var so=seed.Preview(at);
      X.Basket? xo=null;
