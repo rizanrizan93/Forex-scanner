@@ -1,6 +1,6 @@
-# RIZAN — Resume here first (CP213C rejected pilot)
+# RIZAN — Resume here first (CP214A verified six arms)
 
-Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP213C_TERMINAL.json, CP213B_TERMINAL.json, CP213A_DONOR_FIRST_CORRECTION.json, CP212I_TERMINAL.json, CP212H_TERMINAL.json, CP212G_TERMINAL.json and CP212F_RESUME_LOCK.json, then inspect the current branch HEAD and any newer terminal checkpoint. Never restart the research from an old conversation summary.
+Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP214A_TERMINAL.json, CP213C_TERMINAL.json, CP213B_TERMINAL.json, CP213A_DONOR_FIRST_CORRECTION.json, CP212I_TERMINAL.json, CP212H_TERMINAL.json, CP212G_TERMINAL.json and CP212F_RESUME_LOCK.json, then inspect the current branch HEAD and any newer terminal checkpoint. Never restart the research from an old conversation summary.
 
 - Protected native baseline: CP212E terminal commit 51a58cbe5c3f2e54eb9fac46f4444b41bc052e8c. Build 56b3335e6a8bf2bdc6d3c970d3263e99a9b4aaa1; workflow 49404324826; artifact 16813898659.
 - Existing six paired-cost fallback receipts are byte-identical by cost, exit 0. Reuse them. Do not rerun solely because a chat changed.
@@ -8,6 +8,12 @@ Authoritative branch: `research/cp212-multi-expert-20261214`. Read this file, CP
 - Extract the bundle and run `python preflight.py`. A PASS means the existing runtime, inputs and receipts can be reused, not that a new replay was performed.
 - Rebuild only if a required binary is missing/expired or source changes; use the pinned source and original build recipe with REPLAY flag, not an approximation. Do not reconstruct all donor engines as a default.
 - If a full-period dataset or original reference is missing, report the exact missing item and hash; recover only that item. The private bundle includes 2012 data, not the whole 2012–2026 feed.
+
+## CP214A — symmetric ownership diagnostic (2026-12-15)
+- Latest CP214A_TERMINAL.json, commit 71414fd4b99df660ea0e7db7778fd83846f58876. Six actual native annual outcomes 2019, price hashes equal CP173A, 2018 warmup, costs 1 and 2; no extra cash, errors, forced closes or open positions. Direct control CP213B (seed=null mask5) $2349.8803/$1775.7772; CP214A mask7 $640.0660/$305.0255; mask5 $732.8565/$378.6561. All six floating DD<60%, margin<50%; diagnostic MC worst P95 64.78/66.93, 68.29/70.24, 64.87/70.76 respectively, all fail. Mixed arms meet frequency, direct control does not.
+- CP214A patch cp214/apply_cp214a.py, config cp214/CP214A_CONFIG.json. Build run 49436842313, artifact 16830424528, runtime SHA256 a400b8229636cfb817ad4fbbe27180ac99e7f32ad70b61d7a8ba33723f64c351, archive SHA256 8e1eaf674e48799d842abef9c3785aa90ede12d78b45b9630fe20fcd661eebdd, 187 files verified, CP214 selftest 8 PASS. Symmetric matured paired proxy vote; unknown allows native opportunity, only confident both-cost negative vetoes own signal; BTC checked before seed on idle portfolio. Fixed order and post-graduation veto remain, not complete donor competition.
+- Private RIZAN_CP214A_NATIVE_EVIDENCE.zip 2980171 bytes, SHA256 a637b856fe0649076c2c66c45e83e69a12dcfb7bcbe0b58aab1d4801069f5a8d, 56 entries, includes receipts, logs, exact profiles, scripts, diagnostic MC. Keep CP212I/CP213C verified inputs. Direct control changes mask and admission as well as seed; not exact isolated ablation or M5 parity. All mixed seed PnL negative; growth PnL positive, no positive growth proxy votes.
+- No promotion. Next implement independent native donor state/paired settlement provenance and genuine pre-order arbitration rather than seed veto only; preserve CP136A original geometry and M5 direct growth control; recover CP187 reference and CP200/STATIC08 exact contracts. Use additional market regimes and starts (not just reused 2019), controller-in-loop MC, rolling and continuous tests. No LIVE change.
 
 ## CP213C — paired pilot rejection (2026-12-15)
 - Latest CP213C_TERMINAL.json commit 1ac7f3c54feafb478064c7b3c4e14d4d33a34c1f. Two completed CP213B M5_XAU 2019 native pilots with original CP173A price hashes (2018 warmup XAU/EUR, BTC2019). Both exit zero: $76.884052/$73.324649, DD 46.61/46.03%, margin 37.98/30.45%, seed 98/86 of 103/91 baskets. Five growth baskets each; no XAU growth fills. Reject candidate. Not full-history parity or exact donor configuration parity.
