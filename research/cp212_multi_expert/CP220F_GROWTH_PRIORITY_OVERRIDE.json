@@ -1,0 +1,35 @@
+{
+  "mandate": "CP220F_GROWTH_PRIORITY_OVERRIDE_20261215",
+  "parent": "72953bcfc2953cadcd1e4959f2a376aac7cefe30",
+  "status": "RESEARCH_PRIORITY_CHANGE_ONLY",
+  "user_direction": "Abaikan dulu MC yang penting saldo",
+  "objective": "Maximize geometric capital growth of one deployable adaptive engine, not hindsight selection of the best donor for each calendar year.",
+  "capital": 100,
+  "leverage": 200,
+  "targets": {
+    "full_five_year_start_each": 1000000,
+    "continuous_ending": 10000000000,
+    "ending_cap": null,
+    "paired_profitable_starts": 15,
+    "average_baskets_per_month": 15
+  },
+  "research_admission": {
+    "monte_carlo": "DEFERRED_GATE: do not reject, prune or stop a growth candidate solely for MC P95>=60%. Record prior MC and new MC if available without diverting core growth research. Do not misrepresent untested or failing MC as passing.",
+    "floating_drawdown_max_exclusive_pct": 60,
+    "margin_max_inclusive_pct": 50,
+    "paired_costs": [
+      1,
+      2
+    ],
+    "no_artificial_position_cap": true,
+    "no_artificial_equity_cap": true,
+    "no_cash_additions_or_resets": true,
+    "no_future_leakage": true,
+    "no_calendar_routing": true
+  },
+  "selection": "Rank valid causal candidates primarily on ending balance and geometric growth across rolling starts, preserving stress profitability and weakest-start resilience; preserve original donor geometry and do not hardcode retrospective winners. Record normal and stress separately, full and partial separately, include continuous replay. Do not promote CP220E solely due to 2024 normal improvement because stress and 2025 balances regressed.",
+  "next": "Use CP220D actual lifecycle as the protected foundation; recover original CP187/M5/STATIC08 settings and integrate native experts/independent state, improve opportunity-cost-aware selection and compounding. Compare changed candidates against donor baselines, then rolling 2012–2026 five-year and continuous replay; keep strongest growth candidates even when MC fails.",
+  "live": "MC deferral applies only to research prioritization; not permission for LIVE deployment or risk certification. Frozen/live/main unchanged; before deployment restore MC qualification and broker/causal checks.",
+  "new_replay": false,
+  "new_algo": false
+}
