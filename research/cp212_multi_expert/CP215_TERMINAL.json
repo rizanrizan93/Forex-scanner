@@ -1,0 +1,287 @@
+{
+  "checkpoint": "CP215_CP214A_MASK5_ROLLING",
+  "parent": "a3f437e7f0003e498992d2dfbd9090c1d725d6bc",
+  "status": "30_SELECTED_TERMINAL_RECEIPTS_31_WITH_ALTERNATE_REJECT_PROMOTION",
+  "runtime": {
+    "artifact": 16830424528,
+    "dll_sha256": "a400b8229636cfb817ad4fbbe27180ac99e7f32ad70b61d7a8ba33723f64c351"
+  },
+  "base_profile_sha256": "1a71ef63a38f01fae122b0d71262274280397c2e6f2dba0773816f8a9b5e6dd8",
+  "initial": 100,
+  "leverage": 200,
+  "costs": [
+    1,
+    2
+  ],
+  "cutoff": "2026-10-09T20:59:00Z",
+  "scope": {
+    "2012": "independent full-history physical end prefix; both exit zero",
+    "2013-2014": "full history shared prefix ending 2018",
+    "2015-2017": "normal full-history shared prefix 2026, stress full-history shared prefix 2022; not matched physical prefixes",
+    "2018-2021": "warmup 2017, shared prefix 2025; 2021 normal isolated retry same feed",
+    "2022-2026": "warmup 2021 shared cutoff 2026-10-09; partial five-year periods"
+  },
+  "columns": [
+    "start",
+    "balance_normal",
+    "balance_stress",
+    "dd_normal",
+    "dd_stress",
+    "mc_normal",
+    "mc_stress",
+    "margin_normal",
+    "margin_stress",
+    "baskets_normal",
+    "baskets_stress"
+  ],
+  "rows": [
+    [
+      2012,
+      28680.62286840501,
+      1236.7736578964586,
+      61.23450846995112,
+      68.48492534712479,
+      74.22758864806612,
+      81.19547248840757,
+      50.14621595014806,
+      50.12611389139848,
+      1238,
+      984
+    ],
+    [
+      2013,
+      1757.9968421042363,
+      737.1194210537712,
+      69.85607009248005,
+      74.96765404951117,
+      73.99173974504927,
+      79.13734080260272,
+      49.75802535216673,
+      49.87400911621858,
+      912,
+      759
+    ],
+    [
+      2014,
+      402.60368421030824,
+      122.39350000005308,
+      69.50627912840676,
+      56.831513949667745,
+      73.6245069660809,
+      69.4211963187716,
+      48.483878899149936,
+      44.77233772022955,
+      690,
+      204
+    ],
+    [
+      2015,
+      840.2991679635674,
+      258.2829277868103,
+      54.52155966441909,
+      57.70491372152351,
+      78.44413748859243,
+      77.79825232915955,
+      45.39637416388904,
+      44.59705438422251,
+      1065,
+      671
+    ],
+    [
+      2016,
+      7366.6183481158605,
+      840.1601068048063,
+      58.18858355807286,
+      53.44235169939838,
+      79.78897844839717,
+      82.46103766383376,
+      45.381159668815464,
+      44.717530600507644,
+      569,
+      545
+    ],
+    [
+      2017,
+      13017.780790193476,
+      2715.4125841620275,
+      57.78546602018769,
+      48.77519367647897,
+      85.98531172909354,
+      83.45962755758745,
+      44.86053214938231,
+      46.11798798818106,
+      585,
+      688
+    ],
+    [
+      2018,
+      122726.58780972114,
+      6613.202818949415,
+      58.0102226701601,
+      51.059269322302306,
+      87.28301832937754,
+      91.80288347815514,
+      45.28848418860608,
+      45.37096678580222,
+      760,
+      962
+    ],
+    [
+      2019,
+      884513.1245111442,
+      11177.399544804432,
+      62.14034139062349,
+      68.42089431457141,
+      84.81807533088221,
+      91.16798963356278,
+      45.143371192993705,
+      44.81972992457861,
+      729,
+      976
+    ],
+    [
+      2020,
+      118912.73419416777,
+      16577.041840156777,
+      65.81044504348608,
+      66.19677241443961,
+      84.7129690944396,
+      84.52115977927396,
+      45.71202905943777,
+      44.77714329352093,
+      847,
+      679
+    ],
+    [
+      2021,
+      1569.5431940132576,
+      217.0276373242393,
+      60.31679970961491,
+      57.88806331142858,
+      91.24568119191325,
+      86.17701961773022,
+      44.26567149268114,
+      43.36761198215217,
+      626,
+      397
+    ],
+    [
+      2022,
+      197.55844898174536,
+      176.303301858914,
+      57.52932417208203,
+      60.353311599392065,
+      80.58340080141797,
+      81.95901227714155,
+      43.95334756068035,
+      43.653487227048444,
+      430,
+      359
+    ],
+    [
+      2023,
+      3649.760226056371,
+      277.6059465940562,
+      60.139050907500625,
+      58.12796691797535,
+      89.9763245800604,
+      73.96889355547756,
+      43.28262264720593,
+      43.08396991104693,
+      522,
+      406
+    ],
+    [
+      2024,
+      60.68424890328037,
+      52.54791399047313,
+      49.09398201183477,
+      49.26474623420904,
+      85.12014621035593,
+      79.86893874694148,
+      42.62860127561291,
+      38.2729454114021,
+      158,
+      112
+    ],
+    [
+      2025,
+      62.31406819615813,
+      63.647160164411595,
+      50.455543254887736,
+      49.47931512573425,
+      74.84147922974273,
+      74.65441301835291,
+      25.417423466765424,
+      25.692856194829723,
+      57,
+      52
+    ],
+    [
+      2026,
+      63.961684548063786,
+      71.90381634436758,
+      49.312516189301355,
+      43.317027127548165,
+      65.74573655978554,
+      63.28828278184947,
+      14.755092442784864,
+      25.10081940888262,
+      15,
+      18
+    ]
+  ],
+  "checks": {
+    "selected_receipts": 30,
+    "alternate": 1,
+    "profit_pairs": 12,
+    "full5_million_pairs": 0,
+    "dd_pairs_pass": 7,
+    "margin_pairs_pass": 14,
+    "mc_pairs_pass": 0,
+    "frequency_pairs_pass": 1,
+    "seed_growth_pairs": 2,
+    "max_ledger_residual": 3.259629011154175e-9,
+    "max_dd": 74.96765404951117,
+    "max_margin": 50.14621595014806,
+    "max_mc": 91.80288347815514,
+    "all_contributions_100": true,
+    "all_zero_errors_open_positions_forced_closes": true,
+    "process_exit_zero_selected": 24,
+    "nonzero_batch_parent": [
+      {
+        "years": [
+          2015,
+          2016,
+          2017
+        ],
+        "cost": 1,
+        "exit": -9,
+        "reason": "OOM during later profile 2018"
+      },
+      {
+        "years": [
+          2018,
+          2019,
+          2020
+        ],
+        "cost": 1,
+        "exit": 124,
+        "reason": "timeout during later profile 2021"
+      }
+    ],
+    "alternate_2018_stress": "full vs shortened exact Ledger, OrderLedger, CashLedger, Annual, Monthly; EquityCurve differs; same financial headline, not full parity"
+  },
+  "mc": "sampled-equity circular block bootstrap, 4000 paths per width 12/24/48/96, worst P95, not controller-in-loop",
+  "evidence": {
+    "archive": "RIZAN_CP215_ROLLING_EVIDENCE.zip",
+    "size": 35921091,
+    "sha256": "1991d610d5c691d17b395e68d262bc756c1f458dc06ad5b74601b2e23ff52870",
+    "entries": 210,
+    "results_json_sha256": "350cbd012c96c248f1580184a2989055dbd1c6dc0f9c7dc3f8bec0bb19779dd0",
+    "results_csv_sha256": "6a0986d27e647993eb9f44a37f6b83165244516921578a5ef7df4c24fe5627a9",
+    "storage": "private session artifact, includes 31 receipts and logs, input hash locks, runner, MC script, not raw prices"
+  },
+  "decision": "Reject Mask5 as universal replacement. Preserve original donor contracts; CP136A early compounding regression; mid growth improved but tail risk severe; 2024–26 paired losses. Do not optimize by calendar year. Next independent donor intents and native paired settlement, regime risk; exact donor parity still required. No new continuous replay or final .algo.",
+  "live_changes": false
+}
