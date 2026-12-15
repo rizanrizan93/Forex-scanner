@@ -1,0 +1,180 @@
+{
+  "parent": "3419a49a40d993e68b90ca21f66e4ff87be6726c",
+  "scope": "Actual historical native donor parity, start 2023, cutoff 2026-10-09T20:59:00Z",
+  "runtime": {
+    "f4c_actions_run": 49589278602,
+    "f4c_artifact": 16903721619,
+    "f4c_dll_sha256": "8a024a742fc1e614168f90c56b218eebb26510d20607337702de71e2f780e666",
+    "f3_actions_run": 49473767714,
+    "f3_artifact": 16847329671,
+    "f3_dll_sha256": "ad732a4fec6b20406f92df41deb5686bca73281456bf67b33a5c453b90639a3e"
+  },
+  "input_plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+  "locked_files_sha256": {
+    "xau.csv": "71f1b926e217c7b4c88bee6dfe942ea9019aff83696b03c2aea225e656b0df2c",
+    "eur.csv": "85562b87aac7eeca4b26e651db97abd6e1bc76f819527845019ac35b6941a6e2",
+    "btc.csv": "e03431adc12dd66374cb75ce6ced0589e6bd546d4d13a3d635336f80cf6e472c",
+    "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+    "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+    "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+    "f4c_macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "profiles/original_cp136a.json": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+    "profiles/F4C_2023_I.json": "5387b581f3932f03a731b449fe47f0e7c5a58a8323d55da71b56520c36bc6536",
+    "profiles/F4C_2023_X.json": "ece9287e0947c155ab05c82d82b15715506c4fd8a7a982bcbf62f924de1b16a5",
+    "profiles/F4C_2023_M.json": "b624fd99f0bb618146d659e19de90da8d5eff3e5513199833be1764e865b4822",
+    "profiles/F4C_2024_I.json": "265bf556c9d13a236f6dbfa53a756fe03f4dd85bbe4fbea660f3cbee6d2b094d",
+    "profiles/F4C_2024_X.json": "c5de135431097b7ac1481722cf34a9a369a058c808fe1167432ec6a685b3fe3e",
+    "profiles/F4C_2024_M.json": "db7dbedd2f63caae14efaa82e269f9d3cef38796fc72b63f24ce2d964a7ff3f8"
+  },
+  "exact_f3_original_shadow_book": {
+    "sha256": "33be9c3269744468e12d6e73ae285f5b5a740246c97144c368e2ae14732e0787",
+    "common_days": 1269
+  },
+  "baseline_donor_wallet_usd": 100,
+  "leverage": 200,
+  "expected_endpoints_exact": 6,
+  "donor_arms": [
+    {
+      "mode": "I",
+      "cost": 1,
+      "balance_usd": 62.81099999999223,
+      "dd_pct": 38.33928071820807,
+      "margin_pct": 17.937499290120165,
+      "baskets": 30,
+      "receipts_sha256": "da4cf778401b5253652d1482d205f5f712b8b543efc94651552c9d7dbaf568b2",
+      "profile_sha256": "5387b581f3932f03a731b449fe47f0e7c5a58a8323d55da71b56520c36bc6536",
+      "first_order": {
+        "EntryTime": "2023-01-04T07:20:02Z",
+        "ClosingTime": "2023-01-04T07:25:12Z",
+        "SymbolName": "EURUSD",
+        "Side": "Sell",
+        "VolumeInUnits": 2000,
+        "NetProfit": -1.588000000000469
+      },
+      "seed_minimum_lot_rejections": 1854,
+      "first_balance_equity_1000": null
+    },
+    {
+      "mode": "I",
+      "cost": 2,
+      "balance_usd": 62.693000000004254,
+      "dd_pct": 38.3537532694803,
+      "margin_pct": 17.971690061507427,
+      "baskets": 29,
+      "receipts_sha256": "4bda19dc24f955a6ed65c8e291966191982e205a66db22f2d636a1780fce5e52",
+      "profile_sha256": "5387b581f3932f03a731b449fe47f0e7c5a58a8323d55da71b56520c36bc6536",
+      "first_order": {
+        "EntryTime": "2023-01-04T07:20:02Z",
+        "ClosingTime": "2023-01-04T07:25:11Z",
+        "SymbolName": "EURUSD",
+        "Side": "Sell",
+        "VolumeInUnits": 2000,
+        "NetProfit": -1.7110000000000003
+      },
+      "seed_minimum_lot_rejections": 1855,
+      "first_balance_equity_1000": null
+    },
+    {
+      "mode": "X",
+      "cost": 1,
+      "balance_usd": 103403.97083683622,
+      "dd_pct": 56.864089369587376,
+      "margin_pct": 44.869426596520455,
+      "baskets": 313,
+      "receipts_sha256": "8c1aecc97147196a6e31306a4e8a95d5fae291cfa7bc227da23efa93fbeb1eeb",
+      "profile_sha256": "ece9287e0947c155ab05c82d82b15715506c4fd8a7a982bcbf62f924de1b16a5",
+      "first_order": {
+        "EntryTime": "2023-01-13T15:45:04Z",
+        "ClosingTime": "2023-01-13T19:59:00Z",
+        "SymbolName": "XAUUSD",
+        "Side": "Buy",
+        "VolumeInUnits": 1,
+        "NetProfit": 5.657400000000225
+      },
+      "seed_minimum_lot_rejections": 0,
+      "first_balance_equity_1000": "2024-07-15T15:07:08Z"
+    },
+    {
+      "mode": "X",
+      "cost": 2,
+      "balance_usd": 61266.99603157498,
+      "dd_pct": 56.9963854705353,
+      "margin_pct": 44.924876700983624,
+      "baskets": 311,
+      "receipts_sha256": "251fad316340fd20165bcd942e2552ed78975822e31f0e4bdfe2751050e24620",
+      "profile_sha256": "ece9287e0947c155ab05c82d82b15715506c4fd8a7a982bcbf62f924de1b16a5",
+      "first_order": {
+        "EntryTime": "2023-01-13T15:45:04Z",
+        "ClosingTime": "2023-01-13T19:59:00Z",
+        "SymbolName": "XAUUSD",
+        "Side": "Buy",
+        "VolumeInUnits": 1,
+        "NetProfit": 5.497400000000317
+      },
+      "seed_minimum_lot_rejections": 0,
+      "first_balance_equity_1000": "2024-07-15T15:07:08Z"
+    },
+    {
+      "mode": "M",
+      "cost": 1,
+      "balance_usd": 4649827.329088913,
+      "dd_pct": 62.346214880391614,
+      "margin_pct": 45.32128432284469,
+      "baskets": 463,
+      "receipts_sha256": "54b155ea910a7a6cf471e386a49c822cf11fec22181b7db7a03183de71da49ef",
+      "profile_sha256": "b624fd99f0bb618146d659e19de90da8d5eff3e5513199833be1764e865b4822",
+      "first_order": {
+        "EntryTime": "2023-01-09T00:00:02Z",
+        "ClosingTime": "2023-01-12T00:00:00Z",
+        "SymbolName": "BTCUSD",
+        "Side": "Buy",
+        "VolumeInUnits": 0.09,
+        "NetProfit": 70.09162173675018
+      },
+      "seed_minimum_lot_rejections": 0,
+      "first_balance_equity_1000": "2024-03-01T04:00:00Z"
+    },
+    {
+      "mode": "M",
+      "cost": 2,
+      "balance_usd": 8672.425434174134,
+      "dd_pct": 60.20335613262638,
+      "margin_pct": 43.91977900551089,
+      "baskets": 324,
+      "receipts_sha256": "31b0ebd6cab3d5e18adeb942fdaca3479b206f4af2fa1384092abb3d02feeaf7",
+      "profile_sha256": "b624fd99f0bb618146d659e19de90da8d5eff3e5513199833be1764e865b4822",
+      "first_order": {
+        "EntryTime": "2023-01-09T00:00:02Z",
+        "ClosingTime": "2023-01-12T00:00:00Z",
+        "SymbolName": "BTCUSD",
+        "Side": "Buy",
+        "VolumeInUnits": 0.09,
+        "NetProfit": 66.79383088950019
+      },
+      "seed_minimum_lot_rejections": 0,
+      "first_balance_equity_1000": "2025-05-09T21:30:00Z"
+    }
+  ],
+  "private_reproduction_archive": {
+    "filename": "RIZAN_CP220F4C_EXACT_PILOT_INPUTS_20261216.zip",
+    "size_bytes": 120637196,
+    "sha256": "c676665821a1629e6ee15e8f3ec06e4199a89f443bab1276d2d12884941e3645"
+  },
+  "startup_diagnostic": {
+    "f3_archived_first_switch_utc_date": "2023-01-18",
+    "observation": "M and X had actual standalone entries before the archived first F3 switch; this identifies an early opportunity gap, without claiming the isolated donors could be selected causally at that time or replicating their standalone wallet in the F3 engine.",
+    "risk_screen": "M breached 60% floating DD at both costs. X is the eligible paired-cost anchor on the measured historical DD and margin gates only; no Monte Carlo qualification."
+  },
+  "private_zip_parts": [
+    {
+      "filename": "RIZAN_CP220F4C_PILOT_FX_20261216.zip",
+      "bytes": 63572625,
+      "sha256": "73d1c65a0f1fa58982c4d4e91b9e2f5f17b7daff067de435b4602fda34692430"
+    },
+    {
+      "filename": "RIZAN_CP220F4C_PILOT_BTC_EVIDENCE_20261216.zip",
+      "bytes": 57064593,
+      "sha256": "a8eea963986d3b37ac165eeccf0a02b775640e45b1d72411a7039144d22bfa37"
+    }
+  ]
+}
