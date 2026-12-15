@@ -1,0 +1,174 @@
+{
+  "checkpoint": "CP220E_CAUSAL_STANDALONE_SHADOW",
+  "parent": "5f09f82775d461d9bd2b45dd2174954c429c5e2e",
+  "status": "SIX_NATIVE_RECEIPTS_REJECT_SELECTOR_PROMOTION",
+  "implementation": {
+    "source": "cp220/Cp220ShadowBook.cs",
+    "commit": "943e2f4c4cc378ddcd9951d38764af3fd09ca69e",
+    "patch": "cp220/apply_cp220e.py",
+    "patch_commit": "3859daba50f7d371492d7532da4a6ffd09a475d6",
+    "config_commit": "9a3b6b858ee75e90f0cc201a8dc06c18b14b668e",
+    "policy": "replay-only negative paired-cost veto on exact seed contract geometry and wallet band, positive XAU tie preference, only strictly earlier settlement, not independent per-intent evidence; preserve CP220D native reservation and geometry"
+  },
+  "build": {
+    "commit": "f0040634e12b6a962930a8ce9abfc868ba55c6fd",
+    "run": 49467074250,
+    "job": 152278027585,
+    "artifact": 16843904477,
+    "archive_sha256": "92c18806a123f46838260e5760964f86d88e5bbfa4eed2169b4ae99253a728b3",
+    "dll_sha256": "fb279cbf9d37d4fbe7510ed3d3c87d46c39f3748c16e904db109e02e404d62b2",
+    "manifest_verified": 187,
+    "fixtures_inherited": 39,
+    "fixtures_new": 14
+  },
+  "book": {
+    "rows": 170,
+    "sha256": "d6f9ffebd3628797e99cb74c0d816f7e6ef5a06909910330e2c628da000ae911",
+    "latest_known": "2024-12-27T19:59:00Z",
+    "independent_authorizations": 0
+  },
+  "periods": {
+    "2024": "same CP220D physical prefix, diagnostic within evidence period, strict maturity",
+    "2025": "fresh annual wallet100, 2021 warmup, frozen 2024 book, matched control and shadow input/profile/runtime, temporal holdout not prospective broker test"
+  },
+  "input_2025": {
+    "xau": "be2e947d406bc791d526455a5465b1d45c1222300f56b68ad53bfa82c869f271",
+    "eur": "889308ab66e0141833bb14d317009c8691c1f8127cd89e08bd89686f663827d6",
+    "btc": "4155b8f37335b684aaa9151318e22eb3463c2df1154aa071f9ce6f18bbda55d8",
+    "daily": "3692cea79e2c29ffd464464795a8bcc29972e74a201136953a10e5a4231c8d37"
+  },
+  "columns": [
+    "year",
+    "mode",
+    "cost",
+    "ending",
+    "dd",
+    "margin",
+    "diagnostic_mc",
+    "baskets",
+    "orders",
+    "seed_veto",
+    "seed_pnl",
+    "growth_pnl",
+    "receipt_sha256"
+  ],
+  "rows": [
+    [
+      "2024",
+      "shadow",
+      1,
+      399.37199999976633,
+      44.17474381561395,
+      28.234125821640554,
+      65.75125540835103,
+      268,
+      312,
+      16,
+      -70.54000000016116,
+      369.91199999992403,
+      "dee1f937a819460032946a78e4e34cc4eefcfc7e6736b00fcce6eeaa1daf3fc7"
+    ],
+    [
+      "2024",
+      "shadow",
+      2,
+      208.4010000000591,
+      43.327026054220305,
+      26.016344090150263,
+      72.26037196035224,
+      248,
+      286,
+      24,
+      -166.14809999994858,
+      274.5491000000089,
+      "9ce9c6fc70a2dc72b25be82da9bd0c5ad0998bf3f6d257e3332deb882f4d48de"
+    ],
+    [
+      "2025",
+      "control",
+      1,
+      126.75774999994032,
+      51.278304181234255,
+      23.165356116404777,
+      69.73517657738448,
+      124,
+      124,
+      0,
+      -67.77550000004389,
+      94.53324999998456,
+      "f2895ab348865fbea2b71204b55730b489b040af57f2a432983af637eae47d59"
+    ],
+    [
+      "2025",
+      "control",
+      2,
+      121.9333500000242,
+      48.94575012157446,
+      22.77643033269956,
+      69.94117667430478,
+      105,
+      105,
+      0,
+      -73.9854999999759,
+      95.91885000000048,
+      "4f923afd1579fc83e76227b25e1f08cceb78a26042b3bde6aaf4ce0175d6f30c"
+    ],
+    [
+      "2025",
+      "shadow",
+      1,
+      115.01749999994763,
+      49.916493015844644,
+      25.608546463046913,
+      76.67705989444603,
+      106,
+      107,
+      27,
+      -56.36650000003675,
+      71.38399999998462,
+      "511774429d330269667b0aa026dff0a315ef30dae06d4070f095bfef46dbe1c4"
+    ],
+    [
+      "2025",
+      "shadow",
+      2,
+      113.5274000000212,
+      49.73782537732745,
+      21.423711712187124,
+      76.56179371831149,
+      103,
+      104,
+      34,
+      -37.441999999980695,
+      50.96940000000226,
+      "388e7f3d48afb97f67a01de06f19f030e382d2246057f1d3f6803ce090711f97"
+    ]
+  ],
+  "integrity": {
+    "new_receipts": 6,
+    "all_exit_zero": true,
+    "all_matching_inputs": true,
+    "all_contributions_100": true,
+    "all_zero_errors_open_forced_pending": true,
+    "reconciled_orders": 1038,
+    "max_ledger_residual": 3.865352482534945e-12
+  },
+  "decision": "Reject CP220E as promoted selector: 2024 normal improves vs CP220D 210.1179, stress regresses vs 250.44355. 2025 temporal holdout loses ending balance both costs vs matched control, despite less negative seed PnL. Growth opportunity cost offsets seed savings. All MC fail. Keep CP220D execution foundation and retain CP220E diagnostic opt-in only.",
+  "evidence": {
+    "file": "RIZAN_CP220E_SHADOW_EVIDENCE.zip",
+    "bytes": 421493,
+    "entries": 75,
+    "sha256": "2e2e2e9f9e366b27b745a3d7ddc011636f29388c2142c190d45a53eb7ea912fd",
+    "manifest_sha256": "9730f2b8c4492579bf20e8c4fd8f7dcde97eb7c352fa9b0d1859da11740d00f6",
+    "results_sha256": "1ca277073341eaddfca04ddae41a5048d9580b6364bac1c4777caf1a819f1729",
+    "runner_sha256": "41ba266f2ab6429748e61269327dfcbf8fb29509722b0fa9c76c9f67fb81f5f8"
+  },
+  "limitations": [
+    "Standalone portfolio path-dependent book; no exhaustive independent shadow lifecycle, no live broker or future leakage certification beyond score fixtures and known<decision",
+    "2024 diagnostic not out-of-sample; 2025 frozen-book temporal holdout only",
+    "MC sampled equity, not controller-in-loop; no new rolling or .algo"
+  ],
+  "next": "CP220F prioritize counterfactual native opportunity-cost evidence across seed and growth including missed intents, independent state, dynamic allocation; recover M5/CP187/STATIC08. Do not tune veto against 2025 or repeat completed controls just to resume. Preserve CP220D and donor freezes; no LIVE change.",
+  "live_changes": false,
+  "algo_built": false
+}
