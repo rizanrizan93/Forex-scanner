@@ -1,0 +1,46 @@
+name: CP216A native provenance trace
+on:
+  push:
+    branches: ['research/cp212-multi-expert-20261214']
+    paths: ['.github/workflows/rizan-cp216a-trace.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 112bd9defee3f046b46a83ebe80eff6ec42c2d69
+          path: pinned
+          persist-credentials: false
+          sparse-checkout: research/cp214a_frozen_snapshot/exact_source
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Compile opt-in native trace
+        shell: bash
+        run: |
+          set -euo pipefail
+          s="$RUNNER_TEMP/source"
+          cp -a pinned/research/cp214a_frozen_snapshot/exact_source "$s"
+          (cd "$s" && sha256sum -c SHA256SUMS)
+          python research/cp212_multi_expert/cp216/apply_cp216a_trace.py "$s"
+          out="$RUNNER_TEMP/cp216a"
+          mkdir -p "$out"
+          dotnet publish "$s/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$out/runtime" | tee "$out/build.log"
+          for test in v3 adaptive-growth cp187 cp198 early-risk cp214; do
+            "$out/runtime/NovemberReplay" --"$test"-selftest | tee "$out/$test.log"
+          done
+          (cd "$out/runtime" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cp216a-provenance-runtime
+          path: ${{ runner.temp }}/cp216a
+          if-no-files-found: error
+          retention-days: 30
