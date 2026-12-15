@@ -1,0 +1,72 @@
+{
+  "checkpoint": "CP217A_NATIVE_EXPERT_EVIDENCE",
+  "parent": "dc0d0afe30c5dfebf5feb200a4f2c4a8bf0fb9ab",
+  "status": "DIAGNOSTIC_PAIRED_NATIVE_EVIDENCE_AND_ARBITRATION_PROTOTYPE_NO_PROMOTION",
+  "frozen_cp214a": "112bd9defee3f046b46a83ebe80eff6ec42c2d69",
+  "runtime": "4259d42350f64d18dfc15d3828fc9b93427466a082dd358f19dbf066341a3abd",
+  "period": "2019, 2018 warmup",
+  "direct_retry": {
+    "status": "outer timeout, no new terminal financial receipts",
+    "settled_prefix_orders": [
+      46,
+      46
+    ],
+    "order_sequence_exact_against_prior_full_receipts": true,
+    "prior_receipt_sha256": [
+      "7233910699fbd5e5fa06487a17d7c6054d31af07d79e6c3ba1654d1d81347730",
+      "6bd53a74ca5333ab6255ffcfccf25786f864f2e0d1a516f14268313e59332159"
+    ],
+    "trace_sha256": [
+      "a987392f8108e75649d2cbd549c3aac65a1771037133ed39535477657ce41fc0",
+      "53730024446154d40d76bc0ba4347666e5d54fbd11d90d11542a3503550c4fcc"
+    ],
+    "excluded_no_wallet_baskets": [
+      12,
+      12
+    ]
+  },
+  "pairs": {
+    "total": 314,
+    "mixed_mask5": 212,
+    "direct_growth_control": 102,
+    "groups": 37,
+    "wallet100_band": [
+      50,
+      200
+    ],
+    "wallet100_mixed": 47,
+    "wallet100_direct": 6,
+    "max_exact_group_wallet100": 13,
+    "positive_wallet100_groups": 0,
+    "prefix_checks": 314,
+    "source_scope": "executed mixed and direct portfolio paths; not independent donor-level counterfactuals; direct 22 paired verified-fill and 80 paired prior native basket reference"
+  },
+  "prototype": {
+    "commit": "46756619e918b5f9d7de8b16bd99be111ae7408b",
+    "file": "cp217/expert_book.py",
+    "sha256": "51e3ef2d6946a56343ce91ea9e23bab36e6398eb47973813144001ddb24fdaf8",
+    "checks": 19,
+    "all_pass": true,
+    "policy": "strict expert/contract/symbol/side/wallet scope, settlement known before decision, independent provenance required for qualified challenger, existing incumbent remains eligible under unknown/uncertain unless infeasible; margin<=50% and stressed budget<60% supplied intent checks; prototype has no order authority, no native risk reservation implementation"
+  },
+  "evidence": {
+    "file": "RIZAN_CP217A_EVIDENCE.zip",
+    "bytes": 2063959,
+    "entries": 28,
+    "sha256": "5c9eaf936c3c44abb1c9205d627a54da7fce26fd3bd85f13a29119b885863651",
+    "manifest_sha256": "151a036a216c35e99c0475e0a6e2cf0967ef4327ae7cba3b8561a4abda6c0c7e",
+    "paired_json_sha256": "9e7e2512b2aa1907ba2cc0d7b06c502717701af29c673feed0a869561ce0cf69",
+    "audit_sha256": "7f1a17d885528b37de9378a10c5defaa521e50aea1bd296881a7346ab1297303",
+    "extractor_sha256": "88100b6ccdc2068dfc18d5c08658bcfd8c1a96b1d3f845233a7cdb3eaf058be3",
+    "tests_sha256": "93f3d0058d85ddfe30b785e777712d56c2a1944eeef31000f949fede696eda3e",
+    "test_report_sha256": "2cb01c9014e43f3c54197b1596b70e6853c03dda1303de5d4caea544b0253629",
+    "storage": "private downloadable archive, includes reproducible extractor, tests, original receipts, trace prefixes and logs; not committed binary"
+  },
+  "limitations": [
+    "No new completed financial replay, no new native runtime or .algo.",
+    "No exact donor configuration parity or independent native shadows; all 37 real evidence groups deliberately unauthorized as independent alpha.",
+    "Eight-observation gate and wallet band are inherited diagnostic choices, not empirically optimal. Margin/loss budget supplied to prototype, not computed by broker.",
+    "Do not label this optimal or promote. No LIVE changes."
+  ],
+  "next": "Recover exact standalone donor contracts and generate comparable independent native shadows before real pre-order arbitration, evaluate wallet/regime evidence coverage without retrospective year routing. Do not rerun completed prior rolling matrices; preserve CP214A."
+}
