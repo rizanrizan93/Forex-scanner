@@ -1,0 +1,199 @@
+{
+  "checkpoint": "CP220F_NATIVE_GROWTH_RECOVERY_AND_F3",
+  "parent": "da46d4934efd692ef8a8ea87e3eec779507768e1",
+  "status": "30_TERMINAL_RECEIPTS_THREE_ADAPTIVE_STARTS_F3_GROWTH_CHALLENGER_NOT_RELEASE",
+  "mandate": "CP220F_GROWTH_PRIORITY_OVERRIDE.json",
+  "m5": {
+    "freeze": "3e4e9f87dd66f2f23a588e10a6120c7777cf5839",
+    "profile_sha256": "7cb640055d521e0a4e692beae5b178d90c8744d4eee326e7eeb0073e7f8e3dc7",
+    "runtime_archive_sha256": "b127d1289ef8496eec6a1cb7bd84deb7137614fa624c9d050c59aedb1ba04664",
+    "financial_parity_both": true,
+    "original_binary_or_receipt_byte_parity": false
+  },
+  "builds": {
+    "F": {
+      "commit": "a6e591b98da81cf5cd9b1c5ac63e9c126f34037d",
+      "artifact": 16846568770,
+      "dll": "99a8af96c84a1cfcf055f180d242ba871f4ce009d7ed704d348fe083cb798707"
+    },
+    "F2": {
+      "commit": "41c85b0a080b89b2235b189a5a8b810837641468",
+      "artifact": 16848620357,
+      "dll": "2223c78e282f1efb397da6d13c4045752e270e3b307cf7cd5a9a9c5940e1df71",
+      "financial_runs": 0
+    },
+    "F3": {
+      "commit": "a7730f33f5aec3cbfc59bca2ba3dda5925eca194",
+      "run": 49473767714,
+      "artifact": 16847329671,
+      "archive_sha256": "8bfc38880ae423a98668e97562c84fef3d14566e910408ade1e28569819bece2",
+      "dll": "ad732a4fec6b20406f92df41deb5686bca73281456bf67b33a5c453b90639a3e",
+      "manifest_files": 187,
+      "selector_fixtures": 13,
+      "inherited_core_fixtures": 39
+    }
+  },
+  "columns": [
+    "start",
+    "end",
+    "mode",
+    "normal",
+    "stress",
+    "ddN",
+    "ddS",
+    "marginN",
+    "marginS",
+    "basketsN",
+    "basketsS",
+    "switchesN",
+    "switchesS"
+  ],
+  "rows": [
+    [
+      2012,
+      2016,
+      "F",
+      52664.13821049595,
+      17586.922684225574,
+      41.58112129620436,
+      45.7949078109164,
+      43.849953443908205,
+      43.83274082268563,
+      1156,
+      1152,
+      12,
+      12
+    ],
+    [
+      2012,
+      2016,
+      "F3",
+      479055.3974999354,
+      264065.8735001413,
+      36.442062968674,
+      38.41626578028637,
+      37.21041774012722,
+      33.85744393597467,
+      1213,
+      1215,
+      0,
+      0
+    ],
+    [
+      2019,
+      2023,
+      "F",
+      8626239.446197117,
+      1785793.2322765526,
+      57.788794725091876,
+      60.19159199659915,
+      45.42226015742798,
+      44.188578926834,
+      652,
+      645,
+      15,
+      15
+    ],
+    [
+      2019,
+      2023,
+      "F3",
+      12917543.646310134,
+      1755322.1827006333,
+      57.945116167162084,
+      59.80961235720075,
+      45.13355178345846,
+      44.50805110523167,
+      700,
+      692,
+      1,
+      1
+    ],
+    [
+      2024,
+      2026,
+      "F",
+      31489.559152558995,
+      13490.367299072997,
+      55.26977384798495,
+      55.37950531005169,
+      40.620813851990256,
+      40.46317239577969,
+      266,
+      262,
+      18,
+      20
+    ],
+    [
+      2024,
+      2026,
+      "F3",
+      19543.862713041,
+      15101.123438760125,
+      55.905616790964366,
+      55.37950531005169,
+      44.569890614878645,
+      44.14364536310518,
+      305,
+      308,
+      13,
+      13
+    ]
+  ],
+  "f3_policy": "All-scale comparable shadow starting capital .25–4x main in each cost; BTC prior native bar within 4 days for new M entry; other F settings unchanged. No calendar routing. F2 standalone financial effect not isolated.",
+  "parity2012": {
+    "fields": [
+      "Ledger",
+      "OrderLedger",
+      "CashLedger",
+      "EquityCurve",
+      "Annual",
+      "Monthly",
+      "SeedAudit"
+    ],
+    "checks": 14,
+    "all_equal": true
+  },
+  "integrity": {
+    "receipt_count": 30,
+    "standalone_reference_receipts": 18,
+    "adaptive_receipts": 12,
+    "adaptive_distinct_starts": 3,
+    "all_exit_zero": true,
+    "all_contributions_100": true,
+    "all_zero_errors_open_forced": true,
+    "max_residual": 4.284083843231201e-7,
+    "switches": 120,
+    "prior_switch_checks": 335,
+    "prior_mark_provenance_checks": 27024,
+    "all_paired_profile_price_hashes_match": true,
+    "mc_performed": false
+  },
+  "evidence": {
+    "archive": "RIZAN_CP220F_NATIVE_GROWTH_EVIDENCE.zip",
+    "bytes": 22911735,
+    "entries": 252,
+    "sha256": "a5f500af2144dc3ee849bb298060884d60afb800caac54cddc7a8c765b32d915",
+    "results_sha256": "43ac3b2d3e0c925e2c45744adef601184f9684692354c4bea0824e66a69acdb9",
+    "csv_sha256": "d0ac7b66af96b23306d3b5fe6df267d5efc98a4c8a0c436f27029ab1a56326c6"
+  },
+  "qualification": {
+    "F3_profit_pairs": 3,
+    "F3_dd_margin_pass_pairs": 3,
+    "full_5y_starts": 2,
+    "million_both": 1,
+    "full_rolling_complete": false,
+    "continuous_complete": false,
+    "frequency_target_not_met_all_starts": true,
+    "mc_deferred": true,
+    "live_changes": false,
+    "algo_built": false
+  },
+  "limitations": [
+    "2012 and 2019 full windows; 2024 partial through 2026-10-09; remaining 12 starts not tested on F3.",
+    "Shadow portfolio streams precomputed from separate standalone receipts, prior-mark filter audited, not exhaustive per-intent counterfactuals or independent live contexts. Main mode reuses native host state.",
+    "CP220D extra reservation lifecycle disabled in growth pilots, native host risk retained; must test actual lifecycle at scale.",
+    "F3 2024 normal regressed vs F; both costs below CP200 standalone. CP187 exact reference missing and STATIC08 not integrated. MC deferred, prior failures remain. No deployment qualification."
+  ],
+  "decision": "Protect F3 as strongest tested paired growth challenger; preserve F comparison and M5, CP136A and CP200 standalone. Do not call universal engine complete. Next identical F3 full rolling and continuous with exact donor references, then resolve allocation/scale and lifecycle; no retuning by calendar or using future outcomes."
+}
