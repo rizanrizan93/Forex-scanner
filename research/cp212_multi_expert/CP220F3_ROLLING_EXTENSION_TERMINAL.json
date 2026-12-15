@@ -1,0 +1,300 @@
+{
+  "checkpoint": "CP220F3_ROLLING_EXTENSION",
+  "parent": "6f06bd4af884b9de9c9b4724ff46b918c3a0431b",
+  "prior_terminal": "5f52733e3b1e7736436d17f46ef166b029830a71",
+  "status": "THREE_NEW_PAIRED_STARTS_24_NATIVE_TERMINAL_RECEIPTS_SIX_OF_FIFTEEN_COMPLETE",
+  "mandate": "CP220F_GROWTH_PRIORITY_OVERRIDE.json",
+  "runtime": {
+    "F3": {
+      "artifact": 16847329671,
+      "dll_sha256": "ad732a4fec6b20406f92df41deb5686bca73281456bf67b33a5c453b90639a3e",
+      "manifest_files": 187,
+      "selector_fixtures": 13
+    },
+    "reference": {
+      "artifact": 16684765629,
+      "dll_sha256": "ae1dc1782e19821d8e07bda20ccf23a363083b5a52903bade41c4f7342ca6170",
+      "manifest_files": 188
+    }
+  },
+  "settings": {
+    "profile_sha256": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+    "path": "B",
+    "costs": [
+      1,
+      2
+    ],
+    "initial": 100,
+    "leverage": 200,
+    "RESEARCH_CP220F_GROWTH": "1",
+    "RESEARCH_CP220F_MATCH_ALL": "1",
+    "prior_BTC_readiness": true,
+    "extra_CP220D_lifecycle": "disabled as in original F3 growth pilot",
+    "shadow": "I=CP136A, X=CP136A growth geometry no seed/mask2/threshold1e100, M=CP136A growth geometry no seed/mask5/threshold1000",
+    "reconstructed_mark_builder": "at next UTC midnight, flat balance from prior cash ledger; if open, last sampled equity <=1h old and no later position/cash event; common dates across six portfolios; original private F3 book script unavailable, so no exact book-generation parity claim"
+  },
+  "columns": [
+    "start",
+    "end",
+    "normal",
+    "stress",
+    "dd_normal",
+    "dd_stress",
+    "margin_normal",
+    "margin_stress",
+    "baskets_normal",
+    "baskets_stress",
+    "switches_normal",
+    "switches_stress",
+    "source"
+  ],
+  "rows": [
+    [
+      2012,
+      2016,
+      479055.3974999354,
+      264065.8735001413,
+      36.442062968674,
+      38.41626578028637,
+      37.21041774012722,
+      33.85744393597467,
+      1213,
+      1215,
+      0,
+      0,
+      "prior"
+    ],
+    [
+      2013,
+      2017,
+      35743.71849997623,
+      213.7280000001368,
+      42.95194823471481,
+      45.41291061261243,
+      37.05434009052657,
+      33.29115490610041,
+      1162,
+      419,
+      6,
+      10,
+      "new"
+    ],
+    [
+      2019,
+      2023,
+      12917543.646310134,
+      1755322.1827006333,
+      57.945116167162084,
+      59.80961235720075,
+      45.13355178345846,
+      44.50805110523167,
+      700,
+      692,
+      1,
+      1,
+      "prior"
+    ],
+    [
+      2024,
+      2026,
+      19543.862713041,
+      15101.123438760125,
+      55.905616790964366,
+      55.37950531005169,
+      44.569890614878645,
+      44.14364536310518,
+      305,
+      308,
+      13,
+      13,
+      "prior"
+    ],
+    [
+      2025,
+      2026,
+      88.26028195345626,
+      79.55224000727947,
+      51.422667012006244,
+      52.88407816534241,
+      32.29844903289557,
+      28.938819749606566,
+      70,
+      70,
+      6,
+      6,
+      "new"
+    ],
+    [
+      2026,
+      2026,
+      293.5815999999694,
+      287.28910000001,
+      44.84082021368634,
+      45.41003588025768,
+      26.0209952774639,
+      26.481445269997646,
+      92,
+      92,
+      4,
+      4,
+      "new"
+    ]
+  ],
+  "new": {
+    "2013": {
+      "warmup": "2011-11-01",
+      "cutoff": "2017-12-29T21:58:00Z",
+      "book_rows": 5466,
+      "common_marks": 1822,
+      "book_sha256": "b943658021dd34131541ac2c64964ae468457a50f479ba4b78f01c7f0d5ed52f",
+      "standalone": {
+        "I": [
+          91659.95749995348,
+          23567.157000022227
+        ],
+        "X": [
+          58.20450000001284,
+          55.62150000001759
+        ],
+        "M": [
+          56.73097368418958,
+          57.561552631592406
+        ]
+      },
+      "receipts": [
+        "7db211f40603f662977fdee3033af2fd0aca56b3cc6d63f1aa0b51ffcdff1ea6",
+        "3670d57e1f300b0cbbef02d72e54e3c724a2691e7093d6c0a46d1d02cd1dd9ef"
+      ],
+      "input_hashes": {
+        "xau": "1e6f1fd485677b155161410c2a4d1d2440cfb831f47fea79726ca047715177e1",
+        "eur": "37db691aeac41c0cc15f04f40875a881595ed42062425fc81c46bde66f549273",
+        "btc": "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567",
+        "daily": "24b501579788dba641e960a67491606b3e7278f272e15f0a6cd523609d3dbcc6"
+      },
+      "attribution": {
+        "I": [
+          35661.779499976175,
+          120.33400000012986
+        ],
+        "X": [
+          -18.060999999999673,
+          -6.6059999999909875
+        ],
+        "note": "entry-mode attribution, not causal ablation; only 4/9 X baskets yet compounding divergence large; missed seed opportunities and path dependence require counterfactual tests"
+      }
+    },
+    "2025": {
+      "warmup": 2022,
+      "cutoff": "2026-10-09T20:59:00Z",
+      "common_marks": 637,
+      "book_sha256": "3ff05a40d0601bc3d3a995fe21fd733a29cd39553db9302e0029945cad307b31",
+      "standalone": {
+        "I": [
+          72.6204999999639,
+          73.43700000001392
+        ],
+        "X": [
+          119.09549999997648,
+          119.54000000000076
+        ],
+        "M": [
+          116.89094654736435,
+          117.31512163574327
+        ]
+      },
+      "receipts": [
+        "6ac1fea895f343bc0c122a9762edb4902548fa7f72652c7dacd8baf897731f38",
+        "cf6db28db1649699f529e97e0c7c5a379934280936b98d3a91b390144ccfb476"
+      ],
+      "attribution": {
+        "I": [
+          -4.222500000013897,
+          -5.271999999993908
+        ],
+        "X": [
+          -21.697450000005716,
+          -18.08204999999934
+        ],
+        "M": [
+          14.180231953476273,
+          2.906290007272844
+        ]
+      }
+    },
+    "2026": {
+      "warmup": 2023,
+      "cutoff": "2026-10-09T20:59:00Z",
+      "common_marks": 279,
+      "book_sha256": "c7435632285567bee4a74ffd49c99362f3281fdafd4cbf20c8ce28e7f60d6c6c",
+      "standalone": {
+        "I": [
+          82.50199999993633,
+          74.91550000003028
+        ],
+        "X": [
+          248.3802999999958,
+          251.95629999999005
+        ],
+        "M": [
+          76.37071269321187,
+          65.29486774843988
+        ]
+      },
+      "receipts": [
+        "70b152f08a4ff2e120fb40b377a92499717a205c2fdaa79fc3460d6c9a6fc64c",
+        "00d27167ca21928a148f415a102e362313d01dd19c6eb0c6622858199c926b8c"
+      ]
+    }
+  },
+  "integrity": {
+    "new_receipts": 24,
+    "reference_receipts": 18,
+    "adaptive_receipts": 6,
+    "all_exit_zero": true,
+    "contributions100": true,
+    "errors_open_forced_zero": true,
+    "max_ledger_residual": 2.9103830456733704e-11,
+    "prior_score_rows_verified": 90,
+    "physical_book_prefix_equivalence_checks": 36,
+    "max_score_diff": 5.551115123125783e-17,
+    "mc_performed": false
+  },
+  "qualification": {
+    "completed_starts": 6,
+    "paired_profitable": 5,
+    "dd_margin_pass": 6,
+    "full5_completed": 3,
+    "million_both": 1,
+    "pending": [
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "continuous_complete": false
+  },
+  "evidence": {
+    "file": "RIZAN_CP220F3_ROLLING_EXTENSION.zip",
+    "bytes": 1860441,
+    "entries": 140,
+    "sha256": "ec337b945b85f63f5b8a23b78ac77b04063faccb4d8425c17cb580b7e09ee82f",
+    "manifest_sha256": "90f15bc985d4f4e7c4c9fc98ecc2fe3718d58f6702155e3f6a05dccdd0204f70",
+    "csv_sha256": "70438a1f520fc07bbc50aaffe77bad3f4bc86b3cf4ed40104ff8d950018907a2",
+    "audit_sha256": "b7b19ece4804ec404c25087891c86d1f5b8a19cd6cecaf6e238239d634d63a84",
+    "runner_sha256": "43c6db414314b3c6f16f06c246c927679d03be953c5e8a3043dd1c04d01e66b6",
+    "progress_json_sha256": "efa48fa52cde510aa976003772d03b5300c262e357b29d0f94e7f0b34cd98267",
+    "storage": "private downloadable archive, raw data/runtime excluded"
+  },
+  "limitations": [
+    "Initial 2026 adaptive trial stopped before acceptance for missing RESEARCH_CP220F_MATCH_ALL flag; reused completed refs and reran with correct flag; aborted logs included.",
+    "2018 refs stopped before terminal; no claimed result, no background process retained.",
+    "New reference runs use three fresh profiles per cost process, not separate expert processes; modern shortened warmup, original book script missing, no claim of exact full-history or book parity.",
+    "Score prefix checks only; not whole-engine future perturbation or independent live shadows. Extra CP220D lifecycle disabled. MC deferred, no .algo or LIVE change."
+  ],
+  "decision": "Preserve F3 as growth challenger only, 2026 beats all three references, 2025 loses both, 2013 severe stress regression relative to native I despite positive balance. Prioritize remaining rolling and causal opportunity cost of leaving active profitable incumbent; investigate one-factor persistence or comparable native opportunity density, not calendar routing or hindsight expert bans. Do not rerun completed six starts merely to resume."
+}
