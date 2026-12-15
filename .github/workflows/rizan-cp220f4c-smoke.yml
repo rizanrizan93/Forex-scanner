@@ -1,0 +1,47 @@
+name: CP220F4C native shadow accounting and book validation
+on:
+  push:
+    branches: ['research/cp220f4-selector-coverage-20261215']
+    paths: ['.github/workflows/rizan-cp220f4c-smoke.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp220f4b-cohort-runtime
+          run-id: 49587120193
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/f4b
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp220f4c-capital-runtime
+          run-id: 49589278602
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/f4c
+      - name: Validate exact binaries and run native synthetic integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for b in f4b f4c; do
+            (cd "$RUNNER_TEMP/$b/runtime" && sha256sum -c SHA256SUMS)
+            chmod +x "$RUNNER_TEMP/$b/runtime/NovemberReplay"
+          done
+          p=research/cp212_multi_expert/cp220
+          python -m py_compile "$p/run_f4_native_cohorts.py" "$p/build_f4_cohort_book.py"
+          python "$p/build_f4_cohort_book.py" --selftest
+          python "$p/test_f4c_native_smoke.py" --f4b "$RUNNER_TEMP/f4b/runtime/NovemberReplay" --f4c "$RUNNER_TEMP/f4c/runtime/NovemberReplay" --out "$RUNNER_TEMP/fixture"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cp220f4c-synthetic-integration-only
+          path: ${{ runner.temp }}/fixture
+          if-no-files-found: error
+          retention-days: 30
