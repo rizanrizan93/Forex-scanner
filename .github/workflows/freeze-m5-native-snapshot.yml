@@ -1,0 +1,52 @@
+name: Preserve recovered M5 native donor
+on:
+  push:
+    branches: ['freeze/rizan-m5-native-parity-20261215']
+    paths: ['.github/workflows/freeze-m5-native-snapshot.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp205c-protected-recovery-runtime
+          run-id: 49133708353
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/runtime
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp205c-protected-recovery-source
+          run-id: 49133708353
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/source
+      - name: Preserve verified parity runtime and recovered profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/freeze/rizan-m5-native-parity-20261215
+          d=research/m5_frozen_snapshot
+          r="$RUNNER_TEMP/runtime"
+          s="$RUNNER_TEMP/source"
+          p=research/cp212_multi_expert/cp220/M5_RECOVERED_PROFILE.json
+          echo "7cb640055d521e0a4e692beae5b178d90c8744d4eee326e7eeb0073e7f8e3dc7  $p" | sha256sum -c
+          echo "ae1dc1782e19821d8e07bda20ccf23a363083b5a52903bade41c4f7342ca6170  $r/NovemberReplay.dll" | sha256sum -c
+          (cd "$r" && sha256sum -c SHA256SUMS)
+          (cd "$s" && sha256sum -c SHA256SUMS)
+          cp -a "$s" "$d/exact_source"
+          chmod +x "$r/NovemberReplay"
+          "$r/NovemberReplay" --cp201-selftest | tee "$d/SELFTEST.log"
+          tar -czf "$d/M5_parity_linux_x64_runtime.tar.gz" -C "$r" .
+          test "$(stat -c %s "$d/M5_parity_linux_x64_runtime.tar.gz")" -lt 100000000
+          cp "$p" "$d/M5_RECOVERED_PROFILE.json"
+          cp "$r/SHA256SUMS" "$d/RUNTIME_FILE_SHA256SUMS"
+          (cd "$d" && sha256sum M5_parity_linux_x64_runtime.tar.gz M5_RECOVERED_PROFILE.json FREEZE_LOCK.json > SNAPSHOT_SHA256SUMS)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$d"
+          git commit -m "Freeze M5 recovered parity binary, source and native settings"
+          git push origin HEAD:refs/heads/freeze/rizan-m5-native-parity-20261215
