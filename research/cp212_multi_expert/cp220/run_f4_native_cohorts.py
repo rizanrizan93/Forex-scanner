@@ -75,6 +75,9 @@ def main(plan_path,out,runtime):
                     with gzip.open(receipt,"rt") as f:r=json.load(f)
                     require(r["Summary"]["cfg"]["Name"]==expected+"_B","receipt ID")
                     marks(r,birth,capital,cost,cutoff)
+                    expected_balance=c.get("expected_reference_balances",{}).get(mode,{}).get(str(cost))
+                    if expected_balance is not None:
+                        require(abs(r["Summary"]["EndingBalance"]-expected_balance)<=max(1e-6,abs(expected_balance)*1e-10),"protected donor endpoint parity failed; stop before generating further cohorts")
                     a={"plan_sha256":digest,"receipt_sha256":sha(receipt),"runtime_dll_sha256":plan["runtime_dll_sha256"],"profile_sha256":sha(p),"cost":cost,"mode":mode,"summary":r["Summary"]}
                     atomic(done,a)
                 arms[mode][str(cost)]={"receipt":str(receipt.relative_to(out)),"receipt_sha256":a["receipt_sha256"]}
