@@ -32,6 +32,7 @@ public sealed class Coordinator {
  public Ticket? Decide(){
   lock(sync){
    if(wallet==null||authority.Faulted)return null;
+   try{
    var all=new List<Intent>();
    foreach(var a in adapters){
     if(!a.Identity.ParityVerified)continue;
@@ -53,6 +54,7 @@ public sealed class Coordinator {
    try{adapters.Single(a=>a.Identity==award.Intent.Contract).OnAward(award);}
    catch{authority.Fault();throw;}
    return ticket;
+   }catch{authority.Fault();throw;}
   }
  }
  public void Reject(string id){
@@ -63,7 +65,7 @@ public sealed class Coordinator {
  }
  public void Settle(string id,DateTime known,double pnl){
   lock(sync){
-   if(!active.TryGetValue(id,out var t)||t.State!="BROKER_RECONCILED"||known.Kind!=DateTimeKind.Utc||known<t.Award.Intent.At||!double.IsFinite(pnl)){authority.Fault();throw new InvalidOperationException("INVALID_SETTLEMENT");}
+   if(!active.TryGetValue(id,out var t)||t.State!="BROKER_RECONCILED"||known.Kind!=DateTimeKind.Utc||known<t.Award.Intent.At||wallet==null||known>wallet.At||!double.IsFinite(pnl)){authority.Fault();throw new InvalidOperationException("INVALID_SETTLEMENT");}
    // A settlement updates expert lifecycle; paired independent evidence is
    // separate and must never be inferred from one executed portfolio path.
    try{adapters.Single(a=>a.Identity==t.Award.Intent.Contract).OnSettlement(id,known,pnl);}
