@@ -1,0 +1,11 @@
+[
+  {
+    "Id": "CP219A_CP200",
+    "Mode": "off",
+    "Year": 2024,
+    "EndYear": 2026,
+    "Seed": null,
+    "EarlyMask": 2,
+    "EarlyThreshold": 1e+100
+  }
+]
