@@ -35,7 +35,8 @@ def validate_runtime(runtime, expected):
 
 
 def main(plan_path, manifest, original_book, runtime, out, *,
-         year=2023, jobs=1, legacy_runtime=None, controls_only=False):
+         year=2023, jobs=1, legacy_runtime=None, controls_only=False,
+         cross_wallet_runtime=None, cross_wallet_dll_sha256=None):
     root = plan_path.parent
     plan = json.loads(plan_path.read_text())
     require(plan["schema"] == "CP220F4C_PLAN_V1", "plan schema")
@@ -56,6 +57,9 @@ def main(plan_path, manifest, original_book, runtime, out, *,
     validate_runtime(runtime, plan["runtime_dll_sha256"])
     if legacy_runtime:
         validate_runtime(legacy_runtime, F3_DLL)
+    if cross_wallet_runtime:
+        require(not controls_only and cross_wallet_dll_sha256, "candidate needs its pinned DLL hash")
+        validate_runtime(cross_wallet_runtime, cross_wallet_dll_sha256)
     for rel, digest in plan["locked_files"].items():
         path = (root / rel).resolve()
         require(path.is_relative_to(root) and path.is_file() and sha(path) == digest,
@@ -92,8 +96,14 @@ def main(plan_path, manifest, original_book, runtime, out, *,
 
     def run(task):
         name, book, use_a, use_b, cost = task
-        executable = legacy_runtime if name == "FROZEN_F3" else runtime
-        dll_sha = F3_DLL if name == "FROZEN_F3" else plan["runtime_dll_sha256"]
+        cross_wallet = name == "CROSS_WALLET_EXPANDED"
+        candidate = cross_wallet or name == "CROSS_WALLET_DISABLED_CONTROL"
+        if candidate:
+            executable, dll_sha = cross_wallet_runtime, cross_wallet_dll_sha256
+        elif name == "FROZEN_F3":
+            executable, dll_sha = legacy_runtime, F3_DLL
+        else:
+            executable, dll_sha = runtime, plan["runtime_dll_sha256"]
         dest = out / name / str(cost)
         dest.mkdir(parents=True, exist_ok=True)
         receipt = dest / f"{config_id}_B_cost{cost}.json.gz"
@@ -129,6 +139,8 @@ def main(plan_path, manifest, original_book, runtime, out, *,
         if use_b:
             env.update(RESEARCH_CP220F4_COHORT="1", CP220F4_COHORT_FILE=str(cohort),
                        CP220F4_COHORT_SHA256=identity["cohort_sha256"])
+        if cross_wallet:
+            env["RESEARCH_CP220F4_CROSS_WALLET"] = "1"
         command = [str(executable / "NovemberReplay"), str(root / inputs["xau"]),
                    str(root / inputs["eur"]), str(dest / "out.json"),
                    "annual", str(year), str(cohort_plan["end_year"])]
@@ -145,7 +157,8 @@ def main(plan_path, manifest, original_book, runtime, out, *,
                 and not s["AccountingBlock"] and not s["Quarantined"]
                 and not r["Open"] and not r["Errors"], "terminal integrity")
         require(selector["Enabled"] and selector.get("PairwiseEnabled", False) == use_a
-                and selector.get("CohortEnabled", False) == use_b, "selector flag identity")
+                and selector.get("CohortEnabled", False) == use_b
+                and selector.get("CrossWalletEnabled", False) == cross_wallet, "selector flag identity")
         residual = abs(100 + sum(t["Pnl"] for t in r["Ledger"]) - s["EndingBalance"])
         order_residual = abs(100 + sum(t["NetProfit"] for t in r["OrderLedger"]) - s["EndingBalance"])
         tolerance = max(1e-6, abs(s["EndingBalance"]) * 1e-10)
@@ -161,6 +174,30 @@ def main(plan_path, manifest, original_book, runtime, out, *,
         atomic(accepted, row)
         print(year, name, cost, row["balance"], flush=True)
         return row, receipt
+
+    if cross_wallet_runtime:
+        terminal = json.loads((out / "terminal.json").read_text())
+        require(terminal["status"] == "ABLATION_COMPLETE", "finish the F4C experiment first")
+        control = ("CROSS_WALLET_DISABLED_CONTROL", pair, True, True)
+        contender = ("CROSS_WALLET_EXPANDED", pair, True, True)
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            candidate_controls = list(pool.map(run, [(*control, cost) for cost in (1, 2)]))
+            parity = {}
+            for cost, (new_record, new_path) in enumerate(candidate_controls, 1):
+                previous = out / "AB_EXPANDED" / str(cost)
+                old_record = json.loads((previous / "accepted.json").read_text())
+                old_path = previous / new_path.name
+                require(sha(old_path) == old_record["receipt_sha256"], "F4C paired control SHA")
+                new, old = read_receipt(new_path), read_receipt(old_path)
+                parity[cost] = {key: new[key] == old[key] for key in PARITY_FIELDS}
+                parity[cost]["EndingBalance"] = new_record["balance"] == old_record["balance"]
+                require(all(parity[cost].values()), f"candidate disabled parity failed on cost {cost}")
+            challengers = list(pool.map(run, [(*contender, cost) for cost in (1, 2)]))
+        atomic(out / "cross_wallet_terminal.json", {
+            "native_f4c_financial_trace_parity": parity,
+            "rows": [row for row, _ in candidate_controls + challengers],
+        })
+        return
 
     rows = []
     with ThreadPoolExecutor(max_workers=jobs) as pool:
@@ -198,10 +235,14 @@ if __name__ == "__main__":
     parser.add_argument("--year", type=int, default=2023)
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--controls-only", action="store_true")
+    parser.add_argument("--cross-wallet-runtime", type=Path)
+    parser.add_argument("--cross-wallet-dll-sha256")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
     main(args.plan.resolve(), args.manifest.resolve() if args.manifest else None, args.original_book.resolve(),
          args.runtime.resolve(), args.out.resolve(), year=args.year, jobs=args.jobs,
          legacy_runtime=args.legacy_runtime.resolve() if args.legacy_runtime else None,
-         controls_only=args.controls_only)
+         controls_only=args.controls_only,
+         cross_wallet_runtime=args.cross_wallet_runtime.resolve() if args.cross_wallet_runtime else None,
+         cross_wallet_dll_sha256=args.cross_wallet_dll_sha256)

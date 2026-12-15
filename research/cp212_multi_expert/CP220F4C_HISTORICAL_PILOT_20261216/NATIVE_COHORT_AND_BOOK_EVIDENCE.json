@@ -1,0 +1,310 @@
+{
+  "pairwise_book_sha256": "8e35a1b68351e2237b416ca327ee99fea7d7b164dba7e07dc7b7a6df0c68972c",
+  "cohort_book_sha256": "caeae64d6f7c2c25775dfc1c1bac7880d338f0a0007d71c724250f65d8a57984",
+  "counts": {
+    "Y2023_C100": {
+      "I": {
+        "normal": 1377,
+        "stress": 1377,
+        "paired": 1377,
+        "rejected_normal": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        }
+      },
+      "X": {
+        "normal": 1377,
+        "stress": 1377,
+        "paired": 1377,
+        "rejected_normal": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        }
+      },
+      "M": {
+        "normal": 1269,
+        "stress": 1311,
+        "paired": 1269,
+        "rejected_normal": {
+          "open_no_fresh_equity": 108,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 66,
+          "nonpositive": 0
+        }
+      }
+    },
+    "Y2023_C2500": {
+      "I": {
+        "normal": 1377,
+        "stress": 1377,
+        "paired": 1377,
+        "rejected_normal": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        }
+      },
+      "X": {
+        "normal": 1377,
+        "stress": 1377,
+        "paired": 1377,
+        "rejected_normal": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        }
+      },
+      "M": {
+        "normal": 1269,
+        "stress": 1269,
+        "paired": 1269,
+        "rejected_normal": {
+          "open_no_fresh_equity": 108,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 108,
+          "nonpositive": 0
+        }
+      }
+    },
+    "Y2023_C500": {
+      "I": {
+        "normal": 1377,
+        "stress": 1377,
+        "paired": 1377,
+        "rejected_normal": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        }
+      },
+      "X": {
+        "normal": 1377,
+        "stress": 1377,
+        "paired": 1377,
+        "rejected_normal": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        }
+      },
+      "M": {
+        "normal": 1269,
+        "stress": 1269,
+        "paired": 1269,
+        "rejected_normal": {
+          "open_no_fresh_equity": 108,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 108,
+          "nonpositive": 0
+        }
+      }
+    },
+    "Y2024_C100": {
+      "I": {
+        "normal": 1012,
+        "stress": 1012,
+        "paired": 1012,
+        "rejected_normal": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        }
+      },
+      "X": {
+        "normal": 1012,
+        "stress": 1012,
+        "paired": 1012,
+        "rejected_normal": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        }
+      },
+      "M": {
+        "normal": 986,
+        "stress": 989,
+        "paired": 986,
+        "rejected_normal": {
+          "open_no_fresh_equity": 26,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 23,
+          "nonpositive": 0
+        }
+      }
+    },
+    "Y2024_C2500": {
+      "I": {
+        "normal": 1012,
+        "stress": 1012,
+        "paired": 1012,
+        "rejected_normal": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        }
+      },
+      "X": {
+        "normal": 1012,
+        "stress": 1012,
+        "paired": 1012,
+        "rejected_normal": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        }
+      },
+      "M": {
+        "normal": 925,
+        "stress": 925,
+        "paired": 925,
+        "rejected_normal": {
+          "open_no_fresh_equity": 87,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 87,
+          "nonpositive": 0
+        }
+      }
+    },
+    "Y2024_C500": {
+      "I": {
+        "normal": 1012,
+        "stress": 1012,
+        "paired": 1012,
+        "rejected_normal": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        }
+      },
+      "X": {
+        "normal": 1012,
+        "stress": 1012,
+        "paired": 1012,
+        "rejected_normal": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 0,
+          "nonpositive": 0
+        }
+      },
+      "M": {
+        "normal": 935,
+        "stress": 937,
+        "paired": 935,
+        "rejected_normal": {
+          "open_no_fresh_equity": 77,
+          "nonpositive": 0
+        },
+        "rejected_stress": {
+          "open_no_fresh_equity": 75,
+          "nonpositive": 0
+        }
+      }
+    }
+  },
+  "manifest_sha256": "9d5fff3a54a6ef3a10a962b3703999049151005127c779b1ba990db820e97153",
+  "primary_id": "Y2023_C100",
+  "frozen_f3_financial_trace_parity": {
+    "2023": {
+      "1": {
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Monthly": true,
+        "Annual": true,
+        "EndingBalance": true
+      },
+      "2": {
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Monthly": true,
+        "Annual": true,
+        "EndingBalance": true
+      }
+    },
+    "2024": {
+      "1": {
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Monthly": true,
+        "Annual": true,
+        "EndingBalance": true
+      },
+      "2": {
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Monthly": true,
+        "Annual": true,
+        "EndingBalance": true
+      }
+    }
+  },
+  "private_native_receipts_archive": {
+    "filename": "RIZAN_CP220F4C_NATIVE_COHORT_RECEIPTS_20261216.zip",
+    "bytes": 25783049,
+    "sha256": "e424069f062fc37903f4b4071bb5197a752b2744938d81486e052080fe7886e6",
+    "storage": "Owner-only My Drive"
+  },
+  "cross_wallet_candidate_runtime": {
+    "workflow_run": 49660253632,
+    "artifact": 16937056927,
+    "archive_sha256": "40c03d00451c1d9ad8b4f460dfc7db74820f4871505b19ebf243a65693c9f489",
+    "dll_sha256": "e66f628f2cf6b068882f7cfe5afca32b26b3979def55a11e47341f9cfd9e10ca",
+    "selector_self_tests": 31,
+    "qualification": "Native build and technical self-tests only at this snapshot"
+  }
+}
