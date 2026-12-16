@@ -1,0 +1,50 @@
+{
+  "classification": "ACTUAL_NATIVE_STANDALONE_G_REFERENCE_2024_NOT_UNIFIED",
+  "start": 2024,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "profile_changes": {
+    "EarlyMask": [
+      5,
+      7
+    ],
+    "EarlyThreshold": [
+      1000,
+      1e+100
+    ]
+  },
+  "profile_sha256": "1de0e8f6cfab8e868f33c68f6fbd31b31424f0b410dd9b7c98bd1e7c895848b5",
+  "runtime_sha256": "9d87008c55015724bbb5ea8f1375f7a151e5cd188a558841ed3ef9260f42cf34",
+  "locked_plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 290681.1440594817,
+      "dd": 62.14793729507851,
+      "margin": 45.134504672877114,
+      "baskets": 410,
+      "PF": 1.4088750191211408,
+      "receipt_sha256": "7ca7e5d6eb07c5be74b79b823f4584c9e49e5b3d8963ae604e521e0f7402af3a",
+      "ledger_residual": 1.1059455573558807e-9,
+      "risk_pass": false
+    },
+    {
+      "cost": 2,
+      "balance": 100618.39867858282,
+      "dd": 63.55292247999841,
+      "margin": 45.05845519806733,
+      "baskets": 407,
+      "PF": 1.3827464922969006,
+      "receipt_sha256": "9955a7e31dbc1d80cdd0734687f9528c954fc42e823bf88a6c1b08d7976efb36",
+      "ledger_residual": 3.4924596548080444e-10,
+      "risk_pass": false
+    }
+  ],
+  "decision": "G_SHADOW_EVIDENCE_ONLY_DD_BREACH_BOTH_COSTS",
+  "limitations": [
+    "synthetic M1 not real ticks",
+    "standalone G not adaptive or production",
+    "partial historical window"
+  ]
+}
