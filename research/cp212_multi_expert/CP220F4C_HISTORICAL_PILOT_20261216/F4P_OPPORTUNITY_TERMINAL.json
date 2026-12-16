@@ -1,0 +1,107 @@
+{
+  "classification": "ACTUAL_NATIVE_F4P_PAIRED_STANDALONE_ABLATION",
+  "start": 2025,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "plan_sha256": "fff6d796cee457541aa50c273234e351b18a6a5f20f5ee0dd7508d9209bc055c",
+  "profile_sha256": "e8ec0b5b7edee5217ad985fb5ef9df1ab96394ee07f7e5aaa60cce1bacfd8ab3",
+  "runtime": {
+    "artifact": 16990997204,
+    "run": 49782195615,
+    "dll_sha256": "7a84f4317e23f260a9c897185f5b45eec57965a301d780f631955264a0880dfe",
+    "selftest": "PASS 10000 exact-grid/sub-grid pairs; 78 selector fixtures"
+  },
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 185.19733979243614,
+      "dd": 55.3231598605653,
+      "margin": 34.544568672084345,
+      "baskets": 97,
+      "audit_control_receipt": "69ded448a49122f9a10eea4b1a49158ab62f5299a6bd64493edd578510d11efa",
+      "grid_active_receipt": "d1ea6df7c15f340da043502457826ca8d2002190d47faafe425bc8e834cc738b",
+      "grid_repairs": 0,
+      "financial_parity": true,
+      "samples": 282,
+      "shared_zero": {
+        "XAUUSD": {
+          "total": 175,
+          "risk": 169,
+          "margin": 160,
+          "both": 154,
+          "margin_only": 6,
+          "flat_equity_free_equal": 165,
+          "median_balance": 188.523,
+          "median_risk": 16.74,
+          "median_risk_budget": 5.645,
+          "median_margin": 21.233,
+          "median_margin_budget": 13.603
+        },
+        "EURUSD": {
+          "total": 37,
+          "risk": 6,
+          "margin": 35,
+          "both": 4,
+          "margin_only": 31
+        },
+        "BTCUSD": {
+          "total": 17,
+          "risk": 17,
+          "margin": 1,
+          "both": 1,
+          "margin_only": 0
+        }
+      }
+    },
+    {
+      "cost": 2,
+      "balance": 150.16575305695244,
+      "dd": 53.93291281685154,
+      "margin": 36.17730475763256,
+      "baskets": 90,
+      "audit_control_receipt": "e0034be4d998f712e50d54a5b979de8624c420f6e8263609ff692053b0535c72",
+      "grid_active_receipt": "a9a92b0194756fc45190e2b4815139b170a3216d61b7994d2fef40897ce07fd1",
+      "grid_repairs": 0,
+      "financial_parity": true,
+      "samples": 250,
+      "shared_zero": {
+        "XAUUSD": {
+          "total": 159,
+          "risk": 156,
+          "margin": 152,
+          "both": 149,
+          "margin_only": 3,
+          "flat_equity_free_equal": 150,
+          "median_balance": 155.567,
+          "median_risk": 14.872,
+          "median_risk_budget": 4.679,
+          "median_margin": 20.951,
+          "median_margin_budget": 11.275
+        },
+        "EURUSD": {
+          "total": 37,
+          "risk": 7,
+          "margin": 36,
+          "both": 6,
+          "margin_only": 30
+        },
+        "BTCUSD": {
+          "total": 18,
+          "risk": 18,
+          "margin": 0,
+          "both": 0,
+          "margin_only": 0
+        }
+      }
+    }
+  ],
+  "decision": "AUDIT_ACCEPTED_RESEARCH_ONLY; GRID_FIX_NO_EFFECT_AT_100_NOT_PROMOTED",
+  "limitations": [
+    "standalone G diagnostic not unified engine",
+    "Shared-zero counts are admission attempts, not unique signals, executions or lost profit; reasons overlap",
+    "equity equals free margin is proxy for absence of margin exposure; pending reservations may exist",
+    "audit recalculates budget for diagnostic counts; DD guard disabled in this experiment",
+    "synthetic M1; no real broker certification"
+  ]
+}
