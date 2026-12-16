@@ -1,0 +1,57 @@
+{
+  "classification": "ACTUAL_NATIVE_F4K_SELECTIVE_G_ENTRY_RISK_2025",
+  "start": 2025,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "runtime_dll_sha256": "5aae624ea9147ff0ca2027787e48c3b449fac2429c020dc24716bea44ddd833d",
+  "artifact_id": 16984807605,
+  "build_run": 49769375566,
+  "selector_fixtures": 64,
+  "plan_sha256": "fff6d796cee457541aa50c273234e351b18a6a5f20f5ee0dd7508d9209bc055c",
+  "book_sha256": "3ff05a40d0601bc3d3a995fe21fd733a29cd39553db9302e0029945cad307b31",
+  "cohort_sha256": "b14a28e446bb5bfd549f21fad5be4beca0f9707d118d98381b168a6b6f670b5e",
+  "rows": [
+    {
+      "cost": 1,
+      "baseline": 88.26028195345626,
+      "F4J": 126.49202688557025,
+      "balance": 121.79170227989717,
+      "delta_pct": 37.99151734426089,
+      "dd": 54.617301179949486,
+      "margin": 30.582875831158358,
+      "baskets": 80,
+      "switches": 5,
+      "G_entries": 0,
+      "G_exits": 1,
+      "receipt_sha256": "16a3870cc89bc62bd1b85926b52045ee1158350de29ecf56367598f2618a469b",
+      "ledger_residual": 6.821210263296962e-13,
+      "order_ledger_residual": 6.821210263296962e-13
+    },
+    {
+      "cost": 2,
+      "baseline": 79.55224000727947,
+      "F4J": 92.50651540390925,
+      "balance": 92.96467112807758,
+      "delta_pct": 16.859903780925343,
+      "dd": 53.47898930828602,
+      "margin": 33.25964341822885,
+      "baskets": 62,
+      "switches": 5,
+      "G_entries": 0,
+      "G_exits": 1,
+      "receipt_sha256": "b002cc8443a315af69cf28a3f6a2e985d3433e2328aae8bebf1755337abc02f8",
+      "ledger_residual": 9.237055564881302e-13,
+      "order_ledger_residual": 9.379164112033322e-13
+    }
+  ],
+  "initial_mode": "G",
+  "final_mode": "M",
+  "bootstrap_at": "2025-01-02T08:10:00Z",
+  "decision": "NO_PROMOTION_STRESS_BELOW_INITIAL_CAPITAL_AND_NO_2024_CONTROL",
+  "limitations": [
+    "pilot-informed policy",
+    "synthetic M1, not broker real ticks",
+    "full rolling and MC untested"
+  ]
+}
