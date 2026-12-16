@@ -1,0 +1,70 @@
+{
+  "classification": "ACTUAL_NATIVE_F4R_PAIRED_STANDALONE_ABLATION",
+  "start": 2025,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "entry_margin": 0.4,
+  "hard_margin": 0.5,
+  "risk_budget_unchanged": true,
+  "runtime": {
+    "artifact": 16991027960,
+    "run": 49783195843,
+    "dll_sha256": "68e994bf9d42e2cb76b6c78b3aaae136a1e974d8e383600b6947a3b285bc398c"
+  },
+  "control_exact_financial_parity": true,
+  "rows": [
+    {
+      "cost": 1,
+      "baseline": 185.19733979243614,
+      "balance": 169.65062400295338,
+      "delta_pct": -8.394675542805896,
+      "dd": 60.19120980368472,
+      "margin": 38.73956437706984,
+      "baskets": 99,
+      "orders": 162,
+      "PF": 1.140571180742474,
+      "control_receipt": "3bcc663cee16c4a5e54948f79872081f6fed6f3f2f12c15df4ca8de99026fc8f",
+      "active_receipt": "4e77a1785098a2201d28ee05f39a5d9298cafab25a078457a93bcd746ebee691",
+      "shared_zero": {
+        "XAUUSD": 165,
+        "EURUSD": 24,
+        "BTCUSD": 17
+      },
+      "pnl_by_symbol": {
+        "XAUUSD": 31.676999999968082,
+        "EURUSD": 5.16068421049668,
+        "BTCUSD": 32.81293979248858
+      }
+    },
+    {
+      "cost": 2,
+      "baseline": 150.16575305695244,
+      "balance": 131.8682267411655,
+      "delta_pct": -12.18488632947311,
+      "dd": 60.96445310442338,
+      "margin": 36.17730475763256,
+      "baskets": 90,
+      "orders": 142,
+      "PF": 1.0739381413451627,
+      "control_receipt": "3e01ab8b2444f7214d9ba9617f0019823af0c107aa81d2382100e64732a3b30d",
+      "active_receipt": "7fd986df8e26b23ba99a4ac655fdbf40a6ab8745b8ffc67414a4f3209d117d67",
+      "shared_zero": {
+        "XAUUSD": 149,
+        "EURUSD": 24,
+        "BTCUSD": 18
+      },
+      "pnl_by_symbol": {
+        "XAUUSD": 15.576050000000919,
+        "EURUSD": -3.08052631576765,
+        "BTCUSD": 19.37270305693338
+      }
+    }
+  ],
+  "decision": "REJECT_F4R_BOTH_COSTS_GROWTH_REGRESSION_AND_DD_BREACH",
+  "limitations": [
+    "removes dynamic effective margin reduction despite unchanged hard limit",
+    "standalone G only; no unified performance inference",
+    "partial historical synthetic M1; no real broker qualification"
+  ]
+}
