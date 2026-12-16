@@ -9,9 +9,10 @@ import gzip
 import json
 import math
 from pathlib import Path
+from statistics import median
 
 from build_f4_cohort_book import timestamp
-from run_f4s_full_matrix import DLL, collect, read, save, upstream_keys
+from run_f4s_full_matrix import DLL, PRICE_LOCKS, RECOVERED_LOCKS, collect, read, save, upstream_keys
 from summarize_f4_pilot import compare, wallet_context
 
 
@@ -71,8 +72,30 @@ def cost_divergence(root, verified):
                       "scope": normal["scope"], "receipt_hashes": [normal["receipt_sha256"], stress["receipt_sha256"]],
                       **audit})
     return {"method": "Entry-time-ordered native order prefixes at 1× and 2× costs",
-            "scope": "Descriptive first divergence; downstream compounding and missed opportunities are not counterfactual PnL attribution",
+            "scope": "Filled order identities only. Downstream compounding and missed opportunities require separate counterfactual tests.",
             "paired_raw_comparisons": pairs}
+
+
+def qualification(available):
+    full = {cost: {row["start"]: row for row in available if row["window_kind"] == "FIVE_YEAR"
+                   and row["cost"] == cost} for cost in (1, 2)}
+    shared = full[1].keys() & full[2].keys()
+    by_cost = {}
+    for cost, rows in full.items():
+        balances = [row["balance"] for row in rows.values()]
+        by_cost[str(cost)] = {"completed_five_year_windows": len(balances),
+                              "median_five_year_balance_usd": median(balances) if balances else None,
+                              "worst_five_year_balance_usd": min(balances, default=None),
+                              "best_five_year_balance_usd": max(balances, default=None)}
+    return {"costs": by_cost, "five_year_paired_count": len(shared),
+            "five_year_pairs_both_meet_growth_target": sum(
+                all(full[cost][year]["passes_growth_target"] for cost in (1, 2)) for year in shared),
+            "five_year_pairs_both_meet_drawdown_and_margin": sum(
+                all(full[cost][year]["passes_drawdown_and_margin"] for cost in (1, 2)) for year in shared),
+            "arms_dd_60_or_above": sum(row["dd"] >= 60 for row in available),
+            "arms_margin_above_50": sum(row["margin"] > 50 for row in available),
+            "highest_observed_dd_pct": max(row["dd"] for row in available),
+            "highest_observed_margin_pct": max(row["margin"] for row in available)}
 
 
 def summarize(args):
@@ -120,10 +143,13 @@ def summarize(args):
 
     output = {"candidate": "CP220F4S Growth-All with residual CP117 seed",
               "runtime_dll_sha256": DLL, "prior_checkpoint": UPSTREAM_SHA,
+              "runtime_artifact": {"actions_run": 49795727090, "artifact_id": 16997113633,
+                                   "zip_sha256": "e9510a41aaedeee0a0ac46bb721e17a5846d665be655b0fa7585f93462c73990"},
+              "price_sha256": PRICE_LOCKS, "recovered_input_sha256": RECOVERED_LOCKS,
               "initial_actual_usd": 100, "leverage": 200, "expected_arms": len(expected),
               "completed_arms": len(available), "raw_verified_in_workspace": len(verified),
               "missing": [{"start": start, "cost": cost} for start, cost in expected if (start, cost) not in rows],
-              "decision": prior["decision"], "rows": available,
+              "decision": prior["decision"], "qualification": qualification(available), "rows": available,
               "causality_scope": "Receipt clock and order timestamp checks; independent physical-prefix test not performed on F4S"}
     args.out.mkdir(parents=True, exist_ok=True)
     save(args.out / "F4S_MATRIX_RESULTS.json", output)
