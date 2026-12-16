@@ -39,20 +39,24 @@ def validate_runtime(runtime, expected):
 def main(plan_path, manifest, original_book, runtime, out, *,
          year=2023, jobs=1, legacy_runtime=None, controls_only=False,
          cross_wallet_runtime=None, cross_wallet_dll_sha256=None, transfer_manifest=None,
-         selected_arms=None, risk_edge_runtime=None, risk_edge_dll_sha256=None):
+         selected_arms=None, risk_edge_runtime=None, risk_edge_dll_sha256=None,
+         horizon_confirm_runtime=None, horizon_confirm_dll_sha256=None):
     root = plan_path.parent
     plan = json.loads(plan_path.read_text())
     require(plan["schema"] == "CP220F4C_PLAN_V1", "plan schema")
     require(manifest is not None or controls_only, "full ablation requires cohort manifest")
     require(not selected_arms or not (controls_only or legacy_runtime or cross_wallet_runtime or transfer_manifest),
             "selected arms cannot be combined with a parity or transfer experiment")
-    if risk_edge_runtime:
-        require(cross_wallet_runtime and risk_edge_dll_sha256 and not selected_arms
+    require(not (risk_edge_runtime and horizon_confirm_runtime), "isolate F4F and F4G experiments")
+    if risk_edge_runtime or horizon_confirm_runtime:
+        candidate_runtime = risk_edge_runtime or horizon_confirm_runtime
+        candidate_dll = risk_edge_dll_sha256 if risk_edge_runtime else horizon_confirm_dll_sha256
+        require(cross_wallet_runtime and candidate_dll and not selected_arms
                 and not controls_only and not legacy_runtime and year in (2024, 2025)
                 and bool(transfer_manifest) == (year == 2025),
-                "risk-edge pilot requires pinned F4E/F4F runtimes and exact 2024/2025 design")
-        require(risk_edge_dll_sha256 != cross_wallet_dll_sha256, "distinct F4F runtime")
-        validate_runtime(risk_edge_runtime, risk_edge_dll_sha256)
+                "candidate pilot requires pinned F4E and candidate runtimes and exact 2024/2025 design")
+        require(candidate_dll != cross_wallet_dll_sha256, "distinct candidate runtime")
+        validate_runtime(candidate_runtime, candidate_dll)
     plan_sha = sha(plan_path)
     original_sha = sha(original_book)
     manifest_sha = None
@@ -130,10 +134,14 @@ def main(plan_path, manifest, original_book, runtime, out, *,
         name, book, use_a, use_b, cost = task
         risk_candidate = name in ("RISK_EDGE_DISABLED_CONTROL", "RISK_EDGE_ENABLED")
         risk_edge = name == "RISK_EDGE_ENABLED"
-        cross_wallet = risk_candidate or name in ("CROSS_WALLET_EXPANDED", "CROSS_WALLET_TRANSFER")
+        horizon_candidate = name in ("HORIZON_CONFIRM_DISABLED_CONTROL", "HORIZON_CONFIRM_ENABLED")
+        horizon_confirm = name == "HORIZON_CONFIRM_ENABLED"
+        cross_wallet = risk_candidate or horizon_candidate or name in ("CROSS_WALLET_EXPANDED", "CROSS_WALLET_TRANSFER")
         candidate = cross_wallet or name in ("CROSS_WALLET_DISABLED_CONTROL", "CROSS_WALLET_TRANSFER_CONTROL")
         if risk_candidate:
             executable, dll_sha = risk_edge_runtime, risk_edge_dll_sha256
+        elif horizon_candidate:
+            executable, dll_sha = horizon_confirm_runtime, horizon_confirm_dll_sha256
         elif candidate:
             executable, dll_sha = cross_wallet_runtime, cross_wallet_dll_sha256
         elif name == "FROZEN_F3":
@@ -179,6 +187,8 @@ def main(plan_path, manifest, original_book, runtime, out, *,
             env["RESEARCH_CP220F4_CROSS_WALLET"] = "1"
         if risk_edge:
             env["RESEARCH_CP220F4_RISK_EDGE"] = "1"
+        if horizon_confirm:
+            env["RESEARCH_CP220F4_HORIZON_CONFIRM"] = "1"
         command = [str(executable / "NovemberReplay"), str(root / inputs["xau"]),
                    str(root / inputs["eur"]), str(dest / "out.json"),
                    "annual", str(year), str(cohort_plan["end_year"])]
@@ -197,9 +207,12 @@ def main(plan_path, manifest, original_book, runtime, out, *,
         require(selector["Enabled"] and selector.get("PairwiseEnabled", False) == use_a
                 and selector.get("CohortEnabled", False) == use_b
                 and selector.get("CrossWalletEnabled", False) == cross_wallet
-                and selector.get("RiskEdgeEnabled", False) == risk_edge, "selector flag identity")
+                and selector.get("RiskEdgeEnabled", False) == risk_edge
+                and selector.get("HorizonConfirmEnabled", False) == horizon_confirm, "selector flag identity")
         if risk_candidate:
             require("RiskEdgeEnabled" in selector, "F4F runtime flag receipt missing")
+        if horizon_candidate:
+            require("HorizonConfirmEnabled" in selector, "F4G runtime flag receipt missing")
         residual = abs(100 + sum(t["Pnl"] for t in r["Ledger"]) - s["EndingBalance"])
         order_residual = abs(100 + sum(t["NetProfit"] for t in r["OrderLedger"]) - s["EndingBalance"])
         tolerance = max(1e-6, abs(s["EndingBalance"]) * 1e-10)
@@ -250,7 +263,9 @@ def main(plan_path, manifest, original_book, runtime, out, *,
             "native_f4c_financial_trace_parity": parity,
             "rows": [row for row, _ in candidate_controls + challengers],
         })
-        if risk_edge_runtime:
+        if risk_edge_runtime or horizon_confirm_runtime:
+            experiment = "RISK_EDGE" if risk_edge_runtime else "HORIZON_CONFIRM"
+            prefix = experiment.lower()
             # Validate the already accepted F4E positive and negative pilot endpoints.
             expected = {2024: (32444.264229523174, 27317.769428364725),
                         2025: (88.26028195345626, 79.55224000727947)}[year]
@@ -259,7 +274,7 @@ def main(plan_path, manifest, original_book, runtime, out, *,
                     "F4E frozen pilot endpoint mismatch")
             _, book, use_a, use_b = contender
             with ThreadPoolExecutor(max_workers=jobs) as pool:
-                disabled = list(pool.map(run, [("RISK_EDGE_DISABLED_CONTROL", book, use_a, use_b, c)
+                disabled = list(pool.map(run, [(experiment + "_DISABLED_CONTROL", book, use_a, use_b, c)
                                               for c in (1, 2)]))
                 risk_parity = {}
                 for cost, ((new_row, new_path), (old_row, old_path)) in enumerate(
@@ -268,13 +283,13 @@ def main(plan_path, manifest, original_book, runtime, out, *,
                     risk_parity[cost] = {key: new[key] == old[key] for key in PARITY_FIELDS}
                     risk_parity[cost]["EndingBalance"] = new_row["balance"] == old_row["balance"]
                     risk_parity[cost]["Switches"] = new["CP220F"]["Switches"] == old["CP220F"]["Switches"]
-                    require(all(risk_parity[cost].values()), f"F4F disabled parity failed at {cost}x")
-                atomic(out / "risk_edge_disabled_parity.json", {
+                    require(all(risk_parity[cost].values()), f"{experiment} disabled parity failed at {cost}x")
+                atomic(out / (prefix + "_disabled_parity.json"), {
                     "status": "DISABLED_PARITY_PASS_ACTIVE_UNCONFIRMED", "start": year,
-                    "f4e_disabled_risk_edge_parity": risk_parity,
+                    ("f4e_disabled_" + prefix + "_parity"): risk_parity,
                     "rows": [row for row, _ in challengers + disabled],
                 })
-                enabled = list(pool.map(run, [("RISK_EDGE_ENABLED", book, use_a, use_b, c)
+                enabled = list(pool.map(run, [(experiment + "_ENABLED", book, use_a, use_b, c)
                                              for c in (1, 2)]))
             comparisons = []
             for cost, ((new, _), (old, _)) in enumerate(zip(enabled, challengers, strict=True), 1):
@@ -286,9 +301,9 @@ def main(plan_path, manifest, original_book, runtime, out, *,
                     "strict_growth": new["balance"] > old["balance"],
                     "risk_pass": new["dd"] < 60 and new["margin"] <= 50,
                 })
-            atomic(out / "risk_edge_terminal.json", {
+            atomic(out / (prefix + "_terminal.json"), {
                 "status": "PILOT_COMPLETE_NOT_PRODUCTION_QUALIFIED", "start": year,
-                "f4e_disabled_risk_edge_parity": risk_parity,
+                ("f4e_disabled_" + prefix + "_parity"): risk_parity,
                 "comparisons": comparisons,
                 "rows": [row for row, _ in challengers + disabled + enabled],
                 "paired_non_regression": all(c["non_regression"] and c["risk_pass"] for c in comparisons),
@@ -349,6 +364,8 @@ if __name__ == "__main__":
     parser.add_argument("--transfer-manifest", type=Path)
     parser.add_argument("--risk-edge-runtime", type=Path)
     parser.add_argument("--risk-edge-dll-sha256")
+    parser.add_argument("--horizon-confirm-runtime", type=Path)
+    parser.add_argument("--horizon-confirm-dll-sha256")
     parser.add_argument("--select", nargs="+", metavar="VARIANT:COST")
     args = parser.parse_args()
     if args.jobs < 1:
@@ -362,4 +379,6 @@ if __name__ == "__main__":
          transfer_manifest=args.transfer_manifest.resolve() if args.transfer_manifest else None,
          selected_arms=args.select,
          risk_edge_runtime=args.risk_edge_runtime.resolve() if args.risk_edge_runtime else None,
-         risk_edge_dll_sha256=args.risk_edge_dll_sha256)
+         risk_edge_dll_sha256=args.risk_edge_dll_sha256,
+         horizon_confirm_runtime=args.horizon_confirm_runtime.resolve() if args.horizon_confirm_runtime else None,
+         horizon_confirm_dll_sha256=args.horizon_confirm_dll_sha256)
