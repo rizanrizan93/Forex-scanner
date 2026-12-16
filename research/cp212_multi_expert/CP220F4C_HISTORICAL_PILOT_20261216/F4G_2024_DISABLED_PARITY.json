@@ -1,0 +1,44 @@
+{
+  "classification": "ACTUAL_NATIVE_F4G_DISABLED_2024_CONTROL",
+  "start": 2024,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "runtime_dll_sha256": "9d87008c55015724bbb5ea8f1375f7a151e5cd188a558841ed3ef9260f42cf34",
+  "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+  "manifest_sha256": "9d5fff3a54a6ef3a10a962b3703999049151005127c779b1ba990db820e97153",
+  "pairwise_book_sha256": "20c6ff337a3802dc23052adf0680e2d001fcd6b4b5a1efee99be538d6587b526",
+  "cohort_book_sha256": "caeae64d6f7c2c25775dfc1c1bac7880d338f0a0007d71c724250f65d8a57984",
+  "parity_fields": [
+    "Ledger",
+    "OrderLedger",
+    "CashLedger",
+    "EquityCurve",
+    "Monthly",
+    "Annual",
+    "EndingBalance",
+    "Switches"
+  ],
+  "parity_both_costs": true,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 32444.264229523174,
+      "dd": 54.191977019735496,
+      "margin": 40.940948300127204,
+      "baskets": 304,
+      "switches": 23,
+      "receipt_sha256": "89e3b077946a12fc9a6ca0319db56caefff81a493e41014ae2d87489ec053725"
+    },
+    {
+      "cost": 2,
+      "balance": 27317.769428364725,
+      "dd": 53.90119312804277,
+      "margin": 40.60135898379608,
+      "baskets": 305,
+      "switches": 20,
+      "receipt_sha256": "df7fe1d5e3b52208c1c8e53c4380a10367b3f62d40b4234348e6e42467886434"
+    }
+  ],
+  "status": "DISABLED_PARITY_PASS_ACTIVE_NOT_YET_RECORDED"
+}
