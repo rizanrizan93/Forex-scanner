@@ -57,7 +57,7 @@ def apply(root):
    T(CrossWalletBest(gbooks,t,100,"I",true,new HashSet<string>{"I","X","M"}).Mode=="G","F4H G evaluated without starving base modes");
    T(CrossWalletBest(gbooks,t,100,"I",false,new HashSet<string>{"I","X","M"}).Mode=="I","F4H G requires prior BTC");
    gbooks["grow"]["G"]=Scale4(100,-.006);
-   gbooks["base"]["X"]=Scale4(100,.006);
+   gbooks["base"]["X"]=Scale4(100,.006);gbooks["grow"]["X"]=gbooks["base"]["X"];
    T(CrossWalletBest(gbooks,t,100,"G",true,new HashSet<string>()).Mode=="X","F4H G can exit to base mode");
    T(CrossWalletBest(gbooks,t,1,"I",true,new HashSet<string>()).Mode=="I","F4H comparable capital mandatory");
   }finally{Environment.SetEnvironmentVariable("RESEARCH_CP220F4_GROWTH_ALL",savedG);}
