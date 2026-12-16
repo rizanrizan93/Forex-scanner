@@ -1,0 +1,368 @@
+{
+  "checkpoint": "CP220F4_NATIVE_QUALIFICATION_20261216",
+  "scope": "historical research, actual USD 100 shared wallet, leverage 1:200",
+  "native_donor_arms_reused": 36,
+  "rolling": [
+    {
+      "start": 2012,
+      "end": 2016,
+      "full_five_years": true,
+      "f3": {
+        "1": 479055.3974999354,
+        "2": 264065.8735001413
+      },
+      "native": {}
+    },
+    {
+      "start": 2013,
+      "end": 2017,
+      "full_five_years": true,
+      "f3": {
+        "1": 35743.71849997623,
+        "2": 213.7280000001368
+      },
+      "native": {}
+    },
+    {
+      "start": 2014,
+      "end": 2018,
+      "full_five_years": true,
+      "f3": {
+        "1": 7885.535999993813,
+        "2": 2597.670000002875
+      },
+      "native": {}
+    },
+    {
+      "start": 2015,
+      "end": 2019,
+      "full_five_years": true,
+      "f3": {
+        "1": 1626.1692316404988,
+        "2": 492.7101287707568
+      },
+      "native": {}
+    },
+    {
+      "start": 2016,
+      "end": 2020,
+      "full_five_years": true,
+      "f3": {
+        "1": 123646.11210923435,
+        "2": 6205.525464899021
+      },
+      "native": {}
+    },
+    {
+      "start": 2017,
+      "end": 2021,
+      "full_five_years": true,
+      "f3": {
+        "1": 192719.55472182386,
+        "2": 29787.330823071632
+      },
+      "native": {}
+    },
+    {
+      "start": 2018,
+      "end": 2022,
+      "full_five_years": true,
+      "f3": {
+        "1": 1440571.8999783436,
+        "2": 2162.7550470189253
+      },
+      "native": {}
+    },
+    {
+      "start": 2019,
+      "end": 2023,
+      "full_five_years": true,
+      "f3": {
+        "1": 12917543.646310134,
+        "2": 1755322.1827006333
+      },
+      "native": {}
+    },
+    {
+      "start": 2020,
+      "end": 2024,
+      "full_five_years": true,
+      "f3": {
+        "1": 808584.3986317539,
+        "2": 120134.85459174715
+      },
+      "native": {}
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "full_five_years": true,
+      "f3": {
+        "1": 3678305.4774858416,
+        "2": 19810.699287967844
+      },
+      "native": {}
+    },
+    {
+      "start": 2022,
+      "end": 2026,
+      "full_five_years": false,
+      "f3": {
+        "1": 16714917.646241073,
+        "2": 1255258.9178489025
+      },
+      "native": {}
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "full_five_years": false,
+      "f3": {
+        "1": 509.4677691002404,
+        "2": 259.0889991937653
+      },
+      "native": {
+        "AB_EXPANDED": {
+          "2": {
+            "balance": 17935.352148807928,
+            "dd": 56.61831810186953,
+            "margin": 42.803456065876574,
+            "baskets": 284,
+            "receipt_sha256": "e599602bfd1a96603cd0e0f201b3613492c4a44ade0e60c994e31387f5df6d58",
+            "ledger_residual": 4.729372449219227e-11,
+            "order_ledger_residual": 4.3655745685100555e-11,
+            "switches": 14,
+            "cohort_switches": 11,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 69.22467648035719
+          }
+        }
+      },
+      "prior_verified_receipts": "See HISTORICAL_ABLATION_PROGRESS.json for 11 prior arms."
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "full_five_years": false,
+      "f3": {
+        "1": 19543.862713041,
+        "2": 15101.123438760125
+      },
+      "native": {
+        "A_EXPANDED": {
+          "1": {
+            "balance": 19543.862713041,
+            "dd": 55.905616790964366,
+            "margin": 44.569890614878645,
+            "baskets": 305,
+            "receipt_sha256": "94a061076e67c65b0849f431eb29e3ab15a98e28237a226be48fad56611a7a89",
+            "ledger_residual": 5.820766091346741e-11,
+            "order_ledger_residual": 5.4569682106375694e-11,
+            "switches": 13,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          },
+          "2": {
+            "balance": 15101.123438760125,
+            "dd": 55.37950531005169,
+            "margin": 44.14364536310518,
+            "baskets": 308,
+            "receipt_sha256": "f3aa035eb896bf75794bf6c2f1636d6b5cca0e06fd72d902e782484c2b4909fa",
+            "ledger_residual": 6.366462912410498e-11,
+            "order_ledger_residual": 6.184563972055912e-11,
+            "switches": 13,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          }
+        },
+        "A_ORIGINAL": {
+          "1": {
+            "balance": 19543.862713041,
+            "dd": 55.905616790964366,
+            "margin": 44.569890614878645,
+            "baskets": 305,
+            "receipt_sha256": "79c882c9260869db685c8f3ebd944f7a80c13e89c4b64adffc89c00131fd67c3",
+            "ledger_residual": 5.820766091346741e-11,
+            "order_ledger_residual": 5.4569682106375694e-11,
+            "switches": 13,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          },
+          "2": {
+            "balance": 15101.123438760125,
+            "dd": 55.37950531005169,
+            "margin": 44.14364536310518,
+            "baskets": 308,
+            "receipt_sha256": "d6b1b93b56471b810f717d2d422500e66dd1bf6db40e98f8e93151ed12e55bf4",
+            "ledger_residual": 6.366462912410498e-11,
+            "order_ledger_residual": 6.184563972055912e-11,
+            "switches": 13,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          }
+        },
+        "B_ORIGINAL": {
+          "1": {
+            "balance": 28941.137609247307,
+            "dd": 55.905616790964366,
+            "margin": 43.704689850745424,
+            "baskets": 256,
+            "receipt_sha256": "783614153eadf50f7d9737a5e5a1410763c7b708878e07e39838420925916b29",
+            "ledger_residual": 7.275957614183426e-12,
+            "order_ledger_residual": 7.275957614183426e-12,
+            "switches": 14,
+            "cohort_switches": 1,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.4808299686804394
+          },
+          "2": {
+            "balance": 24129.624840892717,
+            "dd": 55.37950531005169,
+            "margin": 44.21418332378182,
+            "baskets": 259,
+            "receipt_sha256": "951e4498cb392092176f38f8d602f2dc2d6d708007064e5c113b374b99427e1d",
+            "ledger_residual": 4.3655745685100555e-11,
+            "order_ledger_residual": 4.001776687800884e-11,
+            "switches": 14,
+            "cohort_switches": 1,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.5978695186981318
+          }
+        },
+        "EXPANDED_BOOK_CONTROL": {
+          "1": {
+            "balance": 19543.862713041,
+            "dd": 55.905616790964366,
+            "margin": 44.569890614878645,
+            "baskets": 305,
+            "receipt_sha256": "5df464f5b505e4661dda02f7a51f9afcf321eaa17a3a6560a17cb1540e88cda8",
+            "ledger_residual": 5.820766091346741e-11,
+            "order_ledger_residual": 5.4569682106375694e-11,
+            "switches": 13,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          },
+          "2": {
+            "balance": 15101.123438760125,
+            "dd": 55.37950531005169,
+            "margin": 44.14364536310518,
+            "baskets": 308,
+            "receipt_sha256": "6593fd2a1c402856c6487cfea608438083d317627ce3554a00aa50c7d72b32d7",
+            "ledger_residual": 6.366462912410498e-11,
+            "order_ledger_residual": 6.184563972055912e-11,
+            "switches": 13,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          }
+        }
+      },
+      "paired_checks": {
+        "A_EXPANDED": {
+          "positive_both": true,
+          "exceeds_f3_both": false,
+          "risk_gate_both": true,
+          "million_both": false
+        },
+        "A_ORIGINAL": {
+          "positive_both": true,
+          "exceeds_f3_both": false,
+          "risk_gate_both": true,
+          "million_both": false
+        },
+        "B_ORIGINAL": {
+          "positive_both": true,
+          "exceeds_f3_both": true,
+          "risk_gate_both": true,
+          "million_both": false
+        },
+        "EXPANDED_BOOK_CONTROL": {
+          "positive_both": true,
+          "exceeds_f3_both": false,
+          "risk_gate_both": true,
+          "million_both": false
+        }
+      }
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "full_five_years": false,
+      "f3": {
+        "1": 88.26028195345626,
+        "2": 79.55224000727947
+      },
+      "native": {}
+    },
+    {
+      "start": 2026,
+      "end": 2026,
+      "full_five_years": false,
+      "f3": {
+        "1": 293.5815999999694,
+        "2": 287.28910000001
+      },
+      "native": {}
+    }
+  ],
+  "physical_prefix": [
+    {
+      "variant": "AB_EXPANDED",
+      "cost": 2,
+      "start": 2023,
+      "short_cutoff": "2025-12-31T21:58:00+00:00",
+      "compare_before": "2025-01-01T00:00:00+00:00",
+      "full_receipt_sha256": "e599602bfd1a96603cd0e0f201b3613492c4a44ade0e60c994e31387f5df6d58",
+      "short_receipt_sha256": "e53071615ff0be828be4746afd761922436a293afce6fb23ec2556ddbff1f5dd",
+      "physical_input_sha256": {
+        "prefix/macro.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "prefix/btc.csv": "ec28e9fbb17f799679ddec8737265d17e0cf2779cf59cd596219d1f2908c767e",
+        "prefix/eur.csv": "b310d0b3142427a5547ed8abc778680c603222a120510f2e5e47587789cf9d1f",
+        "prefix/xau.csv": "91cb322ec0aaacf19424746b368df5c67ec26600fa66735d0ee1c415ffe52c28",
+        "prefix/market/market_daily.csv": "3692cea79e2c29ffd464464795a8bcc29972e74a201136953a10e5a4231c8d37",
+        "prefix/seed/base40057_symbol0.bin": "7935e5fc1fef6ea1d8342335a8088f3921850e51545c962ef863a1f79522ef60",
+        "prefix/seed/base40057_symbol1.bin": "2e2655b19706d39439ae60ca420c2018152035a192af602a4a59520060b41dda"
+      },
+      "shadow_book_sha256": "f53d355e77ddc9df293db087f67372f70a948db29931a5d9ae4ba6df98b7f3e7",
+      "fields": {
+        "OrderLedger": {
+          "identical": true,
+          "rows_full": 213,
+          "rows_short": 213
+        },
+        "CashLedger": {
+          "identical": true,
+          "rows_full": 31989,
+          "rows_short": 31989
+        },
+        "EquityCurve": {
+          "identical": true,
+          "rows_full": 1432,
+          "rows_short": 1432
+        },
+        "Ledger": {
+          "identical": true,
+          "rows_full": 124,
+          "rows_short": 124
+        },
+        "Switches": {
+          "identical": true,
+          "rows_full": 10,
+          "rows_short": 10
+        }
+      },
+      "pass": true
+    }
+  ],
+  "continuous_f3": {
+    "1": 2730925883.614055,
+    "2": 2256008259.1810226
+  },
+  "continuous_candidate": null,
+  "mc": "deferred during financial qualification"
+}

@@ -36,11 +36,14 @@ def validate_runtime(runtime, expected):
 
 def main(plan_path, manifest, original_book, runtime, out, *,
          year=2023, jobs=1, legacy_runtime=None, controls_only=False,
-         cross_wallet_runtime=None, cross_wallet_dll_sha256=None):
+         cross_wallet_runtime=None, cross_wallet_dll_sha256=None, transfer_manifest=None,
+         selected_arms=None):
     root = plan_path.parent
     plan = json.loads(plan_path.read_text())
     require(plan["schema"] == "CP220F4C_PLAN_V1", "plan schema")
     require(manifest is not None or controls_only, "full ablation requires cohort manifest")
+    require(not selected_arms or not (controls_only or legacy_runtime or cross_wallet_runtime or transfer_manifest),
+            "selected arms cannot be combined with a parity or transfer experiment")
     plan_sha = sha(plan_path)
     original_sha = sha(original_book)
     manifest_sha = None
@@ -65,9 +68,29 @@ def main(plan_path, manifest, original_book, runtime, out, *,
         require(path.is_relative_to(root) and path.is_file() and sha(path) == digest,
                 "locked input " + rel)
 
+    primary_id = f"Y{year}_C100"
+    if transfer_manifest:
+        require(not controls_only and not cross_wallet_runtime and manifest is not None,
+                "cohort transfer is an independent adaptive ablation")
+        wider = json.loads(transfer_manifest.read_text())
+        require(wider["schema"] == "CP220F4C_NATIVE_COHORT_V1", "transfer manifest schema")
+        wider_plan_file = transfer_manifest.parent / wider["plan"]
+        require(sha(wider_plan_file) == wider["plan_sha256"], "transfer plan hash")
+        wider_plan = json.loads(wider_plan_file.read_text())
+        require(wider_plan["runtime_dll_sha256"] == plan["runtime_dll_sha256"], "transfer runtime identity")
+        spec = next(x for x in plan["cohorts"] if x["id"] == primary_id)
+        primary = next(x for x in wider_plan["cohorts"] if x["id"] == primary_id)
+        require(spec == primary, "transfer changed the primary cohort")
+        local_record = next(x for x in native["cohorts"] if x["id"] == primary_id)
+        transferred_record = next(x for x in wider["cohorts"] if x["id"] == primary_id)
+        require(all(local_record["arms"][m][c]["receipt_sha256"]
+                    == transferred_record["arms"][m][c]["receipt_sha256"]
+                    for m in ("I", "X", "M") for c in ("1", "2")), "transfer changed native primary receipts")
+        manifest = transfer_manifest
+        manifest_sha = sha(manifest)
+
     out.mkdir(parents=True, exist_ok=True)
     pair, cohort, book_audit = (out / name for name in ("pairwise.csv", "cohort.csv", "book_audit.json"))
-    primary_id = f"Y{year}_C100"
     audit = {}
     if not controls_only:
         if book_audit.exists():
@@ -175,19 +198,24 @@ def main(plan_path, manifest, original_book, runtime, out, *,
         print(year, name, cost, row["balance"], flush=True)
         return row, receipt
 
+    if selected_arms:
+        available = {f"{variant[0]}:{cost}": (*variant, cost) for variant in variants for cost in (1, 2)}
+        require(all(arm in available for arm in selected_arms), "unknown arm; use VARIANT:1 or VARIANT:2")
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            for _ in pool.map(run, [available[arm] for arm in dict.fromkeys(selected_arms)]):
+                pass
+        return
+
     if cross_wallet_runtime:
-        terminal = json.loads((out / "terminal.json").read_text())
-        require(terminal["status"] == "ABLATION_COMPLETE", "finish the F4C experiment first")
         control = ("CROSS_WALLET_DISABLED_CONTROL", pair, True, True)
         contender = ("CROSS_WALLET_EXPANDED", pair, True, True)
         with ThreadPoolExecutor(max_workers=jobs) as pool:
+            comparable = [(*variants[-1], cost) for cost in (1, 2)]
+            previous_controls = list(pool.map(run, comparable))
             candidate_controls = list(pool.map(run, [(*control, cost) for cost in (1, 2)]))
             parity = {}
-            for cost, (new_record, new_path) in enumerate(candidate_controls, 1):
-                previous = out / "AB_EXPANDED" / str(cost)
-                old_record = json.loads((previous / "accepted.json").read_text())
-                old_path = previous / new_path.name
-                require(sha(old_path) == old_record["receipt_sha256"], "F4C paired control SHA")
+            for cost, ((new_record, new_path), (old_record, old_path)) in enumerate(
+                    zip(candidate_controls, previous_controls, strict=True), 1):
                 new, old = read_receipt(new_path), read_receipt(old_path)
                 parity[cost] = {key: new[key] == old[key] for key in PARITY_FIELDS}
                 parity[cost]["EndingBalance"] = new_record["balance"] == old_record["balance"]
@@ -196,6 +224,18 @@ def main(plan_path, manifest, original_book, runtime, out, *,
         atomic(out / "cross_wallet_terminal.json", {
             "native_f4c_financial_trace_parity": parity,
             "rows": [row for row, _ in candidate_controls + challengers],
+        })
+        return
+
+    if transfer_manifest:
+        require((out / "frozen_parity.json").exists(), "transfer requires verified original financial control")
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            controls = list(pool.map(run, [(*variants[0], cost) for cost in (1, 2)]))
+            challenger = ("B_TRANSFER", original_book, False, True)
+            transfers = list(pool.map(run, [(*challenger, cost) for cost in (1, 2)]))
+        atomic(out / "transfer_terminal.json", {
+            "status": "TRANSFER_COMPLETE", "manifest_sha256": manifest_sha,
+            "rows": [row for row, _ in controls + transfers],
         })
         return
 
@@ -237,6 +277,8 @@ if __name__ == "__main__":
     parser.add_argument("--controls-only", action="store_true")
     parser.add_argument("--cross-wallet-runtime", type=Path)
     parser.add_argument("--cross-wallet-dll-sha256")
+    parser.add_argument("--transfer-manifest", type=Path)
+    parser.add_argument("--select", nargs="+", metavar="VARIANT:COST")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
@@ -245,4 +287,6 @@ if __name__ == "__main__":
          legacy_runtime=args.legacy_runtime.resolve() if args.legacy_runtime else None,
          controls_only=args.controls_only,
          cross_wallet_runtime=args.cross_wallet_runtime.resolve() if args.cross_wallet_runtime else None,
-         cross_wallet_dll_sha256=args.cross_wallet_dll_sha256)
+         cross_wallet_dll_sha256=args.cross_wallet_dll_sha256,
+         transfer_manifest=args.transfer_manifest.resolve() if args.transfer_manifest else None,
+         selected_arms=args.select)

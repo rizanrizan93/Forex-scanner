@@ -13,16 +13,27 @@ from prepare_f4_2023_plan import DLL, FLAGS, LOCKS, PROFILE
 CUTOFF_2026 = "2026-10-09T20:59:00Z"
 
 
-def archived_window(year, audit):
+def archived_window(year, audit, continuous=False):
+    if continuous:
+        row = audit["continuous"]
+        require(row["start"] == year, "continuous archive start mismatch")
+        return (row["end"], row["adaptive"][0]["ActualCutoff"], row["reference"],
+                {str(x["cost"]): x["EndingBalance"] for x in row["adaptive"]},
+                row["book_sha256"], row["input_hashes"], 2011)
     if "rolling_new" in audit:
         row = next(row for row in audit["rolling_new"] if row["start"] == year)
         return (row["end"], row["adaptive"][0]["ActualCutoff"], row["reference"],
                 {str(x["cost"]): x["EndingBalance"] for x in row["adaptive"]},
-                row["book_sha256"], row["input_hashes"])
+                row["book_sha256"], row["input_hashes"], year - 3)
     row = audit["new"][str(year)]
-    require(year == 2025 and row["warmup"] == year - 3, "unexpected partial window contract")
-    return (2026, row["cutoff"], row["standalone"],
-            {"1": 88.26028195345626, "2": 79.55224000727947}, row["book_sha256"], {})
+    summary = next(x for x in audit.get("new_rows", audit.get("rows", [])) if x[0] == year)
+    fields = dict(zip(audit["columns"], summary, strict=True))
+    balance_keys = ("normal", "stress") if "normal" in fields else ("balance_normal", "balance_stress")
+    balances = {str(i): fields[key] for i, key in enumerate(balance_keys, 1)}
+    aliases = {"xau": "xau.csv", "eur": "eur.csv", "btc": "btc.csv", "daily": "market/market_daily.csv"}
+    input_locks = {aliases.get(k, k): v for k, v in row.get("input_hashes", {}).items()}
+    return (summary[1], row["cutoff"], row.get("standalone", row.get("reference")),
+            balances, row["book_sha256"], input_locks, row["warmup"])
 
 
 def stage_price(src, dst, warmup, end_year, cutoff):
@@ -34,14 +45,14 @@ def stage_price(src, dst, warmup, end_year, cutoff):
         for row in src:
             if row[:4] >= upper or (intraday_cut and row[:19] > intraday_cut):
                 break
-            if row[:4] >= lower:
+            if row[:len(lower)] >= lower:
                 out.write(row)
 
 
 def prepare(args):
     year = args.year
     audit = json.loads(args.audit.read_text())
-    end, cutoff, donors, f3_end, f3_book, input_locks = archived_window(year, audit)
+    end, cutoff, donors, f3_end, f3_book, input_locks, warmup = archived_window(year, audit, args.continuous)
     root = args.out.resolve()
     canonical = args.recovered.resolve()
     profile_file = args.profile.resolve()
@@ -54,7 +65,14 @@ def prepare(args):
         name = f"{symbol}.csv"
         path = canonical / "canonical" / name
         stream = gzip.open(canonical / "btc.csv.gz", "rb") if symbol == "btc" else path.open("rb")
-        stage_price(stream, root / name, year - 3, end, cutoff)
+        if symbol == "btc" and input_locks.get(name) == "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567":
+            # This is the archived January 2019 physical feed. Native admission
+            # must see no completed BTC mark inside an earlier replay window.
+            from itertools import islice
+            with stream, (root / name).open("wb") as dst:
+                dst.writelines(islice(stream, 44641))
+        else:
+            stage_price(stream, root / name, warmup, end, cutoff)
     max_ticks = (date(end + 1, 1, 1).toordinal() - 1) * 864000000000
     daily = "market/market_daily.csv"
     with (canonical / "pilot" / daily).open("rb") as src, (root / daily).open("wb") as dst:
@@ -109,7 +127,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("audit", "out", "recovered", "profile"):
         parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--year", type=int, choices=(2018, 2020, 2021, 2025), required=True)
+    parser.add_argument("--year", type=int, choices=range(2012, 2027), required=True)
+    parser.add_argument("--continuous", action="store_true")
     parser.add_argument("--capitals", type=int, nargs="+", default=[100])
     args = parser.parse_args()
     require(100 in args.capitals and len(set(args.capitals)) == len(args.capitals)
