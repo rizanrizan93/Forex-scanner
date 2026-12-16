@@ -2,6 +2,8 @@
 
 [Fokus pertumbuhan terbaru dan kriteria pemilihan kandidat](GROWTH_PRIORITY_20261216.md)
 
+[Paired 2023–2024 audit](ADJACENT_START_AUDIT.md) · [Rolling balance comparison](ROLLING_BALANCE_COMPARISON_2012_2026.csv)
+
 [F4S rolling and continuous resume](F4S_RESUME_START_HERE.md) · [F4S balance CSV](F4S_ROLLING_BALANCES_2012_2026.csv) · [F4T terminal pilot](F4T_MASK6_TERMINAL.json)
 
 [Historical F4C/F4E qualification and rolling status](NATIVE_QUALIFICATION.md)
