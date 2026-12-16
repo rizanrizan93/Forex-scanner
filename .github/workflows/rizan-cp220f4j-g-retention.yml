@@ -1,0 +1,57 @@
+name: CP220F4J productive G retention research
+on:
+  push:
+    branches: ['research/cp220f4-selector-coverage-20261215']
+    paths: ['.github/workflows/rizan-cp220f4j-g-retention.yml', 'research/cp212_multi_expert/cp220/apply_cp220f4j_g_retention.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp205c-protected-recovery-source
+          run-id: 49133708353
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/source
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Verify frozen source, integrate growth-first core
+        shell: bash
+        run: |
+          set -euo pipefail
+          s="$RUNNER_TEMP/source"
+          (cd "$s" && sha256sum -c SHA256SUMS)
+          python research/cp212_multi_expert/cp220/apply_cp220f.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f2.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f3.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f4a.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f4b.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f4c.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f4e_cross_wallet.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f4f_risk_edge.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f4g_horizon_confirm.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f4h_growth_all.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f4i_bootstrap.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f4j_g_retention.py "$s"
+          out="$RUNNER_TEMP/cp220f4j"
+          mkdir -p "$out"
+          dotnet publish "$s/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$out/runtime" | tee "$out/build.log"
+          for test in v3 adaptive-growth cp187 cp198 early-risk cp201 cp220 cp220b cp220f cp220f4c; do
+            "$out/runtime/NovemberReplay" --"$test"-selftest | tee "$out/$test.log"
+          done
+          (cd "$out/runtime" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cp220f4j-g-retention-runtime
+          path: ${{ runner.temp }}/cp220f4j
+          if-no-files-found: error
+          retention-days: 30
