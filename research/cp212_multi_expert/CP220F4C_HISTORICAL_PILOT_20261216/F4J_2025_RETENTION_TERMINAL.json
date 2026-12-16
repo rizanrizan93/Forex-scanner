@@ -1,0 +1,66 @@
+{
+  "classification": "ACTUAL_NATIVE_F4J_PRODUCTIVE_G_RETENTION_2025",
+  "start": 2025,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "runtime_dll_sha256": "5bdea51d56f87979d74927a9c3a747190ff6c95d24ad6131170a3523a399f6b7",
+  "artifact_id": 16984551238,
+  "build_run": 49768688995,
+  "selector_fixtures": 58,
+  "cohort_sha256": "b14a28e446bb5bfd549f21fad5be4beca0f9707d118d98381b168a6b6f670b5e",
+  "rows": [
+    {
+      "cost": 1,
+      "baseline": 88.26028195345626,
+      "balance": 126.49202688557025,
+      "delta_pct": 43.31704373239524,
+      "dd": 52.823722076593896,
+      "margin": 30.731326647705522,
+      "baskets": 104,
+      "PF": 1.0860990053670976,
+      "switches": 6,
+      "G_entries": 1,
+      "G_exits": 2,
+      "receipt_sha256": "6ced73ec503988bb49b37d8e8c95b29c176b317bddb09e00aad7fc93c9b955a7",
+      "ledger_residual": 8.526512829121202e-13
+    },
+    {
+      "cost": 2,
+      "baseline": 79.55224000727947,
+      "balance": 92.50651540390925,
+      "delta_pct": 16.283985712337447,
+      "dd": 53.718017961207075,
+      "margin": 31.429627840531023,
+      "baskets": 61,
+      "PF": 0.9620440477773288,
+      "switches": 6,
+      "G_entries": 1,
+      "G_exits": 2,
+      "receipt_sha256": "857fe8249070667e0d866a01c6c8323aedfdbfa96efc6c9d09d32a276c92ded4",
+      "ledger_residual": 1.0089706847793423e-12
+    }
+  ],
+  "initial_mode": "G",
+  "bootstrap_at": "2025-01-02T08:10:00Z",
+  "first_exit": "2025-04-08T09:30:00Z",
+  "first_g_segment_pnl_approx": [
+    54.33,
+    30.79
+  ],
+  "G_reentry": {
+    "at": "2025-05-23T06:00:00Z",
+    "from": "M",
+    "to": "G",
+    "subsequent_pnl_approx": [
+      -40.15,
+      -28.51
+    ]
+  },
+  "decision": "PAIRED_GROWTH_IMPROVEMENT_STRESS_REMAINS_BELOW_CAPITAL",
+  "limitations": [
+    "pilot-informed, no OOS qualification",
+    "2024 positive control pending at commit",
+    "no live or MC qualification"
+  ]
+}
