@@ -1,0 +1,49 @@
+{
+  "classification": "ACTUAL_NATIVE_PAIRED_G_PLUS_RESIDUAL_CP117_SEED_PILOT",
+  "start": 2025,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial_actual_wallet": 100,
+  "leverage": 200,
+  "runtime": {
+    "run": 49795727090,
+    "artifact": 16997113633,
+    "dll_sha256": "ad12357c0711186e7d99e6cb9a43829dd5ea985f5f46695efeeb65705022fe34"
+  },
+  "control_exact_financial_parity": true,
+  "rows": [
+    {
+      "cost": 1,
+      "control_balance": 185.19733979243614,
+      "active_balance": 121.1686191568069,
+      "dd": 55.72291161782701,
+      "margin": 35.20002234961069,
+      "baskets": 190,
+      "orders": 207,
+      "PF": 1.0476514059499193,
+      "seed_entries": 118,
+      "seed_budget_blocks": 727,
+      "control_receipt_sha256": "2ea19c6d8726c2053800a7c8d5f458b5f86e32c454c36ee1b107e778ffadba21",
+      "active_receipt_sha256": "d30c45e479f0bf3c4c1e422079b16a9434d0ecb5713d6247440bf5be33f9bda7"
+    },
+    {
+      "cost": 2,
+      "control_balance": 150.16575305695244,
+      "active_balance": 117.4738458339041,
+      "dd": 56.00538258586519,
+      "margin": 35.42008581598261,
+      "baskets": 159,
+      "orders": 175,
+      "PF": 1.0423939920713896,
+      "seed_entries": 87,
+      "seed_budget_blocks": 806,
+      "control_receipt_sha256": "9222ea958092b47bb0359bb88edf2e061e7afa185e1bc7bacb22c5f2e92fc9e0",
+      "active_receipt_sha256": "72a5564d97e9ed584e1b04c5b22f9d6891989676b8cc59e8df5403384446a0df"
+    }
+  ],
+  "decision": "REJECT_PROMOTION_PAIRED_GROWTH_REGRESSION_VS_G; RUN_REQUESTED_FULL_HISTORY_DIAGNOSTIC",
+  "limitations": [
+    "G plus residual recovery seed, no adaptive multi-donor selector in this pilot",
+    "synthetic M1, historical seed library selection not independently out-of-sample",
+    "no production or live qualification"
+  ]
+}
