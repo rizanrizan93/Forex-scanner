@@ -1,0 +1,6 @@
+# F4R independent margin budget — preregistered isolated pilot
+F4P exact 2025 baseline parity and audit found 31/30 EURUSD shared zero admission attempts with margin-only violation, 6/3 XAUUSD margin-only, and many attempts with simultaneous risk and margin violation. The source SharedMarginBudget scales .5*reference by SharedRiskBudget/nominal; entry margin .40 to .45 had no effect in F4N. F4R tests whether independent constraints admit otherwise feasible opportunities.
+
+- Same G standalone $100, 2025 to 2026-10-09, native frozen profile, same locked inputs, 1x/2x costs, same leverage 200, same actual SharedRiskBudget, entry cap .40, hard/post-fill cap .50, per-instrument limits and all other native checks retained.
+- The new opt-in returns reference*.5 in SharedMarginBudget. This DOES relax the dynamic margin scaling in drawdown (effective exposure can increase), but does not raise the maximum margin or risk budget, force a minimum volume, or add funds.
+- F4P grid and F4Q stage carry OFF. Exact disabled financial parity must precede active runs. Record failures; both costs must non-regress, at least one improve materially, DD<60%, margin<=50%, no errors, no forced terminal closes or accounting failure. Preserve F4E and original G. No promotion from a single period. No LIVE or broker-certification claim.
