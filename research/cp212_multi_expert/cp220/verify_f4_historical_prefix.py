@@ -77,8 +77,10 @@ def main(args):
     plan_path = args.plan.resolve()
     root = plan_path.parent
     plan = json.loads(plan_path.read_text())
-    require(args.start <= args.compare_before_year - 1 < args.prefix_end_year,
-            "leave at least one full year between comparison boundary and the terminal cut")
+    boundary = timestamp(args.compare_before_utc or f"{args.compare_before_year}-01-01T00:00:00Z")
+    require(timestamp(f"{args.start}-01-01T00:00:00Z") < boundary
+            < timestamp(f"{args.prefix_end_year + 1}-01-01T00:00:00Z"),
+            "comparison boundary must fall inside the shortened replay")
     mode, use_a, use_b = VARIANTS[args.variant]
     spec = next(c for c in plan["cohorts"] if c["id"] == f"Y{args.start}_C100")
     profile = spec["profiles"]["I"]
@@ -127,7 +129,6 @@ def main(args):
         subprocess.run(cmd, stdout=stream, stderr=subprocess.STDOUT, env=env, check=True)
     short_receipt = out / full_receipt.name
     full, short = read_receipt(full_receipt), read_receipt(short_receipt)
-    boundary = timestamp(f"{args.compare_before_year}-01-01T00:00:00Z")
     short_end = timestamp(short["Summary"]["ActualCutoff"])
     require(boundary < short_end < timestamp(full["Summary"]["ActualCutoff"]), "not a shorter native replay")
     traces = bounded_trace(full, boundary), bounded_trace(short, boundary)
@@ -157,4 +158,5 @@ if __name__ == "__main__":
     parser.add_argument("--cost", type=int, choices=(1, 2), required=True)
     parser.add_argument("--prefix-end-year", type=int, default=2025)
     parser.add_argument("--compare-before-year", type=int, default=2025)
+    parser.add_argument("--compare-before-utc")
     main(parser.parse_args())

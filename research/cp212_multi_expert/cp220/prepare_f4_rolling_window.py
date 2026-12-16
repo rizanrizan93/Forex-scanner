@@ -25,6 +25,16 @@ def archived_window(year, audit, continuous=False):
         return (row["end"], row["adaptive"][0]["ActualCutoff"], row["reference"],
                 {str(x["cost"]): x["EndingBalance"] for x in row["adaptive"]},
                 row["book_sha256"], row["input_hashes"], year - 3)
+    if "new" not in audit:
+        # The early anchor report preserves controls and some donor outcomes.
+        # Historical book hashes were unavailable. Require endpoint parity
+        # against the archived control before qualifying any challenger.
+        cuts = {2012: "2016-12-30T21:58:00Z", 2019: "2023-12-29T21:58:00Z"}
+        require(year in cuts, "missing early anchor contract")
+        row = next(x for x in audit["rows"] if x["start"] == year)
+        locks = {"btc.csv": "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567"} if year == 2012 else {}
+        return (row["end"], cuts[year], row["reference"]["reference"],
+                {"1": row["normal"], "2": row["stress"]}, None, locks, max(2011, year - 3))
     row = audit["new"][str(year)]
     summary = next(x for x in audit.get("new_rows", audit.get("rows", [])) if x[0] == year)
     fields = dict(zip(audit["columns"], summary, strict=True))

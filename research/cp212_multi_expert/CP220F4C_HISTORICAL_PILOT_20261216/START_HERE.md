@@ -1,5 +1,7 @@
 # CP220F4C historical ablation checkpoint
 
+[Current native qualification and rolling status](NATIVE_QUALIFICATION.md)
+
 The 2023 native pilot confirms that comparable-wallet cohort evidence improved the actual $100 shared-wallet replay at both costs. Pairwise fallback and the expanded primary book alone preserved the F3 endpoints.
 
 | 2023 variant | Normal USD | Stress USD | Floating DD normal / stress |

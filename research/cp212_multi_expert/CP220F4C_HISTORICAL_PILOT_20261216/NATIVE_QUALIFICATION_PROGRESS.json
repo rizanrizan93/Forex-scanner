@@ -71,7 +71,86 @@
         "1": 1440571.8999783436,
         "2": 2162.7550470189253
       },
-      "native": {}
+      "native": {
+        "B_ORIGINAL": {
+          "1": {
+            "balance": 1440571.8999783436,
+            "dd": 57.09738162448602,
+            "margin": 45.45247554101675,
+            "baskets": 678,
+            "receipt_sha256": "6138a81e7dd2eaef884cb69147418eb372a638a078c555253f1a620dcfe9d3e2",
+            "ledger_residual": 4.423782229423523e-09,
+            "order_ledger_residual": 4.423782229423523e-09,
+            "cutoff_utc": "2022-12-30T21:58:00+00:00",
+            "baskets_per_month": 11.308264691131019,
+            "switches": 4,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          },
+          "2": {
+            "balance": 2162.7550470189253,
+            "dd": 55.1523045357592,
+            "margin": 41.27426133071327,
+            "baskets": 442,
+            "receipt_sha256": "a082cb050dbf6ccbb55734738389857380e921e374a241e40f01e234d526cc9b",
+            "ledger_residual": 3.54702933691442e-11,
+            "order_ledger_residual": 3.501554601825774e-11,
+            "cutoff_utc": "2022-12-30T21:58:00+00:00",
+            "baskets_per_month": 7.372054562654735,
+            "switches": 5,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          }
+        },
+        "F3_CONTROL": {
+          "1": {
+            "balance": 1440571.8999783436,
+            "dd": 57.09738162448602,
+            "margin": 45.45247554101675,
+            "baskets": 678,
+            "receipt_sha256": "6a0c6ae2ff8294a301388b4222e1762d51519a62b499b5bcc94cd964abe3fcc9",
+            "ledger_residual": 4.423782229423523e-09,
+            "order_ledger_residual": 4.423782229423523e-09,
+            "cutoff_utc": "2022-12-30T21:58:00+00:00",
+            "baskets_per_month": 11.308264691131019,
+            "switches": 4,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          },
+          "2": {
+            "balance": 2162.7550470189253,
+            "dd": 55.1523045357592,
+            "margin": 41.27426133071327,
+            "baskets": 442,
+            "receipt_sha256": "26568432b1a3126b883225f736811ea56fb05c23600e9b9152e13d2858ecf762",
+            "ledger_residual": 3.54702933691442e-11,
+            "order_ledger_residual": 3.501554601825774e-11,
+            "cutoff_utc": "2022-12-30T21:58:00+00:00",
+            "baskets_per_month": 7.372054562654735,
+            "switches": 5,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          }
+        }
+      },
+      "paired_checks": {
+        "B_ORIGINAL": {
+          "positive_both": true,
+          "exceeds_f3_both": false,
+          "risk_gate_both": true,
+          "million_both": false
+        },
+        "F3_CONTROL": {
+          "positive_both": true,
+          "exceeds_f3_both": false,
+          "risk_gate_both": true,
+          "million_both": false
+        }
+      }
     },
     {
       "start": 2019,
@@ -131,6 +210,8 @@
             "receipt_sha256": "e599602bfd1a96603cd0e0f201b3613492c4a44ade0e60c994e31387f5df6d58",
             "ledger_residual": 4.729372449219227e-11,
             "order_ledger_residual": 4.3655745685100555e-11,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 6.273612887000357,
             "switches": 14,
             "cohort_switches": 11,
             "cross_wallet_switches": 0,
@@ -149,6 +230,38 @@
         "2": 15101.123438760125
       },
       "native": {
+        "AB_EXPANDED": {
+          "1": {
+            "balance": 28941.137609247307,
+            "dd": 55.905616790964366,
+            "margin": 43.704689850745424,
+            "baskets": 256,
+            "receipt_sha256": "9bb3540ac38bfc4a03901cc1fcbf42575911eba2de0fc84bd08a9da93c37720c",
+            "ledger_residual": 7.275957614183426e-12,
+            "order_ledger_residual": 7.275957614183426e-12,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 7.6929585016238855,
+            "switches": 14,
+            "cohort_switches": 1,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.4808299686804394
+          },
+          "2": {
+            "balance": 24129.624840892717,
+            "dd": 55.37950531005169,
+            "margin": 44.21418332378182,
+            "baskets": 259,
+            "receipt_sha256": "a3e95562e637b03ccab453df686d448a278f5643e03bf92556b3ac72a7a0d7eb",
+            "ledger_residual": 4.3655745685100555e-11,
+            "order_ledger_residual": 4.001776687800884e-11,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 7.78311035906479,
+            "switches": 14,
+            "cohort_switches": 1,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.5978695186981318
+          }
+        },
         "A_EXPANDED": {
           "1": {
             "balance": 19543.862713041,
@@ -158,6 +271,8 @@
             "receipt_sha256": "94a061076e67c65b0849f431eb29e3ab15a98e28237a226be48fad56611a7a89",
             "ledger_residual": 5.820766091346741e-11,
             "order_ledger_residual": 5.4569682106375694e-11,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 9.165438839825333,
             "switches": 13,
             "cohort_switches": 0,
             "cross_wallet_switches": 0,
@@ -171,6 +286,8 @@
             "receipt_sha256": "f3aa035eb896bf75794bf6c2f1636d6b5cca0e06fd72d902e782484c2b4909fa",
             "ledger_residual": 6.366462912410498e-11,
             "order_ledger_residual": 6.184563972055912e-11,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 9.255590697266237,
             "switches": 13,
             "cohort_switches": 0,
             "cross_wallet_switches": 0,
@@ -186,6 +303,8 @@
             "receipt_sha256": "79c882c9260869db685c8f3ebd944f7a80c13e89c4b64adffc89c00131fd67c3",
             "ledger_residual": 5.820766091346741e-11,
             "order_ledger_residual": 5.4569682106375694e-11,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 9.165438839825333,
             "switches": 13,
             "cohort_switches": 0,
             "cross_wallet_switches": 0,
@@ -199,6 +318,8 @@
             "receipt_sha256": "d6b1b93b56471b810f717d2d422500e66dd1bf6db40e98f8e93151ed12e55bf4",
             "ledger_residual": 6.366462912410498e-11,
             "order_ledger_residual": 6.184563972055912e-11,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 9.255590697266237,
             "switches": 13,
             "cohort_switches": 0,
             "cross_wallet_switches": 0,
@@ -214,6 +335,8 @@
             "receipt_sha256": "783614153eadf50f7d9737a5e5a1410763c7b708878e07e39838420925916b29",
             "ledger_residual": 7.275957614183426e-12,
             "order_ledger_residual": 7.275957614183426e-12,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 7.6929585016238855,
             "switches": 14,
             "cohort_switches": 1,
             "cross_wallet_switches": 0,
@@ -227,10 +350,76 @@
             "receipt_sha256": "951e4498cb392092176f38f8d602f2dc2d6d708007064e5c113b374b99427e1d",
             "ledger_residual": 4.3655745685100555e-11,
             "order_ledger_residual": 4.001776687800884e-11,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 7.78311035906479,
             "switches": 14,
             "cohort_switches": 1,
             "cross_wallet_switches": 0,
             "multiple_of_f3": 1.5978695186981318
+          }
+        },
+        "CROSS_WALLET_DISABLED_CONTROL": {
+          "1": {
+            "balance": 28941.137609247307,
+            "dd": 55.905616790964366,
+            "margin": 43.704689850745424,
+            "baskets": 256,
+            "receipt_sha256": "43972523a358aeb83e7549011165ac925962e22cd80803e9c5760b7edba86898",
+            "ledger_residual": 7.275957614183426e-12,
+            "order_ledger_residual": 7.275957614183426e-12,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 7.6929585016238855,
+            "switches": 14,
+            "cohort_switches": 1,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.4808299686804394
+          },
+          "2": {
+            "balance": 24129.624840892717,
+            "dd": 55.37950531005169,
+            "margin": 44.21418332378182,
+            "baskets": 259,
+            "receipt_sha256": "8ba76d0dbbd9f9b23edd00fa84bf33e6bd699224639b3942ce87c0965deca99f",
+            "ledger_residual": 4.3655745685100555e-11,
+            "order_ledger_residual": 4.001776687800884e-11,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 7.78311035906479,
+            "switches": 14,
+            "cohort_switches": 1,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.5978695186981318
+          }
+        },
+        "CROSS_WALLET_EXPANDED": {
+          "1": {
+            "balance": 32444.264229523174,
+            "dd": 54.191977019735496,
+            "margin": 40.940948300127204,
+            "baskets": 304,
+            "receipt_sha256": "177738b02a818156ce94c471b84c86cf0d7c0585270e28d2ab86a4c1847241cb",
+            "ledger_residual": 1.0913936421275139e-11,
+            "order_ledger_residual": 1.0913936421275139e-11,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 9.135388220678363,
+            "switches": 23,
+            "cohort_switches": 1,
+            "cross_wallet_switches": 10,
+            "multiple_of_f3": 1.66007430086347
+          },
+          "2": {
+            "balance": 27317.769428364725,
+            "dd": 53.90119312804277,
+            "margin": 40.60135898379608,
+            "baskets": 305,
+            "receipt_sha256": "a1721e72fa709de0185e75a094bdc28ffb33c7af527c31f42d1c4da78d0ae30f",
+            "ledger_residual": 6.548361852765083e-11,
+            "order_ledger_residual": 6.184563972055912e-11,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 9.165438839825333,
+            "switches": 20,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 8,
+            "multiple_of_f3": 1.8089892145539368
           }
         },
         "EXPANDED_BOOK_CONTROL": {
@@ -242,6 +431,8 @@
             "receipt_sha256": "5df464f5b505e4661dda02f7a51f9afcf321eaa17a3a6560a17cb1540e88cda8",
             "ledger_residual": 5.820766091346741e-11,
             "order_ledger_residual": 5.4569682106375694e-11,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 9.165438839825333,
             "switches": 13,
             "cohort_switches": 0,
             "cross_wallet_switches": 0,
@@ -255,6 +446,8 @@
             "receipt_sha256": "6593fd2a1c402856c6487cfea608438083d317627ce3554a00aa50c7d72b32d7",
             "ledger_residual": 6.366462912410498e-11,
             "order_ledger_residual": 6.184563972055912e-11,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 9.255590697266237,
             "switches": 13,
             "cohort_switches": 0,
             "cross_wallet_switches": 0,
@@ -263,6 +456,12 @@
         }
       },
       "paired_checks": {
+        "AB_EXPANDED": {
+          "positive_both": true,
+          "exceeds_f3_both": true,
+          "risk_gate_both": true,
+          "million_both": false
+        },
         "A_EXPANDED": {
           "positive_both": true,
           "exceeds_f3_both": false,
@@ -276,6 +475,18 @@
           "million_both": false
         },
         "B_ORIGINAL": {
+          "positive_both": true,
+          "exceeds_f3_both": true,
+          "risk_gate_both": true,
+          "million_both": false
+        },
+        "CROSS_WALLET_DISABLED_CONTROL": {
+          "positive_both": true,
+          "exceeds_f3_both": true,
+          "risk_gate_both": true,
+          "million_both": false
+        },
+        "CROSS_WALLET_EXPANDED": {
           "positive_both": true,
           "exceeds_f3_both": true,
           "risk_gate_both": true,
@@ -297,7 +508,124 @@
         "1": 88.26028195345626,
         "2": 79.55224000727947
       },
-      "native": {}
+      "native": {
+        "B_TRANSFER": {
+          "1": {
+            "balance": 88.26028195345626,
+            "dd": 51.422667012006244,
+            "margin": 32.29844903289557,
+            "baskets": 70,
+            "receipt_sha256": "f73100649f04599a6cb171c63647ec0c932854cd35e62d422dd948c563b6b78d",
+            "ledger_residual": 4.121147867408581e-13,
+            "order_ledger_residual": 4.121147867408581e-13,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 3.293723342698167,
+            "switches": 6,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          },
+          "2": {
+            "balance": 79.55224000727947,
+            "dd": 52.88407816534241,
+            "margin": 28.938819749606566,
+            "baskets": 70,
+            "receipt_sha256": "602736a7ac0264118fb0c39f2a6214099696d16f4c182af9d3e975a929a9f687",
+            "ledger_residual": 1.2789769243681803e-13,
+            "order_ledger_residual": 1.2789769243681803e-13,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 3.293723342698167,
+            "switches": 6,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          }
+        },
+        "F3_CONTROL": {
+          "1": {
+            "balance": 88.26028195345626,
+            "dd": 51.422667012006244,
+            "margin": 32.29844903289557,
+            "baskets": 70,
+            "receipt_sha256": "60694b81d9acdac6ec266b93842ecf77e23186b743dcd4149daff5393bea6a84",
+            "ledger_residual": 4.121147867408581e-13,
+            "order_ledger_residual": 4.121147867408581e-13,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 3.293723342698167,
+            "switches": 6,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          },
+          "2": {
+            "balance": 79.55224000727947,
+            "dd": 52.88407816534241,
+            "margin": 28.938819749606566,
+            "baskets": 70,
+            "receipt_sha256": "3164a9558e25ead5580129e552dd6775d96a5867250e6476ee52fe082de08955",
+            "ledger_residual": 1.2789769243681803e-13,
+            "order_ledger_residual": 1.2789769243681803e-13,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 3.293723342698167,
+            "switches": 6,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          }
+        },
+        "FROZEN_F3": {
+          "1": {
+            "balance": 88.26028195345626,
+            "dd": 51.422667012006244,
+            "margin": 32.29844903289557,
+            "baskets": 70,
+            "receipt_sha256": "e4ed618a74545933f7287a1b862cde19c7bba8965f71ce961f1abbf959aa1b62",
+            "ledger_residual": 4.121147867408581e-13,
+            "order_ledger_residual": 4.121147867408581e-13,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 3.293723342698167,
+            "switches": 6,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          },
+          "2": {
+            "balance": 79.55224000727947,
+            "dd": 52.88407816534241,
+            "margin": 28.938819749606566,
+            "baskets": 70,
+            "receipt_sha256": "008bb48b582143e2060eba7603bb14113f35b4691787f1f4b5087e943f337b7d",
+            "ledger_residual": 1.2789769243681803e-13,
+            "order_ledger_residual": 1.2789769243681803e-13,
+            "cutoff_utc": "2026-10-09T20:59:00+00:00",
+            "baskets_per_month": 3.293723342698167,
+            "switches": 6,
+            "cohort_switches": 0,
+            "cross_wallet_switches": 0,
+            "multiple_of_f3": 1.0
+          }
+        }
+      },
+      "paired_checks": {
+        "B_TRANSFER": {
+          "positive_both": false,
+          "exceeds_f3_both": false,
+          "risk_gate_both": true,
+          "million_both": false
+        },
+        "F3_CONTROL": {
+          "positive_both": false,
+          "exceeds_f3_both": false,
+          "risk_gate_both": true,
+          "million_both": false
+        },
+        "FROZEN_F3": {
+          "positive_both": false,
+          "exceeds_f3_both": false,
+          "risk_gate_both": true,
+          "million_both": false
+        }
+      }
     },
     {
       "start": 2026,

@@ -1,0 +1,108 @@
+{
+  "native_f4c_financial_trace_parity": {
+    "1": {
+      "Ledger": true,
+      "OrderLedger": true,
+      "CashLedger": true,
+      "EquityCurve": true,
+      "Monthly": true,
+      "Annual": true,
+      "EndingBalance": true
+    },
+    "2": {
+      "Ledger": true,
+      "OrderLedger": true,
+      "CashLedger": true,
+      "EquityCurve": true,
+      "Monthly": true,
+      "Annual": true,
+      "EndingBalance": true
+    }
+  },
+  "rows": [
+    {
+      "identity": {
+        "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+        "manifest_sha256": "9d5fff3a54a6ef3a10a962b3703999049151005127c779b1ba990db820e97153",
+        "book_sha256": "20c6ff337a3802dc23052adf0680e2d001fcd6b4b5a1efee99be538d6587b526",
+        "cohort_sha256": "caeae64d6f7c2c25775dfc1c1bac7880d338f0a0007d71c724250f65d8a57984",
+        "runtime_dll_sha256": "e66f628f2cf6b068882f7cfe5afca32b26b3979def55a11e47341f9cfd9e10ca",
+        "variant": "CROSS_WALLET_DISABLED_CONTROL",
+        "start": 2024,
+        "cost": 1
+      },
+      "receipt_sha256": "43972523a358aeb83e7549011165ac925962e22cd80803e9c5760b7edba86898",
+      "balance": 28941.137609247307,
+      "dd": 55.905616790964366,
+      "margin": 43.704689850745424,
+      "baskets": 256,
+      "ledger_residual": 7.275957614183426E-12,
+      "order_ledger_residual": 7.275957614183426E-12,
+      "switch_count": 14,
+      "cross_wallet_switches": 0
+    },
+    {
+      "identity": {
+        "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+        "manifest_sha256": "9d5fff3a54a6ef3a10a962b3703999049151005127c779b1ba990db820e97153",
+        "book_sha256": "20c6ff337a3802dc23052adf0680e2d001fcd6b4b5a1efee99be538d6587b526",
+        "cohort_sha256": "caeae64d6f7c2c25775dfc1c1bac7880d338f0a0007d71c724250f65d8a57984",
+        "runtime_dll_sha256": "e66f628f2cf6b068882f7cfe5afca32b26b3979def55a11e47341f9cfd9e10ca",
+        "variant": "CROSS_WALLET_DISABLED_CONTROL",
+        "start": 2024,
+        "cost": 2
+      },
+      "receipt_sha256": "8ba76d0dbbd9f9b23edd00fa84bf33e6bd699224639b3942ce87c0965deca99f",
+      "balance": 24129.624840892717,
+      "dd": 55.37950531005169,
+      "margin": 44.21418332378182,
+      "baskets": 259,
+      "ledger_residual": 4.3655745685100555E-11,
+      "order_ledger_residual": 4.001776687800884E-11,
+      "switch_count": 14,
+      "cross_wallet_switches": 0
+    },
+    {
+      "identity": {
+        "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+        "manifest_sha256": "9d5fff3a54a6ef3a10a962b3703999049151005127c779b1ba990db820e97153",
+        "book_sha256": "20c6ff337a3802dc23052adf0680e2d001fcd6b4b5a1efee99be538d6587b526",
+        "cohort_sha256": "caeae64d6f7c2c25775dfc1c1bac7880d338f0a0007d71c724250f65d8a57984",
+        "runtime_dll_sha256": "e66f628f2cf6b068882f7cfe5afca32b26b3979def55a11e47341f9cfd9e10ca",
+        "variant": "CROSS_WALLET_EXPANDED",
+        "start": 2024,
+        "cost": 1
+      },
+      "receipt_sha256": "177738b02a818156ce94c471b84c86cf0d7c0585270e28d2ab86a4c1847241cb",
+      "balance": 32444.264229523174,
+      "dd": 54.191977019735496,
+      "margin": 40.940948300127204,
+      "baskets": 304,
+      "ledger_residual": 1.0913936421275139E-11,
+      "order_ledger_residual": 1.0913936421275139E-11,
+      "switch_count": 23,
+      "cross_wallet_switches": 10
+    },
+    {
+      "identity": {
+        "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+        "manifest_sha256": "9d5fff3a54a6ef3a10a962b3703999049151005127c779b1ba990db820e97153",
+        "book_sha256": "20c6ff337a3802dc23052adf0680e2d001fcd6b4b5a1efee99be538d6587b526",
+        "cohort_sha256": "caeae64d6f7c2c25775dfc1c1bac7880d338f0a0007d71c724250f65d8a57984",
+        "runtime_dll_sha256": "e66f628f2cf6b068882f7cfe5afca32b26b3979def55a11e47341f9cfd9e10ca",
+        "variant": "CROSS_WALLET_EXPANDED",
+        "start": 2024,
+        "cost": 2
+      },
+      "receipt_sha256": "a1721e72fa709de0185e75a094bdc28ffb33c7af527c31f42d1c4da78d0ae30f",
+      "balance": 27317.769428364725,
+      "dd": 53.90119312804277,
+      "margin": 40.60135898379608,
+      "baskets": 305,
+      "ledger_residual": 6.548361852765083E-11,
+      "order_ledger_residual": 6.184563972055912E-11,
+      "switch_count": 20,
+      "cross_wallet_switches": 8
+    }
+  ]
+}

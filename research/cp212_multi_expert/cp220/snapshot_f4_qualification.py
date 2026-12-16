@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Summarize accepted native receipts against the unchanged F3 benchmark."""
 import argparse
+import csv
+from datetime import datetime, timezone
+import gzip
 import json
 from pathlib import Path
 
@@ -11,10 +14,10 @@ def load(path):
     return json.loads(path.read_text())
 
 
-def accepted(root, year):
-    attempts = root / "ablation" / str(year)
-    if not attempts.is_dir():
-        attempts = root / "priority" / str(year) / "control"
+def accepted(root, year, continuous=False):
+    priority = root / "priority" / ("continuous" if continuous else str(year)) / "control"
+    pilot = root / "ablation" / str(year)
+    attempts = priority if continuous or not pilot.is_dir() else pilot
     records = {}
     for path in sorted(attempts.glob("*/*/accepted.json")):
         result = load(path)
@@ -27,6 +30,13 @@ def accepted(root, year):
             raise ValueError(f"Wrong run window {path}")
         stats = {k: result[k] for k in ("balance", "dd", "margin", "baskets", "receipt_sha256",
                                          "ledger_residual", "order_ledger_residual")}
+        with gzip.open(receipts[0], "rt") as stream:
+            cutoff = datetime.fromisoformat(json.load(stream)["Summary"]["ActualCutoff"])
+        duration = cutoff - datetime(year, 1, 1, tzinfo=timezone.utc)
+        if duration.total_seconds() <= 0:
+            raise ValueError(f"Invalid actual cutoff {path}")
+        stats.update(cutoff_utc=cutoff.isoformat(),
+                     baskets_per_month=result["baskets"] * (86400 * 365.25 / 12) / duration.total_seconds())
         selector = result["selector"]
         stats.update(switches=len(selector["Switches"]), cohort_switches=selector.get("CohortSwitches", 0),
                      cross_wallet_switches=selector.get("CrossWalletSwitches", 0))
@@ -60,15 +70,30 @@ def main(args):
                     "million_both": all(r["balance"] >= 1_000_000 for r in pair.values()),
                 }
         output["rolling"].append(summary)
+    output["continuous_candidate"] = accepted(args.evidence, 2012, continuous=True) or None
     for p in sorted(args.evidence.glob("PREFIX_*.json")):
         output["physical_prefix"].append(load(p))
     tmp = args.out.with_suffix(".tmp")
     tmp.write_text(json.dumps(output, indent=2) + "\n")
     tmp.replace(args.out)
+    if args.csv:
+        with args.csv.open("w", newline="") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            writer.writerow(["start", "end", "full_five_years", "variant", "cost_multiple", "balance_usd",
+                             "f3_balance_usd", "floating_dd_pct", "margin_pct", "baskets", "baskets_per_month"])
+            for row in output["rolling"]:
+                for cost, control in row["f3"].items():
+                    writer.writerow([row["start"], row["end"], row["full_five_years"], "F3_ARCHIVED", cost,
+                                     control, control, "", "", "", ""])
+                for variant, pair in row["native"].items():
+                    for cost, run in pair.items():
+                        writer.writerow([row["start"], row["end"], row["full_five_years"], variant, cost, run["balance"],
+                                         row["f3"][cost], run["dd"], run["margin"], run["baskets"], run["baskets_per_month"]])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("evidence", "baseline", "out"):
         parser.add_argument("--" + option, type=Path, required=True)
+    parser.add_argument("--csv", type=Path)
     main(parser.parse_args())

@@ -1,0 +1,359 @@
+{
+  "2018": {
+    "F3_normal_vs_stress": {
+      "identical_financial_order_prefix": 0,
+      "first_financial_order": [
+        {
+          "EntryTime": "2018-01-03T09:00:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|636505668000000000|0|1",
+          "ClosingTime": "2018-01-03T10:21:38Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -1.2170000000004677,
+          "Commissions": -0.030000000000000002,
+          "Swap": 0,
+          "NetProfit": -1.2770000000004678
+        },
+        {
+          "EntryTime": "2018-01-03T09:00:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|636505668000000000|0|1",
+          "ClosingTime": "2018-01-03T10:21:38Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -1.2370000000001546,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": -1.3570000000001547
+        }
+      ],
+      "identical_intent_prefix": 18,
+      "first_intent_mismatch": [
+        {
+          "EntryTime": "2018-02-15T07:50:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Sell",
+          "Label": "RZSEED|636542778000000000|0|19",
+          "ClosingTime": "2018-02-15T11:50:00Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": 2.533999999999814,
+          "Commissions": -0.030000000000000002,
+          "Swap": 0,
+          "NetProfit": 2.4739999999998146
+        },
+        {
+          "EntryTime": "2018-02-16T09:45:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|636543711000000000|0|19",
+          "ClosingTime": "2018-02-16T10:01:18Z",
+          "VolumeInUnits": 2000,
+          "GrossProfit": -2.3959999999996207,
+          "Commissions": -0.12000000000000001,
+          "Swap": 0,
+          "NetProfit": -2.635999999999621
+        }
+      ],
+      "prior_wallet_at_first_intent_mismatch": [
+        {
+          "prior_balance": 83.7194999999972,
+          "prior_equity": 84.58949999999761,
+          "prior_equity_at": "2018-02-14T13:00:00Z",
+          "active_mode_from_switch_log": "I",
+          "last_switch_at": null
+        },
+        {
+          "prior_balance": 82.85700000000236,
+          "prior_equity": 83.80700000000247,
+          "prior_equity_at": "2018-02-14T13:00:00Z",
+          "active_mode_from_switch_log": "I",
+          "last_switch_at": null
+        }
+      ],
+      "identical_intent_and_volume_prefix": 3,
+      "first_intent_or_size_mismatch": [
+        {
+          "EntryTime": "2018-01-11T09:30:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Sell",
+          "Label": "RZSEED|636512598000000000|0|4",
+          "ClosingTime": "2018-01-11T09:43:19Z",
+          "VolumeInUnits": 2000,
+          "GrossProfit": -1.6900000000004134,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": -1.8100000000004135
+        },
+        {
+          "EntryTime": "2018-01-11T09:30:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Sell",
+          "Label": "RZSEED|636512598000000000|0|4",
+          "ClosingTime": "2018-01-11T09:43:19Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -0.8649999999998936,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": -0.9849999999998937
+        }
+      ],
+      "identical_basket_prefix": 0,
+      "first_basket_mismatch": [
+        {
+          "Entry": "2018-01-03T09:00:02Z",
+          "Exit": "2018-01-03T10:21:38Z",
+          "Symbol": "EURUSD",
+          "Pnl": -1.2770000000004678,
+          "BalanceAfter": 98.72299999999953,
+          "Children": 1,
+          "ReferenceBalance": 0,
+          "AcceptedChildren": 1,
+          "Origin": "SEED"
+        },
+        {
+          "Entry": "2018-01-03T09:00:02Z",
+          "Exit": "2018-01-03T10:21:38Z",
+          "Symbol": "EURUSD",
+          "Pnl": -1.3570000000001547,
+          "BalanceAfter": 98.64299999999984,
+          "Children": 1,
+          "ReferenceBalance": 0,
+          "AcceptedChildren": 1,
+          "Origin": "SEED"
+        }
+      ],
+      "first_matched_order_net_pnl_decomposition": {
+        "net_pnl_change": -0.07999999999968699,
+        "embedded_charges_excluding_swap_change": -0.06000000000000005,
+        "reported_commission_field_change": -0.030000000000000002,
+        "swap_change": 0,
+        "gross_execution_change": -0.019999999999686935
+      }
+    },
+    "challenger_vs_f3": {
+      "B_ORIGINAL/1": {
+        "identical_financial_order_prefix": 2843,
+        "first_financial_order": [
+          null,
+          null
+        ],
+        "identical_intent_prefix": 2843,
+        "first_intent_mismatch": [
+          null,
+          null
+        ],
+        "prior_wallet_at_first_intent_mismatch": [
+          null,
+          null
+        ],
+        "identical_intent_and_volume_prefix": 2843,
+        "first_intent_or_size_mismatch": [
+          null,
+          null
+        ],
+        "identical_basket_prefix": 678,
+        "first_basket_mismatch": [
+          null,
+          null
+        ],
+        "first_matched_order_net_pnl_decomposition": null,
+        "decision_evidence_checks": 9,
+        "max_dd_trough_at": "2020-09-18T16:22:40Z"
+      }
+    }
+  },
+  "2025": {
+    "F3_normal_vs_stress": {
+      "identical_financial_order_prefix": 0,
+      "first_financial_order": [
+        {
+          "EntryTime": "2025-01-07T10:30:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Sell",
+          "Label": "RZSEED|638718426000000000|0|1",
+          "ClosingTime": "2025-01-07T14:30:00Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": 2.730999999999817,
+          "Commissions": -0.030000000000000002,
+          "Swap": 0,
+          "NetProfit": 2.6709999999998173
+        },
+        {
+          "EntryTime": "2025-01-07T10:30:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Sell",
+          "Label": "RZSEED|638718426000000000|0|1",
+          "ClosingTime": "2025-01-07T14:30:00Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": 2.71100000000013,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": 2.59100000000013
+        }
+      ],
+      "identical_intent_prefix": 37,
+      "first_intent_mismatch": [
+        {
+          "EntryTime": "2025-05-05T08:15:04Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZEF245|638820297000000000|0|1|5",
+          "ClosingTime": "2025-05-05T12:15:00Z",
+          "VolumeInUnits": 5000,
+          "GrossProfit": 9.019999999999584,
+          "Commissions": -0.15,
+          "Swap": 0,
+          "NetProfit": 8.719999999999583
+        },
+        {
+          "EntryTime": "2025-05-05T08:15:04Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZEF245|638820297000000000|0|1|4",
+          "ClosingTime": "2025-05-05T12:15:00Z",
+          "VolumeInUnits": 4000,
+          "GrossProfit": 7.136000000000919,
+          "Commissions": -0.24000000000000002,
+          "Swap": 0,
+          "NetProfit": 6.656000000000919
+        }
+      ],
+      "prior_wallet_at_first_intent_mismatch": [
+        {
+          "prior_balance": 112.82199999998446,
+          "prior_equity": 112.82199999998446,
+          "prior_equity_at": "2025-05-02T12:00:00Z",
+          "active_mode_from_switch_log": "M",
+          "last_switch_at": "2025-05-05T08:10:00Z"
+        },
+        {
+          "prior_balance": 111.29250000000604,
+          "prior_equity": 111.29250000000604,
+          "prior_equity_at": "2025-05-02T12:00:00Z",
+          "active_mode_from_switch_log": "M",
+          "last_switch_at": "2025-05-05T08:10:00Z"
+        }
+      ],
+      "identical_intent_and_volume_prefix": 1,
+      "first_intent_or_size_mismatch": [
+        {
+          "EntryTime": "2025-01-15T07:45:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|638725239000000000|0|2",
+          "ClosingTime": "2025-01-15T15:45:00Z",
+          "VolumeInUnits": 2000,
+          "GrossProfit": 2.8159999999997076,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": 2.6959999999997075
+        },
+        {
+          "EntryTime": "2025-01-15T07:45:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|638725239000000000|0|2",
+          "ClosingTime": "2025-01-15T15:45:00Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": 1.3880000000001669,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": 1.2680000000001668
+        }
+      ],
+      "identical_basket_prefix": 0,
+      "first_basket_mismatch": [
+        {
+          "Entry": "2025-01-07T10:30:02Z",
+          "Exit": "2025-01-07T14:30:00Z",
+          "Symbol": "EURUSD",
+          "Pnl": 2.6709999999998173,
+          "BalanceAfter": 102.67099999999982,
+          "Children": 1,
+          "ReferenceBalance": 0,
+          "AcceptedChildren": 1,
+          "Origin": "SEED"
+        },
+        {
+          "Entry": "2025-01-07T10:30:02Z",
+          "Exit": "2025-01-07T14:30:00Z",
+          "Symbol": "EURUSD",
+          "Pnl": 2.59100000000013,
+          "BalanceAfter": 102.59100000000012,
+          "Children": 1,
+          "ReferenceBalance": 0,
+          "AcceptedChildren": 1,
+          "Origin": "SEED"
+        }
+      ],
+      "first_matched_order_net_pnl_decomposition": {
+        "net_pnl_change": -0.07999999999968743,
+        "embedded_charges_excluding_swap_change": -0.0600000000000005,
+        "reported_commission_field_change": -0.030000000000000002,
+        "swap_change": 0,
+        "gross_execution_change": -0.019999999999686935
+      }
+    },
+    "challenger_vs_f3": {
+      "B_TRANSFER/1": {
+        "identical_financial_order_prefix": 80,
+        "first_financial_order": [
+          null,
+          null
+        ],
+        "identical_intent_prefix": 80,
+        "first_intent_mismatch": [
+          null,
+          null
+        ],
+        "prior_wallet_at_first_intent_mismatch": [
+          null,
+          null
+        ],
+        "identical_intent_and_volume_prefix": 80,
+        "first_intent_or_size_mismatch": [
+          null,
+          null
+        ],
+        "identical_basket_prefix": 70,
+        "first_basket_mismatch": [
+          null,
+          null
+        ],
+        "first_matched_order_net_pnl_decomposition": null,
+        "decision_evidence_checks": 18,
+        "max_dd_trough_at": "2026-08-25T11:17:20Z"
+      },
+      "B_TRANSFER/2": {
+        "identical_financial_order_prefix": 77,
+        "first_financial_order": [
+          null,
+          null
+        ],
+        "identical_intent_prefix": 77,
+        "first_intent_mismatch": [
+          null,
+          null
+        ],
+        "prior_wallet_at_first_intent_mismatch": [
+          null,
+          null
+        ],
+        "identical_intent_and_volume_prefix": 77,
+        "first_intent_or_size_mismatch": [
+          null,
+          null
+        ],
+        "identical_basket_prefix": 70,
+        "first_basket_mismatch": [
+          null,
+          null
+        ],
+        "first_matched_order_net_pnl_decomposition": null,
+        "decision_evidence_checks": 18,
+        "max_dd_trough_at": "2026-07-20T12:20:13Z"
+      }
+    }
+  }
+}
