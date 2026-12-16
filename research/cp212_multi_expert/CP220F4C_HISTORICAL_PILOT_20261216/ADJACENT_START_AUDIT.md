@@ -15,3 +15,6 @@ In the common 2024 calendar section of the A+B stress tests, the 2023 launch ent
 F4U has a preregistered paired native capital-scale gate, built in [Actions run 49817164506](https://github.com/rizanrizan93/Forex-scanner/actions/runs/49817164506). Runtime artifact ID 17008173284, ZIP SHA-256 `afb056c211e768d14ac312b5c134c878d87058d0fbf974c0325dd0bf57029353`, DLL SHA-256 `2d46009f6203e7813133a944ac5be82012332a806e3bfdfd6da266e0f01bee0e`. The build passed all 37 growth-selector fixtures. [Preregistered financial comparison](F4U_CROSS_WALLET_SCALE_PREREG.md).
 
 [Rolling balance comparison for starts 2012–2026](ROLLING_BALANCE_COMPARISON_2012_2026.csv) provides separate columns for frozen F3, diagnostic F4S, and available adaptive F4E/F4U arms. Empty entries await terminal receipts. The first F4S stress pair also showed a material 2023–2024 launch gap in the other direction, USD 43,311.34 versus USD 53.02. It remains diagnostic. The two starts share the October 2026 cutoff. F4S uses the longer physical warmup and a standalone strategy configuration.
+
+
+[Verified F4U start-2023 results and executor resume checkpoint](F4U_2023_RESUME_CHECKPOINT.md). F4U failed historical non-regression on both 2023 costs against the A+B reference.
