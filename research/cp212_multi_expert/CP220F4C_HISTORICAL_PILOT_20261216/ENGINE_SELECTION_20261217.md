@@ -42,3 +42,5 @@ Matriks F4S mencatat 31/32 hasil terminal. Sebanyak 29 receipt mentah diperiksa 
 Target kualifikasi tetap USD 1 juta pada setiap lima tahun penuh, DD di bawah 60%, margin maksimum 50%, uji kausalitas, Monte Carlo controller-in-loop, dan DEMO prospektif sebelum LIVE.
 
 [Saldo rolling lengkap](ROLLING_BALANCE_COMPARISON_2012_2026.csv) · [Audit dan angka presisi](ADJACENT_START_AUDIT_2023_2024.json) · [Bukti F4A+B start 2025](AB_2025_COLD_WALLET_TERMINAL.json) · [Matriks F4S](F4S_MATRIX_RESULTS.json) · [Inventaris arsip privat](NATIVE_EVIDENCE_STORAGE_20261217.md)
+
+[Status continuous normal setelah kegagalan executor](F4S_CONTINUOUS_NORMAL_STATUS_20261217.md).
