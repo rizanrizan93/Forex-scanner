@@ -6,6 +6,7 @@ The 32-arm protocol covers starts 2012–2026 with independent USD 100 wallets a
 
 - [Terminal matrix and diagnostics](F4S_MATRIX_RESULTS.json) enumerates all accepted and missing arms. The 2012 and 2013 normal rows retain the exact upstream terminal summaries and receipt hashes. Their chat-attachment raw ZIP was not available in this workspace, and those two arms were skipped.
 - [Balance CSV](F4S_ROLLING_BALANCES_2012_2026.csv) contains paired costs, growth, drawdown, margin, and basket frequency where evidence is available. Candidate results are never filled from F3 or F4E.
+- [Paired cost-path divergence](F4S_COST_PATH_DIVERGENCE.json) records the first differing filled orders, sizes, and prior wallet snapshots for replay pairs with both raw receipts available.
 - The four 2025 pilot arms use a different input window and remain in [the prior pilot](F4S_2025_RECOVERY_TERMINAL.json). They are excluded from the 32-arm matrix.
 
 ## Reuse and resume

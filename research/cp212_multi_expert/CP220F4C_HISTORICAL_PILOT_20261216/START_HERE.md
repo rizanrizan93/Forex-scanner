@@ -1,6 +1,8 @@
 # CP220F4C historical ablation checkpoint
 
-[Current native qualification and rolling status](NATIVE_QUALIFICATION.md)
+[F4S rolling and continuous resume](F4S_RESUME_START_HERE.md) · [F4S balance CSV](F4S_ROLLING_BALANCES_2012_2026.csv) · [F4T terminal pilot](F4T_MASK6_TERMINAL.json)
+
+[Historical F4C/F4E qualification and rolling status](NATIVE_QUALIFICATION.md)
 
 The 2023 native pilot confirms that comparable-wallet cohort evidence improved the actual $100 shared-wallet replay at both costs. Pairwise fallback and the expanded primary book alone preserved the F3 endpoints.
 

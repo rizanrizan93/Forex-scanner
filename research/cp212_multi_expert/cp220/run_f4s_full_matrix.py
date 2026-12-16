@@ -4,7 +4,7 @@ Requires recovered private input root and prior F4S runtime artifact. No Work.
 Run costs sequentially in memory-constrained environments. Each native process
 loads common tapes once; every annual start creates a distinct $100 wallet.
 """
-import argparse,gzip,hashlib,json,os,subprocess
+import argparse,gzip,hashlib,json,os,subprocess,tempfile
 from pathlib import Path
 DLL="ad12357c0711186e7d99e6cb9a43829dd5ea985f5f46695efeeb65705022fe34"
 UPSTREAM_NORMAL_RECEIPTS={
@@ -17,7 +17,15 @@ def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def read(p):return json.loads(p.read_text())
 def save(p,obj):
-    tmp=p.with_suffix(".tmp");tmp.write_text(json.dumps(obj,indent=2)+"\n");tmp.replace(p)
+    fd,name=tempfile.mkstemp(prefix=p.name+".",suffix=".tmp",dir=p.parent)
+    tmp=Path(name)
+    try:
+        with os.fdopen(fd,"w") as stream:
+            json.dump(obj,stream,indent=2)
+            stream.write("\n")
+        tmp.replace(p)
+    finally:
+        tmp.unlink(missing_ok=True)
 def profile(recovered,year,end,pid):
     p=read(recovered/"pilot/profiles/original_cp136a.json")[0]
     p.update(Id=pid,Year=year,EndYear=end,EarlyMask=7,EarlyThreshold=1e100)

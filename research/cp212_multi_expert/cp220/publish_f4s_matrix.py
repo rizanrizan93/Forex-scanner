@@ -10,7 +10,9 @@ import json
 import math
 from pathlib import Path
 
+from build_f4_cohort_book import timestamp
 from run_f4s_full_matrix import DLL, collect, read, save, upstream_keys
+from summarize_f4_pilot import compare, wallet_context
 
 
 UPSTREAM_SHA = "81ee396a87cff3c6324d2f8ce92f956ae95cd863"
@@ -23,10 +25,9 @@ def audit_receipt(path, start, cutoff):
     for basket in receipt["Ledger"]:
         pnl_by_origin[basket["Origin"]].append(basket["Pnl"])
     summary, seed = receipt["Summary"], receipt["SeedAudit"]
-    before_cutoff = all(
-        f"{start}-01-01T00:00:00" <= trade["EntryTime"][:19] <= trade["ClosingTime"][:19] <= cutoff[:19]
-        for trade in receipt["OrderLedger"]
-    )
+    start_at, cutoff_at = timestamp(f"{start}-01-01T00:00:00Z"), timestamp(cutoff)
+    before_cutoff = all(start_at <= timestamp(trade["EntryTime"]) <= timestamp(trade["ClosingTime"]) <= cutoff_at
+                        for trade in receipt["OrderLedger"])
     return {
         "pnl_by_basket_origin": {name: {"baskets": len(values), "net_pnl_usd": math.fsum(values)}
                                  for name, values in sorted(pnl_by_origin.items())},
@@ -41,8 +42,37 @@ def audit_receipt(path, start, cutoff):
         "replay_clock_monotonic": summary["ClockMonotonic"],
         "switches": len(receipt["CP220F"]["Switches"]),
         "adaptive_selector_enabled": receipt["CP220F"]["Enabled"],
+        "missing_selector_evidence": None,
         "max_dd_trough_utc": receipt["Diagnostics"]["MaxDDTroughAt"],
     }
+
+
+def cost_divergence(root, verified):
+    pairs = []
+    for (profile, cost), normal in sorted(verified.items()):
+        stress = verified.get((profile, 2))
+        if cost != 1 or stress is None:
+            continue
+        with gzip.open(root / normal["receipt_relpath"], "rt") as stream:
+            normal_receipt = json.load(stream)
+        with gzip.open(root / stress["receipt_relpath"], "rt") as stream:
+            stress_receipt = json.load(stream)
+        audit = compare(normal_receipt, stress_receipt)
+        first_size_dates = [timestamp(row["EntryTime"]) for row in audit["first_intent_or_size_mismatch"]
+                            if row is not None]
+        first_size_at = min(first_size_dates, default=None)
+        audit["prior_wallet_at_first_intent_or_size_mismatch"] = [wallet_context(r, first_size_at)
+                                                                   for r in (normal_receipt, stress_receipt)]
+        for wallet in (*audit["prior_wallet_at_first_intent_mismatch"],
+                       *audit["prior_wallet_at_first_intent_or_size_mismatch"]):
+            if wallet is not None:
+                del wallet["active_mode_from_switch_log"], wallet["last_switch_at"]
+        pairs.append({"profile": profile, "start": normal["start"], "end": normal["end"],
+                      "scope": normal["scope"], "receipt_hashes": [normal["receipt_sha256"], stress["receipt_sha256"]],
+                      **audit})
+    return {"method": "Entry-time-ordered native order prefixes at 1× and 2× costs",
+            "scope": "Descriptive first divergence; downstream compounding and missed opportunities are not counterfactual PnL attribution",
+            "paired_raw_comparisons": pairs}
 
 
 def summarize(args):
@@ -97,6 +127,7 @@ def summarize(args):
               "causality_scope": "Receipt clock and order timestamp checks; independent physical-prefix test not performed on F4S"}
     args.out.mkdir(parents=True, exist_ok=True)
     save(args.out / "F4S_MATRIX_RESULTS.json", output)
+    save(args.out / "F4S_COST_PATH_DIVERGENCE.json", cost_divergence(args.root, verified))
     columns = ("start", "end", "window_kind", "cost", "balance", "dd", "margin", "growth_multiple",
                "annualized_geometric_growth", "baskets", "baskets_per_month", "cost_retention",
                "passes_drawdown_and_margin", "passes_growth_target", "evidence", "receipt_sha256")
