@@ -1,0 +1,63 @@
+{
+  "experiment": "F4A+B expanded pairwise and cohort comparison on 2025 USD 100 wallet",
+  "rows": [
+    {
+      "cost": 1,
+      "f3_balance": 88.26028195345626,
+      "ab_balance": 88.26028195345626,
+      "dd": 51.422667012006244,
+      "margin": 32.29844903289557,
+      "ledger_fields_match": {
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Monthly": true,
+        "Annual": true
+      },
+      "base_switches": 6,
+      "ab_switches": 6,
+      "f3_receipt_sha256": "60694b81d9acdac6ec266b93842ecf77e23186b743dcd4149daff5393bea6a84",
+      "ab_receipt_sha256": "599d85b02190616154f64a2fba1de0d93bca9ae86fd30139c1c4acc29ba3b75d",
+      "input_ancestry": {
+        "plan_sha256": "fff6d796cee457541aa50c273234e351b18a6a5f20f5ee0dd7508d9209bc055c",
+        "manifest_sha256": "842b7c381f447054df16debf5a7dd026a2192ab2f64f260ef588db622d038296",
+        "book_sha256": "207f04f7fbc4c90110c92cc4051c9a535a703e6d405eac8c45cee51cce999124",
+        "cohort_sha256": "9fc5b7a69731feb7367aea42bb81fa77bd05969d9593aba7be245b8d8123432b",
+        "runtime_dll_sha256": "8a024a742fc1e614168f90c56b218eebb26510d20607337702de71e2f780e666",
+        "variant": "AB_EXPANDED",
+        "start": 2025,
+        "cost": 1
+      }
+    },
+    {
+      "cost": 2,
+      "f3_balance": 79.55224000727947,
+      "ab_balance": 79.55224000727947,
+      "dd": 52.88407816534241,
+      "margin": 28.938819749606566,
+      "ledger_fields_match": {
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Monthly": true,
+        "Annual": true
+      },
+      "base_switches": 6,
+      "ab_switches": 6,
+      "f3_receipt_sha256": "3164a9558e25ead5580129e552dd6775d96a5867250e6476ee52fe082de08955",
+      "ab_receipt_sha256": "27b936dd6af867b110e36f08872d42f81072abf31035f75901fa6f7ef2f75b6b",
+      "input_ancestry": {
+        "plan_sha256": "fff6d796cee457541aa50c273234e351b18a6a5f20f5ee0dd7508d9209bc055c",
+        "manifest_sha256": "842b7c381f447054df16debf5a7dd026a2192ab2f64f260ef588db622d038296",
+        "book_sha256": "207f04f7fbc4c90110c92cc4051c9a535a703e6d405eac8c45cee51cce999124",
+        "cohort_sha256": "9fc5b7a69731feb7367aea42bb81fa77bd05969d9593aba7be245b8d8123432b",
+        "runtime_dll_sha256": "8a024a742fc1e614168f90c56b218eebb26510d20607337702de71e2f780e666",
+        "variant": "AB_EXPANDED",
+        "start": 2025,
+        "cost": 2
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # CP220F4C historical ablation checkpoint
 
+[Engine selection and rolling replay, 17 December](ENGINE_SELECTION_20261217.md)
+
 [Fokus pertumbuhan terbaru dan kriteria pemilihan kandidat](GROWTH_PRIORITY_20261216.md)
 
 [Paired 2023–2024 audit](ADJACENT_START_AUDIT.md) · [Rolling balance comparison](ROLLING_BALANCE_COMPARISON_2012_2026.csv)

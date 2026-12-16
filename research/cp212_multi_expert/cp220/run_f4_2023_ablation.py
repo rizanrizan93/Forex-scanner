@@ -45,8 +45,8 @@ def main(plan_path, manifest, original_book, runtime, out, *,
     plan = json.loads(plan_path.read_text())
     require(plan["schema"] == "CP220F4C_PLAN_V1", "plan schema")
     require(manifest is not None or controls_only, "full ablation requires cohort manifest")
-    require(not selected_arms or not (controls_only or legacy_runtime or cross_wallet_runtime or transfer_manifest),
-            "selected arms cannot be combined with a parity or transfer experiment")
+    require(not selected_arms or not (controls_only or legacy_runtime or cross_wallet_runtime),
+            "selected arms cannot be combined with a runtime parity experiment")
     require(not (risk_edge_runtime and horizon_confirm_runtime), "isolate F4F and F4G experiments")
     if risk_edge_runtime or horizon_confirm_runtime:
         candidate_runtime = risk_edge_runtime or horizon_confirm_runtime
@@ -230,6 +230,8 @@ def main(plan_path, manifest, original_book, runtime, out, *,
         return row, receipt
 
     if selected_arms:
+        if transfer_manifest:
+            require((out / "frozen_parity.json").exists(), "transfer requires verified original financial control")
         available = {f"{variant[0]}:{cost}": (*variant, cost) for variant in variants for cost in (1, 2)}
         require(all(arm in available for arm in selected_arms), "unknown arm; use VARIANT:1 or VARIANT:2")
         with ThreadPoolExecutor(max_workers=jobs) as pool:
