@@ -871,6 +871,153 @@
           "prior_equity_at": "2019-01-04T04:00:00Z"
         }
       ]
+    },
+    {
+      "profile": "F4S_R2020",
+      "start": 2020,
+      "end": 2024,
+      "scope": "ROLLING",
+      "receipt_hashes": [
+        "fdcd100fddb6e9c81921f7f547ceb093656f478dca5eeea8aef51004eeea104e",
+        "e5cc9c479c0912f935a19a19a86ae852dc944399a9bec476fa45ff1401208b11"
+      ],
+      "identical_financial_order_prefix": 0,
+      "first_financial_order": [
+        {
+          "EntryTime": "2020-01-02T13:00:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|637135668000000000|0|1",
+          "ClosingTime": "2020-01-02T14:23:36Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -1.0420000000002094,
+          "Commissions": -0.030000000000000002,
+          "Swap": 0,
+          "NetProfit": -1.1020000000002095
+        },
+        {
+          "EntryTime": "2020-01-02T13:00:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|637135668000000000|0|1",
+          "ClosingTime": "2020-01-02T14:23:36Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -1.0619999999998964,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": -1.1819999999998965
+        }
+      ],
+      "identical_intent_prefix": 21,
+      "first_intent_mismatch": [
+        {
+          "EntryTime": "2020-02-10T08:15:02Z",
+          "SymbolName": "XAUUSD",
+          "Side": "Sell",
+          "Label": "RZSEED|637169193000000000|0|8",
+          "ClosingTime": "2020-02-10T08:24:08Z",
+          "VolumeInUnits": 1,
+          "GrossProfit": -2.073799999999892,
+          "Commissions": -0.03,
+          "Swap": 0,
+          "NetProfit": -2.1337999999998916
+        },
+        {
+          "EntryTime": "2020-02-06T12:30:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|637165890000000000|0|8",
+          "ClosingTime": "2020-02-06T12:36:00Z",
+          "VolumeInUnits": 3000,
+          "GrossProfit": -1.490999999999243,
+          "Commissions": -0.18,
+          "Swap": 0,
+          "NetProfit": -1.8509999999992428
+        }
+      ],
+      "prior_wallet_at_first_intent_mismatch": [
+        {
+          "prior_balance": 130.70475840095247,
+          "prior_equity": 131.10404902103588,
+          "prior_equity_at": "2020-02-06T12:00:00Z"
+        },
+        {
+          "prior_balance": 121.91482864706427,
+          "prior_equity": 121.91482864706427,
+          "prior_equity_at": "2020-02-05T20:00:00Z"
+        }
+      ],
+      "identical_intent_and_volume_prefix": 5,
+      "first_intent_or_size_mismatch": [
+        {
+          "EntryTime": "2020-01-09T06:15:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Sell",
+          "Label": "RZSEED|637141473000000000|0|3",
+          "ClosingTime": "2020-01-09T07:43:16Z",
+          "VolumeInUnits": 6000,
+          "GrossProfit": -1.9140000000010815,
+          "Commissions": -0.18,
+          "Swap": 0,
+          "NetProfit": -2.274000000001082
+        },
+        {
+          "EntryTime": "2020-01-09T06:15:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Sell",
+          "Label": "RZSEED|637141473000000000|0|3",
+          "ClosingTime": "2020-01-09T07:43:14Z",
+          "VolumeInUnits": 4000,
+          "GrossProfit": -1.2799999999995038,
+          "Commissions": -0.24000000000000002,
+          "Swap": 0,
+          "NetProfit": -1.7599999999995037
+        }
+      ],
+      "identical_basket_prefix": 0,
+      "first_basket_mismatch": [
+        {
+          "Entry": "2020-01-02T13:00:02Z",
+          "Exit": "2020-01-02T14:23:36Z",
+          "Symbol": "EURUSD",
+          "Pnl": -1.1020000000002095,
+          "BalanceAfter": 98.89799999999978,
+          "Children": 1,
+          "ReferenceBalance": 0,
+          "AcceptedChildren": 1,
+          "Origin": "SEED"
+        },
+        {
+          "Entry": "2020-01-02T13:00:02Z",
+          "Exit": "2020-01-02T14:23:36Z",
+          "Symbol": "EURUSD",
+          "Pnl": -1.1819999999998965,
+          "BalanceAfter": 98.8180000000001,
+          "Children": 1,
+          "ReferenceBalance": 0,
+          "AcceptedChildren": 1,
+          "Origin": "SEED"
+        }
+      ],
+      "first_matched_order_net_pnl_decomposition": {
+        "net_pnl_change": -0.07999999999968699,
+        "embedded_charges_excluding_swap_change": -0.06000000000000005,
+        "reported_commission_field_change": -0.030000000000000002,
+        "swap_change": 0,
+        "gross_execution_change": -0.019999999999686935
+      },
+      "prior_wallet_at_first_intent_or_size_mismatch": [
+        {
+          "prior_balance": 118.44032519275888,
+          "prior_equity": 118.44032519275888,
+          "prior_equity_at": "2020-01-09T04:00:00Z"
+        },
+        {
+          "prior_balance": 116.74786855949446,
+          "prior_equity": 116.74786855949446,
+          "prior_equity_at": "2020-01-09T04:00:00Z"
+        }
+      ]
     }
   ]
 }

@@ -22,17 +22,9 @@
   "initial_actual_usd": 100,
   "leverage": 200,
   "expected_arms": 32,
-  "completed_arms": 16,
-  "raw_verified_in_workspace": 14,
+  "completed_arms": 18,
+  "raw_verified_in_workspace": 16,
   "missing": [
-    {
-      "start": 2020,
-      "cost": 1
-    },
-    {
-      "start": 2020,
-      "cost": 2
-    },
     {
       "start": 2021,
       "cost": 1
@@ -94,22 +86,22 @@
   "qualification": {
     "costs": {
       "1": {
-        "completed_five_year_windows": 8,
-        "median_five_year_balance_usd": 1517.806139625008,
+        "completed_five_year_windows": 9,
+        "median_five_year_balance_usd": 2063.438410829368,
         "worst_five_year_balance_usd": 206.6674472243719,
         "best_five_year_balance_usd": 1330363.7179904655
       },
       "2": {
-        "completed_five_year_windows": 8,
-        "median_five_year_balance_usd": 464.46948018325884,
+        "completed_five_year_windows": 9,
+        "median_five_year_balance_usd": 535.7920656288181,
         "worst_five_year_balance_usd": 130.48965000012825,
-        "best_five_year_balance_usd": 187390.0259947329
+        "best_five_year_balance_usd": 5430853.1378716
       }
     },
-    "five_year_paired_count": 8,
+    "five_year_paired_count": 9,
     "five_year_pairs_both_meet_growth_target": 0,
     "five_year_pairs_both_meet_drawdown_and_margin": 4,
-    "arms_dd_60_or_above": 7,
+    "arms_dd_60_or_above": 9,
     "arms_margin_above_50": 0,
     "highest_observed_dd_pct": 78.74106323960655,
     "highest_observed_margin_pct": 47.71912213478328
@@ -1992,6 +1984,272 @@
       "passes_drawdown_and_margin": false,
       "growth_target_usd": 1000000,
       "passes_growth_target": false
+    },
+    {
+      "profile": "F4S_R2020",
+      "scope": "ROLLING",
+      "start": 2020,
+      "end": 2024,
+      "cost": 1,
+      "balance": 749247.6038894748,
+      "dd": 63.25293663587901,
+      "margin": 44.32911629250827,
+      "baskets": 1028,
+      "orders": 2245,
+      "PF": 1.5298299515015035,
+      "terminal_forced_closes": 0,
+      "actual_cutoff": "2025-01-01T00:00:00Z",
+      "seed_entries": 422,
+      "seed_budget_blocks": 514,
+      "receipt_sha256": "fdcd100fddb6e9c81921f7f547ceb093656f478dca5eeea8aef51004eeea104e",
+      "ledger_residual": 1.979060471057892e-09,
+      "order_residual": 1.979060471057892e-09,
+      "annual": [
+        {
+          "Year": 2020,
+          "AnnualEquityDDPct": 55.89028875041052,
+          "AnnualNavDDPct": 55.89028875041052,
+          "Start": 100,
+          "Deposits": 0,
+          "TradingPnl": 190.7640392818452,
+          "End": 290.7640392818452,
+          "ReturnOnOpeningPlusDepositsPct": 190.7640392818452,
+          "Baskets": 225,
+          "XauBaskets": 78,
+          "EurBaskets": 124
+        },
+        {
+          "Year": 2021,
+          "AnnualEquityDDPct": 40.41548361305988,
+          "AnnualNavDDPct": 40.41548361305988,
+          "Start": 290.7640392818452,
+          "Deposits": 0,
+          "TradingPnl": -14.89323559138154,
+          "End": 275.8708036904637,
+          "ReturnOnOpeningPlusDepositsPct": -5.122103692109303,
+          "Baskets": 179,
+          "XauBaskets": 76,
+          "EurBaskets": 101
+        },
+        {
+          "Year": 2022,
+          "AnnualEquityDDPct": 46.535507880871776,
+          "AnnualNavDDPct": 46.535507880871776,
+          "Start": 275.8708036904637,
+          "Deposits": 0,
+          "TradingPnl": 705.2456302660005,
+          "End": 981.1164339564641,
+          "ReturnOnOpeningPlusDepositsPct": 255.64344643636508,
+          "Baskets": 336,
+          "XauBaskets": 170,
+          "EurBaskets": 154
+        },
+        {
+          "Year": 2023,
+          "AnnualEquityDDPct": 63.25293663587901,
+          "AnnualNavDDPct": 63.25293663587901,
+          "Start": 981.1164339564641,
+          "Deposits": 0,
+          "TradingPnl": 22691.998574583784,
+          "End": 23673.115008540248,
+          "ReturnOnOpeningPlusDepositsPct": 2312.875188837242,
+          "Baskets": 120,
+          "XauBaskets": 61,
+          "EurBaskets": 40
+        },
+        {
+          "Year": 2024,
+          "AnnualEquityDDPct": 47.90701166009304,
+          "AnnualNavDDPct": 47.90701166009304,
+          "Start": 23673.115008540248,
+          "Deposits": 0,
+          "TradingPnl": 725574.4888809345,
+          "End": 749247.6038894748,
+          "ReturnOnOpeningPlusDepositsPct": 3064.972601278616,
+          "Baskets": 168,
+          "XauBaskets": 95,
+          "EurBaskets": 44
+        }
+      ],
+      "diagnostics": {
+        "pnl_by_basket_origin": {
+          "BTC_H4_BREAK40_ALL": {
+            "baskets": 26,
+            "net_pnl_usd": -3198.9792466289764
+          },
+          "BTC_H4_BULL_COMPRESS32": {
+            "baskets": 17,
+            "net_pnl_usd": 38815.99116919145
+          },
+          "GUARD47": {
+            "baskets": 521,
+            "net_pnl_usd": 796681.5988918559
+          },
+          "INCUMBENT": {
+            "baskets": 42,
+            "net_pnl_usd": -82873.05422494165
+          },
+          "SEED": {
+            "baskets": 422,
+            "net_pnl_usd": -277.95270000005155
+          }
+        },
+        "recorded_blocks": {
+          "portfolio_budget": 753,
+          "seed_recovery_budget": 514,
+          "seed_recovery_goal": 129,
+          "seed_unaffordable_minimum_lot": 0,
+          "rejected_fill_baskets": 0
+        },
+        "order_timestamps_inside_window": true,
+        "replay_clock_monotonic": true,
+        "switches": 0,
+        "adaptive_selector_enabled": false,
+        "missing_selector_evidence": null,
+        "max_dd_trough_utc": "2023-09-13T13:36:20Z"
+      },
+      "evidence": "LOCAL_RAW_TERMINAL_SHA256_VERIFIED",
+      "window_kind": "FIVE_YEAR",
+      "growth_multiple": 7492.476038894748,
+      "annualized_geometric_growth": 4.951233067234412,
+      "baskets_per_month": 17.126299945265462,
+      "cost_retention": null,
+      "passes_drawdown_and_margin": false,
+      "growth_target_usd": 1000000,
+      "passes_growth_target": false
+    },
+    {
+      "profile": "F4S_R2020",
+      "scope": "ROLLING",
+      "start": 2020,
+      "end": 2024,
+      "cost": 2,
+      "balance": 5430853.1378716,
+      "dd": 65.33552541777611,
+      "margin": 44.4859820172752,
+      "baskets": 995,
+      "orders": 4779,
+      "PF": 1.6564575895609333,
+      "terminal_forced_closes": 0,
+      "actual_cutoff": "2025-01-01T00:00:00Z",
+      "seed_entries": 351,
+      "seed_budget_blocks": 219,
+      "receipt_sha256": "e5cc9c479c0912f935a19a19a86ae852dc944399a9bec476fa45ff1401208b11",
+      "ledger_residual": 3.725290298461914e-08,
+      "order_residual": 3.818422555923462e-08,
+      "annual": [
+        {
+          "Year": 2020,
+          "AnnualEquityDDPct": 53.74756836350214,
+          "AnnualNavDDPct": 53.74756836350214,
+          "Start": 100,
+          "Deposits": 0,
+          "TradingPnl": 463.4708906325317,
+          "End": 563.4708906325317,
+          "ReturnOnOpeningPlusDepositsPct": 463.4708906325317,
+          "Baskets": 242,
+          "XauBaskets": 102,
+          "EurBaskets": 115
+        },
+        {
+          "Year": 2021,
+          "AnnualEquityDDPct": 50.01401168948788,
+          "AnnualNavDDPct": 50.01401168948788,
+          "Start": 563.4708906325317,
+          "Deposits": 0,
+          "TradingPnl": 620.9089857407408,
+          "End": 1184.3798763732725,
+          "ReturnOnOpeningPlusDepositsPct": 110.1936224325149,
+          "Baskets": 285,
+          "XauBaskets": 157,
+          "EurBaskets": 108
+        },
+        {
+          "Year": 2022,
+          "AnnualEquityDDPct": 48.22499050265395,
+          "AnnualNavDDPct": 48.22499050265395,
+          "Start": 1184.3798763732725,
+          "Deposits": 0,
+          "TradingPnl": 8417.656919201247,
+          "End": 9602.036795574519,
+          "ReturnOnOpeningPlusDepositsPct": 710.7227239437082,
+          "Baskets": 186,
+          "XauBaskets": 97,
+          "EurBaskets": 73
+        },
+        {
+          "Year": 2023,
+          "AnnualEquityDDPct": 65.33552541777611,
+          "AnnualNavDDPct": 65.33552541777611,
+          "Start": 9602.036795574519,
+          "Deposits": 0,
+          "TradingPnl": 190772.1783570943,
+          "End": 200374.21515266882,
+          "ReturnOnOpeningPlusDepositsPct": 1986.7886618078703,
+          "Baskets": 112,
+          "XauBaskets": 61,
+          "EurBaskets": 32
+        },
+        {
+          "Year": 2024,
+          "AnnualEquityDDPct": 49.02645289958071,
+          "AnnualNavDDPct": 49.02645289958071,
+          "Start": 200374.21515266882,
+          "Deposits": 0,
+          "TradingPnl": 5230478.922718931,
+          "End": 5430853.1378716,
+          "ReturnOnOpeningPlusDepositsPct": 2610.3552888447907,
+          "Baskets": 170,
+          "XauBaskets": 97,
+          "EurBaskets": 44
+        }
+      ],
+      "diagnostics": {
+        "pnl_by_basket_origin": {
+          "BTC_H4_BREAK40_ALL": {
+            "baskets": 41,
+            "net_pnl_usd": -39861.28076345744
+          },
+          "BTC_H4_BULL_COMPRESS32": {
+            "baskets": 20,
+            "net_pnl_usd": 241727.7375201148
+          },
+          "GUARD47": {
+            "baskets": 535,
+            "net_pnl_usd": 5231310.719881901
+          },
+          "INCUMBENT": {
+            "baskets": 48,
+            "net_pnl_usd": -2795.703316921878
+          },
+          "SEED": {
+            "baskets": 351,
+            "net_pnl_usd": 371.6645500004359
+          }
+        },
+        "recorded_blocks": {
+          "portfolio_budget": 676,
+          "seed_recovery_budget": 219,
+          "seed_recovery_goal": 447,
+          "seed_unaffordable_minimum_lot": 0,
+          "rejected_fill_baskets": 1
+        },
+        "order_timestamps_inside_window": true,
+        "replay_clock_monotonic": true,
+        "switches": 0,
+        "adaptive_selector_enabled": false,
+        "missing_selector_evidence": null,
+        "max_dd_trough_utc": "2023-09-13T13:36:20Z"
+      },
+      "evidence": "LOCAL_RAW_TERMINAL_SHA256_VERIFIED",
+      "window_kind": "FIVE_YEAR",
+      "growth_multiple": 54308.531378716,
+      "annualized_geometric_growth": 7.8426995775358375,
+      "baskets_per_month": 16.57652572523262,
+      "cost_retention": 7.248409083564759,
+      "passes_drawdown_and_margin": false,
+      "growth_target_usd": 1000000,
+      "passes_growth_target": true
     }
   ],
   "causality_scope": "Receipt clock and order timestamp checks; independent physical-prefix test not performed on F4S"
