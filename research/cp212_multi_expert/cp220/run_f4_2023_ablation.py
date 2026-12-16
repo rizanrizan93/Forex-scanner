@@ -269,6 +269,11 @@ def main(plan_path, manifest, original_book, runtime, out, *,
                     risk_parity[cost]["EndingBalance"] = new_row["balance"] == old_row["balance"]
                     risk_parity[cost]["Switches"] = new["CP220F"]["Switches"] == old["CP220F"]["Switches"]
                     require(all(risk_parity[cost].values()), f"F4F disabled parity failed at {cost}x")
+                atomic(out / "risk_edge_disabled_parity.json", {
+                    "status": "DISABLED_PARITY_PASS_ACTIVE_UNCONFIRMED", "start": year,
+                    "f4e_disabled_risk_edge_parity": risk_parity,
+                    "rows": [row for row, _ in challengers + disabled],
+                })
                 enabled = list(pool.map(run, [("RISK_EDGE_ENABLED", book, use_a, use_b, c)
                                              for c in (1, 2)]))
             comparisons = []
