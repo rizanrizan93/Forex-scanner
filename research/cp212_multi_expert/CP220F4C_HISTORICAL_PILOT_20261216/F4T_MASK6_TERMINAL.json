@@ -1,0 +1,62 @@
+{
+  "classification": "ACTUAL_NATIVE_PAIRED_STANDALONE_MASK6_ABLATION",
+  "initial": 100,
+  "leverage": 200,
+  "start": 2025,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "runtime_dll_sha256": "9d87008c55015724bbb5ea8f1375f7a151e5cd188a558841ed3ef9260f42cf34",
+  "plan_sha256": "fff6d796cee457541aa50c273234e351b18a6a5f20f5ee0dd7508d9209bc055c",
+  "profile_sha256": "bf4c0d3af29f8258fec249d41d562fafe4e9ea1b3888529e6f5d5948e782c9cd",
+  "change": "EarlyMask=6 vs G=7; all other parameters unchanged apart from ID",
+  "rows": [
+    {
+      "cost": 1,
+      "G": 185.19733979243614,
+      "F4T": 151.73018193233966,
+      "delta_pct": -18.071079151355796,
+      "dd": 49.96515415530492,
+      "margin": 27.476124350742587,
+      "baskets": 43,
+      "orders": 55,
+      "PF": 1.156463043483283,
+      "pnl_by_symbol": {
+        "XAUUSD": 17.33874999997338,
+        "BTCUSD": 34.39143193236657
+      },
+      "receipt_sha256": "eea158c4232c259243967f7a4ceccc7af9778ea0c56648141f32bab9af5d86dd",
+      "baseline_receipt_sha256": "ee3e01ad602574c3276e4081a5fa6da6cfb94a1ac4887120fa48537a07b02f4c",
+      "ledger_residual": 3.694822225952521e-13
+    },
+    {
+      "cost": 2,
+      "G": 150.16575305695244,
+      "F4T": 130.22822022943205,
+      "delta_pct": -13.277017177118145,
+      "dd": 48.89277277565833,
+      "margin": 22.806952456972446,
+      "baskets": 38,
+      "orders": 43,
+      "PF": 1.1154038099193666,
+      "pnl_by_symbol": {
+        "XAUUSD": -0.19904999999956985,
+        "BTCUSD": 30.42727022943343
+      },
+      "receipt_sha256": "ad3b219418561e4a51ce475f93c8648cd48c6fb528fc1e192301d9de9ff173b2",
+      "baseline_receipt_sha256": "3bceeaea045dd2053a6fc65041d71e6645770d79fbf9d15549d73a451d771671",
+      "ledger_residual": 1.8189894035458565e-12
+    }
+  ],
+  "offline_guard": {
+    "selftests": 11,
+    "pilot": "BLOCKED: balance regression both costs",
+    "full": "BLOCKED: 2/32 matched arms and both tested legs regress"
+  },
+  "decision": "REJECT_MASK6_KEEP_G_AND_F4E",
+  "limitations": [
+    "standalone, not adaptive unified F4E",
+    "2025 partial in-sample pilot",
+    "mask3 and 2024 not tested",
+    "no new full rolling or continuous run",
+    "offline guard is not integrated into deployment automation"
+  ]
+}
