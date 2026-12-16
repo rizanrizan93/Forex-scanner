@@ -1,0 +1,42 @@
+{
+  "classification": "STRICT_PRIOR_FLAT_DAY_SNAPSHOT_NOT_NATIVE_SELECTOR_EVALUATION",
+  "source": "F4J 2024 actual native receipt cash/order/switch ledgers",
+  "normal_receipt_sha256": "99b7e5c174b1669544becc1411dbe175bc5ebde14f9d4f781139af43fdbfa54a",
+  "stress_receipt_sha256": "951334c8e17606566e3ce2747026d36563c78c23c64f5e98bc12890d902fde6d",
+  "base_book_sha256": "158a9af1592a0cf577ece5ab796338be57a8c4f4d5e333ca44d8b05c53b4ce70",
+  "expanded_C500_book_sha256": "dc9588e93d1fdd23ad7f015ad54e04cb0c16be636de39f9071a915273b196caa",
+  "normal": {
+    "candidate_snapshots": 2702,
+    "comparable": 1025,
+    "G_incumbent_candidate_snapshots": 2613,
+    "G_incumbent_comparable": 936,
+    "critical_2025_Jun_Aug": {
+      "flat_day_snapshots": 83,
+      "challenger_snapshots": 249,
+      "comparable": 0,
+      "cohort_pair_attempts": 1494,
+      "wallet_mismatch": 1476,
+      "fast_anchor_missing": 18
+    },
+    "C500_additional_coverage": 0,
+    "C500_nearest_pair_changes": 0
+  },
+  "stress": {
+    "candidate_snapshots": 1511,
+    "comparable": 608,
+    "G_incumbent_candidate_snapshots": 774,
+    "G_incumbent_comparable": 549,
+    "C500_additional_coverage": 0,
+    "C500_nearest_pair_changes": 0
+  },
+  "later_2025_C100_book": {
+    "normal_additional_coverage": 0,
+    "stress_additional_coverage": 64,
+    "normal_critical_additional_coverage": 0
+  },
+  "limitations": [
+    "Snapshot at midnight strictly prior cash/closed positions, not native actual evaluation count or BTC readiness.",
+    "No counterfactual financial claim.",
+    "Both costs compared using same prior dates; only comparable, not necessarily switch-approved."
+  ]
+}
