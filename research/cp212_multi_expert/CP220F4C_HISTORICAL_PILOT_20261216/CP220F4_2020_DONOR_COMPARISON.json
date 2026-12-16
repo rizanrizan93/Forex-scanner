@@ -1,0 +1,412 @@
+{
+  "1": {
+    "f3_balance": 808584.3986317539,
+    "m_standalone_balance": 17855918.815303177,
+    "f3_orders_classified_by_active_mode": {
+      "I": {
+        "baskets": 11,
+        "realized_pnl_usd": -14.915950000004223
+      },
+      "M": {
+        "baskets": 383,
+        "realized_pnl_usd": 808463.4651317454
+      },
+      "X": {
+        "baskets": 23,
+        "realized_pnl_usd": 35.84945000000543
+      }
+    },
+    "f3_mode_switches": [
+      {
+        "At": "2020-01-24T10:00:00Z",
+        "From": "I",
+        "To": "M",
+        "Wallet": 85.08404999999576
+      },
+      {
+        "At": "2020-03-03T10:00:00Z",
+        "From": "M",
+        "To": "X",
+        "Wallet": 109.69286604037586
+      },
+      {
+        "At": "2020-03-19T14:30:00Z",
+        "From": "X",
+        "To": "M",
+        "Wallet": 147.9158660403761
+      },
+      {
+        "At": "2020-03-27T13:00:00Z",
+        "From": "M",
+        "To": "X",
+        "Wallet": 147.9158660403761
+      },
+      {
+        "At": "2020-05-19T07:10:00Z",
+        "From": "X",
+        "To": "M",
+        "Wallet": 162.6423660403799
+      },
+      {
+        "At": "2020-06-02T00:00:00Z",
+        "From": "M",
+        "To": "X",
+        "Wallet": 162.6423660403799
+      },
+      {
+        "At": "2020-07-21T08:00:00Z",
+        "From": "X",
+        "To": "M",
+        "Wallet": 145.54231604038137
+      }
+    ],
+    "f3_vs_m_order_divergence": {
+      "identical_financial_order_prefix": 0,
+      "first_financial_order": [
+        {
+          "EntryTime": "2020-01-02T13:00:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|637135668000000000|0|1",
+          "ClosingTime": "2020-01-02T14:23:36Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -1.0420000000002094,
+          "Commissions": -0.030000000000000002,
+          "Swap": 0,
+          "NetProfit": -1.1020000000002095
+        },
+        {
+          "EntryTime": "2020-01-06T04:00:02Z",
+          "SymbolName": "BTCUSD",
+          "Side": "Buy",
+          "Label": "RZBTC8500283|637138800000000000",
+          "ClosingTime": "2020-01-09T04:00:00Z",
+          "VolumeInUnits": 0.08,
+          "GrossProfit": 32.07682121600003,
+          "Commissions": -0.301958586512,
+          "Swap": -0.5708939835000002,
+          "NetProfit": 30.885971648868026
+        }
+      ],
+      "identical_intent_prefix": 0,
+      "first_intent_mismatch": [
+        {
+          "EntryTime": "2020-01-02T13:00:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|637135668000000000|0|1",
+          "ClosingTime": "2020-01-02T14:23:36Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -1.0420000000002094,
+          "Commissions": -0.030000000000000002,
+          "Swap": 0,
+          "NetProfit": -1.1020000000002095
+        },
+        {
+          "EntryTime": "2020-01-06T04:00:02Z",
+          "SymbolName": "BTCUSD",
+          "Side": "Buy",
+          "Label": "RZBTC8500283|637138800000000000",
+          "ClosingTime": "2020-01-09T04:00:00Z",
+          "VolumeInUnits": 0.08,
+          "GrossProfit": 32.07682121600003,
+          "Commissions": -0.301958586512,
+          "Swap": -0.5708939835000002,
+          "NetProfit": 30.885971648868026
+        }
+      ],
+      "prior_wallet_at_first_intent_mismatch": [
+        {
+          "prior_balance": 100,
+          "prior_equity": 99.81999999999991,
+          "prior_equity_at": "2020-01-02T13:00:00Z",
+          "active_mode_from_switch_log": "I",
+          "last_switch_at": null
+        },
+        {
+          "prior_balance": 100,
+          "prior_equity": null,
+          "prior_equity_at": null,
+          "active_mode_from_switch_log": "I",
+          "last_switch_at": null
+        }
+      ],
+      "identical_intent_and_volume_prefix": 0,
+      "first_intent_or_size_mismatch": [
+        {
+          "EntryTime": "2020-01-02T13:00:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|637135668000000000|0|1",
+          "ClosingTime": "2020-01-02T14:23:36Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -1.0420000000002094,
+          "Commissions": -0.030000000000000002,
+          "Swap": 0,
+          "NetProfit": -1.1020000000002095
+        },
+        {
+          "EntryTime": "2020-01-06T04:00:02Z",
+          "SymbolName": "BTCUSD",
+          "Side": "Buy",
+          "Label": "RZBTC8500283|637138800000000000",
+          "ClosingTime": "2020-01-09T04:00:00Z",
+          "VolumeInUnits": 0.08,
+          "GrossProfit": 32.07682121600003,
+          "Commissions": -0.301958586512,
+          "Swap": -0.5708939835000002,
+          "NetProfit": 30.885971648868026
+        }
+      ],
+      "identical_basket_prefix": 0,
+      "first_basket_mismatch": [
+        {
+          "Entry": "2020-01-02T13:00:02Z",
+          "Exit": "2020-01-02T14:23:36Z",
+          "Symbol": "EURUSD",
+          "Pnl": -1.1020000000002095,
+          "BalanceAfter": 98.89799999999978,
+          "Children": 1,
+          "ReferenceBalance": 0,
+          "AcceptedChildren": 1,
+          "Origin": "SEED"
+        },
+        {
+          "Entry": "2020-01-06T04:00:00Z",
+          "Exit": "2020-01-09T04:00:00Z",
+          "Symbol": "BTCUSD",
+          "Pnl": 30.885971648868026,
+          "BalanceAfter": 130.885971648868,
+          "Children": 1,
+          "ReferenceBalance": 0,
+          "AcceptedChildren": 1,
+          "Origin": "INCUMBENT"
+        }
+      ],
+      "first_matched_order_net_pnl_decomposition": null
+    },
+    "f3_rejections": {
+      "seed_minimum_lot": 1,
+      "addon_minimum_lot": 0,
+      "margin_or_budget": 415,
+      "rejected_fills": 0,
+      "slot_guard": 0,
+      "halt_guard": 0,
+      "selector_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 12,
+        "INCUMBENT_UNAVAILABLE": 966,
+        "FEWER_THAN_TWO_ELIGIBLE": 821,
+        "FAST_ANCHOR_MISSING": 28,
+        "WALLET_MISMATCH_M": 925,
+        "WALLET_MISMATCH_I": 780,
+        "WALLET_MISMATCH_X": 628,
+        "STALE_COMMON_MARK": 1
+      }
+    }
+  },
+  "2": {
+    "f3_balance": 120134.85459174715,
+    "m_standalone_balance": 3949763.7787598167,
+    "f3_orders_classified_by_active_mode": {
+      "I": {
+        "baskets": 11,
+        "realized_pnl_usd": -16.061949999997875
+      },
+      "M": {
+        "baskets": 365,
+        "realized_pnl_usd": 120025.6454417468
+      },
+      "X": {
+        "baskets": 23,
+        "realized_pnl_usd": 25.271100000008417
+      }
+    },
+    "f3_mode_switches": [
+      {
+        "At": "2020-01-24T10:00:00Z",
+        "From": "I",
+        "To": "M",
+        "Wallet": 83.9380500000021
+      },
+      {
+        "At": "2020-03-03T10:00:00Z",
+        "From": "M",
+        "To": "X",
+        "Wallet": 108.30641322936872
+      },
+      {
+        "At": "2020-03-19T14:30:00Z",
+        "From": "X",
+        "To": "M",
+        "Wallet": 146.04941322936924
+      },
+      {
+        "At": "2020-03-27T13:00:00Z",
+        "From": "M",
+        "To": "X",
+        "Wallet": 146.04941322936924
+      },
+      {
+        "At": "2020-05-19T07:10:00Z",
+        "From": "X",
+        "To": "M",
+        "Wallet": 167.2328132293748
+      },
+      {
+        "At": "2020-06-02T00:00:00Z",
+        "From": "M",
+        "To": "X",
+        "Wallet": 167.2328132293748
+      },
+      {
+        "At": "2020-07-21T08:00:00Z",
+        "From": "X",
+        "To": "M",
+        "Wallet": 133.57751322937696
+      }
+    ],
+    "f3_vs_m_order_divergence": {
+      "identical_financial_order_prefix": 0,
+      "first_financial_order": [
+        {
+          "EntryTime": "2020-01-02T13:00:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|637135668000000000|0|1",
+          "ClosingTime": "2020-01-02T14:23:36Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -1.0619999999998964,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": -1.1819999999998965
+        },
+        {
+          "EntryTime": "2020-01-06T04:00:02Z",
+          "SymbolName": "BTCUSD",
+          "Side": "Buy",
+          "Label": "RZBTC8500283|637138800000000000",
+          "ClosingTime": "2020-01-09T04:00:00Z",
+          "VolumeInUnits": 0.08,
+          "GrossProfit": 31.952859952000072,
+          "Commissions": -0.603977528528,
+          "Swap": -1.1417879670000004,
+          "NetProfit": 29.571164067992076
+        }
+      ],
+      "identical_intent_prefix": 0,
+      "first_intent_mismatch": [
+        {
+          "EntryTime": "2020-01-02T13:00:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|637135668000000000|0|1",
+          "ClosingTime": "2020-01-02T14:23:36Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -1.0619999999998964,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": -1.1819999999998965
+        },
+        {
+          "EntryTime": "2020-01-06T04:00:02Z",
+          "SymbolName": "BTCUSD",
+          "Side": "Buy",
+          "Label": "RZBTC8500283|637138800000000000",
+          "ClosingTime": "2020-01-09T04:00:00Z",
+          "VolumeInUnits": 0.08,
+          "GrossProfit": 31.952859952000072,
+          "Commissions": -0.603977528528,
+          "Swap": -1.1417879670000004,
+          "NetProfit": 29.571164067992076
+        }
+      ],
+      "prior_wallet_at_first_intent_mismatch": [
+        {
+          "prior_balance": 100,
+          "prior_equity": 99.78000000000006,
+          "prior_equity_at": "2020-01-02T13:00:00Z",
+          "active_mode_from_switch_log": "I",
+          "last_switch_at": null
+        },
+        {
+          "prior_balance": 100,
+          "prior_equity": null,
+          "prior_equity_at": null,
+          "active_mode_from_switch_log": "I",
+          "last_switch_at": null
+        }
+      ],
+      "identical_intent_and_volume_prefix": 0,
+      "first_intent_or_size_mismatch": [
+        {
+          "EntryTime": "2020-01-02T13:00:02Z",
+          "SymbolName": "EURUSD",
+          "Side": "Buy",
+          "Label": "RZSEED|637135668000000000|0|1",
+          "ClosingTime": "2020-01-02T14:23:36Z",
+          "VolumeInUnits": 1000,
+          "GrossProfit": -1.0619999999998964,
+          "Commissions": -0.060000000000000005,
+          "Swap": 0,
+          "NetProfit": -1.1819999999998965
+        },
+        {
+          "EntryTime": "2020-01-06T04:00:02Z",
+          "SymbolName": "BTCUSD",
+          "Side": "Buy",
+          "Label": "RZBTC8500283|637138800000000000",
+          "ClosingTime": "2020-01-09T04:00:00Z",
+          "VolumeInUnits": 0.08,
+          "GrossProfit": 31.952859952000072,
+          "Commissions": -0.603977528528,
+          "Swap": -1.1417879670000004,
+          "NetProfit": 29.571164067992076
+        }
+      ],
+      "identical_basket_prefix": 0,
+      "first_basket_mismatch": [
+        {
+          "Entry": "2020-01-02T13:00:02Z",
+          "Exit": "2020-01-02T14:23:36Z",
+          "Symbol": "EURUSD",
+          "Pnl": -1.1819999999998965,
+          "BalanceAfter": 98.8180000000001,
+          "Children": 1,
+          "ReferenceBalance": 0,
+          "AcceptedChildren": 1,
+          "Origin": "SEED"
+        },
+        {
+          "Entry": "2020-01-06T04:00:00Z",
+          "Exit": "2020-01-09T04:00:00Z",
+          "Symbol": "BTCUSD",
+          "Pnl": 29.571164067992076,
+          "BalanceAfter": 129.57116406799213,
+          "Children": 1,
+          "ReferenceBalance": 0,
+          "AcceptedChildren": 1,
+          "Origin": "INCUMBENT"
+        }
+      ],
+      "first_matched_order_net_pnl_decomposition": null
+    },
+    "f3_rejections": {
+      "seed_minimum_lot": 1,
+      "addon_minimum_lot": 0,
+      "margin_or_budget": 427,
+      "rejected_fills": 3,
+      "slot_guard": 0,
+      "halt_guard": 0,
+      "selector_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 12,
+        "INCUMBENT_UNAVAILABLE": 977,
+        "FEWER_THAN_TWO_ELIGIBLE": 584,
+        "FAST_ANCHOR_MISSING": 28,
+        "WALLET_MISMATCH_M": 936,
+        "WALLET_MISMATCH_I": 543,
+        "WALLET_MISMATCH_X": 428,
+        "STALE_COMMON_MARK": 1
+      }
+    }
+  }
+}

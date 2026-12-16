@@ -1,0 +1,162 @@
+{
+  "2018": {
+    "1": {
+      "variant": "B_ORIGINAL",
+      "balance": 1440571.8999783436,
+      "receipthash": "6138a81e7dd2eaef884cb69147418eb372a638a078c555253f1a620dcfe9d3e2",
+      "evaluations": 1137,
+      "missing": 868,
+      "cohort_usable": 0,
+      "last_switch": "2019-02-06T08:45:00Z",
+      "rejections": {
+        "seed_minimum_lot": 59,
+        "addon_minimum_lot": 0,
+        "margin_or_budget": 646,
+        "rejected_fills": 0,
+        "slot_guard": 0,
+        "halt_guard": 0,
+        "selector_reasons": {
+          "INSUFFICIENT_COMMON_MARKS": 7,
+          "INCUMBENT_UNAVAILABLE": 682,
+          "FEWER_THAN_TWO_ELIGIBLE": 868,
+          "FAST_ANCHOR_MISSING": 25,
+          "BTC_UNAVAILABLE": 208,
+          "WALLET_MISMATCH_I": 836,
+          "WALLET_MISMATCH_X": 836,
+          "WALLET_MISMATCH_M": 650
+        }
+      },
+      "active_mode_baskets_and_pnl": {
+        "I": {
+          "baskets": 103,
+          "realized_pnl_usd": -10.35500000000891
+        },
+        "X": {
+          "baskets": 30,
+          "realized_pnl_usd": 2.0272000000056316
+        },
+        "M": {
+          "baskets": 545,
+          "realized_pnl_usd": 1440480.2277783481
+        }
+      }
+    },
+    "2": {
+      "variant": "B_ORIGINAL",
+      "balance": 2162.7550470189253,
+      "receipthash": "a082cb050dbf6ccbb55734738389857380e921e374a241e40f01e234d526cc9b",
+      "evaluations": 1192,
+      "missing": 880,
+      "cohort_usable": 0,
+      "last_switch": "2019-07-16T07:45:00Z",
+      "rejections": {
+        "seed_minimum_lot": 75,
+        "addon_minimum_lot": 0,
+        "margin_or_budget": 340,
+        "rejected_fills": 0,
+        "slot_guard": 0,
+        "halt_guard": 0,
+        "selector_reasons": {
+          "INSUFFICIENT_COMMON_MARKS": 7,
+          "INCUMBENT_UNAVAILABLE": 596,
+          "FEWER_THAN_TWO_ELIGIBLE": 880,
+          "FAST_ANCHOR_MISSING": 27,
+          "BTC_UNAVAILABLE": 208,
+          "WALLET_MISMATCH_I": 856,
+          "WALLET_MISMATCH_X": 629,
+          "WALLET_MISMATCH_M": 756
+        }
+      },
+      "active_mode_baskets_and_pnl": {
+        "I": {
+          "baskets": 93,
+          "realized_pnl_usd": -19.839499999978518
+        },
+        "X": {
+          "baskets": 326,
+          "realized_pnl_usd": 1794.6836000007643
+        },
+        "M": {
+          "baskets": 23,
+          "realized_pnl_usd": 287.91094701810454
+        }
+      }
+    }
+  },
+  "2025": {
+    "1": {
+      "variant": "B_TRANSFER",
+      "balance": 88.26028195345626,
+      "receipthash": "f73100649f04599a6cb171c63647ec0c932854cd35e62d422dd948c563b6b78d",
+      "evaluations": 437,
+      "missing": 11,
+      "cohort_usable": 0,
+      "last_switch": "2025-08-11T04:00:00Z",
+      "rejections": {
+        "seed_minimum_lot": 18,
+        "addon_minimum_lot": 0,
+        "margin_or_budget": 50,
+        "rejected_fills": 0,
+        "slot_guard": 0,
+        "halt_guard": 0,
+        "selector_reasons": {
+          "INSUFFICIENT_COMMON_MARKS": 7,
+          "INCUMBENT_UNAVAILABLE": 11,
+          "FEWER_THAN_TWO_ELIGIBLE": 11,
+          "FAST_ANCHOR_MISSING": 4
+        }
+      },
+      "active_mode_baskets_and_pnl": {
+        "I": {
+          "baskets": 34,
+          "realized_pnl_usd": -4.222500000013897
+        },
+        "X": {
+          "baskets": 11,
+          "realized_pnl_usd": -21.697450000005716
+        },
+        "M": {
+          "baskets": 25,
+          "realized_pnl_usd": 14.180231953476273
+        }
+      }
+    },
+    "2": {
+      "variant": "B_TRANSFER",
+      "balance": 79.55224000727947,
+      "receipthash": "602736a7ac0264118fb0c39f2a6214099696d16f4c182af9d3e975a929a9f687",
+      "evaluations": 437,
+      "missing": 11,
+      "cohort_usable": 0,
+      "last_switch": "2025-08-11T04:00:00Z",
+      "rejections": {
+        "seed_minimum_lot": 18,
+        "addon_minimum_lot": 0,
+        "margin_or_budget": 44,
+        "rejected_fills": 0,
+        "slot_guard": 0,
+        "halt_guard": 0,
+        "selector_reasons": {
+          "INSUFFICIENT_COMMON_MARKS": 7,
+          "INCUMBENT_UNAVAILABLE": 11,
+          "FEWER_THAN_TWO_ELIGIBLE": 11,
+          "FAST_ANCHOR_MISSING": 4
+        }
+      },
+      "active_mode_baskets_and_pnl": {
+        "I": {
+          "baskets": 34,
+          "realized_pnl_usd": -5.271999999993908
+        },
+        "X": {
+          "baskets": 15,
+          "realized_pnl_usd": -18.08204999999934
+        },
+        "M": {
+          "baskets": 21,
+          "realized_pnl_usd": 2.906290007272844
+        }
+      }
+    }
+  }
+}

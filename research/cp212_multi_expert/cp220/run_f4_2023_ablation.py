@@ -70,7 +70,7 @@ def main(plan_path, manifest, original_book, runtime, out, *,
 
     primary_id = f"Y{year}_C100"
     if transfer_manifest:
-        require(not controls_only and not cross_wallet_runtime and manifest is not None,
+        require(not controls_only and manifest is not None,
                 "cohort transfer is an independent adaptive ablation")
         wider = json.loads(transfer_manifest.read_text())
         require(wider["schema"] == "CP220F4C_NATIVE_COHORT_V1", "transfer manifest schema")
@@ -119,8 +119,8 @@ def main(plan_path, manifest, original_book, runtime, out, *,
 
     def run(task):
         name, book, use_a, use_b, cost = task
-        cross_wallet = name == "CROSS_WALLET_EXPANDED"
-        candidate = cross_wallet or name == "CROSS_WALLET_DISABLED_CONTROL"
+        cross_wallet = name in ("CROSS_WALLET_EXPANDED", "CROSS_WALLET_TRANSFER")
+        candidate = cross_wallet or name in ("CROSS_WALLET_DISABLED_CONTROL", "CROSS_WALLET_TRANSFER_CONTROL")
         if candidate:
             executable, dll_sha = cross_wallet_runtime, cross_wallet_dll_sha256
         elif name == "FROZEN_F3":
@@ -207,10 +207,17 @@ def main(plan_path, manifest, original_book, runtime, out, *,
         return
 
     if cross_wallet_runtime:
-        control = ("CROSS_WALLET_DISABLED_CONTROL", pair, True, True)
-        contender = ("CROSS_WALLET_EXPANDED", pair, True, True)
+        if transfer_manifest:
+            require((out / "frozen_parity.json").exists(), "transfer requires verified original financial control")
+            base = ("B_TRANSFER", original_book, False, True)
+            control = ("CROSS_WALLET_TRANSFER_CONTROL", original_book, False, True)
+            contender = ("CROSS_WALLET_TRANSFER", original_book, False, True)
+        else:
+            base = variants[-1]
+            control = ("CROSS_WALLET_DISABLED_CONTROL", pair, True, True)
+            contender = ("CROSS_WALLET_EXPANDED", pair, True, True)
         with ThreadPoolExecutor(max_workers=jobs) as pool:
-            comparable = [(*variants[-1], cost) for cost in (1, 2)]
+            comparable = [(*base, cost) for cost in (1, 2)]
             previous_controls = list(pool.map(run, comparable))
             candidate_controls = list(pool.map(run, [(*control, cost) for cost in (1, 2)]))
             parity = {}

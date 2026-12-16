@@ -30,6 +30,8 @@ def accepted(root, year, continuous=False):
             raise ValueError(f"Wrong run window {path}")
         stats = {k: result[k] for k in ("balance", "dd", "margin", "baskets", "receipt_sha256",
                                          "ledger_residual", "order_ledger_residual")}
+        stats["input_ancestry"] = {k: identity[k] for k in ("plan_sha256", "manifest_sha256", "book_sha256",
+                                                            "cohort_sha256", "runtime_dll_sha256")}
         with gzip.open(receipts[0], "rt") as stream:
             cutoff = datetime.fromisoformat(json.load(stream)["Summary"]["ActualCutoff"])
         duration = cutoff - datetime(year, 1, 1, tzinfo=timezone.utc)
@@ -71,6 +73,20 @@ def main(args):
                 }
         output["rolling"].append(summary)
     output["continuous_candidate"] = accepted(args.evidence, 2012, continuous=True) or None
+    continuous = args.evidence / "priority" / "continuous" / "native"
+    output["continuous_native_references"] = []
+    for path in sorted(continuous.glob("*/*/*/accepted.json")):
+        row = load(path)
+        receipts = list(path.parent.glob("*.json.gz"))
+        if len(receipts) != 1 or sha(receipts[0]) != row["receipt_sha256"]:
+            raise ValueError(f"Missing or changed continuous receipt {path}")
+        output["continuous_native_references"].append({
+            "donor": row["mode"], "cost_multiple": row["cost"],
+            "ending_balance_usd": row["summary"]["EndingBalance"],
+            "floating_dd_pct": row["summary"]["MaxEquityDDPct"],
+            "margin_pct": row["summary"]["MaxObservedMarginPct"],
+            "receipt_sha256": row["receipt_sha256"], "plan_sha256": row["plan_sha256"],
+        })
     for p in sorted(args.evidence.glob("PREFIX_*.json")):
         output["physical_prefix"].append(load(p))
     tmp = args.out.with_suffix(".tmp")

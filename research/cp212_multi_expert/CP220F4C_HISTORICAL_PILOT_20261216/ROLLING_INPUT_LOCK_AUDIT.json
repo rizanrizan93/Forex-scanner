@@ -1,0 +1,231 @@
+{
+  "2012": {
+    "end": 2016,
+    "cutoff_utc": "2016-12-30T21:58:00Z",
+    "warmup": "2011",
+    "original_shadow_book_sha256": null,
+    "input_sha256": {
+      "xau.csv": "84b7505f3c0b83dd57498218f0a54514e67b6929ab0af632bab0a20765abc561",
+      "eur.csv": "04f2c47b96407a16b31deadf3c9ed3aba582f504eb94995a169c861aba346156",
+      "btc.csv": "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567",
+      "market/market_daily.csv": "13a5454372e1dfff0754cd9274a32cd334d93c1fe8d63ee064d19195b8b5fedd"
+    },
+    "archived_exact_fields": [
+      "btc.csv"
+    ],
+    "mismatches": []
+  },
+  "2013": {
+    "end": 2017,
+    "cutoff_utc": "2017-12-29T21:58:00Z",
+    "warmup": "2011-11-01",
+    "original_shadow_book_sha256": "b943658021dd34131541ac2c64964ae468457a50f479ba4b78f01c7f0d5ed52f",
+    "input_sha256": {
+      "xau.csv": "1e6f1fd485677b155161410c2a4d1d2440cfb831f47fea79726ca047715177e1",
+      "eur.csv": "37db691aeac41c0cc15f04f40875a881595ed42062425fc81c46bde66f549273",
+      "btc.csv": "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567",
+      "market/market_daily.csv": "24b501579788dba641e960a67491606b3e7278f272e15f0a6cd523609d3dbcc6"
+    },
+    "archived_exact_fields": [
+      "xau.csv",
+      "eur.csv",
+      "btc.csv",
+      "market/market_daily.csv"
+    ],
+    "mismatches": []
+  },
+  "2014": {
+    "end": 2018,
+    "cutoff_utc": "2018-12-31T21:59:00Z",
+    "warmup": "2011",
+    "original_shadow_book_sha256": "67d111a8308d574136f801303dfa2c8007636713e67b33c01f9a2dc7e17a6e37",
+    "input_sha256": {
+      "xau.csv": "2f253e709abc6d3f520d73836fbb91817f4a7de673ec038d150cdd6244a021a9",
+      "eur.csv": "550c784a3365e2179bb046da66a1e7f285212fe663d2e6e0cbce232921171ed5",
+      "btc.csv": "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567",
+      "market/market_daily.csv": "d74845926c504313beaac68d7b9167f337a219bb0a24b02986c78f033e999cf8"
+    },
+    "archived_exact_fields": [
+      "xau.csv",
+      "eur.csv",
+      "btc.csv",
+      "market/market_daily.csv"
+    ],
+    "mismatches": []
+  },
+  "2015": {
+    "end": 2019,
+    "cutoff_utc": "2019-12-31T21:59:00Z",
+    "warmup": "2012",
+    "original_shadow_book_sha256": "e80e35af053e6e6618538cdb0f6f33f69feef660e96cf0553d1665ae1d001deb",
+    "input_sha256": {
+      "xau.csv": "e7bca7907637d337a3a87c80e0b552398a1f42b0e92c87edbd254417944ccf2b",
+      "eur.csv": "d245bafe2cbd0c6171a5c1f540945e1479557791215bf8ec187deda7fe251131",
+      "btc.csv": "fb759de11772c1cf1d321f7863b660c0285367d7e3c5dfa3d36008e78dcc2915",
+      "market/market_daily.csv": "b26838bce1cfa9231d5dce9d7cf958c0243e206ec446fc7ebf7a0ba06b1ae845"
+    },
+    "archived_exact_fields": [
+      "xau.csv",
+      "eur.csv",
+      "btc.csv",
+      "market/market_daily.csv"
+    ],
+    "mismatches": []
+  },
+  "2016": {
+    "end": 2020,
+    "cutoff_utc": "2020-12-31T21:59:00Z",
+    "warmup": "2013",
+    "original_shadow_book_sha256": "9883741728c9675b3bba8dca5e7dc6f585f5a8c568c62ef70efaf1fb2c961c59",
+    "input_sha256": {
+      "xau.csv": "c4aa5edd5dc547503c97d948d9ee492bb4b0b71bf36a0f2dc73e84cbc19f2b53",
+      "eur.csv": "dc0eb317fab3036d4334f3c9ee2b60c826e616f629f7874f9a88fa958628d37d",
+      "btc.csv": "3e0e5921342076b088dd491d3e53bc93f4c25e4dd9e8c5193cc5739b3845790d",
+      "market/market_daily.csv": "029e63180f4fd5fed6be7288998273956bc8c564c235ee3fbeaa2117850e6243"
+    },
+    "archived_exact_fields": [
+      "xau.csv",
+      "eur.csv",
+      "btc.csv",
+      "market/market_daily.csv"
+    ],
+    "mismatches": []
+  },
+  "2017": {
+    "end": 2021,
+    "cutoff_utc": "2021-12-31T21:59:00Z",
+    "warmup": "2014",
+    "original_shadow_book_sha256": "e592e3dd7001cbab64be6a2735a778105b67a2e79e8f8968055ab851a5740bff",
+    "input_sha256": {
+      "xau.csv": "73d7afdad2d9f98b043ec39530e854b103c71e7beea609a81141e194a33a71dc",
+      "eur.csv": "bc0378eaf162f826facfa17a0fc4d1c084a2b37c7edf6fe6bb71bfb27ef19ab6",
+      "btc.csv": "a3d29f0be0aaf6fe361d521d9e3efdbed5931abd580b724962ec05bdc884900b",
+      "market/market_daily.csv": "ee598cce4222b6b1e6c2d63dbaed5bb6b0ecf6c576ad51e81c9f7983a447c6c5"
+    },
+    "archived_exact_fields": [
+      "xau.csv",
+      "eur.csv",
+      "btc.csv",
+      "market/market_daily.csv"
+    ],
+    "mismatches": []
+  },
+  "2018": {
+    "end": 2022,
+    "cutoff_utc": "2022-12-30T21:58:00Z",
+    "warmup": "2015",
+    "original_shadow_book_sha256": "c361eda248cf97cd2ad31d6c608588750de58089e8caa91db4184b2d60d7e5ac",
+    "input_sha256": {
+      "xau.csv": "7a2d5c6fbee942caa7dcfab4eb84135317a8b90794dc6850f527c0113d6e135e",
+      "eur.csv": "c6c446912d0ce245f15a16ff285eab92917690630164d4417aa29ef9cdeb1647",
+      "btc.csv": "d59189b42ebef50755b2788d970e7d373bde6c737ec6def53eba8d96b0072da6",
+      "market/market_daily.csv": "d06d7629cbe4fd3baf00bc9234b332744973077652b83b9c7a60f546e6d98320"
+    },
+    "archived_exact_fields": [
+      "xau.csv",
+      "eur.csv",
+      "btc.csv",
+      "market/market_daily.csv"
+    ],
+    "mismatches": []
+  },
+  "2019": {
+    "end": 2023,
+    "cutoff_utc": "2023-12-29T21:58:00Z",
+    "warmup": "2016",
+    "original_shadow_book_sha256": null,
+    "input_sha256": {
+      "xau.csv": "8ea3707af7b5379ee69690dde49fd3d38d8e89271bcaf4ab2892f80c4fe9ae4b",
+      "eur.csv": "62022cf817100c483c16ebd6b0f1298d7324791aaf1101828da5c7c378bf3b5f",
+      "btc.csv": "60b3ecf759f5d3a5ae97607aacb15e73792e8d786f9613af173f6288b4a4c4a3",
+      "market/market_daily.csv": "de68f859c6a4f9e3da30878efe9b685e881ac1ea89cfdfa486872f34d3862020"
+    },
+    "archived_exact_fields": [],
+    "mismatches": []
+  },
+  "2020": {
+    "end": 2024,
+    "cutoff_utc": "2024-12-31T21:58:00Z",
+    "warmup": "2017",
+    "original_shadow_book_sha256": "9733f22a2c730d26a6ff8230655d814c3ff897bb35cef7d3d4132ecb91f565bb",
+    "input_sha256": {
+      "xau.csv": "62c6b345bee30c8b6d3422baeee9b5e87679d3e76c349c8f8b6bd01a71157676",
+      "eur.csv": "a477e0a71efa9c4c583f313cf1f1645201f152eed26c80041b50dbdbadf31bfb",
+      "btc.csv": "779f7d952e5b8402d27bbd3186e7c63b90486df252d769f7c60cd22da2395f8e",
+      "market/market_daily.csv": "3cb830871b722cd94d63adee1bd6f8bd5b7d52bd0d115043f29bde39b37e86a2"
+    },
+    "archived_exact_fields": [
+      "xau.csv",
+      "eur.csv",
+      "btc.csv",
+      "market/market_daily.csv"
+    ],
+    "mismatches": []
+  },
+  "2021": {
+    "end": 2025,
+    "cutoff_utc": "2025-12-31T21:58:00Z",
+    "warmup": "2018",
+    "original_shadow_book_sha256": "f6a4affa826028b7b626760f450dadbdf02d94ddcd4fda935a635005c3bf5a0a",
+    "input_sha256": {
+      "xau.csv": "6ead15883efe315049f322d97703db226ce6cf8017cdad24c54cde24633ce5c9",
+      "eur.csv": "6dd7d239cc3d10b1d0dc0b38a0c4c0a372701a57b5923344b1f8d1668865b462",
+      "btc.csv": "4af7b4b5edb382ca80a2fba821faedf14edf323f9269bb16bb22ace0a869e56e",
+      "market/market_daily.csv": "3692cea79e2c29ffd464464795a8bcc29972e74a201136953a10e5a4231c8d37"
+    },
+    "archived_exact_fields": [
+      "xau.csv",
+      "eur.csv",
+      "btc.csv",
+      "market/market_daily.csv"
+    ],
+    "mismatches": []
+  },
+  "2022": {
+    "end": 2026,
+    "cutoff_utc": "2026-10-09T20:59:00Z",
+    "warmup": "2019",
+    "original_shadow_book_sha256": "64d69fa1117386b7adc6089471bd2ac72dd76b341e5feb06082908a3e5d17356",
+    "input_sha256": {
+      "xau.csv": "4e3c5fe5d2dbf35e9ab84b2326fb84e8c658475bad66b0bae46ca90f899a47f2",
+      "eur.csv": "cbfd5a083e190877c7bc99b07d8c1a88519834d635434909f41e152596b8ec56",
+      "btc.csv": "1a789e0f8f461addc40bb03adf57eb387d55492816548f28db0160786941caeb",
+      "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e"
+    },
+    "archived_exact_fields": [
+      "xau.csv",
+      "eur.csv",
+      "btc.csv",
+      "market/market_daily.csv"
+    ],
+    "mismatches": []
+  },
+  "2025": {
+    "end": 2026,
+    "cutoff_utc": "2026-10-09T20:59:00Z",
+    "warmup": "2022",
+    "original_shadow_book_sha256": "3ff05a40d0601bc3d3a995fe21fd733a29cd39553db9302e0029945cad307b31",
+    "input_sha256": {
+      "xau.csv": "a5bac8a43ccf67ece8c3ed35372104e6e00f3704c14a1bb18eaca9c00c13fb66",
+      "eur.csv": "cb963d6c3dce47e9e3ad2063d0a4edad4e12cdf037a537239343a360dbbc4636",
+      "btc.csv": "cc6a042288411527bf1245c180c20f76e19b2cb14161a596c16d066b6c1e7410",
+      "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e"
+    },
+    "archived_exact_fields": [],
+    "mismatches": []
+  },
+  "2026": {
+    "end": 2026,
+    "cutoff_utc": "2026-10-09T20:59:00Z",
+    "warmup": "2023",
+    "original_shadow_book_sha256": "c7435632285567bee4a74ffd49c99362f3281fdafd4cbf20c8ce28e7f60d6c6c",
+    "input_sha256": {
+      "xau.csv": "df68569686e82edd4c5f58069dfef35fcf392c090b1d3220780169685a071113",
+      "eur.csv": "a5440d0f0b7e21f9ce98be097d17cf97680158402bedb3b4345e85f4e17f2a00",
+      "btc.csv": "92da7fd9aa1ba8b159326734eab008ab4202b1ddf8394349384fe3079d93c6fd",
+      "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e"
+    },
+    "archived_exact_fields": [],
+    "mismatches": []
+  }
+}
