@@ -1,0 +1,56 @@
+{
+  "classification": "ACTUAL_EXECUTED_ORDER_LEDGER_DIAGNOSTIC_NOT_CAUSAL_ABLATION",
+  "start": 2025,
+  "cutoff": "2026-10-09",
+  "mode": "G standalone",
+  "native_stub_volume_min_and_step": {
+    "XAUUSD": 1,
+    "EURUSD": 1000,
+    "BTCUSD": 0.01
+  },
+  "rows": [
+    {
+      "capital": 100,
+      "cost": 1,
+      "orders": 139,
+      "minimum_volume_orders": 125,
+      "budget_blocks": 260
+    },
+    {
+      "capital": 100,
+      "cost": 2,
+      "orders": 117,
+      "minimum_volume_orders": 106,
+      "budget_blocks": 229
+    },
+    {
+      "capital": 500,
+      "cost": 1,
+      "orders": 652,
+      "minimum_volume_orders": 294,
+      "budget_blocks": 458
+    },
+    {
+      "capital": 500,
+      "cost": 2,
+      "orders": 618,
+      "minimum_volume_orders": 295,
+      "budget_blocks": 448
+    },
+    {
+      "capital": 2500,
+      "cost": 1,
+      "orders": 799,
+      "minimum_volume_orders": 223,
+      "budget_blocks": 516
+    },
+    {
+      "capital": 2500,
+      "cost": 2,
+      "orders": 793,
+      "minimum_volume_orders": 247,
+      "budget_blocks": 522
+    }
+  ],
+  "limitation": "Budget blocks are event counts, not unique lost opportunities; executed volumes alone cannot identify counterfactual profit or causal effect of minimum volume. Native stubs not certified broker specification. No change to leverage, volume minimum or margin constraints."
+}
