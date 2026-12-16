@@ -1,0 +1,13 @@
+# Mandatory full-history growth qualification — 17 December 2026
+
+User mandate: every new financial engine candidate must be evaluated on the same annual rolling starts 2012–2026, running five years wherever available, plus separate continuous 2012–2026 normal and doubled cost. F3 is the protected growth benchmark, not an assertion of live suitability. Preserve F4E separately; do not splice results from F3, F4E, G or any different engine into one candidate.
+
+## Matrix (32 active arms, plus disabled parity controls)
+- Rolling: 15 starts, January 1 each year; end min(start+4,2026); both costs. Ten complete five-year windows (2012–2021); five partial (2022–2026), common dataset cutoff 2026-10-09T20:59:00Z.
+- Continuous: one actual wallet initialized at $100 on start 2012, no reset or additional cash, through cutoff, both costs.
+- Same engine/runtime SHA and strategy configuration across starts; $100, leverage 200, path B, common cost model, exact broker-volume lattice. No date routing, lookahead, artificial equity cap, future donor results, deposits or reset. A date labels only an evaluation window.
+- Compare against the protected archived matrix F3_PROTECTED_MATRIX.json. Verify locked input/profile/book hashes and match original F3 terminal ledgers using candidate-disabled controls; record any irrecoverable archive as a blocker. A reconstructed book is not the original unless its SHA matches; otherwise disclose and run a separate matched control, not historical parity.
+- Record balance, DD, margin, basket count, months, annual cash/equity trajectory, switching, cost retention, geometric growth and worst start, ledger residual, raw receipt SHA, profile/plan/book/runtime identity. Do not round before comparisons.
+- Candidate promotion is blocked by missing/invalid arms, either-cost regression against F3, DD >=60%, margin >50%, accounting errors, or inconsistent provenance. No isolated pilot can pass. Keep failed candidates for diagnosis; still finish requested matrix before calling research complete. No production promotion from historical testing alone.
+- Primary research targets remain >=$1M on every complete five-year start and >=$10B continuous, 15 baskets/month aspiration. Separate these targets from non-regression checks. MC P95 deferred for growth research only; restore MC, real ticks, broker specifications and execution/stop-out parity before LIVE.
+- If the session cannot finish, persist only actually completed arms and their hashes, with explicit pending windows and blocker. Reuse accepted raw receipts; no claimed ongoing/background work after the session ends.
