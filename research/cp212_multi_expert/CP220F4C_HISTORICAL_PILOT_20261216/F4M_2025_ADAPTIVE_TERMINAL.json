@@ -1,0 +1,31 @@
+{
+  "classification": "ACTUAL_NATIVE_ADAPTIVE_TERMINAL",
+  "initial_actual_wallet": 100,
+  "leverage": 200,
+  "start": 2025,
+  "cutoff": "2026-10-09",
+  "runtime_sha256": "e2d7e16d7e42eb3036696efb22ae9ac377c2c04ccadb1ef1dd00f48713b5bdc7",
+  "expanded_book_sha256": "5c6488fc0e8e45aacdc789d14ef7701ca11f217463519ae0a70e633600be57d9",
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 126.49202688557025,
+      "dd": 52.823722076593896,
+      "margin": 30.731326647705522,
+      "baskets": 104,
+      "switches": 6,
+      "receipt_sha256": "1239a541628af48769d41371d284d1e0cffd3654eb9f81ba7281192a6c0bbac0"
+    },
+    {
+      "cost": 2,
+      "balance": 92.50651540390925,
+      "dd": 53.718017961207075,
+      "margin": 31.429627840531023,
+      "baskets": 61,
+      "switches": 6,
+      "receipt_sha256": "ef6fb201bca05eb71cec2ebcb624964dd3ba54713f6f4ca126fa79ea8e86d1e3"
+    }
+  ],
+  "comparison": "Exact financial and switch ledger parity versus archived F4J for both costs; new cohort coverage does not improve small-account bootstrap. Not a runtime-disabled parity test.",
+  "promotion": "REJECT"
+}
