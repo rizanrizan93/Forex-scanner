@@ -1,0 +1,61 @@
+{
+  "classification": "ACTUAL_NATIVE_F4Q_PAIRED_STANDALONE_ABLATION",
+  "start": 2025,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "runtime": {
+    "artifact": 16991582084,
+    "run": 49782677662,
+    "dll_sha256": "617bc1017899ec93302995ed65bf1af93151ae9b1861219d47514c9bc72c7b2d",
+    "selftest": "7 matured stage budget fixtures PASS"
+  },
+  "control_exact_financial_parity": true,
+  "rows": [
+    {
+      "cost": 1,
+      "baseline": 185.19733979243614,
+      "balance": 154.08395824811046,
+      "delta_pct": -16.800123359869346,
+      "dd": 53.57489460498217,
+      "margin": 35.433939337141034,
+      "baskets": 87,
+      "orders": 124,
+      "PF": 1.1372079458745588,
+      "control_receipt": "d71b07ac4539bd3be262261e0ada144b2d6964a3a34fb6d8c68d17748fcdb1cb",
+      "active_receipt": "bb15b644cba7214b0750d6d4e66bc2a66318489b7d6edc26840d670b48028a0e",
+      "matured_stage_has_volume": 40,
+      "matured_stage_no_volume": 40
+    },
+    {
+      "cost": 2,
+      "baseline": 150.16575305695244,
+      "balance": 149.02162147800533,
+      "delta_pct": -0.7619124571720315,
+      "dd": 54.10367995543853,
+      "margin": 35.20473106370852,
+      "baskets": 90,
+      "orders": 120,
+      "PF": 1.120583299822664,
+      "control_receipt": "c547b185782ff39e0a8037d100bef6ea40a2d14d240f7db3ec4e95b38b995e4b",
+      "active_receipt": "54a68e64c8ab7eb796697b3df61643cd60be995ac5612f5187821b52f15dff31",
+      "matured_stage_has_volume": 41,
+      "matured_stage_no_volume": 39
+    }
+  ],
+  "first_divergence": {
+    "identical_order_prefix": 14,
+    "first_extra_order": "EURUSD stage 1 on 2025-02-24",
+    "pnl": [
+      -0.5110000000002013,
+      -0.6347368421050126
+    ]
+  },
+  "decision": "REJECT_F4Q_BOTH_COSTS_GROWTH_REGRESSION",
+  "limitations": [
+    "standalone G only",
+    "counts are stage evaluations with expanded allocation and positive wanted quantity, not unique added executions",
+    "first extra order does not establish causal attribution of entire endpoint difference",
+    "synthetic M1, not production"
+  ]
+}
