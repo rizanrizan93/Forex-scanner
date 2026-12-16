@@ -1,0 +1,50 @@
+name: CP220F4F runner qualification
+on:
+  push:
+    branches: ['research/cp220f4-selector-coverage-20261215']
+    paths:
+      - '.github/workflows/rizan-cp220f4f-runner-check.yml'
+      - 'research/cp212_multi_expert/cp220/run_f4_2023_ablation.py'
+      - 'research/cp212_multi_expert/cp220/audit_f4f_logged_switches.py'
+permissions:
+  contents: read
+jobs:
+  technical-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Python runner and causal book fixtures
+        working-directory: research/cp212_multi_expert/cp220
+        run: |
+          set -euo pipefail
+          python -m py_compile run_f4_2023_ablation.py audit_f4f_logged_switches.py
+          python run_f4_2023_ablation.py --help | grep -- '--risk-edge-runtime'
+          python audit_f4f_logged_switches.py --help
+          python build_f4_cohort_book.py --selftest
+      - name: Verify logged-state classification with synthetic receipt
+        working-directory: research/cp212_multi_expert/cp220
+        run: |
+          python - <<'PY'
+          import gzip, hashlib, json, tempfile
+          from pathlib import Path
+          from audit_f4f_logged_switches import audit
+          with tempfile.TemporaryDirectory() as tmp:
+              root = Path(tmp)
+              r = {"Summary": {"TotalContributions": 100, "EndingBalance": 101, "cfg": {"Leverage": 200, "Adverse": False}}, "CashFlows": [], "Ledger": [{"Entry": "2025-02-02T00:00:00Z", "Pnl": 1}], "CP220F": {"Switches": [{"At": "2025-02-01T00:00:00Z", "From": "I", "To": "X", "Wallet": 100, "Evidence": [{"Mode": "I", "N": .1, "S": .1, "DD": .04, "Known": "2025-01-31T00:00:00Z"}, {"Mode": "X", "N": .16, "S": .16, "DD": .11, "Known": "2025-01-31T00:00:00Z"}]}]}}
+              receipt = root / "r.json.gz"
+              with gzip.open(receipt, "wt") as f:
+                  json.dump(r, f)
+              accepted = root / "accepted.json"
+              accepted.write_text(json.dumps({"receipt_sha256": hashlib.sha256(receipt.read_bytes()).hexdigest(), "balance": 101, "identity": {"start": 2025, "cost": 1}}))
+              result = audit(receipt, accepted)
+              assert result["blocked_count"] == 1
+              assert result["switches"][0]["subsequent_realized_pnl_in_original_path"] == 1
+              assert result["classification"] == "STATIC_LOGGED_STATE_DIAGNOSTIC_NOT_COUNTERFACTUAL_REPLAY"
+              print("PASS synthetic logged-state switch audit")
+          PY
