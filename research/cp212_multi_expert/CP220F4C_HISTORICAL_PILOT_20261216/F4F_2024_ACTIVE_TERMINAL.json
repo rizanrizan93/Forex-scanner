@@ -1,0 +1,66 @@
+{
+  "classification": "ACTUAL_NATIVE_F4F_ACTIVE_ABLATION",
+  "start": 2024,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial_cash": 100,
+  "leverage": 200,
+  "runtime_dll_sha256": "c4c34a7ceca69d21132206763be4c2773a5e5de498ef55fe89964e3856a19a2e",
+  "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+  "manifest_sha256": "9d5fff3a54a6ef3a10a962b3703999049151005127c779b1ba990db820e97153",
+  "pairwise_book_sha256": "20c6ff337a3802dc23052adf0680e2d001fcd6b4b5a1efee99be538d6587b526",
+  "cohort_book_sha256": "caeae64d6f7c2c25775dfc1c1bac7880d338f0a0007d71c724250f65d8a57984",
+  "disabled_parity_file": "F4F_2024_DISABLED_PARITY.json",
+  "enabled": [
+    {
+      "risk_edge": true,
+      "cost": 1,
+      "balance": 8067.931258666934,
+      "dd": 55.30189516286731,
+      "margin": 40.830599731794386,
+      "baskets": 322,
+      "switches": 17,
+      "receipt_sha256": "3713258ee6f39f9ec697341b13943c914c478d6c1cc28fc268631e891b41f7e7"
+    },
+    {
+      "risk_edge": true,
+      "cost": 2,
+      "balance": 13264.52013537378,
+      "dd": 54.90061745893853,
+      "margin": 41.067362708675624,
+      "baskets": 330,
+      "switches": 15,
+      "receipt_sha256": "93443f5a6ee862deaa68d21fe1050cf53f9f7c59c14c3d902030b6f75d7bdd89"
+    }
+  ],
+  "comparison": [
+    {
+      "cost": 1,
+      "f4e_balance": 32444.264229523174,
+      "f4f_balance": 8067.931258666934,
+      "delta_pct": -75.13295046054584,
+      "risk_pass": true,
+      "non_regression": false
+    },
+    {
+      "cost": 2,
+      "f4e_balance": 27317.769428364725,
+      "f4f_balance": 13264.52013537378,
+      "delta_pct": -51.44361925245297,
+      "risk_pass": true,
+      "non_regression": false
+    }
+  ],
+  "promotion": "REJECT_F4F_AS_F4E_REPLACEMENT",
+  "limitations": [
+    "start 2024 partial through 2026-10-09",
+    "risk-edge 2025 terminal untested",
+    "RealTicks=false",
+    "no production qualification"
+  ],
+  "private_handoff_archive": {
+    "filename": "RIZAN_CP220F4F_NATIVE_RESULTS_20261216.zip",
+    "bytes": 1766440,
+    "sha256": "282120bdf179213d5764644ceaa32ac5b1ca7f5b9983c6c084afda4fc40cc17a",
+    "storage": "chat downloadable attachment; not uploaded to Drive or GitHub"
+  }
+}
