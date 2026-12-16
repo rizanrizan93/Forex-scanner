@@ -1,0 +1,69 @@
+{
+  "classification": "ACTUAL_NATIVE_STANDALONE_GROWTH_ALL_REFERENCE_RECOVERY_NOT_UNIFIED_ENGINE",
+  "start": 2025,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "profile_id": "CP220F4H_GROWTH_ALL_2025",
+  "changes": {
+    "EarlyMask": [
+      5,
+      7
+    ],
+    "EarlyThreshold": [
+      1000,
+      1e+100
+    ]
+  },
+  "profile_sha256": "e8ec0b5b7edee5217ad985fb5ef9df1ab96394ee07f7e5aaa60cce1bacfd8ab3",
+  "runtime_sha256": "9d87008c55015724bbb5ea8f1375f7a151e5cd188a558841ed3ef9260f42cf34",
+  "plan_sha256": "fff6d796cee457541aa50c273234e351b18a6a5f20f5ee0dd7508d9209bc055c",
+  "reference_only": true,
+  "selector_enabled": false,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 185.19733979243614,
+      "dd": 55.3231598605653,
+      "margin": 34.544568672084345,
+      "baskets": 97,
+      "PF": 1.1856921378032423,
+      "receipt_sha256": "ee3e01ad602574c3276e4081a5fa6da6cfb94a1ac4887120fa48537a07b02f4c",
+      "M_baseline": 116.89094654736435,
+      "improvement_vs_M_pct": 58.43599976101994,
+      "pnl_by_symbol": {
+        "XAUUSD": 34.40289999997043,
+        "EURUSD": 17.98149999997694,
+        "BTCUSD": 32.81293979248858
+      },
+      "peak": 393.4171244964453,
+      "underwater_days": 505.0449074074074
+    },
+    {
+      "cost": 2,
+      "balance": 150.16575305695244,
+      "dd": 53.93291281685154,
+      "margin": 36.17730475763256,
+      "baskets": 90,
+      "PF": 1.1238159489644608,
+      "receipt_sha256": "3bceeaea045dd2053a6fc65041d71e6645770d79fbf9d15549d73a451d771671",
+      "M_baseline": 117.31512163574327,
+      "improvement_vs_M_pct": 28.00204352445588,
+      "pnl_by_symbol": {
+        "XAUUSD": 18.772050000001045,
+        "EURUSD": 12.021000000019082,
+        "BTCUSD": 19.372703056933375
+      },
+      "peak": 320.75775155804644,
+      "underwater_days": 497.8712962962963
+    }
+  ],
+  "prior_CP208A_terminal_exact_balance_match": true,
+  "decision": "QUALIFY_AS_SEPARATE_SHADOW_DONOR_CANDIDATE_ONLY",
+  "limitations": [
+    "standalone not unified shared-wallet integration",
+    "pilot-informed, partial start 2025 not independent OOS",
+    "DD 53–55% and prolonged underwater period remain",
+    "full rolling and native live execution untested"
+  ]
+}
