@@ -1,0 +1,30 @@
+{
+  "classification": "ACTUAL_NATIVE_ONE_FACTOR_ABLATION",
+  "start": 2025,
+  "cutoff": "2026-10-09",
+  "capital": 100,
+  "mode": "G standalone",
+  "admission_margin_baseline": 0.4,
+  "admission_margin_candidate": 0.45,
+  "contract_sha256": "15b5e135fb611447bd05b8817b40166660b1eb121b981c8af150974c9b62556c",
+  "profile_sha256": "48f57d2ce08fa4410745dcb36e568b2524d33222feddb392aed33e58f0d8d723",
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 185.19733979243614,
+      "dd": 55.3231598605653,
+      "margin": 34.544568672084345,
+      "baskets": 97,
+      "receipt_sha256": "94f177619e43769f0b4df8680729f051a96df53e969f223d92f66caf93cbecf4"
+    },
+    {
+      "cost": 2,
+      "balance": 150.16575305695244,
+      "dd": 53.93291281685154,
+      "margin": 36.17730475763256,
+      "baskets": 90,
+      "receipt_sha256": "ccb8a671301c94b98e34e23b8a971327b268f878a2a165d85fd6ca15004580d4"
+    }
+  ],
+  "comparison": "Exact order/basket/cash/equity/monthly/annual parity at both costs versus original G standalone margin 40%. ResearchAdmissionAudit confirms entry fraction .45. Reject margin increase as ineffective in this test."
+}
