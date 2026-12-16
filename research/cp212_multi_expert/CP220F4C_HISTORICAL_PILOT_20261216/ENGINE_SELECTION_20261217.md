@@ -19,9 +19,11 @@ Setiap start memakai USD 100 dan leverage 1:200. Start 2012–2021 memiliki lima
 | Engine | Normal · DD | Stress 2× · DD |
 |---|---:|---:|
 | F3 | USD 2.730.925.883,61 · 54,51% | USD 2.256.008.259,18 · 58,58% |
-| F4S | Belum terminal | Belum terminal |
+| F4S | Belum terminal | USD 803.041.184,95 · 78,74% |
 
 Hasil continuous F3 mereproduksi lintasan keuangan CP136A. Target USD 10 miliar tetap berlaku.
+
+Drawdown maksimum continuous F4S stress mencapai titik terendah pada 30 Agustus 2016. Ekuitas kembali ke puncak sebelumnya pada 21 Oktober 2020. Saldo terminal stress sudah direkonsiliasi terhadap ledger basket dan order.
 
 ## Pilot adaptif 2023–2024
 
@@ -35,7 +37,7 @@ F4U 2024 mencapai USD 31.954,20 dan USD 24.953,64 dengan DD 53,84% dan 54,06%. P
 
 Pilot transfer F4A+B start 2025 menghasilkan USD 88,26 normal dan USD 79,55 stress 2×. Ledger, transaksi, kas, ekuitas, bulanan dan tahunan cocok dengan F3 pada kedua biaya. Bukti kurang pada 11 dari 437 evaluasi dan cohort tambahan tidak menghasilkan perpindahan. Basket saat mode X aktif mengalami kerugian terbesar pada kedua biaya. Pemulihan akun kecil 2025 tetap terbuka.
 
-Matriks F4S mencatat 30/32 hasil terminal. Sebanyak 28 receipt mentah diperiksa ulang. Dua saldo normal awal 2012 dan 2013 dipertahankan dari checkpoint GitHub ber-hash.
+Matriks F4S mencatat 31/32 hasil terminal. Sebanyak 29 receipt mentah diperiksa ulang. Dua saldo normal awal 2012 dan 2013 dipertahankan dari checkpoint GitHub ber-hash.
 
 Target kualifikasi tetap USD 1 juta pada setiap lima tahun penuh, DD di bawah 60%, margin maksimum 50%, uji kausalitas, Monte Carlo controller-in-loop, dan DEMO prospektif sebelum LIVE.
 

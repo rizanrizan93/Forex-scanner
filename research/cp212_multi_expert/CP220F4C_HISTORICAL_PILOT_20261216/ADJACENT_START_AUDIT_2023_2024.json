@@ -5708,7 +5708,7 @@
       }
     }
   },
-  "f4s_matrix_completed_arms": 30,
+  "f4s_matrix_completed_arms": 31,
   "engine_comparison": {
     "five_year": {
       "F3": {
@@ -5777,7 +5777,14 @@
           "margin": 43.48470394340994
         }
       ],
-      "F4S": []
+      "F4S": [
+        {
+          "cost": 2,
+          "balance": 803041184.9533806,
+          "dd": 78.74106323960655,
+          "margin": 44.80330756950888
+        }
+      ]
     },
     "scope": "F3 and F4S use their archived replay protocols. Full five-year metrics exclude starts 2022\u20132026."
   }
