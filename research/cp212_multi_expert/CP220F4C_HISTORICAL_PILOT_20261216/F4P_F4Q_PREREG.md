@@ -1,0 +1,9 @@
+# F4P/F4Q — capital-efficient opportunity pilot
+Starting checkpoint: 6683063ebb28240b94a6ad2bb8af62c61a15dcb5. F4E remains protected; no change to production.
+
+## Preregistered isolated comparisons
+- G standalone, locked start 2025 inputs, $100 initial, no contributions, leverage 200, 1x/2x costs, cutoff 2026-10-09T20:59Z. Baseline exact G $185.19733979243614/$150.16575305695244.
+- F4P audit on, grid repair off: require exact order/basket/cash/equity/monthly/annual, balances/DD/margin parity against the accepted G reference. Audit counts admission attempts, not unique signals or missed profit. Compare candidate BTC grid repair on only after parity. Existing native broker grid .01 BTC, 1 XAU, 1000 EUR unchanged; ULP correction only at integer boundary. Recheck native risk/margin gates. No fractional volumes.
+- F4Q matured-stage carry: use same runtime with stage carry disabled to establish financial parity, then enable only matured-stage carry; grid repair OFF. Existing stage geometry, stop/target, original total risk and margin, and all final admission checks unchanged. Carry is only within the same basket and only unspent allocation from preceding stages; used risk is never recycled. No future stages borrowed. No combined-policy selection on same pilot.
+- Positive growth gate: both cost endpoints non-regressive, one materially positive, DD <60%, margin <=50%, ledger integrity and no cash flows. Record all failed outcomes. Before any adaptive integration, positive control start 2024 and holdout windows; no live deployment without broker metadata, stopout, MC and production parity. Pilot informed by prior 2025 diagnosis, not OOS.
+- If opportunity counts show risk/margin/minimum-unit constraint binding, do not forcibly send unaffordable orders. Plan native lower-capital signal families with different proven geometry as separate donors rather than weaken the original donor's risk or change leverage.
