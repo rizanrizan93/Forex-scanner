@@ -1,0 +1,47 @@
+{
+  "classification": "ACTUAL_NATIVE_PAIRED_SHADOW_REFERENCE_NOT_ACTUAL_WALLET",
+  "start": 2024,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 500,
+  "leverage": 200,
+  "profile_sha256": "cb0b0d6cf013c34053bb1a47888c332b6dc6cee531ae88427044a1981f802018",
+  "runtime_sha256": "9d87008c55015724bbb5ea8f1375f7a151e5cd188a558841ed3ef9260f42cf34",
+  "locked_plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 1023977.0572238595,
+      "dd": 62.11922803366656,
+      "margin": 45.262131453860704,
+      "baskets": 417,
+      "PF": 1.4002507945617897,
+      "receipt_sha256": "35ac40c51441ef253f17d5bb8a60cbf1e0ff3d7816b3b36f2da9010c0b7fadf6",
+      "ledger_residual": 7.683411240577698e-9,
+      "order_residual": 7.799826562404633e-9
+    },
+    {
+      "cost": 2,
+      "balance": 308314.3401413453,
+      "dd": 63.74239197906284,
+      "margin": 44.78761881719612,
+      "baskets": 415,
+      "PF": 1.3693821645855904,
+      "receipt_sha256": "9d03fcf8b8dd321324d7ff607702d86ce4041c36d70baa70bd87b3e971513a44",
+      "ledger_residual": 2.6775524020195007e-9,
+      "order_residual": 2.6193447411060333e-9
+    }
+  ],
+  "decision": "SHADOW_ONLY_DD_BREACH_BOTH_COSTS",
+  "F4L_telemetry": {
+    "run": 49775334205,
+    "artifact": 16987251529,
+    "dll_sha256": "7a269fb248894fa108dce10378782f74737c8ac41336fc5c265428d8ff8076b1",
+    "fixtures": 67
+  },
+  "limitations": [
+    "reference-only $500 not actual unified $100",
+    "no real ticks or live execution",
+    "no MC",
+    "partial window"
+  ]
+}
