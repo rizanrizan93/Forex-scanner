@@ -1,0 +1,60 @@
+{
+  "classification": "ACTUAL_NATIVE_F4J_PRODUCTIVE_G_RETENTION_2024",
+  "start": 2024,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+  "book_sha256": "20c6ff337a3802dc23052adf0680e2d001fcd6b4b5a1efee99be538d6587b526",
+  "cohort_sha256": "158a9af1592a0cf577ece5ab796338be57a8c4f4d5e333ca44d8b05c53b4ce70",
+  "runtime_dll_sha256": "5bdea51d56f87979d74927a9c3a747190ff6c95d24ad6131170a3523a399f6b7",
+  "rows": [
+    {
+      "cost": 1,
+      "baseline": 32444.264229523174,
+      "balance": 59328.2553295951,
+      "delta_pct": 82.86207666749432,
+      "dd": 60.53904304861025,
+      "margin": 45.04245040574641,
+      "baskets": 377,
+      "PF": 1.4166860096862353,
+      "switches": 7,
+      "G_entries": 2,
+      "G_exits": 2,
+      "receipt_sha256": "99b7e5c174b1669544becc1411dbe175bc5ebde14f9d4f781139af43fdbfa54a",
+      "ledger_residual": 1.6007106751203537e-10,
+      "annual_end": [
+        850.665166006634,
+        12836.349597549086,
+        59328.2553295951
+      ],
+      "risk_pass": false
+    },
+    {
+      "cost": 2,
+      "baseline": 27317.769428364725,
+      "balance": 26924.298160535385,
+      "delta_pct": -1.4403491795372925,
+      "dd": 53.937450150497355,
+      "margin": 43.296576369030085,
+      "baskets": 319,
+      "PF": 1.6771441789903698,
+      "switches": 18,
+      "G_entries": 1,
+      "G_exits": 2,
+      "receipt_sha256": "951334c8e17606566e3ce2747026d36563c78c23c64f5e98bc12890d902fde6d",
+      "ledger_residual": 2.9103830456733704e-11,
+      "annual_end": [
+        677.3273702726643,
+        3050.718556445918,
+        26924.298160535385
+      ],
+      "risk_pass": true
+    }
+  ],
+  "decision": "NO_PROMOTION_NORMAL_DD_BREACH_STRESS_NON_REGRESSION_FAIL",
+  "limitations": [
+    "pilot-informed partial historical window",
+    "synthetic M1, no MC or production qualification"
+  ]
+}
