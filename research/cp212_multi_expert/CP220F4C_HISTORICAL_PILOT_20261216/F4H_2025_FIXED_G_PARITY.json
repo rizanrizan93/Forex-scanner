@@ -1,0 +1,58 @@
+{
+  "classification": "ACTUAL_NATIVE_FIXED_G_EXECUTION_EQUIVALENCE_TEST",
+  "start": 2025,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "runtime_dll_sha256": "e413d4380987efbd9b6de7c19f86d6bccf5c19f8090d135fb3bcd42bde399cc6",
+  "artifact_id": 16982124119,
+  "build_run": 49766596371,
+  "selector_fixtures": 50,
+  "cohort_sha256": "b14a28e446bb5bfd549f21fad5be4beca0f9707d118d98381b168a6b6f670b5e",
+  "G_cohort_marks": {
+    "Y2024_C100": 937,
+    "Y2025_C100": 637
+  },
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 185.19733979243614,
+      "dd": 55.3231598605653,
+      "margin": 34.544568672084345,
+      "baskets": 97,
+      "receipt_sha256": "d365eefcc1d8c3c9b9bf468952c6e0752eab12acbbcbacbc63450604ecee06c1",
+      "reference_receipt_sha256": "ee3e01ad602574c3276e4081a5fa6da6cfb94a1ac4887120fa48537a07b02f4c",
+      "common_equity_marks": 915,
+      "extra_unified_equity_marks": 228,
+      "common_equity_differences": 0
+    },
+    {
+      "cost": 2,
+      "balance": 150.16575305695244,
+      "dd": 53.93291281685154,
+      "margin": 36.17730475763256,
+      "baskets": 90,
+      "receipt_sha256": "82505610dac380c89f3759b69991f86fdcbf01d87db77b83d6584c6fec06d9e2",
+      "reference_receipt_sha256": "3bceeaea045dd2053a6fc65041d71e6645770d79fbf9d15549d73a451d771671",
+      "common_equity_marks": 894,
+      "extra_unified_equity_marks": 229,
+      "common_equity_differences": 0
+    }
+  ],
+  "parity": {
+    "Ledger": true,
+    "OrderLedger": true,
+    "CashLedger": true,
+    "Monthly": true,
+    "Annual": true,
+    "EndingBalance": true,
+    "EquityCurve_exact_array": false,
+    "EquityCurve_all_common_timestamps": true
+  },
+  "decision": "PASS_FIXED_G_FINANCIAL_GEOMETRY_NOT_FULL_EQUITY_ARRAY_PARITY",
+  "limitations": [
+    "fixed G diagnostic only",
+    "adaptive G performance not established",
+    "synthetic M1; no production qualification"
+  ]
+}
