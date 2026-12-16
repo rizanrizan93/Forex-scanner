@@ -1,0 +1,65 @@
+{
+  "classification": "ACTUAL_NATIVE_F4G_PAIRED_2024_ABLATION",
+  "start": 2024,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "runtime_dll_sha256": "9d87008c55015724bbb5ea8f1375f7a151e5cd188a558841ed3ef9260f42cf34",
+  "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+  "manifest_sha256": "9d5fff3a54a6ef3a10a962b3703999049151005127c779b1ba990db820e97153",
+  "pairwise_book_sha256": "20c6ff337a3802dc23052adf0680e2d001fcd6b4b5a1efee99be538d6587b526",
+  "cohort_book_sha256": "caeae64d6f7c2c25775dfc1c1bac7880d338f0a0007d71c724250f65d8a57984",
+  "disabled_parity": "F4G_2024_DISABLED_PARITY.json",
+  "rows": [
+    {
+      "cost": 1,
+      "baseline": 32444.264229523174,
+      "enabled": 41941.09093923531,
+      "delta_pct": 29.271203817500503,
+      "dd": 53.396384800657714,
+      "margin": 44.7559256655042,
+      "baskets": 297,
+      "switches": 14,
+      "PF": 1.6494894384612002,
+      "annual_end": [
+        366.0056087286151,
+        6596.878136693995,
+        41941.09093923531
+      ],
+      "receipt_sha256": "f5fd47ddff3b3d2000451eec8e6361ce7e7cc37c4a9e1b2acc5a6b52fb2e78f2",
+      "ledger_residual": 8.731149137020111e-11,
+      "order_residual": 9.458744898438454e-11
+    },
+    {
+      "cost": 2,
+      "baseline": 27317.769428364725,
+      "enabled": 1283.172131407703,
+      "delta_pct": -95.30279316994545,
+      "dd": 53.643315143868875,
+      "margin": 42.27248806732909,
+      "baskets": 239,
+      "switches": 15,
+      "PF": 1.2859665349094282,
+      "annual_end": [
+        295.82647712256306,
+        924.7492814077632,
+        1283.172131407703
+      ],
+      "receipt_sha256": "3e174c1d5ec433375213d4c31ce5f4f254d109453ccf590bd9302d42040e13be",
+      "ledger_residual": 1.2278178473934531e-11,
+      "order_residual": 1.2050804798491299e-11
+    }
+  ],
+  "first_divergence": {
+    "identical_financial_order_prefix_both_costs": 25,
+    "baseline_next_order_at": "2024-02-23T10:00:04Z",
+    "candidate_next_order_at": "2024-02-08T00:00:02Z"
+  },
+  "promotion": "REJECT_F4G_KEEP_F4E",
+  "limitations": [
+    "partial start 2024 through 2026-10-09",
+    "in-sample pilot design",
+    "no real ticks or stop-out certification",
+    "MC and production parity open"
+  ]
+}
