@@ -1,0 +1,81 @@
+{
+  "classification": "ACTUAL_NATIVE_F4M_EXPANDED_COHORT_REPLAY",
+  "start": 2024,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "leverage": 200,
+  "policy": "F4J bootstrap and retention enabled; global and selective risk/horizon off; independent G evidence and telemetry enabled",
+  "runtime_sha256": "e2d7e16d7e42eb3036696efb22ae9ac377c2c04ccadb1ef1dd00f48713b5bdc7",
+  "artifact": 16986752631,
+  "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+  "pairwise_sha256": "20c6ff337a3802dc23052adf0680e2d001fcd6b4b5a1efee99be538d6587b526",
+  "cohort_sha256": "6c8b078516be361b87653d00ca4fda2d9393f07bf1a3c6d9257498841c884e2d",
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 27519.79452028729,
+      "F4J_balance": 59328.2553295951,
+      "F4E_balance": 32444.264229523174,
+      "delta_F4J_pct": -53.61435395765057,
+      "dd": 55.01727832973747,
+      "margin": 42.862938597082895,
+      "baskets": 386,
+      "switches": 25,
+      "G_entries": 8,
+      "G_exits": 9,
+      "receipt_sha256": "dc4517246bb82eee5bbf5611957f31fcb84112ab0eb8a488d3b492463ecf2914",
+      "ledger_residual": 7.639755494892597e-11,
+      "order_residual": 7.639755494892597e-11,
+      "annual_end": [
+        850.665166006634,
+        5622.911920305256,
+        27519.79452028729
+      ],
+      "common_prefix_orders": 297,
+      "first_different_switch": "2025-03-03T08:50:00Z G>X G:G2025_C500|X:Y2024_C100",
+      "telemetry": {
+        "challenger_considered": 1400,
+        "nearest_available": 1008,
+        "no_nearest": 392,
+        "nearest_policy_pass": 43,
+        "winner": 39
+      }
+    },
+    {
+      "cost": 2,
+      "balance": 17112.309602230485,
+      "F4J_balance": 26924.298160535385,
+      "F4E_balance": 27317.769428364725,
+      "delta_F4J_pct": -36.44287587294268,
+      "dd": 53.89086206794773,
+      "margin": 43.296576369030085,
+      "baskets": 341,
+      "switches": 25,
+      "G_entries": 5,
+      "G_exits": 6,
+      "receipt_sha256": "7f3221a676b0cd25d5769c7c51def359aceb3de3cb8b632755654bf77471c37e",
+      "ledger_residual": 4.729372449219227e-11,
+      "order_residual": 5.093170329928398e-11,
+      "annual_end": [
+        677.3273702726643,
+        2916.5638196038267,
+        17112.309602230485
+      ],
+      "common_prefix_orders": 420,
+      "first_different_switch": "2025-11-27T15:00:00Z I>G I:Y2024_C2500|G:G2025_C500",
+      "telemetry": {
+        "challenger_considered": 1218,
+        "nearest_available": 815,
+        "no_nearest": 403,
+        "nearest_policy_pass": 41,
+        "winner": 34
+      }
+    }
+  ],
+  "decision": "REJECT_PROMOTION_BOTH_COSTS_GROWTH_REGRESSION_KEEP_F4E",
+  "limitations": [
+    "New cohort coverage causes policy divergence; no single switch causal attribution.",
+    "F4M technical disabled parity fixtures passed but same-runtime historical control not yet replayed; compare archived F4J.",
+    "Synthetic M1, no broker stopout policy certification or MC, partial historical window."
+  ]
+}
