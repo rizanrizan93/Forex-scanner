@@ -1,0 +1,73 @@
+{
+  "classification": "ACTUAL_NATIVE_PARTIAL_MATRIX_NOT_FULL_QUALIFICATION",
+  "candidate": "F4S Growth-All with residual CP117 seed, not adaptive unified incumbent",
+  "runtime_dll_sha256": "ad12357c0711186e7d99e6cb9a43829dd5ea985f5f46695efeeb65705022fe34",
+  "initial": 100,
+  "leverage": 200,
+  "expected_arms": 32,
+  "completed_arms": 2,
+  "rows": [
+    {
+      "start": 2012,
+      "end": 2016,
+      "cost": 1,
+      "balance": 972.1738684206481,
+      "dd": 68.72723367353616,
+      "margin": 44.95726679444064,
+      "baskets": 965,
+      "orders": 1375,
+      "PF": 1.0886234802157895,
+      "seed_entries": 704,
+      "terminal_forced_closes": 0,
+      "actual_cutoff": "2017-01-01T00:00:00Z",
+      "receipt_sha256": "dcc4ef726e8c7352e7d19f81c5cc3fbc00864d07a618445e21f724a08ec19efe",
+      "annual_end": [
+        160.73599999999118,
+        1080.3472368418868,
+        1166.9864210522276,
+        857.2279210521982,
+        972.1738684206481
+      ]
+    },
+    {
+      "start": 2013,
+      "end": 2017,
+      "cost": 1,
+      "balance": 475.34623684190467,
+      "dd": 60.370973807933396,
+      "margin": 44.84700956319891,
+      "baskets": 974,
+      "orders": 1296,
+      "PF": 1.07178131482128,
+      "seed_entries": 692,
+      "terminal_forced_closes": 0,
+      "actual_cutoff": "2018-01-01T00:00:00Z",
+      "receipt_sha256": "9ed577dff4a75540d1ba1901f9dd11dc943a971f5965c177b924c74d9c122b37",
+      "annual_end": [
+        638.8792368419782,
+        492.43173684190657,
+        433.33423684189677,
+        486.3912368418768,
+        475.34623684190467
+      ]
+    }
+  ],
+  "pilot": "F4S_2025_RECOVERY_TERMINAL.json (separate warmup input, excluded from 32 full matrix arms)",
+  "missing": {
+    "normal_rolling": "2014–2026",
+    "stress_rolling": "2012–2026",
+    "continuous": "both costs"
+  },
+  "blockers": [
+    "4 GiB cgroup; parallel stress attempt with 0x54000000 managed heap failed out of memory during tape construction",
+    "Normal batch stopped after two accepted receipts at session end; incomplete 2014 arm not accepted; no active process"
+  ],
+  "decision": "F4S_REJECT_PROMOTION_PILOT_GROWTH_REGRESSION_AND_EARLY_ROLLING_DD_BREACH; F4E protected",
+  "resume": "run_f4s_full_matrix.py --root /mnt/data/rizan_full --recovered /mnt/data/rizan/hwork --cost 1 --continuous; run cost 2 separately after first. Existing verified raw receipts skipped.",
+  "archive": {
+    "filename": "RIZAN_CP220F4S_PARTIAL_MATRIX_20261216.zip",
+    "bytes": 1235566,
+    "sha256": "0f10c83e132095841031fc345896851e09ae2c1c28180a32ebadef8693b6c9a8",
+    "storage": "chat attachment, not uploaded to GitHub"
+  }
+}
