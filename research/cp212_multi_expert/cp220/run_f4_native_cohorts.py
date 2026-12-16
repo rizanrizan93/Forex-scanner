@@ -6,6 +6,8 @@ This runner does not recover market data or certify original donor parity by its
 """
 import argparse,gzip,json,math,os,subprocess
 from concurrent.futures import ThreadPoolExecutor
+
+from native_replay_process import run_native
 from pathlib import Path
 from build_f4_cohort_book import sha,require,timestamp,marks,MODES
 def load(p): return json.loads(p.read_text())
@@ -59,7 +61,7 @@ def main(plan_path,out,runtime,jobs=1):
             env.update(BTC_INPUT=str(btc),MACRO_DATA=str(macro),SEED_DATA=str(seed),RESEARCH_CONFIGS=str(p),RESEARCH_COST=str(cost),RESEARCH_PATH="B",CP220F4_REFERENCE_ONLY="1",CP220F4_SHADOW_CAPITAL=str(capital))
             cmd=[str((runtime/"NovemberReplay").resolve()),str(xau),str(eur),str(dest/"out.json"),"annual",str(year),str(c["end_year"])]
             with (dest/"native.log").open("a") as f:
-                subprocess.run(cmd,env=env,stdout=f,stderr=subprocess.STDOUT,check=True)
+                run_native(cmd,env=env,stdout=f,stderr=subprocess.STDOUT)
             with gzip.open(receipt,"rt") as f:r=json.load(f)
             require(r["Summary"]["cfg"]["Name"]==expected+"_B","receipt ID")
             marks(r,birth,capital,cost,cutoff)

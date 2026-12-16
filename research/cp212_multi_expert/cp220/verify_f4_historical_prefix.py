@@ -8,6 +8,8 @@ import shutil
 import struct
 import subprocess
 
+from native_replay_process import run_native
+
 from build_f4_cohort_book import require, sha, timestamp
 from run_f4_2023_ablation import ENV_KEYS, read_receipt, validate_runtime
 
@@ -126,7 +128,7 @@ def main(args):
     cmd = [str(runtime / "NovemberReplay"), str(prefix / "xau.csv"), str(prefix / "eur.csv"),
            str(out / "result.json"), "annual", str(args.start), str(args.prefix_end_year)]
     with (out / "native.log").open("w") as stream:
-        subprocess.run(cmd, stdout=stream, stderr=subprocess.STDOUT, env=env, check=True)
+        run_native(cmd, stdout=stream, stderr=subprocess.STDOUT, env=env)
     short_receipt = out / full_receipt.name
     full, short = read_receipt(full_receipt), read_receipt(short_receipt)
     short_end = timestamp(short["Summary"]["ActualCutoff"])

@@ -2,6 +2,8 @@
 """Run locked F4 historical ablation after accepted native cohort evidence."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+
+from native_replay_process import run_native
 import gzip
 import json
 import os
@@ -168,7 +170,7 @@ def main(plan_path, manifest, original_book, runtime, out, *,
                    str(root / inputs["eur"]), str(dest / "out.json"),
                    "annual", str(year), str(cohort_plan["end_year"])]
         with (dest / "native.log").open("a") as stream:
-            subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, env=env, check=True)
+            run_native(command, stdout=stream, stderr=subprocess.STDOUT, env=env)
 
         r = read_receipt(receipt)
         s, selector = r["Summary"], r["CP220F"]
