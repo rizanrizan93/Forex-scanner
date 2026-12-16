@@ -1,0 +1,63 @@
+{
+  "classification": "ACTUAL_NATIVE_F4F_DISABLED_CONTROL_REPLAY",
+  "start": 2024,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial_cash": 100,
+  "leverage": 200,
+  "F4F_DLL_SHA256": "c4c34a7ceca69d21132206763be4c2773a5e5de498ef55fe89964e3856a19a2e",
+  "F4E_DLL_SHA256": "e66f628f2cf6b068882f7cfe5afca32b26b3979def55a11e47341f9cfd9e10ca",
+  "f4f_artifact": 16963474093,
+  "f4e_artifact": 16937056927,
+  "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+  "manifest_sha256": "9d5fff3a54a6ef3a10a962b3703999049151005127c779b1ba990db820e97153",
+  "pairwise_2024": "20c6ff337a3802dc23052adf0680e2d001fcd6b4b5a1efee99be538d6587b526",
+  "cohort_2024": "caeae64d6f7c2c25775dfc1c1bac7880d338f0a0007d71c724250f65d8a57984",
+  "transfer_2025_manifest": "842b7c381f447054df16debf5a7dd026a2192ab2f64f260ef588db622d038296",
+  "transfer_2025_cohort": "9fc5b7a69731feb7367aea42bb81fa77bd05969d9593aba7be245b8d8123432b",
+  "rows": [
+    {
+      "risk_edge": false,
+      "cost": 1,
+      "balance": 32444.264229523174,
+      "dd": 54.191977019735496,
+      "margin": 40.940948300127204,
+      "baskets": 304,
+      "receipt_sha256": "5f162372a2f28fd4bf0f35662d4ca311299ca656990a41b1da898877e9307f2d",
+      "parity": {
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Monthly": true,
+        "Annual": true,
+        "EndingBalance": true,
+        "Switches": true
+      }
+    },
+    {
+      "risk_edge": false,
+      "cost": 2,
+      "balance": 27317.769428364725,
+      "dd": 53.90119312804277,
+      "margin": 40.60135898379608,
+      "baskets": 305,
+      "receipt_sha256": "d650fd4fdd1a26352df5d7887e31254aac44e640f7022a34f26d6d5d4acf9e64",
+      "parity": {
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Monthly": true,
+        "Annual": true,
+        "EndingBalance": true,
+        "Switches": true
+      }
+    }
+  ],
+  "limitations": [
+    "risk-edge disabled only; not a new financial improvement",
+    "M1 synthetic replay, RealTicks=false",
+    "historical broker session and macro vintage uncertified",
+    "no production cBot qualification"
+  ]
+}
