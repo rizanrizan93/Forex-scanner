@@ -33,10 +33,10 @@ Hasil continuous F3 mereproduksi lintasan keuangan CP136A. Target USD 10 miliar 
 
 F4U 2024 mencapai USD 31.954,20 dan USD 24.953,64 dengan DD 53,84% dan 54,06%. Penurunan saldo pada kedua biaya untuk start 2023 memblokir promosi F4U. F4E 2023 biaya normal mengalami penurunan saldo dan DD 60,67%.
 
-Pilot transfer F4A+B start 2025 menghasilkan USD 88,26 normal dan USD 79,55 stress 2×. Ledger, transaksi, kas, ekuitas, bulanan dan tahunan cocok dengan F3 pada kedua biaya. Pemulihan akun kecil 2025 tetap terbuka.
+Pilot transfer F4A+B start 2025 menghasilkan USD 88,26 normal dan USD 79,55 stress 2×. Ledger, transaksi, kas, ekuitas, bulanan dan tahunan cocok dengan F3 pada kedua biaya. Bukti kurang pada 11 dari 437 evaluasi dan cohort tambahan tidak menghasilkan perpindahan. Basket saat mode X aktif mengalami kerugian terbesar pada kedua biaya. Pemulihan akun kecil 2025 tetap terbuka.
 
 Matriks F4S mencatat 30/32 hasil terminal. Sebanyak 28 receipt mentah diperiksa ulang. Dua saldo normal awal 2012 dan 2013 dipertahankan dari checkpoint GitHub ber-hash.
 
 Target kualifikasi tetap USD 1 juta pada setiap lima tahun penuh, DD di bawah 60%, margin maksimum 50%, uji kausalitas, Monte Carlo controller-in-loop, dan DEMO prospektif sebelum LIVE.
 
-[Saldo rolling lengkap](ROLLING_BALANCE_COMPARISON_2012_2026.csv) · [Audit dan angka presisi](ADJACENT_START_AUDIT_2023_2024.json) · [Bukti F4A+B start 2025](AB_2025_COLD_WALLET_TERMINAL.json) · [Matriks F4S](F4S_MATRIX_RESULTS.json)
+[Saldo rolling lengkap](ROLLING_BALANCE_COMPARISON_2012_2026.csv) · [Audit dan angka presisi](ADJACENT_START_AUDIT_2023_2024.json) · [Bukti F4A+B start 2025](AB_2025_COLD_WALLET_TERMINAL.json) · [Matriks F4S](F4S_MATRIX_RESULTS.json) · [Inventaris arsip privat](NATIVE_EVIDENCE_STORAGE_20261217.md)
