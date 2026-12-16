@@ -1,0 +1,61 @@
+{
+  "classification": "ACTUAL_NATIVE_PAIRED_TERMINAL",
+  "initial_actual_wallet": 100,
+  "start": 2024,
+  "cutoff": "2026-10-09",
+  "leverage": 200,
+  "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+  "book_sha256": "20c6ff337a3802dc23052adf0680e2d001fcd6b4b5a1efee99be538d6587b526",
+  "cohort_sha256": "6c8b078516be361b87653d00ca4fda2d9393f07bf1a3c6d9257498841c884e2d",
+  "runtime": {
+    "artifact": 16989291336,
+    "run": 49778194497,
+    "dll_sha256": "12f14a9a44c66389dab62f1674f794b15c3c2cb5f09e76e93978b7abf6a5a060",
+    "native_fixtures_passed": 78
+  },
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 35908.446548295746,
+      "F4M": 27519.79452028729,
+      "F4E": 32444.264229523174,
+      "delta_vs_F4M_pct": 30.482248048125626,
+      "delta_vs_F4E_pct": 10.67733357818077,
+      "dd": 54.653858928766944,
+      "margin": 42.862938597082895,
+      "baskets": 380,
+      "switches": 25,
+      "comparisons": 12,
+      "blocks": 2,
+      "missing": 29,
+      "ledger_residual": 8.731149137020111e-11,
+      "receipt_sha256": "7b72b82cc2ee320888f90b4c8424d4289ed5dce4b4e42befecb71c562da880da"
+    },
+    {
+      "cost": 2,
+      "balance": 17112.309602230485,
+      "F4M": 17112.309602230485,
+      "F4E": 27317.769428364725,
+      "delta_vs_F4M_pct": 0,
+      "delta_vs_F4E_pct": -37.35832038884425,
+      "dd": 53.89086206794773,
+      "margin": 43.296576369030085,
+      "baskets": 341,
+      "switches": 25,
+      "comparisons": 7,
+      "blocks": 1,
+      "missing": 27,
+      "financial_parity_vs_F4M": true,
+      "ledger_residual": 4.729372449219227e-11,
+      "receipt_sha256": "2c22ac15e668c11cd3ed5edce066900af1e9fd004930738cf2214942db78e10a"
+    }
+  ],
+  "decision": "REJECT_PROMOTION; F4E remains incumbent",
+  "limitations": [
+    "2024 only; 2025 F4O untested",
+    "Historical disabled parity untested; native fixtures passed",
+    "Actual growth guard compares one observed wallet trajectory to paired shadow growth, not clock-matched counterfactual; missing episode evidence falls back to F4M",
+    "Synthetic native M1 replay, not live or real-tick certification",
+    "No full rolling or MC qualification"
+  ]
+}
