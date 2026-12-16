@@ -1,0 +1,37 @@
+{
+  "classification": "ACTUAL_NATIVE_F4H_DISABLED_CONTROL_2025",
+  "start": 2025,
+  "cutoff": "2026-10-09T20:59:00Z",
+  "runtime_dll_sha256": "e413d4380987efbd9b6de7c19f86d6bccf5c19f8090d135fb3bcd42bde399cc6",
+  "base_cohort_sha256": "9fc5b7a69731feb7367aea42bb81fa77bd05969d9593aba7be245b8d8123432b",
+  "parity_fields": [
+    "Ledger",
+    "OrderLedger",
+    "CashLedger",
+    "EquityCurve",
+    "Monthly",
+    "Annual",
+    "EndingBalance",
+    "Switches"
+  ],
+  "parity_both_costs": true,
+  "rows": [
+    {
+      "cost": 1,
+      "balance": 88.26028195345626,
+      "dd": 51.422667012006244,
+      "margin": 32.29844903289557,
+      "baskets": 70,
+      "receipt_sha256": "1d14d07c2fdb7f7aa3ad5fe54e2cc256aa4dc06a5cad78015e1898a48d29d434"
+    },
+    {
+      "cost": 2,
+      "balance": 79.55224000727947,
+      "dd": 52.88407816534241,
+      "margin": 28.938819749606566,
+      "baskets": 70,
+      "receipt_sha256": "6beb051ab76c9d00a85eab6503fcaa58da7872b6ad359a6ba0d229adf7fa62ba"
+    }
+  ],
+  "decision": "PASS_DISABLED_F4E_PARITY_2025"
+}
