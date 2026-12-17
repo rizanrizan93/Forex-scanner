@@ -1,0 +1,153 @@
+{
+  "classification": "FRESH_A4_ISOLATED_DONOR_CONTROLS_NOT_AUTONOMOUS_PORTFOLIO",
+  "runtime_sha256": "f4e5b67928d3029807fce5494c3ea862460bb9da076c98ae87521b490075dc4a",
+  "start": "2026-01-01",
+  "cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "reference_fields": [
+    "Summary",
+    "Ledger",
+    "OrderLedger",
+    "CashLedger",
+    "EquityCurve",
+    "Open",
+    "Errors",
+    "CashFlows"
+  ],
+  "matched": 48,
+  "total": 48,
+  "controls": [
+    {
+      "mode": "X",
+      "cost": 1,
+      "ending": 248.3802999999958,
+      "dd": 51.336224394633355,
+      "margin": 33.156783542170345,
+      "baskets": 19,
+      "orders": 21,
+      "receipt_sha256": "7cf70d8d7b04f80762e09bfc3d3e67311b9a0ad7e67bcd0ca9d5e9ef981be007",
+      "reference_sha256": "ddae42f29270142d61aa2209147acec53373623abca3cc03c1e77ea41e9521b4",
+      "matches": {
+        "Summary": true,
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Open": true,
+        "Errors": true,
+        "CashFlows": true
+      }
+    },
+    {
+      "mode": "I",
+      "cost": 1,
+      "ending": 82.50199999993633,
+      "dd": 31.765623509046435,
+      "margin": 33.302544012621645,
+      "baskets": 124,
+      "orders": 124,
+      "receipt_sha256": "be28d93e5dece41343a00f016682b779cb5540598f54108b49082486cf83ab05",
+      "reference_sha256": "0e7bbbb7ded6e8dc5b48903d0eeee947c9b7c2c993e9b9600d20eb88f4460be0",
+      "matches": {
+        "Summary": true,
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Open": true,
+        "Errors": true,
+        "CashFlows": true
+      }
+    },
+    {
+      "mode": "I",
+      "cost": 2,
+      "ending": 74.91550000003028,
+      "dd": 38.08585194917087,
+      "margin": 29.345372175625,
+      "baskets": 118,
+      "orders": 118,
+      "receipt_sha256": "81d532a6017a1ca59f8221c9bf290ce41f2230d1b13015c841d0d90621ac507b",
+      "reference_sha256": "f487b6719480bcb188186a1c55fe706c7a9341b373f464c0bb578f7fa53a95c1",
+      "matches": {
+        "Summary": true,
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Open": true,
+        "Errors": true,
+        "CashFlows": true
+      }
+    },
+    {
+      "mode": "X",
+      "cost": 2,
+      "ending": 251.95629999999005,
+      "dd": 50.304555732457814,
+      "margin": 33.847704880368944,
+      "baskets": 18,
+      "orders": 20,
+      "receipt_sha256": "cb4b6237ef257bbb6f04689efbeb78697173d006f53fedfef5730e4d6ab86f28",
+      "reference_sha256": "075af0e891908f4c14c223f4c1eb917d6140f327cdf778b65aa48f665d123d18",
+      "matches": {
+        "Summary": true,
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Open": true,
+        "Errors": true,
+        "CashFlows": true
+      }
+    },
+    {
+      "mode": "M",
+      "cost": 1,
+      "ending": 76.37071269321187,
+      "dd": 42.26039927831437,
+      "margin": 31.57897660745775,
+      "baskets": 13,
+      "orders": 17,
+      "receipt_sha256": "4938b70f41f652a5d5b1b978f392b00358b22e5c6decea179db74e0f94305ef2",
+      "reference_sha256": "6fa5003e8b3b20e5d51e107fa3d21ea308ff48daeac0a10f114a7b15e1b8599b",
+      "matches": {
+        "Summary": true,
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Open": true,
+        "Errors": true,
+        "CashFlows": true
+      }
+    },
+    {
+      "mode": "M",
+      "cost": 2,
+      "ending": 65.29486774843988,
+      "dd": 47.70927649440682,
+      "margin": 18.366314867117094,
+      "baskets": 13,
+      "orders": 15,
+      "receipt_sha256": "c27bc28586e59e9b276fcad4843317c1810d4b7012ae7ec677acca76f986ff8d",
+      "reference_sha256": "f2ecc830e713721785c5d83cff41e98f480aba29ad79f1f997227e7cd68d8f8a",
+      "matches": {
+        "Summary": true,
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Open": true,
+        "Errors": true,
+        "CashFlows": true
+      }
+    }
+  ],
+  "limitations": [
+    "One isolated file-backed replay per arm, no live feed or financial interleaving.",
+    "A4 executable used, not A5 candidate.",
+    "2026 incomplete year; not five-year results.",
+    "Stress outcomes can exceed normal due to path dependence; exact reference reproduction does not certify future robustness."
+  ]
+}
