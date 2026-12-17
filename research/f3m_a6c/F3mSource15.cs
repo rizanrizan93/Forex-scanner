@@ -208,13 +208,20 @@ internal sealed class F3mSource15 {
   }
   if(s.Id==1)Test(12,-1,true);else{Test(13,1,true);Test(14,-1,false);}
  }
- // Driver provides union timeline: both symbols sealed before any cross evaluation.
- // Values H/L/C of current minute are used ONLY after all entry decisions.
- internal Signal[] Step(Minute? eur,Minute? xau){
-  if(!eur.HasValue&&!xau.HasValue)throw new ArgumentException("A6C_EMPTY_EVENT");
-  DateTime at=(eur??xau)!.Value.At;
-  if(at<=last||(eur.HasValue&&(!Valid(eur.Value)||eur.Value.At!=at))||(xau.HasValue&&(!Valid(xau.Value)||xau.Value.At!=at)))throw new ArgumentException("A6C_M1_ORDER");
-  last=at;var output=new List<Signal>();
+ // Explicit open/close interface. Timely historical events only. A live host must
+ // establish a certified multi-symbol watermark and handle delayed/missing feed separately.
+ internal readonly record struct Quote(DateTime At,double Bid,double Spread);
+ Quote? pendingEur,pendingXau;
+ DateTime pendingAt;
+ static bool ValidQuote(Quote q)=>q.At.Kind==DateTimeKind.Utc&&q.At.Ticks%TimeSpan.TicksPerMinute==0&&Finite(q.Bid)&&q.Bid>0&&Finite(q.Spread)&&q.Spread>=0;
+ static Minute? Placeholder(Quote? q)=>q.HasValue?new Minute(q.Value.At,q.Value.Bid,q.Value.Bid,q.Value.Bid,q.Value.Bid,q.Value.Spread):null;
+ internal Signal[] Open(Quote? eurQuote,Quote? xauQuote){
+  if(pendingAt!=default||(!eurQuote.HasValue&&!xauQuote.HasValue))throw new ArgumentException("A6D_OPEN_STATE");
+  DateTime at=(eurQuote??xauQuote)!.Value.At;
+  if(at<=last||(eurQuote.HasValue&&(!ValidQuote(eurQuote.Value)||eurQuote.Value.At!=at))||(xauQuote.HasValue&&(!ValidQuote(xauQuote.Value)||xauQuote.Value.At!=at)))throw new ArgumentException("A6D_OPEN_CLOCK");
+  pendingAt=at;pendingEur=eurQuote;pendingXau=xauQuote;
+  Minute? eur=Placeholder(eurQuote),xau=Placeholder(xauQuote);
+  var output=new List<Signal>();
   foreach(var s in symbols)s.Seal(at);
   var e=symbols[0];var x=symbols[1];
   Legacy(e,2,60,1,8,0,0,"sweep",true,eur,output);
@@ -229,12 +236,23 @@ internal sealed class F3mSource15 {
   OpenFamily(e,15,15,false,true,false,eur,output);
   OpenFamily(e,16,60,true,false,true,eur,output);
   Cross(e,x,eur,output);Cross(x,e,xau,output);
-  if(xau.HasValue){
-   var v=xau.Value;var f=family1.Open(at);
+  if(xauQuote.HasValue){
+   var f=family1.Open(at);
    if(f.HasValue)output.Add(new(at,1,1,f.Value.Side,f.Value.Atr,f.Value.Anchor));
-   family1.Close(at,v.O,v.H,v.L,v.C,at.AddMinutes(1));x.Close(v);
   }
-  if(eur.HasValue)e.Close(eur.Value);
   return output.OrderBy(q=>q.Symbol).ThenBy(q=>q.Family).ToArray();
+ }
+ static bool Match(Quote? q,Minute? m)=>q.HasValue==m.HasValue&&(!q.HasValue||(Valid(m!.Value)&&q.Value.At==m.Value.At&&q.Value.Bid==m.Value.O&&q.Value.Spread==m.Value.Spread));
+ internal void Close(Minute? eur,Minute? xau,DateTime observed){
+  if(pendingAt==default||observed.Kind!=DateTimeKind.Utc||observed!=pendingAt.AddMinutes(1)||!Match(pendingEur,eur)||!Match(pendingXau,xau))throw new ArgumentException("A6D_CLOSE_UNCERTIFIED_OR_MISMATCH");
+  if(xau.HasValue){var v=xau.Value;family1.Close(pendingAt,v.O,v.H,v.L,v.C,observed);symbols[1].Close(v);}
+  if(eur.HasValue)symbols[0].Close(eur.Value);
+  last=pendingAt;pendingAt=default;pendingEur=pendingXau=null;
+ }
+ internal Signal[] Step(Minute? eur,Minute? xau){
+  if((eur.HasValue&&!Valid(eur.Value))||(xau.HasValue&&!Valid(xau.Value)))throw new ArgumentException("A6C_M1_GEOMETRY");
+  Quote? e=eur.HasValue?new Quote(eur.Value.At,eur.Value.O,eur.Value.Spread):null;
+  Quote? x=xau.HasValue?new Quote(xau.Value.At,xau.Value.O,xau.Value.Spread):null;
+  var signals=Open(e,x);Close(eur,xau,(e??x)!.Value.At.AddMinutes(1));return signals;
  }
 }
