@@ -1,0 +1,9 @@
+# F4A+B fixed global evidence matrix — 17 December 2026
+
+No new selector or execution geometry. Restore original F4C runtime artifact 16903721619, DLL 8a024a742fc1e614168f90c56b218eebb26510d20607337702de71e2f780e666. Both F4A pairwise and F4B cohort flags enabled on every arm. F4E cross-wallet and subsequent experiments absent from this runtime.
+
+Freeze one recovered evidence universe: Y2018_C100, Y2020_C100, Y2021_C100, Y2023_C100/C500/C2500, Y2024_C100/C500/C2500, Y2025_C100. 60 native donor receipts, paired costs, independently hash-checked. Global cohort SHA256 60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619. Native selector uses strictly prior marks and comparable wallet; future-born cohorts cannot contribute prior marks. Book is incomplete for early/other starts; do not infer unavailable evidence. Preserve the archived F3 per-window base book and locked inputs; 2024 uses reconstructed original-control book with matched archived endpoints. Cohort composition differs from earlier pilot configurations; report as AB_GLOBAL, not a stitched full matrix.
+
+Required 32 arms: fresh $100 at each January 1 2012–2026 for up to 5 years, plus continuous 2012–2026, 1x and 2x costs. Dataset ends 2026-10-09T20:59Z. Same runtime, flags and global cohort book, no date routing or new capital. Original F3 matched raw input and base-book hashes required wherever available. Missing base books/price contracts block the respective arm. No substitution from previous variants. Promotion requires complete matched evidence, non-regression, risk compliance and subsequent live qualification. Historical tests do not establish prospective returns.
+
+Execution order prioritizes recovered 2021, 2025, 2020, 2018, 2023, 2024 contracts. No strategy changes or additional candidate before qualification. F3 and historical A+B/F4E preserved. Record terminal receipts only; interrupted arms remain pending.
