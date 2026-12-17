@@ -1,0 +1,54 @@
+name: CP220 F3 medium exact source recovery
+on:
+  push:
+    branches: ['research/cp220f4-selector-coverage-20261215']
+    paths: ['.github/workflows/rizan-cp220-f3-episode-resume.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp205c-protected-recovery-source
+          run-id: 49133708353
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/source
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Verify frozen source, integrate growth-first core
+        shell: bash
+        run: |
+          set -euo pipefail
+          s="$RUNNER_TEMP/source"
+          (cd "$s" && sha256sum -c SHA256SUMS)
+          python research/cp212_multi_expert/cp220/apply_cp220f.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f2.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f3.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f4a.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f4b.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220f4c.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220_f3_episode.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220_f3_episode_scale_support.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220_f3_episode_medium_anchor.py "$s"
+          out="$RUNNER_TEMP/cp220-f3-episode"
+          mkdir -p "$out"
+          dotnet publish "$s/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$out/runtime" | tee "$out/build.log"
+          for test in v3 adaptive-growth cp187 cp198 early-risk cp201 cp220 cp220b cp220f cp220f4c; do
+            "$out/runtime/NovemberReplay" --"$test"-selftest | tee "$out/$test.log"
+          done
+          (cd "$out/runtime" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cp220-f3-episode-medium-resume-runtime
+          path: ${{ runner.temp }}/cp220-f3-episode
+          if-no-files-found: error
+          retention-days: 30
