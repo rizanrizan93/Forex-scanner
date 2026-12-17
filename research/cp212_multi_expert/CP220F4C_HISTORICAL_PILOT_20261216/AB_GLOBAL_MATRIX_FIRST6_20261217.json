@@ -1,0 +1,95 @@
+{
+  "classification": "ACTUAL_NATIVE_PARTIAL_MATRIX_NOT_FULL_QUALIFICATION",
+  "runtime_sha256": "8a024a742fc1e614168f90c56b218eebb26510d20607337702de71e2f780e666",
+  "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+  "expected": 32,
+  "completed": 6,
+  "initial": 100,
+  "leverage": 200,
+  "rows": [
+    {
+      "start": 2021,
+      "end": 2025,
+      "cost": 1,
+      "balance": 3678305.4774858416,
+      "dd": 62.67868723823125,
+      "margin": 43.65617581273718,
+      "baskets": 576,
+      "switches": 23,
+      "cohort_switches": 1,
+      "receipt_sha256": "5cfc4f29424ce7bc01954268f8d30cd0f4a5c03f355e5ca65634045e4db65811",
+      "F3": 3678305.4774858416
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "cost": 2,
+      "balance": 92850.1618384634,
+      "dd": 63.723845771074906,
+      "margin": 42.70470019754956,
+      "baskets": 463,
+      "switches": 37,
+      "cohort_switches": 18,
+      "receipt_sha256": "bf93cefb1ee121ac1b9b1da77cdc8bdcf384d2145c2c7a3f08e70390adac7b99",
+      "F3": 19810.699287967844
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "cost": 1,
+      "balance": 255179.50505329078,
+      "dd": 57.94834339686693,
+      "margin": 42.36635582166739,
+      "baskets": 352,
+      "switches": 26,
+      "cohort_switches": 22,
+      "receipt_sha256": "ffc92442964a24adb6f2d56bd9a0453b00aae274bfd0df36c2700d16c6216361",
+      "F3": 509.4677691002404
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "cost": 2,
+      "balance": 240434.0829019434,
+      "dd": 58.7664779591309,
+      "margin": 46.093355747132314,
+      "baskets": 357,
+      "switches": 28,
+      "cohort_switches": 22,
+      "receipt_sha256": "089a8f13dbab63d451ed7d74085d7a25eb5fad8b66622f25a307e721d47f4b1c",
+      "F3": 259.0889991937653
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "cost": 1,
+      "balance": 88.26028195345626,
+      "dd": 51.422667012006244,
+      "margin": 32.29844903289557,
+      "baskets": 70,
+      "switches": 6,
+      "cohort_switches": 0,
+      "receipt_sha256": "5101d6aab4f6874f2e81e01c3386f4d3b10d190fa9070bc685cd1e1fcd5b54fa",
+      "F3": 88.26028195345626
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "cost": 2,
+      "balance": 79.55224000727947,
+      "dd": 52.88407816534241,
+      "margin": 28.938819749606566,
+      "baskets": 70,
+      "switches": 6,
+      "cohort_switches": 0,
+      "receipt_sha256": "8850de6f729ebd7d92b343c03b5a31a6fc66056d13cc91038c5fddb68d2275b1",
+      "F3": 79.55224000727947
+    }
+  ],
+  "decision": "NO_PROMOTION_2021_DD_BREACH_AND_MATRIX_INCOMPLETE",
+  "limitations": [
+    "fixed recovered ten-cohort book different from original A+B pilot",
+    "no independent out-of-sample claim",
+    "other windows incomplete"
+  ]
+}
