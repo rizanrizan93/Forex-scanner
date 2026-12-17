@@ -1,0 +1,46 @@
+{
+  "classification": "ACTUAL_RAW_XAU_M1_TO_STREAMING_SOURCE15_FAMILY1_AND_SEED_ADMISSION",
+  "build_commit": "fc61dd9667f6c6d490877b63f9bf7d49ab699c8e",
+  "run": 50139773460,
+  "status": "success",
+  "runtime_artifact": 17155712153,
+  "evidence_artifact": 17154353911,
+  "dll_sha256": "228fcfc91602c281d211b2565539db3ac704c528af2cfe3b55cfed96e07c2c24",
+  "runtime_manifest": 187,
+  "reference": "Pinned CP17 family1 from c93b5be71086224d5520ec8d8f2d705150e5cf8a, original CP48 fixed SOURCE15 policy; exact restored XAU input",
+  "full": {
+    "bars": 5238193,
+    "actual": 455,
+    "expected": 455,
+    "common": 455,
+    "timestamps_and_sides_equal": true,
+    "max_atr_abs_difference": 0,
+    "max_anchor_abs_difference": 0,
+    "comparison_tolerance": 1e-10,
+    "raw_binary_exact": true
+  },
+  "physical_prefix": {
+    "cutoff_exclusive": "2016-01-01T00:00:00Z",
+    "bars": 1471981,
+    "actual": 174,
+    "expected": 174,
+    "common": 174,
+    "timestamps_and_sides_equal": true,
+    "max_atr_abs_difference": 0,
+    "max_anchor_abs_difference": 0
+  },
+  "composed_two_pass": {
+    "raw": 455,
+    "admitted": 414,
+    "vetoed": 41,
+    "settled": 455,
+    "pending": 0,
+    "seed_binary_exact": true,
+    "method": "Converted actual native generated TSV to original 40-byte binary records, then ran A6 trial/risk CLI against raw M1; compared isolated family1 encoded seed subset. Two-pass historical composition, not single live execution loop."
+  },
+  "limits": [
+    "One family out of 15; remaining 14 raw families unported.",
+    "Uses chronological historical M1 data with known existence of next minute, not broker tick or delayed observation certification.",
+    "No native full donor financial interleaving, persistence, or new unified rolling replay."
+  ]
+}
