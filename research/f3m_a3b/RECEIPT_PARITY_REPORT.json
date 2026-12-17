@@ -1,0 +1,48 @@
+{
+  "classification": "ARCHIVED_RECEIPT_INCREMENTAL_EVIDENCE_PARITY_ONLY",
+  "run": 50116174382,
+  "runtime_artifact": 17144083894,
+  "dll_sha256": "bc86e06ec2331363a2d8d378e341dfcca5b74e14c16a744807c2c981896dbb7e",
+  "integrity_files": 187,
+  "windows": [
+    {
+      "start": 2013,
+      "cutoff": "2017-12-29T21:58:00Z",
+      "arms": 6,
+      "events": 19996,
+      "paired_marks": 5468,
+      "exact": true
+    },
+    {
+      "start": 2026,
+      "cutoff": "2026-10-09T20:59:00Z",
+      "arms": 6,
+      "events": 9726,
+      "paired_marks": 841,
+      "exact": true
+    },
+    {
+      "start": 2012,
+      "cutoff": "2026-10-09T20:59:00Z",
+      "arms": 6,
+      "events": 4563624,
+      "paired_marks": 15751,
+      "exact": true
+    }
+  ],
+  "total_events": 4593346,
+  "total_paired_marks": 22060,
+  "source": "RIZAN_F3_MEDIUM_FROZEN_20261217.zip; independent Python batch reference against C# incremental processing, tested locally after downloading CI artifact",
+  "missing_continuous_inputs": {
+    "btc.csv": "1a789e0f8f461addc40bb03adf57eb387d55492816548f28db0160786941caeb",
+    "eur.csv": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+    "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+    "xau.csv": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e"
+  },
+  "recovered": "continuous frozen profiles, macro_off.json, base40057_symbol0.bin and base40057_symbol1.bin; tapes are NOT causal live generators",
+  "limits": [
+    "No fresh donor execution, no broker feed, no persistent restart qualification.",
+    "Do not treat mark parity as financial parity or resolution of historical continuous primary-book hash mismatch.",
+    "Need exact raw inputs and original causal seed/regime generation; do not approximate donor logic."
+  ]
+}
