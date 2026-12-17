@@ -90,7 +90,7 @@ internal sealed class F3mSource15 {
   double value=double.NaN;
   int remaining;
   internal double Prior()=>remaining>0?value:double.NaN;
-  internal void Advance(bool hit,double edge){if(hit){value=edge;remaining=3;}else if(remaining>0)remaining--;}
+  internal void Advance(bool hit,double edge){if(hit){value=edge;remaining=4;} // shift(1) exposes the next row, then ffill(limit=3) fills three moreelse if(remaining>0)remaining--;}
  }
  sealed class CrossState {
   readonly List<(double Own,double Peer)> closes=new(),returns=new();
