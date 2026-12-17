@@ -1,0 +1,72 @@
+{
+  "classification": "ACTUAL_PHYSICAL_PREFIX_RAW_PRICE_TO_ALL_15_NATIVE_SOURCE15_FAMILIES",
+  "cutoff_exclusive": "2014-01-01T00:00:00Z",
+  "warmup": "2011-11-01 onwards",
+  "input_full_hashes": {
+    "eur": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+    "xau": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e"
+  },
+  "bars": {
+    "eur": 804020,
+    "xau": 768709
+  },
+  "first_candidate": {
+    "build": "65897d50483471744fb9aa8e89f147f657d357e5",
+    "run": 50176543551,
+    "families_exact": 13,
+    "common": 1069,
+    "reference": 1083,
+    "missing": {
+      "family4": 4,
+      "family9": 10
+    }
+  },
+  "repair": "Pandas shift(1).ffill(limit=3) retains a breakout for four subsequent nonempty bars, not three. Set remaining=4. Intermediate patch failed compiler because inline comment hid else; syntax corrected in terminal build.",
+  "fixed": {
+    "build": "1040364a7a8836f91b0dd71eaa625c207b721bd0",
+    "run": 50178065760,
+    "runtime_artifact": 17172159983,
+    "evidence_artifact": 17172293911,
+    "dll_sha256": "e4df93e7be2d5b145089b166dd51e42257701035946916c10569c215894c4835",
+    "runtime_manifest_verified": 187,
+    "families_exact": 15,
+    "actual": 1083,
+    "expected": 1083,
+    "common": 1083,
+    "max_atr_difference": 0,
+    "max_anchor_difference": 0,
+    "eur": {
+      "raw": 528,
+      "sha256": "18369aa59b027cf7a79a2fdbc863761a65833c785d64db4e59d81b6bc672fe05",
+      "byte_exact": true
+    },
+    "xau": {
+      "raw": 555,
+      "sha256": "e5da5e1611fde0177bf470b8650fe60ea4751475acc424ff98ae498747f7196d",
+      "byte_exact": true
+    }
+  },
+  "reference_method": "Original pinned A5 SOURCE15 CP48 generator on physically truncated inputs, run separately by group; independent timeframe loop narrowed only to selected family timeframes. No archived raw signals passed to native generator. Full reference hashes already locked by A5 report.",
+  "family_counts": {
+    "1": 89,
+    "2": 85,
+    "3": 15,
+    "4": 19,
+    "6": 123,
+    "7": 120,
+    "8": 185,
+    "9": 37,
+    "10": 75,
+    "11": 132,
+    "12": 55,
+    "13": 24,
+    "14": 22,
+    "15": 84,
+    "16": 18
+  },
+  "limits": [
+    "Only actual physical prefix raw generation qualified here, no full raw result implied.",
+    "Historical Step interface assumes minute closes before next open, not certified delayed live events.",
+    "No native donor trading, no 18-arm financial interleaving, no deployment qualification."
+  ]
+}
