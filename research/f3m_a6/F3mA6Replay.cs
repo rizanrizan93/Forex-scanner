@@ -69,4 +69,31 @@ internal static class F3mA6Replay {
   Console.WriteLine(JsonSerializer.Serialize(new{symbol=sid,raw=i,admitted=keep,vetoed=veto,settled,pending=book.Pending,bars,processed,expectedRows=expected.Length/40,exact,classification="HISTORICAL_CANDIDATE_TO_STREAMING_SEED_PARITY"}));
   if(!exact)throw new Exception("A6_FROZEN_SEED_MISMATCH");
  }
+ internal static void RunFamily1(string[] args){
+  if(args.Length!=4)throw new ArgumentException("usage --f3m-a6-family1 xau.csv expected_source15.bin output.tsv");
+  var expected=ReadRaw(args[2],1).Where(x=>(x.Trend>>8)==1).ToArray();
+  var generator=new F3mFamily1();
+  var actual=new List<F3mFamily1.Signal>();long bars=0;
+  using(var reader=new StreamReader(args[1])){
+   if(!(reader.ReadLine()??"").StartsWith("timestamp,open,high,low,close,spread,"))throw new Exception("A6B_PRICE_SCHEMA");
+   string? line;
+   while((line=reader.ReadLine())!=null){
+    var at=DateTimeOffset.ParseExact(line.AsSpan(0,25),"yyyy-MM-dd HH:mm:sszzz",CultureInfo.InvariantCulture,DateTimeStyles.None).UtcDateTime;
+    var s=generator.Open(at);if(s.HasValue)actual.Add(s.Value);
+    var p=line.Split(',');generator.Close(at,F(p[1]),F(p[2]),F(p[3]),F(p[4]),at.AddMinutes(1));bars++;
+   }
+  }
+  using(var w=new StreamWriter(new FileStream(args[3],FileMode.CreateNew,FileAccess.Write))){
+   foreach(var s in actual)w.WriteLine(string.Join("\t",s.At.ToString("O"),s.Side,s.Atr.ToString("R",CultureInfo.InvariantCulture),s.Anchor.ToString("R",CultureInfo.InvariantCulture)));
+  }
+  bool keys=actual.Count==expected.Length;double atrError=0,anchorError=0;int common=0;
+  var map=expected.ToDictionary(x=>Time(x.Minute));
+  foreach(var s in actual){
+   if(!map.TryGetValue(s.At,out var r)||s.Side!=r.Side){keys=false;continue;}
+   common++;atrError=Math.Max(atrError,Math.Abs(s.Atr-r.Atr));anchorError=Math.Max(anchorError,Math.Abs(s.Anchor-r.Anchor));
+  }
+  bool pass=keys&&common==expected.Length&&atrError<=1e-10&&anchorError<=1e-10;
+  Console.WriteLine(JsonSerializer.Serialize(new{bars,actual=actual.Count,expected=expected.Length,common,keys,atrError,anchorError,tolerance=1e-10,pass,classification="ACTUAL_RAW_PRICE_TO_NATIVE_STREAMING_FAMILY1"}));
+  if(!pass)throw new Exception("A6B_FAMILY1_MISMATCH");
+ }
 }
