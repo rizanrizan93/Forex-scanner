@@ -1,0 +1,27 @@
+{
+  "baseline": "RIZAN_CP220F3_FINAL_20261215",
+  "frozen_commit": "8dd14e536db599d34422854508d26553f61523db",
+  "frozen_ref": "refs/heads/freeze/rizan-cp220f3-final-20261215",
+  "scope": "HISTORICAL_RESEARCH",
+  "verified_files_sha256": {
+    "CP220F3_ROLLING_PROGRESS_V3.csv": "d8ad36584af53b7ac9fa0488c6ce1b59374983a2c8b083e06427a867d8306148",
+    "CHECKPOINT_MANIFEST.json": "99e568f5ff420274ff84f65ac867cd5730454657cc29be2b6a34be119f96c431"
+  },
+  "runtime": {
+    "build_commit": "a7730f33f5aec3cbfc59bca2ba3dda5925eca194",
+    "actions_run": 49473767714,
+    "artifact": 16847329671,
+    "dll_sha256": "ad732a4fec6b20406f92df41deb5686bca73281456bf67b33a5c453b90639a3e"
+  },
+  "wallet_usd": 100,
+  "leverage": 200,
+  "cost_multipliers": [
+    1,
+    2
+  ],
+  "cutoff_utc": "2026-10-09T20:59:00Z",
+  "promotion_basis": "Same independently verified replay inputs, 30 rolling arms and 2 continuous arms. Candidate balances must meet or exceed frozen F3 per arm and satisfy the research risk caps.",
+  "floating_dd_pct_strict_max": 60,
+  "max_margin_pct": 50,
+  "live_qualified": false
+}
