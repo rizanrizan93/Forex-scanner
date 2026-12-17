@@ -33,8 +33,8 @@ internal sealed class F3mFamily1 {
    var b=Active;if(b==null||b.Start.AddMinutes(Tf)>at)return null;
    Active=null;Available=b.Start.AddMinutes(Tf);Count=b.Count;
    prevAtr=Atr;
-   top=priorHigh.Count==Look?priorHigh.Max():double.NaN;
-   bottom=priorLow.Count==Look?priorLow.Min():double.NaN;
+   top=Look>0&&priorHigh.Count==Look?priorHigh.Max():double.NaN;
+   bottom=Look>0&&priorLow.Count==Look?priorLow.Min():double.NaN;
    if(priorAtr.Count>=50){var a=priorAtr.OrderBy(x=>x).ToArray();median=a.Length%2==1?a[a.Length/2]:(a[a.Length/2-1]+a[a.Length/2])/2;}
    else median=double.NaN;
    double pc=Total==0?b.O:PrevClose;
