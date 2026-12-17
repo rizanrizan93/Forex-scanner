@@ -1,0 +1,66 @@
+name: F3M A2 native isolation qualification
+on:
+  push:
+    branches: ['research/f3m-a2-native-isolation-20261218']
+    paths: ['.github/workflows/f3m-a2-qualification.yml','research/f3m_a2/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp205c-protected-recovery-source
+          run-id: 49133708353
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/source
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Reconstruct exact Medium source and verify control
+        shell: bash
+        run: |
+          set -euo pipefail
+          s="$RUNNER_TEMP/source"
+          o="$RUNNER_TEMP/a2-evidence"
+          mkdir -p "$o"
+          (cd "$s" && sha256sum -c SHA256SUMS) | tee "$o/source-integrity.log"
+          for p in apply_cp220f apply_cp220f2 apply_cp220f3 apply_cp220f4a apply_cp220f4b apply_cp220f4c apply_cp220_f3_episode apply_cp220_f3_episode_scale_support apply_cp220_f3_episode_medium_anchor; do
+            python "research/cp212_multi_expert/cp220/$p.py" "$s"
+          done
+          cp -a "$s" "$RUNNER_TEMP/candidate"
+          dotnet publish "$s/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/control" | tee "$o/control-build.log"
+          sha256sum "$RUNNER_TEMP/control/NovemberReplay.dll" | tee "$o/control-dll.log"
+          for t in v3 adaptive-growth cp187 cp198 early-risk cp201 cp220 cp220b cp220f cp220f4c; do
+            "$RUNNER_TEMP/control/NovemberReplay" --"$t"-selftest | tee "$o/control-$t.log"
+          done
+      - name: Compile isolated candidate and exercise 18 scoped arms
+        shell: bash
+        run: |
+          set -euo pipefail
+          s="$RUNNER_TEMP/candidate"
+          o="$RUNNER_TEMP/a2-evidence"
+          python research/f3m_a2/qualify_isolation.py "$s" | tee "$o/patch-audit.json"
+          dotnet publish "$s/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/patched" | tee "$o/candidate-build.log"
+          sha256sum "$RUNNER_TEMP/patched/NovemberReplay.dll" | tee "$o/candidate-dll.log"
+          for t in v3 adaptive-growth cp187 cp198 early-risk cp201 cp220 cp220b cp220f cp220f4c f3m-a2; do
+            "$RUNNER_TEMP/patched/NovemberReplay" --"$t"-selftest | tee "$o/candidate-$t.log"
+          done
+          for t in v3 adaptive-growth cp187 cp198 early-risk cp201 cp220 cp220b cp220f cp220f4c; do
+            diff -u "$o/control-$t.log" "$o/candidate-$t.log"
+          done
+          echo 'PASS synthetic state isolation and regression fixtures; financial donor interleaving and live feed NOT qualified' | tee "$o/qualification.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f3m-a2-qualification-evidence
+          path: ${{ runner.temp }}/a2-evidence
+          if-no-files-found: warn
+          retention-days: 30
