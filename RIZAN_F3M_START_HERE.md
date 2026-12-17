@@ -1,3 +1,5 @@
+> **Superseded by A6D:** [Current START HERE](https://github.com/rizanrizan93/Forex-scanner/blob/research/f3m-a6d-single-seed-lifecycle-20261218/RIZAN_F3M_START_HERE.md), commit c00bec955f89608122d95d6d16ccbe0f730fe7d8. Full one-pass native price-to-raw-to-admitted seed pipeline passed four exact hashes on 10,738,119 M1 bars. Donor financial lifecycle remains next.
+
 # CURRENT CHECKPOINT — A6C (2026-12-18)
 Authoritative branch: research/f3m-a6c-legacy-streaming-20261218. All frozen F3/Medium references remain untouched.
 - Full native all-15 SOURCE15 raw generation and CP117 admission parity: [A6C_FULL_SOURCE15_PARITY.json](research/f3m_a6c/A6C_FULL_SOURCE15_PARITY.json), commit 5c89a3146941368f53ea7e05eb549830cd473eff. Actual 10,738,119 M1 bars, 9,264 raw, 7,618 admitted, 1,646 vetoed, 4/4 exact SHA256. Source F3mSource15.cs, driver F3mSource15Qualification.cs; build 1040364a7a8836f91b0dd71eaa625c207b721bd0, CI 50178065760 SUCCESS, runtime artifact 17172159983, DLL e4df93e7be2d5b145089b166dd51e42257701035946916c10569c215894c4835; 187 runtime checksums passed.
