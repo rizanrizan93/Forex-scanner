@@ -1,0 +1,216 @@
+{
+  "classification": "ACTUAL_NATIVE_PARTIAL_AGE_ALIGNED_MATRIX",
+  "runtime_sha256": "8a024a742fc1e614168f90c56b218eebb26510d20607337702de71e2f780e666",
+  "source_cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+  "filter": "cohort.birth_utc <= actual.birth_utc",
+  "filtered_hashes": {
+    "2018": "2a1c6dd10133574da606895a67e32753522035cc69a17322a770a475595acb04",
+    "2020": "eb22a010088cd906b79891a071f3a07285ab0ca3b522a2b56b7074d5c4248b88",
+    "2021": "cfdf044c708e3db65561ddfeff7b7411dbfbecbc16801ffc14f6b26137896d44",
+    "2023": "de444c98c28b00e58283548aac61ea8331fbdc749c3828174f4aa1dae08a5dc1",
+    "2024": "e9bb506c809f4fee05ea6863dd2fe08c7842f6ddf57e1f6477b06b7e65d8f0b4",
+    "2025": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619"
+  },
+  "rows": [
+    {
+      "start": 2018,
+      "end": 2022,
+      "cost": 1,
+      "balance": 1440571.8999783436,
+      "dd": 57.09738162448602,
+      "margin": 45.45247554101675,
+      "baskets": 678,
+      "receipt_sha256": "3e19202af79e7b915ae6d33162e729a07b2ad342dfffb41427146e043cfd35bc",
+      "financial_parity_F3": true
+    },
+    {
+      "start": 2018,
+      "end": 2022,
+      "cost": 2,
+      "balance": 2162.7550470189253,
+      "dd": 55.1523045357592,
+      "margin": 41.27426133071327,
+      "baskets": 442,
+      "receipt_sha256": "56aa65fc7eea158baf908c667f8499ade66d2000ed0d71c7f191a7b6258a68b6",
+      "financial_parity_F3": true
+    },
+    {
+      "start": 2020,
+      "end": 2024,
+      "cost": 1,
+      "balance": 808584.3986317539,
+      "dd": 63.21637851081423,
+      "margin": 44.47628077018258,
+      "baskets": 417,
+      "receipt_sha256": "d4865a5ba15cf85d9bc3d32ff1a22946c682e0220c735ddc589ba0fdc5bb1397",
+      "financial_parity_F3": true
+    },
+    {
+      "start": 2020,
+      "end": 2024,
+      "cost": 2,
+      "balance": 120134.85459174715,
+      "dd": 64.88440127834865,
+      "margin": 44.60411132918431,
+      "baskets": 399,
+      "receipt_sha256": "e6a858d576b5880490e6fd376c8ea23fc61ae04026c6c098c125fa716f236c21",
+      "financial_parity_F3": true
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "cost": 1,
+      "balance": 3678305.4774858416,
+      "dd": 62.67868723823125,
+      "margin": 43.65617581273718,
+      "baskets": 576,
+      "receipt_sha256": "ff37fbd4d6a8bca5b6af476d511c87fc3c4b906a15793f0943197df803b1d6f0",
+      "financial_parity_F3": true
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "cost": 2,
+      "balance": 19810.699287967844,
+      "dd": 57.68662152513851,
+      "margin": 43.1914090814471,
+      "baskets": 389,
+      "receipt_sha256": "e7b2c863e523081362a5b523aa3723c1b352bc7e0c7577b69a8d017d869abf48",
+      "financial_parity_F3": true
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "cost": 1,
+      "balance": 111052.58502546593,
+      "dd": 61.616030085103034,
+      "margin": 45.04501417550646,
+      "baskets": 422,
+      "receipt_sha256": "be1542052e025368a8209c862a220fc34756058d6fa8de9b573938aa06e69a2a"
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "cost": 2,
+      "balance": 159890.96008275275,
+      "dd": 63.719096939575124,
+      "margin": 46.093355747132314,
+      "baskets": 446,
+      "receipt_sha256": "a2211d8eb97405a8b93539e5a07acfd8dbaa7a315f5deb658dde18c573f3168a"
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "cost": 1,
+      "balance": 28941.137609247307,
+      "dd": 55.905616790964366,
+      "margin": 43.704689850745424,
+      "baskets": 256,
+      "receipt_sha256": "da9d065dc23253efb63dbbbada6ba7b957f1c41a7e72c7a3eddb7bafa637c2ae",
+      "financial_parity_global_AB": true
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "cost": 2,
+      "balance": 24129.624840892717,
+      "dd": 55.37950531005169,
+      "margin": 44.21418332378182,
+      "baskets": 259,
+      "receipt_sha256": "376205124d16f7c56d9ec74af0c2d4d7a185ba28b01487517ebc67bbb99c5db3",
+      "financial_parity_global_AB": true
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "cost": 1,
+      "balance": 88.26028195345626,
+      "dd": 51.422667012006244,
+      "margin": 32.29844903289557,
+      "baskets": 70,
+      "receipt_sha256": "5101d6aab4f6874f2e81e01c3386f4d3b10d190fa9070bc685cd1e1fcd5b54fa",
+      "financial_parity_F3": true,
+      "reused_exact_identity": true
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "cost": 2,
+      "balance": 79.55224000727947,
+      "dd": 52.88407816534241,
+      "margin": 28.938819749606566,
+      "baskets": 70,
+      "receipt_sha256": "8850de6f729ebd7d92b343c03b5a31a6fc66056d13cc91038c5fddb68d2275b1",
+      "financial_parity_F3": true,
+      "reused_exact_identity": true
+    }
+  ],
+  "integrity": {
+    "new_reconstructed_score_rows": 272,
+    "new_nearest_cohort_checks": 4,
+    "financial_parity_receipts": 10,
+    "all_ledger_reconciled": true,
+    "no_process_running": true
+  },
+  "decision": "F3 remains protected. No terminal balance regression among 12 tested arms; 2023 > 2024 both costs, but 2023 new DD breaches, inherited 2020/21 DD breaches and full matrix incomplete. DO NOT PROMOTE.",
+  "limitations": [
+    "2024 common prefix diagnostic not archived raw-input parity",
+    "partial matrix; not independent OOS; do not treat relative birth as a proven causal performance criterion"
+  ],
+  "expected": 32,
+  "completed": 12,
+  "new_native": 10,
+  "reused_identical": 2,
+  "nonregression_count": 12,
+  "risk_pass_count": 7,
+  "initial": 100,
+  "leverage": 200,
+  "diagnostic": {
+    "global_cohort_switches": 88,
+    "younger_cohort_switches": 84,
+    "episode_return_vs_shadow_score_sign_mismatch": 25,
+    "warning": "different horizons, not causal proof",
+    "same_anchor_actual_comparisons": 70,
+    "first_2020_M_to_X": {
+      "episode_return_pct": [
+        12.948,
+        14.26
+      ],
+      "actual_same_14d_annualization_to_28d_log_scores": [
+        -0.17464383513816653,
+        -0.19320875902373863
+      ],
+      "incumbent_shadow_scores": [
+        -0.2670627852490706,
+        -0.2762266042592578
+      ],
+      "challenger_shadow_scores": [
+        0.38086230305839053,
+        0.37437573699479654
+      ]
+    },
+    "first_2023_switch": "insufficient actual 14-day history; cold-start comparison required"
+  },
+  "missing": {
+    "rolling": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2019,
+      2022,
+      2026
+    ],
+    "continuous": "both costs",
+    "reason": "Original primary books or contracts unavailable in recovered archive; full matrix mandatory"
+  },
+  "next": "State-aligned native evidence must distinguish cold start from mature portfolio and use actual incumbent episode/anchor data plus shadow challenger in comparable execution state; do not blindly veto all younger cohorts, use hindsight year routing, or abandon F3. No new financial candidate implemented. Need all 32 arms before promotion.",
+  "archive": {
+    "file": "RIZAN_F3_ANOMALY_AGE_ALIGNMENT_20261217.zip",
+    "bytes": 15933340,
+    "sha256": "41e7daa83a0a8d227f0685a6068755d7dc04418c36008473d2c54ddd2df6a156",
+    "storage": "chat download only"
+  }
+}
