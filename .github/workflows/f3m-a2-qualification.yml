@@ -1,8 +1,8 @@
-name: F3M A6 historical seed parity runtime
+name: F3M A6C all-family streaming candidate
 on:
   push:
-    branches: ['research/f3m-a6-historical-seed-parity-20261218']
-    paths: ['.github/workflows/f3m-a2-qualification.yml','research/f3m_a2/**','research/f3m_a3/**','research/f3m_a4/**','research/f3m_a5/**','research/f3m_a6/**']
+    branches: ['research/f3m-a6c-legacy-streaming-20261218']
+    paths: ['.github/workflows/f3m-a2-qualification.yml','research/f3m_a2/**','research/f3m_a3/**','research/f3m_a4/**','research/f3m_a5/**','research/f3m_a6/**','research/f3m_a6c/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -52,9 +52,10 @@ jobs:
           python research/f3m_a4/apply_a4.py "$s" | tee "$o/a4-patch.log"
           python research/f3m_a5/apply_a5.py "$s" | tee "$o/a5-patch.log"
           python research/f3m_a6/apply_a6.py "$s" | tee "$o/a6-patch.log"
+          python research/f3m_a6c/apply_a6c.py "$s" | tee "$o/a6c-patch.log"
           dotnet publish "$s/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/patched" | tee "$o/candidate-build.log"
           sha256sum "$RUNNER_TEMP/patched/NovemberReplay.dll" | tee "$o/candidate-dll.log"
-          for t in v3 adaptive-growth cp187 cp198 early-risk cp201 cp220 cp220b cp220f cp220f4c f3m-a2 f3m-a3 f3m-a4 f3m-a5; do
+          for t in v3 adaptive-growth cp187 cp198 early-risk cp201 cp220 cp220b cp220f cp220f4c f3m-a2 f3m-a3 f3m-a4 f3m-a5 f3m-a6c; do
             "$RUNNER_TEMP/patched/NovemberReplay" --"$t"-selftest | tee "$o/candidate-$t.log"
           done
           for t in v3 adaptive-growth cp187 cp198 early-risk cp201 cp220 cp220b cp220f cp220f4c; do
@@ -63,11 +64,11 @@ jobs:
             sed -E '/^PASS V4 speed mark bitwise fixture;/s/reference_ms=[0-9.]+ optimized_ms=[0-9.]+ ratio=[0-9.]+/reference_ms=TIMING optimized_ms=TIMING ratio=TIMING/' "$o/candidate-$t.log" > "$o/candidate-$t.normalized"
             diff -u "$o/control-$t.normalized" "$o/candidate-$t.normalized"
           done
-          echo 'PASS synthetic state isolation, incremental evidence, native selector, D1, seed risk and paired trial fixtures; raw signal generation, financial interleaving and live feed NOT qualified' | tee "$o/qualification.txt"
+          echo 'PASS synthetic fixtures including A6C chronology; actual all-family raw parity, financial interleaving and live feed NOT qualified by CI' | tee "$o/qualification.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: f3m-a6-qualification-evidence
+          name: f3m-a6c-qualification-evidence
           path: ${{ runner.temp }}/a2-evidence
           if-no-files-found: warn
           retention-days: 30
@@ -79,6 +80,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: f3m-a6-historical-parity-runtime
+          name: f3m-a6c-source15-runtime
           path: ${{ runner.temp }}/patched
           retention-days: 30
