@@ -74,7 +74,8 @@ def run_trial(args, arm, global_results):
         require(old["identity"] == identity and old["receipt_sha256"] == sha(receipt),
                 "an existing receipt has a different identity")
         return old
-    require(not receipt.exists(), "incomplete receipt exists; inspect before retrying")
+    if receipt.exists():
+        require(args.verify_existing, "unaccepted receipt exists; inspect before retrying")
     env = {key: os.environ[key] for key in ENV_KEYS if key in os.environ}
     for key, value in {**cohort["common_env"], **profile["env"]}.items():
         if value.startswith(("dir:", "file:")):
@@ -100,9 +101,12 @@ def run_trial(args, arm, global_results):
         env["RESEARCH_CP220_F3_DD_HEADROOM"] = "1"
     command = [str(runtime / "NovemberReplay"), str(root / inputs["xau"]), str(root / inputs["eur"]),
                str(run_dir / "out.json"), "annual", str(year), str(cohort["end_year"])]
-    print(f"START {arm}", flush=True)
-    with (run_dir / "native.log").open("a") as log:
-        run_native(command, env=env, stdout=log, stderr=subprocess.STDOUT)
+    if not receipt.is_file():
+        print(f"START {arm}", flush=True)
+        with (run_dir / "native.log").open("a") as log:
+            run_native(command, env=env, stdout=log, stderr=subprocess.STDOUT)
+    else:
+        print(f"VERIFY EXISTING {arm}", flush=True)
     result = read_receipt(receipt)
     summary, selector = result["Summary"], result["CP220F"]
     config = summary["cfg"]
@@ -119,7 +123,7 @@ def run_trial(args, arm, global_results):
             and selector["CohortHash"] == (None if f3_control else GLOBAL_BOOK)
             and selector["Hash"] == book_digest and selector.get("EpisodeGuardEnabled", False) == enabled
             and selector.get("EpisodeScaleSupportEnabled", False) == (variant in {"bracket", "medium", "risk"})
-            and selector.get("EpisodeMediumAnchorEnabled", False) == (variant == "medium"),
+            and selector.get("EpisodeMediumAnchorEnabled", False) == (variant in {"medium", "risk"}),
             "selector toggle identity")
     risk_audit = result["ResearchAdmissionAudit"]
     require(risk_audit.get("HeadroomEnabled", False) == (variant == "risk"), "headroom feature identity")
@@ -166,6 +170,7 @@ def main():
         parser.add_argument("--" + name, type=lambda p: Path(p).resolve(), required=True)
     parser.add_argument("--dll-sha", required=True)
     parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--verify-existing", action="store_true", help="validate an explicitly selected completed but unaccepted receipt")
     parser.add_argument("arms", nargs="+")
     args = parser.parse_args()
     published = json.loads(args.global_results.read_text())
