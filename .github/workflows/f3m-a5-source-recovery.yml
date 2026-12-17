@@ -1,0 +1,41 @@
+name: F3M A5 original seed source recovery
+on:
+  push:
+    branches: ['research/f3m-a5-seed-shadow-20261218']
+    paths: ['.github/workflows/f3m-a5-source-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c93b5be71086224d5520ec8d8f2d705150e5cf8a
+          path: cp136
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 64f4b0a992ec99d2c441b7e804a39bff5e2e3e34
+          path: geometry
+          persist-credentials: false
+      - name: Archive original pinned generator sources only
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/seed-source"
+          mkdir -p "$d/cp136" "$d/geometry"
+          for p in research/rizan_v8_unified_20261205/regenerate_source15.py research/rizan_v8_unified_20261205/restore_source15.py research/rizan_v8_unified_20261205/run_replay.py research/rizan_v8_unified_20261205/CP48_SOURCE15_FIXED_POLICY.json research/rizan_v8_unified_20261205/prepare_v9_cp17b.py research/rizan_v8_unified_20261205/cp117_frozen/cp103_bootstrap.py research/rizan_v8_unified_20261205/cp117_frozen/profile.json research/rizan_v8_unified_20261205/caae/cp136a_frozen/profile.json research/rizan_v8_unified_20261205/caae/cp136a_frozen/FREEZE_LOCK.json research/rizan_v7_20261204/cp17/cp17_source.py research/rizan_v7_20261204/cp17/cp17b_seed.py research/rizan_v7_20261204/cp17/source15/profile.json research/rizan_v7_20261204/cp12/cp12a_seed.py; do
+            (cd cp136 && cp --parents "$p" "$d/cp136")
+          done
+          for p in research/phase10m_10512_permanent_freeze/signal_generators.py research/phase10m_10512_permanent_freeze/FREEZE_LOCK.json; do
+            (cd geometry && cp --parents "$p" "$d/geometry")
+          done
+          (cd "$d" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f3m-a5-pinned-seed-source
+          path: ${{ runner.temp }}/seed-source
+          retention-days: 30
