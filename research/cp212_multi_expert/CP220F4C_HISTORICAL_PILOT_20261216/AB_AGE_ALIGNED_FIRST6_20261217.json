@@ -1,0 +1,87 @@
+{
+  "classification": "ACTUAL_NATIVE_PARTIAL_DIAGNOSTIC",
+  "runtime_sha256": "8a024a742fc1e614168f90c56b218eebb26510d20607337702de71e2f780e666",
+  "source_cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+  "filter": "cohort.birth_utc <= actual.birth_utc",
+  "filtered_hashes": {
+    "2020": "eb22a010088cd906b79891a071f3a07285ab0ca3b522a2b56b7074d5c4248b88",
+    "2023": "de444c98c28b00e58283548aac61ea8331fbdc749c3828174f4aa1dae08a5dc1",
+    "2024": "e9bb506c809f4fee05ea6863dd2fe08c7842f6ddf57e1f6477b06b7e65d8f0b4"
+  },
+  "rows": [
+    {
+      "start": 2020,
+      "end": 2024,
+      "cost": 1,
+      "balance": 808584.3986317539,
+      "dd": 63.21637851081423,
+      "margin": 44.47628077018258,
+      "baskets": 417,
+      "receipt_sha256": "d4865a5ba15cf85d9bc3d32ff1a22946c682e0220c735ddc589ba0fdc5bb1397",
+      "financial_parity_F3": true
+    },
+    {
+      "start": 2020,
+      "end": 2024,
+      "cost": 2,
+      "balance": 120134.85459174715,
+      "dd": 64.88440127834865,
+      "margin": 44.60411132918431,
+      "baskets": 399,
+      "receipt_sha256": "e6a858d576b5880490e6fd376c8ea23fc61ae04026c6c098c125fa716f236c21",
+      "financial_parity_F3": true
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "cost": 1,
+      "balance": 111052.58502546593,
+      "dd": 61.616030085103034,
+      "margin": 45.04501417550646,
+      "baskets": 422,
+      "receipt_sha256": "be1542052e025368a8209c862a220fc34756058d6fa8de9b573938aa06e69a2a"
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "cost": 2,
+      "balance": 159890.96008275275,
+      "dd": 63.719096939575124,
+      "margin": 46.093355747132314,
+      "baskets": 446,
+      "receipt_sha256": "a2211d8eb97405a8b93539e5a07acfd8dbaa7a315f5deb658dde18c573f3168a"
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "cost": 1,
+      "balance": 28941.137609247307,
+      "dd": 55.905616790964366,
+      "margin": 43.704689850745424,
+      "baskets": 256,
+      "receipt_sha256": "da9d065dc23253efb63dbbbada6ba7b957f1c41a7e72c7a3eddb7bafa637c2ae",
+      "financial_parity_global_AB": true
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "cost": 2,
+      "balance": 24129.624840892717,
+      "dd": 55.37950531005169,
+      "margin": 44.21418332378182,
+      "baskets": 259,
+      "receipt_sha256": "376205124d16f7c56d9ec74af0c2d4d7a185ba28b01487517ebc67bbb99c5db3",
+      "financial_parity_global_AB": true
+    }
+  ],
+  "integrity": {
+    "reconstructed_score_rows": 134,
+    "cohort_checks": 4,
+    "ledger_reconciled": true
+  },
+  "decision": "NO_PROMOTION: DD breach 2023 and inherited 2020; anomaly inversion corrected on tested 2023/24; 2020 exact financial restoration",
+  "limitations": [
+    "2024 common prefix diagnostic not archived raw-input parity",
+    "partial matrix; not independent OOS; do not treat relative birth as a proven causal performance criterion"
+  ]
+}
