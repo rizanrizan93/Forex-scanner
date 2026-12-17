@@ -1,0 +1,65 @@
+{
+  "classification": "ACTUAL_HISTORICAL_CANDIDATE_TO_STREAMING_SEED_PARITY",
+  "build_commit": "529f458adbb471bd0ab0a250aae710b0e7b99928",
+  "run": 50138905741,
+  "status": "success",
+  "runtime_artifact": 17152944723,
+  "evidence_artifact": 17154398112,
+  "dll_sha256": "e5626a4df7b3f37abfc4f642753807b8fc715ea677ca8681fd915af0dd739496",
+  "runtime_checksum_files": 187,
+  "actual_full": [
+    {
+      "symbol": "EURUSD",
+      "bars": 5499926,
+      "processed_bars": 623789,
+      "raw": 5151,
+      "admitted": 4424,
+      "vetoed": 727,
+      "settled": 5151,
+      "pending": 0,
+      "seed_sha256": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+      "byte_exact": true
+    },
+    {
+      "symbol": "XAUUSD",
+      "bars": 5238193,
+      "processed_bars": 453112,
+      "raw": 4113,
+      "admitted": 3194,
+      "vetoed": 919,
+      "settled": 4113,
+      "pending": 0,
+      "seed_sha256": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+      "byte_exact": true
+    }
+  ],
+  "physical_prefix_exclusive": "2016-01-01T00:00:00Z",
+  "physical_prefix": [
+    {
+      "symbol": "EURUSD",
+      "bars": 1542707,
+      "raw": 1032,
+      "admitted": 967,
+      "vetoed": 65,
+      "settled": 1032,
+      "pending": 0,
+      "byte_exact": true
+    },
+    {
+      "symbol": "XAUUSD",
+      "bars": 1471981,
+      "raw": 944,
+      "admitted": 886,
+      "vetoed": 58,
+      "settled": 944,
+      "pending": 0,
+      "byte_exact": true
+    }
+  ],
+  "method": "Executed downloaded CI runtime locally against exact A5 regenerated raw SOURCE15 tapes, exact full EUR/XAU M1 CSVs, original SOURCE15 risk ceilings and CP117 geometry. Raw candidates supplied at their timestamp; no admitted tape consulted before comparing output bytes. Physical prefix inputs physically truncated by A5, candidate/reference records filtered to same cutoff. A5 raw prefix regeneration independently verified.",
+  "limits": [
+    "Raw entry candidates remain batch-generated in Python; A6 tests C# trial settlement and admission, not complete raw generation.",
+    "Historical model assumes timely minute closes, not broker tick fills or delayed-observation parity.",
+    "No integrated native donor financial interleaving, no live feed and no new unified replay."
+  ]
+}
