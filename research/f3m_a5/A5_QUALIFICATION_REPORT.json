@@ -1,0 +1,26 @@
+{
+  "classification": "A5_PAIRED_CP12A_INCREMENTAL_SEED_TRIAL_SYNTHETIC_QUALIFICATION",
+  "build_commit": "2595a15e4b7ef8c6b27cfaa6371ad924932efff7",
+  "run": 50129562400,
+  "status": "success",
+  "runtime_artifact": 17150433824,
+  "evidence_artifact": 17150713601,
+  "dll_sha256": "e9c34464e53920c574c7f45f3bca6f3b3ac393bddf8eaa4c737bb39c84ae6fbc",
+  "fixtures": 10,
+  "paired_batch_comparisons": 360,
+  "comparisons_equal": 360,
+  "pinned_seed_source": {
+    "run": 50129940010,
+    "artifact": 17151872951,
+    "source_files_verified": 15,
+    "sha256": "5fd5267d1ea7e22dc3e9669efe9081080828f9fdf238282149ef6c9462182f4b"
+  },
+  "a4_financial_control": "research/f3m_a5/A4_SIX_CONTROL_PARITY.json",
+  "input_note": "Current session's mounted continuous eur.csv was partial (4,164,061 rows); combined prefix before 2023 with exact rolling 2026 EUR tail to reconstruct expected full hash e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865; old read-only file unchanged. Six controls used independently verified rolling data.",
+  "limits": [
+    "Synthetic M1 formula parity only; does not represent true tick/fill/broker execution parity.",
+    "No native donor event loop integration. No real order authority.",
+    "A5 historical minute-close availability assumes chronological complete feed. Delayed observed-time/reconnect handling and persistence require additional qualification.",
+    "Raw SOURCE15 streaming port not yet done."
+  ]
+}
