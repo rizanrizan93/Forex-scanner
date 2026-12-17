@@ -14,6 +14,7 @@ from run_f4_2023_ablation import ENV_KEYS, PARITY_FIELDS, atomic, read_receipt, 
 
 F4C_DLL = "8a024a742fc1e614168f90c56b218eebb26510d20607337702de71e2f780e666"
 GLOBAL_BOOK = "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619"
+REBUILT_BOOK_LOCKS = {2019: "b00e8437bb5468ac1056d83807bd4129ace36147ea273cdb76a855e25c4d9d23"}
 PILOT_ORIGINAL = {
     2023: "33be9c3269744468e12d6e73ae285f5b5a740246c97144c368e2ae14732e0787",
     2024: "8601c195f20195bee0f31e8aa9ed8088eb1e971014046d89de118e89f25ef1c2",
@@ -35,9 +36,10 @@ def contract(year, inputs, evidence):
 
 def run_trial(args, arm, global_results):
     variant, raw_year, raw_cost = arm.split(":")
-    require(variant in {"enabled", "bracket", "disabled", "original"}, "unknown toggle arm")
+    require(variant in {"enabled", "bracket", "medium", "disabled", "original", "f3"}, "unknown toggle arm")
     year, cost = int(raw_year), int(raw_cost)
-    comparison = global_results[(year, cost)]
+    comparison = global_results.get((year, cost))
+    require(comparison is not None or variant in {"bracket", "medium", "f3"}, "control requires published AB_GLOBAL metrics")
     plan_path, base_book = contract(year, args.inputs, args.evidence)
     root = plan_path.parent
     plan = json.loads(plan_path.read_text())
@@ -45,25 +47,27 @@ def run_trial(args, arm, global_results):
             "unexpected replay contract")
     for name, digest in plan["locked_files"].items():
         require(sha(locked_input_path(root, name)) == digest, "input integrity: " + name)
+    f3_balance = comparison["F3"] if comparison else plan["expected_f3_balance"][str(cost)]
     book_digest = sha(base_book)
-    require(book_digest == PILOT_ORIGINAL.get(year, plan.get("original_book_sha256")),
+    require(book_digest == PILOT_ORIGINAL.get(year, plan.get("original_book_sha256") or REBUILT_BOOK_LOCKS.get(year)),
             "original F3 shadow book identity")
     cohort = next(c for c in plan["cohorts"] if c["id"] == f"Y{year}_C100")
     require(cohort["capital"] == 100, "unexpected actual capital")
     profile = cohort["profiles"]["I"]
     inputs = cohort["inputs"]
     config_id = cohort["profile_ids"]["I"]
-    runtime = args.original if variant == "original" else args.runtime
-    enabled = variant in {"enabled", "bracket"}
+    f3_control = variant == "f3"
+    runtime = args.original if variant in {"f3", "original"} else args.runtime
+    enabled = variant in {"enabled", "bracket", "medium"}
     run_dir = args.output / str(year) / str(cost) / variant
     run_dir.mkdir(parents=True, exist_ok=True)
     receipt = run_dir / f"{config_id}_B_cost{cost}.json.gz"
     accepted = run_dir / "accepted.json"
     identity = {
         "year": year, "end_year": cohort["end_year"], "cost": cost, "variant": variant,
-        "cohort_sha256": GLOBAL_BOOK, "base_book_sha256": book_digest,
+        "cohort_sha256": None if f3_control else GLOBAL_BOOK, "base_book_sha256": book_digest,
         "plan_sha256": sha(plan_path), "input_locks": plan["locked_files"],
-        "runtime_dll_sha256": F4C_DLL if variant == "original" else args.dll_sha,
+        "runtime_dll_sha256": F4C_DLL if variant in {"f3", "original"} else args.dll_sha,
     }
     if accepted.exists():
         old = json.loads(accepted.read_text())
@@ -83,10 +87,15 @@ def run_trial(args, arm, global_results):
                CP220F_SHADOW_SHA256=book_digest, RESEARCH_CP220F4_PAIRWISE="1",
                RESEARCH_CP220F4_COHORT="1", CP220F4_COHORT_FILE=str(args.cohort),
                CP220F4_COHORT_SHA256=GLOBAL_BOOK)
+    if f3_control:
+        for key in ("RESEARCH_CP220F4_PAIRWISE", "RESEARCH_CP220F4_COHORT", "CP220F4_COHORT_FILE", "CP220F4_COHORT_SHA256"):
+            env.pop(key)
     if enabled:
         env["RESEARCH_CP220_F3_EPISODE_GUARD"] = "1"
-    if variant == "bracket":
+    if variant in {"bracket", "medium"}:
         env["RESEARCH_CP220_F3_EPISODE_SCALE_SUPPORT"] = "1"
+    if variant == "medium":
+        env["RESEARCH_CP220_F3_EPISODE_MEDIUM_ANCHOR"] = "1"
     command = [str(runtime / "NovemberReplay"), str(root / inputs["xau"]), str(root / inputs["eur"]),
                str(run_dir / "out.json"), "annual", str(year), str(cohort["end_year"])]
     print(f"START {arm}", flush=True)
@@ -103,10 +112,12 @@ def run_trial(args, arm, global_results):
             and not summary["AccountingBlock"] and not summary["Quarantined"]
             and not result["Open"] and not result["Errors"] and summary["ClockMonotonic"],
             "terminal integrity")
-    require(selector["Enabled"] and selector["PairwiseEnabled"] and selector["CohortEnabled"]
-            and selector["MatchAll"] and selector["CohortHash"] == GLOBAL_BOOK
+    require(selector["Enabled"] and selector["PairwiseEnabled"] == (not f3_control)
+            and selector["CohortEnabled"] == (not f3_control) and selector["MatchAll"]
+            and selector["CohortHash"] == (None if f3_control else GLOBAL_BOOK)
             and selector["Hash"] == book_digest and selector.get("EpisodeGuardEnabled", False) == enabled
-            and selector.get("EpisodeScaleSupportEnabled", False) == (variant == "bracket"),
+            and selector.get("EpisodeScaleSupportEnabled", False) == (variant in {"bracket", "medium"})
+            and selector.get("EpisodeMediumAnchorEnabled", False) == (variant == "medium"),
             "selector toggle identity")
     balance = summary["EndingBalance"]
     residuals = {
@@ -126,10 +137,12 @@ def run_trial(args, arm, global_results):
         "balance": balance, "dd": summary["MaxEquityDDPct"], "margin": summary["MaxObservedMarginPct"],
         "baskets": summary["Baskets"], "switches": len(flips), "cohort_switches": selector["CohortSwitches"],
     }
-    if not enabled:
+    if f3_control:
+        require(abs(balance - f3_balance) <= max(1e-6, abs(f3_balance) * 1e-10), "F3 archived endpoint mismatch")
+    elif not enabled:
         require(all(metrics[key] == comparison[key] for key in metrics), "AB_GLOBAL control mismatch")
-    row = {"identity": identity, **metrics, "f3_balance": comparison["F3"],
-           "published_ab_global": {key: comparison[key] for key in metrics},
+    row = {"identity": identity, **metrics, "f3_balance": f3_balance,
+           "published_ab_global": {key: comparison[key] for key in metrics} if comparison else None,
            "receipt_sha256": sha(receipt), "finance_trace_sha256":
                {key: subset_digest(result[key]) for key in PARITY_FIELDS},
            "ledger_residuals": residuals, "cutoff": summary["ActualCutoff"],
@@ -155,7 +168,7 @@ def main():
             and published["cohort_sha256"] == sha(args.cohort) == GLOBAL_BOOK, "AB_GLOBAL identity")
     global_results = {(r["start"], r["cost"]): r for r in published["rows"]}
     validate_runtime(args.runtime, args.dll_sha)
-    if any(arm.startswith("original:") for arm in args.arms):
+    if any(arm.startswith(("original:", "f3:")) for arm in args.arms):
         validate_runtime(args.original, F4C_DLL)
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         list(pool.map(lambda arm: run_trial(args, arm, global_results), dict.fromkeys(args.arms)))

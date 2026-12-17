@@ -37,6 +37,7 @@ jobs:
           python research/cp212_multi_expert/cp220/apply_cp220f4c.py "$s"
           python research/cp212_multi_expert/cp220/apply_cp220_f3_episode.py "$s"
           python research/cp212_multi_expert/cp220/apply_cp220_f3_episode_scale_support.py "$s"
+          python research/cp212_multi_expert/cp220/apply_cp220_f3_episode_medium_anchor.py "$s"
           out="$RUNNER_TEMP/cp220-f3-episode"
           mkdir -p "$out"
           dotnet publish "$s/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$out/runtime" | tee "$out/build.log"
@@ -47,7 +48,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cp220-f3-episode-scale-runtime
+          name: cp220-f3-episode-medium-runtime
           path: ${{ runner.temp }}/cp220-f3-episode
           if-no-files-found: error
           retention-days: 30
