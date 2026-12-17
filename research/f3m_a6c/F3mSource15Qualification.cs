@@ -29,10 +29,12 @@ internal static class F3mSource15Qualification {
   var list=new List<Raw>();while(r.BaseStream.Position<r.BaseStream.Length)list.Add(new(r.ReadInt64(),r.ReadInt32(),r.ReadInt32(),r.ReadInt32(),r.ReadInt32(),r.ReadDouble(),r.ReadDouble()));return list.ToArray();
  }
  internal static void Run(string[] args){
-  if(args.Length!=7)throw new ArgumentException("usage --f3m-a6c-source15 eur.csv xau.csv expected_eur.bin expected_xau.bin output_eur.bin output_xau.bin");
+  bool generateOnly=args.Length==5;
+  if(!generateOnly&&args.Length!=7)throw new ArgumentException("usage --f3m-a6c-source15 eur.csv xau.csv [expected_eur.bin expected_xau.bin] output_eur.bin output_xau.bin");
+  int outputIndex=generateOnly?3:5;
   var g=new F3mSource15();using var e=new Reader(args[1],0);using var x=new Reader(args[2],1);
-  using(var ew=new BinaryWriter(new FileStream(args[5],FileMode.CreateNew,FileAccess.Write)))
-  using(var xw=new BinaryWriter(new FileStream(args[6],FileMode.CreateNew,FileAccess.Write))){
+  using(var ew=new BinaryWriter(new FileStream(args[outputIndex],FileMode.CreateNew,FileAccess.Write)))
+  using(var xw=new BinaryWriter(new FileStream(args[outputIndex+1],FileMode.CreateNew,FileAccess.Write))){
    while(e.Current.HasValue||x.Current.HasValue){
     var at=e.Current.HasValue&&(!x.Current.HasValue||e.Current.Value.At<=x.Current.Value.At)?e.Current.Value.At:x.Current!.Value.At;
     var em=e.Current?.At==at?e.Current:null;var xm=x.Current?.At==at?x.Current:null;
@@ -40,6 +42,7 @@ internal static class F3mSource15Qualification {
     if(em.HasValue)e.Next();if(xm.HasValue)x.Next();
    }
   }
+  if(generateOnly){Console.WriteLine(JsonSerializer.Serialize(new{classification="RAW_GENERATION_ONLY_VERIFY_HASHES_EXTERNALLY",eurBars=e.Count,xauBars=x.Count}));return;}
   bool pass=true;var reports=new List<object>();
   for(int sid=0;sid<2;sid++){
    var expected=Read(args[3+sid]);var actual=Read(args[5+sid]);
