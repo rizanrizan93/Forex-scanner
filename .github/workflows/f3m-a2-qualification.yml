@@ -1,7 +1,7 @@
-name: F3M A6C all-family streaming candidate
+name: F3M A6D integrated seed lifecycle
 on:
   push:
-    branches: ['research/f3m-a6c-legacy-streaming-20261218']
+    branches: ['research/f3m-a6d-single-seed-lifecycle-20261218']
     paths: ['.github/workflows/f3m-a2-qualification.yml','research/f3m_a2/**','research/f3m_a3/**','research/f3m_a4/**','research/f3m_a5/**','research/f3m_a6/**','research/f3m_a6c/**']
   workflow_dispatch:
 permissions:
@@ -68,7 +68,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: f3m-a6c-qualification-evidence
+          name: f3m-a6d-qualification-evidence
           path: ${{ runner.temp }}/a2-evidence
           if-no-files-found: warn
           retention-days: 30
@@ -80,6 +80,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: f3m-a6c-source15-runtime
+          name: f3m-a6d-integrated-runtime
           path: ${{ runner.temp }}/patched
           retention-days: 30
