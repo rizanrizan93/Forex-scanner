@@ -1,0 +1,53 @@
+{
+  "variant": "EPISODE_SCALE_SUPPORT",
+  "cost": 2,
+  "start": 2023,
+  "short_cutoff": "2024-12-31T21:58:00+00:00",
+  "compare_before": "2024-07-01T00:00:00+00:00",
+  "full_receipt_sha256": "c001453ea11b4b1f72b12219b5462e65435074513b3253ab687bde8fd65b424b",
+  "short_receipt_sha256": "21fbbb304aea68edb06eb9e877ae43de94872d6f18064a5cc8bb5e31369658ee",
+  "physical_input_sha256": {
+    "prefix/macro.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "prefix/btc.csv": "95bda95f0790b83b087a1fe48aaf04ca63ff0994ee7b8e49959504b2b96870ba",
+    "prefix/eur.csv": "69e45ccb072fd7fcab0599a30e1f05fc00545187e763b95af0d2c0ed9846e12d",
+    "prefix/xau.csv": "50ba57c78b7f2f416c23dda5685307030ac203274cd70bbbec2747c639621675",
+    "prefix/market/market_daily.csv": "3cb830871b722cd94d63adee1bd6f8bd5b7d52bd0d115043f29bde39b37e86a2",
+    "prefix/seed/base40057_symbol0.bin": "9a21be74d6ab5dbb327c02236f83a599daf87713fa861975742ca7be8214553d",
+    "prefix/seed/base40057_symbol1.bin": "dcdef9b4aac494d40084f8da654561fc5f7338cc88f697437766edf3ec4054c6"
+  },
+  "shadow_book_sha256": "56e9f97f0f2e7504b49423aaf84524d77acff07add1e1d892a6c15f8044a115f",
+  "cohort_book_sha256": "e70d97efc16d3e5894b9335125e37fe3b14c44a16250b3937cc1db347fda0bcc",
+  "fields": {
+    "OrderLedger": {
+      "identical": true,
+      "rows_full": 230,
+      "rows_short": 230
+    },
+    "CashLedger": {
+      "identical": true,
+      "rows_full": 27689,
+      "rows_short": 27689
+    },
+    "EquityCurve": {
+      "identical": true,
+      "rows_full": 1111,
+      "rows_short": 1111
+    },
+    "Ledger": {
+      "identical": true,
+      "rows_full": 106,
+      "rows_short": 106
+    },
+    "EpisodeGuardRejections": {
+      "identical": true,
+      "rows_full": 0,
+      "rows_short": 0
+    },
+    "Switches": {
+      "identical": true,
+      "rows_full": 10,
+      "rows_short": 10
+    }
+  },
+  "pass": true
+}
