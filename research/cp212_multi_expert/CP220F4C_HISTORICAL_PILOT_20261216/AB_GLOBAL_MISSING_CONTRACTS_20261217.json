@@ -1,0 +1,304 @@
+{
+  "classification": "ARCHIVED_REFERENCE_LOCKS_NOT_NEW_REPLAY",
+  "scope": "Remaining nine rolling and continuous windows",
+  "rows": [
+    {
+      "scope": "ROLLING",
+      "start": 2012,
+      "end": 2016,
+      "F3": {
+        "normal": 479055.3974999354,
+        "stress": 264065.8735001413
+      },
+      "references": {
+        "I": [
+          479055.3974999354,
+          264065.8735001413
+        ]
+      },
+      "book_sha256": null,
+      "inputs": null,
+      "status": "MISSING_ORIGINAL_PRIMARY_BOOK",
+      "cutoff": "2016-12-30T21:58:00Z"
+    },
+    {
+      "scope": "ROLLING",
+      "start": 2013,
+      "end": 2017,
+      "F3": {
+        "normal": 35743.71849997623,
+        "stress": 213.7280000001368
+      },
+      "references": {
+        "I": [
+          91659.95749995348,
+          23567.157000022227
+        ],
+        "X": [
+          58.20450000001284,
+          55.62150000001759
+        ],
+        "M": [
+          56.73097368418958,
+          57.561552631592406
+        ]
+      },
+      "book_sha256": "b943658021dd34131541ac2c64964ae468457a50f479ba4b78f01c7f0d5ed52f",
+      "inputs": {
+        "xau": "1e6f1fd485677b155161410c2a4d1d2440cfb831f47fea79726ca047715177e1",
+        "eur": "37db691aeac41c0cc15f04f40875a881595ed42062425fc81c46bde66f549273",
+        "btc": "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567",
+        "daily": "24b501579788dba641e960a67491606b3e7278f272e15f0a6cd523609d3dbcc6"
+      },
+      "status": "MISSING_ORIGINAL_PRIMARY_BOOK",
+      "cutoff": "2017-12-29T21:58:00Z",
+      "warmup": "2011-11-01"
+    },
+    {
+      "scope": "ROLLING",
+      "start": 2014,
+      "end": 2018,
+      "F3": {
+        "normal": 7885.535999993813,
+        "stress": 2597.670000002875
+      },
+      "references": {
+        "I": [
+          9173.086999992674,
+          4516.730500005022
+        ],
+        "X": [
+          64.40200000000868,
+          63.84350000001177
+        ],
+        "M": [
+          66.20934210524177,
+          61.31950000001187
+        ]
+      },
+      "book_sha256": "67d111a8308d574136f801303dfa2c8007636713e67b33c01f9a2dc7e17a6e37",
+      "inputs": {
+        "xau": "2f253e709abc6d3f520d73836fbb91817f4a7de673ec038d150cdd6244a021a9",
+        "eur": "550c784a3365e2179bb046da66a1e7f285212fe663d2e6e0cbce232921171ed5",
+        "btc": "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567",
+        "daily": "d74845926c504313beaac68d7b9167f337a219bb0a24b02986c78f033e999cf8"
+      },
+      "status": "MISSING_ORIGINAL_PRIMARY_BOOK",
+      "cutoff": "2018-12-31T21:59:00Z",
+      "warmup": 2011
+    },
+    {
+      "scope": "ROLLING",
+      "start": 2015,
+      "end": 2019,
+      "F3": {
+        "normal": 1626.1692316404988,
+        "stress": 492.7101287707568
+      },
+      "references": {
+        "I": [
+          779.439649999328,
+          349.1898500004753
+        ],
+        "X": [
+          138.72480000004253,
+          51.481000000016024
+        ],
+        "M": [
+          438.99433185062924,
+          383.6105279442926
+        ]
+      },
+      "book_sha256": "e80e35af053e6e6618538cdb0f6f33f69feef660e96cf0553d1665ae1d001deb",
+      "inputs": {
+        "xau.csv": "e7bca7907637d337a3a87c80e0b552398a1f42b0e92c87edbd254417944ccf2b",
+        "eur.csv": "d245bafe2cbd0c6171a5c1f540945e1479557791215bf8ec187deda7fe251131",
+        "btc.csv": "fb759de11772c1cf1d321f7863b660c0285367d7e3c5dfa3d36008e78dcc2915",
+        "market/market_daily.csv": "b26838bce1cfa9231d5dce9d7cf958c0243e206ec446fc7ebf7a0ba06b1ae845"
+      },
+      "status": "MISSING_ORIGINAL_PRIMARY_BOOK",
+      "cutoff": "2019-12-31T21:59:00Z",
+      "warmup": 2012
+    },
+    {
+      "scope": "ROLLING",
+      "start": 2016,
+      "end": 2020,
+      "F3": {
+        "normal": 123646.11210923435,
+        "stress": 6205.525464899021
+      },
+      "references": {
+        "I": [
+          137.86139999989743,
+          132.74950000006615
+        ],
+        "X": [
+          190.71005000005817,
+          179.93400000008114
+        ],
+        "M": [
+          21968.834981080723,
+          14502.424418103827
+        ]
+      },
+      "book_sha256": "9883741728c9675b3bba8dca5e7dc6f585f5a8c568c62ef70efaf1fb2c961c59",
+      "inputs": {
+        "xau.csv": "c4aa5edd5dc547503c97d948d9ee492bb4b0b71bf36a0f2dc73e84cbc19f2b53",
+        "eur.csv": "dc0eb317fab3036d4334f3c9ee2b60c826e616f629f7874f9a88fa958628d37d",
+        "btc.csv": "3e0e5921342076b088dd491d3e53bc93f4c25e4dd9e8c5193cc5739b3845790d",
+        "market/market_daily.csv": "029e63180f4fd5fed6be7288998273956bc8c564c235ee3fbeaa2117850e6243"
+      },
+      "status": "MISSING_ORIGINAL_PRIMARY_BOOK",
+      "cutoff": "2020-12-31T21:59:00Z",
+      "warmup": 2013
+    },
+    {
+      "scope": "ROLLING",
+      "start": 2017,
+      "end": 2021,
+      "F3": {
+        "normal": 192719.55472182386,
+        "stress": 29787.330823071632
+      },
+      "references": {
+        "I": [
+          61.568499999989044,
+          61.66200000000846
+        ],
+        "X": [
+          156.29985000005777,
+          119.0503500000788
+        ],
+        "M": [
+          208981.3802329607,
+          12309.873235012737
+        ]
+      },
+      "book_sha256": "e592e3dd7001cbab64be6a2735a778105b67a2e79e8f8968055ab851a5740bff",
+      "inputs": {
+        "xau.csv": "73d7afdad2d9f98b043ec39530e854b103c71e7beea609a81141e194a33a71dc",
+        "eur.csv": "bc0378eaf162f826facfa17a0fc4d1c084a2b37c7edf6fe6bb71bfb27ef19ab6",
+        "btc.csv": "a3d29f0be0aaf6fe361d521d9e3efdbed5931abd580b724962ec05bdc884900b",
+        "market/market_daily.csv": "ee598cce4222b6b1e6c2d63dbaed5bb6b0ecf6c576ad51e81c9f7983a447c6c5"
+      },
+      "status": "MISSING_ORIGINAL_PRIMARY_BOOK",
+      "cutoff": "2021-12-31T21:59:00Z",
+      "warmup": 2014
+    },
+    {
+      "scope": "ROLLING",
+      "start": 2019,
+      "end": 2023,
+      "F3": {
+        "normal": 12917543.646310134,
+        "stress": 1755322.1827006333
+      },
+      "references": {
+        "M": [
+          12736343.10508691,
+          1755028.181483525
+        ]
+      },
+      "book_sha256": null,
+      "inputs": null,
+      "status": "MISSING_ORIGINAL_PRIMARY_BOOK",
+      "cutoff": "2023-12-29T21:58:00Z"
+    },
+    {
+      "scope": "ROLLING",
+      "start": 2022,
+      "end": 2026,
+      "F3": {
+        "normal": 16714917.646241073,
+        "stress": 1255258.9178489025
+      },
+      "references": {
+        "I": [
+          74.67959999998838,
+          72.13695000001175
+        ],
+        "X": [
+          906506.9744130949,
+          341198.2507289187
+        ],
+        "M": [
+          18877364.59482252,
+          4467300.793842865
+        ]
+      },
+      "book_sha256": "64d69fa1117386b7adc6089471bd2ac72dd76b341e5feb06082908a3e5d17356",
+      "inputs": {
+        "xau": "4e3c5fe5d2dbf35e9ab84b2326fb84e8c658475bad66b0bae46ca90f899a47f2",
+        "eur": "cbfd5a083e190877c7bc99b07d8c1a88519834d635434909f41e152596b8ec56",
+        "btc": "1a789e0f8f461addc40bb03adf57eb387d55492816548f28db0160786941caeb",
+        "daily": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e"
+      },
+      "status": "MISSING_ORIGINAL_PRIMARY_BOOK",
+      "cutoff": "2026-10-09T20:59:00Z",
+      "warmup": 2019
+    },
+    {
+      "scope": "ROLLING",
+      "start": 2026,
+      "end": 2026,
+      "F3": {
+        "normal": 293.5815999999694,
+        "stress": 287.28910000001
+      },
+      "references": {
+        "I": [
+          82.50199999993633,
+          74.91550000003028
+        ],
+        "X": [
+          248.3802999999958,
+          251.95629999999005
+        ],
+        "M": [
+          76.37071269321187,
+          65.29486774843988
+        ]
+      },
+      "book_sha256": "c7435632285567bee4a74ffd49c99362f3281fdafd4cbf20c8ce28e7f60d6c6c",
+      "inputs": null,
+      "status": "MISSING_ORIGINAL_PRIMARY_BOOK",
+      "cutoff": "2026-10-09T20:59:00Z",
+      "warmup": 2023
+    },
+    {
+      "scope": "CONTINUOUS",
+      "start": 2012,
+      "end": 2026,
+      "book_sha256": "c9b5fc1c1f9c3dee00346183f31a2eb780d456270f134186b2b082e2443a9dae",
+      "inputs": {
+        "xau.csv": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+        "eur.csv": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+        "btc.csv": "1a789e0f8f461addc40bb03adf57eb387d55492816548f28db0160786941caeb",
+        "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e"
+      },
+      "cutoff": "2026-10-09T20:59:00Z",
+      "warmup": 2011,
+      "F3": {
+        "normal": 2730925883.614055,
+        "stress": 2256008259.1810226
+      },
+      "references": {
+        "I": [
+          2730925883.614055,
+          2256008259.1810226
+        ],
+        "X": [
+          52.45250000000294,
+          52.234000000004016
+        ],
+        "M": [
+          1348052821.904217,
+          877867621.8335457
+        ]
+      },
+      "status": "MISSING_ORIGINAL_PRIMARY_BOOK; I cost1 standalone available"
+    }
+  ],
+  "archive_recovery": "RIZAN_CP220F3_CONTINUATION_20261215.zip SHA256 c4f37f66d47a2952775f9c03c1104fb16d1be20e2f4ff90093d84c11ba61af69; if unavailable generate all 6 native donor references, verify expected endpoints/inputs, reconstruct original primary book, matched F3 control before testing A+B. Do not change fixed global cohort hash in this matrix."
+}
