@@ -1,0 +1,203 @@
+{
+  "classification": "ACTUAL_NATIVE_PARTIAL_MATRIX_NOT_FULL_QUALIFICATION",
+  "runtime_sha256": "8a024a742fc1e614168f90c56b218eebb26510d20607337702de71e2f780e666",
+  "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+  "expected": 32,
+  "completed": 12,
+  "initial": 100,
+  "leverage": 200,
+  "rows": [
+    {
+      "start": 2018,
+      "end": 2022,
+      "cost": 1,
+      "balance": 1440571.8999783436,
+      "F3": 1440571.8999783436,
+      "dd": 57.09738162448602,
+      "margin": 45.45247554101675,
+      "baskets": 678,
+      "switches": 4,
+      "cohort_switches": 0,
+      "receipt_sha256": "a0669adb62f0285faa30f4a67460767b45298d049da24eab31285df3e6238d5f"
+    },
+    {
+      "start": 2018,
+      "end": 2022,
+      "cost": 2,
+      "balance": 1580.9096066271907,
+      "F3": 2162.7550470189253,
+      "dd": 57.72059275434637,
+      "margin": 44.08598588811224,
+      "baskets": 374,
+      "switches": 13,
+      "cohort_switches": 8,
+      "receipt_sha256": "37deacf92acac47c44ee2ca9623c05b90dfb5ccca174d4a0bdf95fd9495f6953"
+    },
+    {
+      "start": 2020,
+      "end": 2024,
+      "cost": 1,
+      "balance": 307137.4657349626,
+      "F3": 808584.3986317539,
+      "dd": 62.9444138631413,
+      "margin": 43.54722178342754,
+      "baskets": 475,
+      "switches": 15,
+      "cohort_switches": 8,
+      "receipt_sha256": "e003b54e2878c41b0f8293411bd832e7ff60ae4cd806814071c45691fcf3c816"
+    },
+    {
+      "start": 2020,
+      "end": 2024,
+      "cost": 2,
+      "balance": 133.6217826912519,
+      "F3": 120134.85459174715,
+      "dd": 55.47098604388205,
+      "margin": 40.04520001000781,
+      "baskets": 154,
+      "switches": 14,
+      "cohort_switches": 7,
+      "receipt_sha256": "4df4cf6d6fd798e17c94e69903f0e11105c7b380175fadea7269bcecb75aa247"
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "cost": 1,
+      "balance": 3678305.4774858416,
+      "dd": 62.67868723823125,
+      "margin": 43.65617581273718,
+      "baskets": 576,
+      "switches": 23,
+      "cohort_switches": 1,
+      "receipt_sha256": "5cfc4f29424ce7bc01954268f8d30cd0f4a5c03f355e5ca65634045e4db65811",
+      "F3": 3678305.4774858416
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "cost": 2,
+      "balance": 92850.1618384634,
+      "dd": 63.723845771074906,
+      "margin": 42.70470019754956,
+      "baskets": 463,
+      "switches": 37,
+      "cohort_switches": 18,
+      "receipt_sha256": "bf93cefb1ee121ac1b9b1da77cdc8bdcf384d2145c2c7a3f08e70390adac7b99",
+      "F3": 19810.699287967844
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "cost": 1,
+      "balance": 255179.50505329078,
+      "dd": 57.94834339686693,
+      "margin": 42.36635582166739,
+      "baskets": 352,
+      "switches": 26,
+      "cohort_switches": 22,
+      "receipt_sha256": "ffc92442964a24adb6f2d56bd9a0453b00aae274bfd0df36c2700d16c6216361",
+      "F3": 509.4677691002404
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "cost": 2,
+      "balance": 240434.0829019434,
+      "dd": 58.7664779591309,
+      "margin": 46.093355747132314,
+      "baskets": 357,
+      "switches": 28,
+      "cohort_switches": 22,
+      "receipt_sha256": "089a8f13dbab63d451ed7d74085d7a25eb5fad8b66622f25a307e721d47f4b1c",
+      "F3": 259.0889991937653
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "cost": 1,
+      "balance": 28941.137609247307,
+      "F3": 19543.862713041,
+      "dd": 55.905616790964366,
+      "margin": 43.704689850745424,
+      "baskets": 256,
+      "switches": 14,
+      "cohort_switches": 1,
+      "receipt_sha256": "66cd790c11093e4e60dbf57a3f71f925b63040b57a6840ff89576e4341ce7f9f"
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "cost": 2,
+      "balance": 24129.624840892717,
+      "F3": 15101.123438760125,
+      "dd": 55.37950531005169,
+      "margin": 44.21418332378182,
+      "baskets": 259,
+      "switches": 14,
+      "cohort_switches": 1,
+      "receipt_sha256": "d9f5060965adf8efa34fad39aadb0c5c58edb2617ff23d207260ac8c8c4883ae"
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "cost": 1,
+      "balance": 88.26028195345626,
+      "dd": 51.422667012006244,
+      "margin": 32.29844903289557,
+      "baskets": 70,
+      "switches": 6,
+      "cohort_switches": 0,
+      "receipt_sha256": "5101d6aab4f6874f2e81e01c3386f4d3b10d190fa9070bc685cd1e1fcd5b54fa",
+      "F3": 88.26028195345626
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "cost": 2,
+      "balance": 79.55224000727947,
+      "dd": 52.88407816534241,
+      "margin": 28.938819749606566,
+      "baskets": 70,
+      "switches": 6,
+      "cohort_switches": 0,
+      "receipt_sha256": "8850de6f729ebd7d92b343c03b5a31a6fc66056d13cc91038c5fddb68d2275b1",
+      "F3": 79.55224000727947
+    }
+  ],
+  "decision": "BLOCKED: 2018 and 2020 regression, 2020 and 2021 DD breaches, incomplete full matrix",
+  "limitations": [
+    "Same F4A+B original runtime, with fixed recovered global evidence universe; differs from earlier historical A+B cohort book.",
+    "2024 controlled common-prefix plan; not exact original physical 2024 input parity.",
+    "No F4E additional runs, no complete 32-arm matrix, no MC, no LIVE qualification."
+  ],
+  "missing": {
+    "rolling": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2019,
+      2022,
+      2026
+    ],
+    "continuous": "both costs",
+    "reason": "Original primary shadow books and some native donor references unrecovered; see AB_GLOBAL_MISSING_CONTRACTS_20261217.json."
+  },
+  "integrity": {
+    "raw_receipts": 12,
+    "donor_receipts": 60,
+    "prior_score_rows": 476,
+    "nearest_cohort_checks": 88,
+    "all_reconciled": true,
+    "all_same_cohort_hash": true,
+    "no_process_running": true
+  },
+  "archive": {
+    "filename": "RIZAN_F4AB_GLOBAL_MATRIX_20261217.zip",
+    "bytes": 11777690,
+    "sha256": "3659705ad99718a83330b9dd5e6a82768a6bab94d488ab7a46852e621392385a",
+    "storage": "chat attachment, not uploaded to GitHub"
+  }
+}
