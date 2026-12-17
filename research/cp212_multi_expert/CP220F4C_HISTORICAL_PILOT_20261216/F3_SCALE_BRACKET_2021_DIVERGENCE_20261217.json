@@ -1,0 +1,75 @@
+{
+  "decision": "REJECT_BALANCE_REGRESSION_2021_STRESS",
+  "original_scale_variant_dll_sha256": "b67d55876073626803c3fc908aeb9824a95a2a15c83c9c377d9f12bb9ecaa339",
+  "same_initial_switches": 19,
+  "same_initial_financial_orders": 197,
+  "first_additional_switch": {
+    "At": "2023-01-18T15:10:00Z",
+    "From": "X",
+    "To": "M",
+    "Wallet": 258.5038879689464,
+    "Evidence": [
+      {
+        "Mode": "X",
+        "N": 0.1759602152371325,
+        "S": 0.16095857856199894,
+        "RecentN": 0.08798010761856626,
+        "RecentS": 0.08047928928099947,
+        "DD": 0.017962713248434903,
+        "StartN": 500,
+        "StartS": 500,
+        "Known": "2023-01-17T00:00:00Z",
+        "Observations": 10
+      },
+      {
+        "Mode": "M",
+        "N": 2.525643377405641,
+        "S": 2.4387173701943863,
+        "RecentN": 1.2628216887028205,
+        "RecentS": 1.2193586850971931,
+        "DD": 0,
+        "StartN": 500,
+        "StartS": 500,
+        "Known": "2023-01-17T00:00:00Z",
+        "Observations": 10
+      }
+    ],
+    "FallbackPairwise": false,
+    "Cohort": "Y2023_C500"
+  },
+  "first_different_order": {
+    "f3": {
+      "EntryTime": "2023-02-06T12:50:04Z",
+      "ClosingTime": "2023-02-06T14:51:40Z",
+      "SymbolName": "XAUUSD",
+      "Label": "RZXRC1|638112846000000000|0|1|3",
+      "Side": "Sell",
+      "EntryPrice": 1872.895,
+      "ExitPrice": 1875.8649999999998,
+      "VolumeInUnits": 3,
+      "GrossProfit": -8.9099999999994,
+      "Commissions": -0.18,
+      "Swap": 0,
+      "NetProfit": -9.2699999999994
+    },
+    "scale_support": {
+      "EntryTime": "2023-01-19T09:00:04Z",
+      "ClosingTime": "2023-01-19T13:00:00Z",
+      "SymbolName": "EURUSD",
+      "Label": "RZEF245|638097156000000000|0|1|11",
+      "Side": "Sell",
+      "EntryPrice": 1.081644,
+      "ExitPrice": 1.0809199999999999,
+      "VolumeInUnits": 11000,
+      "GrossProfit": 7.9640000000018585,
+      "Commissions": -0.66,
+      "Swap": 0,
+      "NetProfit": 6.644000000001858
+    }
+  },
+  "balance": {
+    "f3": 19810.699287967844,
+    "scale_support": 4859.711545435634
+  },
+  "controlled_hypothesis": "Require the established 28-day paired mark anchor for the selected and the bracketing cohorts before displacing a profitable incumbent from younger evidence. This checks availability, independent of the prior F4G medium-edge vote."
+}

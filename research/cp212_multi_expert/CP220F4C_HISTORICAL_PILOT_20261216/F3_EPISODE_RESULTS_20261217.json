@@ -1,0 +1,3507 @@
+{
+  "classification": "NATIVE_HISTORICAL_RESEARCH",
+  "frozen_incumbent": "8dd14e536db599d34422854508d26553f61523db",
+  "protected_branch": "freeze/rizan-cp220f3-final-20261215",
+  "frozen_dll_sha256": "ad732a4fec6b20406f92df41deb5686bca73281456bf67b33a5c453b90639a3e",
+  "initial_balance": 100,
+  "leverage": 200,
+  "costs": [
+    1,
+    2
+  ],
+  "historical_cutoff": "2026-10-09T20:59:00Z",
+  "frozen_baseline_tallies": {
+    "starts": 15,
+    "full": 10,
+    "paired_profitable": 14,
+    "paired_dd_pass": 12,
+    "paired_margin_pass": 15,
+    "full_million_both": 1
+  },
+  "global_controls": {
+    "native_environment_switch_disabled": {
+      "Ledger": true,
+      "OrderLedger": true,
+      "CashLedger": true,
+      "EquityCurve": true,
+      "Monthly": true,
+      "Annual": true
+    },
+    "original_2023_stress_matches_published_receipt": true
+  },
+  "existing_contracts_recovered": [
+    {
+      "start": 2013,
+      "plan": "20f47540e9181115fd12861dadcf8569fd053bf6646b2c8e0532aa7671f2b222",
+      "book": "b943658021dd34131541ac2c64964ae468457a50f479ba4b78f01c7f0d5ed52f",
+      "matches_archived_book_hash": true,
+      "existing_controls": {
+        "1": {
+          "balance": 35743.71849997623,
+          "receipt_sha256": "eae5bfb093bcadb66530e34ecf4a092881fd1774eb09f4e6583c3a87dc53d346",
+          "archived_endpoint_matches": true
+        },
+        "2": {
+          "balance": 213.7280000001368,
+          "receipt_sha256": "5cd64bfeba2c643c9c881e0d3077d04d0b9acdc57af1bc2de4c2e9d98712c69b",
+          "archived_endpoint_matches": true
+        }
+      }
+    },
+    {
+      "start": 2019,
+      "plan": "a4c8d5fe66fe0e849807f95eb8bffa1f653793f4703b0ef892a88b15fb6bbf37",
+      "book": "b00e8437bb5468ac1056d83807bd4129ace36147ea273cdb76a855e25c4d9d23",
+      "matches_archived_book_hash": null,
+      "existing_controls": {}
+    },
+    {
+      "start": 2022,
+      "plan": "f8ad330aea70163db489c92121fe62691057365f7d69eb7e03ea414e21761818",
+      "book": "64d69fa1117386b7adc6089471bd2ac72dd76b341e5feb06082908a3e5d17356",
+      "matches_archived_book_hash": true,
+      "existing_controls": {
+        "1": {
+          "balance": 16714917.646241073,
+          "receipt_sha256": "039d10cccdc26d41c72988f1afd2e6d1271f845febd19156ec00b86ab85fc13e",
+          "archived_endpoint_matches": true
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "identity": {
+        "year": 2018,
+        "end_year": 2022,
+        "cost": 2,
+        "variant": "bracket",
+        "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+        "base_book_sha256": "c361eda248cf97cd2ad31d6c608588750de58089e8caa91db4184b2d60d7e5ac",
+        "plan_sha256": "83c042aed8a06d4fa6cb39a1a810e3e0ee6dfe2027b1071091c406af6431ffd9",
+        "input_locks": {
+          "btc.csv": "d59189b42ebef50755b2788d970e7d373bde6c737ec6def53eba8d96b0072da6",
+          "eur.csv": "c6c446912d0ce245f15a16ff285eab92917690630164d4417aa29ef9cdeb1647",
+          "macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "market/market_daily.csv": "d06d7629cbe4fd3baf00bc9234b332744973077652b83b9c7a60f546e6d98320",
+          "profiles/F4C_2018_I.json": "ab4b8138047dde5151e89cdcb756fad16d2356b47f2fc4fca9957e1397dbe22d",
+          "profiles/F4C_2018_M.json": "3d46dae72933afbba9cc4e1ea27b35b2558f9774bb7338f275772ab096e1b217",
+          "profiles/F4C_2018_X.json": "a350dbf67a3ce27333b0168205ce7fde2d6a5e33b9249c790b5c214c3d762827",
+          "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+          "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+          "xau.csv": "7a2d5c6fbee942caa7dcfab4eb84135317a8b90794dc6850f527c0113d6e135e"
+        },
+        "runtime_dll_sha256": "b67d55876073626803c3fc908aeb9824a95a2a15c83c9c377d9f12bb9ecaa339"
+      },
+      "balance": 2162.7550470189253,
+      "dd": 55.1523045357592,
+      "margin": 41.27426133071327,
+      "baskets": 442,
+      "switches": 5,
+      "cohort_switches": 0,
+      "f3_balance": 2162.7550470189253,
+      "published_ab_global": {
+        "balance": 1580.9096066271907,
+        "dd": 57.72059275434637,
+        "margin": 44.08598588811224,
+        "baskets": 374,
+        "switches": 13,
+        "cohort_switches": 8
+      },
+      "receipt_sha256": "a92cdec0c10b79774e723395623fdec1f3a0632b4e7351727c943642b5e3bda8",
+      "finance_trace_sha256": {
+        "Ledger": "6b4cbe2ee4db130f7bf045739f28ee641f891f2d8a757abbd7dac27ec1872dd1",
+        "OrderLedger": "d03354898cc6cc810a091533023a5b098fff870dbbfa902e348eee61d6449aae",
+        "CashLedger": "43d73140928260dfa8c3f9c9a12fef84855a59dcc31841ceb0feeebb2d3a45f0",
+        "EquityCurve": "c0e64962269b763b6e9e9e4e9fc68c9c4f6fd8290e80818f47f86ac21cae8b88",
+        "Monthly": "7856df72febce0fe5383364662711bc1dd49022191c013d032a7732c4f93b1c8",
+        "Annual": "a9749199324873d31f1305ca2b772e87c997368d770b6254180cc30f8fa068cd"
+      },
+      "ledger_residuals": {
+        "basket": 3.54702933691442e-11,
+        "order": 3.501554601825774e-11
+      },
+      "cutoff": "2022-12-30T21:58:00Z",
+      "guard_rejections": 32,
+      "first_guard_rejection": {
+        "At": "2020-03-30T07:10:00Z",
+        "Incumbent": "X",
+        "Challenger": "M",
+        "Cohort": "Y2020_C100",
+        "WalletBirth": "2018-01-02T12:10:00Z",
+        "CohortBirth": "2020-01-01T00:00:00Z",
+        "EpisodeStart": "2019-07-16T07:45:00Z",
+        "EpisodeStartBalance": 356.9831970181278,
+        "PriorFlatAt": "2020-03-27T13:00:00Z",
+        "PriorFlatBalance": 406.8517970182183
+      },
+      "first_switch": {
+        "At": "2018-04-05T10:15:00Z",
+        "From": "I",
+        "To": "X",
+        "Wallet": 85.38100000000958,
+        "Evidence": [
+          {
+            "Mode": "I",
+            "N": 0.05568689728427611,
+            "S": -0.019323349172241162,
+            "RecentN": 0.01977072602889747,
+            "RecentS": -0.032204510382020435,
+            "DD": 0.22823784731273,
+            "StartN": 93.42699999999304,
+            "StartS": 84.94400000000762,
+            "Known": "2018-04-04T00:00:00Z",
+            "Observations": 14
+          },
+          {
+            "Mode": "X",
+            "N": 0.19853205575041194,
+            "S": 0.1946017003781416,
+            "RecentN": 0.16904750068823368,
+            "RecentS": 0.1693837656987297,
+            "DD": 0.17102368700159387,
+            "StartN": 86.333000000001,
+            "StartS": 84.41300000000206,
+            "Known": "2018-04-04T00:00:00Z",
+            "Observations": 14
+          }
+        ],
+        "FallbackPairwise": false,
+        "Cohort": null
+      },
+      "evaluations": 1192,
+      "missing": 880,
+      "rejection_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 14,
+        "INCUMBENT_UNAVAILABLE": 596,
+        "FEWER_THAN_TWO_ELIGIBLE": 880,
+        "PAIR_NOT_COMPARABLE_X": 75,
+        "PAIR_BTC_UNAVAILABLE": 8,
+        "FAST_ANCHOR_MISSING": 80,
+        "BTC_UNAVAILABLE": 208,
+        "WALLET_MISMATCH_I": 1702,
+        "WALLET_MISMATCH_X": 1820,
+        "PAIR_NOT_COMPARABLE_I": 872,
+        "WALLET_MISMATCH_M": 1506,
+        "PAIR_NOT_COMPARABLE_M": 805
+      },
+      "f3_dd": 55.1523045357592,
+      "f3_margin": 41.27426133071327,
+      "passes_risk": true,
+      "change_vs_f3": 0,
+      "nonregression_balance": true,
+      "baskets_per_month": 7.491525423728813,
+      "geometric_monthly_growth": 0.05348229929914927,
+      "switch_log": [
+        {
+          "At": "2018-04-05T10:15:00Z",
+          "From": "I",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 85.38100000000958
+        },
+        {
+          "At": "2018-05-03T08:00:00Z",
+          "From": "X",
+          "To": "I",
+          "Cohort": null,
+          "Wallet": 92.12300000001011
+        },
+        {
+          "At": "2018-07-05T11:50:00Z",
+          "From": "I",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 86.90250000002167
+        },
+        {
+          "At": "2019-02-06T08:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 69.07225000002704
+        },
+        {
+          "At": "2019-07-16T07:45:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 356.9831970181278
+        }
+      ],
+      "active_mode_at_cutoff": "X",
+      "maximum_sampled_dd": {
+        "At": "2022-03-07T12:00:00Z",
+        "Equity": 608.0839970185873,
+        "Balance": 606.4519970185872,
+        "Peak": 1351.7795970184757,
+        "DD": 55.1523045357592
+      },
+      "f3_comparison": {
+        "receipt_sha256": "26568432b1a3126b883225f736811ea56fb05c23600e9b9152e13d2858ecf762",
+        "fields": {
+          "Ledger": true,
+          "OrderLedger": true,
+          "CashLedger": true,
+          "EquityCurve": true,
+          "Monthly": true,
+          "Annual": true
+        }
+      }
+    },
+    {
+      "identity": {
+        "year": 2020,
+        "end_year": 2024,
+        "cost": 1,
+        "variant": "bracket",
+        "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+        "base_book_sha256": "9733f22a2c730d26a6ff8230655d814c3ff897bb35cef7d3d4132ecb91f565bb",
+        "plan_sha256": "b94949114cfd4609f5f090d6c915c2001ace3dfe4a95c2042186bb561dc65239",
+        "input_locks": {
+          "btc.csv": "779f7d952e5b8402d27bbd3186e7c63b90486df252d769f7c60cd22da2395f8e",
+          "eur.csv": "a477e0a71efa9c4c583f313cf1f1645201f152eed26c80041b50dbdbadf31bfb",
+          "macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "market/market_daily.csv": "3cb830871b722cd94d63adee1bd6f8bd5b7d52bd0d115043f29bde39b37e86a2",
+          "profiles/F4C_2020_I.json": "0fa9c086a21d5ac783d7bfb8eed72793eab745a310d6d1715d17453bb371050d",
+          "profiles/F4C_2020_M.json": "1e7e0f6519040f0f75a0bcd15427c5f638b60894e2db759d8984260e4673ec87",
+          "profiles/F4C_2020_X.json": "dd7d3c0e6c6af400b12609d582a71ec103e0e685c6a0a832e07c66d15f92102b",
+          "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+          "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+          "xau.csv": "62c6b345bee30c8b6d3422baeee9b5e87679d3e76c349c8f8b6bd01a71157676"
+        },
+        "runtime_dll_sha256": "b67d55876073626803c3fc908aeb9824a95a2a15c83c9c377d9f12bb9ecaa339"
+      },
+      "balance": 808584.3986317539,
+      "dd": 63.21637851081423,
+      "margin": 44.47628077018258,
+      "baskets": 417,
+      "switches": 7,
+      "cohort_switches": 0,
+      "f3_balance": 808584.3986317539,
+      "published_ab_global": {
+        "balance": 307137.4657349626,
+        "dd": 62.9444138631413,
+        "margin": 43.54722178342754,
+        "baskets": 475,
+        "switches": 15,
+        "cohort_switches": 8
+      },
+      "receipt_sha256": "452ece82ee6447c15163faa611f8fafb5480c2363e0d35d8ad637e4ecebe841b",
+      "finance_trace_sha256": {
+        "Ledger": "68fe661e51431b070546f0879e574733e24f53ca611a9fc4f4d9c342c9d7892e",
+        "OrderLedger": "43b6f39649f425c7ea912a6db2da356c436539a51f627706fd7cd58eb196c77c",
+        "CashLedger": "3523579389003b4cf71f5e0b2537bf6b48d2894d681412fb581596663e8b8eb7",
+        "EquityCurve": "092a986da51dbdf493553d0a5303596fc254cad733dea71482ee5c80aa335a68",
+        "Monthly": "8eb3b388748249cdda2f5c2e606eb2a45f2e6e1d0d58afa44c25091ee6d4f632",
+        "Annual": "63c2462bf76a4a131b9d338c0e2b3a6bd14d215670a1846f5030b6d28f6cef86"
+      },
+      "ledger_residuals": {
+        "basket": 8.149072527885437e-9,
+        "order": 8.149072527885437e-9
+      },
+      "cutoff": "2024-12-31T21:58:00Z",
+      "guard_rejections": 174,
+      "first_guard_rejection": {
+        "At": "2021-01-20T07:00:00Z",
+        "Incumbent": "M",
+        "Challenger": "X",
+        "Cohort": "Y2021_C100",
+        "WalletBirth": "2020-01-02T13:00:00Z",
+        "CohortBirth": "2021-01-01T00:00:00Z",
+        "EpisodeStart": "2020-07-21T08:00:00Z",
+        "EpisodeStartBalance": 145.54231604038137,
+        "PriorFlatAt": "2021-01-15T15:00:00Z",
+        "PriorFlatBalance": 164.38731767893498
+      },
+      "first_switch": {
+        "At": "2020-01-24T10:00:00Z",
+        "From": "I",
+        "To": "M",
+        "Wallet": 85.08404999999576,
+        "Evidence": [
+          {
+            "Mode": "I",
+            "N": -0.22418153418777836,
+            "S": -0.2427616941472266,
+            "RecentN": -0.13611021718543687,
+            "RecentS": -0.14739102858938757,
+            "DD": 0.13704352921822438,
+            "StartN": 97.48999999999916,
+            "StartS": 97.2680000000004,
+            "Known": "2020-01-23T00:00:00Z",
+            "Observations": 11
+          },
+          {
+            "Mode": "X",
+            "N": -0.10407490582776083,
+            "S": -0.11297161608879668,
+            "RecentN": -0.0631883356811405,
+            "RecentS": -0.06858990976819798,
+            "DD": 0.0662904932758489,
+            "StartN": 97.01250000000022,
+            "StartS": 96.8525000000003,
+            "Known": "2020-01-23T00:00:00Z",
+            "Observations": 11
+          },
+          {
+            "Mode": "M",
+            "N": 0.7953473492521431,
+            "S": 0.7597390277066226,
+            "RecentN": 0.4828894620459441,
+            "RecentS": 0.46127012396473516,
+            "DD": 0,
+            "StartN": 100,
+            "StartS": 100,
+            "Known": "2020-01-23T00:00:00Z",
+            "Observations": 11
+          }
+        ],
+        "FallbackPairwise": false,
+        "Cohort": null
+      },
+      "evaluations": 1150,
+      "missing": 966,
+      "rejection_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 36,
+        "INCUMBENT_UNAVAILABLE": 966,
+        "FEWER_THAN_TWO_ELIGIBLE": 821,
+        "PAIR_NOT_COMPARABLE_X": 966,
+        "PAIR_NOT_COMPARABLE_M": 16,
+        "FAST_ANCHOR_MISSING": 84,
+        "PAIR_NOT_COMPARABLE_I": 950,
+        "WALLET_MISMATCH_M": 2775,
+        "WALLET_MISMATCH_I": 1560,
+        "WALLET_MISMATCH_X": 1256,
+        "STALE_COMMON_MARK": 3
+      },
+      "f3_dd": 63.21637851081423,
+      "f3_margin": 44.47628077018258,
+      "passes_risk": false,
+      "change_vs_f3": 0,
+      "nonregression_balance": true,
+      "baskets_per_month": 7.315789473684211,
+      "geometric_monthly_growth": 0.17099916453555397,
+      "switch_log": [
+        {
+          "At": "2020-01-24T10:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 85.08404999999576
+        },
+        {
+          "At": "2020-03-03T10:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 109.69286604037586
+        },
+        {
+          "At": "2020-03-19T14:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 147.9158660403761
+        },
+        {
+          "At": "2020-03-27T13:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 147.9158660403761
+        },
+        {
+          "At": "2020-05-19T07:10:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 162.6423660403799
+        },
+        {
+          "At": "2020-06-02T00:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 162.6423660403799
+        },
+        {
+          "At": "2020-07-21T08:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 145.54231604038137
+        }
+      ],
+      "active_mode_at_cutoff": "M",
+      "maximum_sampled_dd": {
+        "At": "2023-09-13T14:00:00Z",
+        "Equity": 5576.219016328963,
+        "Balance": 5613.897016328958,
+        "Peak": 14966.169162945069,
+        "DD": 63.21637851081423
+      },
+      "f3_comparison": {
+        "receipt_sha256": "0d38068692113be15062d42067030aa756fe5c741cd60d680dbaa95392c2b6eb",
+        "fields": {
+          "Ledger": true,
+          "OrderLedger": true,
+          "CashLedger": true,
+          "EquityCurve": true,
+          "Monthly": true,
+          "Annual": true
+        }
+      }
+    },
+    {
+      "identity": {
+        "year": 2020,
+        "end_year": 2024,
+        "cost": 1,
+        "variant": "enabled",
+        "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+        "base_book_sha256": "9733f22a2c730d26a6ff8230655d814c3ff897bb35cef7d3d4132ecb91f565bb",
+        "plan_sha256": "b94949114cfd4609f5f090d6c915c2001ace3dfe4a95c2042186bb561dc65239",
+        "input_locks": {
+          "btc.csv": "779f7d952e5b8402d27bbd3186e7c63b90486df252d769f7c60cd22da2395f8e",
+          "eur.csv": "a477e0a71efa9c4c583f313cf1f1645201f152eed26c80041b50dbdbadf31bfb",
+          "macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "market/market_daily.csv": "3cb830871b722cd94d63adee1bd6f8bd5b7d52bd0d115043f29bde39b37e86a2",
+          "profiles/F4C_2020_I.json": "0fa9c086a21d5ac783d7bfb8eed72793eab745a310d6d1715d17453bb371050d",
+          "profiles/F4C_2020_M.json": "1e7e0f6519040f0f75a0bcd15427c5f638b60894e2db759d8984260e4673ec87",
+          "profiles/F4C_2020_X.json": "dd7d3c0e6c6af400b12609d582a71ec103e0e685c6a0a832e07c66d15f92102b",
+          "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+          "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+          "xau.csv": "62c6b345bee30c8b6d3422baeee9b5e87679d3e76c349c8f8b6bd01a71157676"
+        },
+        "runtime_dll_sha256": "8346f1d2a888c01aee89db32cd2b06ff44a4b6b560ad26774bf8ee246aebf492"
+      },
+      "balance": 808584.3986317539,
+      "dd": 63.21637851081423,
+      "margin": 44.47628077018258,
+      "baskets": 417,
+      "switches": 7,
+      "cohort_switches": 0,
+      "f3_balance": 808584.3986317539,
+      "published_ab_global": {
+        "balance": 307137.4657349626,
+        "dd": 62.9444138631413,
+        "margin": 43.54722178342754,
+        "baskets": 475,
+        "switches": 15,
+        "cohort_switches": 8
+      },
+      "receipt_sha256": "715a87172ced09d7ee49826e1c385639514e22a97b35e20a95422fd88a361655",
+      "finance_trace_sha256": {
+        "Ledger": "68fe661e51431b070546f0879e574733e24f53ca611a9fc4f4d9c342c9d7892e",
+        "OrderLedger": "43b6f39649f425c7ea912a6db2da356c436539a51f627706fd7cd58eb196c77c",
+        "CashLedger": "3523579389003b4cf71f5e0b2537bf6b48d2894d681412fb581596663e8b8eb7",
+        "EquityCurve": "092a986da51dbdf493553d0a5303596fc254cad733dea71482ee5c80aa335a68",
+        "Monthly": "8eb3b388748249cdda2f5c2e606eb2a45f2e6e1d0d58afa44c25091ee6d4f632",
+        "Annual": "63c2462bf76a4a131b9d338c0e2b3a6bd14d215670a1846f5030b6d28f6cef86"
+      },
+      "ledger_residuals": {
+        "basket": 8.149072527885437e-9,
+        "order": 8.149072527885437e-9
+      },
+      "cutoff": "2024-12-31T21:58:00Z",
+      "guard_rejections": 174,
+      "first_guard_rejection": {
+        "At": "2021-01-20T07:00:00Z",
+        "Incumbent": "M",
+        "Challenger": "X",
+        "Cohort": "Y2021_C100",
+        "WalletBirth": "2020-01-02T13:00:00Z",
+        "CohortBirth": "2021-01-01T00:00:00Z",
+        "EpisodeStart": "2020-07-21T08:00:00Z",
+        "EpisodeStartBalance": 145.54231604038137,
+        "PriorFlatAt": "2021-01-15T15:00:00Z",
+        "PriorFlatBalance": 164.38731767893498
+      },
+      "first_switch": {
+        "At": "2020-01-24T10:00:00Z",
+        "From": "I",
+        "To": "M",
+        "Wallet": 85.08404999999576,
+        "Evidence": [
+          {
+            "Mode": "I",
+            "N": -0.22418153418777836,
+            "S": -0.2427616941472266,
+            "RecentN": -0.13611021718543687,
+            "RecentS": -0.14739102858938757,
+            "DD": 0.13704352921822438,
+            "StartN": 97.48999999999916,
+            "StartS": 97.2680000000004,
+            "Known": "2020-01-23T00:00:00Z",
+            "Observations": 11
+          },
+          {
+            "Mode": "X",
+            "N": -0.10407490582776083,
+            "S": -0.11297161608879668,
+            "RecentN": -0.0631883356811405,
+            "RecentS": -0.06858990976819798,
+            "DD": 0.0662904932758489,
+            "StartN": 97.01250000000022,
+            "StartS": 96.8525000000003,
+            "Known": "2020-01-23T00:00:00Z",
+            "Observations": 11
+          },
+          {
+            "Mode": "M",
+            "N": 0.7953473492521431,
+            "S": 0.7597390277066226,
+            "RecentN": 0.4828894620459441,
+            "RecentS": 0.46127012396473516,
+            "DD": 0,
+            "StartN": 100,
+            "StartS": 100,
+            "Known": "2020-01-23T00:00:00Z",
+            "Observations": 11
+          }
+        ],
+        "FallbackPairwise": false,
+        "Cohort": null
+      },
+      "evaluations": 1150,
+      "missing": 966,
+      "rejection_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 36,
+        "INCUMBENT_UNAVAILABLE": 966,
+        "FEWER_THAN_TWO_ELIGIBLE": 821,
+        "PAIR_NOT_COMPARABLE_X": 966,
+        "PAIR_NOT_COMPARABLE_M": 16,
+        "FAST_ANCHOR_MISSING": 84,
+        "PAIR_NOT_COMPARABLE_I": 950,
+        "WALLET_MISMATCH_M": 2775,
+        "WALLET_MISMATCH_I": 1560,
+        "WALLET_MISMATCH_X": 1256,
+        "STALE_COMMON_MARK": 3
+      },
+      "f3_dd": 63.21637851081423,
+      "f3_margin": 44.47628077018258,
+      "passes_risk": false,
+      "change_vs_f3": 0,
+      "nonregression_balance": true,
+      "baskets_per_month": 7.315789473684211,
+      "geometric_monthly_growth": 0.17099916453555397,
+      "switch_log": [
+        {
+          "At": "2020-01-24T10:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 85.08404999999576
+        },
+        {
+          "At": "2020-03-03T10:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 109.69286604037586
+        },
+        {
+          "At": "2020-03-19T14:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 147.9158660403761
+        },
+        {
+          "At": "2020-03-27T13:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 147.9158660403761
+        },
+        {
+          "At": "2020-05-19T07:10:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 162.6423660403799
+        },
+        {
+          "At": "2020-06-02T00:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 162.6423660403799
+        },
+        {
+          "At": "2020-07-21T08:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 145.54231604038137
+        }
+      ],
+      "active_mode_at_cutoff": "M",
+      "maximum_sampled_dd": {
+        "At": "2023-09-13T14:00:00Z",
+        "Equity": 5576.219016328963,
+        "Balance": 5613.897016328958,
+        "Peak": 14966.169162945069,
+        "DD": 63.21637851081423
+      },
+      "f3_comparison": {
+        "receipt_sha256": "0d38068692113be15062d42067030aa756fe5c741cd60d680dbaa95392c2b6eb",
+        "fields": {
+          "Ledger": true,
+          "OrderLedger": true,
+          "CashLedger": true,
+          "EquityCurve": true,
+          "Monthly": true,
+          "Annual": true
+        }
+      }
+    },
+    {
+      "identity": {
+        "year": 2020,
+        "end_year": 2024,
+        "cost": 2,
+        "variant": "bracket",
+        "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+        "base_book_sha256": "9733f22a2c730d26a6ff8230655d814c3ff897bb35cef7d3d4132ecb91f565bb",
+        "plan_sha256": "b94949114cfd4609f5f090d6c915c2001ace3dfe4a95c2042186bb561dc65239",
+        "input_locks": {
+          "btc.csv": "779f7d952e5b8402d27bbd3186e7c63b90486df252d769f7c60cd22da2395f8e",
+          "eur.csv": "a477e0a71efa9c4c583f313cf1f1645201f152eed26c80041b50dbdbadf31bfb",
+          "macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "market/market_daily.csv": "3cb830871b722cd94d63adee1bd6f8bd5b7d52bd0d115043f29bde39b37e86a2",
+          "profiles/F4C_2020_I.json": "0fa9c086a21d5ac783d7bfb8eed72793eab745a310d6d1715d17453bb371050d",
+          "profiles/F4C_2020_M.json": "1e7e0f6519040f0f75a0bcd15427c5f638b60894e2db759d8984260e4673ec87",
+          "profiles/F4C_2020_X.json": "dd7d3c0e6c6af400b12609d582a71ec103e0e685c6a0a832e07c66d15f92102b",
+          "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+          "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+          "xau.csv": "62c6b345bee30c8b6d3422baeee9b5e87679d3e76c349c8f8b6bd01a71157676"
+        },
+        "runtime_dll_sha256": "b67d55876073626803c3fc908aeb9824a95a2a15c83c9c377d9f12bb9ecaa339"
+      },
+      "balance": 120134.85459174715,
+      "dd": 64.88440127834865,
+      "margin": 44.60411132918431,
+      "baskets": 399,
+      "switches": 7,
+      "cohort_switches": 0,
+      "f3_balance": 120134.85459174715,
+      "published_ab_global": {
+        "balance": 133.6217826912519,
+        "dd": 55.47098604388205,
+        "margin": 40.04520001000781,
+        "baskets": 154,
+        "switches": 14,
+        "cohort_switches": 7
+      },
+      "receipt_sha256": "182720500ba4d8781afb9a98b6739d2c2e73b3628bb5c55bf8f8ac67b99c8daf",
+      "finance_trace_sha256": {
+        "Ledger": "86b8194e7ecc0981d1d19807f64d986b2ac377b853e73136a4b356fc3c02ae13",
+        "OrderLedger": "93f228c400fb1a86b92e72441ee372fffdc9c8349e2cca5affa1ed3bf50a4960",
+        "CashLedger": "97218d48b85ed91a58ecbbf3b7127a86a41f5c81587c10c6af0e3101577881ab",
+        "EquityCurve": "c3ce1276fd90dd35a07bfe804e2cb1ba9f860a8f8d9c5ab531517506266f6fc8",
+        "Monthly": "637f8ace2295cc6a76d766188b9d68b507f88ced7b8b98b778984d5fe67321b8",
+        "Annual": "d961faa950c51ce44da1efd6eb2a2d378dad0fdef932835049f0b6a89ecb6418"
+      },
+      "ledger_residuals": {
+        "basket": 2.6193447411060333e-10,
+        "order": 2.764863893389702e-10
+      },
+      "cutoff": "2024-12-31T21:58:00Z",
+      "guard_rejections": 175,
+      "first_guard_rejection": {
+        "At": "2021-01-20T07:00:00Z",
+        "Incumbent": "M",
+        "Challenger": "X",
+        "Cohort": "Y2021_C100",
+        "WalletBirth": "2020-01-02T13:00:00Z",
+        "CohortBirth": "2021-01-01T00:00:00Z",
+        "EpisodeStart": "2020-07-21T08:00:00Z",
+        "EpisodeStartBalance": 133.57751322937696,
+        "PriorFlatAt": "2021-01-15T15:00:00Z",
+        "PriorFlatBalance": 152.62578269121798
+      },
+      "first_switch": {
+        "At": "2020-01-24T10:00:00Z",
+        "From": "I",
+        "To": "M",
+        "Wallet": 83.9380500000021,
+        "Evidence": [
+          {
+            "Mode": "I",
+            "N": -0.22418153418777836,
+            "S": -0.2427616941472266,
+            "RecentN": -0.13611021718543687,
+            "RecentS": -0.14739102858938757,
+            "DD": 0.13704352921822438,
+            "StartN": 97.48999999999916,
+            "StartS": 97.2680000000004,
+            "Known": "2020-01-23T00:00:00Z",
+            "Observations": 11
+          },
+          {
+            "Mode": "X",
+            "N": -0.10407490582776083,
+            "S": -0.11297161608879668,
+            "RecentN": -0.0631883356811405,
+            "RecentS": -0.06858990976819798,
+            "DD": 0.0662904932758489,
+            "StartN": 97.01250000000022,
+            "StartS": 96.8525000000003,
+            "Known": "2020-01-23T00:00:00Z",
+            "Observations": 11
+          },
+          {
+            "Mode": "M",
+            "N": 0.7953473492521431,
+            "S": 0.7597390277066226,
+            "RecentN": 0.4828894620459441,
+            "RecentS": 0.46127012396473516,
+            "DD": 0,
+            "StartN": 100,
+            "StartS": 100,
+            "Known": "2020-01-23T00:00:00Z",
+            "Observations": 11
+          }
+        ],
+        "FallbackPairwise": false,
+        "Cohort": null
+      },
+      "evaluations": 1152,
+      "missing": 977,
+      "rejection_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 36,
+        "INCUMBENT_UNAVAILABLE": 977,
+        "FEWER_THAN_TWO_ELIGIBLE": 584,
+        "PAIR_NOT_COMPARABLE_X": 977,
+        "PAIR_NOT_COMPARABLE_M": 16,
+        "FAST_ANCHOR_MISSING": 84,
+        "PAIR_NOT_COMPARABLE_I": 961,
+        "WALLET_MISMATCH_M": 2808,
+        "WALLET_MISMATCH_I": 1086,
+        "WALLET_MISMATCH_X": 856,
+        "STALE_COMMON_MARK": 3
+      },
+      "f3_dd": 64.88440127834865,
+      "f3_margin": 44.60411132918431,
+      "passes_risk": false,
+      "change_vs_f3": 0,
+      "nonregression_balance": true,
+      "baskets_per_month": 7.125,
+      "geometric_monthly_growth": 0.1349953696309112,
+      "switch_log": [
+        {
+          "At": "2020-01-24T10:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 83.9380500000021
+        },
+        {
+          "At": "2020-03-03T10:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 108.30641322936872
+        },
+        {
+          "At": "2020-03-19T14:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 146.04941322936924
+        },
+        {
+          "At": "2020-03-27T13:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 146.04941322936924
+        },
+        {
+          "At": "2020-05-19T07:10:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 167.2328132293748
+        },
+        {
+          "At": "2020-06-02T00:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 167.2328132293748
+        },
+        {
+          "At": "2020-07-21T08:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 133.57751322937696
+        }
+      ],
+      "active_mode_at_cutoff": "M",
+      "maximum_sampled_dd": {
+        "At": "2023-09-13T14:00:00Z",
+        "Equity": 1684.4665704781667,
+        "Balance": 1695.6085704781647,
+        "Peak": 4739.052247604413,
+        "DD": 64.88440127834865
+      },
+      "f3_comparison": {
+        "receipt_sha256": "493fd7b4b4635baf50bf86e803b5892e909706f406dfd0a44bbe292eddef7019",
+        "fields": {
+          "Ledger": true,
+          "OrderLedger": true,
+          "CashLedger": true,
+          "EquityCurve": true,
+          "Monthly": true,
+          "Annual": true
+        }
+      }
+    },
+    {
+      "identity": {
+        "year": 2020,
+        "end_year": 2024,
+        "cost": 2,
+        "variant": "enabled",
+        "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+        "base_book_sha256": "9733f22a2c730d26a6ff8230655d814c3ff897bb35cef7d3d4132ecb91f565bb",
+        "plan_sha256": "b94949114cfd4609f5f090d6c915c2001ace3dfe4a95c2042186bb561dc65239",
+        "input_locks": {
+          "btc.csv": "779f7d952e5b8402d27bbd3186e7c63b90486df252d769f7c60cd22da2395f8e",
+          "eur.csv": "a477e0a71efa9c4c583f313cf1f1645201f152eed26c80041b50dbdbadf31bfb",
+          "macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "market/market_daily.csv": "3cb830871b722cd94d63adee1bd6f8bd5b7d52bd0d115043f29bde39b37e86a2",
+          "profiles/F4C_2020_I.json": "0fa9c086a21d5ac783d7bfb8eed72793eab745a310d6d1715d17453bb371050d",
+          "profiles/F4C_2020_M.json": "1e7e0f6519040f0f75a0bcd15427c5f638b60894e2db759d8984260e4673ec87",
+          "profiles/F4C_2020_X.json": "dd7d3c0e6c6af400b12609d582a71ec103e0e685c6a0a832e07c66d15f92102b",
+          "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+          "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+          "xau.csv": "62c6b345bee30c8b6d3422baeee9b5e87679d3e76c349c8f8b6bd01a71157676"
+        },
+        "runtime_dll_sha256": "8346f1d2a888c01aee89db32cd2b06ff44a4b6b560ad26774bf8ee246aebf492"
+      },
+      "balance": 120134.85459174715,
+      "dd": 64.88440127834865,
+      "margin": 44.60411132918431,
+      "baskets": 399,
+      "switches": 7,
+      "cohort_switches": 0,
+      "f3_balance": 120134.85459174715,
+      "published_ab_global": {
+        "balance": 133.6217826912519,
+        "dd": 55.47098604388205,
+        "margin": 40.04520001000781,
+        "baskets": 154,
+        "switches": 14,
+        "cohort_switches": 7
+      },
+      "receipt_sha256": "716af3d0e81fb31dc0b10b032e2a03c03954055c7fd033fa000fb28466aa9b8f",
+      "finance_trace_sha256": {
+        "Ledger": "86b8194e7ecc0981d1d19807f64d986b2ac377b853e73136a4b356fc3c02ae13",
+        "OrderLedger": "93f228c400fb1a86b92e72441ee372fffdc9c8349e2cca5affa1ed3bf50a4960",
+        "CashLedger": "97218d48b85ed91a58ecbbf3b7127a86a41f5c81587c10c6af0e3101577881ab",
+        "EquityCurve": "c3ce1276fd90dd35a07bfe804e2cb1ba9f860a8f8d9c5ab531517506266f6fc8",
+        "Monthly": "637f8ace2295cc6a76d766188b9d68b507f88ced7b8b98b778984d5fe67321b8",
+        "Annual": "d961faa950c51ce44da1efd6eb2a2d378dad0fdef932835049f0b6a89ecb6418"
+      },
+      "ledger_residuals": {
+        "basket": 2.6193447411060333e-10,
+        "order": 2.764863893389702e-10
+      },
+      "cutoff": "2024-12-31T21:58:00Z",
+      "guard_rejections": 175,
+      "first_guard_rejection": {
+        "At": "2021-01-20T07:00:00Z",
+        "Incumbent": "M",
+        "Challenger": "X",
+        "Cohort": "Y2021_C100",
+        "WalletBirth": "2020-01-02T13:00:00Z",
+        "CohortBirth": "2021-01-01T00:00:00Z",
+        "EpisodeStart": "2020-07-21T08:00:00Z",
+        "EpisodeStartBalance": 133.57751322937696,
+        "PriorFlatAt": "2021-01-15T15:00:00Z",
+        "PriorFlatBalance": 152.62578269121798
+      },
+      "first_switch": {
+        "At": "2020-01-24T10:00:00Z",
+        "From": "I",
+        "To": "M",
+        "Wallet": 83.9380500000021,
+        "Evidence": [
+          {
+            "Mode": "I",
+            "N": -0.22418153418777836,
+            "S": -0.2427616941472266,
+            "RecentN": -0.13611021718543687,
+            "RecentS": -0.14739102858938757,
+            "DD": 0.13704352921822438,
+            "StartN": 97.48999999999916,
+            "StartS": 97.2680000000004,
+            "Known": "2020-01-23T00:00:00Z",
+            "Observations": 11
+          },
+          {
+            "Mode": "X",
+            "N": -0.10407490582776083,
+            "S": -0.11297161608879668,
+            "RecentN": -0.0631883356811405,
+            "RecentS": -0.06858990976819798,
+            "DD": 0.0662904932758489,
+            "StartN": 97.01250000000022,
+            "StartS": 96.8525000000003,
+            "Known": "2020-01-23T00:00:00Z",
+            "Observations": 11
+          },
+          {
+            "Mode": "M",
+            "N": 0.7953473492521431,
+            "S": 0.7597390277066226,
+            "RecentN": 0.4828894620459441,
+            "RecentS": 0.46127012396473516,
+            "DD": 0,
+            "StartN": 100,
+            "StartS": 100,
+            "Known": "2020-01-23T00:00:00Z",
+            "Observations": 11
+          }
+        ],
+        "FallbackPairwise": false,
+        "Cohort": null
+      },
+      "evaluations": 1152,
+      "missing": 977,
+      "rejection_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 36,
+        "INCUMBENT_UNAVAILABLE": 977,
+        "FEWER_THAN_TWO_ELIGIBLE": 584,
+        "PAIR_NOT_COMPARABLE_X": 977,
+        "PAIR_NOT_COMPARABLE_M": 16,
+        "FAST_ANCHOR_MISSING": 84,
+        "PAIR_NOT_COMPARABLE_I": 961,
+        "WALLET_MISMATCH_M": 2808,
+        "WALLET_MISMATCH_I": 1086,
+        "WALLET_MISMATCH_X": 856,
+        "STALE_COMMON_MARK": 3
+      },
+      "f3_dd": 64.88440127834865,
+      "f3_margin": 44.60411132918431,
+      "passes_risk": false,
+      "change_vs_f3": 0,
+      "nonregression_balance": true,
+      "baskets_per_month": 7.125,
+      "geometric_monthly_growth": 0.1349953696309112,
+      "switch_log": [
+        {
+          "At": "2020-01-24T10:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 83.9380500000021
+        },
+        {
+          "At": "2020-03-03T10:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 108.30641322936872
+        },
+        {
+          "At": "2020-03-19T14:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 146.04941322936924
+        },
+        {
+          "At": "2020-03-27T13:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 146.04941322936924
+        },
+        {
+          "At": "2020-05-19T07:10:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 167.2328132293748
+        },
+        {
+          "At": "2020-06-02T00:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 167.2328132293748
+        },
+        {
+          "At": "2020-07-21T08:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 133.57751322937696
+        }
+      ],
+      "active_mode_at_cutoff": "M",
+      "maximum_sampled_dd": {
+        "At": "2023-09-13T14:00:00Z",
+        "Equity": 1684.4665704781667,
+        "Balance": 1695.6085704781647,
+        "Peak": 4739.052247604413,
+        "DD": 64.88440127834865
+      },
+      "f3_comparison": {
+        "receipt_sha256": "493fd7b4b4635baf50bf86e803b5892e909706f406dfd0a44bbe292eddef7019",
+        "fields": {
+          "Ledger": true,
+          "OrderLedger": true,
+          "CashLedger": true,
+          "EquityCurve": true,
+          "Monthly": true,
+          "Annual": true
+        }
+      }
+    },
+    {
+      "identity": {
+        "year": 2021,
+        "end_year": 2025,
+        "cost": 2,
+        "variant": "bracket",
+        "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+        "base_book_sha256": "f6a4affa826028b7b626760f450dadbdf02d94ddcd4fda935a635005c3bf5a0a",
+        "plan_sha256": "cbd481437b359457ede7021ba64e83d3f91228b0e44228dfebb9309dce54d6c5",
+        "input_locks": {
+          "btc.csv": "4af7b4b5edb382ca80a2fba821faedf14edf323f9269bb16bb22ace0a869e56e",
+          "eur.csv": "6dd7d239cc3d10b1d0dc0b38a0c4c0a372701a57b5923344b1f8d1668865b462",
+          "macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "market/market_daily.csv": "3692cea79e2c29ffd464464795a8bcc29972e74a201136953a10e5a4231c8d37",
+          "profiles/F4C_2021_I.json": "29fcfcc3138a60e4fe691821c1da118f5e26771a4e76c72568d9ca5eb3cf72b0",
+          "profiles/F4C_2021_M.json": "0a28f01baacbc3f4aa48c59abdd270cd87e95d245ad0f9ed94357d956b470b51",
+          "profiles/F4C_2021_X.json": "78c29491be09193a4311bacd825e4856fdc641ce5836774dd85229dced201a0b",
+          "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+          "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+          "xau.csv": "6ead15883efe315049f322d97703db226ce6cf8017cdad24c54cde24633ce5c9"
+        },
+        "runtime_dll_sha256": "b67d55876073626803c3fc908aeb9824a95a2a15c83c9c377d9f12bb9ecaa339"
+      },
+      "balance": 4859.711545435634,
+      "dd": 57.058478007129686,
+      "margin": 42.87124638569016,
+      "baskets": 377,
+      "switches": 27,
+      "cohort_switches": 8,
+      "f3_balance": 19810.699287967844,
+      "published_ab_global": {
+        "balance": 92850.1618384634,
+        "dd": 63.723845771074906,
+        "margin": 42.70470019754956,
+        "baskets": 463,
+        "switches": 37,
+        "cohort_switches": 18
+      },
+      "receipt_sha256": "e4204623760c985ebce508297ba4408f6ee7c5592639604cbbbcb8bbf5f2e643",
+      "finance_trace_sha256": {
+        "Ledger": "547e8384b405f7f5199c08ca953fd05e4ba198d7d8c4ca03572ef02834b05cec",
+        "OrderLedger": "c16ba6ae6e9a7026b51bf3f165cef9f89c342b88ec410520bf1c3ddffe2a8b8b",
+        "CashLedger": "52f8af5d34bd7241e5161711a5a6fa430844632b8e8d2660464154c98832edd7",
+        "EquityCurve": "944c3065d5113dc50baaf4583ff97e6f0bfa13a5acd25013e0d5495ae7688066",
+        "Monthly": "eada2cae8af49bd46f453688b5e5c552545cad626966c0502d9a4f6df469c02c",
+        "Annual": "1c3095dac7352fe99955f64456c843d8301db31829e1fc1ecc79f64d652aeb80"
+      },
+      "ledger_residuals": {
+        "basket": 1.546140993013978e-11,
+        "order": 1.546140993013978e-11
+      },
+      "cutoff": "2025-12-31T21:58:00Z",
+      "guard_rejections": 37,
+      "first_guard_rejection": {
+        "At": "2023-04-03T16:15:00Z",
+        "Incumbent": "M",
+        "Challenger": "X",
+        "Cohort": "Y2023_C100",
+        "WalletBirth": "2021-01-04T13:00:00Z",
+        "CohortBirth": "2023-01-01T00:00:00Z",
+        "EpisodeStart": "2023-01-18T15:10:00Z",
+        "EpisodeStartBalance": 258.5038879689464,
+        "PriorFlatAt": "2023-03-31T07:00:00Z",
+        "PriorFlatBalance": 446.0133706362038
+      },
+      "first_switch": {
+        "At": "2021-01-22T09:30:00Z",
+        "From": "I",
+        "To": "X",
+        "Wallet": 99.51000000000018,
+        "Evidence": [
+          {
+            "Mode": "I",
+            "N": 0.0719983668807814,
+            "S": -0.009824088722037713,
+            "RecentN": 0.0359991834403907,
+            "RecentS": -0.004912044361018856,
+            "DD": 0.02537683274404745,
+            "StartN": 100,
+            "StartS": 100,
+            "Known": "2021-01-21T00:00:00Z",
+            "Observations": 14
+          },
+          {
+            "Mode": "X",
+            "N": 0.38086230305839053,
+            "S": 0.37437573699479654,
+            "RecentN": 0.19043115152919526,
+            "RecentS": 0.18718786849739827,
+            "DD": 0.08299560526617256,
+            "StartN": 105.71810000000039,
+            "StartS": 105.39810000000057,
+            "Known": "2021-01-21T00:00:00Z",
+            "Observations": 14
+          },
+          {
+            "Mode": "M",
+            "N": -0.2670627852490706,
+            "S": -0.2762266042592578,
+            "RecentN": -0.1335313926245353,
+            "RecentS": -0.1381133021296289,
+            "DD": 0.12899999999999534,
+            "StartN": 100,
+            "StartS": 100,
+            "Known": "2021-01-21T00:00:00Z",
+            "Observations": 14
+          }
+        ],
+        "FallbackPairwise": false,
+        "Cohort": null
+      },
+      "evaluations": 1182,
+      "missing": 756,
+      "rejection_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 21,
+        "INCUMBENT_UNAVAILABLE": 749,
+        "FEWER_THAN_TWO_ELIGIBLE": 688,
+        "PAIR_NOT_COMPARABLE_X": 263,
+        "PAIR_NOT_COMPARABLE_M": 503,
+        "FAST_ANCHOR_MISSING": 30,
+        "WALLET_MISMATCH_X": 1716,
+        "PAIR_NOT_COMPARABLE_I": 746,
+        "WALLET_MISMATCH_I": 1374,
+        "STALE_COMMON_MARK": 3,
+        "WALLET_MISMATCH_M": 1544
+      },
+      "f3_dd": 57.68662152513851,
+      "f3_margin": 43.1914090814471,
+      "passes_risk": true,
+      "change_vs_f3": -14950.987742532208,
+      "nonregression_balance": false,
+      "baskets_per_month": 6.283333333333333,
+      "geometric_monthly_growth": 0.0668667371270848,
+      "switch_log": [
+        {
+          "At": "2021-01-22T09:30:00Z",
+          "From": "I",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 99.51000000000018
+        },
+        {
+          "At": "2021-02-27T23:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 109.64885000000353
+        },
+        {
+          "At": "2021-03-15T07:40:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 109.64885000000353
+        },
+        {
+          "At": "2021-05-17T14:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 107.90390000000704
+        },
+        {
+          "At": "2021-05-28T07:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 103.97090000000769
+        },
+        {
+          "At": "2021-07-13T13:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 98.57310000001
+        },
+        {
+          "At": "2021-09-02T06:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 140.48911208719312
+        },
+        {
+          "At": "2021-09-24T14:50:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 144.0803120871941
+        },
+        {
+          "At": "2021-10-06T08:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 144.0803120871941
+        },
+        {
+          "At": "2021-10-27T12:15:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 138.61791208719478
+        },
+        {
+          "At": "2021-11-30T08:50:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 115.4254214280855
+        },
+        {
+          "At": "2021-12-14T13:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 111.08882142808552
+        },
+        {
+          "At": "2022-01-06T08:40:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 118.13632751244755
+        },
+        {
+          "At": "2022-02-08T10:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 110.68257751244947
+        },
+        {
+          "At": "2022-03-11T07:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 101.1935775124501
+        },
+        {
+          "At": "2022-03-25T07:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 112.29397751245003
+        },
+        {
+          "At": "2022-04-22T12:05:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 114.27040694791216
+        },
+        {
+          "At": "2022-10-24T08:20:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 224.1449569479356
+        },
+        {
+          "At": "2022-11-02T09:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 230.4246879689363
+        },
+        {
+          "At": "2023-01-18T15:10:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2023_C500",
+          "Wallet": 258.5038879689464
+        },
+        {
+          "At": "2024-03-19T07:20:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 437.09694756393077
+        },
+        {
+          "At": "2024-05-10T12:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 716.5526975639311
+        },
+        {
+          "At": "2024-05-22T07:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 596.3585635469325
+        },
+        {
+          "At": "2024-07-08T16:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 876.9578635469403
+        },
+        {
+          "At": "2024-07-24T12:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 1002.6263214222095
+        },
+        {
+          "At": "2024-11-05T12:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C100",
+          "Wallet": 773.8883714222261
+        },
+        {
+          "At": "2024-11-19T09:10:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 1063.678945435902
+        }
+      ],
+      "active_mode_at_cutoff": "X",
+      "maximum_sampled_dd": {
+        "At": "2025-08-21T19:00:00Z",
+        "Equity": 1117.455645435949,
+        "Balance": 1120.5996454359492,
+        "Peak": 2579.823895435944,
+        "DD": 57.058478007129686
+      },
+      "f3_comparison": {
+        "receipt_sha256": "7650f8d76767c4da12ac05a398bfe01e1a427be30080cb7906383b0912179b4a",
+        "fields": {
+          "Ledger": false,
+          "OrderLedger": false,
+          "CashLedger": false,
+          "EquityCurve": false,
+          "Monthly": false,
+          "Annual": false
+        }
+      }
+    },
+    {
+      "identity": {
+        "year": 2023,
+        "end_year": 2026,
+        "cost": 1,
+        "variant": "bracket",
+        "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+        "base_book_sha256": "33be9c3269744468e12d6e73ae285f5b5a740246c97144c368e2ae14732e0787",
+        "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+        "input_locks": {
+          "xau.csv": "71f1b926e217c7b4c88bee6dfe942ea9019aff83696b03c2aea225e656b0df2c",
+          "eur.csv": "85562b87aac7eeca4b26e651db97abd6e1bc76f819527845019ac35b6941a6e2",
+          "btc.csv": "e03431adc12dd66374cb75ce6ced0589e6bd546d4d13a3d635336f80cf6e472c",
+          "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+          "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+          "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+          "f4c_macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "profiles/original_cp136a.json": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+          "profiles/F4C_2023_I.json": "5387b581f3932f03a731b449fe47f0e7c5a58a8323d55da71b56520c36bc6536",
+          "profiles/F4C_2023_X.json": "ece9287e0947c155ab05c82d82b15715506c4fd8a7a982bcbf62f924de1b16a5",
+          "profiles/F4C_2023_M.json": "b624fd99f0bb618146d659e19de90da8d5eff3e5513199833be1764e865b4822",
+          "profiles/F4C_2024_I.json": "265bf556c9d13a236f6dbfa53a756fe03f4dd85bbe4fbea660f3cbee6d2b094d",
+          "profiles/F4C_2024_X.json": "c5de135431097b7ac1481722cf34a9a369a058c808fe1167432ec6a685b3fe3e",
+          "profiles/F4C_2024_M.json": "db7dbedd2f63caae14efaa82e269f9d3cef38796fc72b63f24ce2d964a7ff3f8"
+        },
+        "runtime_dll_sha256": "b67d55876073626803c3fc908aeb9824a95a2a15c83c9c377d9f12bb9ecaa339"
+      },
+      "balance": 255179.50505329078,
+      "dd": 57.94834339686693,
+      "margin": 42.36635582166739,
+      "baskets": 352,
+      "switches": 26,
+      "cohort_switches": 22,
+      "f3_balance": 509.4677691002404,
+      "published_ab_global": {
+        "balance": 255179.50505329078,
+        "dd": 57.94834339686693,
+        "margin": 42.36635582166739,
+        "baskets": 352,
+        "switches": 26,
+        "cohort_switches": 22
+      },
+      "receipt_sha256": "466574b43ffd50f74c429dd76b61b96e6af740a1cd67463fe3e8475240030798",
+      "finance_trace_sha256": {
+        "Ledger": "fc8faa3f270c14d424030b061544d93a6f914c53f86f45fbbb77c10860b2b5d1",
+        "OrderLedger": "4ed986b84eb4ad7895130c80e19f6ca9ebe6c647df971804242257d4d889aada",
+        "CashLedger": "b35bbca164302e83114165e438232d805386435775f20bb8a83af4a7a60216d0",
+        "EquityCurve": "abc926a721c4baaa9636f74dc84b2ddc70fc94bfe08aa66990ff48d650c2e62b",
+        "Monthly": "9d8e246cf77b96adc0f967180af40f27cc76aa74f34d627d4d2c9786478e1189",
+        "Annual": "c9e3755435f0788cb2eac1fdfc8cc6162f037a5f81d4103cbc46cade70abebe1"
+      },
+      "ledger_residuals": {
+        "basket": 1.1641532182693481e-10,
+        "order": 8.731149137020111e-11
+      },
+      "cutoff": "2026-10-09T20:59:00Z",
+      "guard_rejections": 0,
+      "first_guard_rejection": null,
+      "first_switch": {
+        "At": "2023-01-05T08:00:00Z",
+        "From": "I",
+        "To": "M",
+        "Wallet": 95.62299999999904,
+        "Evidence": [
+          {
+            "Mode": "I",
+            "N": 0,
+            "S": 0,
+            "RecentN": 0,
+            "RecentS": 0,
+            "DD": 0,
+            "StartN": 104.549549999952,
+            "StartS": 65.79890000000644,
+            "Known": "2023-01-04T00:00:00Z",
+            "Observations": 14
+          },
+          {
+            "Mode": "M",
+            "N": 0.27815688047795195,
+            "S": 0.20917279232737312,
+            "RecentN": 0.2017002638297855,
+            "RecentS": 0.15116358546118389,
+            "DD": 0.0660963259857289,
+            "StartN": 288.34911154610154,
+            "StartS": 226.92482662136067,
+            "Known": "2023-01-04T00:00:00Z",
+            "Observations": 14
+          }
+        ],
+        "FallbackPairwise": false,
+        "Cohort": "Y2021_C100"
+      },
+      "evaluations": 882,
+      "missing": 768,
+      "rejection_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 24,
+        "INCUMBENT_UNAVAILABLE": 404,
+        "FEWER_THAN_TWO_ELIGIBLE": 768,
+        "PAIR_NOT_COMPARABLE_X": 313,
+        "PAIR_NOT_COMPARABLE_M": 457,
+        "PAIR_NOT_COMPARABLE_I": 766,
+        "WALLET_MISMATCH_I": 1612,
+        "WALLET_MISMATCH_X": 1182,
+        "WALLET_MISMATCH_M": 1367,
+        "FAST_ANCHOR_MISSING": 21
+      },
+      "f3_dd": 51.81599761543474,
+      "f3_margin": 43.275842634686484,
+      "passes_risk": true,
+      "change_vs_f3": 254670.03728419053,
+      "nonregression_balance": true,
+      "baskets_per_month": 7.6521739130434785,
+      "geometric_monthly_growth": 0.18593767232084168,
+      "switch_log": [
+        {
+          "At": "2023-01-05T08:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Cohort": "Y2021_C100",
+          "Wallet": 95.62299999999904
+        },
+        {
+          "At": "2023-10-17T10:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 505.48384041002566
+        },
+        {
+          "At": "2023-11-03T07:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 467.33744041002853
+        },
+        {
+          "At": "2023-11-21T14:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 475.4508075198606
+        },
+        {
+          "At": "2023-12-12T12:50:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 526.2707075198646
+        },
+        {
+          "At": "2024-03-22T07:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 532.5738102206941
+        },
+        {
+          "At": "2024-05-10T12:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 1273.1445602206397
+        },
+        {
+          "At": "2024-05-22T07:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 1358.3242555946954
+        },
+        {
+          "At": "2024-07-08T16:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 2101.7217555945613
+        },
+        {
+          "At": "2024-07-24T12:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 2685.2159787350283
+        },
+        {
+          "At": "2024-10-22T16:05:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 2106.46267873466
+        },
+        {
+          "At": "2024-11-19T09:10:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 4608.415844922521
+        },
+        {
+          "At": "2024-12-03T09:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 4308.138244922492
+        },
+        {
+          "At": "2024-12-17T07:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 4248.842715995195
+        },
+        {
+          "At": "2025-04-22T09:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 7651.016115994022
+        },
+        {
+          "At": "2025-06-03T08:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 12042.866913426953
+        },
+        {
+          "At": "2025-11-20T09:40:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 39487.23366342438
+        },
+        {
+          "At": "2025-12-18T08:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 35900.25386342274
+        },
+        {
+          "At": "2026-02-06T09:40:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 38244.91311342234
+        },
+        {
+          "At": "2026-03-25T09:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 39470.31013619551
+        },
+        {
+          "At": "2026-04-23T08:15:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 50403.44623619608
+        },
+        {
+          "At": "2026-05-04T04:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 69708.04723619577
+        },
+        {
+          "At": "2026-07-09T09:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 282087.8565361927
+        },
+        {
+          "At": "2026-07-28T08:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 247788.58451645556
+        },
+        {
+          "At": "2026-08-25T10:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 256345.4005164549
+        },
+        {
+          "At": "2026-10-01T12:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 260332.156879608
+        }
+      ],
+      "active_mode_at_cutoff": "X",
+      "maximum_sampled_dd": {
+        "At": "2025-08-21T19:00:00Z",
+        "Equity": 8537.358813426321,
+        "Balance": 8564.284813426333,
+        "Peak": 20090.026162719332,
+        "DD": 57.94834339686693
+      }
+    },
+    {
+      "identity": {
+        "year": 2023,
+        "end_year": 2026,
+        "cost": 1,
+        "variant": "enabled",
+        "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+        "base_book_sha256": "33be9c3269744468e12d6e73ae285f5b5a740246c97144c368e2ae14732e0787",
+        "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+        "input_locks": {
+          "xau.csv": "71f1b926e217c7b4c88bee6dfe942ea9019aff83696b03c2aea225e656b0df2c",
+          "eur.csv": "85562b87aac7eeca4b26e651db97abd6e1bc76f819527845019ac35b6941a6e2",
+          "btc.csv": "e03431adc12dd66374cb75ce6ced0589e6bd546d4d13a3d635336f80cf6e472c",
+          "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+          "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+          "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+          "f4c_macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "profiles/original_cp136a.json": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+          "profiles/F4C_2023_I.json": "5387b581f3932f03a731b449fe47f0e7c5a58a8323d55da71b56520c36bc6536",
+          "profiles/F4C_2023_X.json": "ece9287e0947c155ab05c82d82b15715506c4fd8a7a982bcbf62f924de1b16a5",
+          "profiles/F4C_2023_M.json": "b624fd99f0bb618146d659e19de90da8d5eff3e5513199833be1764e865b4822",
+          "profiles/F4C_2024_I.json": "265bf556c9d13a236f6dbfa53a756fe03f4dd85bbe4fbea660f3cbee6d2b094d",
+          "profiles/F4C_2024_X.json": "c5de135431097b7ac1481722cf34a9a369a058c808fe1167432ec6a685b3fe3e",
+          "profiles/F4C_2024_M.json": "db7dbedd2f63caae14efaa82e269f9d3cef38796fc72b63f24ce2d964a7ff3f8"
+        },
+        "runtime_dll_sha256": "8346f1d2a888c01aee89db32cd2b06ff44a4b6b560ad26774bf8ee246aebf492"
+      },
+      "balance": 111052.58502546593,
+      "dd": 61.616030085103034,
+      "margin": 45.04501417550646,
+      "baskets": 422,
+      "switches": 5,
+      "cohort_switches": 1,
+      "f3_balance": 509.4677691002404,
+      "published_ab_global": {
+        "balance": 255179.50505329078,
+        "dd": 57.94834339686693,
+        "margin": 42.36635582166739,
+        "baskets": 352,
+        "switches": 26,
+        "cohort_switches": 22
+      },
+      "receipt_sha256": "de16e8856a05d8956e76eb7c555d45d1f45921af0e2c445c4bde08be44729b6b",
+      "finance_trace_sha256": {
+        "Ledger": "07d61173bc35677f07c0ec96ef8a6400f777e297fe8f988fbbab101642059cdf",
+        "OrderLedger": "bebce6747a28a14c214bc8074a101244d7771e1975beb0683e434ce5e7b663ec",
+        "CashLedger": "a3083e83033bdc2c71ea1363a981acad2d3efd1da4e1dd2debe65fdf5391c52d",
+        "EquityCurve": "73fc2ad04a74568001e5182fe391ad2e43e0e581f294f0f9dfa4bfd62689507b",
+        "Monthly": "2811862e485f331a9e901f5f571b43d2137a3c8a129999ff63cd3272aa51b90c",
+        "Annual": "af00009ce3015eb7c5ba51ed32807575fb0db15ee287c70c7475568698a706f7"
+      },
+      "ledger_residuals": {
+        "basket": 8.731149137020111e-11,
+        "order": 7.275957614183426e-11
+      },
+      "cutoff": "2026-10-09T20:59:00Z",
+      "guard_rejections": 188,
+      "first_guard_rejection": {
+        "At": "2024-03-21T07:20:00Z",
+        "Incumbent": "M",
+        "Challenger": "X",
+        "Cohort": "Y2024_C500",
+        "WalletBirth": "2023-01-04T07:20:00Z",
+        "CohortBirth": "2024-01-01T00:00:00Z",
+        "EpisodeStart": "2023-12-12T12:50:00Z",
+        "EpisodeStartBalance": 526.2707075198646,
+        "PriorFlatAt": "2024-03-20T09:20:00Z",
+        "PriorFlatBalance": 532.5738102206941
+      },
+      "first_switch": {
+        "At": "2023-01-05T08:00:00Z",
+        "From": "I",
+        "To": "M",
+        "Wallet": 95.62299999999904,
+        "Evidence": [
+          {
+            "Mode": "I",
+            "N": 0,
+            "S": 0,
+            "RecentN": 0,
+            "RecentS": 0,
+            "DD": 0,
+            "StartN": 104.549549999952,
+            "StartS": 65.79890000000644,
+            "Known": "2023-01-04T00:00:00Z",
+            "Observations": 14
+          },
+          {
+            "Mode": "M",
+            "N": 0.27815688047795195,
+            "S": 0.20917279232737312,
+            "RecentN": 0.2017002638297855,
+            "RecentS": 0.15116358546118389,
+            "DD": 0.0660963259857289,
+            "StartN": 288.34911154610154,
+            "StartS": 226.92482662136067,
+            "Known": "2023-01-04T00:00:00Z",
+            "Observations": 14
+          }
+        ],
+        "FallbackPairwise": false,
+        "Cohort": "Y2021_C100"
+      },
+      "evaluations": 858,
+      "missing": 746,
+      "rejection_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 24,
+        "INCUMBENT_UNAVAILABLE": 602,
+        "FEWER_THAN_TWO_ELIGIBLE": 746,
+        "PAIR_NOT_COMPARABLE_X": 746,
+        "PAIR_NOT_COMPARABLE_M": 2,
+        "PAIR_NOT_COMPARABLE_I": 744,
+        "WALLET_MISMATCH_I": 1566,
+        "WALLET_MISMATCH_X": 326,
+        "WALLET_MISMATCH_M": 1761,
+        "FAST_ANCHOR_MISSING": 21
+      },
+      "f3_dd": 51.81599761543474,
+      "f3_margin": 43.275842634686484,
+      "passes_risk": false,
+      "change_vs_f3": 110543.11725636569,
+      "nonregression_balance": true,
+      "baskets_per_month": 9.173913043478262,
+      "geometric_monthly_growth": 0.16468141399933578,
+      "switch_log": [
+        {
+          "At": "2023-01-05T08:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Cohort": "Y2021_C100",
+          "Wallet": 95.62299999999904
+        },
+        {
+          "At": "2023-10-17T10:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 505.48384041002566
+        },
+        {
+          "At": "2023-11-03T07:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 467.33744041002853
+        },
+        {
+          "At": "2023-11-21T14:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 475.4508075198606
+        },
+        {
+          "At": "2023-12-12T12:50:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 526.2707075198646
+        }
+      ],
+      "active_mode_at_cutoff": "M",
+      "maximum_sampled_dd": {
+        "At": "2025-08-21T19:00:00Z",
+        "Equity": 3821.4803373624873,
+        "Balance": 3833.1843373624924,
+        "Peak": 9855.469212147136,
+        "DD": 61.616030085103034
+      },
+      "start_2023_over_2024_balance_ratio": 3.837187968381114
+    },
+    {
+      "identity": {
+        "year": 2023,
+        "end_year": 2026,
+        "cost": 2,
+        "variant": "bracket",
+        "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+        "base_book_sha256": "33be9c3269744468e12d6e73ae285f5b5a740246c97144c368e2ae14732e0787",
+        "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+        "input_locks": {
+          "xau.csv": "71f1b926e217c7b4c88bee6dfe942ea9019aff83696b03c2aea225e656b0df2c",
+          "eur.csv": "85562b87aac7eeca4b26e651db97abd6e1bc76f819527845019ac35b6941a6e2",
+          "btc.csv": "e03431adc12dd66374cb75ce6ced0589e6bd546d4d13a3d635336f80cf6e472c",
+          "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+          "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+          "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+          "f4c_macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "profiles/original_cp136a.json": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+          "profiles/F4C_2023_I.json": "5387b581f3932f03a731b449fe47f0e7c5a58a8323d55da71b56520c36bc6536",
+          "profiles/F4C_2023_X.json": "ece9287e0947c155ab05c82d82b15715506c4fd8a7a982bcbf62f924de1b16a5",
+          "profiles/F4C_2023_M.json": "b624fd99f0bb618146d659e19de90da8d5eff3e5513199833be1764e865b4822",
+          "profiles/F4C_2024_I.json": "265bf556c9d13a236f6dbfa53a756fe03f4dd85bbe4fbea660f3cbee6d2b094d",
+          "profiles/F4C_2024_X.json": "c5de135431097b7ac1481722cf34a9a369a058c808fe1167432ec6a685b3fe3e",
+          "profiles/F4C_2024_M.json": "db7dbedd2f63caae14efaa82e269f9d3cef38796fc72b63f24ce2d964a7ff3f8"
+        },
+        "runtime_dll_sha256": "b67d55876073626803c3fc908aeb9824a95a2a15c83c9c377d9f12bb9ecaa339"
+      },
+      "balance": 240434.0829019434,
+      "dd": 58.7664779591309,
+      "margin": 46.093355747132314,
+      "baskets": 357,
+      "switches": 28,
+      "cohort_switches": 22,
+      "f3_balance": 259.0889991937653,
+      "published_ab_global": {
+        "balance": 240434.0829019434,
+        "dd": 58.7664779591309,
+        "margin": 46.093355747132314,
+        "baskets": 357,
+        "switches": 28,
+        "cohort_switches": 22
+      },
+      "receipt_sha256": "c001453ea11b4b1f72b12219b5462e65435074513b3253ab687bde8fd65b424b",
+      "finance_trace_sha256": {
+        "Ledger": "5b0359fedb612507a7e2a011b926330af553ce180fea9f74d08b8c16cc4042d1",
+        "OrderLedger": "287843699023c8df9ad0d9a2de549cf25ef80bb35a1422017b5ad3684004ae10",
+        "CashLedger": "680e629be0fb6107f5cae23285cfa55865d38cc611d51dcf7b5a7ba4ae0b41ae",
+        "EquityCurve": "aed97c935399e05d5b37bebf7004cbf735af96396bbc36b01c502d11e11dbc52",
+        "Monthly": "6af50ad1a20845a0f0030f25e74bd64bd7b72b250cb1ea7d88bff49f5471097a",
+        "Annual": "de0be29fa3bb4bb73d88beb45898b68eb0f32e7489d8913ed8ab90fcadc9b818"
+      },
+      "ledger_residuals": {
+        "basket": 1.7462298274040222e-10,
+        "order": 1.7462298274040222e-10
+      },
+      "cutoff": "2026-10-09T20:59:00Z",
+      "guard_rejections": 0,
+      "first_guard_rejection": null,
+      "first_switch": {
+        "At": "2023-01-05T08:00:00Z",
+        "From": "I",
+        "To": "M",
+        "Wallet": 95.35900000000014,
+        "Evidence": [
+          {
+            "Mode": "I",
+            "N": 0,
+            "S": 0,
+            "RecentN": 0,
+            "RecentS": 0,
+            "DD": 0,
+            "StartN": 104.549549999952,
+            "StartS": 65.79890000000644,
+            "Known": "2023-01-04T00:00:00Z",
+            "Observations": 14
+          },
+          {
+            "Mode": "M",
+            "N": 0.27815688047795195,
+            "S": 0.20917279232737312,
+            "RecentN": 0.2017002638297855,
+            "RecentS": 0.15116358546118389,
+            "DD": 0.0660963259857289,
+            "StartN": 288.34911154610154,
+            "StartS": 226.92482662136067,
+            "Known": "2023-01-04T00:00:00Z",
+            "Observations": 14
+          }
+        ],
+        "FallbackPairwise": false,
+        "Cohort": "Y2021_C100"
+      },
+      "evaluations": 885,
+      "missing": 662,
+      "rejection_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 24,
+        "INCUMBENT_UNAVAILABLE": 478,
+        "FEWER_THAN_TWO_ELIGIBLE": 662,
+        "PAIR_NOT_COMPARABLE_X": 210,
+        "PAIR_NOT_COMPARABLE_M": 454,
+        "PAIR_NOT_COMPARABLE_I": 660,
+        "WALLET_MISMATCH_I": 1509,
+        "WALLET_MISMATCH_X": 1234,
+        "WALLET_MISMATCH_M": 1339,
+        "FAST_ANCHOR_MISSING": 21
+      },
+      "f3_dd": 52.456615574182166,
+      "f3_margin": 43.08122565227792,
+      "passes_risk": true,
+      "change_vs_f3": 240174.99390274961,
+      "nonregression_balance": true,
+      "baskets_per_month": 7.760869565217392,
+      "geometric_monthly_growth": 0.1844041317124665,
+      "switch_log": [
+        {
+          "At": "2023-01-05T08:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Cohort": "Y2021_C100",
+          "Wallet": 95.35900000000014
+        },
+        {
+          "At": "2023-04-04T15:10:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 498.30606637689914
+        },
+        {
+          "At": "2023-04-28T07:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 456.85706637690214
+        },
+        {
+          "At": "2023-05-16T07:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 454.14306637690237
+        },
+        {
+          "At": "2023-11-03T07:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 496.7892163769388
+        },
+        {
+          "At": "2023-11-21T14:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 564.1015673909401
+        },
+        {
+          "At": "2023-12-12T12:50:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 636.075867390957
+        },
+        {
+          "At": "2024-03-19T07:20:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 786.7957746502168
+        },
+        {
+          "At": "2024-05-10T12:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 2020.791924650222
+        },
+        {
+          "At": "2024-05-22T07:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 2088.434645604394
+        },
+        {
+          "At": "2024-07-08T16:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 3173.782245604424
+        },
+        {
+          "At": "2024-07-24T12:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 3973.8489617305904
+        },
+        {
+          "At": "2024-10-22T16:05:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 2989.684161730613
+        },
+        {
+          "At": "2024-11-19T09:10:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 6037.877700580378
+        },
+        {
+          "At": "2024-12-03T09:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 5567.071800580474
+        },
+        {
+          "At": "2024-12-17T07:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 5425.573836417324
+        },
+        {
+          "At": "2025-04-22T09:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 9021.555486417443
+        },
+        {
+          "At": "2025-06-03T08:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 13446.14391766271
+        },
+        {
+          "At": "2025-11-20T09:40:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 40580.694117661886
+        },
+        {
+          "At": "2025-12-18T08:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 37018.629517660986
+        },
+        {
+          "At": "2026-02-06T09:40:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 39139.439817659906
+        },
+        {
+          "At": "2026-03-25T09:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 40202.29916622507
+        },
+        {
+          "At": "2026-04-23T08:15:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 49812.26966622526
+        },
+        {
+          "At": "2026-05-04T04:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 66686.8566662246
+        },
+        {
+          "At": "2026-07-09T09:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 266374.6271662176
+        },
+        {
+          "At": "2026-07-28T08:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 233282.9232256324
+        },
+        {
+          "At": "2026-08-25T10:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 242395.99322563116
+        },
+        {
+          "At": "2026-10-01T12:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 245162.16570194482
+        }
+      ],
+      "active_mode_at_cutoff": "X",
+      "maximum_sampled_dd": {
+        "At": "2025-08-21T19:00:00Z",
+        "Equity": 9605.208817662655,
+        "Balance": 9637.128817662657,
+        "Peak": 23055.025006693053,
+        "DD": 58.7664779591309
+      },
+      "start_2023_over_2024_balance_ratio": 9.964269419327122
+    },
+    {
+      "identity": {
+        "year": 2023,
+        "end_year": 2026,
+        "cost": 2,
+        "variant": "disabled",
+        "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+        "base_book_sha256": "33be9c3269744468e12d6e73ae285f5b5a740246c97144c368e2ae14732e0787",
+        "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+        "input_locks": {
+          "xau.csv": "71f1b926e217c7b4c88bee6dfe942ea9019aff83696b03c2aea225e656b0df2c",
+          "eur.csv": "85562b87aac7eeca4b26e651db97abd6e1bc76f819527845019ac35b6941a6e2",
+          "btc.csv": "e03431adc12dd66374cb75ce6ced0589e6bd546d4d13a3d635336f80cf6e472c",
+          "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+          "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+          "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+          "f4c_macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "profiles/original_cp136a.json": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+          "profiles/F4C_2023_I.json": "5387b581f3932f03a731b449fe47f0e7c5a58a8323d55da71b56520c36bc6536",
+          "profiles/F4C_2023_X.json": "ece9287e0947c155ab05c82d82b15715506c4fd8a7a982bcbf62f924de1b16a5",
+          "profiles/F4C_2023_M.json": "b624fd99f0bb618146d659e19de90da8d5eff3e5513199833be1764e865b4822",
+          "profiles/F4C_2024_I.json": "265bf556c9d13a236f6dbfa53a756fe03f4dd85bbe4fbea660f3cbee6d2b094d",
+          "profiles/F4C_2024_X.json": "c5de135431097b7ac1481722cf34a9a369a058c808fe1167432ec6a685b3fe3e",
+          "profiles/F4C_2024_M.json": "db7dbedd2f63caae14efaa82e269f9d3cef38796fc72b63f24ce2d964a7ff3f8"
+        },
+        "runtime_dll_sha256": "8346f1d2a888c01aee89db32cd2b06ff44a4b6b560ad26774bf8ee246aebf492"
+      },
+      "balance": 240434.0829019434,
+      "dd": 58.7664779591309,
+      "margin": 46.093355747132314,
+      "baskets": 357,
+      "switches": 28,
+      "cohort_switches": 22,
+      "f3_balance": 259.0889991937653,
+      "published_ab_global": {
+        "balance": 240434.0829019434,
+        "dd": 58.7664779591309,
+        "margin": 46.093355747132314,
+        "baskets": 357,
+        "switches": 28,
+        "cohort_switches": 22
+      },
+      "receipt_sha256": "53f7d00f4ea0dafe0d505c847756966b97ccd2e2626d87258e858e41a63a0dca",
+      "finance_trace_sha256": {
+        "Ledger": "5b0359fedb612507a7e2a011b926330af553ce180fea9f74d08b8c16cc4042d1",
+        "OrderLedger": "287843699023c8df9ad0d9a2de549cf25ef80bb35a1422017b5ad3684004ae10",
+        "CashLedger": "680e629be0fb6107f5cae23285cfa55865d38cc611d51dcf7b5a7ba4ae0b41ae",
+        "EquityCurve": "aed97c935399e05d5b37bebf7004cbf735af96396bbc36b01c502d11e11dbc52",
+        "Monthly": "6af50ad1a20845a0f0030f25e74bd64bd7b72b250cb1ea7d88bff49f5471097a",
+        "Annual": "de0be29fa3bb4bb73d88beb45898b68eb0f32e7489d8913ed8ab90fcadc9b818"
+      },
+      "ledger_residuals": {
+        "basket": 1.7462298274040222e-10,
+        "order": 1.7462298274040222e-10
+      },
+      "cutoff": "2026-10-09T20:59:00Z",
+      "guard_rejections": 0,
+      "first_guard_rejection": null,
+      "first_switch": {
+        "At": "2023-01-05T08:00:00Z",
+        "From": "I",
+        "To": "M",
+        "Wallet": 95.35900000000014,
+        "Evidence": [
+          {
+            "Mode": "I",
+            "N": 0,
+            "S": 0,
+            "RecentN": 0,
+            "RecentS": 0,
+            "DD": 0,
+            "StartN": 104.549549999952,
+            "StartS": 65.79890000000644,
+            "Known": "2023-01-04T00:00:00Z",
+            "Observations": 14
+          },
+          {
+            "Mode": "M",
+            "N": 0.27815688047795195,
+            "S": 0.20917279232737312,
+            "RecentN": 0.2017002638297855,
+            "RecentS": 0.15116358546118389,
+            "DD": 0.0660963259857289,
+            "StartN": 288.34911154610154,
+            "StartS": 226.92482662136067,
+            "Known": "2023-01-04T00:00:00Z",
+            "Observations": 14
+          }
+        ],
+        "FallbackPairwise": false,
+        "Cohort": "Y2021_C100"
+      },
+      "evaluations": 885,
+      "missing": 662,
+      "rejection_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 24,
+        "INCUMBENT_UNAVAILABLE": 478,
+        "FEWER_THAN_TWO_ELIGIBLE": 662,
+        "PAIR_NOT_COMPARABLE_X": 210,
+        "PAIR_NOT_COMPARABLE_M": 454,
+        "PAIR_NOT_COMPARABLE_I": 660,
+        "WALLET_MISMATCH_I": 1509,
+        "WALLET_MISMATCH_X": 1234,
+        "WALLET_MISMATCH_M": 1339,
+        "FAST_ANCHOR_MISSING": 21
+      },
+      "f3_dd": 52.456615574182166,
+      "f3_margin": 43.08122565227792,
+      "passes_risk": true,
+      "change_vs_f3": 240174.99390274961,
+      "nonregression_balance": true,
+      "baskets_per_month": 7.760869565217392,
+      "geometric_monthly_growth": 0.1844041317124665,
+      "switch_log": [
+        {
+          "At": "2023-01-05T08:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Cohort": "Y2021_C100",
+          "Wallet": 95.35900000000014
+        },
+        {
+          "At": "2023-04-04T15:10:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 498.30606637689914
+        },
+        {
+          "At": "2023-04-28T07:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 456.85706637690214
+        },
+        {
+          "At": "2023-05-16T07:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 454.14306637690237
+        },
+        {
+          "At": "2023-11-03T07:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 496.7892163769388
+        },
+        {
+          "At": "2023-11-21T14:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 564.1015673909401
+        },
+        {
+          "At": "2023-12-12T12:50:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 636.075867390957
+        },
+        {
+          "At": "2024-03-19T07:20:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 786.7957746502168
+        },
+        {
+          "At": "2024-05-10T12:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 2020.791924650222
+        },
+        {
+          "At": "2024-05-22T07:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 2088.434645604394
+        },
+        {
+          "At": "2024-07-08T16:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 3173.782245604424
+        },
+        {
+          "At": "2024-07-24T12:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 3973.8489617305904
+        },
+        {
+          "At": "2024-10-22T16:05:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 2989.684161730613
+        },
+        {
+          "At": "2024-11-19T09:10:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 6037.877700580378
+        },
+        {
+          "At": "2024-12-03T09:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 5567.071800580474
+        },
+        {
+          "At": "2024-12-17T07:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 5425.573836417324
+        },
+        {
+          "At": "2025-04-22T09:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 9021.555486417443
+        },
+        {
+          "At": "2025-06-03T08:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 13446.14391766271
+        },
+        {
+          "At": "2025-11-20T09:40:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 40580.694117661886
+        },
+        {
+          "At": "2025-12-18T08:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 37018.629517660986
+        },
+        {
+          "At": "2026-02-06T09:40:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 39139.439817659906
+        },
+        {
+          "At": "2026-03-25T09:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 40202.29916622507
+        },
+        {
+          "At": "2026-04-23T08:15:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 49812.26966622526
+        },
+        {
+          "At": "2026-05-04T04:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 66686.8566662246
+        },
+        {
+          "At": "2026-07-09T09:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 266374.6271662176
+        },
+        {
+          "At": "2026-07-28T08:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 233282.9232256324
+        },
+        {
+          "At": "2026-08-25T10:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 242395.99322563116
+        },
+        {
+          "At": "2026-10-01T12:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 245162.16570194482
+        }
+      ],
+      "active_mode_at_cutoff": "X",
+      "maximum_sampled_dd": {
+        "At": "2025-08-21T19:00:00Z",
+        "Equity": 9605.208817662655,
+        "Balance": 9637.128817662657,
+        "Peak": 23055.025006693053,
+        "DD": 58.7664779591309
+      }
+    },
+    {
+      "identity": {
+        "year": 2023,
+        "end_year": 2026,
+        "cost": 2,
+        "variant": "enabled",
+        "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+        "base_book_sha256": "33be9c3269744468e12d6e73ae285f5b5a740246c97144c368e2ae14732e0787",
+        "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+        "input_locks": {
+          "xau.csv": "71f1b926e217c7b4c88bee6dfe942ea9019aff83696b03c2aea225e656b0df2c",
+          "eur.csv": "85562b87aac7eeca4b26e651db97abd6e1bc76f819527845019ac35b6941a6e2",
+          "btc.csv": "e03431adc12dd66374cb75ce6ced0589e6bd546d4d13a3d635336f80cf6e472c",
+          "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+          "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+          "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+          "f4c_macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "profiles/original_cp136a.json": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+          "profiles/F4C_2023_I.json": "5387b581f3932f03a731b449fe47f0e7c5a58a8323d55da71b56520c36bc6536",
+          "profiles/F4C_2023_X.json": "ece9287e0947c155ab05c82d82b15715506c4fd8a7a982bcbf62f924de1b16a5",
+          "profiles/F4C_2023_M.json": "b624fd99f0bb618146d659e19de90da8d5eff3e5513199833be1764e865b4822",
+          "profiles/F4C_2024_I.json": "265bf556c9d13a236f6dbfa53a756fe03f4dd85bbe4fbea660f3cbee6d2b094d",
+          "profiles/F4C_2024_X.json": "c5de135431097b7ac1481722cf34a9a369a058c808fe1167432ec6a685b3fe3e",
+          "profiles/F4C_2024_M.json": "db7dbedd2f63caae14efaa82e269f9d3cef38796fc72b63f24ce2d964a7ff3f8"
+        },
+        "runtime_dll_sha256": "8346f1d2a888c01aee89db32cd2b06ff44a4b6b560ad26774bf8ee246aebf492"
+      },
+      "balance": 159890.96008275275,
+      "dd": 63.719096939575124,
+      "margin": 46.093355747132314,
+      "baskets": 446,
+      "switches": 7,
+      "cohort_switches": 1,
+      "f3_balance": 259.0889991937653,
+      "published_ab_global": {
+        "balance": 240434.0829019434,
+        "dd": 58.7664779591309,
+        "margin": 46.093355747132314,
+        "baskets": 357,
+        "switches": 28,
+        "cohort_switches": 22
+      },
+      "receipt_sha256": "06ee14233f0ff3b02753e6f8e5cb8aff99a91af434f302d07332b0938aa1e06e",
+      "finance_trace_sha256": {
+        "Ledger": "6e4142c165fa6ce3e97b4e9e179cf60b0cecf720c2e6981f618a9e81bcfdb250",
+        "OrderLedger": "987afb15cf3486c46ecec0f6a19bc669192cd6dac42daa6a3fe80de6d3ad14b4",
+        "CashLedger": "9789f325dbfad42649cc69032c571f1d0913c1124662a6073504f7caf32ad136",
+        "EquityCurve": "d977fc70938d5e30f1f6fada57d25ca8fdc3734933044f62bf253e1ca409e6df",
+        "Monthly": "b67f7f5f5326eb31d529a7fd321f76698e26865125356552e1c22a0e6713beb9",
+        "Annual": "17e126bee2b71e453f662ffb80441fe93133c9158830935005d943921b89a6a6"
+      },
+      "ledger_residuals": {
+        "basket": 5.820766091346741e-11,
+        "order": 2.9103830456733704e-11
+      },
+      "cutoff": "2026-10-09T20:59:00Z",
+      "guard_rejections": 168,
+      "first_guard_rejection": {
+        "At": "2024-03-15T06:00:00Z",
+        "Incumbent": "M",
+        "Challenger": "X",
+        "Cohort": "Y2024_C500",
+        "WalletBirth": "2023-01-04T07:20:00Z",
+        "CohortBirth": "2024-01-01T00:00:00Z",
+        "EpisodeStart": "2023-12-12T12:50:00Z",
+        "EpisodeStartBalance": 636.075867390957,
+        "PriorFlatAt": "2024-03-13T07:30:00Z",
+        "PriorFlatBalance": 838.4647746502156
+      },
+      "first_switch": {
+        "At": "2023-01-05T08:00:00Z",
+        "From": "I",
+        "To": "M",
+        "Wallet": 95.35900000000014,
+        "Evidence": [
+          {
+            "Mode": "I",
+            "N": 0,
+            "S": 0,
+            "RecentN": 0,
+            "RecentS": 0,
+            "DD": 0,
+            "StartN": 104.549549999952,
+            "StartS": 65.79890000000644,
+            "Known": "2023-01-04T00:00:00Z",
+            "Observations": 14
+          },
+          {
+            "Mode": "M",
+            "N": 0.27815688047795195,
+            "S": 0.20917279232737312,
+            "RecentN": 0.2017002638297855,
+            "RecentS": 0.15116358546118389,
+            "DD": 0.0660963259857289,
+            "StartN": 288.34911154610154,
+            "StartS": 226.92482662136067,
+            "Known": "2023-01-04T00:00:00Z",
+            "Observations": 14
+          }
+        ],
+        "FallbackPairwise": false,
+        "Cohort": "Y2021_C100"
+      },
+      "evaluations": 859,
+      "missing": 631,
+      "rejection_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 24,
+        "INCUMBENT_UNAVAILABLE": 586,
+        "FEWER_THAN_TWO_ELIGIBLE": 631,
+        "PAIR_NOT_COMPARABLE_X": 624,
+        "PAIR_NOT_COMPARABLE_M": 9,
+        "PAIR_NOT_COMPARABLE_I": 629,
+        "WALLET_MISMATCH_I": 1452,
+        "WALLET_MISMATCH_X": 693,
+        "WALLET_MISMATCH_M": 1692,
+        "FAST_ANCHOR_MISSING": 21
+      },
+      "f3_dd": 52.456615574182166,
+      "f3_margin": 43.08122565227792,
+      "passes_risk": false,
+      "change_vs_f3": 159631.87108355897,
+      "nonregression_balance": true,
+      "baskets_per_month": 9.695652173913043,
+      "geometric_monthly_growth": 0.17394660952517849,
+      "switch_log": [
+        {
+          "At": "2023-01-05T08:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Cohort": "Y2021_C100",
+          "Wallet": 95.35900000000014
+        },
+        {
+          "At": "2023-04-04T15:10:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 498.30606637689914
+        },
+        {
+          "At": "2023-04-28T07:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 456.85706637690214
+        },
+        {
+          "At": "2023-05-16T07:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 454.14306637690237
+        },
+        {
+          "At": "2023-11-03T07:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 496.7892163769388
+        },
+        {
+          "At": "2023-11-21T14:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 564.1015673909401
+        },
+        {
+          "At": "2023-12-12T12:50:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 636.075867390957
+        }
+      ],
+      "active_mode_at_cutoff": "M",
+      "maximum_sampled_dd": {
+        "At": "2025-08-21T19:00:00Z",
+        "Equity": 9451.736023096395,
+        "Balance": 9483.712023096397,
+        "Peak": 25779.198515316322,
+        "DD": 63.719096939575124
+      }
+    },
+    {
+      "identity": {
+        "year": 2023,
+        "end_year": 2026,
+        "cost": 2,
+        "variant": "original",
+        "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+        "base_book_sha256": "33be9c3269744468e12d6e73ae285f5b5a740246c97144c368e2ae14732e0787",
+        "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+        "input_locks": {
+          "xau.csv": "71f1b926e217c7b4c88bee6dfe942ea9019aff83696b03c2aea225e656b0df2c",
+          "eur.csv": "85562b87aac7eeca4b26e651db97abd6e1bc76f819527845019ac35b6941a6e2",
+          "btc.csv": "e03431adc12dd66374cb75ce6ced0589e6bd546d4d13a3d635336f80cf6e472c",
+          "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+          "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+          "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+          "f4c_macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "profiles/original_cp136a.json": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+          "profiles/F4C_2023_I.json": "5387b581f3932f03a731b449fe47f0e7c5a58a8323d55da71b56520c36bc6536",
+          "profiles/F4C_2023_X.json": "ece9287e0947c155ab05c82d82b15715506c4fd8a7a982bcbf62f924de1b16a5",
+          "profiles/F4C_2023_M.json": "b624fd99f0bb618146d659e19de90da8d5eff3e5513199833be1764e865b4822",
+          "profiles/F4C_2024_I.json": "265bf556c9d13a236f6dbfa53a756fe03f4dd85bbe4fbea660f3cbee6d2b094d",
+          "profiles/F4C_2024_X.json": "c5de135431097b7ac1481722cf34a9a369a058c808fe1167432ec6a685b3fe3e",
+          "profiles/F4C_2024_M.json": "db7dbedd2f63caae14efaa82e269f9d3cef38796fc72b63f24ce2d964a7ff3f8"
+        },
+        "runtime_dll_sha256": "8a024a742fc1e614168f90c56b218eebb26510d20607337702de71e2f780e666"
+      },
+      "balance": 240434.0829019434,
+      "dd": 58.7664779591309,
+      "margin": 46.093355747132314,
+      "baskets": 357,
+      "switches": 28,
+      "cohort_switches": 22,
+      "f3_balance": 259.0889991937653,
+      "published_ab_global": {
+        "balance": 240434.0829019434,
+        "dd": 58.7664779591309,
+        "margin": 46.093355747132314,
+        "baskets": 357,
+        "switches": 28,
+        "cohort_switches": 22
+      },
+      "receipt_sha256": "089a8f13dbab63d451ed7d74085d7a25eb5fad8b66622f25a307e721d47f4b1c",
+      "finance_trace_sha256": {
+        "Ledger": "5b0359fedb612507a7e2a011b926330af553ce180fea9f74d08b8c16cc4042d1",
+        "OrderLedger": "287843699023c8df9ad0d9a2de549cf25ef80bb35a1422017b5ad3684004ae10",
+        "CashLedger": "680e629be0fb6107f5cae23285cfa55865d38cc611d51dcf7b5a7ba4ae0b41ae",
+        "EquityCurve": "aed97c935399e05d5b37bebf7004cbf735af96396bbc36b01c502d11e11dbc52",
+        "Monthly": "6af50ad1a20845a0f0030f25e74bd64bd7b72b250cb1ea7d88bff49f5471097a",
+        "Annual": "de0be29fa3bb4bb73d88beb45898b68eb0f32e7489d8913ed8ab90fcadc9b818"
+      },
+      "ledger_residuals": {
+        "basket": 1.7462298274040222e-10,
+        "order": 1.7462298274040222e-10
+      },
+      "cutoff": "2026-10-09T20:59:00Z",
+      "guard_rejections": 0,
+      "first_guard_rejection": null,
+      "first_switch": {
+        "At": "2023-01-05T08:00:00Z",
+        "From": "I",
+        "To": "M",
+        "Wallet": 95.35900000000014,
+        "Evidence": [
+          {
+            "Mode": "I",
+            "N": 0,
+            "S": 0,
+            "RecentN": 0,
+            "RecentS": 0,
+            "DD": 0,
+            "StartN": 104.549549999952,
+            "StartS": 65.79890000000644,
+            "Known": "2023-01-04T00:00:00Z",
+            "Observations": 14
+          },
+          {
+            "Mode": "M",
+            "N": 0.27815688047795195,
+            "S": 0.20917279232737312,
+            "RecentN": 0.2017002638297855,
+            "RecentS": 0.15116358546118389,
+            "DD": 0.0660963259857289,
+            "StartN": 288.34911154610154,
+            "StartS": 226.92482662136067,
+            "Known": "2023-01-04T00:00:00Z",
+            "Observations": 14
+          }
+        ],
+        "FallbackPairwise": false,
+        "Cohort": "Y2021_C100"
+      },
+      "evaluations": 885,
+      "missing": 662,
+      "rejection_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 24,
+        "INCUMBENT_UNAVAILABLE": 478,
+        "FEWER_THAN_TWO_ELIGIBLE": 662,
+        "PAIR_NOT_COMPARABLE_X": 210,
+        "PAIR_NOT_COMPARABLE_M": 454,
+        "PAIR_NOT_COMPARABLE_I": 660,
+        "WALLET_MISMATCH_I": 1509,
+        "WALLET_MISMATCH_X": 1234,
+        "WALLET_MISMATCH_M": 1339,
+        "FAST_ANCHOR_MISSING": 21
+      },
+      "f3_dd": 52.456615574182166,
+      "f3_margin": 43.08122565227792,
+      "passes_risk": true,
+      "change_vs_f3": 240174.99390274961,
+      "nonregression_balance": true,
+      "baskets_per_month": 7.760869565217392,
+      "geometric_monthly_growth": 0.1844041317124665,
+      "switch_log": [
+        {
+          "At": "2023-01-05T08:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Cohort": "Y2021_C100",
+          "Wallet": 95.35900000000014
+        },
+        {
+          "At": "2023-04-04T15:10:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 498.30606637689914
+        },
+        {
+          "At": "2023-04-28T07:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 456.85706637690214
+        },
+        {
+          "At": "2023-05-16T07:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 454.14306637690237
+        },
+        {
+          "At": "2023-11-03T07:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 496.7892163769388
+        },
+        {
+          "At": "2023-11-21T14:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 564.1015673909401
+        },
+        {
+          "At": "2023-12-12T12:50:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 636.075867390957
+        },
+        {
+          "At": "2024-03-19T07:20:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 786.7957746502168
+        },
+        {
+          "At": "2024-05-10T12:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 2020.791924650222
+        },
+        {
+          "At": "2024-05-22T07:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 2088.434645604394
+        },
+        {
+          "At": "2024-07-08T16:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 3173.782245604424
+        },
+        {
+          "At": "2024-07-24T12:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 3973.8489617305904
+        },
+        {
+          "At": "2024-10-22T16:05:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 2989.684161730613
+        },
+        {
+          "At": "2024-11-19T09:10:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 6037.877700580378
+        },
+        {
+          "At": "2024-12-03T09:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 5567.071800580474
+        },
+        {
+          "At": "2024-12-17T07:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 5425.573836417324
+        },
+        {
+          "At": "2025-04-22T09:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 9021.555486417443
+        },
+        {
+          "At": "2025-06-03T08:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 13446.14391766271
+        },
+        {
+          "At": "2025-11-20T09:40:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 40580.694117661886
+        },
+        {
+          "At": "2025-12-18T08:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 37018.629517660986
+        },
+        {
+          "At": "2026-02-06T09:40:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 39139.439817659906
+        },
+        {
+          "At": "2026-03-25T09:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 40202.29916622507
+        },
+        {
+          "At": "2026-04-23T08:15:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 49812.26966622526
+        },
+        {
+          "At": "2026-05-04T04:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 66686.8566662246
+        },
+        {
+          "At": "2026-07-09T09:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 266374.6271662176
+        },
+        {
+          "At": "2026-07-28T08:15:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 233282.9232256324
+        },
+        {
+          "At": "2026-08-25T10:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": "Y2024_C500",
+          "Wallet": 242395.99322563116
+        },
+        {
+          "At": "2026-10-01T12:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 245162.16570194482
+        }
+      ],
+      "active_mode_at_cutoff": "X",
+      "maximum_sampled_dd": {
+        "At": "2025-08-21T19:00:00Z",
+        "Equity": 9605.208817662655,
+        "Balance": 9637.128817662657,
+        "Peak": 23055.025006693053,
+        "DD": 58.7664779591309
+      }
+    },
+    {
+      "identity": {
+        "year": 2024,
+        "end_year": 2026,
+        "cost": 1,
+        "variant": "enabled",
+        "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+        "base_book_sha256": "8601c195f20195bee0f31e8aa9ed8088eb1e971014046d89de118e89f25ef1c2",
+        "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+        "input_locks": {
+          "xau.csv": "71f1b926e217c7b4c88bee6dfe942ea9019aff83696b03c2aea225e656b0df2c",
+          "eur.csv": "85562b87aac7eeca4b26e651db97abd6e1bc76f819527845019ac35b6941a6e2",
+          "btc.csv": "e03431adc12dd66374cb75ce6ced0589e6bd546d4d13a3d635336f80cf6e472c",
+          "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+          "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+          "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+          "f4c_macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "profiles/original_cp136a.json": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+          "profiles/F4C_2023_I.json": "5387b581f3932f03a731b449fe47f0e7c5a58a8323d55da71b56520c36bc6536",
+          "profiles/F4C_2023_X.json": "ece9287e0947c155ab05c82d82b15715506c4fd8a7a982bcbf62f924de1b16a5",
+          "profiles/F4C_2023_M.json": "b624fd99f0bb618146d659e19de90da8d5eff3e5513199833be1764e865b4822",
+          "profiles/F4C_2024_I.json": "265bf556c9d13a236f6dbfa53a756fe03f4dd85bbe4fbea660f3cbee6d2b094d",
+          "profiles/F4C_2024_X.json": "c5de135431097b7ac1481722cf34a9a369a058c808fe1167432ec6a685b3fe3e",
+          "profiles/F4C_2024_M.json": "db7dbedd2f63caae14efaa82e269f9d3cef38796fc72b63f24ce2d964a7ff3f8"
+        },
+        "runtime_dll_sha256": "8346f1d2a888c01aee89db32cd2b06ff44a4b6b560ad26774bf8ee246aebf492"
+      },
+      "balance": 28941.137609247307,
+      "dd": 55.905616790964366,
+      "margin": 43.704689850745424,
+      "baskets": 256,
+      "switches": 14,
+      "cohort_switches": 1,
+      "f3_balance": 19543.862713041,
+      "published_ab_global": {
+        "balance": 28941.137609247307,
+        "dd": 55.905616790964366,
+        "margin": 43.704689850745424,
+        "baskets": 256,
+        "switches": 14,
+        "cohort_switches": 1
+      },
+      "receipt_sha256": "de24995a1b7966ded03e716f6fcb944a5cf96a317e16ad2bcd45462414ef2760",
+      "finance_trace_sha256": {
+        "Ledger": "284fa9ac7a744d701a635e415bacb063a034e7e6692f1bdfa03515e5bab2636e",
+        "OrderLedger": "1ef599b7ae34d07ad18cb553655d066b7610dde4a921158d42fd5331ee2d80fe",
+        "CashLedger": "c491fb45f8c888f747bf304eb0138ca9a9fa88b8bce978fcc191ad7ab6bc027f",
+        "EquityCurve": "2a616c58cd6356d4fc0a18e3c4ba561dff0d78a9343bb03c11ed027d3258d287",
+        "Monthly": "421e464de3076325a8ab58b4f1a233579009cee1d2999a7332aa104c9c982c57",
+        "Annual": "90780c63c7544fc66a73defddce11fd2270acb9819b93deb0947330c093487eb"
+      },
+      "ledger_residuals": {
+        "basket": 7.275957614183426e-12,
+        "order": 7.275957614183426e-12
+      },
+      "cutoff": "2026-10-09T20:59:00Z",
+      "guard_rejections": 0,
+      "first_guard_rejection": null,
+      "first_switch": {
+        "At": "2024-01-25T10:30:00Z",
+        "From": "I",
+        "To": "M",
+        "Wallet": 86.81604999999266,
+        "Evidence": [
+          {
+            "Mode": "I",
+            "N": -0.07162516247650072,
+            "S": -0.011760450623189762,
+            "RecentN": -0.03581258123825036,
+            "RecentS": -0.005880225311594881,
+            "DD": 0.13675310134716068,
+            "StartN": 89.9814999999959,
+            "StartS": 89.68150000000077,
+            "Known": "2024-01-24T00:00:00Z",
+            "Observations": 14
+          },
+          {
+            "Mode": "X",
+            "N": 0.012509114422772522,
+            "S": 0.005233177640680959,
+            "RecentN": 0.006254557211386261,
+            "RecentS": 0.0026165888203404796,
+            "DD": 0.0011676840018104429,
+            "StartN": 87.34239999999988,
+            "StartS": 87.02240000000006,
+            "Known": "2024-01-24T00:00:00Z",
+            "Observations": 14
+          },
+          {
+            "Mode": "M",
+            "N": 0.024463580458666177,
+            "S": 0.0375147628150326,
+            "RecentN": 0.012231790229333088,
+            "RecentS": 0.0187573814075163,
+            "DD": 0.010769369871376777,
+            "StartN": 75.44545407059015,
+            "StartS": 73.93947217726918,
+            "Known": "2024-01-24T00:00:00Z",
+            "Observations": 14
+          }
+        ],
+        "FallbackPairwise": false,
+        "Cohort": null
+      },
+      "evaluations": 677,
+      "missing": 312,
+      "rejection_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 27,
+        "INCUMBENT_UNAVAILABLE": 24,
+        "FEWER_THAN_TWO_ELIGIBLE": 312,
+        "PAIR_NOT_COMPARABLE_X": 16,
+        "PAIR_NOT_COMPARABLE_M": 307,
+        "FAST_ANCHOR_MISSING": 6,
+        "WALLET_MISMATCH_I": 877,
+        "WALLET_MISMATCH_M": 607,
+        "PAIR_NOT_COMPARABLE_I": 301,
+        "WALLET_MISMATCH_X": 26
+      },
+      "f3_dd": 55.905616790964366,
+      "f3_margin": 44.569890614878645,
+      "passes_risk": true,
+      "change_vs_f3": 9397.274896206309,
+      "nonregression_balance": true,
+      "baskets_per_month": 7.529411764705882,
+      "geometric_monthly_growth": 0.18140149907125935,
+      "switch_log": [
+        {
+          "At": "2024-01-25T10:30:00Z",
+          "From": "I",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 86.81604999999266
+        },
+        {
+          "At": "2024-02-08T00:00:00Z",
+          "From": "M",
+          "To": "I",
+          "Cohort": null,
+          "Wallet": 86.81604999999266
+        },
+        {
+          "At": "2024-02-16T14:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 86.81604999999266
+        },
+        {
+          "At": "2024-03-20T09:20:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 126.66700764529371
+        },
+        {
+          "At": "2024-05-14T07:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 255.11855764528383
+        },
+        {
+          "At": "2024-05-23T07:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 272.61292156999
+        },
+        {
+          "At": "2024-07-08T16:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 370.0833215699706
+        },
+        {
+          "At": "2024-07-24T12:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 409.7110192234057
+        },
+        {
+          "At": "2024-10-29T08:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 332.89316922334905
+        },
+        {
+          "At": "2024-11-14T10:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 423.7547968561396
+        },
+        {
+          "At": "2025-05-14T07:50:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 900.3075968559993
+        },
+        {
+          "At": "2025-06-03T08:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 796.1884546031002
+        },
+        {
+          "At": "2025-10-06T08:20:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 641.6240046030458
+        },
+        {
+          "At": "2025-10-21T09:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 3237.865848722219
+        }
+      ],
+      "active_mode_at_cutoff": "X",
+      "maximum_sampled_dd": {
+        "At": "2025-08-21T19:00:00Z",
+        "Equity": 542.0552046030617,
+        "Balance": 543.5632046030624,
+        "Peak": 1218.375596856005,
+        "DD": 55.905616790964366
+      }
+    },
+    {
+      "identity": {
+        "year": 2024,
+        "end_year": 2026,
+        "cost": 2,
+        "variant": "bracket",
+        "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+        "base_book_sha256": "8601c195f20195bee0f31e8aa9ed8088eb1e971014046d89de118e89f25ef1c2",
+        "plan_sha256": "68f32855c0b62e6ed3301b27ba4b9a7c8cc39986f089533dcd86df26df87feab",
+        "input_locks": {
+          "xau.csv": "71f1b926e217c7b4c88bee6dfe942ea9019aff83696b03c2aea225e656b0df2c",
+          "eur.csv": "85562b87aac7eeca4b26e651db97abd6e1bc76f819527845019ac35b6941a6e2",
+          "btc.csv": "e03431adc12dd66374cb75ce6ced0589e6bd546d4d13a3d635336f80cf6e472c",
+          "market/market_daily.csv": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+          "seed/base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+          "seed/base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+          "f4c_macro_off.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "profiles/original_cp136a.json": "00cf0a1c12a2c0becab7420066f72f15c451cf17e892e486c9bcdac500b60276",
+          "profiles/F4C_2023_I.json": "5387b581f3932f03a731b449fe47f0e7c5a58a8323d55da71b56520c36bc6536",
+          "profiles/F4C_2023_X.json": "ece9287e0947c155ab05c82d82b15715506c4fd8a7a982bcbf62f924de1b16a5",
+          "profiles/F4C_2023_M.json": "b624fd99f0bb618146d659e19de90da8d5eff3e5513199833be1764e865b4822",
+          "profiles/F4C_2024_I.json": "265bf556c9d13a236f6dbfa53a756fe03f4dd85bbe4fbea660f3cbee6d2b094d",
+          "profiles/F4C_2024_X.json": "c5de135431097b7ac1481722cf34a9a369a058c808fe1167432ec6a685b3fe3e",
+          "profiles/F4C_2024_M.json": "db7dbedd2f63caae14efaa82e269f9d3cef38796fc72b63f24ce2d964a7ff3f8"
+        },
+        "runtime_dll_sha256": "b67d55876073626803c3fc908aeb9824a95a2a15c83c9c377d9f12bb9ecaa339"
+      },
+      "balance": 24129.624840892717,
+      "dd": 55.37950531005169,
+      "margin": 44.21418332378182,
+      "baskets": 259,
+      "switches": 14,
+      "cohort_switches": 1,
+      "f3_balance": 15101.123438760125,
+      "published_ab_global": {
+        "balance": 24129.624840892717,
+        "dd": 55.37950531005169,
+        "margin": 44.21418332378182,
+        "baskets": 259,
+        "switches": 14,
+        "cohort_switches": 1
+      },
+      "receipt_sha256": "7fcfc544c78e845c2e9aaddf355ef275b9867d07c2537086a08fc689054899b5",
+      "finance_trace_sha256": {
+        "Ledger": "fc5fb5b8662b1d27cd0ad6c8e281f4ab3f873eeba769f949ffdc90162fa568a4",
+        "OrderLedger": "e37b0930c3fa3f8827857cbd7dcdee18eca82a90d08a9685ec32c93a54d469d8",
+        "CashLedger": "c3fba423d2586d670e6cd014b6001945ca3454a862b64fcf40bbca3c2b02fc10",
+        "EquityCurve": "44a2196d1be404ba3ee3acf2ce964466c29ccc0f15c2c6e3db21ca0dcc58d66c",
+        "Monthly": "10d0aae8a32c0d75960908192b63b30f7593ca2a3b670753216962a9c6bed689",
+        "Annual": "dc2e8fda8534c4856c08f5939cddebaf2b6aedf774dde5e99f6f176fb0b0d77e"
+      },
+      "ledger_residuals": {
+        "basket": 4.3655745685100555e-11,
+        "order": 4.001776687800884e-11
+      },
+      "cutoff": "2026-10-09T20:59:00Z",
+      "guard_rejections": 0,
+      "first_guard_rejection": null,
+      "first_switch": {
+        "At": "2024-01-25T10:30:00Z",
+        "From": "I",
+        "To": "M",
+        "Wallet": 89.15570000000356,
+        "Evidence": [
+          {
+            "Mode": "I",
+            "N": -0.07162516247650072,
+            "S": -0.011760450623189762,
+            "RecentN": -0.03581258123825036,
+            "RecentS": -0.005880225311594881,
+            "DD": 0.13675310134716068,
+            "StartN": 89.9814999999959,
+            "StartS": 89.68150000000077,
+            "Known": "2024-01-24T00:00:00Z",
+            "Observations": 14
+          },
+          {
+            "Mode": "X",
+            "N": 0.012509114422772522,
+            "S": 0.005233177640680959,
+            "RecentN": 0.006254557211386261,
+            "RecentS": 0.0026165888203404796,
+            "DD": 0.0011676840018104429,
+            "StartN": 87.34239999999988,
+            "StartS": 87.02240000000006,
+            "Known": "2024-01-24T00:00:00Z",
+            "Observations": 14
+          },
+          {
+            "Mode": "M",
+            "N": 0.024463580458666177,
+            "S": 0.0375147628150326,
+            "RecentN": 0.012231790229333088,
+            "RecentS": 0.0187573814075163,
+            "DD": 0.010769369871376777,
+            "StartN": 75.44545407059015,
+            "StartS": 73.93947217726918,
+            "Known": "2024-01-24T00:00:00Z",
+            "Observations": 14
+          }
+        ],
+        "FallbackPairwise": false,
+        "Cohort": null
+      },
+      "evaluations": 676,
+      "missing": 295,
+      "rejection_reasons": {
+        "INSUFFICIENT_COMMON_MARKS": 27,
+        "INCUMBENT_UNAVAILABLE": 44,
+        "FEWER_THAN_TWO_ELIGIBLE": 295,
+        "PAIR_NOT_COMPARABLE_X": 37,
+        "PAIR_NOT_COMPARABLE_M": 269,
+        "FAST_ANCHOR_MISSING": 6,
+        "WALLET_MISMATCH_I": 858,
+        "WALLET_MISMATCH_M": 594,
+        "PAIR_NOT_COMPARABLE_I": 284,
+        "WALLET_MISMATCH_X": 23
+      },
+      "f3_dd": 55.37950531005169,
+      "f3_margin": 44.14364536310518,
+      "passes_risk": true,
+      "change_vs_f3": 9028.501402132591,
+      "nonregression_balance": true,
+      "baskets_per_month": 7.617647058823529,
+      "geometric_monthly_growth": 0.17510051541736105,
+      "switch_log": [
+        {
+          "At": "2024-01-25T10:30:00Z",
+          "From": "I",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 89.15570000000356
+        },
+        {
+          "At": "2024-02-08T00:00:00Z",
+          "From": "M",
+          "To": "I",
+          "Cohort": null,
+          "Wallet": 89.15570000000356
+        },
+        {
+          "At": "2024-02-16T14:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 89.15570000000356
+        },
+        {
+          "At": "2024-03-20T09:20:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 125.99633615451545
+        },
+        {
+          "At": "2024-05-14T07:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 251.56788615451535
+        },
+        {
+          "At": "2024-05-23T07:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 264.6261971516853
+        },
+        {
+          "At": "2024-07-08T16:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 337.9691971516855
+        },
+        {
+          "At": "2024-07-24T12:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 374.9097757527525
+        },
+        {
+          "At": "2024-10-29T08:45:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 288.92267575275395
+        },
+        {
+          "At": "2024-11-14T10:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 336.60506269026
+        },
+        {
+          "At": "2025-04-01T04:00:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 606.2211626902716
+        },
+        {
+          "At": "2025-06-03T08:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": null,
+          "Wallet": 922.9690301635776
+        },
+        {
+          "At": "2025-10-06T08:20:00Z",
+          "From": "X",
+          "To": "M",
+          "Cohort": null,
+          "Wallet": 735.83768016358
+        },
+        {
+          "At": "2025-10-21T09:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Cohort": "Y2024_C500",
+          "Wallet": 3138.0355408943487
+        }
+      ],
+      "active_mode_at_cutoff": "X",
+      "maximum_sampled_dd": {
+        "At": "2025-08-21T19:00:00Z",
+        "Equity": 647.541480163577,
+        "Balance": 649.1494801635772,
+        "Peak": 1440.417648055264,
+        "DD": 55.37950531005169
+      }
+    }
+  ],
+  "promoted": false,
+  "live_deployment": false,
+  "monte_carlo": "DEFERRED_DURING_RESEARCH",
+  "status": "Episode guard alone increased 2023 drawdown beyond 60%. Capital scale support fixed 2023 at both costs and protected 2020 and 2018 stress, but regressed 2021 stress. Neither variant can be promoted."
+}
