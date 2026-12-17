@@ -1,0 +1,57 @@
+{
+  "classification": "ACTUAL_FULL_RAW_PRICE_TO_ALL_15_NATIVE_SOURCE15_FAMILIES_AND_CP117_SEED_PARITY",
+  "build_commit": "1040364a7a8836f91b0dd71eaa625c207b721bd0",
+  "run": 50178065760,
+  "status": "success",
+  "runtime_artifact": 17172159983,
+  "evidence_artifact": 17172293911,
+  "dll_sha256": "e4df93e7be2d5b145089b166dd51e42257701035946916c10569c215894c4835",
+  "runtime_manifest_verified": 187,
+  "cutoff_exclusive": "2026-10-09T21:00:00Z",
+  "raw_generation_exit": 0,
+  "full": [
+    {
+      "symbol": "EURUSD",
+      "bars": 5499926,
+      "raw": 5151,
+      "admitted": 4424,
+      "vetoed": 727,
+      "settled": 5151,
+      "pending": 0,
+      "input_sha256": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+      "raw_sha256": "a636c5d63b609d33851de5be30dc6d9a7a6f3206d4f394aa28756c8e9f786f85",
+      "seed_sha256": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+      "raw_hash_exact": true,
+      "admission_byte_exact": true
+    },
+    {
+      "symbol": "XAUUSD",
+      "bars": 5238193,
+      "raw": 4113,
+      "admitted": 3194,
+      "vetoed": 919,
+      "settled": 4113,
+      "pending": 0,
+      "input_sha256": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+      "raw_sha256": "432a7a88c78581300b9cce55b5fbad3c7973efcedf901e577004339d009f0b70",
+      "seed_sha256": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+      "raw_hash_exact": true,
+      "admission_byte_exact": true
+    }
+  ],
+  "totals": {
+    "bars": 10738119,
+    "raw": 9264,
+    "admitted": 7618,
+    "vetoed": 1646,
+    "hash_matches": 4
+  },
+  "prefix": "A6C_PREFIX_PARITY.json (all 15 families, 1083/1083 raw signals, 2/2 output hashes exact)",
+  "method": "Actual native full two-symbol chronological generation from independently recovered hash-verified price files; standalone generation CLI read no raw/reference tape. Compare outputs to previously locked A5 SHA256. Then C# CP12A/CP103 trial/admission CLI used newly produced native raw tape; frozen seed reference compared only after output. Two-pass historical composition, not a live or single unified donor lifecycle.",
+  "recovery": "Original Library settlement ZIP, timestamp London->UTC hourly conversion and original numeric OHLC bytes; XAU metadata as-of index using pandas 2.2.3. Exact two input hashes independently verified. Input files remain private.",
+  "limits": [
+    "No new portfolio financial replay, no actual 18-arm financial interleaving.",
+    "Historical input assumes complete chronological M1. No late/reconnect or cTrader fill parity.",
+    "Generator and admission tested in two passes, no broker or LIVE authority."
+  ]
+}
