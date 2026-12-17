@@ -1,3 +1,5 @@
+> **Superseded by A6C:** [Current START HERE](https://github.com/rizanrizan93/Forex-scanner/blob/research/f3m-a6c-legacy-streaming-20261218/RIZAN_F3M_START_HERE.md), commit e30fddb696e6c324ed637498450a009d74f9d28d. All 15 native raw families and 7,618 CP117 seed decisions exact on full history; two-pass qualification. Unified donor execution remains open.
+
 # CURRENT CHECKPOINT — A6B (2026-12-18)
 Authoritative branch: research/f3m-a6-historical-seed-parity-20261218. Preserve all frozen F3/Medium references.
 - A6 actual historical [seed parity report](research/f3m_a6/A6_HISTORICAL_SEED_PARITY.json), commit 39b209b12105e1c741d762b62a371ff055492102. Native CLI --f3m-a6-seed-parity; build 529f458adbb471bd0ab0a250aae710b0e7b99928, run 50138905741 SUCCESS, runtime artifact 17152944723, DLL e5626a4df7b3f37abfc4f642753807b8fc715ea677ca8681fd915af0dd739496, 187 checksums pass. Exact prices and regenerated raw SOURCE15: 10,738,119 M1 bars, 9,264 paired trials, 7,618 admitted, 1,646 vetoed, two full frozen seed byte hashes equal; two physical 2016 prefix tests equal (1,032/944 raw, 967/886 admitted). Not raw signal generation.
