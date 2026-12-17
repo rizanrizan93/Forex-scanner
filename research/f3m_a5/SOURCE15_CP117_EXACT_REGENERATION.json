@@ -1,0 +1,66 @@
+{
+  "classification": "ACTUAL_HISTORICAL_RAW_PRICE_TO_FROZEN_SEED_REGENERATION",
+  "cutoff_exclusive": "2026-10-09T21:00:00Z",
+  "prefix_exclusive": "2016-01-01T00:00:00Z",
+  "inputs_verified": {
+    "eur": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+    "xau": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e"
+  },
+  "source_archive": {
+    "artifact": 17151872951,
+    "run": 50129940010,
+    "verified_members": 15
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "numba": "0.65.1"
+  },
+  "rows": [
+    {
+      "symbol": "eur",
+      "source15_rows": 5151,
+      "raw_sha256": "a636c5d63b609d33851de5be30dc6d9a7a6f3206d4f394aa28756c8e9f786f85",
+      "seed_rows": 4424,
+      "vetoed": 727,
+      "mature": 5150,
+      "sha256": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+      "raw_prefix_rows": 1032,
+      "seed_prefix_rows": 967,
+      "expected_sha256": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+      "seed_hash_exact": true,
+      "raw_prefix_exact": true,
+      "seed_prefix_exact": true
+    },
+    {
+      "symbol": "xau",
+      "source15_rows": 4113,
+      "raw_sha256": "432a7a88c78581300b9cce55b5fbad3c7973efcedf901e577004339d009f0b70",
+      "seed_rows": 3194,
+      "vetoed": 919,
+      "mature": 4112,
+      "sha256": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+      "raw_prefix_rows": 944,
+      "seed_prefix_rows": 886,
+      "expected_sha256": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28",
+      "seed_hash_exact": true,
+      "raw_prefix_exact": true,
+      "seed_prefix_exact": true
+    }
+  ],
+  "total_raw_candidates": 9264,
+  "total_seed": 7618,
+  "total_vetoed": 1646,
+  "physical_prefix_checks": 4,
+  "physical_prefix_passed": 4,
+  "byte_exact_seed_hashes": 2,
+  "exit_code": 0,
+  "method": "Actual recovered raw EUR/XAU continuous data; original pinned CP48 fixed-policy SOURCE15 generator then CP103 risk/veto with frozen CP117 geometry. Replaced git_file retrieval with exact source archive files; no algorithm modification. Archived base40057 tapes used only as verification reference, not as generator input. Driver equivalent to rebuild_cp136a_seed.py; local path adaptations for read-only EUR recovery.",
+  "limits": [
+    "Python batch generator using causal prefix logic; not yet streaming C# raw SOURCE15 implementation.",
+    "CP117 geometry and source family selection are historical fixed priors, not blind out-of-sample evidence.",
+    "Physical prefix parity at 2016 only; further future perturbation and live feed timestamp handling required.",
+    "No new unified financial replay or DEMO qualification."
+  ]
+}
