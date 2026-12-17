@@ -36,10 +36,10 @@ def contract(year, inputs, evidence):
 
 def run_trial(args, arm, global_results):
     variant, raw_year, raw_cost = arm.split(":")
-    require(variant in {"enabled", "bracket", "medium", "disabled", "original", "f3"}, "unknown toggle arm")
+    require(variant in {"enabled", "bracket", "medium", "risk", "disabled", "original", "f3"}, "unknown toggle arm")
     year, cost = int(raw_year), int(raw_cost)
     comparison = global_results.get((year, cost))
-    require(comparison is not None or variant in {"bracket", "medium", "f3"}, "control requires published AB_GLOBAL metrics")
+    require(comparison is not None or variant in {"bracket", "medium", "risk", "f3"}, "control requires published AB_GLOBAL metrics")
     plan_path, base_book = contract(year, args.inputs, args.evidence)
     root = plan_path.parent
     plan = json.loads(plan_path.read_text())
@@ -58,7 +58,7 @@ def run_trial(args, arm, global_results):
     config_id = cohort["profile_ids"]["I"]
     f3_control = variant == "f3"
     runtime = args.original if variant in {"f3", "original"} else args.runtime
-    enabled = variant in {"enabled", "bracket", "medium"}
+    enabled = variant in {"enabled", "bracket", "medium", "risk"}
     run_dir = args.output / str(year) / str(cost) / variant
     run_dir.mkdir(parents=True, exist_ok=True)
     receipt = run_dir / f"{config_id}_B_cost{cost}.json.gz"
@@ -92,10 +92,12 @@ def run_trial(args, arm, global_results):
             env.pop(key)
     if enabled:
         env["RESEARCH_CP220_F3_EPISODE_GUARD"] = "1"
-    if variant in {"bracket", "medium"}:
+    if variant in {"bracket", "medium", "risk"}:
         env["RESEARCH_CP220_F3_EPISODE_SCALE_SUPPORT"] = "1"
-    if variant == "medium":
+    if variant in {"medium", "risk"}:
         env["RESEARCH_CP220_F3_EPISODE_MEDIUM_ANCHOR"] = "1"
+    if variant == "risk":
+        env["RESEARCH_CP220_F3_DD_HEADROOM"] = "1"
     command = [str(runtime / "NovemberReplay"), str(root / inputs["xau"]), str(root / inputs["eur"]),
                str(run_dir / "out.json"), "annual", str(year), str(cohort["end_year"])]
     print(f"START {arm}", flush=True)
@@ -116,9 +118,11 @@ def run_trial(args, arm, global_results):
             and selector["CohortEnabled"] == (not f3_control) and selector["MatchAll"]
             and selector["CohortHash"] == (None if f3_control else GLOBAL_BOOK)
             and selector["Hash"] == book_digest and selector.get("EpisodeGuardEnabled", False) == enabled
-            and selector.get("EpisodeScaleSupportEnabled", False) == (variant in {"bracket", "medium"})
+            and selector.get("EpisodeScaleSupportEnabled", False) == (variant in {"bracket", "medium", "risk"})
             and selector.get("EpisodeMediumAnchorEnabled", False) == (variant == "medium"),
             "selector toggle identity")
+    risk_audit = result["ResearchAdmissionAudit"]
+    require(risk_audit.get("HeadroomEnabled", False) == (variant == "risk"), "headroom feature identity")
     balance = summary["EndingBalance"]
     residuals = {
         "basket": abs(100 + sum(t["Pnl"] for t in result["Ledger"]) - balance),
@@ -146,6 +150,7 @@ def run_trial(args, arm, global_results):
            "receipt_sha256": sha(receipt), "finance_trace_sha256":
                {key: subset_digest(result[key]) for key in PARITY_FIELDS},
            "ledger_residuals": residuals, "cutoff": summary["ActualCutoff"],
+           "risk_headroom_checks": risk_audit.get("HeadroomChecks", 0),
            "guard_rejections": len(blocks), "first_guard_rejection": blocks[0] if blocks else None,
            "first_switch": flips[0] if flips else None,
            "evaluations": selector["Evaluations"], "missing": selector["Missing"],
