@@ -1,0 +1,87 @@
+{
+  "classification": "A4_CAUSAL_INPUT_COMPONENTS_AND_EXACT_DATA_RECOVERY_ONE_FRESH_CONTROL",
+  "date": "2026-12-18",
+  "build": {
+    "commit": "e3f68e0a210a1d8ebca2497473d5e26c8d85b6e9",
+    "run": 50122411822,
+    "runtime_artifact": 17148931013,
+    "evidence_artifact": 17148470855,
+    "dll_sha256": "f4e5b67928d3029807fce5494c3ea862460bb9da076c98ae87521b490075dc4a",
+    "synthetic_fixtures_passed": 14
+  },
+  "recovery": {
+    "source_archives_verified": 3,
+    "continuous": {
+      "eur": {
+        "rows": 5499926,
+        "sha256": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865"
+      },
+      "xau": {
+        "rows": 5238193,
+        "sha256": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e"
+      },
+      "btc": {
+        "rows": 4087980,
+        "sha256": "1a789e0f8f461addc40bb03adf57eb387d55492816548f28db0160786941caeb"
+      },
+      "market_daily": {
+        "rows": 4640,
+        "sha256": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e"
+      }
+    },
+    "rolling2026": {
+      "warmup_slice": "2023-01-01 UTC onward, keep original CSV header and bytes; exact three hashes",
+      "all_locked_files_exact": 10,
+      "plan_sha256": "1dd842463ef77befff7b86729beffd9d2d4e72b1a71e867fd7e43e769845c4c8"
+    },
+    "source_archives": "Library: RIZAN_REPLAY_SETTLEMENT_2016_2026_20261017.zip and RIZAN_BTC_RAW_20261113_PART_1.zip / PART_2.zip; do not redistribute raw data publicly"
+  },
+  "fresh_control": {
+    "mode": "X",
+    "start": 2026,
+    "cost": 1,
+    "initial": 100,
+    "ending": 248.3802999999958,
+    "dd_pct": 51.336224394633355,
+    "margin_pct": 33.156783542170345,
+    "baskets": 19,
+    "orders": 21,
+    "cutoff": "2026-10-09T20:59:00Z",
+    "exit": 0,
+    "open": 0,
+    "error_count": 0,
+    "forced_closes": 0,
+    "receipt_sha256": "7cf70d8d7b04f80762e09bfc3d3e67311b9a0ad7e67bcd0ca9d5e9ef981be007",
+    "reference_receipt_sha256": "ddae42f29270142d61aa2209147acec53373623abca3cc03c1e77ea41e9521b4",
+    "summary_equal": true,
+    "ledger_equal": [
+      "Ledger",
+      "OrderLedger",
+      "CashLedger",
+      "EquityCurve",
+      "Open",
+      "Errors",
+      "CashFlows"
+    ],
+    "elapsed_seconds": 30.88,
+    "qualification": "single file-backed donor path control only; no in-memory selector or live feed exercised"
+  },
+  "source_chain": {
+    "ref": "c93b5be71086224d5520ec8d8f2d705150e5cf8a",
+    "geometry_ref": "64f4b0a992ec99d2c441b7e804a39bff5e2e3e34",
+    "raw_generator": "research/rizan_v8_unified_20261205/regenerate_source15.py",
+    "fixed_policy": "research/rizan_v8_unified_20261205/CP48_SOURCE15_FIXED_POLICY.json",
+    "bootstrap": "research/rizan_v8_unified_20261205/cp117_frozen/cp103_bootstrap.py",
+    "shadow": "research/rizan_v7_20261204/cp12/cp12a_seed.py",
+    "profile": "research/rizan_v8_unified_20261205/caae/cp136a_frozen/profile.json",
+    "risk_and_daily_port": "research/f3m_a4/F3mCausalInputs.cs",
+    "notes": "Exact source chain located; frozen geometry prior, raw SOURCE15 streaming generator and independent paired trial execution still unported/unqualified."
+  },
+  "remaining": [
+    "Re-run remaining five isolated 2026 donor/cost controls; compare all ledgers.",
+    "Refactor native donor execution loop for interleaving; qualify one chronological feed, separate state per arm.",
+    "Reconstruct SOURCE15 raw signals from exact corrected data using fixed CP48 policy and frozen CP117 geometry. Compare two seed hashes and physical prefix; avoid archived admission masks.",
+    "Wire native CAAE input and CP103 pair settlements into actual donor lifecycle; compare generated entry/exit events and financial outputs.",
+    "Rebuild continuous primary book with all exact inputs, require original book hash or explain divergence; run 30 rolling and two continuous controls; broker shadow-only and restart qualification remain."
+  ]
+}
