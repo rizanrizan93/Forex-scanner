@@ -1,0 +1,45 @@
+{
+  "classification": "FROZEN_RESEARCH_CHECKPOINT_NOT_LIVE_RELEASE",
+  "date": "2026-12-17",
+  "F3": {
+    "branch": "freeze/rizan-cp220f3-final-20261215",
+    "commit": "8dd14e536db599d34422854508d26553f61523db",
+    "artifact": 16847329671,
+    "run": 49473767714,
+    "dll_sha256": "ad732a4fec6b20406f92df41deb5686bca73281456bf67b33a5c453b90639a3e"
+  },
+  "Medium": {
+    "branch": "freeze/rizan-f3-medium-rolling-20261217",
+    "terminal_commit": "70115ce08ac38525c965eb2ef53a360998bd66a4",
+    "source_build_commit": "a03060d7edae529abb9c517280d3a5c2a54a9314",
+    "artifact": 17084291370,
+    "run": 49983953228,
+    "dll_sha256": "cbb2b6a680cc91e215d7aacfce2e2f95ea85044183062fb3e6630167fdea092f",
+    "cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+    "flags": {
+      "RESEARCH_CP220F4_PAIRWISE": "1",
+      "RESEARCH_CP220F4_COHORT": "1",
+      "RESEARCH_CP220_F3_EPISODE_GUARD": "1",
+      "RESEARCH_CP220_F3_EPISODE_SCALE_SUPPORT": "1",
+      "RESEARCH_CP220_F3_EPISODE_MEDIUM_ANCHOR": "1",
+      "RESEARCH_CP220_F3_DD_HEADROOM": "0"
+    },
+    "rolling": {
+      "completed": 30,
+      "improved": 6,
+      "equal": 23,
+      "regressed": 1,
+      "risk_pass": 25
+    },
+    "continuous": "0/2 terminal; reconstructed primary book checksum differs",
+    "status": "research_only_no_promotion"
+  },
+  "download": {
+    "filename": "RIZAN_F3_MEDIUM_FROZEN_20261217.zip",
+    "bytes": 190268115,
+    "sha256": "cb42455f96ab5a5dc7ba7e6e8b13457f1a0c719c4800d9d64cc5e1ebdb61fcaf",
+    "storage": "ChatGPT attachment only; GitHub source, manifest, terminal summaries and existing Actions runtime artifacts; no new GitHub binary asset upload",
+    "contents": "two native Linux x64 replay runtime archives, three evidence bundles, rolling matrix and cohort configuration; no complete raw prices, no .algo; some Work receipts summary only"
+  },
+  "policy": "Preserve frozen F3 unchanged. Medium fixed parameter research checkpoint; do not deploy LIVE or promote before continuous comparison, regression and risk qualification. Further changes only on research branch."
+}
