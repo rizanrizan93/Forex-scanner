@@ -36,6 +36,10 @@ edit('public object Audit()=>new{Enabled,Mode,','public object Audit()=>new{Enab
 p.write_text(s)
 p=root/'native_replay/Replay.cs';s=p.read_text();a='if(args.Length==1&&args[0]=="--f3m-a2-selftest")'
 assert s.count(a)==1
-p.write_text(s.replace(a,'if(args.Length==1&&args[0]=="--f3m-a3-selftest"){F3mA3Tests.Run();return;}\n'+a))
+s=s.replace(a,'if(args.Length==1&&args[0]=="--f3m-a3-selftest"){F3mA3Tests.Run();return;}\n'+a)
+a='if(args.Length==1&&args[0]=="--f3m-a3-selftest")'
+assert s.count(a)==1
+p.write_text(s.replace(a,'if(args.Length>0&&args[0]=="--f3m-a3-receipt"){F3mReceiptParity.Run(args);return;}\n'+a))
+shutil.copyfile(src/'F3mReceiptParity.cs',root/'native_replay/F3mReceiptParity.cs')
 shutil.copyfile(src/'F3mA3Tests.cs',root/'native_replay/F3mA3Tests.cs')
 print('F3M A3 opt-in in-memory selector path applied; existing file-backed constructor unchanged')
