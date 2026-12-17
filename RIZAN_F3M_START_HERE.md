@@ -1,3 +1,5 @@
+> **Superseded by A6B:** [Current F3M START HERE](https://github.com/rizanrizan93/Forex-scanner/blob/research/f3m-a6-historical-seed-parity-20261218/RIZAN_F3M_START_HERE.md), commit b5af021bbd4c9f1558cdc1d990571af096407317. All 9,264 actual raw candidates passed C# settlement/admission parity; native raw family1 generated 455/455 exact and 414 admitted exact. Other 14 raw families and unified financial integration remain open.
+
 # CURRENT CHECKPOINT — A5 (2026-12-18)
 Authoritative branch: research/f3m-a5-seed-shadow-20261218. Read reports in research/f3m_a5 before continuing. All changes research-only, frozen F3/Medium untouched.
 1. [A4_SIX_CONTROL_PARITY.json](research/f3m_a5/A4_SIX_CONTROL_PARITY.json), commit a7fcddf5046ea62036a104174ebc0a95f8e988c8: six isolated native 2026 donor/cost controls matched exact frozen balance, Summary and 7 ledgers (48/48), using A4 runtime. I normal/stress 82.502/74.9155, X 248.3803/251.9563, M 76.37071269321187/65.29486774843988. Not unified engine replay.
