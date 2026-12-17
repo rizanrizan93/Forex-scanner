@@ -1,0 +1,349 @@
+{
+  "classification": "PARTIAL_NATIVE_MEDIUM_MATRIX_NO_PROMOTION",
+  "previous_checkpoint": "626ea33c09c1d445d97927705003cdeeeb99967b",
+  "frozen_f3": "8dd14e536db599d34422854508d26553f61523db",
+  "global_cohort_sha256": "60dafa013425b04f7a5edbb8c55e3b04a2b6c36b9404b252f0641d175c051619",
+  "runtime": {
+    "build_commit": "a03060d7edae529abb9c517280d3a5c2a54a9314",
+    "run": 49983953228,
+    "artifact": 17084291370,
+    "rebuilt_dll": "cbb2b6a680cc91e215d7aacfce2e2f95ea85044183062fb3e6630167fdea092f",
+    "work_dll": "fa72206b784aebbce7d3b81fafa535692e7f9e75932f9537424e7bdbf01b61f1",
+    "tests": 40,
+    "stress2023_exact_receipt_parity": true
+  },
+  "expected": 32,
+  "terminal": 24,
+  "nonregression": 24,
+  "risk_pass": 21,
+  "rows": [
+    {
+      "start": 2012,
+      "end": 2016,
+      "cost": 1,
+      "balance": 479055.3974999354,
+      "F3": 479055.3974999354,
+      "dd": 36.442062968674,
+      "margin": 37.21041774012722,
+      "baskets": 1213,
+      "receipt_sha256": "ca407377f33d6211c86041aa5a06f63866f442dca78d0878d52cd1db495cf4b6",
+      "control_sha256": "b2bef87ee38b87476aa2d4e33f40a12f4d3d741138200394e1fe80698e320681",
+      "financial_parity": "7/7 with exact F3 binary on reconstructed book; archived metrics match"
+    },
+    {
+      "start": 2012,
+      "end": 2016,
+      "cost": 2,
+      "balance": 264065.8735001413,
+      "F3": 264065.8735001413,
+      "dd": 38.41626578028637,
+      "margin": 33.85744393597467,
+      "baskets": 1215,
+      "receipt_sha256": "68e3ac626a0cd198cd398b30b43c01a10231eaf57f916d5880b46db8b485c0e6",
+      "control_sha256": "caa9dfac9cc789c8122b24c1c5a5a3825048a431b39540acaffb1bba8d7fec1c",
+      "financial_parity": "7/7 with exact F3 binary on reconstructed book; archived metrics match"
+    },
+    {
+      "start": 2013,
+      "end": 2017,
+      "cost": 1,
+      "balance": 35743.71849997623,
+      "F3": 35743.71849997623,
+      "dd": 42.95194823471481,
+      "margin": 37.05434009052657,
+      "baskets": 1162,
+      "receipt_sha256": "90bd40cafb3f4c9a65d463cf11e6bb660baacc1f650a12a05e6fb08d00b55325",
+      "provenance": "New native receipt",
+      "financial_ledger_parity": null
+    },
+    {
+      "start": 2013,
+      "end": 2017,
+      "cost": 2,
+      "balance": 213.7280000001368,
+      "F3": 213.7280000001368,
+      "dd": 45.41291061261243,
+      "margin": 33.29115490610041,
+      "receipt_sha256": "7113e37395a045889aa2b0931cbd644f14b635b629cbc71e73a35fb4f02d5485",
+      "provenance": "Work terminal summary"
+    },
+    {
+      "start": 2014,
+      "end": 2018,
+      "cost": 1,
+      "balance": 7885.535999993813,
+      "F3": 7885.535999993813,
+      "dd": 45.841099056162435,
+      "margin": 33.441526413884446,
+      "baskets": 1249,
+      "receipt_sha256": "cd255b1dab86d22d28951820b4c32b3a478be60d4bbf669889e91b6a2f4b21b0",
+      "provenance": "New reconciled native receipt, exact original primary book and market input hashes, same medium rebuilt runtime"
+    },
+    {
+      "start": 2014,
+      "end": 2018,
+      "cost": 2,
+      "balance": 2597.670000002875,
+      "F3": 2597.670000002875,
+      "dd": 47.430553258412985,
+      "margin": 31.08472676930147,
+      "baskets": 1238,
+      "receipt_sha256": "111a5f9c30e20d0a6645f87eb30f0df87a4464d26fb89f2750a452632c043265",
+      "provenance": "New reconciled native receipt, exact original primary book and market input hashes, same medium rebuilt runtime"
+    },
+    {
+      "start": 2015,
+      "end": 2019,
+      "cost": 1,
+      "balance": 1626.1692316404988,
+      "F3": 1626.1692316404988,
+      "dd": 52.461627716733005,
+      "margin": 41.27879936519843,
+      "baskets": 1292,
+      "receipt_sha256": "be90ce3e08983d822b46c0723b6edf66ec6bc9c00c826ed7a489cc42384f063d",
+      "provenance": "New reconciled native receipt, exact original primary book and market input hashes, same medium rebuilt runtime"
+    },
+    {
+      "start": 2015,
+      "end": 2019,
+      "cost": 2,
+      "balance": 492.7101287707568,
+      "F3": 492.7101287707568,
+      "dd": 53.43019023150275,
+      "margin": 40.19685791980205,
+      "baskets": 1100,
+      "receipt_sha256": "417f217ae56dee12b55b39f1b76b45c923c01676448e2fc7cfb94091f9ed7171",
+      "provenance": "New reconciled native receipt, exact original primary book and market input hashes, same medium rebuilt runtime"
+    },
+    {
+      "start": 2016,
+      "end": 2020,
+      "cost": 1,
+      "balance": 123646.11210923435,
+      "F3": 123646.11210923435,
+      "dd": 58.091552287047996,
+      "margin": 43.640529475870416,
+      "baskets": 576,
+      "receipt_sha256": "581f2dfead8b6cedee964b49014733632032d58133fd6e47f8bbb86007094e79",
+      "provenance": "New reconciled native receipt, exact original primary book and market input hashes, same medium rebuilt runtime"
+    },
+    {
+      "start": 2016,
+      "end": 2020,
+      "cost": 2,
+      "balance": 6205.525464899021,
+      "F3": 6205.525464899021,
+      "dd": 57.44717278892036,
+      "margin": 42.56865527981086,
+      "baskets": 513,
+      "receipt_sha256": "022665e8a50479aedad76d4917d32e719b7978a705232a110e815f7a9829a6ae",
+      "provenance": "New reconciled native receipt, exact original primary book and market input hashes, same medium rebuilt runtime"
+    },
+    {
+      "start": 2018,
+      "end": 2022,
+      "cost": 1,
+      "balance": 1440571.8999783436,
+      "F3": 1440571.8999783436,
+      "dd": 57.09738162448602,
+      "margin": 45.45247554101675,
+      "baskets": 678,
+      "receipt_sha256": "f3fea95b7ea2e4ebc3737c60a4661eeff4501b3ccc986b57aa7a11a19bc9aabb",
+      "provenance": "New native receipt",
+      "financial_ledger_parity": "6/6 exact"
+    },
+    {
+      "start": 2018,
+      "end": 2022,
+      "cost": 2,
+      "balance": 2162.7550470189253,
+      "F3": 2162.7550470189253,
+      "dd": 55.1523045357592,
+      "margin": 41.27426133071327,
+      "receipt_sha256": "78a5adf6b303f504cc08aad1ca7d8a5ce6ee4ac35cc2ac1fe9591eaf5a859835",
+      "provenance": "Work terminal summary"
+    },
+    {
+      "start": 2020,
+      "end": 2024,
+      "cost": 1,
+      "balance": 808584.3986317539,
+      "F3": 808584.3986317539,
+      "dd": 63.21637851081423,
+      "margin": 44.47628077018258,
+      "receipt_sha256": "0a4336d405fd594bb10e89d8c8b4e52882122fb9d4e06630e525cef081c143de",
+      "provenance": "Work terminal summary"
+    },
+    {
+      "start": 2020,
+      "end": 2024,
+      "cost": 2,
+      "balance": 120134.85459174715,
+      "F3": 120134.85459174715,
+      "dd": 64.88440127834865,
+      "margin": 44.60411132918431,
+      "receipt_sha256": "d3fa2b8b8b8a8e10915805f89aa96c2dca759450ae76341da4fb4cbd5a755739",
+      "provenance": "Work terminal summary"
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "cost": 1,
+      "balance": 3678305.4774858416,
+      "F3": 3678305.4774858416,
+      "dd": 62.67868723823125,
+      "margin": 43.65617581273718,
+      "baskets": 576,
+      "receipt_sha256": "d795a11417ed41f76badf03ad37bc9aa72ce62d774e4f85c4841d2847e906b16",
+      "provenance": "New native receipt",
+      "financial_ledger_parity": "6/6 exact"
+    },
+    {
+      "start": 2021,
+      "end": 2025,
+      "cost": 2,
+      "balance": 26615.419349015356,
+      "F3": 19810.699287967844,
+      "dd": 58.52943749486417,
+      "margin": 42.233488087975026,
+      "receipt_sha256": "64114273fad51c8d52e6483269621a5a6458bbb2ad4b0f8db7902042ecc66859",
+      "provenance": "Work terminal summary"
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "cost": 1,
+      "balance": 255179.50505329078,
+      "F3": 509.4677691002404,
+      "dd": 57.94834339686693,
+      "margin": 42.36635582166739,
+      "receipt_sha256": "a011a6cfd284e866aaaf488c357b4ed55b1eae1c1190a96d93a31d950d8526d7",
+      "provenance": "Work terminal summary"
+    },
+    {
+      "start": 2023,
+      "end": 2026,
+      "cost": 2,
+      "balance": 240434.0829019434,
+      "F3": 259.0889991937653,
+      "dd": 58.7664779591309,
+      "margin": 46.093355747132314,
+      "receipt_sha256": "901c22f7a83e11a7a19f785a2c61d02b666e4fe3a34edc77c47aabb8aa34f236",
+      "provenance": "Work receipt reproduced byte for byte in current session"
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "cost": 1,
+      "balance": 28941.137609247307,
+      "F3": 19543.862713041,
+      "dd": 55.905616790964366,
+      "margin": 43.704689850745424,
+      "receipt_sha256": "c055aadddfd21beb7db96d27ef368c26c228e149e908ca2c051e15acafebcfc6",
+      "provenance": "Work terminal summary"
+    },
+    {
+      "start": 2024,
+      "end": 2026,
+      "cost": 2,
+      "balance": 24129.624840892717,
+      "F3": 15101.123438760125,
+      "dd": 55.37950531005169,
+      "margin": 44.21418332378182,
+      "receipt_sha256": "10f4f664b73f60161fe8507f142174b34e145108b4e7299e91768afa7c48c5d6",
+      "provenance": "Work terminal summary"
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "cost": 1,
+      "balance": 88.26028195345626,
+      "F3": 88.26028195345626,
+      "dd": 51.422667012006244,
+      "margin": 32.29844903289557,
+      "baskets": 70,
+      "receipt_sha256": "d761cd3783cb4cd5d531c124e9e42ad2345d3d0a72e07effca61cfc6f03ee102",
+      "provenance": "New native receipt",
+      "financial_ledger_parity": "6/6 exact"
+    },
+    {
+      "start": 2025,
+      "end": 2026,
+      "cost": 2,
+      "balance": 79.55224000727947,
+      "F3": 79.55224000727947,
+      "dd": 52.88407816534241,
+      "margin": 28.938819749606566,
+      "baskets": 70,
+      "receipt_sha256": "6fd7797443f31de4eb1317ef6c7d2432f173695eacb70ce2d82317ee125e9e5c",
+      "provenance": "New native receipt",
+      "financial_ledger_parity": "6/6 exact"
+    },
+    {
+      "start": 2026,
+      "end": 2026,
+      "cost": 1,
+      "balance": 293.5815999999694,
+      "F3": 293.5815999999694,
+      "dd": 44.84082021368634,
+      "margin": 26.0209952774639,
+      "baskets": 92,
+      "receipt_sha256": "79765bc825cf34c66c43a49208a605c74e2b378c6b85c27c78e89f569b2063ce",
+      "provenance": "New native receipt",
+      "financial_ledger_parity": null
+    },
+    {
+      "start": 2026,
+      "end": 2026,
+      "cost": 2,
+      "balance": 287.28910000001,
+      "F3": 287.28910000001,
+      "dd": 45.41003588025768,
+      "margin": 26.481445269997646,
+      "baskets": 92,
+      "receipt_sha256": "3f2fdec925f6d25c72526b4eb7670fd388113b227033bd9f32e2f1241f0106c7",
+      "provenance": "New native receipt",
+      "financial_ledger_parity": null
+    }
+  ],
+  "rolling2012": {
+    "reconstructed_book_sha256": "d16c98bf78eb0865d40af93c5cdbd0f48eecb7bf52ca232009d209f7b3c59987",
+    "plan_sha256": "eee660319b9e7689f59bbe177545d54e3022e34fea73aa8df77965e2bfaf2a98",
+    "cutoff": "2016-12-30T21:49:00Z",
+    "common_days": 1824,
+    "archived_input_book_hashes_unavailable": true,
+    "matched_control_original_F3_runtime": "ad732a4fec6b20406f92df41deb5686bca73281456bf67b33a5c453b90639a3e",
+    "all_financial_fields_equal": true
+  },
+  "continuous_references": {
+    "I": {
+      "normal": 2730925883.614055,
+      "provenance": "Previously accepted"
+    },
+    "X": {
+      "normal": 52.45250000000294,
+      "receipt_sha256": "4f3a12a03adf20dd7705914173138247fa28844e7ec8c5a7e1595a81ee6edfbb",
+      "stress": 52.234000000004016,
+      "stress_receipt_sha256": "34dd3ecf4cde27293fb562ce8dd55b2cc5651061ab0bb8b2064b276a494f8cc4"
+    },
+    "M": {
+      "normal": 1348052821.904217,
+      "receipt_sha256": "8840dc8b4bfcbf5ca5c7477e110ff1ec0b77fe13d706043e6e4e546eac14f5fe",
+      "stress": 877867621.8335457,
+      "stress_receipt_sha256": "3d86048a0bfc9fd02d92dee3b12f29e82582ea2877cc7e8304fe889bcaef4aac"
+    },
+    "status": "5/6 references; I stress pending; no medium continuous receipt"
+  },
+  "pending": {
+    "rolling": [
+      2017,
+      2019,
+      2022
+    ],
+    "continuous": [
+      1,
+      2
+    ]
+  },
+  "decision": "F3 remains protected; 24/24 available balances non-regressive; full matrix and risk gates remain open."
+}
