@@ -1,0 +1,82 @@
+{
+  "classification": "ACTUAL_FULL_ONE_PASS_HISTORICAL_NATIVE_RAW_AND_SEED_GENERATION",
+  "build_commit": "b19299bb586d08e88997e37d165956c5cc3c2243",
+  "run": 50179198766,
+  "status": "success",
+  "runtime_artifact": 17174666806,
+  "evidence_artifact": 17173373011,
+  "dll_sha256": "ebfba970301439948df94feff518d2e4f104f75211602bd2d5630b30a2d3e5f6",
+  "runtime_manifest_verified": 187,
+  "synthetic_fixtures": 8,
+  "exit_code": 0,
+  "cutoff_exclusive": "2026-10-09T21:00:00Z",
+  "input_sha256": {
+    "eur": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+    "xau": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e"
+  },
+  "full": {
+    "eurBars": 5499926,
+    "xauBars": 5238193,
+    "raw": [
+      5151,
+      4113
+    ],
+    "admitted": [
+      4424,
+      3194
+    ],
+    "veto": [
+      727,
+      919
+    ],
+    "settled": [
+      5151,
+      4113
+    ],
+    "pending": [
+      0,
+      0
+    ]
+  },
+  "hashes": {
+    "source15_symbol0.bin": "a636c5d63b609d33851de5be30dc6d9a7a6f3206d4f394aa28756c8e9f786f85",
+    "source15_symbol1.bin": "432a7a88c78581300b9cce55b5fbad3c7973efcedf901e577004339d009f0b70",
+    "base40057_symbol0.bin": "28c192950188a8dad1afd8fa92a79e4ca8480c2be1ff0c7985ae3aeaf0d1a875",
+    "base40057_symbol1.bin": "9cb102aa76538131d6e447b26cf6d8b1c8c7c67ee6300ed138508b2de5969f28"
+  },
+  "all_four_exact": true,
+  "prefix": {
+    "cutoff_exclusive": "2014-01-01T00:00:00Z",
+    "eurBars": 804020,
+    "xauBars": 768709,
+    "raw": [
+      528,
+      555
+    ],
+    "admitted": [
+      528,
+      519
+    ],
+    "veto": [
+      0,
+      36
+    ],
+    "settled": [
+      528,
+      555
+    ],
+    "pending": [
+      0,
+      0
+    ],
+    "raw_hashes_exact": true,
+    "seed_filtered_full_reference_byte_exact": true
+  },
+  "method": "Downloaded runtime, locally verified every checksum, used exact continuous EUR/XAU CSV and pinned original geometry/risk profiles only. Explicit quote-only Open, native raw candidate creation, CP103 admission and CP12A shadow trials, then Close ingests HLC; no intermediate raw/admitted tape inputs. Full four output hashes compared externally to A5 and CP136A frozen locks. Synthetic test rejects premature/delayed closes and mismatched open.",
+  "limits": [
+    "Timely historical minute event contract, no delayed live broker feed support; fail closed rather than backdate data.",
+    "One-pass seed pipeline only, not CP136A/CP200/M5 layered basket/order execution, not full Medium selector lifecycle.",
+    "No fresh unified financial replay, 18-arm financial interleaving, restart qualification, DEMO or live order authority."
+  ],
+  "next": "A7: reconstruct exact Medium native host and refactor Run into start/advance/finish with isolated wallet and per-arm state. Existing Run relies on xt/et/bt growth signal tapes, offline skip-ahead and synthetic M1 path; recover streaming growth signals and compare pre-refactor full ledgers before interleaving. Preserve A6D historical parity."
+}
