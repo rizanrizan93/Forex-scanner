@@ -1,0 +1,45 @@
+name: F3 Medium cTrader DEMO order probe
+
+on:
+  push:
+    branches: [research/f3m-a7c-native-medium-20261218]
+    paths:
+      - '.github/workflows/f3m-demo-order-probe.yml'
+      - 'research/f3m_a9/order_probe/*.cs'
+      - 'research/f3m_a9/order_probe/*.csproj'
+      - 'research/f3m_a9/order_probe_tests/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Verify admission without broker access
+        run: dotnet run --project research/f3m_a9/order_probe_tests -c Release
+      - name: Build and hash the cTrader Algo
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=research/f3m_a9/order_probe
+          dotnet build "$dir/RizanF3mDemoOrderProbe.csproj" -c Release
+          mapfile -t packages < <(find "$dir/bin/Release/net6.0" -maxdepth 1 -type f -name '*.algo')
+          test "${#packages[@]}" -eq 1
+          mkdir -p "$RUNNER_TEMP/f3m-order"
+          cp "${packages[0]}" "$RUNNER_TEMP/f3m-order/RizanF3mDemoOrderProbe.algo"
+          cd "$RUNNER_TEMP/f3m-order"
+          sha256sum RizanF3mDemoOrderProbe.algo > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RizanF3mDemoOrderProbe
+          path: ${{ runner.temp }}/f3m-order/
+          if-no-files-found: error

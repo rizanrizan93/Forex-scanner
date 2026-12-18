@@ -1,0 +1,24 @@
+{
+  "classification": "CTRADER_DEMO_OPERATOR_ARMED_ORDER_PROBE",
+  "rolling_reference_commit": "765d3b42ca12571adc36c21ac705e28e6d3335ca",
+  "local_sdk_build": "PASS",
+  "local_algo_sha256": "c1bb9750de87648d00f2357800b89c8cd3521b7940be41c50fee491972711838",
+  "fixtures": [
+    "PASS matching local hedged FP Markets DEMO",
+    "PASS LIVE exclusion",
+    "PASS backtest exclusion",
+    "PASS cloud exclusion",
+    "PASS netted exclusion",
+    "PASS broker mismatch",
+    "PASS account mismatch",
+    "PASS exact 50 percent margin",
+    "PASS margin above 50 percent",
+    "PASS free margin",
+    "PASS invalid estimate",
+    "PASS safe one-time ID",
+    "PASS one durable claim"
+  ],
+  "broker_round_trip": "PENDING_FP_MARKETS_DEMO_TERMINAL",
+  "autonomous_f3m_connected": false,
+  "live_enabled": false
+}
