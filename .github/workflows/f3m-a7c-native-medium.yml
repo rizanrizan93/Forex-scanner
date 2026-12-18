@@ -2,7 +2,7 @@ name: F3M A7C in-memory Medium
 on:
   push:
     branches: ['research/f3m-a7c-native-medium-20261218']
-    paths: ['.github/workflows/f3m-a7c-native-medium.yml', 'research/f3m_a7*/**']
+    paths: ['.github/workflows/f3m-a7c-native-medium.yml', 'research/f3m_a7*/**', 'research/f3m_a9/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -76,6 +76,14 @@ jobs:
           "$RUNNER_TEMP/runtime/NovemberReplay" --f3m-a8-drought-selftest | tee "$evidence/a8-cohort-drought.log"
           echo 'Fixture parity only. Actual financial parity uses the hash-locked local runner and private prices.' > "$evidence/scope.txt"
           (cd "$RUNNER_TEMP/runtime" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Compile the unarmed cTrader host as an SDK boundary check
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/algo-boundary"
+          python research/f3m_a9/apply_algo_boundaries.py "$RUNNER_TEMP/algo-boundary"
+          dotnet build "$RUNNER_TEMP/algo-boundary/source/RizanBuy050Frozen.csproj" -c Release |
+            tee "$RUNNER_TEMP/evidence/algo-boundary-build.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

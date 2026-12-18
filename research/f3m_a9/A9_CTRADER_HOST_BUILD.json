@@ -1,0 +1,30 @@
+{
+  "classification": "CTRADER_ALGO_HOST_SDK_BOUNDARY_ONLY",
+  "protected_source_artifact": 16684711102,
+  "protected_source_workflow": 49133708353,
+  "protected_source_checksum_members_verified": 48,
+  "initial_official_sdk_compile_errors": 7,
+  "initial_missing_dependencies": [
+    "NativeArmContext",
+    "HistoryForLabel",
+    "HistoryForBasket",
+    "EarlyRiskPolicy"
+  ],
+  "followup_official_sdk_build": "PASS",
+  "followup_official_sdk_warnings": 0,
+  "followup_official_sdk_errors": 0,
+  "local_validation_algo_sha256": "16f0af001f62ab61c82385701cfeeabb20c8324af1528eda7023d1e0b0d4a9a7",
+  "replay_regression": {
+    "early_risk": "PASS",
+    "selector": "40 PASS",
+    "synthetic_scoped_arms": "18 PASS",
+    "native_evidence_gate": "PASS"
+  },
+  "engine_broker_order_capable": false,
+  "order_execution": "Legacy host order calls are physically gated off in this build.",
+  "remaining_live_integration": [
+    "Wire actual independent shadow wallet lifecycle to broker market events",
+    "Drive shared-wallet orders from verified F3M decisions rather than the legacy host engines",
+    "Certify causal XAU admission, snapshots/restart, broker fills/rejects and DEMO qualification"
+  ]
+}

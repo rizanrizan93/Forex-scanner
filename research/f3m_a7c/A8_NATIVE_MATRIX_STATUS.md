@@ -1,6 +1,6 @@
 # A8 RIZAN F3 Medium
 
-24 dari 32 arm historis selesai. Saldo awal $100 per arm. Tanggal cutoff menggunakan UTC.
+26 dari 32 arm historis selesai. Saldo awal $100 per arm. Tanggal cutoff menggunakan UTC.
 
 Pemeriksaan saldo start 2023 ≥ start 2024 1× belum terpenuhi, 2× belum terpenuhi.
 
@@ -18,6 +18,8 @@ Pemeriksaan saldo start 2023 ≥ start 2024 1× belum terpenuhi, 2× belum terpe
 | 2016 | 2020-12-31 | 2× | $6,205.53 | $6,205.53 | $1,471.79 | -76.28% | -76.28% | 60.17% | 42.57% | 469 | 7.81 | 20 | 436/1122 | 82.83% |
 | 2017 | 2021-12-31 | 1× | $192,719.55 | $192,719.55 | $192,719.55 | +0.00% | +0.00% | 57.12% | 45.42% | 529 | 8.82 | 4 | 628/1093 | 82.56% |
 | 2017 | 2021-12-31 | 2× | $29,787.33 | $29,787.33 | $29,787.33 | +0.00% | +0.00% | 58.09% | 42.68% | 448 | 7.47 | 4 | 628/1093 | 84.24% |
+| 2018 | 2022-12-30 | 1× | $1,440,571.90 | $1,440,571.90 | $1,440,571.90 | +0.00% | +0.00% | 57.10% | 45.45% | 678 | 11.31 | 4 | 868/1137 | 82.20% |
+| 2018 | 2022-12-30 | 2× | $2,162.76 | $2,162.76 | $1,110.19 | -48.67% | -48.67% | 56.91% | 41.27% | 446 | 7.44 | 9 | 872/1192 | 86.32% |
 | 2019 | 2023-12-29 | 1× | $12,917,543.65 | $12,526,419.76 | $12,917,543.65 | +0.00% | +3.12% | 57.95% | 45.13% | 700 | 11.68 | 1 | 1093/1132 | 80.75% |
 | 2019 | 2023-12-29 | 2× | $1,755,322.18 | $2,680,848.42 | $1,755,322.18 | +0.00% | -34.52% | 59.81% | 44.51% | 692 | 11.55 | 1 | 1081/1132 | 82.10% |
 | 2020 | 2024-12-31 | 1× | $808,584.40 | $808,584.40 | $808,584.40 | +0.00% | +0.00% | 63.22% | 44.48% | 417 | 6.95 | 7 | 966/1150 | 78.09% |
@@ -33,4 +35,4 @@ Pemeriksaan saldo start 2023 ≥ start 2024 1× belum terpenuhi, 2× belum terpe
 
 Bukti kurang menghitung evaluasi dengan bukti primer yang belum memenuhi syarat. MC P95 memakai block bootstrap dari kurva ekuitas yang tersampel. Monte Carlo yang menjalankan ulang selector dan eksekusi masih terbuka.
 
-Arm yang belum selesai 2018 1×, 2018 2×, 2021 1×, 2021 2×, 2022 1×, 2022 2×, 2012–2026 kontinu 1×, 2012–2026 kontinu 2×.
+Arm yang belum selesai 2021 1×, 2021 2×, 2022 1×, 2022 2×, 2012–2026 kontinu 1×, 2012–2026 kontinu 2×.
