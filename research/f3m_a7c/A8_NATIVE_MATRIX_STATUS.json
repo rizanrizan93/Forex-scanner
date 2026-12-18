@@ -1,6 +1,6 @@
 {
   "classification": "NATIVE_MEDIUM_REPLAY_STATUS",
-  "completed_arms": 8,
+  "completed_arms": 10,
   "expected_arms": 32,
   "adjacent_2023_at_least_2024": {
     "1": null,
@@ -95,16 +95,6 @@
     {
       "continuous": false,
       "start": 2022,
-      "cost": 2
-    },
-    {
-      "continuous": false,
-      "start": 2023,
-      "cost": 1
-    },
-    {
-      "continuous": false,
-      "start": 2023,
       "cost": 2
     },
     {
@@ -243,6 +233,64 @@
       "historical_risk_pass": true,
       "balance_target_met": false,
       "medium_non_regression": true,
+      "operational_errors_clear": true
+    },
+    {
+      "continuous": false,
+      "start": 2023,
+      "cutoff": "2026-10-09T20:59:00+00:00",
+      "cost": 1,
+      "f3": 509.4677691002404,
+      "medium_frozen": 255179.50505329078,
+      "candidate": 509.4677691002404,
+      "improvement_pct": -99.80034926041813,
+      "floating_dd": 51.81599761543474,
+      "max_margin": 43.275842634686484,
+      "baskets": 183,
+      "baskets_per_month": 4.0425040785953,
+      "switches": 3,
+      "evaluations": 884,
+      "missing_evidence": 789,
+      "terminal_mode": "M",
+      "errors": 0,
+      "open_positions": 0,
+      "forced_closes": 0,
+      "receipt_sha256": "c3030f94d7d4f1fe755d2bf92005c5d8a6d2347149112356d9e408dce290e2d4",
+      "f3_improvement_pct": 0.0,
+      "mc_sampled_equity_p95": 76.2961801601054,
+      "mc_controller_in_loop_p95": null,
+      "historical_risk_pass": true,
+      "balance_target_met": null,
+      "medium_non_regression": false,
+      "operational_errors_clear": true
+    },
+    {
+      "continuous": false,
+      "start": 2023,
+      "cutoff": "2026-10-09T20:59:00+00:00",
+      "cost": 2,
+      "f3": 259.0889991937653,
+      "medium_frozen": 240434.0829019434,
+      "candidate": 259.0889991937653,
+      "improvement_pct": -99.89224115147626,
+      "floating_dd": 52.456615574182166,
+      "max_margin": 43.08122565227792,
+      "baskets": 169,
+      "baskets_per_month": 3.7332414714896487,
+      "switches": 3,
+      "evaluations": 890,
+      "missing_evidence": 797,
+      "terminal_mode": "M",
+      "errors": 0,
+      "open_positions": 0,
+      "forced_closes": 0,
+      "receipt_sha256": "aa2c4a29250798b2bb5424689cdc067149db6e185b3a6f8a8793059e4054d897",
+      "f3_improvement_pct": 0.0,
+      "mc_sampled_equity_p95": 80.76500519659064,
+      "mc_controller_in_loop_p95": null,
+      "historical_risk_pass": true,
+      "balance_target_met": null,
+      "medium_non_regression": false,
       "operational_errors_clear": true
     },
     {
