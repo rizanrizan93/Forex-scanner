@@ -1,6 +1,6 @@
 # A8 RIZAN F3 Medium
 
-28 dari 32 arm historis selesai. Saldo awal $100 per arm. Tanggal cutoff menggunakan UTC.
+30 dari 32 arm historis selesai. Saldo awal $100 per arm. Tanggal cutoff menggunakan UTC.
 
 Pemeriksaan saldo start 2023 ≥ start 2024 1× belum terpenuhi, 2× belum terpenuhi.
 
@@ -26,6 +26,8 @@ Pemeriksaan saldo start 2023 ≥ start 2024 1× belum terpenuhi, 2× belum terpe
 | 2020 | 2024-12-31 | 2× | $120,134.85 | $120,134.85 | $120,134.85 | +0.00% | +0.00% | 64.88% | 44.60% | 399 | 6.65 | 7 | 977/1152 | 80.25% |
 | 2021 | 2025-12-31 | 1× | $3,678,305.48 | $3,678,305.48 | $3,678,305.48 | +0.00% | +0.00% | 62.68% | 43.66% | 576 | 9.60 | 22 | 661/1153 | 82.06% |
 | 2021 | 2025-12-31 | 2× | $19,810.70 | $26,615.42 | $19,810.70 | +0.00% | -25.57% | 57.69% | 43.19% | 389 | 6.48 | 19 | 790/1193 | 86.08% |
+| 2022 | 2026-10-09 | 1× | $16,714,917.65 | $16,714,917.65 | $16,714,917.65 | +0.00% | +0.00% | 62.49% | 45.97% | 600 | 10.48 | 14 | 709/1100 | 83.81% |
+| 2022 | 2026-10-09 | 2× | $1,255,258.92 | $1,255,258.92 | $1,255,258.92 | +0.00% | +0.00% | 63.80% | 45.49% | 590 | 10.30 | 16 | 613/1106 | 87.12% |
 | 2023 | 2026-10-09 | 1× | $509.47 | $255,179.51 | $509.47 | +0.00% | -99.80% | 51.82% | 43.28% | 183 | 4.04 | 3 | 789/884 | 76.30% |
 | 2023 | 2026-10-09 | 2× | $259.09 | $240,434.08 | $259.09 | +0.00% | -99.89% | 52.46% | 43.08% | 169 | 3.73 | 3 | 797/890 | 80.77% |
 | 2024 | 2026-10-09 | 1× | $19,543.86 | $28,941.14 | $28,941.14 | +48.08% | +0.00% | 55.91% | 43.70% | 256 | 7.69 | 14 | 312/677 | 82.46% |
@@ -37,4 +39,4 @@ Pemeriksaan saldo start 2023 ≥ start 2024 1× belum terpenuhi, 2× belum terpe
 
 Bukti kurang menghitung evaluasi dengan bukti primer yang belum memenuhi syarat. MC P95 memakai block bootstrap dari kurva ekuitas yang tersampel. Monte Carlo yang menjalankan ulang selector dan eksekusi masih terbuka.
 
-Arm yang belum selesai 2022 1×, 2022 2×, 2012–2026 kontinu 1×, 2012–2026 kontinu 2×.
+Arm yang belum selesai 2012–2026 kontinu 1×, 2012–2026 kontinu 2×.
