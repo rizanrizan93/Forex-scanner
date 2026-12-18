@@ -6,7 +6,7 @@ on:
     branches: [research/f3m-a7c-native-medium-20261218]
     paths:
       - .github/workflows/f3m-ctrader-demo-market-preflight.yml
-      - research/f3m_ctrader_preflight/probe.py
+      - research/f3m_ctrader_preflight/**
 
 permissions:
   contents: read
@@ -23,6 +23,9 @@ jobs:
       - run: python -m pip install -r requirements-research-cloud.txt
       - name: Observe timestamped DEMO spots and closed M1
         env:
+          FX_DATABASE_BACKEND: turso
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
           CTRADER_CLIENT_ID: ${{ secrets.CTRADER_CLIENT_ID }}
           CTRADER_CLIENT_SECRET: ${{ secrets.CTRADER_CLIENT_SECRET }}
           CTRADER_ACCESS_TOKEN: ${{ secrets.CTRADER_ACCESS_TOKEN }}
@@ -42,3 +45,33 @@ jobs:
         with:
           name: f3m-ctrader-demo-market-preflight
           path: A9_DEMO_MARKET_PREFLIGHT.json
+
+
+  build-native-observer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.x'
+      - name: Compile official cTrader Algo DEMO observer
+        working-directory: research/f3m_ctrader_preflight
+        run: |
+          set -euo pipefail
+          if rg 'ExecuteMarketOrder|PlaceLimitOrder|PlaceStopOrder|ClosePosition|ModifyPosition|CancelPendingOrder|HttpClient|WebSocket' RizanF3mDemoFeedProbe.cs; then
+            echo 'Unexpected order or network operation'
+            exit 1
+          fi
+          dotnet build RizanF3mDemoFeedProbe.csproj -c Release
+          mapfile -t algos < <(find . -name '*.algo')
+          test "${#algos[@]}" -ge 1
+          mkdir -p "$RUNNER_TEMP/f3m-algo"
+          cp "${algos[0]}" "$RUNNER_TEMP/f3m-algo/RizanF3mDemoFeedProbe.algo"
+          cd "$RUNNER_TEMP/f3m-algo"
+          sha256sum RizanF3mDemoFeedProbe.algo > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RizanF3mDemoFeedProbe-algo
+          path: ${{ runner.temp }}/f3m-algo/
+          if-no-files-found: error

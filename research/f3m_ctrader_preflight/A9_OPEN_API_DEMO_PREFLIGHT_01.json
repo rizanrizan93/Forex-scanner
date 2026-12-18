@@ -1,0 +1,11 @@
+{
+  "classification": "FP_MARKETS_DEMO_OPEN_API_READ_ONLY",
+  "utc_started": "2026-12-18T15:09:40.821609+00:00",
+  "stage": "token_state",
+  "passed": false,
+  "error_class": "ConfigurationError",
+  "utc_finished": "2026-12-18T15:09:41.165204+00:00",
+  "github_run": 50323136246,
+  "artifact_id": 17238631160,
+  "archive_sha256": "bdb2f9f41e5d1dc4eae658dca43f9124039926e71f37bbf601acf69e965209cd"
+}
