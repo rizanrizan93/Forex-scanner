@@ -1,3 +1,8 @@
+# CURRENT RESEARCH HANDOFF — 2026-12-18
+Continue from [A7 historical growth streams](https://github.com/rizanrizan93/Forex-scanner/blob/research/f3m-a7-streaming-growth-20261218/RIZAN_F3M_START_HERE.md), checkpoint `a156ee5c49b611702bb85fc2baa0a011901d0eb5`. That branch contains the verified A7 financial lifecycle, A7B historical wallet interleaving, causal CP136A seed and CAAE inputs, and the EUR growth and XAU/BTC shadow settlement work. The A6D handoff and evidence remain below and at their original commit.
+
+---
+
 # CURRENT CHECKPOINT — A6D (2026-12-18)
 Authoritative branch: research/f3m-a6d-single-seed-lifecycle-20261218. All frozen F3 and Medium refs untouched.
 - [A6D_INTEGRATED_PARITY.json](research/f3m_a6c/A6D_INTEGRATED_PARITY.json), commit 5391bd18e090195cf2c6e17aebece931cee7e14e. ACTUAL full one-pass historical native raw + seed lifecycle passed: 10,738,119 M1 bars, 9,264 raw, 7,618 admitted, 1,646 vetoed, all settled, none pending, four SHA256 exact. Physical prefix 2014 raw 1,083/admitted 1,047, all raw and seed outputs exact. CI 50179198766 SUCCESS, build b19299bb586d08e88997e37d165956c5cc3c2243, runtime artifact 17174666806, evidence 17173373011, DLL ebfba970301439948df94feff518d2e4f104f75211602bd2d5630b30a2d3e5f6, 187/187 checksums. Eight synthetic chronology fixtures passed. No input signal tapes. Explicit quote-only Open, then CP12A/CP103 trial/admission, then completed HLC Close. Driver --f3m-a6d-integrated; reproducible qualify_integrated.py. Delayed close rejected; live multi-symbol watermark/reconnect handling not implemented.
