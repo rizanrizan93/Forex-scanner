@@ -70,7 +70,7 @@ def prices(args, contract):
 
 
 def supplemental_cohorts(args, contract):
-    oldest = max(2012, contract.get("warmup", 2012), args.year - 2)
+    oldest = max(2012, int(contract.get("warmup", 2012)), args.year - 2)
     oldest_only = args.compact_cohorts or args.cohort_drought_gate or args.warm_start_recovery
     older_years = range(oldest, min(oldest + 1, args.year) if oldest_only else args.year)
     birthdays = {year: {100} for year in older_years}

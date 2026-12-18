@@ -1,0 +1,77 @@
+{
+  "classification": "SAMPLED_EQUITY_MONTE_CARLO",
+  "input_classification": "ACTUAL_NATIVE_MEDIUM_COHORT_BIRTH_DIAGNOSTIC",
+  "numpy_version": "2.3.5",
+  "scope": "Bootstraps observed historical equity returns. The selector, sizing and broker execution do not run on resampled paths.",
+  "legacy_method": "research/rizan_v8_unified_20261205/audit_results.py::sampled_equity",
+  "rows": [
+    {
+      "continuous": false,
+      "start": 2024,
+      "cost": 1,
+      "receipt_sha256": "f7c6781a964b5f9dfedbd8a292cab6870bc2a24ffc9980f4524e6db1ce0cd508",
+      "equity_observations_with_endpoints": 2289,
+      "mc_sampled_equity_p95": 82.50106005322198,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 82.50106005322198,
+          "p99": 89.09422630646263,
+          "breach60": 2365
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 82.14400614042916,
+          "p99": 89.2220628557261,
+          "breach60": 2389
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 79.325113665898,
+          "p99": 86.16117608615926,
+          "breach60": 2173
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 76.70985795918713,
+          "p99": 83.39253380950848,
+          "breach60": 1915
+        }
+      }
+    },
+    {
+      "continuous": false,
+      "start": 2024,
+      "cost": 2,
+      "receipt_sha256": "7415f276507aa5df2aa4a398237991f2b9a709bcc6b7a10e32a2a060b3150619",
+      "equity_observations_with_endpoints": 2401,
+      "mc_sampled_equity_p95": 82.19092740968644,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 82.14598448145726,
+          "p99": 89.65405965365733,
+          "breach60": 2350
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 82.19092740968644,
+          "p99": 89.0615871779069,
+          "breach60": 2347
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 78.78904996660961,
+          "p99": 85.4614486942254,
+          "breach60": 2189
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 76.48686144799183,
+          "p99": 84.00165650332464,
+          "breach60": 1950
+        }
+      }
+    }
+  ]
+}
