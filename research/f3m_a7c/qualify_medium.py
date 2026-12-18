@@ -69,6 +69,15 @@ def prices(args, contract):
     return result
 
 
+def supplemental_cohorts(args, contract):
+    oldest = max(2012, contract.get("warmup", 2012), args.year - 2)
+    older_years = range(oldest, min(oldest + 1, args.year) if args.compact_cohorts else args.year)
+    birthdays = {year: {100} for year in older_years}
+    if args.year < contract["end"]:
+        birthdays[args.year + 1] = {500} if args.compact_cohorts else {100, 500, 2500}
+    return birthdays
+
+
 def build_manifest(args, contract):
     series = prices(args, contract)
     if args.yield_vintage_dir:
@@ -101,6 +110,8 @@ def build_manifest(args, contract):
     macro.write_bytes(b"[]\n")
     manifest = {"Xau": str(series["xau.csv"]), "Eur": str(series["eur.csv"]), "Btc": str(series["btc.csv"]),
                 "Start": args.year, "End": contract["end"], "NativeSeedInput": str(seed), "Arms": [], "Medium": []}
+    if args.shadow_workers != 1:
+        manifest["ShadowWorkers"] = args.shadow_workers
     settings = dict(FLAGS, MACRO_DATA=str(macro), RESEARCH_F3M_ROUTER_STREAM="1")
     for mode in "IXM":
         profile = dict(origin, Id=f"F4C_{args.year}_{mode}", Year=args.year, EndYear=contract["end"])
@@ -131,11 +142,7 @@ def build_manifest(args, contract):
         # Paper accounts can earn experience before the main wallet starts. Once
         # started they keep compounding. Add a younger independent scale at the
         # first anniversary to restore evidence when mature donors diverge.
-        oldest = max(2012, contract.get("warmup", 2012), args.year - 2)
-        birthdays = {year: {100} for year in range(oldest, args.year)}
-        if args.year < contract["end"]:
-            birthdays[args.year + 1] = {100, 500, 2500}
-        for birth, capitals in birthdays.items():
+        for birth, capitals in supplemental_cohorts(args, contract).items():
             for mode in "IXM":
                 path = args.output / f"{mode}-{birth}.json"
                 profile = dict(read_json(args.output / f"{mode}.json")[0], Id=f"F4C_{birth}_{mode}", Year=birth)
@@ -185,8 +192,14 @@ def main(args):
             verify(Path(manifest[key]), contract["input_sha256"][name])
         if f"HISTORICAL_WALLETS {len(manifest['Arms'])} FRAMES " not in (args.output / "native.log").read_text():
             raise ValueError("The previous native replay did not reach terminal output")
-        if (len(manifest["Arms"]) > 18) != args.cohort_births:
+        supplied = {(arm["BirthYear"], int(arm["Settings"]["CP220F4_SHADOW_CAPITAL"]))
+                    for arm in manifest["Arms"] if "BirthYear" in arm}
+        planned = {(year, capital) for year, capitals in supplemental_cohorts(args, contract).items()
+                   for capital in capitals} if args.cohort_births else set()
+        if supplied != planned:
             raise ValueError("The reviewed run used a different cohort birth schedule")
+        if manifest.get("ShadowWorkers", 1) != args.shadow_workers:
+            raise ValueError("The reviewed run used a different shadow worker count")
         if {p.name for p in output.glob("*.json.gz")} != {a["Id"] + ".json.gz" for a in manifest["Arms"] + manifest["Medium"]}:
             raise ValueError("Incomplete terminal receipts")
     else:
@@ -258,6 +271,9 @@ def main(args):
                       "ACTUAL_NATIVE_MEDIUM_HISTORICAL_PILOT")
     report = {"classification": classification, "continuous": args.continuous,
               "native_shadow_wallets": len(manifest["Arms"]),
+              "shadow_workers": args.shadow_workers,
+              "cohort_birth_policy": ("oldest_100_anniversary_500" if args.compact_cohorts else "coverage")
+              if args.cohort_births else None,
               "selector_dwell_days": args.dwell_days,
               "xau_admission": "vintage_yield" if args.yield_vintage_dir else "neutral" if args.neutral_xau_admission else "archived",
               "replay_xau_sha256": sha(Path(manifest["Xau"])) if transformed else contract["input_sha256"]["xau.csv"],
@@ -286,6 +302,8 @@ if __name__ == "__main__":
     parser.add_argument("--heap-mib", type=int, default=1536)
     parser.add_argument("--dwell-days", type=int, choices=(7, 21), default=7)
     parser.add_argument("--cohort-births", action="store_true")
+    parser.add_argument("--compact-cohorts", action="store_true")
+    parser.add_argument("--shadow-workers", type=int, choices=range(1, 9), default=1)
     parser.add_argument("--shared-prices", type=lambda path: Path(path).resolve())
     parser.add_argument("--staging-directory", type=lambda path: Path(path).resolve())
     parser.add_argument("--review-existing", action="store_true")
@@ -294,6 +312,8 @@ if __name__ == "__main__":
     admission.add_argument("--neutral-xau-admission", action="store_true")
     admission.add_argument("--yield-vintage-dir", type=lambda path: Path(path).resolve())
     parsed = parser.parse_args()
+    if parsed.compact_cohorts and not parsed.cohort_births:
+        parser.error("--compact-cohorts requires --cohort-births")
     if parsed.staging_directory and (parsed.shared_prices or parsed.continuous or parsed.staging_directory == parsed.canonical):
         parser.error("Use a separate staging directory only for a rolling window that stages its own prices")
     if parsed.cohort_births and (parsed.dwell_days != 7 or parsed.yield_vintage_dir or parsed.neutral_xau_admission):

@@ -55,7 +55,8 @@ def run(args):
             command = [sys.executable, str(Path(__file__).with_name("qualify_medium.py")),
                        "--year", str(year), "--dotnet", str(args.dotnet), "--runtime", str(args.runtime),
                        "--canonical", str(args.canonical), "--output", str(output),
-                       "--heap-mib", str(args.heap_mib), "--discard-staged-prices"]
+                       "--heap-mib", str(args.heap_mib), "--shadow-workers", str(args.shadow_workers),
+                       "--discard-staged-prices"]
             staging = args.staging_root / label if args.staging_root and not continuous else output
             if continuous:
                 command.append("--continuous")
@@ -81,4 +82,5 @@ if __name__ == "__main__":
     parser.add_argument("--continuous", action="store_true")
     parser.add_argument("--staging-root", type=lambda path: Path(path).resolve())
     parser.add_argument("--heap-mib", type=int, default=1900)
+    parser.add_argument("--shadow-workers", type=int, choices=range(1, 9), default=1)
     run(parser.parse_args())
