@@ -446,5 +446,13 @@
   "main_receipts_byte_identical": 2,
   "evidence_audit_identical": true,
   "prior_runtime_sha256": "fe26dcf5b12fcf4c7f361df1ea67ad8a92d40a4e47337fc4bf1acdac22b1e30e",
-  "actual_native_seconds": 129.53006386756897
+  "actual_native_seconds": 129.53006386756897,
+  "parallel_ci": {
+    "run": 50271182986,
+    "runtime_artifact": 17214873958,
+    "evidence_artifact": 17215870587,
+    "runtime_files_verified": 187,
+    "runtime_dll_sha256": "6fb3e7127ca9e3f17c754e39daf5a6e38405193e5b386d72b14263e068f00727",
+    "runtime_zip_sha256": "683d04d7ab461d229b9b67a8f9935c9904f334133be10ba16bb5621eadeadd39"
+  }
 }
