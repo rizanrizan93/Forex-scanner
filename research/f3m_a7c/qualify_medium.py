@@ -71,7 +71,7 @@ def prices(args, contract):
 
 def supplemental_cohorts(args, contract):
     oldest = max(2012, contract.get("warmup", 2012), args.year - 2)
-    oldest_only = args.compact_cohorts or args.cohort_drought_gate
+    oldest_only = args.compact_cohorts or args.cohort_drought_gate or args.warm_start_recovery
     older_years = range(oldest, min(oldest + 1, args.year) if oldest_only else args.year)
     birthdays = {year: {100} for year in older_years}
     if args.year < contract["end"]:
@@ -142,6 +142,8 @@ def build_manifest(args, contract):
                     main["RESEARCH_F3M_GUARD_ALL_BIRTHS"] = "1"
                 if args.cohort_drought_gate:
                     main["RESEARCH_F3M_COHORT_DROUGHT_GATE"] = "1"
+                if args.warm_start_recovery:
+                    main["RESEARCH_F3M_WARM_START_RECOVERY"] = "1"
                 manifest["Medium"].append({"Id": f"Medium-{cost}", "Profile": str(path), "Settings": main})
     if args.cohort_births:
         # Paper accounts can earn experience before the main wallet starts. Once
@@ -248,6 +250,8 @@ def main(args):
             raise ValueError("Replay runtime did not report the requested episode protection")
         if selector["Policy"].endswith(" | younger cohort gated by 84-day evidence drought") != args.cohort_drought_gate:
             raise ValueError("Replay runtime did not report the requested cohort drought gate")
+        if selector["Policy"].endswith(" | warm-start recovery with anniversary scale") != args.warm_start_recovery:
+            raise ValueError("Replay runtime did not report the requested warm-start recovery")
         if summary["TotalContributions"] != 100 or receipt["CashFlows"] or not summary["ClockMonotonic"]:
             raise ValueError("Replay changed the initial wallet or rewound time")
         if instant(summary["ActualCutoff"]) != cutoff:
@@ -284,7 +288,8 @@ def main(args):
     report = {"classification": classification, "continuous": args.continuous,
               "native_shadow_wallets": len(manifest["Arms"]),
               "shadow_workers": args.shadow_workers,
-              "cohort_birth_policy": ("drought_gated_anniversary_scale" if args.cohort_drought_gate
+              "cohort_birth_policy": ("warm_start_anniversary_scale" if args.warm_start_recovery
+                                      else "drought_gated_anniversary_scale" if args.cohort_drought_gate
                                       else "oldest_100_anniversary_500" if args.compact_cohorts else "coverage")
               if args.cohort_births else None,
               "selector_dwell_days": args.dwell_days,
@@ -317,6 +322,7 @@ if __name__ == "__main__":
     parser.add_argument("--cohort-births", action="store_true")
     parser.add_argument("--compact-cohorts", action="store_true")
     parser.add_argument("--cohort-drought-gate", action="store_true")
+    parser.add_argument("--warm-start-recovery", action="store_true")
     parser.add_argument("--episode-protection", action="store_true")
     parser.add_argument("--shadow-workers", type=int, choices=range(1, 9), default=1)
     parser.add_argument("--shared-prices", type=lambda path: Path(path).resolve())
@@ -334,6 +340,8 @@ if __name__ == "__main__":
         parser.error("--compact-cohorts requires --cohort-births")
     if parsed.cohort_drought_gate and (not parsed.cohort_births or parsed.compact_cohorts):
         parser.error("--cohort-drought-gate requires full anniversary scales and --cohort-births")
+    if parsed.warm_start_recovery and (not parsed.cohort_births or parsed.compact_cohorts or parsed.cohort_drought_gate):
+        parser.error("--warm-start-recovery requires its own full anniversary cohort experiment")
     if parsed.staging_directory and (parsed.shared_prices or parsed.continuous or parsed.staging_directory == parsed.canonical):
         parser.error("Use a separate staging directory only for a rolling window that stages its own prices")
     if parsed.cohort_births and (parsed.dwell_days != 7 or parsed.yield_vintage_dir or parsed.neutral_xau_admission):
