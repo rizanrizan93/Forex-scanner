@@ -1,3 +1,12 @@
+# CURRENT CHECKPOINT — A7 historical financial lifecycle (2026-12-18)
+Authoritative branch: research/f3m-a7-historical-financial-lifecycle-20261218.
+- [Historical execution audit](research/f3m_a7/HISTORICAL_EXECUTION_AUDIT.md) and [actual financial parity](research/f3m_a7/A7_HISTORICAL_FINANCIAL_PARITY.json). Reconstructed exact Medium source from protected CP205C artifact 16684711102 plus nine original patches, then restored A6D. The research-only A7 patch separates the historical feed scheduler from initialize/advance/finalize financial execution.
+- Six fresh historical 2026 donor controls at $100, with costs 1× and 2×, matched all 23 fields and the compressed receipt SHA-256. Fifteen regression commands matched after normalizing the timing measurement. Native replay remains virtual and uses the archived synthetic M1 model.
+- Next: qualify actual interleaving across 18 wallets, then replace growth-tape and seed/CAAE file dependencies using original signal definitions and chronological settlement. Complete long-window parity before autonomous selector qualification. A8 rolling/continuous and A9 broker DEMO remain pending.
+The previous handoff and freeze references are preserved below.
+
+---
+
 # CURRENT CHECKPOINT — A6D (2026-12-18)
 Authoritative branch: research/f3m-a6d-single-seed-lifecycle-20261218. All frozen F3 and Medium refs untouched.
 - [A6D_INTEGRATED_PARITY.json](research/f3m_a6c/A6D_INTEGRATED_PARITY.json), commit 5391bd18e090195cf2c6e17aebece931cee7e14e. ACTUAL full one-pass historical native raw + seed lifecycle passed: 10,738,119 M1 bars, 9,264 raw, 7,618 admitted, 1,646 vetoed, all settled, none pending, four SHA256 exact. Physical prefix 2014 raw 1,083/admitted 1,047, all raw and seed outputs exact. CI 50179198766 SUCCESS, build b19299bb586d08e88997e37d165956c5cc3c2243, runtime artifact 17174666806, evidence 17173373011, DLL ebfba970301439948df94feff518d2e4f104f75211602bd2d5630b30a2d3e5f6, 187/187 checksums. Eight synthetic chronology fixtures passed. No input signal tapes. Explicit quote-only Open, then CP12A/CP103 trial/admission, then completed HLC Close. Driver --f3m-a6d-integrated; reproducible qualify_integrated.py. Delayed close rejected; live multi-symbol watermark/reconnect handling not implemented.

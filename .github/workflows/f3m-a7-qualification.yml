@@ -1,0 +1,73 @@
+name: F3M A7 historical financial lifecycle
+on:
+  push:
+    branches: ['research/f3m-a7-historical-financial-lifecycle-20261218']
+    paths: ['.github/workflows/f3m-a7-qualification.yml', 'research/f3m_a7/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp205c-protected-recovery-source
+          run-id: 49133708353
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/source
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build A6D control and A7 candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          source="$RUNNER_TEMP/source"
+          evidence="$RUNNER_TEMP/evidence"
+          mkdir -p "$evidence"
+          (cd "$source" && sha256sum -c SHA256SUMS) | tee "$evidence/source-integrity.log"
+          for patch in apply_cp220f apply_cp220f2 apply_cp220f3 apply_cp220f4a apply_cp220f4b apply_cp220f4c apply_cp220_f3_episode apply_cp220_f3_episode_scale_support apply_cp220_f3_episode_medium_anchor; do
+            python "research/cp212_multi_expert/cp220/$patch.py" "$source"
+          done
+          python research/f3m_a2/qualify_isolation.py "$source" > "$evidence/a2-audit.json"
+          for stage in a3 a4 a5 a6 a6c; do
+            python "research/f3m_$stage/apply_$stage.py" "$source"
+          done
+          cp -a "$source" "$RUNNER_TEMP/candidate"
+          python research/f3m_a7/apply_a7.py "$RUNNER_TEMP/candidate"
+          dotnet publish "$source/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/control" | tee "$evidence/control-build.log"
+          dotnet publish "$RUNNER_TEMP/candidate/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/runtime" | tee "$evidence/candidate-build.log"
+          sha256sum "$RUNNER_TEMP/control/NovemberReplay.dll" "$RUNNER_TEMP/runtime/NovemberReplay.dll" | tee "$evidence/dll.log"
+      - name: Compare frozen and candidate fixture outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/evidence"
+          for fixture in v3 adaptive-growth cp187 cp198 early-risk cp201 cp220 cp220b cp220f cp220f4c f3m-a2 f3m-a3 f3m-a4 f3m-a5 f3m-a6c; do
+            for build in control runtime; do
+              "$RUNNER_TEMP/$build/NovemberReplay" --"$fixture"-selftest |
+                sed -E '/^PASS V4 speed mark bitwise fixture;/s/reference_ms=[0-9.]+ optimized_ms=[0-9.]+ ratio=[0-9.]+/reference_ms=TIMING optimized_ms=TIMING ratio=TIMING/' |
+                tee "$evidence/$build-$fixture.log"
+            done
+            diff -u "$evidence/control-$fixture.log" "$evidence/runtime-$fixture.log"
+          done
+          echo 'Fixture parity only. Actual financial parity uses the hash-locked local runner and private prices.' > "$evidence/scope.txt"
+          (cd "$RUNNER_TEMP/runtime" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f3m-a7-build-evidence
+          path: ${{ runner.temp }}/evidence
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: f3m-a7-historical-runtime
+          path: ${{ runner.temp }}/runtime
+          retention-days: 30
