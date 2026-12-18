@@ -1,0 +1,37 @@
+{
+  "classification": "FROZEN_NATIVE_RESEARCH_REFERENCE",
+  "branch": "freeze/f3m-native-2023-recovery-20261219",
+  "archived_market_cutoff": "2026-10-09T20:59:00Z",
+  "selector_policy": "warm_start_anniversary_scale",
+  "replay_flags": [
+    "--cohort-births",
+    "--warm-start-recovery"
+  ],
+  "market_policy": "archived XAU admission on locked synthetic M1, prior-only native shadow evidence",
+  "runtime_source_commit": "c7d2a19bd72c807034ad3d7c79c8a781b340111d",
+  "replayed_runtime_sha256": "be7f351553b69361ca9a6258ea25842558cf6a0c558d80d86fc4e664596c7b87",
+  "ci": {
+    "run": 50401069552,
+    "runtime_artifact_id": 17273281118,
+    "build_evidence_id": 17273176571,
+    "runtime_zip_sha256": "cbc402f54208a5f6e48aab28faa2fd7534f28e829c66a63f828d77a90338c19d",
+    "runtime_dll_sha256": "13742d58d81d56e677b0dc3c53190c12956f45571b735dfac9e0ef69cf5cfb48",
+    "runtime_files_verified": 187
+  },
+  "historical_admission": "PASS",
+  "qualification": "A8_WARM_RECOVERY_QUALIFICATION.json",
+  "historical_reports": [
+    "A8_WARM_RECOVERY_2023.json",
+    "A8_WARM_RECOVERY_2024.json",
+    "A8_WARM_RECOVERY_2026.json"
+  ],
+  "sampled_mc": "A8_WARM_RECOVERY_MC.json",
+  "scope": "Actual starts 2023, 2024 and 2026. Original 30-arm matrix remains the baseline for the earlier native policy.",
+  "deployment_open": [
+    "Remaining warm-policy starts and continuous",
+    "Controller-in-loop Monte Carlo",
+    "Broker-driven donor lifecycle and XAU admission",
+    "F3M portfolio bridge and DEMO execution"
+  ],
+  "live_release": false
+}

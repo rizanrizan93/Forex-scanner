@@ -1,0 +1,105 @@
+{
+  "classification": "PAIRED_NATIVE_2023_HISTORICAL_RECOVERY",
+  "verdict": "PASS",
+  "runtime_sha256": "be7f351553b69361ca9a6258ea25842558cf6a0c558d80d86fc4e664596c7b87",
+  "cohort_birth_policy": "warm_start_anniversary_scale",
+  "xau_admission": "archived",
+  "input_cutoff": "2026-10-09T20:59:00+00:00",
+  "price_sha256": {
+    "xau.csv": "71f1b926e217c7b4c88bee6dfe942ea9019aff83696b03c2aea225e656b0df2c",
+    "eur.csv": "85562b87aac7eeca4b26e651db97abd6e1bc76f819527845019ac35b6941a6e2",
+    "btc.csv": "e03431adc12dd66374cb75ce6ced0589e6bd546d4d13a3d635336f80cf6e472c"
+  },
+  "scope": "Historical synthetic M1 with two starts, two cost scenarios and archived XAU admission.",
+  "deployable": false,
+  "rows": [
+    {
+      "cost": 1,
+      "start_2023": {
+        "candidate": 255179.50505329078,
+        "medium_frozen": 255179.50505329078,
+        "floating_dd": 57.94834339686693,
+        "max_margin": 42.36635582166739,
+        "switches": 26,
+        "baskets": 352,
+        "receipt_sha256": "6236ec932f3cc807a62f4ff6e0d8c3d0620bf9792f0944f188c91519c1259f2b"
+      },
+      "start_2024": {
+        "candidate": 28941.137609247307,
+        "medium_frozen": 28941.137609247307,
+        "floating_dd": 55.905616790964366,
+        "max_margin": 43.704689850745424,
+        "switches": 14,
+        "baskets": 256,
+        "receipt_sha256": "61105c6db0a4b590b3fe8575ef18e6712753c61ecf33c840a66c4caad1ab8fa6"
+      },
+      "restores_2023": true,
+      "protects_2024": true,
+      "no_inversion": true,
+      "historical_limits": true,
+      "protected_financial_parity_2023": {
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Monthly": true,
+        "Annual": true,
+        "SwitchTimeModeAndWallet": true
+      },
+      "protected_financial_parity_2024": {
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Monthly": true,
+        "Annual": true,
+        "SwitchTimeModeAndWallet": true
+      },
+      "complete_ledgers": true
+    },
+    {
+      "cost": 2,
+      "start_2023": {
+        "candidate": 240434.0829019434,
+        "medium_frozen": 240434.0829019434,
+        "floating_dd": 58.7664779591309,
+        "max_margin": 46.093355747132314,
+        "switches": 28,
+        "baskets": 357,
+        "receipt_sha256": "3f2b854d2dcd9763948c67a03c1abd221d1418ed311422c5f1677360610261a6"
+      },
+      "start_2024": {
+        "candidate": 24129.624840892717,
+        "medium_frozen": 24129.624840892717,
+        "floating_dd": 55.37950531005169,
+        "max_margin": 44.21418332378182,
+        "switches": 14,
+        "baskets": 259,
+        "receipt_sha256": "d2b72d9ae0abdf7f4fc9f94f6e8e0aec305f8745afca6a616f31addc9e8868f5"
+      },
+      "restores_2023": true,
+      "protects_2024": true,
+      "no_inversion": true,
+      "historical_limits": true,
+      "protected_financial_parity_2023": {
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Monthly": true,
+        "Annual": true,
+        "SwitchTimeModeAndWallet": true
+      },
+      "protected_financial_parity_2024": {
+        "Ledger": true,
+        "OrderLedger": true,
+        "CashLedger": true,
+        "EquityCurve": true,
+        "Monthly": true,
+        "Annual": true,
+        "SwitchTimeModeAndWallet": true
+      },
+      "complete_ledgers": true
+    }
+  ]
+}
