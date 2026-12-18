@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run one historical Medium window against 18 native wallets in the same process."""
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import gzip
 from itertools import islice, product
 import json
@@ -50,6 +50,11 @@ def prices(args, contract):
             result[name] = src
             verify(src, expected)
             continue
+        if args.shared_prices:
+            dst = args.shared_prices / name
+            verify(dst, expected)
+            result[name] = dst
+            continue
         dst = args.output / name
         if name == "btc.csv" and expected == "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567":
             with src.open("rb") as rows, dst.open("wb") as target:
@@ -63,6 +68,22 @@ def prices(args, contract):
 
 def build_manifest(args, contract):
     series = prices(args, contract)
+    if args.yield_vintage_dir:
+        from vintage_xau_admission import rewrite
+        derived = args.output / "xau-vintage-yield.csv"
+        vintage_audit = rewrite(series["xau.csv"], derived, args.yield_vintage_dir, verify)
+        (args.output / "XAU_VINTAGE_INPUT_AUDIT.json").write_text(json.dumps(vintage_audit, indent=2) + "\n")
+        series["xau.csv"] = derived
+    elif args.neutral_xau_admission:
+        neutral = args.output / "xau-neutral.csv"
+        with series["xau.csv"].open("rb") as source, neutral.open("wb") as target:
+            header = next(source)
+            if not header.rstrip().endswith(b",buy_ok,sell_ok"):
+                raise ValueError("Unexpected XAU admission schema")
+            target.write(header)
+            for line in source:
+                target.write(line.rsplit(b",", 2)[0] + b",1,1\n")
+        series["xau.csv"] = neutral
     root = RESEARCH / "rizan_v8_unified_20261205"
     raw = RESEARCH / "rizan_v7_20261204" / "cp17" / "source15" / "profile.json"
     risk = root / "cp117_frozen" / "profile.json"
@@ -104,6 +125,17 @@ def build_manifest(args, contract):
     return manifest
 
 
+def physical_cutoff(manifest):
+    last = []
+    for key in ("Xau", "Eur", "Btc"):
+        with Path(manifest[key]).open("rb") as stream:
+            stream.seek(-min(4096, stream.seek(0, os.SEEK_END)), os.SEEK_END)
+            line = stream.read().splitlines()[-1]
+        at = instant(line.split(b",", 1)[0].decode("ascii"))
+        last.append(at if at.tzinfo else at.replace(tzinfo=timezone.utc))
+    return min(min(last) + timedelta(minutes=1), datetime(manifest["End"] + 1, 1, 1, tzinfo=timezone.utc))
+
+
 def main(args):
     if args.continuous and args.year != 2012:
         raise ValueError("Continuous replay starts in 2012")
@@ -111,20 +143,36 @@ def main(args):
     for name in PRICE_NAMES:
         verify(args.canonical / name, full[name.removesuffix(".csv")]["sha256"])
     contract = source_contract(args.year, args.continuous)
-    args.output.mkdir(parents=True, exist_ok=False)
-    manifest = build_manifest(args, contract)
     manifest_path = args.output / "wallet-manifest.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
     runtime = args.runtime / "NovemberReplay.dll"
     output = args.output / "receipts"
-    env = {key: os.environ[key] for key in ("PATH", "HOME", "LANG", "LC_ALL") if key in os.environ}
-    print(f"Start {args.year} through {contract['cutoff_utc']}", flush=True)
-    with (args.output / "native.log").open("w") as log:
-        subprocess.run([str(args.dotnet), str(runtime), "--f3m-a7b-wallets", str(manifest_path),
-                        str(output)], check=True, env=env, stdout=log, stderr=subprocess.STDOUT)
+    if args.review_existing:
+        if args.yield_vintage_dir or args.neutral_xau_admission:
+            raise ValueError("Review mode is reserved for the unchanged historical input contract")
+        manifest = read_json(manifest_path)
+        if manifest["Start"] != args.year or manifest["End"] != contract["end"]:
+            raise ValueError("Existing manifest does not match the requested window")
+        for key in ("Xau", "Eur", "Btc"):
+            name = f"{key.lower()}.csv"
+            verify(Path(manifest[key]), contract["input_sha256"][name])
+        if "HISTORICAL_WALLETS 18" not in (args.output / "native.log").read_text():
+            raise ValueError("The previous native replay did not reach terminal output")
+        if {p.name for p in output.glob("*.json.gz")} != {a["Id"] + ".json.gz" for a in manifest["Arms"] + manifest["Medium"]}:
+            raise ValueError("Incomplete terminal receipts")
+    else:
+        args.output.mkdir(parents=True, exist_ok=False)
+        manifest = build_manifest(args, contract)
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+        env = {key: os.environ[key] for key in ("PATH", "HOME", "LANG", "LC_ALL") if key in os.environ}
+        env.update(DOTNET_GCHeapHardLimit=f"{args.heap_mib * 1024**2:X}", DOTNET_gcServer="0")
+        print(f"Start {args.year} through {contract['cutoff_utc']}", flush=True)
+        with (args.output / "native.log").open("w") as log:
+            subprocess.run([str(args.dotnet), str(runtime), "--f3m-a7b-wallets", str(manifest_path),
+                            str(output)], check=True, env=env, stdout=log, stderr=subprocess.STDOUT)
+    cutoff = physical_cutoff(manifest)
 
     exact = None
-    if args.year == 2026:
+    if args.year == 2026 and not (args.neutral_xau_admission or args.yield_vintage_dir):
         proof = read_json(RESEARCH / "f3m_a7_native_growth" / "A7_NATIVE_WALLETS_PARITY.json")
         for r in proof["arms"]:
             verify(output / f"{r['mode']}-{r['initial']}-{r['cost']}.json.gz", r["native_receipt_sha256"])
@@ -143,7 +191,7 @@ def main(args):
             raise ValueError("Replay did not use the intended in-memory Medium policy")
         if summary["TotalContributions"] != 100 or receipt["CashFlows"] or not summary["ClockMonotonic"]:
             raise ValueError("Replay changed the initial wallet or rewound time")
-        if instant(summary["ActualCutoff"]) != instant(contract["cutoff_utc"]):
+        if instant(summary["ActualCutoff"]) != cutoff:
             raise ValueError(f"Unmatched final time: {summary['ActualCutoff']}")
         flips = selector["Switches"]
         for switch in flips:
@@ -168,14 +216,21 @@ def main(args):
                      "missing_evidence": selector["Missing"], "terminal_mode": selector["Mode"],
                      "errors": summary["ErrorCount"], "open_positions": summary["OpenPositions"],
                      "forced_closes": summary["TerminalForcedCloses"], "receipt_sha256": sha(path)})
-    report = {"classification": "ACTUAL_NATIVE_MEDIUM_HISTORICAL_PILOT", "continuous": args.continuous,
-              "start": args.year, "input_cutoff": contract["cutoff_utc"],
+    transformed = args.neutral_xau_admission or args.yield_vintage_dir
+    classification = ("ACTUAL_XAU_ADMISSION_DIAGNOSTIC" if transformed else "ACTUAL_NATIVE_MEDIUM_HISTORICAL_PILOT")
+    report = {"classification": classification, "continuous": args.continuous,
+              "xau_admission": "vintage_yield" if args.yield_vintage_dir else "neutral" if args.neutral_xau_admission else "archived",
+              "replay_xau_sha256": sha(Path(manifest["Xau"])) if transformed else contract["input_sha256"]["xau.csv"],
+              "xau_vintage_audit": read_json(args.output / "XAU_VINTAGE_INPUT_AUDIT.json") if args.yield_vintage_dir else None,
+              "start": args.year, "input_cutoff": cutoff.isoformat(),
+              "archived_cutoff": contract["cutoff_utc"],
+              "archived_cutoff_matches": cutoff == instant(contract["cutoff_utc"]),
               "same_price_prefix_2023_2024": args.year in (2023, 2024),
               "price_sha256": {name: contract["input_sha256"][name] for name in PRICE_NAMES},
               "runtime_sha256": sha(runtime), "external_shadow_performance_file": False,
               "shadow_receipts_exact": exact, "evidence": evidence, "cost_arms": rows}
     (args.output / "MEDIUM_HISTORICAL_PILOT.json").write_text(json.dumps(report, indent=2) + "\n")
-    if args.discard_staged_prices and not args.continuous:
+    if args.discard_staged_prices and not (args.continuous or args.shared_prices):
         for name in PRICE_NAMES:
             (args.output / name).unlink()
     print(json.dumps({key: [{k: v for k, v in r.items() if k != "switch_trace"} for r in rows]
@@ -188,5 +243,11 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, type=lambda path: Path(path).resolve(), required=True)
     parser.add_argument("--year", type=int, choices=range(2012, 2027), required=True)
     parser.add_argument("--continuous", action="store_true")
+    parser.add_argument("--heap-mib", type=int, default=1536)
+    parser.add_argument("--shared-prices", type=lambda path: Path(path).resolve())
+    parser.add_argument("--review-existing", action="store_true")
     parser.add_argument("--discard-staged-prices", action="store_true")
+    admission = parser.add_mutually_exclusive_group()
+    admission.add_argument("--neutral-xau-admission", action="store_true")
+    admission.add_argument("--yield-vintage-dir", type=lambda path: Path(path).resolve())
     main(parser.parse_args())
