@@ -49,6 +49,7 @@ jobs:
           python research/f3m_a7_native_growth/apply_native_growth.py "$RUNNER_TEMP/candidate"
           python research/f3m_a7c/apply_a7c.py "$RUNNER_TEMP/candidate"
           python research/f3m_a7c/apply_shared_market_inputs.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7c/apply_dwell_challenger.py "$RUNNER_TEMP/candidate"
           dotnet publish "$source/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/control" | tee "$evidence/control-build.log"
           dotnet publish "$RUNNER_TEMP/candidate/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/runtime" | tee "$evidence/candidate-build.log"
           sha256sum "$RUNNER_TEMP/control/NovemberReplay.dll" "$RUNNER_TEMP/runtime/NovemberReplay.dll" | tee "$evidence/dll.log"

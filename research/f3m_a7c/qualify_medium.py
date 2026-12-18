@@ -15,6 +15,7 @@ sys.path.insert(0, str(RESEARCH / "f3m_a7"))
 from qualify_historical_lifecycle import FLAGS, LOCKS, PROFILE, sha, stage_price, verify
 
 ARCHIVE = RESEARCH / "cp212_multi_expert" / "CP220F4C_HISTORICAL_PILOT_20261216"
+F3_CONTINUOUS = ARCHIVE.parent / "CP220F3_FINAL_20261215" / "EXT_2012_RESULTS.json"
 PRICE_NAMES = ("xau.csv", "eur.csv", "btc.csv")
 
 
@@ -181,6 +182,11 @@ def main(args):
         exact = len(proof["arms"])
     protected = read_json(ARCHIVE / "F3_MEDIUM_MATRIX_30_ROLLING_TERMINAL_20261217.json")
     prior = {r["cost"]: r for r in protected["rows"] if r["start"] == args.year} if not args.continuous else {}
+    if args.continuous:
+        archived_f3 = read_json(F3_CONTINUOUS)["adaptive"]
+        prior = {r["cost"]: {"F3": r["EndingBalance"]} for entries in archived_f3 for r in entries if r["valid"]}
+        if prior.keys() != {1, 2}:
+            raise ValueError("Missing protected continuous F3 controls")
     evidence = read_json(output / "medium-evidence.json")
     rows = []
     for cost in (1, 2):
@@ -191,6 +197,8 @@ def main(args):
                  "EpisodeGuardEnabled", "EpisodeScaleSupportEnabled", "EpisodeMediumAnchorEnabled")
         if not all(selector[k] for k in flags) or selector["Hash"] is not None:
             raise ValueError("Replay did not use the intended in-memory Medium policy")
+        if f"; {args.dwell_days}d dwell, two evaluations;" not in selector["Policy"]:
+            raise ValueError("Replay runtime did not report the requested confirmation dwell")
         if summary["TotalContributions"] != 100 or receipt["CashFlows"] or not summary["ClockMonotonic"]:
             raise ValueError("Replay changed the initial wallet or rewound time")
         if instant(summary["ActualCutoff"]) != cutoff:
@@ -205,8 +213,6 @@ def main(args):
             raise ValueError("Order ledger does not reconcile with the main wallet")
         old = prior.get(cost, {})
         f3 = old.get("F3")
-        if args.continuous:
-            f3 = protected["continuous_references"]["I"]["normal" if cost == 1 else "stress"]
         frozen = old.get("balance")
         birth = instant(f"{args.year}-01-01T00:00:00Z")
         span = (instant(summary["ActualCutoff"]) - birth).total_seconds() / 86400

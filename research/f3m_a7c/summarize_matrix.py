@@ -26,6 +26,7 @@ def summarize(paths, sampled_mc=None):
             rows[key] = {
                 "continuous": key[0], "start": key[1], "cutoff": report["input_cutoff"],
                 **{k: v for k, v in row.items() if k != "switch_trace"},
+                "f3_improvement_pct": 100 * (row["candidate"] / row["f3"] - 1) if row["f3"] else None,
                 "mc_sampled_equity_p95": mc_by_receipt.get(row["receipt_sha256"]),
                 "mc_controller_in_loop_p95": None,
                 "historical_risk_pass": row["floating_dd"] < 60 and row["max_margin"] <= 50,

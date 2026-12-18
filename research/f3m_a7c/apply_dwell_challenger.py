@@ -22,6 +22,9 @@ def apply(root):
   }
  }
  public void Advance(DateTime at,double wallet,bool idle,bool btcReady){''')
+    source = change(source, 'Policy="14/28/84d',
+                    'Policy=$"14/28/84d')
+    source = change(source, "; 7d dwell, two evaluations;", "; {MediumDwellDays}d dwell, two evaluations;")
     path.write_text(source)
 
 
