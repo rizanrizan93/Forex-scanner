@@ -56,7 +56,9 @@ def prices(args, contract):
             verify(dst, expected)
             result[name] = dst
             continue
-        dst = args.output / name
+        directory = getattr(args, "staging_directory", None) or args.output
+        directory.mkdir(parents=True, exist_ok=True)
+        dst = directory / name
         if name == "btc.csv" and expected == "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567":
             with src.open("rb") as rows, dst.open("wb") as target:
                 target.writelines(islice(rows, 44641))
@@ -172,6 +174,12 @@ def main(args):
         manifest = read_json(manifest_path)
         if manifest["Start"] != args.year or manifest["End"] != contract["end"]:
             raise ValueError("Existing manifest does not match the requested window")
+        staged = args.staging_directory
+        if staged and not (args.continuous or args.shared_prices):
+            if any(Path(manifest[key]).parent != staged for key in ("Xau", "Eur", "Btc")):
+                raise ValueError("Existing manifest requires its original temporary price directory")
+            if not all((staged / name).is_file() for name in PRICE_NAMES):
+                prices(args, contract)
         for key in ("Xau", "Eur", "Btc"):
             name = f"{key.lower()}.csv"
             verify(Path(manifest[key]), contract["input_sha256"][name])
@@ -264,7 +272,7 @@ def main(args):
     (args.output / "MEDIUM_HISTORICAL_PILOT.json").write_text(json.dumps(report, indent=2) + "\n")
     if args.discard_staged_prices and not (args.continuous or args.shared_prices):
         for name in PRICE_NAMES:
-            (args.output / name).unlink()
+            ((args.staging_directory or args.output) / name).unlink()
     print(json.dumps({key: [{k: v for k, v in r.items() if k != "switch_trace"} for r in rows]
                       if key == "cost_arms" else report[key] for key in ("start", "cost_arms")}), flush=True)
 
@@ -279,12 +287,15 @@ if __name__ == "__main__":
     parser.add_argument("--dwell-days", type=int, choices=(7, 21), default=7)
     parser.add_argument("--cohort-births", action="store_true")
     parser.add_argument("--shared-prices", type=lambda path: Path(path).resolve())
+    parser.add_argument("--staging-directory", type=lambda path: Path(path).resolve())
     parser.add_argument("--review-existing", action="store_true")
     parser.add_argument("--discard-staged-prices", action="store_true")
     admission = parser.add_mutually_exclusive_group()
     admission.add_argument("--neutral-xau-admission", action="store_true")
     admission.add_argument("--yield-vintage-dir", type=lambda path: Path(path).resolve())
     parsed = parser.parse_args()
+    if parsed.staging_directory and (parsed.shared_prices or parsed.continuous or parsed.staging_directory == parsed.canonical):
+        parser.error("Use a separate staging directory only for a rolling window that stages its own prices")
     if parsed.cohort_births and (parsed.dwell_days != 7 or parsed.yield_vintage_dir or parsed.neutral_xau_admission):
         parser.error("Test cohort births separately from the dwell and admission diagnostics")
     main(parsed)

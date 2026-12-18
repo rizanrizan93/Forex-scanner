@@ -13,9 +13,12 @@ from summarize_matrix import summarize
 
 
 def record_matrix(root):
-    paths = sorted(root.glob("*/MEDIUM_HISTORICAL_PILOT.json"))
-    for path in paths:
+    paths = []
+    for path in sorted(root.glob("*/MEDIUM_HISTORICAL_PILOT.json")):
         data = json.loads(path.read_text())
+        if data["classification"] != "ACTUAL_NATIVE_MEDIUM_HISTORICAL_PILOT":
+            continue
+        paths.append(path)
         for row in data["cost_arms"]:
             receipt = path.parent / "receipts" / f"Medium-{row['cost']}.json.gz"
             if sha(receipt) != row["receipt_sha256"]:
@@ -28,7 +31,7 @@ def record_matrix(root):
 
 def run(args):
     jobs = [(True, 2012)] if args.continuous else []
-    jobs.extend((False, year) for year in sorted(set(args.years)))
+    jobs.extend((False, year) for year in dict.fromkeys(args.years))
     if not jobs:
         raise ValueError("Specify rolling years, continuous, or both")
     root = args.output
@@ -53,8 +56,11 @@ def run(args):
                        "--year", str(year), "--dotnet", str(args.dotnet), "--runtime", str(args.runtime),
                        "--canonical", str(args.canonical), "--output", str(output),
                        "--heap-mib", str(args.heap_mib), "--discard-staged-prices"]
+            staging = args.staging_root / label if args.staging_root and not continuous else output
             if continuous:
                 command.append("--continuous")
+            elif staging != output:
+                command.extend(("--staging-directory", str(staging)))
             if complete_receipts:
                 command.append("--review-existing")
             try:
@@ -62,7 +68,7 @@ def run(args):
             except subprocess.CalledProcessError:
                 if not list((output / "receipts").glob("*.json.gz")):
                     for name in PRICE_NAMES:
-                        (output / name).unlink(missing_ok=True)
+                        (staging / name).unlink(missing_ok=True)
                 raise
             record_matrix(root)
 
@@ -73,5 +79,6 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, type=lambda path: Path(path).resolve(), required=True)
     parser.add_argument("--years", type=int, nargs="*", choices=range(2012, 2027), default=list(range(2012, 2027)))
     parser.add_argument("--continuous", action="store_true")
+    parser.add_argument("--staging-root", type=lambda path: Path(path).resolve())
     parser.add_argument("--heap-mib", type=int, default=1900)
     run(parser.parse_args())
