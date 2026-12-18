@@ -71,7 +71,8 @@ def prices(args, contract):
 
 def supplemental_cohorts(args, contract):
     oldest = max(2012, contract.get("warmup", 2012), args.year - 2)
-    older_years = range(oldest, min(oldest + 1, args.year) if args.compact_cohorts else args.year)
+    oldest_only = args.compact_cohorts or args.cohort_drought_gate
+    older_years = range(oldest, min(oldest + 1, args.year) if oldest_only else args.year)
     birthdays = {year: {100} for year in older_years}
     if args.year < contract["end"]:
         birthdays[args.year + 1] = {500} if args.compact_cohorts else {100, 500, 2500}
@@ -139,6 +140,8 @@ def build_manifest(args, contract):
                     main["RESEARCH_F3M_DWELL_DAYS"] = str(args.dwell_days)
                 if args.episode_protection:
                     main["RESEARCH_F3M_GUARD_ALL_BIRTHS"] = "1"
+                if args.cohort_drought_gate:
+                    main["RESEARCH_F3M_COHORT_DROUGHT_GATE"] = "1"
                 manifest["Medium"].append({"Id": f"Medium-{cost}", "Profile": str(path), "Settings": main})
     if args.cohort_births:
         # Paper accounts can earn experience before the main wallet starts. Once
@@ -243,6 +246,8 @@ def main(args):
             raise ValueError("Replay runtime did not report the requested confirmation dwell")
         if selector["Policy"].endswith(" | all-birth episode guard") != args.episode_protection:
             raise ValueError("Replay runtime did not report the requested episode protection")
+        if selector["Policy"].endswith(" | younger cohort gated by 84-day evidence drought") != args.cohort_drought_gate:
+            raise ValueError("Replay runtime did not report the requested cohort drought gate")
         if summary["TotalContributions"] != 100 or receipt["CashFlows"] or not summary["ClockMonotonic"]:
             raise ValueError("Replay changed the initial wallet or rewound time")
         if instant(summary["ActualCutoff"]) != cutoff:
@@ -279,7 +284,8 @@ def main(args):
     report = {"classification": classification, "continuous": args.continuous,
               "native_shadow_wallets": len(manifest["Arms"]),
               "shadow_workers": args.shadow_workers,
-              "cohort_birth_policy": ("oldest_100_anniversary_500" if args.compact_cohorts else "coverage")
+              "cohort_birth_policy": ("drought_gated_anniversary_scale" if args.cohort_drought_gate
+                                      else "oldest_100_anniversary_500" if args.compact_cohorts else "coverage")
               if args.cohort_births else None,
               "selector_dwell_days": args.dwell_days,
               "xau_admission": "vintage_yield" if args.yield_vintage_dir else "neutral" if args.neutral_xau_admission else "archived",
@@ -310,6 +316,7 @@ if __name__ == "__main__":
     parser.add_argument("--dwell-days", type=int, choices=(7, 21), default=7)
     parser.add_argument("--cohort-births", action="store_true")
     parser.add_argument("--compact-cohorts", action="store_true")
+    parser.add_argument("--cohort-drought-gate", action="store_true")
     parser.add_argument("--episode-protection", action="store_true")
     parser.add_argument("--shadow-workers", type=int, choices=range(1, 9), default=1)
     parser.add_argument("--shared-prices", type=lambda path: Path(path).resolve())
@@ -325,6 +332,8 @@ if __name__ == "__main__":
         parser.error("Test the incumbent guard separately from the other historical diagnostics")
     if parsed.compact_cohorts and not parsed.cohort_births:
         parser.error("--compact-cohorts requires --cohort-births")
+    if parsed.cohort_drought_gate and (not parsed.cohort_births or parsed.compact_cohorts):
+        parser.error("--cohort-drought-gate requires full anniversary scales and --cohort-births")
     if parsed.staging_directory and (parsed.shared_prices or parsed.continuous or parsed.staging_directory == parsed.canonical):
         parser.error("Use a separate staging directory only for a rolling window that stages its own prices")
     if parsed.cohort_births and (parsed.dwell_days != 7 or parsed.yield_vintage_dir or parsed.neutral_xau_admission):
