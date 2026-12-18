@@ -1,0 +1,22 @@
+[Unit]
+Description=RIZAN F3M isolated portfolio bridge
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+UMask=0077
+WorkingDirectory=/opt/rizan-f3m
+StateDirectory=rizan-f3m-bridge
+Environment=F3M_BRIDGE_STATE_DIR=/var/lib/rizan-f3m-bridge
+EnvironmentFile=/etc/rizan/f3m-bridge.env
+ExecStart=/opt/rizan-f3m/.venv/bin/python -m research.f3m_a9.portfolio_bridge.server
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

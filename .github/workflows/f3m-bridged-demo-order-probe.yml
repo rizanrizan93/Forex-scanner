@@ -1,0 +1,54 @@
+name: F3M bridged cTrader DEMO order probe
+
+on:
+  push:
+    branches: [research/f3m-a7c-native-medium-20261218]
+    paths:
+      - '.github/workflows/f3m-bridged-demo-order-probe.yml'
+      - 'research/f3m_a9/portfolio_bridge/**'
+      - 'research/f3m_a9/bridged_order_probe/*.cs'
+      - 'research/f3m_a9/bridged_order_probe/*.csproj'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Test isolated state, leases, reconnect and SDK wire protocol
+        run: |
+          python -m pip install pytest websockets==15.0.1
+          python -m pytest research/f3m_a9/portfolio_bridge -q
+          dir=research/f3m_a9/portfolio_bridge/dotnet
+          dotnet build "$dir/PortfolioBridgeLoopback.csproj" -c Release
+          python -m research.f3m_a9.portfolio_bridge.loopback_check dotnet "$dir/bin/Release/net8.0/PortfolioBridgeLoopback.dll"
+      - name: Compile the cTrader Algo and hash the package
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=research/f3m_a9/bridged_order_probe
+          dotnet build "$dir/RizanF3mBridgedDemoOrderProbe.csproj" -c Release
+          mapfile -t arr < <(find "$dir/bin/Release/net6.0" -maxdepth 1 -type f -name '*.algo')
+          test "${#arr[@]}" -eq 1
+          out="$RUNNER_TEMP/bridged-probe"
+          mkdir -p "$out"
+          cp "${arr[0]}" "$out/RizanF3mBridgedDemoOrderProbe.algo"
+          cd "$out"
+          sha256sum RizanF3mBridgedDemoOrderProbe.algo > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RizanF3mBridgedDemoOrderProbe
+          path: ${{ runner.temp }}/bridged-probe/
+          if-no-files-found: error

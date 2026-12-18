@@ -1,0 +1,38 @@
+"""Run the native .NET client against a fresh local bridge with synthetic inputs."""
+import argparse
+import asyncio
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from websockets.asyncio.server import serve
+
+from .server import Bridge, PortfolioStore
+
+
+async def main(dotnet, fixture):
+    with TemporaryDirectory() as folder:
+        store = PortfolioStore(Path(folder) / "f3m-portfolios.sqlite3")
+        token = "synthetic-local-integration-token"
+        bridge = Bridge(store, token, ["1234"])
+        try:
+            async with serve(bridge.handle, "127.0.0.1", 0) as server:
+                port = server.sockets[0].getsockname()[1]
+                child = await asyncio.create_subprocess_exec(dotnet, fixture, f"ws://127.0.0.1:{port}/f3m/portfolio", token)
+                try:
+                    outcome = await asyncio.wait_for(child.wait(), 25)
+                except TimeoutError:
+                    child.kill()
+                    await child.wait()
+                    raise
+                if outcome:
+                    raise RuntimeError(f".NET loopback fixture exited with {outcome}")
+        finally:
+            store.db.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dotnet")
+    parser.add_argument("fixture")
+    args = parser.parse_args()
+    asyncio.run(main(args.dotnet, args.fixture))

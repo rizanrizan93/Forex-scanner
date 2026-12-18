@@ -1,0 +1,27 @@
+{
+  "classification": "F3M_BRIDGED_DEMO_ORDER_PREFLIGHT",
+  "frozen_native": "f2878471425b6371b384c1f88ba43677a5a83a83",
+  "local_algo_sha256": "95ae7c6ce5cb1133cf5bd83a87ba48066dc2969686629b667fd49553f5e5522b",
+  "sdk_build": {
+    "status": "PASS",
+    "warnings": 0,
+    "errors": 0
+  },
+  "portfolio_bridge_fixtures": 3,
+  "native_dotnet_to_python_loopback": "PASS",
+  "tested_result": [
+    "account and contract isolation",
+    "checkpoint CAS",
+    "stale/future intent rejection",
+    "margin and checkpoint version rejection",
+    "lease overlap",
+    "durable order deduplication",
+    "broker acknowledgment idempotency",
+    "restart with unresolved order"
+  ],
+  "wss_vps_roundtrip": "PENDING",
+  "ctrader_demo_fill_and_close": "PENDING",
+  "orders_sent_in_testing": 0,
+  "autonomous_real_tick_donor_integration": false,
+  "live_armed": false
+}
