@@ -1,0 +1,145 @@
+{
+  "classification": "SAMPLED_EQUITY_MONTE_CARLO",
+  "input_classification": "ACTUAL_NATIVE_MEDIUM_COHORT_BIRTH_DIAGNOSTIC",
+  "numpy_version": "2.3.5",
+  "scope": "Bootstraps observed historical equity returns. The selector, sizing and broker execution do not run on resampled paths.",
+  "legacy_method": "research/rizan_v8_unified_20261205/audit_results.py::sampled_equity",
+  "rows": [
+    {
+      "continuous": false,
+      "start": 2023,
+      "cost": 1,
+      "receipt_sha256": "986a4aa029e9ff44e3391462db7a00d840c4c7f49df0e2a361509a0eac744329",
+      "equity_observations_with_endpoints": 4606,
+      "mc_sampled_equity_p95": 86.31884510470226,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 86.31884510470226,
+          "p99": 91.99175657050962,
+          "breach60": 3100
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 84.9638311728688,
+          "p99": 90.57338435311975,
+          "breach60": 3036
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 83.77767933773868,
+          "p99": 89.79963561438406,
+          "breach60": 2992
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 81.87690972583079,
+          "p99": 87.78098062838009,
+          "breach60": 2864
+        }
+      }
+    },
+    {
+      "continuous": false,
+      "start": 2023,
+      "cost": 2,
+      "receipt_sha256": "0582eef13eefafe5102e59792d90e719df93c9e5231c9ddd5915fac0f37057aa",
+      "equity_observations_with_endpoints": 4610,
+      "mc_sampled_equity_p95": 86.5148999633016,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 86.5148999633016,
+          "p99": 92.81925220549927,
+          "breach60": 3336
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 85.045213184781,
+          "p99": 90.69538820504876,
+          "breach60": 3142
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 84.9873499054547,
+          "p99": 91.14597634184406,
+          "breach60": 3198
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 84.11387455224599,
+          "p99": 90.16691679731792,
+          "breach60": 3179
+        }
+      }
+    },
+    {
+      "continuous": false,
+      "start": 2024,
+      "cost": 1,
+      "receipt_sha256": "e0b5846e539020b37d055a0c03d69a119970b362da292b3207fcbcbad0dca6eb",
+      "equity_observations_with_endpoints": 2317,
+      "mc_sampled_equity_p95": 81.83233700110412,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 81.83233700110412,
+          "p99": 89.60832760453971,
+          "breach60": 2366
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 81.12038308763503,
+          "p99": 88.09801626134313,
+          "breach60": 2276
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 78.39695325731958,
+          "p99": 85.46082848112282,
+          "breach60": 2100
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 76.71118042540677,
+          "p99": 84.02497278515048,
+          "breach60": 1752
+        }
+      }
+    },
+    {
+      "continuous": false,
+      "start": 2024,
+      "cost": 2,
+      "receipt_sha256": "78aad6db4e81b7f238f3356ce7d26aa672d06d6c43ec3fa1fc2537964d11542e",
+      "equity_observations_with_endpoints": 2409,
+      "mc_sampled_equity_p95": 81.42280764227348,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 81.42280764227348,
+          "p99": 88.9684260427306,
+          "breach60": 2216
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 81.28325520161579,
+          "p99": 88.24927421309796,
+          "breach60": 2248
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 78.44104359341839,
+          "p99": 85.62301231656804,
+          "breach60": 2023
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 77.20956724150126,
+          "p99": 84.90122436860821,
+          "breach60": 1845
+        }
+      }
+    }
+  ]
+}

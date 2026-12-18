@@ -1,0 +1,542 @@
+{
+  "classification": "ACTUAL_NATIVE_MEDIUM_COHORT_BIRTH_DIAGNOSTIC",
+  "continuous": false,
+  "native_shadow_wallets": 30,
+  "cohort_birth_policy": "oldest_100_anniversary_500",
+  "selector_dwell_days": 7,
+  "xau_admission": "archived",
+  "replay_xau_sha256": "71f1b926e217c7b4c88bee6dfe942ea9019aff83696b03c2aea225e656b0df2c",
+  "xau_vintage_audit": null,
+  "start": 2023,
+  "input_cutoff": "2026-10-09T20:59:00+00:00",
+  "archived_cutoff": "2026-10-09T20:59:00Z",
+  "archived_cutoff_matches": true,
+  "same_price_prefix_2023_2024": true,
+  "price_sha256": {
+    "xau.csv": "71f1b926e217c7b4c88bee6dfe942ea9019aff83696b03c2aea225e656b0df2c",
+    "eur.csv": "85562b87aac7eeca4b26e651db97abd6e1bc76f819527845019ac35b6941a6e2",
+    "btc.csv": "e03431adc12dd66374cb75ce6ced0589e6bd546d4d13a3d635336f80cf6e472c"
+  },
+  "runtime_sha256": "79a8527525f424eebdf77b62a1e966c07581c92e6154d56d8cd2d7b7273dfd4f",
+  "external_shadow_performance_file": false,
+  "shadow_receipts_exact": null,
+  "evidence": {
+    "birth": "2023-01-01T00:00:00Z",
+    "certified": "2026-10-09T20:59:00Z",
+    "unpublished": 0,
+    "cohorts": [
+      {
+        "id": "Y2023_C100",
+        "birth": "2023-01-01T00:00:00Z",
+        "capital": 100,
+        "events": 333636,
+        "marks": {
+          "I": 1377,
+          "X": 1377,
+          "M": 1269
+        }
+      },
+      {
+        "id": "Y2023_C500",
+        "birth": "2023-01-01T00:00:00Z",
+        "capital": 500,
+        "events": 440473,
+        "marks": {
+          "I": 1377,
+          "X": 1377,
+          "M": 1269
+        }
+      },
+      {
+        "id": "Y2023_C2500",
+        "birth": "2023-01-01T00:00:00Z",
+        "capital": 2500,
+        "events": 528408,
+        "marks": {
+          "I": 1377,
+          "X": 1377,
+          "M": 1269
+        }
+      },
+      {
+        "id": "Y2021_C100",
+        "birth": "2021-01-01T00:00:00Z",
+        "capital": 100,
+        "events": 494423,
+        "marks": {
+          "I": 2107,
+          "X": 2107,
+          "M": 1981
+        }
+      },
+      {
+        "id": "Y2024_C500",
+        "birth": "2024-01-01T00:00:00Z",
+        "capital": 500,
+        "events": 288719,
+        "marks": {
+          "I": 1012,
+          "X": 1012,
+          "M": 935
+        }
+      }
+    ]
+  },
+  "cost_arms": [
+    {
+      "cost": 1,
+      "f3": 509.4677691002404,
+      "medium_frozen": 255179.50505329078,
+      "candidate": 111052.58502546593,
+      "improvement_pct": -56.48060176216969,
+      "floating_dd": 61.616030085103034,
+      "max_margin": 45.04501417550646,
+      "baskets": 422,
+      "baskets_per_month": 9.322058585613206,
+      "switches": 5,
+      "switch_trace": [
+        {
+          "At": "2023-01-05T08:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Wallet": 95.62299999999904,
+          "Evidence": [
+            {
+              "Mode": "I",
+              "N": 0,
+              "S": 0,
+              "RecentN": 0,
+              "RecentS": 0,
+              "DD": 0,
+              "StartN": 104.549549999952,
+              "StartS": 65.79890000000644,
+              "Known": "2023-01-04T00:00:00Z",
+              "Observations": 14
+            },
+            {
+              "Mode": "M",
+              "N": 0.27815688047795195,
+              "S": 0.20917279232737312,
+              "RecentN": 0.2017002638297855,
+              "RecentS": 0.15116358546118389,
+              "DD": 0.0660963259857289,
+              "StartN": 288.34911154610154,
+              "StartS": 226.92482662136067,
+              "Known": "2023-01-04T00:00:00Z",
+              "Observations": 14
+            }
+          ],
+          "FallbackPairwise": false,
+          "Cohort": "Y2021_C100"
+        },
+        {
+          "At": "2023-10-17T10:30:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 505.48384041002566,
+          "Evidence": [
+            {
+              "Mode": "X",
+              "N": 0.40505004151771506,
+              "S": 0.4169784650784346,
+              "RecentN": 0.23559071974940762,
+              "RecentS": 0.2434222520844102,
+              "DD": 0.17974431935534885,
+              "StartN": 147.85520000000508,
+              "StartS": 140.77520000000868,
+              "Known": "2023-10-16T00:00:00Z",
+              "Observations": 14
+            },
+            {
+              "Mode": "M",
+              "N": -0.12516596190664553,
+              "S": -0.11092591749658955,
+              "RecentN": -0.08720890082239707,
+              "RecentS": -0.07582939403369143,
+              "DD": 0.1833306270309557,
+              "StartN": 592.3896623486636,
+              "StartS": 488.86277939137494,
+              "Known": "2023-10-16T00:00:00Z",
+              "Observations": 14
+            }
+          ],
+          "FallbackPairwise": false,
+          "Cohort": null
+        },
+        {
+          "At": "2023-11-03T07:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 467.33744041002853,
+          "Evidence": [
+            {
+              "Mode": "X",
+              "N": 0.012700518757957493,
+              "S": 0.005406469897692844,
+              "RecentN": -0.05986158116557521,
+              "RecentS": -0.06644799931063898,
+              "DD": 0.11540138034409508,
+              "StartN": 185.4329500000061,
+              "StartS": 177.55295000001013,
+              "Known": "2023-11-02T00:00:00Z",
+              "Observations": 11
+            },
+            {
+              "Mode": "M",
+              "N": 0.2699570983666282,
+              "S": 0.09992875803034962,
+              "RecentN": 0.2095260421645867,
+              "RecentS": 0.08477708887043058,
+              "DD": 0.18041736577343226,
+              "StartN": 539.7701075919134,
+              "StartS": 451.12525248357645,
+              "Known": "2023-11-02T00:00:00Z",
+              "Observations": 11
+            }
+          ],
+          "FallbackPairwise": false,
+          "Cohort": null
+        },
+        {
+          "At": "2023-11-21T14:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 475.4508075198606,
+          "Evidence": [
+            {
+              "Mode": "X",
+              "N": 0.14767073715005757,
+              "S": 0.1461870808698773,
+              "RecentN": 0.09968611425476122,
+              "RecentS": 0.1001932004249583,
+              "DD": 0.09700465852905205,
+              "StartN": 174.65835000000658,
+              "StartS": 166.13835000001097,
+              "Known": "2023-11-20T00:00:00Z",
+              "Observations": 13
+            },
+            {
+              "Mode": "M",
+              "N": 0.09073232320337052,
+              "S": 0.02964523175713299,
+              "RecentN": 0.054258335366327626,
+              "RecentS": 0.020733662779888102,
+              "DD": 0.12551070004349052,
+              "StartN": 582.0487133731663,
+              "StartS": 461.8665708477758,
+              "Known": "2023-11-20T00:00:00Z",
+              "Observations": 13
+            }
+          ],
+          "FallbackPairwise": false,
+          "Cohort": null
+        },
+        {
+          "At": "2023-12-12T12:50:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 526.2707075198646,
+          "Evidence": [
+            {
+              "Mode": "X",
+              "N": 0.07281829500313777,
+              "S": 0.06403106223817515,
+              "RecentN": 0.001283648465932665,
+              "RecentS": -0.005634988673539774,
+              "DD": 0.09700465852905205,
+              "StartN": 193.38675000000768,
+              "StartS": 183.58675000001278,
+              "Known": "2023-12-11T00:00:00Z",
+              "Observations": 11
+            },
+            {
+              "Mode": "M",
+              "N": 0.40318816210325537,
+              "S": 0.15779546025988833,
+              "RecentN": 0.29322802847722784,
+              "RecentS": 0.11721970901424833,
+              "DD": 0.12551070004349052,
+              "StartN": 614.5021818125002,
+              "StartS": 471.5427209604432,
+              "Known": "2023-12-11T00:00:00Z",
+              "Observations": 11
+            }
+          ],
+          "FallbackPairwise": false,
+          "Cohort": null
+        }
+      ],
+      "evaluations": 858,
+      "missing_evidence": 746,
+      "terminal_mode": "M",
+      "errors": 0,
+      "open_positions": 0,
+      "forced_closes": 0,
+      "receipt_sha256": "986a4aa029e9ff44e3391462db7a00d840c4c7f49df0e2a361509a0eac744329"
+    },
+    {
+      "cost": 2,
+      "f3": 259.0889991937653,
+      "medium_frozen": 240434.0829019434,
+      "candidate": 159890.96008275275,
+      "improvement_pct": -33.49904549599096,
+      "floating_dd": 63.719096939575124,
+      "max_margin": 46.093355747132314,
+      "baskets": 446,
+      "baskets_per_month": 9.852223054937179,
+      "switches": 7,
+      "switch_trace": [
+        {
+          "At": "2023-01-05T08:00:00Z",
+          "From": "I",
+          "To": "M",
+          "Wallet": 95.35900000000014,
+          "Evidence": [
+            {
+              "Mode": "I",
+              "N": 0,
+              "S": 0,
+              "RecentN": 0,
+              "RecentS": 0,
+              "DD": 0,
+              "StartN": 104.549549999952,
+              "StartS": 65.79890000000644,
+              "Known": "2023-01-04T00:00:00Z",
+              "Observations": 14
+            },
+            {
+              "Mode": "M",
+              "N": 0.27815688047795195,
+              "S": 0.20917279232737312,
+              "RecentN": 0.2017002638297855,
+              "RecentS": 0.15116358546118389,
+              "DD": 0.0660963259857289,
+              "StartN": 288.34911154610154,
+              "StartS": 226.92482662136067,
+              "Known": "2023-01-04T00:00:00Z",
+              "Observations": 14
+            }
+          ],
+          "FallbackPairwise": false,
+          "Cohort": "Y2021_C100"
+        },
+        {
+          "At": "2023-04-04T15:10:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 498.30606637689914,
+          "Evidence": [
+            {
+              "Mode": "X",
+              "N": 0.15446665982336974,
+              "S": 0.1486576016311368,
+              "RecentN": 0.03366368287477604,
+              "RecentS": 0.03170075461015934,
+              "DD": 0.13141650884286626,
+              "StartN": 126.65350000000069,
+              "StartS": 124.69350000000122,
+              "Known": "2023-04-03T00:00:00Z",
+              "Observations": 14
+            },
+            {
+              "Mode": "M",
+              "N": 0.09303803310395285,
+              "S": 0.08227217152829382,
+              "RecentN": -0.019222711338959166,
+              "RecentS": -0.02208990897399346,
+              "DD": 0.19048648134102342,
+              "StartN": 576.2841209022248,
+              "StartS": 518.1609180031486,
+              "Known": "2023-04-03T00:00:00Z",
+              "Observations": 14
+            }
+          ],
+          "FallbackPairwise": false,
+          "Cohort": null
+        },
+        {
+          "At": "2023-04-28T07:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 456.85706637690214,
+          "Evidence": [
+            {
+              "Mode": "X",
+              "N": 0.013498873488357837,
+              "S": 0.011214795324687887,
+              "RecentN": 0,
+              "RecentS": 0,
+              "DD": 0.09212741281790626,
+              "StartN": 125.88970000000148,
+              "StartS": 123.44970000000228,
+              "Known": "2023-04-27T00:00:00Z",
+              "Observations": 13
+            },
+            {
+              "Mode": "M",
+              "N": 0.5474800771993509,
+              "S": 0.5181529433349099,
+              "RecentN": 0.438216033191942,
+              "RecentS": 0.41462935891914426,
+              "DD": 0.19048648134102342,
+              "StartN": 565.3121707661409,
+              "StartS": 506.8402866829822,
+              "Known": "2023-04-27T00:00:00Z",
+              "Observations": 13
+            }
+          ],
+          "FallbackPairwise": false,
+          "Cohort": null
+        },
+        {
+          "At": "2023-05-16T07:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 454.14306637690237,
+          "Evidence": [
+            {
+              "Mode": "X",
+              "N": 0.13128567091691962,
+              "S": 0.1309106058133356,
+              "RecentN": 0.08090896402761327,
+              "RecentS": 0.08124975825755257,
+              "DD": 0.09212741281790626,
+              "StartN": 125.88970000000148,
+              "StartS": 123.44970000000228,
+              "Known": "2023-05-15T00:00:00Z",
+              "Observations": 14
+            },
+            {
+              "Mode": "M",
+              "N": 0.009443799945794987,
+              "S": 0.006096915250239543,
+              "RecentN": 0,
+              "RecentS": 0,
+              "DD": 0.19048648134102342,
+              "StartN": 865.5762818340368,
+              "StartS": 759.024669695818,
+              "Known": "2023-05-15T00:00:00Z",
+              "Observations": 14
+            }
+          ],
+          "FallbackPairwise": false,
+          "Cohort": null
+        },
+        {
+          "At": "2023-11-03T07:30:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 496.7892163769388,
+          "Evidence": [
+            {
+              "Mode": "X",
+              "N": 0.012700518757957493,
+              "S": 0.005406469897692844,
+              "RecentN": -0.05986158116557521,
+              "RecentS": -0.06644799931063898,
+              "DD": 0.11540138034409508,
+              "StartN": 185.4329500000061,
+              "StartS": 177.55295000001013,
+              "Known": "2023-11-02T00:00:00Z",
+              "Observations": 11
+            },
+            {
+              "Mode": "M",
+              "N": 0.2699570983666282,
+              "S": 0.09992875803034962,
+              "RecentN": 0.2095260421645867,
+              "RecentS": 0.08477708887043058,
+              "DD": 0.18041736577343226,
+              "StartN": 539.7701075919134,
+              "StartS": 451.12525248357645,
+              "Known": "2023-11-02T00:00:00Z",
+              "Observations": 11
+            }
+          ],
+          "FallbackPairwise": false,
+          "Cohort": null
+        },
+        {
+          "At": "2023-11-21T14:00:00Z",
+          "From": "M",
+          "To": "X",
+          "Wallet": 564.1015673909401,
+          "Evidence": [
+            {
+              "Mode": "X",
+              "N": 0.14767073715005757,
+              "S": 0.1461870808698773,
+              "RecentN": 0.09968611425476122,
+              "RecentS": 0.1001932004249583,
+              "DD": 0.09700465852905205,
+              "StartN": 174.65835000000658,
+              "StartS": 166.13835000001097,
+              "Known": "2023-11-20T00:00:00Z",
+              "Observations": 13
+            },
+            {
+              "Mode": "M",
+              "N": 0.09073232320337052,
+              "S": 0.02964523175713299,
+              "RecentN": 0.054258335366327626,
+              "RecentS": 0.020733662779888102,
+              "DD": 0.12551070004349052,
+              "StartN": 582.0487133731663,
+              "StartS": 461.8665708477758,
+              "Known": "2023-11-20T00:00:00Z",
+              "Observations": 13
+            }
+          ],
+          "FallbackPairwise": false,
+          "Cohort": null
+        },
+        {
+          "At": "2023-12-12T12:50:00Z",
+          "From": "X",
+          "To": "M",
+          "Wallet": 636.075867390957,
+          "Evidence": [
+            {
+              "Mode": "X",
+              "N": 0.07281829500313777,
+              "S": 0.06403106223817515,
+              "RecentN": 0.001283648465932665,
+              "RecentS": -0.005634988673539774,
+              "DD": 0.09700465852905205,
+              "StartN": 193.38675000000768,
+              "StartS": 183.58675000001278,
+              "Known": "2023-12-11T00:00:00Z",
+              "Observations": 11
+            },
+            {
+              "Mode": "M",
+              "N": 0.40318816210325537,
+              "S": 0.15779546025988833,
+              "RecentN": 0.29322802847722784,
+              "RecentS": 0.11721970901424833,
+              "DD": 0.12551070004349052,
+              "StartN": 614.5021818125002,
+              "StartS": 471.5427209604432,
+              "Known": "2023-12-11T00:00:00Z",
+              "Observations": 11
+            }
+          ],
+          "FallbackPairwise": false,
+          "Cohort": null
+        }
+      ],
+      "evaluations": 859,
+      "missing_evidence": 631,
+      "terminal_mode": "M",
+      "errors": 0,
+      "open_positions": 0,
+      "forced_closes": 0,
+      "receipt_sha256": "0582eef13eefafe5102e59792d90e719df93c9e5231c9ddd5915fac0f37057aa"
+    }
+  ],
+  "guard_only_reference_parity": {
+    "archived_report": "research/cp212_multi_expert/CP220F4C_HISTORICAL_PILOT_20261216/F3_EPISODE_RESULTS_20261217.json",
+    "paired_endpoints_floating_dd_and_switch_counts_exact": true
+  },
+  "promotion": "REJECTED_BOTH_COSTS_MISS_FROZEN_BALANCE_AND_FLOATING_DD"
+}
