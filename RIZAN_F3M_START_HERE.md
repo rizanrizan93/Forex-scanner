@@ -1,3 +1,13 @@
+# CURRENT CHECKPOINT — A7 historical growth streams (2026-12-18)
+Authoritative branch: research/f3m-a7-streaming-growth-20261218.
+- [EUR signal parity](research/f3m_a7_eur/A7_EUR_SIGNAL_PARITY.json) and [M5 financial parity](research/f3m_a7_eur/A7_EUR_FINANCIAL_PARITY.json). The original EUR signal and virtual risk state now advance with minute events. All 501 signals across 5,499,926 exact archived bars matched, including the full floating-point values, physical prefix and future perturbation. Six 2026 M5 controls at $100/$500/$2,500 and both costs matched all 23 fields and receipt SHA-256 without an EUR growth tape.
+- [XAU/BTC growth router decision parity](research/f3m_a7_router/A7_GROWTH_ROUTER_PARITY.json). Chronological trial settlement matched all 817 decisions, including 315 selected, on full historical inputs. Only the shadow settlement scans were replaced. XAU/BTC growth candidate generation and router D1 preparation still run in batch.
+- Opt-ins are `RESEARCH_F3M_NATIVE_EUR_GROWTH=1` for isolated historical donor controls and `RESEARCH_F3M_ROUTER_STREAM=1` for chronological settlement in the research router. The older A7B 18-wallet test uses the protected tape-backed inputs. A joint no-tape 18-wallet qualification remains open.
+- CP136A causal inputs checkpoint 1eb737f8f385b461a4be8134accdebae4745b2ff, [CI 50190458067](https://github.com/rizanrizan93/Forex-scanner/actions/runs/50190458067) passed. Runtime artifact 17179991886. Build evidence 17179847423.
+- Next resolve XAU and BTC native growth generation and fill-clock dependencies, then feed the independent wallets into the existing Medium selector and test one shared real-wallet simulation. A8 and A9 are gated on that combined evidence. The archived continuous primary-book bytes are still missing. The older local workspace and its evidence ZIP contain partial continuous donor receipts but no original continuous book.
+
+---
+
 # CURRENT CHECKPOINT — A7 causal CP136A inputs (2026-12-18)
 Authoritative branch: research/f3m-a7-causal-donor-inputs-20261218.
 - [CAAE financial parity](research/f3m_a7_caae/A7_CAAE_FINANCIAL_PARITY.json) and [one-pass seed plus CAAE financial parity](research/f3m_a7_seed/A7_SEED_2026_FINANCIAL_PARITY.json). Four CP136A controls at $100/$2,500 and paired 1×/2× cost matched every field and the compressed receipt hashes. Both $2,500 arms switched from bootstrap into growth at the same minute as the frozen CAAE control.

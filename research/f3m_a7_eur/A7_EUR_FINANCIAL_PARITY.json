@@ -1,0 +1,64 @@
+{
+  "classification": "ACTUAL_M5_NATIVE_EUR_GROWTH_FINANCIAL_PARITY",
+  "start": "2026-01-01",
+  "input_cutoff": "2026-10-09T20:59:00Z",
+  "mode": "M5 Growth",
+  "runtime_sha256": "4a5460c5a36573c350c55f39153593e22ae520c00dc85a1a79537d2bb81be2df",
+  "passed": true,
+  "arms": [
+    {
+      "initial": 100,
+      "cost": 1,
+      "ending": 76.37071269321187,
+      "fields_compared": 23,
+      "differing_fields": [],
+      "control_receipt_sha256": "4938b70f41f652a5d5b1b978f392b00358b22e5c6decea179db74e0f94305ef2",
+      "candidate_receipt_sha256": "4938b70f41f652a5d5b1b978f392b00358b22e5c6decea179db74e0f94305ef2"
+    },
+    {
+      "initial": 100,
+      "cost": 2,
+      "ending": 65.29486774843988,
+      "fields_compared": 23,
+      "differing_fields": [],
+      "control_receipt_sha256": "c27bc28586e59e9b276fcad4843317c1810d4b7012ae7ec677acca76f986ff8d",
+      "candidate_receipt_sha256": "c27bc28586e59e9b276fcad4843317c1810d4b7012ae7ec677acca76f986ff8d"
+    },
+    {
+      "initial": 500,
+      "cost": 1,
+      "ending": 344.1214332978314,
+      "fields_compared": 23,
+      "differing_fields": [],
+      "control_receipt_sha256": "d0301baa4c7b598cf11bf640bca70b3dc358537d3293751a3a583301f42f74ec",
+      "candidate_receipt_sha256": "d0301baa4c7b598cf11bf640bca70b3dc358537d3293751a3a583301f42f74ec"
+    },
+    {
+      "initial": 500,
+      "cost": 2,
+      "ending": 315.60687885046394,
+      "fields_compared": 23,
+      "differing_fields": [],
+      "control_receipt_sha256": "632d7496c40ce611492b0fa5fc6a91c50611dd3af523d15702ee7d353c8863c5",
+      "candidate_receipt_sha256": "632d7496c40ce611492b0fa5fc6a91c50611dd3af523d15702ee7d353c8863c5"
+    },
+    {
+      "initial": 2500,
+      "cost": 1,
+      "ending": 16223.242791824934,
+      "fields_compared": 23,
+      "differing_fields": [],
+      "control_receipt_sha256": "a3f6676b80371ea7d5d4b703107b044eaf4c3f941c1d21e22617815a2b5b577e",
+      "candidate_receipt_sha256": "a3f6676b80371ea7d5d4b703107b044eaf4c3f941c1d21e22617815a2b5b577e"
+    },
+    {
+      "initial": 2500,
+      "cost": 2,
+      "ending": 9025.589216236813,
+      "fields_compared": 23,
+      "differing_fields": [],
+      "control_receipt_sha256": "31184ea68e2f362cb928cb624e0034dce45713eed304fee20d3e215c63d69068",
+      "candidate_receipt_sha256": "31184ea68e2f362cb928cb624e0034dce45713eed304fee20d3e215c63d69068"
+    }
+  ]
+}

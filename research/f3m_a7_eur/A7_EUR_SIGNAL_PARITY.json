@@ -1,0 +1,18 @@
+{
+  "classification": "ACTUAL_EUR_GROWTH_STREAMING_SIGNAL_PARITY",
+  "rows": 5499926,
+  "last": "2026-10-09T20:58:00Z",
+  "batch": 501,
+  "stream": 501,
+  "fullExact": true,
+  "differenceCount": 0,
+  "firstDifference": [],
+  "batchHash": "233b34c176e77d10b61f1cbf234af71f807ee6a00811e155aa4f81813eb13fbd",
+  "streamHash": "233b34c176e77d10b61f1cbf234af71f807ee6a00811e155aa4f81813eb13fbd",
+  "cutoffExclusive": "2024-01-01T00:00:00Z",
+  "prefix": 379,
+  "prefixExact": true,
+  "futureExact": true,
+  "input_sha256": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+  "signal_test_runtime_sha256": "0f1922b8ce3e9f1eee14355c3ac9650fee10458bfede7f51b7e4e8ff8522f063"
+}

@@ -1,0 +1,26 @@
+{
+  "classification": "ACTUAL_GROWTH_ROUTER_CAUSAL_SETTLEMENT_DECISION_PARITY",
+  "input_sha256": {
+    "eur": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+    "xau": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+    "btc": "1a789e0f8f461addc40bb03adf57eb387d55492816548f28db0160786941caeb"
+  },
+  "runtime_sha256": "1cf0eeaa72ac8235c4784a368b2db86040df28b3603f0aefb7468f73a756ffcd",
+  "reports": {
+    "xau_router.json": {
+      "decisions": 751,
+      "selected": 270,
+      "batch_sha256": "bbc00c390076688abb7a2ae12cf7e4d6d088510f233739ea7dd25c58b04561c9",
+      "stream_sha256": "bbc00c390076688abb7a2ae12cf7e4d6d088510f233739ea7dd25c58b04561c9",
+      "exact": true
+    },
+    "btc_router.json": {
+      "decisions": 66,
+      "selected": 45,
+      "batch_sha256": "df4efa94d6b606c69d40448fd041338fca7bd60c5afc58efa42d8881db1d9624",
+      "stream_sha256": "df4efa94d6b606c69d40448fd041338fca7bd60c5afc58efa42d8881db1d9624",
+      "exact": true
+    }
+  },
+  "passed": true
+}
