@@ -1,5 +1,5 @@
 # CURRENT RESEARCH HANDOFF — 2026-12-18
-Continue from [A7 historical growth streams](https://github.com/rizanrizan93/Forex-scanner/blob/research/f3m-a7-streaming-growth-20261218/RIZAN_F3M_START_HERE.md), checkpoint `a156ee5c49b611702bb85fc2baa0a011901d0eb5`. That branch contains the verified A7 financial lifecycle, A7B historical wallet interleaving, causal CP136A seed and CAAE inputs, and the EUR growth and XAU/BTC shadow settlement work. The A6D handoff and evidence remain below and at their original commit.
+Continue from [the active A7C and A8 research branch](https://github.com/rizanrizan93/Forex-scanner/blob/research/f3m-a7c-native-medium-20261218/RIZAN_F3M_START_HERE.md). It records the verified native wallet lifecycle, completed historical replay arms, remaining qualification failures and reproducible continuation. The A6D evidence is preserved below and in its original commit.
 
 ---
 
