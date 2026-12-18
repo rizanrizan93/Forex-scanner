@@ -6,7 +6,9 @@ on:
     branches: [research/f3m-a7c-native-medium-20261218]
     paths:
       - .github/workflows/f3m-ctrader-demo-market-preflight.yml
-      - research/f3m_ctrader_preflight/**
+      - research/f3m_ctrader_preflight/probe.py
+      - research/f3m_ctrader_preflight/RizanF3mDemoFeedProbe.cs
+      - research/f3m_ctrader_preflight/RizanF3mDemoFeedProbe.csproj
 
 permissions:
   contents: read

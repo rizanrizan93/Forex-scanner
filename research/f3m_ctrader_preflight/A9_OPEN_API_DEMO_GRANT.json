@@ -1,0 +1,12 @@
+{
+  "classification": "FP_MARKETS_DEMO_OPEN_API_READ_ONLY",
+  "utc_started": "2026-12-18T15:15:42.764482+00:00",
+  "stage": "demo_grant",
+  "passed": false,
+  "error_class": "CollectorUnavailable",
+  "failure_reason": "OAUTH_ACCESS_REJECTED",
+  "utc_finished": "2026-12-18T15:15:46.216044+00:00",
+  "github_run": 50324300118,
+  "artifact_id": 17239725738,
+  "archive_sha256": "02fe559f257fd222e9c129dfbf4e6baa6a1f6f13cfe561e050d6e7771df360c8"
+}
