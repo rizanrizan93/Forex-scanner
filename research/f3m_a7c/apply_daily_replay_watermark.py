@@ -15,7 +15,17 @@ def apply(root):
         var certifiedMinute = at.AddTicks(-(at.Ticks % TimeSpan.TicksPerMinute));
         while (next is string row && nextAt.AddMinutes(1) <= certifiedMinute)''')
     code = change(code, "        Feed.Advance(at);", "        Feed.Advance(certifiedMinute);")
-    code = change(code, "    public void Dispose() => reader.Dispose();", '''    public static void SelfTest()
+    code = change(code, "    public void Dispose() => reader.Dispose();", '''    public static void ExportClosedDays(string xau, DateTime cutoff, string output)
+    {
+        using var input = new F3mHistoricalDailyInput(xau);
+        for (var boundary = input.nextAt.Date.AddDays(1); boundary.AddSeconds(2) < cutoff; boundary = boundary.AddDays(1))
+            input.Advance(boundary.AddSeconds(2));
+        input.Advance(cutoff);
+        File.WriteAllLines(output, input.Feed.Bars.Select(bar =>
+            FormattableString.Invariant($"{bar.DayUtc.Ticks},{bar.High:G17},{bar.Close:G17}")));
+    }
+
+    public static void SelfTest()
     {
         var path = Path.GetTempFileName();
         try
@@ -40,6 +50,12 @@ def apply(root):
     p = native / "Replay.cs"
     code = change(p.read_text(), 'F3mWalletEvidence.SelfTest();return;',
                   'F3mWalletEvidence.SelfTest();F3mHistoricalDailyInput.SelfTest();Console.WriteLine("A7C PASS CAAE sub-minute boundary");return;')
+    anchor = 'if(args.Length==1&&args[0]=="--f3m-a7c-evidence-selftest")'
+    code = change(code, anchor, '''if(args.Length==4&&args[0]=="--f3m-a7c-caae-archive"){
+    var cutoff=DateTimeOffset.Parse(args[2],CultureInfo.InvariantCulture).UtcDateTime;
+    F3mHistoricalDailyInput.ExportClosedDays(args[1],cutoff,args[3]);return;
+}
+''' + anchor)
     p.write_text(code)
 
 

@@ -1,0 +1,12 @@
+{
+  "classification": "ACTUAL_CAAE_CLOSED_DAILY_INPUT_PARITY",
+  "xau_input_sha256": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+  "archived_daily_sha256": "ac81b64f4c07defe991cc66ad2c69027bf5f5e0cb2c539ac765475bb80036b0e",
+  "native_closed_daily_sha256": "fcfab4334424f58c50fd14508575d70c08fd2c66aba45bd38efa84b65384279e",
+  "archived_rows": 4640,
+  "exact_native_closed_days": 4639,
+  "xau_physical_m1_rows": 5238193,
+  "archived_partial_day_excluded": "2026-10-09",
+  "cutoff": "2026-10-09T20:59:00Z",
+  "native_runtime_sha256": "419c017742a32a2df4cb67d6a9e58ad0761b0efed0944e13170bf4f6111f9671"
+}
