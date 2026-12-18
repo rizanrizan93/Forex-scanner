@@ -1,0 +1,394 @@
+{
+  "classification": "ACTUAL_NATIVE_2013_DONOR_ATTRIBUTION",
+  "scope": "Separate financial paths on identical price data. Counts are native eligibility diagnostics, with no alternate profits assigned to missed trades.",
+  "rows": [
+    {
+      "cost": 1,
+      "arms": {
+        "I-100": {
+          "receipt_sha256": "f530cd7861b6185e88e9d6897520fd0bb91719e0a5ece2fcf1fbb3972ec49d1a",
+          "end_usd": 91659.95749995348,
+          "filled_baskets": 1186,
+          "seed_entries": 1186,
+          "seed_minimum_lot_unaffordable": 32,
+          "annual": [
+            {
+              "year": 2013,
+              "end_usd": 655.380499999925,
+              "baskets": 221
+            },
+            {
+              "year": 2014,
+              "end_usd": 4860.821499999616,
+              "baskets": 183
+            },
+            {
+              "year": 2015,
+              "end_usd": 38539.65799999398,
+              "baskets": 250
+            },
+            {
+              "year": 2016,
+              "end_usd": 77861.2809999597,
+              "baskets": 303
+            },
+            {
+              "year": 2017,
+              "end_usd": 91659.95749995348,
+              "baskets": 229
+            }
+          ],
+          "switches": []
+        },
+        "X-100": {
+          "receipt_sha256": "4687705d4d7bc3143def5161e864f5bd0474a881289d7befd3afcd808340e436",
+          "end_usd": 58.20450000001284,
+          "filled_baskets": 77,
+          "seed_entries": 0,
+          "seed_minimum_lot_unaffordable": 0,
+          "annual": [
+            {
+              "year": 2013,
+              "end_usd": 88.15100000000433,
+              "baskets": 29
+            },
+            {
+              "year": 2014,
+              "end_usd": 76.70650000001092,
+              "baskets": 37
+            },
+            {
+              "year": 2015,
+              "end_usd": 58.20450000001284,
+              "baskets": 11
+            },
+            {
+              "year": 2016,
+              "end_usd": 58.20450000001284,
+              "baskets": 0
+            },
+            {
+              "year": 2017,
+              "end_usd": 58.20450000001284,
+              "baskets": 0
+            }
+          ],
+          "switches": []
+        },
+        "M-100": {
+          "receipt_sha256": "68872eb7b3cd8576fe3162543b802e19dc2e34622baecee319338dc915878d33",
+          "end_usd": 56.73097368418958,
+          "filled_baskets": 43,
+          "seed_entries": 0,
+          "seed_minimum_lot_unaffordable": 0,
+          "annual": [
+            {
+              "year": 2013,
+              "end_usd": 76.29126315788228,
+              "baskets": 18
+            },
+            {
+              "year": 2014,
+              "end_usd": 65.0454736841916,
+              "baskets": 16
+            },
+            {
+              "year": 2015,
+              "end_usd": 56.73097368418958,
+              "baskets": 9
+            },
+            {
+              "year": 2016,
+              "end_usd": 56.73097368418958,
+              "baskets": 0
+            },
+            {
+              "year": 2017,
+              "end_usd": 56.73097368418958,
+              "baskets": 0
+            }
+          ],
+          "switches": []
+        },
+        "Medium": {
+          "receipt_sha256": "6edfb5d5a8e0d4534faa5f0692e68173acfc15d45a94ce6a83f157afe655de13",
+          "end_usd": 35743.71849997623,
+          "filled_baskets": 1162,
+          "seed_entries": 1158,
+          "seed_minimum_lot_unaffordable": 36,
+          "annual": [
+            {
+              "year": 2013,
+              "end_usd": 322.22749999995887,
+              "baskets": 197
+            },
+            {
+              "year": 2014,
+              "end_usd": 2212.057499999818,
+              "baskets": 183
+            },
+            {
+              "year": 2015,
+              "end_usd": 17525.173499997247,
+              "baskets": 250
+            },
+            {
+              "year": 2016,
+              "end_usd": 35313.13949997954,
+              "baskets": 303
+            },
+            {
+              "year": 2017,
+              "end_usd": 35743.71849997623,
+              "baskets": 229
+            }
+          ],
+          "switches": [
+            {
+              "At": "2013-02-26T09:00:00Z",
+              "From": "I",
+              "To": "X",
+              "Wallet": 137.01049999999734
+            },
+            {
+              "At": "2013-03-12T09:30:00Z",
+              "From": "X",
+              "To": "I",
+              "Wallet": 132.32049999999762
+            },
+            {
+              "At": "2013-06-25T11:20:00Z",
+              "From": "I",
+              "To": "X",
+              "Wallet": 251.2464999999897
+            },
+            {
+              "At": "2013-07-09T14:00:00Z",
+              "From": "X",
+              "To": "I",
+              "Wallet": 234.49749999998997
+            },
+            {
+              "At": "2013-08-09T13:00:00Z",
+              "From": "I",
+              "To": "X",
+              "Wallet": 225.74649999998755
+            },
+            {
+              "At": "2013-08-23T13:15:00Z",
+              "From": "X",
+              "To": "I",
+              "Wallet": 229.1244999999873
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cost": 2,
+      "arms": {
+        "I-100": {
+          "receipt_sha256": "39e896d324e992fe50226ef6629b321d61a9d9b93c6e81934d052cdeb41aea05",
+          "end_usd": 23567.157000022227,
+          "filled_baskets": 1180,
+          "seed_entries": 1180,
+          "seed_minimum_lot_unaffordable": 45,
+          "annual": [
+            {
+              "year": 2013,
+              "end_usd": 555.8235000001332,
+              "baskets": 215
+            },
+            {
+              "year": 2014,
+              "end_usd": 2875.7230000005525,
+              "baskets": 183
+            },
+            {
+              "year": 2015,
+              "end_usd": 14960.341000005486,
+              "baskets": 250
+            },
+            {
+              "year": 2016,
+              "end_usd": 23914.937000019916,
+              "baskets": 303
+            },
+            {
+              "year": 2017,
+              "end_usd": 23567.157000022227,
+              "baskets": 229
+            }
+          ],
+          "switches": []
+        },
+        "X-100": {
+          "receipt_sha256": "5eec1fd4e485148664cd2f38a448fffb6e1a97faff91f1d6abdd7cfe31bc7f4e",
+          "end_usd": 55.62150000001759,
+          "filled_baskets": 69,
+          "seed_entries": 0,
+          "seed_minimum_lot_unaffordable": 0,
+          "annual": [
+            {
+              "year": 2013,
+              "end_usd": 83.5110000000069,
+              "baskets": 29
+            },
+            {
+              "year": 2014,
+              "end_usd": 61.82650000001695,
+              "baskets": 37
+            },
+            {
+              "year": 2015,
+              "end_usd": 55.62150000001759,
+              "baskets": 3
+            },
+            {
+              "year": 2016,
+              "end_usd": 55.62150000001759,
+              "baskets": 0
+            },
+            {
+              "year": 2017,
+              "end_usd": 55.62150000001759,
+              "baskets": 0
+            }
+          ],
+          "switches": []
+        },
+        "M-100": {
+          "receipt_sha256": "d11b4fa689c9b688ad2051b87eb41cd458bf8fd3b0635649e32edb117141d2d5",
+          "end_usd": 57.561552631592406,
+          "filled_baskets": 47,
+          "seed_entries": 0,
+          "seed_minimum_lot_unaffordable": 0,
+          "annual": [
+            {
+              "year": 2013,
+              "end_usd": 74.58284210527063,
+              "baskets": 18
+            },
+            {
+              "year": 2014,
+              "end_usd": 67.14505263159094,
+              "baskets": 16
+            },
+            {
+              "year": 2015,
+              "end_usd": 57.561552631592406,
+              "baskets": 13
+            },
+            {
+              "year": 2016,
+              "end_usd": 57.561552631592406,
+              "baskets": 0
+            },
+            {
+              "year": 2017,
+              "end_usd": 57.561552631592406,
+              "baskets": 0
+            }
+          ],
+          "switches": []
+        },
+        "Medium": {
+          "receipt_sha256": "7a1d61fca5a716e2f6f597182b3b0c7db0cca4276a06506480e7f65c97af2146",
+          "end_usd": 213.7280000001368,
+          "filled_baskets": 419,
+          "seed_entries": 410,
+          "seed_minimum_lot_unaffordable": 1379,
+          "annual": [
+            {
+              "year": 2013,
+              "end_usd": 277.25150000007426,
+              "baskets": 192
+            },
+            {
+              "year": 2014,
+              "end_usd": 220.85850000011916,
+              "baskets": 79
+            },
+            {
+              "year": 2015,
+              "end_usd": 222.48900000012557,
+              "baskets": 37
+            },
+            {
+              "year": 2016,
+              "end_usd": 217.9040000001312,
+              "baskets": 71
+            },
+            {
+              "year": 2017,
+              "end_usd": 213.7280000001368,
+              "baskets": 40
+            }
+          ],
+          "switches": [
+            {
+              "At": "2013-02-26T09:00:00Z",
+              "From": "I",
+              "To": "X",
+              "Wallet": 129.0825000000079
+            },
+            {
+              "At": "2013-03-12T09:30:00Z",
+              "From": "X",
+              "To": "I",
+              "Wallet": 124.07250000000838
+            },
+            {
+              "At": "2013-06-25T11:20:00Z",
+              "From": "I",
+              "To": "X",
+              "Wallet": 250.9900000000244
+            },
+            {
+              "At": "2013-07-09T14:00:00Z",
+              "From": "X",
+              "To": "I",
+              "Wallet": 233.76100000002492
+            },
+            {
+              "At": "2013-08-09T13:00:00Z",
+              "From": "I",
+              "To": "X",
+              "Wallet": 224.0595000000278
+            },
+            {
+              "At": "2013-08-23T13:15:00Z",
+              "From": "X",
+              "To": "I",
+              "Wallet": 226.95750000002784
+            },
+            {
+              "At": "2014-03-04T14:00:00Z",
+              "From": "I",
+              "To": "X",
+              "Wallet": 319.18900000009
+            },
+            {
+              "At": "2014-03-31T08:45:00Z",
+              "From": "X",
+              "To": "I",
+              "Wallet": 346.94100000009473
+            },
+            {
+              "At": "2014-04-08T12:30:00Z",
+              "From": "I",
+              "To": "X",
+              "Wallet": 315.81400000009796
+            },
+            {
+              "At": "2014-04-24T11:00:00Z",
+              "From": "X",
+              "To": "I",
+              "Wallet": 300.7970000001011
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
