@@ -1,0 +1,28 @@
+{
+  "classification": "ACTUAL_NATIVE_BTC_GROWTH_PARITY",
+  "rows": 4087980,
+  "last": "2026-10-09T20:59:00Z",
+  "incumbentAndBreakout": {
+    "batch": 241,
+    "stream": 241,
+    "differences": 0,
+    "sha256": "9d361cf2356a91c7b7f6567110a4fa8774ffbe5d500f925906f060c1d3a61326"
+  },
+  "routerCandidates": 66,
+  "selected": {
+    "batch": 286,
+    "stream": 286,
+    "differences": 0,
+    "sha256": "c295c3dce72634d4c5f4a6435e95ba766d9246628f622f00a2b90520daaabc7a"
+  },
+  "optionalCompression": {
+    "batch": 37,
+    "stream": 37,
+    "differences": 0,
+    "sha256": "488e6d928721dbcf406b02d165bddf5c3b1d2832b674f51de9b05df7b9e98a6b"
+  },
+  "cutoff": "2024-01-01T00:00:00Z",
+  "prefixExact": true,
+  "futureExact": true,
+  "input_sha256": "1a789e0f8f461addc40bb03adf57eb387d55492816548f28db0160786941caeb"
+}

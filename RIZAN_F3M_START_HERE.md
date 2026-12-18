@@ -1,3 +1,13 @@
+# CURRENT CHECKPOINT — A7 native historical wallet inputs (2026-12-18)
+Authoritative branch: research/f3m-a7-native-wallets-20261218.
+- [BTC growth parity](research/f3m_a7_native_growth/A7_BTC_NATIVE_GROWTH_PARITY.json). Tested 4,087,980 archived minutes, 286 selected signals and 37 optional compression signals. Physical prefix and future-price perturbation passed.
+- [XAU growth parity](research/f3m_a7_native_growth/A7_XAU_NATIVE_GROWTH_PARITY.json). Tested 5,238,193 archived minutes, 2,439 primary signals, 1,239 extra signals, 49,645 basket confirmations. Physical prefix and future-price perturbation passed.
+- [All 18 wallet receipts](research/f3m_a7_native_growth/A7_NATIVE_WALLETS_PARITY.json). A single process replayed 406,388 frames and matched the SHA-256 of all 18 protected isolated receipts for the 2026 start at $100/$500/$2,500 with 1x/2x costs. XAU, EUR, BTC and CP117 seed inputs were generated in memory from checksum-locked minute data. CP136A CAAE used completed M1. No external growth or seed signal files were supplied. The historical scheduler uses in-memory indexes and the archived synthetic fill model. It is not a live tick feed.
+- Rebuild after the previous A7 phases with `research/f3m_a7_native_growth/apply_native_growth.py`. The full historical comparisons use private input data and `qualify_native_wallets.py`. The standalone growth flags are `RESEARCH_F3M_NATIVE_BTC_GROWTH=1` and `RESEARCH_F3M_NATIVE_XAU_GROWTH=1`. The BTC and XAU qualification commands are `--f3m-native-btc-growth` and `--f3m-native-xau-growth`, followed by the respective price CSV and physical prefix year.
+- Next qualify the in-memory Medium selector against events published by these independent wallets. A8 and A9 stay pending. Continuous original primary-book recovery is open.
+
+---
+
 # CURRENT CHECKPOINT — A7 historical growth streams (2026-12-18)
 Authoritative branch: research/f3m-a7-streaming-growth-20261218.
 - Published build `a156ee5c49b611702bb85fc2baa0a011901d0eb5`, [CI 50191147351](https://github.com/rizanrizan93/Forex-scanner/actions/runs/50191147351) passed. [Runtime artifact 17178309663](https://github.com/rizanrizan93/Forex-scanner/actions/runs/50191147351/artifacts/17178309663), build evidence 17178709142. Verified the runtime ZIP digest and all 187 manifest members. Published DLL SHA-256 `d73ff670efc54572620ed51a29893000e492b4063220d1a3690ebd4357a97191`. Replayed all six M5 EUR controls with this exact published DLL and matched the six receipt hashes in the local report below.

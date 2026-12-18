@@ -1,0 +1,28 @@
+{
+  "classification": "ACTUAL_NATIVE_XAU_GROWTH_PARITY",
+  "rows": 5238193,
+  "last": "2026-10-09T20:58:00Z",
+  "primary": {
+    "batch": 2439,
+    "stream": 2439,
+    "differences": 0,
+    "sha256": "235c6d14ef59670ee5cc8aa6b1b9304512c4281e84022e0cfa3f7b8809c0aeaf"
+  },
+  "added": {
+    "batch": 1239,
+    "stream": 1239,
+    "differences": 0,
+    "sha256": "21fafd39d0be9963d75467404e3ca61d75e369eb7bd42e0271a1654d5ccaf1a6"
+  },
+  "confirmations": {
+    "batch": 49645,
+    "stream": 49645,
+    "differences": 0,
+    "sha256": "82c64cba47e5541f94285f2a76f451e9bdf50893df290936d3c70eb228e9d00d"
+  },
+  "routerCandidates": 751,
+  "cutoff": "2024-01-01T00:00:00Z",
+  "prefixExact": true,
+  "futureExact": true,
+  "input_sha256": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e"
+}
