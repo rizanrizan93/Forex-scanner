@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from qualify_medium import ARCHIVE, read_json, read_receipt, sha, source_contract
+from qualify_medium import ARCHIVE, PRICE_NAMES, read_json, read_receipt, sha, source_contract
 
 
 
@@ -40,7 +40,8 @@ def load(directory, year):
         raise ValueError(f"Unexpected cohort diagnostic {directory}")
     if report["xau_admission"] != "archived" or report["external_shadow_performance_file"]:
         raise ValueError(f"Unexpected historical input mode in {directory}")
-    if report["price_sha256"] != source_contract(year, False)["input_sha256"]:
+    locks = source_contract(year, False)["input_sha256"]
+    if report["price_sha256"] != {name: locks[name] for name in PRICE_NAMES}:
         raise ValueError(f"Changed historical prices in {directory}")
     arms = {row["cost"]: row for row in report["cost_arms"]}
     if len(report["cost_arms"]) != 2 or arms.keys() != {1, 2}:

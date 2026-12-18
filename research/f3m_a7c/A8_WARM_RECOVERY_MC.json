@@ -1,0 +1,145 @@
+{
+  "classification": "SAMPLED_EQUITY_MONTE_CARLO",
+  "input_classification": "ACTUAL_NATIVE_MEDIUM_COHORT_BIRTH_DIAGNOSTIC",
+  "numpy_version": "2.3.5",
+  "scope": "Bootstraps observed historical equity returns. The selector, sizing and broker execution do not run on resampled paths.",
+  "legacy_method": "research/rizan_v8_unified_20261205/audit_results.py::sampled_equity",
+  "rows": [
+    {
+      "continuous": false,
+      "start": 2024,
+      "cost": 1,
+      "receipt_sha256": "61105c6db0a4b590b3fe8575ef18e6712753c61ecf33c840a66c4caad1ab8fa6",
+      "equity_observations_with_endpoints": 2095,
+      "mc_sampled_equity_p95": 82.46427643286597,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 81.21331093355391,
+          "p99": 88.36863892240119,
+          "breach60": 2339
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 82.46427643286597,
+          "p99": 88.69729534594029,
+          "breach60": 2354
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 78.26377787476322,
+          "p99": 85.47154529468956,
+          "breach60": 2094
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 75.7067869599947,
+          "p99": 83.23201892386103,
+          "breach60": 1781
+        }
+      }
+    },
+    {
+      "continuous": false,
+      "start": 2024,
+      "cost": 2,
+      "receipt_sha256": "d2b72d9ae0abdf7f4fc9f94f6e8e0aec305f8745afca6a616f31addc9e8868f5",
+      "equity_observations_with_endpoints": 2207,
+      "mc_sampled_equity_p95": 81.17418601381524,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 81.17418601381524,
+          "p99": 87.51580571261272,
+          "breach60": 2312
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 81.0275377018052,
+          "p99": 87.85390806219984,
+          "breach60": 2302
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 78.93831308253985,
+          "p99": 86.14907446039169,
+          "breach60": 2130
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 75.82969574555027,
+          "p99": 83.42147629726304,
+          "breach60": 1722
+        }
+      }
+    },
+    {
+      "continuous": false,
+      "start": 2026,
+      "cost": 1,
+      "receipt_sha256": "4b09449509c9df9573ee4e059fcb6c3e7b5a8bf2262f39fecbae6203a2f36f6c",
+      "equity_observations_with_endpoints": 432,
+      "mc_sampled_equity_p95": 58.34639141429039,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 56.06576515938496,
+          "p99": 65.02145775073753,
+          "breach60": 110
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 57.52023901696749,
+          "p99": 65.46757231905764,
+          "breach60": 127
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 58.08023240565724,
+          "p99": 65.49732192080246,
+          "breach60": 138
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 58.34639141429039,
+          "p99": 64.65963192720952,
+          "breach60": 137
+        }
+      }
+    },
+    {
+      "continuous": false,
+      "start": 2026,
+      "cost": 2,
+      "receipt_sha256": "7191113ba1eaa65d38ffabe3f55f48dcefc833213e1343741d0d0cccaf76ced5",
+      "equity_observations_with_endpoints": 432,
+      "mc_sampled_equity_p95": 57.655881892777685,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 56.288109680347155,
+          "p99": 66.10698028733954,
+          "breach60": 113
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 57.64087017543592,
+          "p99": 66.24014901986483,
+          "breach60": 142
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 57.4385397234841,
+          "p99": 65.52736181065637,
+          "breach60": 124
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 57.655881892777685,
+          "p99": 64.4244682194606,
+          "breach60": 128
+        }
+      }
+    }
+  ]
+}
