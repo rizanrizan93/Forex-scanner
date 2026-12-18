@@ -1,0 +1,235 @@
+{
+  "classification": "MEASURED_STRESS_DIVERGENCE",
+  "protected_reference": "research/cp212_multi_expert/CP220F4C_HISTORICAL_PILOT_20261216/F3_EPISODE_RESULTS_20261217.json",
+  "comparison": "Switch minute, from and to mode and pre-switch wallet. Both paths use locked market inputs.",
+  "arms": [
+    {
+      "start": 2018,
+      "cost": 2,
+      "exact_paired_price_locks": true,
+      "shared_switch_prefix": 5,
+      "frozen": {
+        "endpoint": 2162.7550470189253,
+        "switches": 5,
+        "tail": []
+      },
+      "native": {
+        "endpoint": 1110.1906470185293,
+        "switches": 9,
+        "tail": [
+          {
+            "At": "2019-11-28T08:15:00Z",
+            "From": "X",
+            "To": "I",
+            "Wallet": 601.7290970181874,
+            "Cohort": "Y2018_C500"
+          },
+          {
+            "At": "2019-12-12T12:00:00Z",
+            "From": "I",
+            "To": "X",
+            "Wallet": 487.57194701822914,
+            "Cohort": "Y2018_C500"
+          },
+          {
+            "At": "2020-01-03T07:00:00Z",
+            "From": "X",
+            "To": "I",
+            "Wallet": 412.9494470182336,
+            "Cohort": "Y2018_C500"
+          },
+          {
+            "At": "2020-02-25T11:45:00Z",
+            "From": "I",
+            "To": "X",
+            "Wallet": 397.839447018236,
+            "Cohort": "Y2018_C500"
+          }
+        ]
+      },
+      "native_standalone_100usd": {
+        "I": {
+          "ending_balance": 86.9130000000301,
+          "floating_dd_pct": 39.26853488649472,
+          "baskets": 124,
+          "sha256": "2d904c4c07c4005edb1c37b142695ac91f5e9ad5fb8f60bba911a2aeb0e4cdc3"
+        },
+        "X": {
+          "ending_balance": 189.27560000007827,
+          "floating_dd_pct": 60.187101833947544,
+          "baskets": 257,
+          "sha256": "1deff7e85d6c6a43ce2d72c06f4dac852f36faac6eb56286b479215cd64d1f2a"
+        },
+        "M": {
+          "ending_balance": 46377.41216701303,
+          "floating_dd_pct": 57.8512090559751,
+          "baskets": 550,
+          "sha256": "e33ba39b297b614d954493547ab73d8ee021c3ee695ea5bd06b433118211d2e5"
+        }
+      }
+    },
+    {
+      "start": 2021,
+      "cost": 2,
+      "exact_paired_price_locks": true,
+      "shared_switch_prefix": 19,
+      "frozen": {
+        "endpoint": 26615.419349015356,
+        "switches": 37,
+        "tail": [
+          {
+            "At": "2023-07-06T11:50:00Z",
+            "From": "X",
+            "To": "I",
+            "Wallet": 238.1254879689584,
+            "Cohort": "Y2023_C500"
+          },
+          {
+            "At": "2023-09-26T07:00:00Z",
+            "From": "I",
+            "To": "X",
+            "Wallet": 234.9009879689587,
+            "Cohort": "Y2023_C500"
+          },
+          {
+            "At": "2023-11-13T07:50:00Z",
+            "From": "X",
+            "To": "I",
+            "Wallet": 417.9509879689741,
+            "Cohort": "Y2023_C500"
+          },
+          {
+            "At": "2023-11-21T14:00:00Z",
+            "From": "I",
+            "To": "X",
+            "Wallet": 399.08178796897937,
+            "Cohort": "Y2023_C500"
+          },
+          {
+            "At": "2023-12-12T12:50:00Z",
+            "From": "X",
+            "To": "M",
+            "Wallet": 437.7001879689899,
+            "Cohort": "Y2023_C100"
+          },
+          {
+            "At": "2024-03-19T07:20:00Z",
+            "From": "M",
+            "To": "X",
+            "Wallet": 423.7426172441627,
+            "Cohort": "Y2024_C500"
+          },
+          {
+            "At": "2024-05-10T12:45:00Z",
+            "From": "X",
+            "To": "M",
+            "Wallet": 1087.705217244165,
+            "Cohort": "Y2024_C500"
+          },
+          {
+            "At": "2024-05-22T07:15:00Z",
+            "From": "M",
+            "To": "X",
+            "Wallet": 1122.4506172295025,
+            "Cohort": "Y2024_C500"
+          },
+          {
+            "At": "2024-07-08T16:00:00Z",
+            "From": "X",
+            "To": "M",
+            "Wallet": 1704.28331722952,
+            "Cohort": "Y2024_C500"
+          },
+          {
+            "At": "2024-07-24T12:30:00Z",
+            "From": "M",
+            "To": "X",
+            "Wallet": 2159.286489509055,
+            "Cohort": "Y2024_C500"
+          },
+          {
+            "At": "2024-10-22T16:05:00Z",
+            "From": "X",
+            "To": "M",
+            "Wallet": 1629.7217395090718,
+            "Cohort": "Y2024_C500"
+          },
+          {
+            "At": "2024-11-19T09:10:00Z",
+            "From": "M",
+            "To": "X",
+            "Wallet": 3354.9192951328014,
+            "Cohort": "Y2024_C500"
+          },
+          {
+            "At": "2024-12-03T09:30:00Z",
+            "From": "X",
+            "To": "M",
+            "Wallet": 3103.890895132856,
+            "Cohort": "Y2024_C500"
+          },
+          {
+            "At": "2024-12-17T07:15:00Z",
+            "From": "M",
+            "To": "X",
+            "Wallet": 3051.0747441824783,
+            "Cohort": "Y2024_C500"
+          },
+          {
+            "At": "2025-04-22T09:00:00Z",
+            "From": "X",
+            "To": "M",
+            "Wallet": 5136.587094182537,
+            "Cohort": "Y2024_C500"
+          },
+          {
+            "At": "2025-06-03T08:30:00Z",
+            "From": "M",
+            "To": "X",
+            "Wallet": 7577.907249016614,
+            "Cohort": "Y2024_C500"
+          },
+          {
+            "At": "2025-11-20T09:40:00Z",
+            "From": "X",
+            "To": "M",
+            "Wallet": 22850.78874901613,
+            "Cohort": "Y2024_C500"
+          },
+          {
+            "At": "2025-12-18T08:15:00Z",
+            "From": "M",
+            "To": "X",
+            "Wallet": 20832.54604901563,
+            "Cohort": "Y2024_C500"
+          }
+        ]
+      },
+      "native": {
+        "endpoint": 19810.699287967844,
+        "switches": 19,
+        "tail": []
+      },
+      "native_standalone_100usd": {
+        "I": {
+          "ending_balance": 65.79890000000644,
+          "floating_dd_pct": 38.08677405998876,
+          "baskets": 41,
+          "sha256": "cb0257311306fef30b10bb42e2b38fc5f2965c809c099b38f8c99777a1288cad"
+        },
+        "X": {
+          "ending_balance": 43842.2037499977,
+          "floating_dd_pct": 57.932167278200374,
+          "baskets": 417,
+          "sha256": "962f1091220d98914e410ce709326cb1932260843f080a9f7e2c30f1e7190ac0"
+        },
+        "M": {
+          "ending_balance": 1187007.1143979132,
+          "floating_dd_pct": 64.54203469667576,
+          "baskets": 494,
+          "sha256": "5341825640530f37ee79194d54ad49e7d7bbc01a1d7c8cea14cadaf29873272d"
+        }
+      }
+    }
+  ]
+}
