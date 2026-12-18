@@ -8,6 +8,10 @@ from apply_a7c import change
 
 def apply(root):
     native = root / "native_replay"
+    p = native / "CaaeShadowSelector.cs"
+    code = change(p.read_text(), "liveDaily.Watermark<at))",
+                  "liveDaily.Watermark<at.Date))")
+    p.write_text(code)
     p = native / "F3mHistoricalDailyInput.cs"
     code = change(p.read_text(), '''        while (next is string row && nextAt.AddMinutes(1) <= at)''',
                   '''        // A simulated order acknowledgment can move the host into the middle
@@ -35,12 +39,21 @@ def apply(root):
                 + "2019-07-04 23:59:00+00:00,100,104,99,103,0.26,0,1,1\\n");
             var close = new DateTime(2019, 7, 5, 0, 0, 0, DateTimeKind.Utc);
             using var input = new F3mHistoricalDailyInput(path);
+            var selector = new CaaeShadowSelector(input.Feed, close.AddDays(-1));
             input.Advance(close.AddSeconds(-30));
             if (input.Feed.Watermark != close.AddMinutes(-1) || input.Feed.Bars.Count != 0)
                 throw new InvalidOperationException("CAAE exposed a day before the last minute closed");
+            selector.Advance(close.AddSeconds(-30), 100, false, 1000);
+            try
+            {
+                selector.Advance(close, 100, false, 1000);
+                throw new Exception("CAAE allowed a decision before the prior day was certified");
+            }
+            catch (InvalidOperationException error) when (error.Message == "A4_UNCERTIFIED_DAILY_FEED") { }
             input.Advance(close.AddSeconds(2));
             if (input.Feed.Watermark != close || input.Feed.Bars.Count != 1)
                 throw new InvalidOperationException("CAAE failed to publish a completed day");
+            selector.Advance(close.AddSeconds(2), 100, false, 1000);
         }
         finally { File.Delete(path); }
     }
