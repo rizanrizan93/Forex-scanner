@@ -5,7 +5,11 @@ import json
 from pathlib import Path
 
 
-def summarize(paths):
+def summarize(paths, sampled_mc=None):
+    mc_by_receipt = {} if sampled_mc is None else {
+        row["receipt_sha256"]: row["mc_sampled_equity_p95"]
+        for row in sampled_mc["rows"]
+    }
     rows = {}
     for path in paths:
         report = json.loads(path.read_text())
@@ -22,7 +26,8 @@ def summarize(paths):
             rows[key] = {
                 "continuous": key[0], "start": key[1], "cutoff": report["input_cutoff"],
                 **{k: v for k, v in row.items() if k != "switch_trace"},
-                "mc_p95": None,
+                "mc_sampled_equity_p95": mc_by_receipt.get(row["receipt_sha256"]),
+                "mc_controller_in_loop_p95": None,
                 "historical_risk_pass": row["floating_dd"] < 60 and row["max_margin"] <= 50,
                 "balance_target_met": row["candidate"] >= balance_target if balance_target else None,
                 "medium_non_regression": row["candidate"] >= row["medium_frozen"]
@@ -44,5 +49,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reports", type=Path, nargs="+")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--sampled-mc", type=Path)
     args = parser.parse_args()
-    args.output.write_text(json.dumps(summarize(args.reports), indent=2) + "\n")
+    mc = json.loads(args.sampled_mc.read_text()) if args.sampled_mc else None
+    args.output.write_text(json.dumps(summarize(args.reports, mc), indent=2) + "\n")

@@ -1,0 +1,280 @@
+{
+  "classification": "SAMPLED_EQUITY_MONTE_CARLO",
+  "numpy_version": "2.3.5",
+  "scope": "Bootstraps observed historical equity returns. The selector, sizing and broker execution do not run on resampled paths.",
+  "legacy_method": "research/rizan_v8_unified_20261205/audit_results.py::sampled_equity",
+  "rows": [
+    {
+      "continuous": false,
+      "start": 2012,
+      "cost": 1,
+      "receipt_sha256": "daeda3ffb0c91d3bf404a4c253c0806d4fc23bfc6401349cde174f4ec828a6b8",
+      "equity_observations_with_endpoints": 4291,
+      "mc_sampled_equity_p95": 51.29794865430224,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 51.29794865430224,
+          "p99": 58.359018131414196,
+          "breach60": 31
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 49.80622017847073,
+          "p99": 57.111598996642456,
+          "breach60": 20
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 45.9158379472894,
+          "p99": 52.042946836640866,
+          "breach60": 2
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 44.825867162530066,
+          "p99": 51.02141202924049,
+          "breach60": 3
+        }
+      }
+    },
+    {
+      "continuous": false,
+      "start": 2012,
+      "cost": 2,
+      "receipt_sha256": "d047baf13a928bd6be5cb63ab4d79ac42b08806ba35ccde40ae870e965f1d3be",
+      "equity_observations_with_endpoints": 4288,
+      "mc_sampled_equity_p95": 55.35454535109277,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 55.35454535109277,
+          "p99": 63.08551684536887,
+          "breach60": 74
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 52.365452429856205,
+          "p99": 59.6166554718736,
+          "breach60": 37
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 50.35312351196133,
+          "p99": 56.88801269743726,
+          "breach60": 14
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 50.24587170003579,
+          "p99": 56.74697585089874,
+          "breach60": 20
+        }
+      }
+    },
+    {
+      "continuous": false,
+      "start": 2013,
+      "cost": 1,
+      "receipt_sha256": "6edfb5d5a8e0d4534faa5f0692e68173acfc15d45a94ce6a83f157afe655de13",
+      "equity_observations_with_endpoints": 4161,
+      "mc_sampled_equity_p95": 58.01040875363456,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 58.01040875363456,
+          "p99": 65.75996523777343,
+          "breach60": 131
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 54.58488274040762,
+          "p99": 61.59656420532447,
+          "breach60": 58
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 53.35923235867771,
+          "p99": 60.07128169615028,
+          "breach60": 41
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 54.68473013472319,
+          "p99": 62.18646313024381,
+          "breach60": 66
+        }
+      }
+    },
+    {
+      "continuous": false,
+      "start": 2013,
+      "cost": 2,
+      "receipt_sha256": "7a1d61fca5a716e2f6f597182b3b0c7db0cca4276a06506480e7f65c97af2146",
+      "equity_observations_with_endpoints": 1910,
+      "mc_sampled_equity_p95": 66.45824998013065,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 63.244609967242425,
+          "p99": 72.01470208896023,
+          "breach60": 309
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 62.51079923460703,
+          "p99": 71.64244620676779,
+          "breach60": 273
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 62.70545202839263,
+          "p99": 70.94334811884619,
+          "breach60": 278
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 66.45824998013065,
+          "p99": 77.08296533570282,
+          "breach60": 483
+        }
+      }
+    },
+    {
+      "continuous": false,
+      "start": 2025,
+      "cost": 1,
+      "receipt_sha256": "7be9566a6815296eaa62e8e8665cbda1d279f2fdcdf3c58e7841a28849b61cc1",
+      "equity_observations_with_endpoints": 871,
+      "mc_sampled_equity_p95": 69.79019167264472,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 66.95048414055297,
+          "p99": 73.68003729782782,
+          "breach60": 492
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 68.28789128880123,
+          "p99": 76.61798630681025,
+          "breach60": 622
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 67.00350308953364,
+          "p99": 75.77547580790738,
+          "breach60": 544
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 69.79019167264472,
+          "p99": 78.13171624664402,
+          "breach60": 665
+        }
+      }
+    },
+    {
+      "continuous": false,
+      "start": 2025,
+      "cost": 2,
+      "receipt_sha256": "cc12e6d5973af5078740c8f381e7429fde3c1b931f23048dea5dd87225bdc6e7",
+      "equity_observations_with_endpoints": 872,
+      "mc_sampled_equity_p95": 70.97046828419099,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 70.24745432918749,
+          "p99": 77.93101565262855,
+          "breach60": 809
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 70.97046828419099,
+          "p99": 78.1418411036676,
+          "breach60": 803
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 68.46679395475392,
+          "p99": 76.73683978914559,
+          "breach60": 675
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 69.98125061585083,
+          "p99": 77.30019903491929,
+          "breach60": 747
+        }
+      }
+    },
+    {
+      "continuous": false,
+      "start": 2026,
+      "cost": 1,
+      "receipt_sha256": "7b4601c62aea9275a3b17bfeacedd8abd37817c7dfdb6a648675dc57feea7a0d",
+      "equity_observations_with_endpoints": 432,
+      "mc_sampled_equity_p95": 58.34639141429039,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 56.06576515938496,
+          "p99": 65.02145775073753,
+          "breach60": 110
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 57.52023901696749,
+          "p99": 65.46757231905764,
+          "breach60": 127
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 58.08023240565724,
+          "p99": 65.49732192080246,
+          "breach60": 138
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 58.34639141429039,
+          "p99": 64.65963192720952,
+          "breach60": 137
+        }
+      }
+    },
+    {
+      "continuous": false,
+      "start": 2026,
+      "cost": 2,
+      "receipt_sha256": "a2d7e62dd478940c0139e7d67974d58b2193efab6c4dccfe4532416498dc02c0",
+      "equity_observations_with_endpoints": 432,
+      "mc_sampled_equity_p95": 57.655881892777685,
+      "blocks": {
+        "12": {
+          "paths": 4000,
+          "p95": 56.288109680347155,
+          "p99": 66.10698028733954,
+          "breach60": 113
+        },
+        "24": {
+          "paths": 4000,
+          "p95": 57.64087017543592,
+          "p99": 66.24014901986483,
+          "breach60": 142
+        },
+        "48": {
+          "paths": 4000,
+          "p95": 57.4385397234841,
+          "p99": 65.52736181065637,
+          "breach60": 124
+        },
+        "96": {
+          "paths": 4000,
+          "p95": 57.655881892777685,
+          "p99": 64.4244682194606,
+          "breach60": 128
+        }
+      }
+    }
+  ]
+}
