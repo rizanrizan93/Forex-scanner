@@ -1,13 +1,37 @@
 #!/usr/bin/env python3
 """Verify a paired native suite against the protected 2023 and 2024 endpoints."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
-from qualify_medium import read_json, sha, source_contract
+from qualify_medium import ARCHIVE, read_json, read_receipt, sha, source_contract
+
 
 
 CLASSIFICATION = "ACTUAL_NATIVE_MEDIUM_COHORT_BIRTH_DIAGNOSTIC"
+
+
+def protected_rows():
+    results = read_json(ARCHIVE / "F3_EPISODE_RESULTS_20261217.json")
+    return {(row["identity"]["year"], row["identity"]["cost"]): row for row in results["rows"]
+            if row["identity"]["variant"] == "medium" and row["identity"]["year"] in (2023, 2024)}
+
+
+def financial_parity(directory, candidate, frozen):
+    if candidate["medium_frozen"] != frozen["balance"]:
+        raise ValueError("The reported protected benchmark differs from the original receipt")
+    receipt = read_receipt(directory / "receipts" / f"Medium-{candidate['cost']}.json.gz")
+    def digest(key):
+        # Preserve the canonical JSON format used by the frozen episode audit.
+        canonical = json.dumps(receipt[key], sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+        return hashlib.sha256(canonical).hexdigest()
+    exact = {key: digest(key) == expected for key, expected in frozen["finance_trace_sha256"].items()}
+    fields = ("At", "From", "To", "Wallet")
+    def trace(flips):
+        return [tuple(flip[key] for key in fields) for flip in flips]
+    exact["SwitchTimeModeAndWallet"] = trace(candidate["switch_trace"]) == trace(frozen["switch_log"])
+    return exact
 
 
 def load(directory, year):
@@ -35,6 +59,9 @@ def compare(start, holdout):
         if baseline[field] != control[field]:
             raise ValueError(f"The 2024 holdout differs on {field}")
 
+    frozen = protected_rows()
+    if set(frozen) != {(2023, 1), (2023, 2), (2024, 1), (2024, 2)}:
+        raise ValueError("Missing protected paired-cost receipts")
     rows = []
     for cost in (1, 2):
         recovered, held = cohort[cost], reference[cost]
@@ -48,6 +75,8 @@ def compare(start, holdout):
             "protects_2024": held["candidate"] >= held["medium_frozen"],
             "no_inversion": recovered["candidate"] >= held["candidate"],
             "historical_limits": all(a["floating_dd"] < 60 and a["max_margin"] <= 50 for a in (recovered, held)),
+            "protected_financial_parity_2023": financial_parity(start, recovered, frozen[2023, cost]),
+            "protected_financial_parity_2024": financial_parity(holdout, held, frozen[2024, cost]),
             "complete_ledgers": all(a["errors"] == a["open_positions"] == a["forced_closes"] == 0
                                     for a in (recovered, held)),
         })

@@ -1,0 +1,22 @@
+{
+  "classification": "LOCAL_VPS_BRIDGE_BASELINE",
+  "legacy_bridge_tests_passed": 29,
+  "isolated_buy050_tests_passed": 33,
+  "isolated_buy050_subtests_passed": 12,
+  "deployment_fixture_commits": [
+    "a25ffbeb117c62079be2bf1a63d679266a388ab2",
+    "c7778659e9146ee775a6aba9d7c84605a3fd9b74",
+    "0be847769178f6e049a2edf88b48dc32ccf54923"
+  ],
+  "buy050_btc_seed_uncompressed_sha256": "210b1855ac5ffab2b628a7b4d301290427dc04e86a4a6042599d6d0ac8b873f2",
+  "tested_paths": [
+    "cbot_bridge",
+    "deployment/test_deploy_bridge.py",
+    "repairs/buy050_identity_20261108/bridge"
+  ],
+  "scope": "Existing read-only market and durable checkpoint bridge code. Local loopback and deployment fixtures only.",
+  "actual_f3m_portfolio_bridge": "NOT_INTEGRATED",
+  "remote_vps_changed": false,
+  "remote_vps_examined": false,
+  "orders_sent": 0
+}
