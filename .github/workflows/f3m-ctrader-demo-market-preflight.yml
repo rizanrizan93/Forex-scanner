@@ -1,0 +1,44 @@
+name: RIZAN F3M cTrader DEMO Market Preflight
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/f3m-a7c-native-medium-20261218]
+    paths:
+      - .github/workflows/f3m-ctrader-demo-market-preflight.yml
+      - research/f3m_ctrader_preflight/probe.py
+
+permissions:
+  contents: read
+
+jobs:
+  observe-demo-market:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-research-cloud.txt
+      - name: Observe timestamped DEMO spots and closed M1
+        env:
+          CTRADER_CLIENT_ID: ${{ secrets.CTRADER_CLIENT_ID }}
+          CTRADER_CLIENT_SECRET: ${{ secrets.CTRADER_CLIENT_SECRET }}
+          CTRADER_ACCESS_TOKEN: ${{ secrets.CTRADER_ACCESS_TOKEN }}
+          CTRADER_REFRESH_TOKEN: ${{ secrets.CTRADER_REFRESH_TOKEN }}
+          CTRADER_TRADER_LOGIN: ${{ secrets.CTRADER_TRADER_LOGIN }}
+          CTRADER_ACCOUNT_ID: ${{ secrets.CTRADER_ACCOUNT_ID }}
+          CTRADER_TOKEN_STATE_PATH: /tmp/f3m-demo-token.json
+          CTRADER_TOKEN_STATE_DURABLE: '1'
+          CTRADER_DISABLE_TOKEN_REFRESH: '1'
+          SUPABASE_URL: https://naxvdtvlfatljzzwhrmo.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_SECRET_KEY }}
+          PYTHONPATH: src
+        run: python research/f3m_ctrader_preflight/probe.py A9_DEMO_MARKET_PREFLIGHT.json
+      - name: Retain aggregate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f3m-ctrader-demo-market-preflight
+          path: A9_DEMO_MARKET_PREFLIGHT.json
