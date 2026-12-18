@@ -11,6 +11,8 @@ from qualify_medium import read_receipt, sha
 
 WIDTHS = (12, 24, 48, 96)
 PATHS = 4000
+BASELINE = "ACTUAL_NATIVE_MEDIUM_HISTORICAL_PILOT"
+COHORT_DIAGNOSTIC = "ACTUAL_NATIVE_MEDIUM_COHORT_BIRTH_DIAGNOSTIC"
 
 
 def block_geometry(returns, width):
@@ -64,11 +66,11 @@ def sample(equity, cost):
     return output
 
 
-def audit(run_directory):
+def audit(run_directory, expected=BASELINE):
     report_path = run_directory / "MEDIUM_HISTORICAL_PILOT.json"
     report = json.loads(report_path.read_text())
-    if report["classification"] != "ACTUAL_NATIVE_MEDIUM_HISTORICAL_PILOT":
-        raise ValueError(f"Expected a baseline candidate replay: {report_path}")
+    if report["classification"] != expected:
+        raise ValueError(f"Unexpected input classification in {report_path}")
     rows = []
     for row in report["cost_arms"]:
         cost = row["cost"]
@@ -91,12 +93,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runs", type=Path, nargs="+")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--cohort-births", action="store_true", help="Report experimental cohort risk separately")
     args = parser.parse_args()
-    rows = sorted((row for directory in args.runs for row in audit(directory)),
+    expected = COHORT_DIAGNOSTIC if args.cohort_births else BASELINE
+    rows = sorted((row for directory in args.runs for row in audit(directory, expected)),
                   key=lambda row: (row["continuous"], row["start"], row["cost"]))
     if len({(r["continuous"], r["start"], r["cost"]) for r in rows}) != len(rows):
         raise ValueError("Duplicate receipt arms")
-    report = {"classification": "SAMPLED_EQUITY_MONTE_CARLO", "numpy_version": np.__version__,
+    report = {"classification": "SAMPLED_EQUITY_MONTE_CARLO", "input_classification": expected, "numpy_version": np.__version__,
               "scope": "Bootstraps observed historical equity returns. The selector, sizing and broker execution do not run on resampled paths.",
               "legacy_method": "research/rizan_v8_unified_20261205/audit_results.py::sampled_equity",
               "rows": rows}

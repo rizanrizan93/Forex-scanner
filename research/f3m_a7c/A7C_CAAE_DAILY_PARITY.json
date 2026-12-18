@@ -8,5 +8,14 @@
   "xau_physical_m1_rows": 5238193,
   "archived_partial_day_excluded": "2026-10-09",
   "cutoff": "2026-10-09T20:59:00Z",
-  "native_runtime_sha256": "419c017742a32a2df4cb67d6a9e58ad0761b0efed0944e13170bf4f6111f9671"
+  "native_runtime_sha256": "419c017742a32a2df4cb67d6a9e58ad0761b0efed0944e13170bf4f6111f9671",
+  "utc_day_selector_recheck": {
+    "native_runtime_sha256": "2ed932a983f4cbee0b0157b46e86b8d00a167964cb0ccb4f2e8f92d67e3646f1",
+    "native_closed_daily_sha256": "fcfab4334424f58c50fd14508575d70c08fd2c66aba45bd38efa84b65384279e",
+    "exact_native_closed_days": 4639,
+    "ci_run": 50245370575,
+    "ci_runtime_artifact": 17204226408,
+    "ci_runtime_sha256": "79a8527525f424eebdf77b62a1e966c07581c92e6154d56d8cd2d7b7273dfd4f",
+    "ci_runtime_files_verified": 187
+  }
 }

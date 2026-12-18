@@ -28,6 +28,7 @@ Authoritative branch: research/f3m-a7c-native-medium-20261218.
 - [A8 rolling 2024](research/f3m_a7c/A8_MEDIUM_2024.json) matches Medium frozen at $28,941.1376/$24,129.6248, including ending balance, floating DD, margin, basket counts and switch counts. One $500 same-birth cohort switch occurs in each cost arm. Paired comparison with the measured 2023 run confirms that the same-birth default reintroduces the 2023–2024 balance inversion. The 2024 supplemental-cohort treatment tests non-regression using the same predeclared rule.
 - [CI 50245370575](https://github.com/rizanrizan93/Forex-scanner/actions/runs/50245370575) passed the complete CAAE timestamp fixture. Runtime artifact 17204226408 and evidence artifact 17204012126. The separate local continuous retry reports the exact executed DLL in its own receipt summary.
 - [A8 rolling 2014](research/f3m_a7c/A8_MEDIUM_2014.json) reached $7,885.5360/$2,597.6700 and matched both protected endpoints. Sampled-equity P95 was 57.57%/57.88%. Both full-length arms missed the $1M growth objective. Durable output plus separate temporary prices was verified on this actual replay.
+- The corrected continuous run advanced past the previous July 2019 failure and into August 2019 with the certified daily selector. That observation is an intermediate replay checkpoint. The repeated closed-day export retained all 4,639 rows and identical SHA-256, and the latest CI asset passed all 187 runtime checks.
 - A8 remaining rolling and continuous runs and A9 cTrader qualification remain open.
 
 ---
