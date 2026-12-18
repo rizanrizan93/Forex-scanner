@@ -1,3 +1,8 @@
+# CURRENT RESEARCH HANDOFF — 2026-12-18
+The next checkpoint is [A7C in-memory Medium](https://github.com/rizanrizan93/Forex-scanner/blob/research/f3m-a7c-native-medium-20261218/RIZAN_F3M_START_HERE.md). The first two 2026 main-wallet replays matched the frozen Medium terminal balance and validated all 18 shadow receipts in the same process.
+
+---
+
 # CURRENT CHECKPOINT — A7 native historical wallet inputs (2026-12-18)
 Authoritative branch: research/f3m-a7-native-wallets-20261218.
 - [BTC growth parity](research/f3m_a7_native_growth/A7_BTC_NATIVE_GROWTH_PARITY.json). Tested 4,087,980 archived minutes, 286 selected signals and 37 optional compression signals. Physical prefix and future-price perturbation passed.
