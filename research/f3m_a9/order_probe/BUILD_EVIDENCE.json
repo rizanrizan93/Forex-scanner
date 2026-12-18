@@ -20,5 +20,13 @@
   ],
   "broker_round_trip": "PENDING_FP_MARKETS_DEMO_TERMINAL",
   "autonomous_f3m_connected": false,
-  "live_enabled": false
+  "live_enabled": false,
+  "published_ci": {
+    "run_id": 50389379673,
+    "source_commit": "f7a247c4d627d6ba34bbb9296b7333f7a86b5230",
+    "artifact_id": 17266633410,
+    "archive_sha256": "540ed70c45b8eee5f33342b1620e8ff4e98d171798e163d7520a6a219d75b1ae",
+    "algo_sha256": "38a308e6f0c5309bb1cc9dffcf73ed578e6a6f2c226a27aec7eb2dce64e3d0d6",
+    "build_and_fixtures": "PASS"
+  }
 }
