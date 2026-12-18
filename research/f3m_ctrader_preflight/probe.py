@@ -108,6 +108,23 @@ def closed_minutes(session, symbol, now):
     }
 
 
+def failure_reason(error):
+    message = str(error)
+    for phrase, reason in (
+        ("demo-only guard rejected a live account", "LIVE_GRANT_REJECTED"),
+        ("DEMO host cannot bind a live account", "LIVE_GRANT_REJECTED"),
+        ("granted-account match must be unique", "DEMO_LOGIN_NOT_UNIQUELY_GRANTED"),
+        ("pinned account id does not match", "DEMO_PIN_MISMATCH"),
+        ("CH_ACCESS_TOKEN_INVALID", "OAUTH_ACCESS_REJECTED"),
+        ("OA_AUTH_TOKEN_EXPIRED", "OAUTH_ACCESS_REJECTED"),
+        ("OA_AUTH_TOKEN_INVALID", "OAUTH_ACCESS_REJECTED"),
+        ("connection timeout", "DEMO_TRANSPORT_TIMEOUT"),
+    ):
+        if phrase in message:
+            return reason
+    return "UNCLASSIFIED"
+
+
 def run(output):
     report = {
         "classification": "FP_MARKETS_DEMO_OPEN_API_READ_ONLY",
@@ -161,6 +178,7 @@ def run(output):
         return 0 if report["passed"] else 2
     except Exception as exc:
         report["error_class"] = type(exc).__name__
+        report["failure_reason"] = failure_reason(exc)
         return 2
     finally:
         if session is not None:
