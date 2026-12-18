@@ -3,7 +3,9 @@ Authoritative branch: research/f3m-a7c-native-medium-20261218.
 - Medium can consume native fill, cash and completed-minute equity events during replay. Eighteen shadow arms run alongside one $100 main wallet per cost scenario. The historical coordinator only releases shadow events strictly before the decision time. No external shadow-performance book is used by this path.
 - The original Medium scoring flags and shared-wallet financial rules apply. The autonomous evidence is from $100/$500/$2,500 cohorts born at the same start date. The published Medium baseline used a different, archived global cohort pool. Treat balance comparisons as candidate comparisons.
 - Build after `research/f3m_a7_native_growth/apply_native_growth.py` with `research/f3m_a7c/apply_a7c.py`. The local build and `--f3m-a7c-evidence-selftest` passed, including strict cutoff exclusion and rejection of late events. Use `research/f3m_a7c/qualify_medium.py` on checksum-locked historical M1. The native wallet baseline remains the proven 18/18 checkpoint below.
-- Actual candidate balance and promotion decisions require terminal reports. A8 full rolling and continuous and A9 cTrader qualification remain open.
+- [Actual 2026 growth parity](research/f3m_a7c/A7C_MEDIUM_2026.json). The in-memory selector executed four causally certified switches in each cost arm. At $100, both protected ending balances, floating DD, margin and basket count matched (1x $293.5816, 2x $287.2891). Each cost had 92 baskets and zero open positions, errors and terminal forced closes. Eighteen shadow receipts remained byte-identical to the previous native evidence.
+- [CI 50224175397](https://github.com/rizanrizan93/Forex-scanner/actions/runs/50224175397) passed. Runtime artifact 17194398155 and evidence 17194073705. Verified all 187 runtime manifest files. CI DLL SHA-256 `6de564f020db3d227a21205590e75166ce6caa364e7c8bb67795241a2eaffded`. The historical result file records the actual local replay DLL.
+- A8 remaining rolling and continuous runs and A9 cTrader qualification remain open.
 
 ---
 

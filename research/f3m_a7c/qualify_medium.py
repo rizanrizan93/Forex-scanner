@@ -175,6 +175,9 @@ def main(args):
               "runtime_sha256": sha(runtime), "external_shadow_performance_file": False,
               "shadow_receipts_exact": exact, "evidence": evidence, "cost_arms": rows}
     (args.output / "MEDIUM_HISTORICAL_PILOT.json").write_text(json.dumps(report, indent=2) + "\n")
+    if args.discard_staged_prices and not args.continuous:
+        for name in PRICE_NAMES:
+            (args.output / name).unlink()
     print(json.dumps({key: [{k: v for k, v in r.items() if k != "switch_trace"} for r in rows]
                       if key == "cost_arms" else report[key] for key in ("start", "cost_arms")}), flush=True)
 
@@ -185,4 +188,5 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, type=lambda path: Path(path).resolve(), required=True)
     parser.add_argument("--year", type=int, choices=range(2012, 2027), required=True)
     parser.add_argument("--continuous", action="store_true")
+    parser.add_argument("--discard-staged-prices", action="store_true")
     main(parser.parse_args())
