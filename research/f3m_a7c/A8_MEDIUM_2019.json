@@ -1,0 +1,193 @@
+{
+  "classification": "ACTUAL_NATIVE_MEDIUM_HISTORICAL_PILOT",
+  "continuous": false,
+  "native_shadow_wallets": 18,
+  "cohort_birth_policy": null,
+  "selector_dwell_days": 7,
+  "xau_admission": "archived",
+  "replay_xau_sha256": "8ea3707af7b5379ee69690dde49fd3d38d8e89271bcaf4ab2892f80c4fe9ae4b",
+  "xau_vintage_audit": null,
+  "start": 2019,
+  "input_cutoff": "2023-12-29T21:58:00+00:00",
+  "archived_cutoff": "2023-12-29T21:58:00Z",
+  "archived_cutoff_matches": true,
+  "same_price_prefix_2023_2024": false,
+  "price_sha256": {
+    "xau.csv": "8ea3707af7b5379ee69690dde49fd3d38d8e89271bcaf4ab2892f80c4fe9ae4b",
+    "eur.csv": "62022cf817100c483c16ebd6b0f1298d7324791aaf1101828da5c7c378bf3b5f",
+    "btc.csv": "60b3ecf759f5d3a5ae97607aacb15e73792e8d786f9613af173f6288b4a4c4a3"
+  },
+  "runtime_sha256": "79a8527525f424eebdf77b62a1e966c07581c92e6154d56d8cd2d7b7273dfd4f",
+  "external_shadow_performance_file": false,
+  "shadow_receipts_exact": null,
+  "evidence": {
+    "birth": "2019-01-01T00:00:00Z",
+    "certified": "2023-12-29T21:58:00Z",
+    "unpublished": 0,
+    "cohorts": [
+      {
+        "capital": 100,
+        "events": 498886,
+        "marks": {
+          "I": 1823,
+          "X": 1823,
+          "M": 1691
+        }
+      },
+      {
+        "capital": 500,
+        "events": 566354,
+        "marks": {
+          "I": 1823,
+          "X": 1823,
+          "M": 1689
+        }
+      },
+      {
+        "capital": 2500,
+        "events": 745347,
+        "marks": {
+          "I": 1823,
+          "X": 1823,
+          "M": 1689
+        }
+      }
+    ]
+  },
+  "cost_arms": [
+    {
+      "cost": 1,
+      "f3": 12917543.646310134,
+      "medium_frozen": 12526419.761474935,
+      "candidate": 12917543.646310134,
+      "improvement_pct": 3.122391651268952,
+      "floating_dd": 57.945116167162084,
+      "max_margin": 45.13355178345846,
+      "baskets": 700,
+      "baskets_per_month": 11.681600707878884,
+      "switches": 1,
+      "switch_trace": [
+        {
+          "At": "2019-02-12T14:30:00Z",
+          "From": "I",
+          "To": "M",
+          "Wallet": 101.93569999999141,
+          "Evidence": [
+            {
+              "Mode": "I",
+              "N": -0.1392939064775557,
+              "S": -0.1535546664133026,
+              "RecentN": -0.08937469790935398,
+              "RecentS": -0.08304152260229214,
+              "DD": 0.19602868918082228,
+              "StartN": 111.46569999999657,
+              "StartS": 103.65170000000558,
+              "Known": "2019-02-11T00:00:00Z",
+              "Observations": 14
+            },
+            {
+              "Mode": "X",
+              "N": -0.022672419863011852,
+              "S": -0.03223056652357022,
+              "RecentN": -0.018859445229823017,
+              "RecentS": -0.02400308077540559,
+              "DD": 0.04085952812040572,
+              "StartN": 98.35560000000055,
+              "StartS": 97.7156000000009,
+              "Known": "2019-02-11T00:00:00Z",
+              "Observations": 14
+            },
+            {
+              "Mode": "M",
+              "N": 0.03819615565224916,
+              "S": 0.029387566587908965,
+              "RecentN": 0.03099052832541083,
+              "RecentS": 0.030766643851801133,
+              "DD": 0.11257252345451974,
+              "StartN": 96.80845269026109,
+              "StartS": 94.6527476545486,
+              "Known": "2019-02-11T00:00:00Z",
+              "Observations": 14
+            }
+          ],
+          "FallbackPairwise": false,
+          "Cohort": null
+        }
+      ],
+      "evaluations": 1132,
+      "missing_evidence": 1093,
+      "terminal_mode": "M",
+      "errors": 0,
+      "open_positions": 0,
+      "forced_closes": 0,
+      "receipt_sha256": "18dd38ef9b7548f82de42fb0e575f5ea7034db8712c6d78d6e15b8d7bd8e927c"
+    },
+    {
+      "cost": 2,
+      "f3": 1755322.1827006333,
+      "medium_frozen": 2680848.419367604,
+      "candidate": 1755322.1827006333,
+      "improvement_pct": -34.52363177196332,
+      "floating_dd": 59.80961235720075,
+      "max_margin": 44.50805110523167,
+      "baskets": 692,
+      "baskets_per_month": 11.54809669978884,
+      "switches": 1,
+      "switch_trace": [
+        {
+          "At": "2019-02-12T14:30:00Z",
+          "From": "I",
+          "To": "M",
+          "Wallet": 95.39200000000841,
+          "Evidence": [
+            {
+              "Mode": "I",
+              "N": -0.1392939064775557,
+              "S": -0.1535546664133026,
+              "RecentN": -0.08937469790935398,
+              "RecentS": -0.08304152260229214,
+              "DD": 0.19602868918082228,
+              "StartN": 111.46569999999657,
+              "StartS": 103.65170000000558,
+              "Known": "2019-02-11T00:00:00Z",
+              "Observations": 14
+            },
+            {
+              "Mode": "X",
+              "N": -0.022672419863011852,
+              "S": -0.03223056652357022,
+              "RecentN": -0.018859445229823017,
+              "RecentS": -0.02400308077540559,
+              "DD": 0.04085952812040572,
+              "StartN": 98.35560000000055,
+              "StartS": 97.7156000000009,
+              "Known": "2019-02-11T00:00:00Z",
+              "Observations": 14
+            },
+            {
+              "Mode": "M",
+              "N": 0.03819615565224916,
+              "S": 0.029387566587908965,
+              "RecentN": 0.03099052832541083,
+              "RecentS": 0.030766643851801133,
+              "DD": 0.11257252345451974,
+              "StartN": 96.80845269026109,
+              "StartS": 94.6527476545486,
+              "Known": "2019-02-11T00:00:00Z",
+              "Observations": 14
+            }
+          ],
+          "FallbackPairwise": false,
+          "Cohort": null
+        }
+      ],
+      "evaluations": 1132,
+      "missing_evidence": 1081,
+      "terminal_mode": "M",
+      "errors": 0,
+      "open_positions": 0,
+      "forced_closes": 0,
+      "receipt_sha256": "c48b73809efa1597650ab304dd17fd6166ec91d2fc7196683bd215dec75edff2"
+    }
+  ]
+}
