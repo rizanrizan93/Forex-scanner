@@ -121,6 +121,8 @@ def build_manifest(args, contract):
                             RESEARCH_CP220F4_COHORT="1", RESEARCH_CP220_F3_EPISODE_GUARD="1",
                             RESEARCH_CP220_F3_EPISODE_SCALE_SUPPORT="1",
                             RESEARCH_CP220_F3_EPISODE_MEDIUM_ANCHOR="1")
+                if args.dwell_days != 7:
+                    main["RESEARCH_F3M_DWELL_DAYS"] = str(args.dwell_days)
                 manifest["Medium"].append({"Id": f"Medium-{cost}", "Profile": str(path), "Settings": main})
     return manifest
 
@@ -217,8 +219,11 @@ def main(args):
                      "errors": summary["ErrorCount"], "open_positions": summary["OpenPositions"],
                      "forced_closes": summary["TerminalForcedCloses"], "receipt_sha256": sha(path)})
     transformed = args.neutral_xau_admission or args.yield_vintage_dir
-    classification = ("ACTUAL_XAU_ADMISSION_DIAGNOSTIC" if transformed else "ACTUAL_NATIVE_MEDIUM_HISTORICAL_PILOT")
+    classification = ("ACTUAL_XAU_ADMISSION_DIAGNOSTIC" if transformed else
+                      "ACTUAL_SELECTOR_DWELL_DIAGNOSTIC" if args.dwell_days != 7 else
+                      "ACTUAL_NATIVE_MEDIUM_HISTORICAL_PILOT")
     report = {"classification": classification, "continuous": args.continuous,
+              "selector_dwell_days": args.dwell_days,
               "xau_admission": "vintage_yield" if args.yield_vintage_dir else "neutral" if args.neutral_xau_admission else "archived",
               "replay_xau_sha256": sha(Path(manifest["Xau"])) if transformed else contract["input_sha256"]["xau.csv"],
               "xau_vintage_audit": read_json(args.output / "XAU_VINTAGE_INPUT_AUDIT.json") if args.yield_vintage_dir else None,
@@ -244,6 +249,7 @@ if __name__ == "__main__":
     parser.add_argument("--year", type=int, choices=range(2012, 2027), required=True)
     parser.add_argument("--continuous", action="store_true")
     parser.add_argument("--heap-mib", type=int, default=1536)
+    parser.add_argument("--dwell-days", type=int, choices=(7, 21), default=7)
     parser.add_argument("--shared-prices", type=lambda path: Path(path).resolve())
     parser.add_argument("--review-existing", action="store_true")
     parser.add_argument("--discard-staged-prices", action="store_true")

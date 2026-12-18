@@ -1,0 +1,305 @@
+{
+  "classification": "NATIVE_MEDIUM_REPLAY_STATUS",
+  "completed_arms": 6,
+  "expected_arms": 32,
+  "adjacent_2023_at_least_2024": {
+    "1": null,
+    "2": null
+  },
+  "missing": [
+    {
+      "continuous": false,
+      "start": 2013,
+      "cost": 1
+    },
+    {
+      "continuous": false,
+      "start": 2013,
+      "cost": 2
+    },
+    {
+      "continuous": false,
+      "start": 2014,
+      "cost": 1
+    },
+    {
+      "continuous": false,
+      "start": 2014,
+      "cost": 2
+    },
+    {
+      "continuous": false,
+      "start": 2015,
+      "cost": 1
+    },
+    {
+      "continuous": false,
+      "start": 2015,
+      "cost": 2
+    },
+    {
+      "continuous": false,
+      "start": 2016,
+      "cost": 1
+    },
+    {
+      "continuous": false,
+      "start": 2016,
+      "cost": 2
+    },
+    {
+      "continuous": false,
+      "start": 2017,
+      "cost": 1
+    },
+    {
+      "continuous": false,
+      "start": 2017,
+      "cost": 2
+    },
+    {
+      "continuous": false,
+      "start": 2018,
+      "cost": 1
+    },
+    {
+      "continuous": false,
+      "start": 2018,
+      "cost": 2
+    },
+    {
+      "continuous": false,
+      "start": 2019,
+      "cost": 1
+    },
+    {
+      "continuous": false,
+      "start": 2019,
+      "cost": 2
+    },
+    {
+      "continuous": false,
+      "start": 2020,
+      "cost": 1
+    },
+    {
+      "continuous": false,
+      "start": 2020,
+      "cost": 2
+    },
+    {
+      "continuous": false,
+      "start": 2021,
+      "cost": 1
+    },
+    {
+      "continuous": false,
+      "start": 2021,
+      "cost": 2
+    },
+    {
+      "continuous": false,
+      "start": 2022,
+      "cost": 1
+    },
+    {
+      "continuous": false,
+      "start": 2022,
+      "cost": 2
+    },
+    {
+      "continuous": false,
+      "start": 2023,
+      "cost": 1
+    },
+    {
+      "continuous": false,
+      "start": 2023,
+      "cost": 2
+    },
+    {
+      "continuous": false,
+      "start": 2024,
+      "cost": 1
+    },
+    {
+      "continuous": false,
+      "start": 2024,
+      "cost": 2
+    },
+    {
+      "continuous": true,
+      "start": 2012,
+      "cost": 1
+    },
+    {
+      "continuous": true,
+      "start": 2012,
+      "cost": 2
+    }
+  ],
+  "rows": [
+    {
+      "continuous": false,
+      "start": 2012,
+      "cutoff": "2016-12-30T21:49:00+00:00",
+      "cost": 1,
+      "f3": 479055.3974999354,
+      "medium_frozen": 479055.3974999354,
+      "candidate": 479055.3974999354,
+      "improvement_pct": 0.0,
+      "floating_dd": 36.442062968674,
+      "max_margin": 37.21041774012722,
+      "baskets": 1213,
+      "baskets_per_month": 20.22044194881621,
+      "switches": 0,
+      "evaluations": 1036,
+      "missing_evidence": 915,
+      "terminal_mode": "I",
+      "errors": 0,
+      "open_positions": 0,
+      "forced_closes": 0,
+      "receipt_sha256": "daeda3ffb0c91d3bf404a4c253c0806d4fc23bfc6401349cde174f4ec828a6b8",
+      "mc_p95": null,
+      "historical_risk_pass": true,
+      "balance_target_met": false,
+      "medium_non_regression": true,
+      "operational_errors_clear": true
+    },
+    {
+      "continuous": false,
+      "start": 2012,
+      "cutoff": "2016-12-30T21:49:00+00:00",
+      "cost": 2,
+      "f3": 264065.8735001413,
+      "medium_frozen": 264065.8735001413,
+      "candidate": 264065.8735001413,
+      "improvement_pct": 0.0,
+      "floating_dd": 38.41626578028637,
+      "max_margin": 33.85744393597467,
+      "baskets": 1215,
+      "baskets_per_month": 20.25378150685218,
+      "switches": 0,
+      "evaluations": 1036,
+      "missing_evidence": 930,
+      "terminal_mode": "I",
+      "errors": 0,
+      "open_positions": 0,
+      "forced_closes": 0,
+      "receipt_sha256": "d047baf13a928bd6be5cb63ab4d79ac42b08806ba35ccde40ae870e965f1d3be",
+      "mc_p95": null,
+      "historical_risk_pass": true,
+      "balance_target_met": false,
+      "medium_non_regression": true,
+      "operational_errors_clear": true
+    },
+    {
+      "continuous": false,
+      "start": 2025,
+      "cutoff": "2026-10-09T20:59:00Z",
+      "cost": 1,
+      "f3": 88.26028195345626,
+      "medium_frozen": 88.26028195345626,
+      "candidate": 88.26028195345626,
+      "improvement_pct": 0.0,
+      "floating_dd": 51.422667012006244,
+      "max_margin": 32.29844903289557,
+      "baskets": 70,
+      "baskets_per_month": 3.293723342698167,
+      "switches": 6,
+      "evaluations": 437,
+      "missing_evidence": 11,
+      "terminal_mode": "M",
+      "errors": 0,
+      "open_positions": 0,
+      "forced_closes": 0,
+      "receipt_sha256": "7be9566a6815296eaa62e8e8665cbda1d279f2fdcdf3c58e7841a28849b61cc1",
+      "mc_p95": null,
+      "historical_risk_pass": true,
+      "balance_target_met": null,
+      "medium_non_regression": true,
+      "operational_errors_clear": true
+    },
+    {
+      "continuous": false,
+      "start": 2025,
+      "cutoff": "2026-10-09T20:59:00Z",
+      "cost": 2,
+      "f3": 79.55224000727947,
+      "medium_frozen": 79.55224000727947,
+      "candidate": 79.55224000727947,
+      "improvement_pct": 0.0,
+      "floating_dd": 52.88407816534241,
+      "max_margin": 28.938819749606566,
+      "baskets": 70,
+      "baskets_per_month": 3.293723342698167,
+      "switches": 6,
+      "evaluations": 437,
+      "missing_evidence": 11,
+      "terminal_mode": "M",
+      "errors": 0,
+      "open_positions": 0,
+      "forced_closes": 0,
+      "receipt_sha256": "cc12e6d5973af5078740c8f381e7429fde3c1b931f23048dea5dd87225bdc6e7",
+      "mc_p95": null,
+      "historical_risk_pass": true,
+      "balance_target_met": null,
+      "medium_non_regression": true,
+      "operational_errors_clear": true
+    },
+    {
+      "continuous": false,
+      "start": 2026,
+      "cutoff": "2026-10-09T20:59:00Z",
+      "cost": 1,
+      "f3": 293.5815999999694,
+      "medium_frozen": 293.5815999999694,
+      "candidate": 293.5815999999694,
+      "improvement_pct": 0.0,
+      "floating_dd": 44.84082021368634,
+      "max_margin": 26.0209952774639,
+      "baskets": 92,
+      "baskets_per_month": 9.934392545928914,
+      "switches": 4,
+      "evaluations": 191,
+      "missing_evidence": 10,
+      "terminal_mode": "I",
+      "errors": 0,
+      "open_positions": 0,
+      "forced_closes": 0,
+      "receipt_sha256": "7b4601c62aea9275a3b17bfeacedd8abd37817c7dfdb6a648675dc57feea7a0d",
+      "mc_p95": null,
+      "historical_risk_pass": true,
+      "balance_target_met": null,
+      "medium_non_regression": true,
+      "operational_errors_clear": true
+    },
+    {
+      "continuous": false,
+      "start": 2026,
+      "cutoff": "2026-10-09T20:59:00Z",
+      "cost": 2,
+      "f3": 287.28910000001,
+      "medium_frozen": 287.28910000001,
+      "candidate": 287.28910000001,
+      "improvement_pct": 0.0,
+      "floating_dd": 45.41003588025768,
+      "max_margin": 26.481445269997646,
+      "baskets": 92,
+      "baskets_per_month": 9.934392545928914,
+      "switches": 4,
+      "evaluations": 191,
+      "missing_evidence": 10,
+      "terminal_mode": "I",
+      "errors": 0,
+      "open_positions": 0,
+      "forced_closes": 0,
+      "receipt_sha256": "a2d7e62dd478940c0139e7d67974d58b2193efab6c4dccfe4532416498dc02c0",
+      "mc_p95": null,
+      "historical_risk_pass": true,
+      "balance_target_met": null,
+      "medium_non_regression": true,
+      "operational_errors_clear": true
+    }
+  ]
+}
