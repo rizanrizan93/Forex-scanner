@@ -23,5 +23,12 @@
   "ctrader_demo_fill_and_close": "PENDING",
   "orders_sent_in_testing": 0,
   "autonomous_real_tick_donor_integration": false,
-  "live_armed": false
+  "live_armed": false,
+  "published_ci": {
+    "run_id": 50407846698,
+    "artifact_id": 17276335864,
+    "archive_sha256": "061b024110d45cc43a77ec5d72ba0fde94843fdad35dcc2905f9d478c098b19f",
+    "algo_sha256": "8ceec305f07f3727683ac7621ac6809334099fc02f0459ac0c4b1cc1a12d457f",
+    "status": "SUCCESS"
+  }
 }
