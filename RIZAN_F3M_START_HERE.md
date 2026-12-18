@@ -29,6 +29,7 @@ Authoritative branch: research/f3m-a7c-native-medium-20261218.
 - [CI 50245370575](https://github.com/rizanrizan93/Forex-scanner/actions/runs/50245370575) passed the complete CAAE timestamp fixture. Runtime artifact 17204226408 and evidence artifact 17204012126. The separate local continuous retry reports the exact executed DLL in its own receipt summary.
 - [A8 rolling 2014](research/f3m_a7c/A8_MEDIUM_2014.json) reached $7,885.5360/$2,597.6700 and matched both protected endpoints. Sampled-equity P95 was 57.57%/57.88%. Both full-length arms missed the $1M growth objective. Durable output plus separate temporary prices was verified on this actual replay.
 - The corrected continuous run advanced past the previous July 2019 failure and into August 2019 with the certified daily selector. That observation is an intermediate replay checkpoint. The repeated closed-day export retained all 4,639 rows and identical SHA-256, and the latest CI asset passed all 187 runtime checks.
+- [A8 rolling 2015](research/f3m_a7c/A8_MEDIUM_2015.json) matches Medium frozen at $1,626.1692/$492.7101 with 21.54/18.34 baskets per month. Sampled equity P95 was 63.69%/66.63%. Both full-window arms remain well below the $1M ending-balance objective.
 - A8 remaining rolling and continuous runs and A9 cTrader qualification remain open.
 
 ---
