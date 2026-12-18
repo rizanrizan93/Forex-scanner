@@ -1,0 +1,23 @@
+{
+  "github_run": 50323745144,
+  "commit": "b57077bb96fd80bb9cc0d78a914062446b006f92",
+  "open_api": {
+    "classification": "FP_MARKETS_DEMO_OPEN_API_READ_ONLY",
+    "utc_started": "2026-12-18T15:12:46.299810+00:00",
+    "stage": "demo_grant",
+    "passed": false,
+    "error_class": "CollectorUnavailable",
+    "utc_finished": "2026-12-18T15:12:49.969033+00:00",
+    "artifact_id": 17238747082,
+    "archive_sha256": "0429ffbb27633195f74e3044e36d7b2d43a882d765642431297a62ec2cb9ee2d"
+  },
+  "algo": {
+    "build": "PASS",
+    "name": "RizanF3mDemoFeedProbe.algo",
+    "artifact_id": 17237827959,
+    "archive_sha256": "dca703622918804d67aa3da9c2cabddd1a0d1dc4be2fb8fa36121a7b9804dd57",
+    "file_sha256": "ccb09fda98bd7b70cb8fc4255a057bbb1b3a8ad3464bc8378e6b86b0c3e07952",
+    "terminal_demo_observation": "PENDING",
+    "scope": "Market callbacks and aggregate telemetry only."
+  }
+}
