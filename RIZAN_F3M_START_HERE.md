@@ -1,8 +1,17 @@
+# CURRENT CHECKPOINT — A7B historical wallet interleaving (2026-12-18)
+Authoritative branch: research/f3m-a7b-historical-wallets-20261218.
+- [Actual wallet parity](research/f3m_a7b/A7B_HISTORICAL_WALLET_PARITY.json). 18 native wallets for I/CP136A, X/CP200 and M/M5 Growth at $100/$500/$2,500 and cost 1×/2×. One process dispatched 406,388 historical frames in chronological order. 18/18 compressed receipt SHA-256 identical to isolated processes, 414/414 exported fields including order and cash ledgers, equity curves and positions.
+- A7 base commit 63b6d07154bac7232380edda03e84fd3985cec34, [CI 50188714877](https://github.com/rizanrizan93/Forex-scanner/actions/runs/50188714877) passed, runtime artifact 17178971095 and build evidence 17179735024.
+- To reproduce, build A7B using the new workflow, retain the separate A6D control DLL, run the A7 six-control qualification, then run `research/f3m_a7b/qualify_wallets.py` against the private inputs. The interleaver shares historical price and signal data; each native arm receives its own host, configuration, financial state and chronological cursor.
+- Next replace the growth-tape, seed and CAAE file dependencies and qualify the original signal event rules. A7B proves historical financial isolation on the frozen synthetic M1 model for the 2026 start. Full broker-feed shadow wallets, autonomous Medium portfolio replay, restart, the A8 matrix and A9 qualification remain pending.
+
+---
+
 # CURRENT CHECKPOINT — A7 historical financial lifecycle (2026-12-18)
 Authoritative branch: research/f3m-a7-historical-financial-lifecycle-20261218.
 - [Historical execution audit](research/f3m_a7/HISTORICAL_EXECUTION_AUDIT.md) and [actual financial parity](research/f3m_a7/A7_HISTORICAL_FINANCIAL_PARITY.json). Reconstructed exact Medium source from protected CP205C artifact 16684711102 plus nine original patches, then restored A6D. The research-only A7 patch separates the historical feed scheduler from initialize/advance/finalize financial execution.
 - Six fresh historical 2026 donor controls at $100, with costs 1× and 2×, matched all 23 fields and the compressed receipt SHA-256. Fifteen regression commands matched after normalizing the timing measurement. Native replay remains virtual and uses the archived synthetic M1 model.
-- Next: qualify actual interleaving across 18 wallets, then replace growth-tape and seed/CAAE file dependencies using original signal definitions and chronological settlement. Complete long-window parity before autonomous selector qualification. A8 rolling/continuous and A9 broker DEMO remain pending.
+- See the A7B checkpoint above for the qualified 18-wallet interleaving. Complete long-window parity before autonomous selector qualification. A8 rolling/continuous and A9 broker DEMO remain pending.
 The previous handoff and freeze references are preserved below.
 
 ---
