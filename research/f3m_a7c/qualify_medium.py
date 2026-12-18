@@ -125,6 +125,23 @@ def build_manifest(args, contract):
                 if args.dwell_days != 7:
                     main["RESEARCH_F3M_DWELL_DAYS"] = str(args.dwell_days)
                 manifest["Medium"].append({"Id": f"Medium-{cost}", "Profile": str(path), "Settings": main})
+    if args.cohort_births:
+        # Paper accounts can earn experience before the main wallet starts. Once
+        # started they keep compounding. Add a younger independent scale at the
+        # first anniversary to restore evidence when mature donors diverge.
+        oldest = max(2012, contract.get("warmup", 2012), args.year - 2)
+        birthdays = {year: {100} for year in range(oldest, args.year)}
+        if args.year < contract["end"]:
+            birthdays[args.year + 1] = {100, 500, 2500}
+        for birth, capitals in birthdays.items():
+            for mode in "IXM":
+                path = args.output / f"{mode}-{birth}.json"
+                profile = dict(read_json(args.output / f"{mode}.json")[0], Id=f"F4C_{birth}_{mode}", Year=birth)
+                path.write_text(json.dumps([profile], indent=2) + "\n")
+                for arm in tuple(manifest["Arms"]):
+                    parts = arm["Id"].split("-")
+                    if len(parts) == 3 and parts[0] == mode and int(parts[1]) in capitals:
+                        manifest["Arms"].append(dict(arm, Id=f"{arm['Id']}-Y{birth}", Profile=str(path), BirthYear=birth))
     return manifest
 
 
@@ -158,8 +175,10 @@ def main(args):
         for key in ("Xau", "Eur", "Btc"):
             name = f"{key.lower()}.csv"
             verify(Path(manifest[key]), contract["input_sha256"][name])
-        if "HISTORICAL_WALLETS 18" not in (args.output / "native.log").read_text():
+        if f"HISTORICAL_WALLETS {len(manifest['Arms'])} FRAMES " not in (args.output / "native.log").read_text():
             raise ValueError("The previous native replay did not reach terminal output")
+        if (len(manifest["Arms"]) > 18) != args.cohort_births:
+            raise ValueError("The reviewed run used a different cohort birth schedule")
         if {p.name for p in output.glob("*.json.gz")} != {a["Id"] + ".json.gz" for a in manifest["Arms"] + manifest["Medium"]}:
             raise ValueError("Incomplete terminal receipts")
     else:
@@ -226,9 +245,11 @@ def main(args):
                      "forced_closes": summary["TerminalForcedCloses"], "receipt_sha256": sha(path)})
     transformed = args.neutral_xau_admission or args.yield_vintage_dir
     classification = ("ACTUAL_XAU_ADMISSION_DIAGNOSTIC" if transformed else
+                      "ACTUAL_NATIVE_MEDIUM_COHORT_BIRTH_DIAGNOSTIC" if args.cohort_births else
                       "ACTUAL_SELECTOR_DWELL_DIAGNOSTIC" if args.dwell_days != 7 else
                       "ACTUAL_NATIVE_MEDIUM_HISTORICAL_PILOT")
     report = {"classification": classification, "continuous": args.continuous,
+              "native_shadow_wallets": len(manifest["Arms"]),
               "selector_dwell_days": args.dwell_days,
               "xau_admission": "vintage_yield" if args.yield_vintage_dir else "neutral" if args.neutral_xau_admission else "archived",
               "replay_xau_sha256": sha(Path(manifest["Xau"])) if transformed else contract["input_sha256"]["xau.csv"],
@@ -256,10 +277,14 @@ if __name__ == "__main__":
     parser.add_argument("--continuous", action="store_true")
     parser.add_argument("--heap-mib", type=int, default=1536)
     parser.add_argument("--dwell-days", type=int, choices=(7, 21), default=7)
+    parser.add_argument("--cohort-births", action="store_true")
     parser.add_argument("--shared-prices", type=lambda path: Path(path).resolve())
     parser.add_argument("--review-existing", action="store_true")
     parser.add_argument("--discard-staged-prices", action="store_true")
     admission = parser.add_mutually_exclusive_group()
     admission.add_argument("--neutral-xau-admission", action="store_true")
     admission.add_argument("--yield-vintage-dir", type=lambda path: Path(path).resolve())
-    main(parser.parse_args())
+    parsed = parser.parse_args()
+    if parsed.cohort_births and (parsed.dwell_days != 7 or parsed.yield_vintage_dir or parsed.neutral_xau_admission):
+        parser.error("Test cohort births separately from the dwell and admission diagnostics")
+    main(parsed)
