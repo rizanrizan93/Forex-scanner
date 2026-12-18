@@ -1,3 +1,12 @@
+# CURRENT CHECKPOINT — A7C in-memory Medium candidate (2026-12-18)
+Authoritative branch: research/f3m-a7c-native-medium-20261218.
+- Medium can consume native fill, cash and completed-minute equity events during replay. Eighteen shadow arms run alongside one $100 main wallet per cost scenario. The historical coordinator only releases shadow events strictly before the decision time. No external shadow-performance book is used by this path.
+- The original Medium scoring flags and shared-wallet financial rules apply. The autonomous evidence is from $100/$500/$2,500 cohorts born at the same start date. The published Medium baseline used a different, archived global cohort pool. Treat balance comparisons as candidate comparisons.
+- Build after `research/f3m_a7_native_growth/apply_native_growth.py` with `research/f3m_a7c/apply_a7c.py`. The local build and `--f3m-a7c-evidence-selftest` passed, including strict cutoff exclusion and rejection of late events. Use `research/f3m_a7c/qualify_medium.py` on checksum-locked historical M1. The native wallet baseline remains the proven 18/18 checkpoint below.
+- Actual candidate balance and promotion decisions require terminal reports. A8 full rolling and continuous and A9 cTrader qualification remain open.
+
+---
+
 # CURRENT CHECKPOINT — A7 native historical wallet inputs (2026-12-18)
 Authoritative branch: research/f3m-a7-native-wallets-20261218.
 - [BTC growth parity](research/f3m_a7_native_growth/A7_BTC_NATIVE_GROWTH_PARITY.json). Tested 4,087,980 archived minutes, 286 selected signals and 37 optional compression signals. Physical prefix and future-price perturbation passed.

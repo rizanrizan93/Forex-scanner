@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Run one historical Medium window against 18 native wallets in the same process."""
+import argparse
+from datetime import datetime
+import gzip
+from itertools import islice, product
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+RESEARCH = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RESEARCH / "f3m_a7"))
+from qualify_historical_lifecycle import FLAGS, LOCKS, PROFILE, sha, stage_price, verify
+
+ARCHIVE = RESEARCH / "cp212_multi_expert" / "CP220F4C_HISTORICAL_PILOT_20261216"
+PRICE_NAMES = ("xau.csv", "eur.csv", "btc.csv")
+
+
+def read_json(path):
+    return json.loads(path.read_text())
+
+
+def read_receipt(path):
+    with gzip.open(path, "rt") as f:
+        return json.load(f)
+
+
+def instant(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def source_contract(year, continuous):
+    if continuous:
+        full = read_json(RESEARCH / "f3m_a4" / "A4_RECOVERY_AND_CONTROL_REPORT.json")["recovery"]["continuous"]
+        return {"end": 2026, "cutoff_utc": "2026-10-09T20:59:00Z",
+                "input_sha256": {name: full[name.removesuffix(".csv")]["sha256"] for name in PRICE_NAMES}}
+    if year in (2023, 2024):
+        return {"end": 2026, "warmup": 2020, "cutoff_utc": "2026-10-09T20:59:00Z", "input_sha256": LOCKS}
+    return read_json(ARCHIVE / "ROLLING_INPUT_LOCK_AUDIT.json")[str(year)]
+
+
+def prices(args, contract):
+    result = {}
+    for name in PRICE_NAMES:
+        expected = contract["input_sha256"][name]
+        src = args.canonical / name
+        if args.continuous:
+            result[name] = src
+            verify(src, expected)
+            continue
+        dst = args.output / name
+        if name == "btc.csv" and expected == "14489ebc311c8a4279c2be105ad04c2fcaa332760c201347b447bc9f4f6de567":
+            with src.open("rb") as rows, dst.open("wb") as target:
+                target.writelines(islice(rows, 44641))
+        else:
+            stage_price(src.open("rb"), dst, contract["warmup"], contract["end"], contract["cutoff_utc"])
+        verify(dst, expected)
+        result[name] = dst
+    return result
+
+
+def build_manifest(args, contract):
+    series = prices(args, contract)
+    root = RESEARCH / "rizan_v8_unified_20261205"
+    raw = RESEARCH / "rizan_v7_20261204" / "cp17" / "source15" / "profile.json"
+    risk = root / "cp117_frozen" / "profile.json"
+    seed = args.output / "native-seed-input.json"
+    seed.write_text(json.dumps({"Xau": str(args.canonical / "xau.csv"),
+                               "Eur": str(args.canonical / "eur.csv"),
+                               "RawProfile": str(raw), "RiskProfile": str(risk)}))
+    config = root / "caae" / "cp136a_frozen" / "profile.json"
+    verify(config, PROFILE)
+    origin = read_json(config)[0]
+    macro = args.output / "macro-off.json"
+    macro.write_bytes(b"[]\n")
+    manifest = {"Xau": str(series["xau.csv"]), "Eur": str(series["eur.csv"]), "Btc": str(series["btc.csv"]),
+                "Start": args.year, "End": contract["end"], "NativeSeedInput": str(seed), "Arms": [], "Medium": []}
+    settings = dict(FLAGS, MACRO_DATA=str(macro), RESEARCH_F3M_ROUTER_STREAM="1")
+    for mode in "IXM":
+        profile = dict(origin, Id=f"F4C_{args.year}_{mode}", Year=args.year, EndYear=contract["end"])
+        if mode == "X":
+            profile.update(Seed=None, EarlyMask=2, EarlyThreshold=1e100)
+        elif mode == "M":
+            profile.update(Seed=None, EarlyMask=5, EarlyThreshold=1000)
+        path = args.output / f"{mode}.json"
+        path.write_text(json.dumps([profile], indent=2) + "\n")
+        donor = dict(settings)
+        if mode == "I":
+            donor["RESEARCH_F3M_CAAE_XAU"] = str(args.canonical / "xau.csv")
+        for capital, cost in product((100, 500, 2500), (1, 2)):
+            arm = dict(donor, CP220F4_REFERENCE_ONLY="1", CP220F4_SHADOW_CAPITAL=str(capital),
+                       RESEARCH_COST=str(cost))
+            manifest["Arms"].append({"Id": f"{mode}-{capital}-{cost}", "Profile": str(path), "Settings": arm})
+        if mode == "I":
+            for cost in (1, 2):
+                main = dict(donor, RESEARCH_COST=str(cost), RESEARCH_CP220F_GROWTH="1",
+                            RESEARCH_CP220F_MATCH_ALL="1", RESEARCH_CP220F4_PAIRWISE="1",
+                            RESEARCH_CP220F4_COHORT="1", RESEARCH_CP220_F3_EPISODE_GUARD="1",
+                            RESEARCH_CP220_F3_EPISODE_SCALE_SUPPORT="1",
+                            RESEARCH_CP220_F3_EPISODE_MEDIUM_ANCHOR="1")
+                manifest["Medium"].append({"Id": f"Medium-{cost}", "Profile": str(path), "Settings": main})
+    return manifest
+
+
+def main(args):
+    if args.continuous and args.year != 2012:
+        raise ValueError("Continuous replay starts in 2012")
+    full = read_json(RESEARCH / "f3m_a4" / "A4_RECOVERY_AND_CONTROL_REPORT.json")["recovery"]["continuous"]
+    for name in PRICE_NAMES:
+        verify(args.canonical / name, full[name.removesuffix(".csv")]["sha256"])
+    contract = source_contract(args.year, args.continuous)
+    args.output.mkdir(parents=True, exist_ok=False)
+    manifest = build_manifest(args, contract)
+    manifest_path = args.output / "wallet-manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+    runtime = args.runtime / "NovemberReplay.dll"
+    output = args.output / "receipts"
+    env = {key: os.environ[key] for key in ("PATH", "HOME", "LANG", "LC_ALL") if key in os.environ}
+    print(f"Start {args.year} through {contract['cutoff_utc']}", flush=True)
+    with (args.output / "native.log").open("w") as log:
+        subprocess.run([str(args.dotnet), str(runtime), "--f3m-a7b-wallets", str(manifest_path),
+                        str(output)], check=True, env=env, stdout=log, stderr=subprocess.STDOUT)
+
+    exact = None
+    if args.year == 2026:
+        proof = read_json(RESEARCH / "f3m_a7_native_growth" / "A7_NATIVE_WALLETS_PARITY.json")
+        for r in proof["arms"]:
+            verify(output / f"{r['mode']}-{r['initial']}-{r['cost']}.json.gz", r["native_receipt_sha256"])
+        exact = len(proof["arms"])
+    protected = read_json(ARCHIVE / "F3_MEDIUM_MATRIX_30_ROLLING_TERMINAL_20261217.json")
+    prior = {r["cost"]: r for r in protected["rows"] if r["start"] == args.year} if not args.continuous else {}
+    evidence = read_json(output / "medium-evidence.json")
+    rows = []
+    for cost in (1, 2):
+        path = output / f"Medium-{cost}.json.gz"
+        receipt = read_receipt(path)
+        summary, selector = receipt["Summary"], receipt["CP220F"]
+        flags = ("Enabled", "AutonomousEvidence", "MatchAll", "PairwiseEnabled", "CohortEnabled",
+                 "EpisodeGuardEnabled", "EpisodeScaleSupportEnabled", "EpisodeMediumAnchorEnabled")
+        if not all(selector[k] for k in flags) or selector["Hash"] is not None:
+            raise ValueError("Replay did not use the intended in-memory Medium policy")
+        if summary["TotalContributions"] != 100 or receipt["CashFlows"] or not summary["ClockMonotonic"]:
+            raise ValueError("Replay changed the initial wallet or rewound time")
+        if instant(summary["ActualCutoff"]) != instant(contract["cutoff_utc"]):
+            raise ValueError(f"Unmatched final time: {summary['ActualCutoff']}")
+        flips = selector["Switches"]
+        for switch in flips:
+            if any(instant(mark["Known"]).date() >= instant(switch["At"]).date() for mark in switch["Evidence"]):
+                raise ValueError("The selector read same-day or future shadow marks")
+        ending = summary["EndingBalance"]
+        residual = abs(100 + sum(t["NetProfit"] for t in receipt["OrderLedger"]) - ending)
+        if residual > max(1e-6, abs(ending) * 1e-10):
+            raise ValueError("Order ledger does not reconcile with the main wallet")
+        old = prior.get(cost, {})
+        f3 = old.get("F3")
+        if args.continuous:
+            f3 = protected["continuous_references"]["I"]["normal" if cost == 1 else "stress"]
+        frozen = old.get("balance")
+        birth = instant(f"{args.year}-01-01T00:00:00Z")
+        span = (instant(summary["ActualCutoff"]) - birth).total_seconds() / 86400
+        rows.append({"cost": cost, "f3": f3, "medium_frozen": frozen, "candidate": ending,
+                     "improvement_pct": 100 * (ending / frozen - 1) if frozen else None,
+                     "floating_dd": summary["MaxEquityDDPct"], "max_margin": summary["MaxObservedMarginPct"],
+                     "baskets": summary["Baskets"], "baskets_per_month": summary["Baskets"] * 30.4375 / span,
+                     "switches": len(flips), "switch_trace": flips, "evaluations": selector["Evaluations"],
+                     "missing_evidence": selector["Missing"], "terminal_mode": selector["Mode"],
+                     "errors": summary["ErrorCount"], "open_positions": summary["OpenPositions"],
+                     "forced_closes": summary["TerminalForcedCloses"], "receipt_sha256": sha(path)})
+    report = {"classification": "ACTUAL_NATIVE_MEDIUM_HISTORICAL_PILOT", "continuous": args.continuous,
+              "start": args.year, "input_cutoff": contract["cutoff_utc"],
+              "same_price_prefix_2023_2024": args.year in (2023, 2024),
+              "price_sha256": {name: contract["input_sha256"][name] for name in PRICE_NAMES},
+              "runtime_sha256": sha(runtime), "external_shadow_performance_file": False,
+              "shadow_receipts_exact": exact, "evidence": evidence, "cost_arms": rows}
+    (args.output / "MEDIUM_HISTORICAL_PILOT.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({key: [{k: v for k, v in r.items() if k != "switch_trace"} for r in rows]
+                      if key == "cost_arms" else report[key] for key in ("start", "cost_arms")}), flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("dotnet", "runtime", "canonical", "output"):
+        parser.add_argument("--" + name, type=lambda path: Path(path).resolve(), required=True)
+    parser.add_argument("--year", type=int, choices=range(2012, 2027), required=True)
+    parser.add_argument("--continuous", action="store_true")
+    main(parser.parse_args())
