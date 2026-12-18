@@ -1,0 +1,49 @@
+{
+  "classification": "SAME_WINDOW_NATIVE_DONORS",
+  "rows": [
+    {
+      "cost": 1,
+      "main_ending_balance": 808584.3986317539,
+      "same_window_standalone_donors": {
+        "I": {
+          "ending_balance": 61.57254999999013,
+          "floating_dd": 38.66053994820656,
+          "baskets": 34
+        },
+        "X": {
+          "ending_balance": 6742.743599998406,
+          "floating_dd": 51.850928895288604,
+          "baskets": 363
+        },
+        "M": {
+          "ending_balance": 17855918.815303177,
+          "floating_dd": 60.90440760035914,
+          "baskets": 608
+        }
+      },
+      "switch_count": 7
+    },
+    {
+      "cost": 2,
+      "main_ending_balance": 120134.85459174715,
+      "same_window_standalone_donors": {
+        "I": {
+          "ending_balance": 61.95355000000465,
+          "floating_dd": 38.256378313728646,
+          "baskets": 30
+        },
+        "X": {
+          "ending_balance": 118.3766500000188,
+          "floating_dd": 53.75834437843454,
+          "baskets": 65
+        },
+        "M": {
+          "ending_balance": 3949763.7787598167,
+          "floating_dd": 65.71158602503877,
+          "baskets": 549
+        }
+      },
+      "switch_count": 7
+    }
+  ]
+}
