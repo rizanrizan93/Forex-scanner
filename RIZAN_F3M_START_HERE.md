@@ -1,3 +1,14 @@
+# CURRENT CHECKPOINT — A7 causal CP136A inputs (2026-12-18)
+Authoritative branch: research/f3m-a7-causal-donor-inputs-20261218.
+- [CAAE financial parity](research/f3m_a7_caae/A7_CAAE_FINANCIAL_PARITY.json) and [one-pass seed plus CAAE financial parity](research/f3m_a7_seed/A7_SEED_2026_FINANCIAL_PARITY.json). Four CP136A controls at $100/$2,500 and paired 1×/2× cost matched every field and the compressed receipt hashes. Both $2,500 arms switched from bootstrap into growth at the same minute as the frozen CAAE control.
+- [Multi-year CP136A parity](research/f3m_a7_seed/A7_SEED_2023_FINANCIAL_PARITY.json). Native seed and daily inputs matched both control receipts from January 2023 to October 2026, with 23/23 fields identical in each cost arm.
+- [Admission regression](research/f3m_a7_seed/A6D_ADMISSION_REGRESSION.json). The extracted A6D admission core retains the four original output hashes on the full historical sample. An optional historical donor path calls it at quote open, delivers only admitted points to `SeedController` and settles CP12A at close. The original sparse financial replay clock is preserved.
+- Earlier A7B freeze for historical interleaving: a3da1701dd44fbf1533a6140fc12f207b4d40953. [CI 50189203173](https://github.com/rizanrizan93/Forex-scanner/actions/runs/50189203173) passed. Runtime artifact 17179445374. Build evidence 17179555207.
+- The 18-wallet result still uses the original historical growth and seed inputs. The new path has validated isolated CP136A execution. Growth tape delivery, A7C autonomous wallet selection and A8/A9 remain distinct qualification steps.
+- The original continuous shadow book expects `c9b5fc1c1f9c3dee00346183f31a2eb780d456270f134186b2b082e2443a9dae`; the previously reconstructed export has a different digest. The GitHub runtime run 49473767714 publishes the runtime only. The checked manifests describe the original reproduction archive as a prior chat download. Continue with exact original book recovery, or matched original F3 control evidence on a separately identified reconstructed book.
+
+---
+
 # CURRENT CHECKPOINT — A7B historical wallet interleaving (2026-12-18)
 Authoritative branch: research/f3m-a7b-historical-wallets-20261218.
 - [Actual wallet parity](research/f3m_a7b/A7B_HISTORICAL_WALLET_PARITY.json). 18 native wallets for I/CP136A, X/CP200 and M/M5 Growth at $100/$500/$2,500 and cost 1×/2×. One process dispatched 406,388 historical frames in chronological order. 18/18 compressed receipt SHA-256 identical to isolated processes, 414/414 exported fields including order and cash ledgers, equity curves and positions.

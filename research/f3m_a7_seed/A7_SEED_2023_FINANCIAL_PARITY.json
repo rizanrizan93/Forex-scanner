@@ -1,0 +1,33 @@
+{
+  "classification": "ACTUAL_CP136A_NATIVE_SEED_AND_DAILY_MULTI_YEAR_PARITY",
+  "start": "2023-01-01",
+  "input_cutoff": "2026-10-09T20:59:00Z",
+  "initial": 100,
+  "input_sha256": {
+    "xau.csv": "71f1b926e217c7b4c88bee6dfe942ea9019aff83696b03c2aea225e656b0df2c",
+    "eur.csv": "85562b87aac7eeca4b26e651db97abd6e1bc76f819527845019ac35b6941a6e2",
+    "btc.csv": "e03431adc12dd66374cb75ce6ced0589e6bd546d4d13a3d635336f80cf6e472c"
+  },
+  "candidate_runtime_sha256": "56d5e78e19fab5022b53cc0db80025b55be75c4327826d53283c34e6bec150f8",
+  "passed": true,
+  "arms": [
+    {
+      "cost": 1,
+      "ending": 62.81099999999223,
+      "archive_ending_exact": true,
+      "fields_compared": 23,
+      "control_receipt_sha256": "650c1befed1362374fc0acd71faaa5bdc02c9f60b8128768d7cadcaa0e92380b",
+      "candidate_receipt_sha256": "650c1befed1362374fc0acd71faaa5bdc02c9f60b8128768d7cadcaa0e92380b",
+      "differing_fields": []
+    },
+    {
+      "cost": 2,
+      "ending": 62.693000000004254,
+      "archive_ending_exact": true,
+      "fields_compared": 23,
+      "control_receipt_sha256": "153fe3efb2a931b47fdb467f8bc6a99dd5c8d4896b014d74eb638e0e32f866e0",
+      "candidate_receipt_sha256": "153fe3efb2a931b47fdb467f8bc6a99dd5c8d4896b014d74eb638e0e32f866e0",
+      "differing_fields": []
+    }
+  ]
+}

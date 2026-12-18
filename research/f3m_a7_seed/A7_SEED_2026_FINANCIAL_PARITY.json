@@ -1,0 +1,64 @@
+{
+  "classification": "ACTUAL_CP136A_NATIVE_SEED_AND_DAILY_FINANCIAL_PARITY",
+  "start": "2026-01-01",
+  "input_cutoff": "2026-10-09T20:59:00Z",
+  "full_xau_sha256": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+  "runtime_sha256": "56d5e78e19fab5022b53cc0db80025b55be75c4327826d53283c34e6bec150f8",
+  "native_seed_enabled": true,
+  "external_seed_tape_input": false,
+  "passed": true,
+  "arms": [
+    {
+      "initial": 100,
+      "cost": 1,
+      "ending": 82.50199999993633,
+      "causal_daily_switches": [],
+      "fields_compared": 23,
+      "daily_file_receipt_sha256": "be28d93e5dece41343a00f016682b779cb5540598f54108b49082486cf83ab05",
+      "completed_minute_receipt_sha256": "be28d93e5dece41343a00f016682b779cb5540598f54108b49082486cf83ab05",
+      "differing_fields": []
+    },
+    {
+      "initial": 100,
+      "cost": 2,
+      "ending": 74.91550000003028,
+      "causal_daily_switches": [],
+      "fields_compared": 23,
+      "daily_file_receipt_sha256": "81d532a6017a1ca59f8221c9bf290ce41f2230d1b13015c841d0d90621ac507b",
+      "completed_minute_receipt_sha256": "81d532a6017a1ca59f8221c9bf290ce41f2230d1b13015c841d0d90621ac507b",
+      "differing_fields": []
+    },
+    {
+      "initial": 2500,
+      "cost": 1,
+      "ending": 27182.192040336733,
+      "causal_daily_switches": [
+        {
+          "At": "2026-01-09T16:00:00Z",
+          "Growth": true,
+          "Equity": 2759.8879999999695
+        }
+      ],
+      "fields_compared": 23,
+      "daily_file_receipt_sha256": "285a3b2ec3f68afa0fab057666e44aac4ddc4bac07d3a682eed721ee2278d008",
+      "completed_minute_receipt_sha256": "285a3b2ec3f68afa0fab057666e44aac4ddc4bac07d3a682eed721ee2278d008",
+      "differing_fields": []
+    },
+    {
+      "initial": 2500,
+      "cost": 2,
+      "ending": 20815.231426794035,
+      "causal_daily_switches": [
+        {
+          "At": "2026-01-09T16:00:00Z",
+          "Growth": true,
+          "Equity": 2713.9700000000475
+        }
+      ],
+      "fields_compared": 23,
+      "daily_file_receipt_sha256": "d77cc84a373c93c78f77547a8d76c07b13d6a8e7be08e280fefeaf6c9b56e308",
+      "completed_minute_receipt_sha256": "d77cc84a373c93c78f77547a8d76c07b13d6a8e7be08e280fefeaf6c9b56e308",
+      "differing_fields": []
+    }
+  ]
+}
