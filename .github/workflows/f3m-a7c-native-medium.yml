@@ -53,6 +53,7 @@ jobs:
           python research/f3m_a7c/apply_cohort_births.py "$RUNNER_TEMP/candidate"
           python research/f3m_a7c/apply_dwell_challenger.py "$RUNNER_TEMP/candidate"
           python research/f3m_a7c/apply_parallel_shadow_days.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7c/apply_incumbent_guard.py "$RUNNER_TEMP/candidate"
           dotnet publish "$source/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/control" | tee "$evidence/control-build.log"
           dotnet publish "$RUNNER_TEMP/candidate/native_replay/NovemberReplay.csproj" -c Release -r linux-x64 --self-contained true -p:DefineConstants=REPLAY -o "$RUNNER_TEMP/runtime" | tee "$evidence/candidate-build.log"
           sha256sum "$RUNNER_TEMP/control/NovemberReplay.dll" "$RUNNER_TEMP/runtime/NovemberReplay.dll" | tee "$evidence/dll.log"
@@ -70,6 +71,7 @@ jobs:
             diff -u "$evidence/control-$fixture.log" "$evidence/runtime-$fixture.log"
           done
           "$RUNNER_TEMP/runtime/NovemberReplay" --f3m-a7c-evidence-selftest | tee "$evidence/a7c-watermark.log"
+          "$RUNNER_TEMP/runtime/NovemberReplay" --f3m-a8-episode-selftest | tee "$evidence/a8-episode-guard.log"
           echo 'Fixture parity only. Actual financial parity uses the hash-locked local runner and private prices.' > "$evidence/scope.txt"
           (cd "$RUNNER_TEMP/runtime" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
       - uses: actions/upload-artifact@v4

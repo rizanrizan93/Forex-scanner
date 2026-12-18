@@ -137,6 +137,8 @@ def build_manifest(args, contract):
                             RESEARCH_CP220_F3_EPISODE_MEDIUM_ANCHOR="1")
                 if args.dwell_days != 7:
                     main["RESEARCH_F3M_DWELL_DAYS"] = str(args.dwell_days)
+                if args.episode_protection:
+                    main["RESEARCH_F3M_GUARD_ALL_BIRTHS"] = "1"
                 manifest["Medium"].append({"Id": f"Medium-{cost}", "Profile": str(path), "Settings": main})
     if args.cohort_births:
         # Paper accounts can earn experience before the main wallet starts. Once
@@ -239,6 +241,8 @@ def main(args):
             raise ValueError("Replay did not use the intended in-memory Medium policy")
         if f"; {args.dwell_days}d dwell, two evaluations;" not in selector["Policy"]:
             raise ValueError("Replay runtime did not report the requested confirmation dwell")
+        if selector["Policy"].endswith(" | all-birth episode guard") != args.episode_protection:
+            raise ValueError("Replay runtime did not report the requested episode protection")
         if summary["TotalContributions"] != 100 or receipt["CashFlows"] or not summary["ClockMonotonic"]:
             raise ValueError("Replay changed the initial wallet or rewound time")
         if instant(summary["ActualCutoff"]) != cutoff:
@@ -264,8 +268,11 @@ def main(args):
                      "missing_evidence": selector["Missing"], "terminal_mode": selector["Mode"],
                      "errors": summary["ErrorCount"], "open_positions": summary["OpenPositions"],
                      "forced_closes": summary["TerminalForcedCloses"], "receipt_sha256": sha(path)})
+        if args.episode_protection:
+            rows[-1]["episode_guard_rejections"] = selector["EpisodeGuardRejections"]
     transformed = args.neutral_xau_admission or args.yield_vintage_dir
     classification = ("ACTUAL_XAU_ADMISSION_DIAGNOSTIC" if transformed else
+                      "ACTUAL_NATIVE_INCUMBENT_GUARD_DIAGNOSTIC" if args.episode_protection else
                       "ACTUAL_NATIVE_MEDIUM_COHORT_BIRTH_DIAGNOSTIC" if args.cohort_births else
                       "ACTUAL_SELECTOR_DWELL_DIAGNOSTIC" if args.dwell_days != 7 else
                       "ACTUAL_NATIVE_MEDIUM_HISTORICAL_PILOT")
@@ -303,6 +310,7 @@ if __name__ == "__main__":
     parser.add_argument("--dwell-days", type=int, choices=(7, 21), default=7)
     parser.add_argument("--cohort-births", action="store_true")
     parser.add_argument("--compact-cohorts", action="store_true")
+    parser.add_argument("--episode-protection", action="store_true")
     parser.add_argument("--shadow-workers", type=int, choices=range(1, 9), default=1)
     parser.add_argument("--shared-prices", type=lambda path: Path(path).resolve())
     parser.add_argument("--staging-directory", type=lambda path: Path(path).resolve())
@@ -312,6 +320,9 @@ if __name__ == "__main__":
     admission.add_argument("--neutral-xau-admission", action="store_true")
     admission.add_argument("--yield-vintage-dir", type=lambda path: Path(path).resolve())
     parsed = parser.parse_args()
+    if parsed.episode_protection and (parsed.cohort_births or parsed.dwell_days != 7
+                                      or parsed.yield_vintage_dir or parsed.neutral_xau_admission):
+        parser.error("Test the incumbent guard separately from the other historical diagnostics")
     if parsed.compact_cohorts and not parsed.cohort_births:
         parser.error("--compact-cohorts requires --cohort-births")
     if parsed.staging_directory and (parsed.shared_prices or parsed.continuous or parsed.staging_directory == parsed.canonical):
