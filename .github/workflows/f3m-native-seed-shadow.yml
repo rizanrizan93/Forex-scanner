@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           dir=research/f3m_a9/native_feed
-          dotnet build "$dir/RizanF3mNativeSeedShadow.csproj" -c Release
+          dotnet build "$dir/RizanF3mNativeSeedShadow.csproj" -c Release -p:F3mProtectedSource="$RUNNER_TEMP/cp205c"
           mapfile -t packages < <(find "$dir/bin/Release/net6.0" -maxdepth 1 -type f -name '*.algo')
           test "${#packages[@]}" -eq 1
           out="$RUNNER_TEMP/native-seed-shadow"
