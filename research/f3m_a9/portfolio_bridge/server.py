@@ -4,6 +4,7 @@ from contextlib import suppress
 from datetime import datetime, timezone
 from hashlib import sha256
 from hmac import compare_digest
+import hmac
 import json
 import math
 import os
@@ -189,11 +190,18 @@ class PortfolioStore(ReplayJournal, Store):
 
 
 class Bridge:
-    def __init__(self, store, token, accounts):
+    def __init__(self, store, token, accounts, *, snapshot_provider=lambda: None,
+                 token_digest=None, account_binding=None):
         self.accounts = {account_number(account) for account in accounts}
-        if not self.accounts or len(token) < 32 or not token.isascii():
+        if token_digest is None:
+            if not self.accounts or len(token) < 32 or not token.isascii():
+                raise ValueError("F3M_AUTH_CONFIGURATION_INVALID")
+            token_digest = sha256(token.encode('ascii')).hexdigest()
+        elif (self.accounts or token or not isinstance(token_digest, str) or not re.fullmatch('[a-f0-9]{64}', token_digest)
+              or not isinstance(account_binding, str) or not re.fullmatch('[a-f0-9]{64}', account_binding)):
             raise ValueError("F3M_AUTH_CONFIGURATION_INVALID")
-        self.store, self.token = store, token.encode("ascii")
+        self.store, self.token_digest, self.account_binding = store, token_digest, account_binding
+        self.snapshot_provider = snapshot_provider
         self.active = set()
 
     async def handle(self, ws):
@@ -204,13 +212,16 @@ class Bridge:
                 await ws.send(json.dumps(HEALTH))
                 return
             token = hello.get("token") if isinstance(hello, dict) else None
-            if not isinstance(token, str) or not compare_digest(token.encode(), self.token):
+            if (not isinstance(token, str) or not token.isascii() or not 32 <= len(token) <= 256
+                or not compare_digest(sha256(token.encode('ascii')).hexdigest(), self.token_digest)):
                 raise ValueError("AUTH_FAILED")
             if hello.get("type") != "hello" or ws.request.path != PATH or hello.get("contract") != FROZEN_NATIVE:
                 raise ValueError("F3M_CONTRACT_OR_PATH_INVALID")
             account = account_number(hello.get("account"))
             lease = hello.get("lease")
-            if account not in self.accounts or not isinstance(lease, str) or not re.fullmatch("[a-f0-9]{32}", lease):
+            allowed = account in self.accounts if self.account_binding is None else compare_digest(
+                hmac.new(token.encode('ascii'), account.encode('ascii'), sha256).hexdigest(), self.account_binding)
+            if not allowed or not isinstance(lease, str) or not re.fullmatch("[a-f0-9]{32}", lease):
                 raise ValueError("F3M_ACCOUNT_OR_LEASE_INVALID")
             key = f"F3M:{account}:PORTFOLIO"
             if key in self.active:
@@ -226,6 +237,9 @@ class Bridge:
                 if kind == "ping":
                     self.store.touch(key, lease)
                     reply = {"type": "pong"}
+                elif kind == "snapshot_get":
+                    self.store.touch(key, lease)
+                    reply = {"type": "snapshot", "data": self.snapshot_provider()}
                 elif kind == "save":
                     version = self.store.save(key, lease, req.get("base_revision"), req.get("client_revision"), req.get("state"))
                     reply = {"type": "ack", "revision": version, "client_revision": req["client_revision"]}
@@ -283,12 +297,24 @@ async def main():
             await asyncio.Future()
         return
     token = os.environ.get("F3M_BRIDGE_TOKEN", "")
-    accounts = os.environ.get("F3M_BRIDGE_ACCOUNTS", "").split(",")
+    accounts = [a for a in os.environ.get("F3M_BRIDGE_ACCOUNTS", "").split(",") if a]
     path = Path(os.environ["F3M_BRIDGE_STATE_DIR"])
     path.mkdir(mode=0o700, parents=True, exist_ok=True)
-    bridge = Bridge(PortfolioStore(path / "f3m-portfolios.sqlite3"), token, accounts)
+    latest = None
+    async def publish():
+        nonlocal latest
+        from cbot_bridge import feeds
+        while True:
+            try:
+                latest = await asyncio.to_thread(feeds.snapshot)
+            except Exception:
+                latest = None
+            await asyncio.sleep(60)
+    bridge = Bridge(PortfolioStore(path / "f3m-portfolios.sqlite3"), token, accounts,
+                    token_digest=os.environ.get("F3M_BRIDGE_TOKEN_SHA256"),
+                    account_binding=os.environ.get("F3M_BRIDGE_ACCOUNT_BINDING"), snapshot_provider=lambda: latest)
     async with serve(bridge.handle, "127.0.0.1", port):
-        await asyncio.Future()
+        await publish()
 
 
 if __name__ == "__main__":

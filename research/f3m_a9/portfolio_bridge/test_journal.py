@@ -80,3 +80,30 @@ def test_journal_protocol_roundtrip(tmp_path):
         finally:
             store.db.close()
     asyncio.run(run())
+
+
+def test_hashed_token_account_binding_and_snapshot(tmp_path):
+    import hashlib
+    import hmac
+    async def run():
+        store=PortfolioStore(tmp_path / "binding.sqlite")
+        snapshot={"ProducedUtc":"2026-12-19T09:00:00Z", "ForexFactoryOk":False}
+        bridge=Bridge(store,"",[],token_digest=hashlib.sha256(TOKEN.encode()).hexdigest(),
+                      account_binding=hmac.new(TOKEN.encode(),ACCOUNT.encode(),hashlib.sha256).hexdigest(),
+                      snapshot_provider=lambda:snapshot)
+        try:
+            async with serve(bridge.handle,"127.0.0.1",0) as server:
+                url=f"ws://127.0.0.1:{server.sockets[0].getsockname()[1]}/f3m/portfolio"
+                hello={"type":"hello","account":ACCOUNT,"token":TOKEN,"lease":LEASE,"contract":FROZEN_NATIVE}
+                for changes,code in [({"token":"x"*40},"AUTH_FAILED"),({"account":"5678"},"F3M_ACCOUNT_OR_LEASE_INVALID")]:
+                    async with connect(url) as ws:
+                        await ws.send(json.dumps(hello|changes))
+                        assert json.loads(await ws.recv())["code"]==code
+                        await ws.wait_closed()
+                async with connect(url) as ws:
+                    await ws.send(json.dumps(hello))
+                    assert json.loads(await ws.recv())["type"]=="ready"
+                    await ws.send('{"type":"snapshot_get"}')
+                    assert json.loads(await ws.recv())=={"type":"snapshot","data":snapshot}
+        finally:store.db.close()
+    asyncio.run(run())

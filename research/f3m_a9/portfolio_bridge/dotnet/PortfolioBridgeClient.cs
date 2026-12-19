@@ -62,6 +62,7 @@ internal sealed class PortfolioBridgeClient : IDisposable
     }
 
     public Task<JsonElement> Ping(CancellationToken cancel) => Exchange(new { type = "ping" }, "pong", cancel);
+    public Task<JsonElement> GetSnapshot(CancellationToken cancel) => Exchange(new { type = "snapshot_get" }, "snapshot", cancel);
 
     public async Task<long> AppendJournal(string stream, long after, IReadOnlyList<ReplayRecord> records, CancellationToken cancel)
     {
