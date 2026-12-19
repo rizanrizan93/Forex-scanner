@@ -60,4 +60,29 @@ jobs:
           else
             echo "f3m_nginx_route=inspection_unavailable"
           fi
+          python3 - <<'PY_F3M_INVENTORY'
+          """Read-only inventory limited to RIZAN project locations; no file contents or secrets."""
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+          
+          roots=[Path('/opt/rizan-f3m'),Path('/opt/rizan-cbot-bridge'),Path('/home/Rizanrizan')]
+          found=[]
+          for root in roots:
+              if not root.is_dir():continue
+              for directory,dirs,files in os.walk(root,followlinks=False):
+                  relative=Path(directory).relative_to(root)
+                  dirs[:]=[d for d in dirs if not d.startswith('.') and d not in {'node_modules','venv','__pycache__'}]
+                  if len(relative.parts)>=5:dirs[:]=[]
+                  for name in files:
+                      low=name.lower()
+                      if low.endswith(('.csv','.parquet','.csv.gz')) and any(tag in low for tag in ('xau','eur','btc','market_daily')):
+                          path=Path(directory)/name
+                          try:found.append({'path':str(path),'bytes':path.stat().st_size})
+                          except OSError:pass
+                  if len(found)>=60:break
+              if len(found)>=60:break
+          print(json.dumps({'price_files':found[:60],'dotnet':shutil.which('dotnet')},separators=(',',':')))
+          PY_F3M_INVENTORY
           REMOTE
