@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AlgoName>RizanF3mNativeSeedShadow</AlgoName>
+    <AlgoPublish>false</AlgoPublish>
+    <IncludeSource>true</IncludeSource>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="cTrader.Automate" Version="1.0.21" />
+    <Compile Include="../../f3m_a6/F3mFamily1.cs" />
+    <Compile Include="../../f3m_a6c/F3mSource15.cs" />
+    <Compile Include="../../f3m_a5/F3mSeedTrial.cs" />
+    <Compile Include="../../f3m_a4/F3mCausalInputs.cs" />
+    <Compile Include="../../rizan_v8_unified_20261205/caae/D1HandoffGate.cs" />
+    <EmbeddedResource Include="../../rizan_v7_20261204/cp17/source15/profile.json" LogicalName="F3m.Source15Profile" />
+    <EmbeddedResource Include="../../rizan_v8_unified_20261205/cp117_frozen/profile.json" LogicalName="F3m.Cp117Profile" />
+  </ItemGroup>
+</Project>

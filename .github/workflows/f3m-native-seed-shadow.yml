@@ -1,0 +1,56 @@
+name: F3M broker tick native seed shadow
+
+on:
+  push:
+    branches: [research/f3m-a7c-native-medium-20261218]
+    paths:
+      - '.github/workflows/f3m-native-seed-shadow.yml'
+      - 'research/f3m_a9/native_feed/**'
+      - 'research/f3m_a9/native_feed_tests/**'
+      - 'research/f3m_a6/F3mFamily1.cs'
+      - 'research/f3m_a6c/F3mSource15.cs'
+      - 'research/f3m_a4/F3mCausalInputs.cs'
+      - 'research/f3m_a5/F3mSeedTrial.cs'
+      - 'research/rizan_v7_20261204/cp17/source15/profile.json'
+      - 'research/rizan_v8_unified_20261205/cp117_frozen/profile.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shadow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Verify frozen profiles and native chronology
+        run: |
+          sha256sum -c <<'HASHES'
+          e2845de519dbbd8a15749f51792f7acb46f0bf11c18ef8393ebfba5c31de1262  research/rizan_v7_20261204/cp17/source15/profile.json
+          c883e5af277dd5c53c028299da13d66b6384d01e789bc886517a2ed3d0027191  research/rizan_v8_unified_20261205/cp117_frozen/profile.json
+          HASHES
+          dotnet run --project research/f3m_a9/native_feed_tests/NativeFeedTests.csproj -c Release
+      - name: Compile and hash the DEMO shadow Algo
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=research/f3m_a9/native_feed
+          dotnet build "$dir/RizanF3mNativeSeedShadow.csproj" -c Release
+          mapfile -t packages < <(find "$dir/bin/Release/net6.0" -maxdepth 1 -type f -name '*.algo')
+          test "${#packages[@]}" -eq 1
+          out="$RUNNER_TEMP/native-seed-shadow"
+          mkdir -p "$out"
+          cp "${packages[0]}" "$out/RizanF3mNativeSeedShadow.algo"
+          cd "$out"
+          sha256sum RizanF3mNativeSeedShadow.algo > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RizanF3mNativeSeedShadow-DEMO
+          path: ${{ runner.temp }}/native-seed-shadow/
+          if-no-files-found: error
