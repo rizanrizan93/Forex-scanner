@@ -32,8 +32,15 @@ def strict_load(raw):
     return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant)
 
 
-async def check_route(value):
-    endpoint(value)
+async def check_route(value, *, test_loopback=False):
+    url = urlsplit(value)
+    if test_loopback:
+        if (url.scheme != "ws" or url.hostname not in {"127.0.0.1", "::1", "localhost"}
+            or not url.port or url.path != PATH or url.username is not None
+            or url.password is not None or url.query or url.fragment):
+            raise ValueError("Test transport must be a credential-free loopback URL")
+    else:
+        endpoint(value)
     async with connect(value, open_timeout=8, close_timeout=2, max_size=4096) as ws:
         await ws.send('{"type":"health"}')
         response = strict_load(await asyncio.wait_for(ws.recv(), 6))
