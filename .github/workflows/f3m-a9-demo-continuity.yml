@@ -1,0 +1,46 @@
+name: F3M A9 DEMO continuity (read only)
+on:
+  push:
+    branches: [research/f3m-a9-demo-continuity-20261219]
+    paths:
+      - ".github/workflows/f3m-a9-demo-continuity.yml"
+      - "research/f3m_a9_continuity/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "6.0.x"
+      - name: Compile and run deterministic market-state fixtures
+        working-directory: research/f3m_a9_continuity
+        run: |
+          set -euo pipefail
+          if rg 'ExecuteMarketOrder|PlaceLimitOrder|PlaceStopOrder|ClosePosition|ModifyPosition|CancelPendingOrder|HttpClient|WebSocket' --glob '*.cs'; then
+            echo "Unexpected order or network API"
+            exit 1
+          fi
+          dotnet run --project fixture/Fixture.csproj -c Release | tee "$RUNNER_TEMP/fixture-log.txt"
+      - name: Compile official cTrader SDK and package
+        working-directory: research/f3m_a9_continuity
+        run: |
+          set -euo pipefail
+          dotnet build RizanF3mDemoContinuity.csproj -c Release
+          algo="$(find . -name 'RizanF3mDemoContinuity.algo' -print -quit)"
+          test -n "$algo"
+          mkdir -p "$RUNNER_TEMP/f3m-continuity"
+          cp "$algo" "$RUNNER_TEMP/f3m-continuity/RizanF3mDemoContinuity.algo"
+          cp "$RUNNER_TEMP/fixture-log.txt" "$RUNNER_TEMP/f3m-continuity/"
+          cp README.md "$RUNNER_TEMP/f3m-continuity/"
+          cd "$RUNNER_TEMP/f3m-continuity"
+          sha256sum RizanF3mDemoContinuity.algo fixture-log.txt README.md > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RizanF3mDemoContinuity-algo
+          path: ${{ runner.temp }}/f3m-continuity/
+          if-no-files-found: error
