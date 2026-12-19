@@ -1,17 +1,40 @@
-"""Check the F3 Medium bridge route without credentials, checkpoints or orders."""
+"""Read-only, standalone F3M Cloud bridge probe; never authenticates an account."""
 import argparse
 import asyncio
+import json
 from urllib.parse import urlsplit
 
 from websockets.asyncio.client import connect
 from websockets.exceptions import WebSocketException
 
-from cbot_bridge.server import strict_load
-from .server import HEALTH, PATH
+HEALTH = {"type": "health", "service": "f3m-portfolio", "protocol": 1}
+PATH = "/f3m/portfolio"
 
 
-async def check_route(endpoint):
-    async with connect(endpoint, open_timeout=8, close_timeout=2, max_size=4096) as ws:
+def endpoint(value):
+    url = urlsplit(value)
+    if (url.scheme != "wss" or not url.hostname or url.port != 25345 or url.path != PATH
+        or url.username is not None or url.password is not None or url.query or url.fragment):
+        raise ValueError("Use the credential-free F3M WSS endpoint on Cloud port 25345")
+    return value
+
+
+def strict_load(raw):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError("Duplicate health response key")
+            result[key] = value
+        return result
+    def constant(value):
+        raise ValueError("Non-finite health response")
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant)
+
+
+async def check_route(value):
+    endpoint(value)
+    async with connect(value, open_timeout=8, close_timeout=2, max_size=4096) as ws:
         await ws.send('{"type":"health"}')
         response = strict_load(await asyncio.wait_for(ws.recv(), 6))
         if response != HEALTH:
@@ -20,14 +43,10 @@ async def check_route(endpoint):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("endpoint")
+    parser.add_argument("endpoint", type=endpoint)
     args = parser.parse_args()
-    url = urlsplit(args.endpoint)
-    if (url.scheme != "wss" or not url.hostname or url.path != PATH
-        or url.username is not None or url.password is not None or url.query or url.fragment):
-        parser.error("Use the WSS portfolio endpoint without credentials or extra parameters.")
     try:
         asyncio.run(check_route(args.endpoint))
     except (OSError, TimeoutError, ValueError, WebSocketException) as exc:
         parser.exit(1, f"F3M WSS verification failed: {exc}\n")
-    print("PASS TLS WebSocket and F3M portfolio protocol")
+    print("PASS TLS WebSocket, Cloud port 25345, and F3M portfolio health protocol; account execution not tested")
