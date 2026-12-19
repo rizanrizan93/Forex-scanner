@@ -73,6 +73,92 @@ try
     await router.Submit(afterUnknown, Confirm, cancel);
     throw new InvalidOperationException("An uncertain submit must block other order IDs");
 }
-catch (InvalidDataException) when (brokerCalls == 2) { }
+catch (PortfolioBridgeRejectedException error) when (error.Code == "PENDING_BROKER_RECONCILIATION" && brokerCalls == 2) { }
 
 Console.WriteLine("PASS portfolio router: broker callback once, no-send journal, ambiguous submit blocks repeat and new intents");
+
+await RecoveryFixture.Run(new Uri(args[0]), args[1], intent, cancel);
+
+internal static class RecoveryFixture
+{
+    internal static async Task Run(Uri endpoint, string token, OrderIntent template, CancellationToken cancel)
+    {
+        int connections = 0;
+        using var session = new PortfolioRecoveryConnection(_ =>
+        {
+            connections++;
+            IPortfolioWire transport = connections switch
+            {
+                1 => new CutConnection("reserve"),
+                2 => new CutConnection("events"),
+                3 => new CutConnection("ping"),
+                _ => new LoopbackWire(),
+            };
+            return Task.FromResult(new PortfolioBridgeClient(endpoint, TimeSpan.FromSeconds(5), transport, testLoopback: true));
+        }, "1235", token);
+
+        await session.Reconnect(cancel);
+        var revision = await session.Client.Save(0, 1, new
+        {
+            Schema = 1, AccountNumber = 1235, Revision = 1, ContractHash = PortfolioBridgeClient.FrozenNative,
+            ExecutionModel = "F3M_NATIVE_WARM_RECOVERY_V1",
+        }, cancel);
+        var intent = template with { Id = "F3M-RECOVER-1", ObservedUtc = DateTime.UtcNow, CheckpointRevision = revision };
+        int brokerCalls = 0;
+        try
+        {
+            await new PortfolioOrderRouter(session.Client).Submit(intent, _ =>
+            {
+                brokerCalls++;
+                return Task.FromResult<long?>(1003);
+            }, cancel);
+            throw new InvalidOperationException("Fixture must lose the committed reservation acknowledgement");
+        }
+        catch (IOException) { }
+
+        var ready = await session.Reconnect(cancel);
+        if (ready.GetProperty("revision").GetInt64() != 1 ||
+            ready.GetProperty("pending").GetProperty("id").GetString() != intent.Id || brokerCalls != 0)
+            throw new InvalidOperationException("Recovery lost the checkpoint, pending reservation or broker gate");
+        var rows = await session.ReadEvents(0, 20, cancel);
+        if (connections != 3 || rows.GetArrayLength() != 1 || rows[0].GetProperty("kind").GetString() != "RESERVED")
+            throw new InvalidOperationException("Lost event-read response did not recover against the same cursor");
+
+        await session.Heartbeat(cancel);
+        if (connections != 4 || session.Ready.GetProperty("pending").GetProperty("id").GetString() != intent.Id)
+            throw new InvalidOperationException("Heartbeat reconnect lost the pending order claim");
+
+        var cutoff = rows[0].GetProperty("sequence").GetInt64();
+        await session.Client.Resolve(intent.Id, "POSITION_CONFIRMED", 1003, cancel);
+        var closeUtc = DateTime.UtcNow;
+        await session.Client.RecordClose(intent.Id, 1003, closeUtc, cancel);
+        await session.Client.RecordClose(intent.Id, 1003, closeUtc, cancel);
+        var tail = await session.ReadEvents(cutoff, 20, cancel);
+        if (tail.GetArrayLength() != 2 || tail[0].GetProperty("kind").GetString() != "POSITION_CONFIRMED" ||
+            tail[1].GetProperty("kind").GetString() != "POSITION_CLOSED")
+            throw new InvalidOperationException("The durable event tail is incomplete or duplicated");
+        Console.WriteLine("PASS reconnect: checkpoint and claim recover, submit stays blocked, event cursor resumes, duplicate close suppressed");
+    }
+
+    // Deliberately discard a response after the Python server handled it.
+    private sealed class CutConnection(string message) : IPortfolioWire
+    {
+        private readonly LoopbackWire _socket = new();
+
+        public Task Connect(Uri endpoint, CancellationToken cancel) => _socket.Connect(endpoint, cancel);
+
+        public async Task<string> RoundTrip(string payload, CancellationToken cancel)
+        {
+            var response = await _socket.RoundTrip(payload, cancel);
+            using var request = System.Text.Json.JsonDocument.Parse(payload);
+            if (request.RootElement.GetProperty("type").GetString() == message)
+            {
+                _socket.Dispose();
+                throw new IOException("Simulated discarded acknowledgement");
+            }
+            return response;
+        }
+
+        public void Dispose() => _socket.Dispose();
+    }
+}

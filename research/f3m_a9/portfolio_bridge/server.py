@@ -45,6 +45,11 @@ class PortfolioStore(Store):
             "CREATE UNIQUE INDEX IF NOT EXISTS f3m_single_inflight "
             "ON f3m_order_claims(key) WHERE result IS NULL"
         )
+        self.db.execute(
+            "CREATE TABLE IF NOT EXISTS f3m_order_events("
+            "key TEXT NOT NULL, sequence INTEGER NOT NULL, id TEXT NOT NULL, kind TEXT NOT NULL, "
+            "payload TEXT NOT NULL, PRIMARY KEY(key, sequence), UNIQUE(key, id, kind))"
+        )
         self.db.commit()
 
     @staticmethod
@@ -64,6 +69,26 @@ class PortfolioStore(Store):
     def pending(self, key):
         row = self.db.execute("SELECT payload FROM f3m_order_claims WHERE key=? AND result IS NULL", (key,)).fetchone()
         return strict_load(row[0]) if row else None
+
+    def _append_event(self, key, order_id, kind, payload):
+        sequence = self.db.execute(
+            "SELECT COALESCE(MAX(sequence),0)+1 FROM f3m_order_events WHERE key=?", (key,)
+        ).fetchone()[0]
+        self.db.execute("INSERT INTO f3m_order_events VALUES (?,?,?,?,?)",
+                        (key, sequence, order_id, kind, json.dumps(payload, allow_nan=False)))
+
+    def events(self, key, lease, after, limit):
+        if type(after) is not int or not 0 <= after < 2**63 or type(limit) is not int or not 1 <= limit <= 256:
+            raise ValueError("EVENT_CURSOR_INVALID")
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            self._touch(key, lease)
+            rows = self.db.execute(
+                "SELECT sequence,id,kind,payload FROM f3m_order_events "
+                "WHERE key=? AND sequence>? ORDER BY sequence LIMIT ?", (key, after, limit)
+            ).fetchall()
+        return [{"sequence": seq, "id": order_id, "kind": kind, "payload": strict_load(payload)}
+                for seq, order_id, kind, payload in rows]
 
     def reserve(self, key, lease, intent):
         fields = {"id", "symbol", "side", "units", "stop_pips", "target_pips", "equity",
@@ -107,13 +132,17 @@ class PortfolioStore(Store):
                 or intent["used_margin"] + intent["required_margin"] > 0.5 * intent["equity"]):
                 raise ValueError("MARGIN_LIMIT")
             self.db.execute("INSERT INTO f3m_order_claims VALUES (?,?,?,?,NULL)", (key, order_id, digest, payload))
+            self._append_event(key, order_id, "RESERVED", {
+                "symbol": intent["symbol"], "side": intent["side"],
+                "checkpoint_revision": intent["checkpoint_revision"], "observed_utc": observed,
+            })
         return "RESERVED"
 
     def resolve(self, key, lease, order_id, status, position_id):
         if status not in ("POSITION_CONFIRMED", "REJECTED_CONFIRMED") or not isinstance(order_id, str):
             raise ValueError("BROKER_RESULT_INVALID")
         if status == "POSITION_CONFIRMED":
-            if type(position_id) is not int or position_id <= 0:
+            if type(position_id) is not int or not 0 < position_id < 2**63:
                 raise ValueError("BROKER_POSITION_INVALID")
         elif position_id is not None:
             raise ValueError("BROKER_POSITION_INVALID")
@@ -126,6 +155,35 @@ class PortfolioStore(Store):
                 raise ValueError("BROKER_RESULT_CONFLICT")
             if row[0] is None:
                 self.db.execute("UPDATE f3m_order_claims SET result=? WHERE key=? AND id=?", (completion, key, order_id))
+                self._append_event(key, order_id, status, {"position_id": position_id})
+
+    def record_close(self, key, lease, order_id, position_id, observed_utc):
+        if (not isinstance(order_id, str) or type(position_id) is not int or not 0 < position_id < 2**63
+            or not isinstance(observed_utc, str) or not observed_utc.endswith("Z")):
+            raise ValueError("BROKER_CLOSE_INVALID")
+        observed = datetime.fromisoformat(observed_utc.replace("Z", "+00:00")).timestamp()
+        if not math.isfinite(observed) or observed > self.clock() + 5:
+            raise ValueError("BROKER_CLOSE_INVALID")
+        payload = {"position_id": position_id, "observed_utc": observed_utc}
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            self._touch(key, lease)
+            row = self.db.execute("SELECT result,payload FROM f3m_order_claims WHERE key=? AND id=?",
+                                  (key, order_id)).fetchone()
+            if row is None or row[0] is None or strict_load(row[0]) != {
+                "status": "POSITION_CONFIRMED", "position_id": position_id
+            }:
+                raise ValueError("BROKER_CLOSE_UNMATCHED")
+            order_observation = strict_load(row[1])["observed_utc"]
+            if observed < datetime.fromisoformat(order_observation.replace("Z", "+00:00")).timestamp():
+                raise ValueError("BROKER_CLOSE_INVALID")
+            earlier = self.db.execute(
+                "SELECT payload FROM f3m_order_events WHERE key=? AND id=? AND kind='POSITION_CLOSED'",
+                (key, order_id)).fetchone()
+            if earlier is None:
+                self._append_event(key, order_id, "POSITION_CLOSED", payload)
+            elif strict_load(earlier[0]) != payload:
+                raise ValueError("BROKER_CLOSE_CONFLICT")
 
 
 class Bridge:
@@ -175,6 +233,12 @@ class Bridge:
                 elif kind == "resolve":
                     self.store.resolve(key, lease, req.get("id"), req.get("status"), req.get("position_id"))
                     reply = {"type": "resolved", "id": req["id"]}
+                elif kind == "events":
+                    events = self.store.events(key, lease, req.get("after"), req.get("limit"))
+                    reply = {"type": "events", "after": req["after"], "events": events}
+                elif kind == "record_close":
+                    self.store.record_close(key, lease, req.get("id"), req.get("position_id"), req.get("observed_utc"))
+                    reply = {"type": "close_recorded", "id": req["id"], "position_id": req["position_id"]}
                 else:
                     raise ValueError("MESSAGE_INVALID")
                 await ws.send(json.dumps(reply, allow_nan=False))

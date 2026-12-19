@@ -21,3 +21,11 @@ Jalankan `python -m research.f3m_a9.portfolio_bridge.check_wss wss://rizan-bridg
 Router .NET memanggil broker hanya setelah reservasi durabel. Hasil yang benar-benar tidak mengirim order dapat ditutup sebagai tidak terkirim. Jika hasil submit belum pasti, klaim tetap terbuka dan order baru tertahan hingga rekonsiliasi.
 
 [Provisioning WSS](../../../.github/workflows/f3m-vps-wss-health.yml) memasang service terpisah dalam mode health-only. Mode ini menolak seluruh sesi portofolio dan hanya menjawab probe kesehatan. Workflow memeriksa ulang koneksi TLS publik dan memulihkan konfigurasi bila verifikasi gagal. Autentikasi portofolio memerlukan konfigurasi akun dan token F3M terpisah setelah port native dan kualifikasi DEMO.
+
+## Pemulihan sesi dan event order
+
+Klien memakai lease yang sama saat menyambung ulang. Heartbeat dan baca event dapat diulang otomatis. Batas pemulihan 60 detik memberi waktu bagi lease lama untuk kedaluwarsa bila VPS masih mencatat instance sebelumnya. Respons reconnect membawa checkpoint dan klaim order yang masih terbuka. Proses harus merekonsiliasi klaim itu dengan data posisi broker sebelum sesi boleh mengirim order baru.
+
+SQLite menyimpan event reservasi, konfirmasi posisi, konfirmasi tidak terkirim, dan konfirmasi penutupan. Nomor urut terpisah per akun. Setelah putus, klien membaca kembali mulai dari nomor terakhir yang telah diproses. Pengujian lokal membuang respons setelah reservasi tersimpan dan membuktikan callback broker tidak dipanggil ulang. Pengujian juga memutus baca event dan heartbeat, memulihkan checkpoint, dan menolak catatan close ganda.
+
+Event ini mencatat siklus order. Tick harga tetap datang dari cTrader. Endpoint VPS yang sudah terpasang masih melayani health check dan menolak sesi akun. Belum ada build F3 Medium untuk order LIVE.

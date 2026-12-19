@@ -74,12 +74,15 @@ public sealed class RizanF3mBridgedDemoOrderProbe : Robot
             if (!ValidMarket(label, side, volume))
                 throw new InvalidOperationException("BRIDGED_DEMO_PRECHECK_FAILED");
 
-            using var client = new PortfolioBridgeClient(new Uri(Endpoint), TimeSpan.FromSeconds(5),
-                new AlgoPortfolioWire(action => OnAlgoThread(() => { action(); return true; })));
+            var endpoint = new Uri(Endpoint);
+            using var connection = new PortfolioRecoveryConnection(_ => OnAlgoThread(() =>
+                new PortfolioBridgeClient(endpoint, TimeSpan.FromSeconds(5),
+                    new AlgoPortfolioWire(action => OnAlgoThread(() => { action(); return true; })))),
+                number.ToString(CultureInfo.InvariantCulture), Token);
             var cancelled = _stopped.Token;
             stage = "BRIDGE_HELLO";
-            var ready = await client.Connect(number.ToString(CultureInfo.InvariantCulture), Token,
-                Guid.NewGuid().ToString("N"), cancelled);
+            var ready = await connection.Reconnect(cancelled);
+            var client = connection.Client;
             // An operator-driven probe may initialize only a fresh isolated DEMO portfolio.
             if (ready.GetProperty("revision").GetInt64() != 0 ||
                 ready.GetProperty("pending").ValueKind != JsonValueKind.Null)
@@ -104,8 +107,23 @@ public sealed class RizanF3mBridgedDemoOrderProbe : Robot
                     DateTime.SpecifyKind(Server.TimeInUtc, DateTimeKind.Utc), revision);
             });
             stage = "RESERVE_AND_SUBMIT";
+            DateTime? closedUtc = null;
             var result = await new PortfolioOrderRouter(client).Submit(intent, reserved =>
-                OnAlgoThread(() => SubmitAfterReservation(reserved, side, number)), cancelled);
+                OnAlgoThread(() =>
+                {
+                    var submitted = SubmitAfterReservation(reserved, side, number);
+                    closedUtc = submitted.ClosedUtc;
+                    return submitted.PositionId;
+                }), cancelled);
+            if (result.PositionId is long positionId && closedUtc is DateTime closed)
+            {
+                stage = "BROKER_CLOSE_JOURNAL";
+                await client.RecordClose(label, positionId, closed, cancelled);
+                var events = await connection.ReadEvents(0, 16, cancelled);
+                if (!events.EnumerateArray().Any(entry => entry.GetProperty("id").GetString() == label
+                    && entry.GetProperty("kind").GetString() == "POSITION_CLOSED"))
+                    throw new InvalidOperationException("BRIDGED_DEMO_CLOSE_EVENT_MISSING");
+            }
             if (result.Status == PortfolioOrderStatus.ReconciliationRequired)
                 throw new InvalidOperationException("BRIDGED_DEMO_RECONCILIATION_REQUIRED");
         }
@@ -119,7 +137,7 @@ public sealed class RizanF3mBridgedDemoOrderProbe : Robot
         }
     }
 
-    private long? SubmitAfterReservation(OrderIntent intent, TradeType side, long account)
+    private (long? PositionId, DateTime? ClosedUtc) SubmitAfterReservation(OrderIntent intent, TradeType side, long account)
     {
         var age = Server.TimeInUtc - intent.ObservedUtc;
         if (!Armed || !ApprovedAccount() || Account.Number != account || SymbolName != intent.Symbol
@@ -127,7 +145,7 @@ public sealed class RizanF3mBridgedDemoOrderProbe : Robot
             || !ValidMarket(intent.Id, side, intent.Units))
         {
             Print("F3M BRIDGED DEMO NO_SUBMIT {0}", intent.Id);
-            return null;
+            return (null, null);
         }
 
         var entry = ExecuteMarketOrder(side, SymbolName, intent.Units, intent.Id, intent.StopPips, intent.TargetPips);
@@ -141,7 +159,7 @@ public sealed class RizanF3mBridgedDemoOrderProbe : Robot
         Print("F3M BRIDGED DEMO OPEN_CONFIRMED {0} {1}", intent.Id, position.Id);
         var closed = ClosePosition(position);
         Print("F3M BRIDGED DEMO {0} {1}", closed.IsSuccessful ? "CLOSE_CONFIRMED" : "CLOSE_UNCONFIRMED", intent.Id);
-        return position.Id;
+        return (position.Id, closed.IsSuccessful ? DateTime.SpecifyKind(Server.TimeInUtc, DateTimeKind.Utc) : null);
     }
 
     private Task<T> OnAlgoThread<T>(Func<T> action)

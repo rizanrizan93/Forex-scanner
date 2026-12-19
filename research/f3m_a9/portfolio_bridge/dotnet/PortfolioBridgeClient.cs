@@ -26,6 +26,11 @@ internal interface IPortfolioWire : IDisposable
     Task<string> RoundTrip(string payload, CancellationToken cancel);
 }
 
+internal sealed class PortfolioBridgeRejectedException(string code) : InvalidOperationException(code)
+{
+    public string Code { get; } = code;
+}
+
 internal sealed class PortfolioBridgeClient : IDisposable
 {
     internal const string FrozenNative = "f2878471425b6371b384c1f88ba43677a5a83a83";
@@ -33,6 +38,7 @@ internal sealed class PortfolioBridgeClient : IDisposable
     private readonly SemaphoreSlim _request = new(1);
     private readonly TimeSpan _timeout;
     private readonly Uri _endpoint;
+    internal bool Faulted { get; private set; }
 
     public PortfolioBridgeClient(Uri endpoint, TimeSpan timeout, IPortfolioWire wire, bool testLoopback = false)
     {
@@ -85,6 +91,35 @@ internal sealed class PortfolioBridgeClient : IDisposable
             throw new InvalidDataException("Broker resolution identity mismatch");
     }
 
+    public async Task RecordClose(string id, long positionId, DateTime observed, CancellationToken cancel)
+    {
+        if (observed.Kind != DateTimeKind.Utc)
+            throw new ArgumentException("Broker close observation must be UTC", nameof(observed));
+        var reply = await Exchange(new
+        {
+            type = "record_close", id, position_id = positionId, observed_utc = observed,
+        }, "close_recorded", cancel);
+        if (reply.GetProperty("id").GetString() != id || reply.GetProperty("position_id").GetInt64() != positionId)
+            throw new InvalidDataException("Broker close acknowledgment identity mismatch");
+    }
+
+    public async Task<JsonElement> ReadEvents(long after, int limit, CancellationToken cancel)
+    {
+        var reply = await Exchange(new { type = "events", after, limit }, "events", cancel);
+        if (reply.GetProperty("after").GetInt64() != after)
+            throw new InvalidDataException("Portfolio event cursor mismatch");
+        var events = reply.GetProperty("events");
+        long last = after;
+        foreach (var item in events.EnumerateArray())
+        {
+            var sequence = item.GetProperty("sequence").GetInt64();
+            if (sequence <= last)
+                throw new InvalidDataException("Portfolio events were returned out of order");
+            last = sequence;
+        }
+        return events;
+    }
+
     private async Task<JsonElement> Exchange(object request, string expected, CancellationToken cancel)
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancel);
@@ -94,13 +129,17 @@ internal sealed class PortfolioBridgeClient : IDisposable
         {
             string reply = await _wire.RoundTrip(JsonSerializer.Serialize(request), timeout.Token);
             using var document = JsonDocument.Parse(reply);
-            if (document.RootElement.GetProperty("type").GetString() != expected)
+            var type = document.RootElement.GetProperty("type").GetString();
+            if (type == "error")
+                throw new PortfolioBridgeRejectedException(document.RootElement.GetProperty("code").GetString() ?? "UNKNOWN");
+            if (type != expected)
                 throw new InvalidDataException("Portfolio bridge did not grant the requested action");
             return document.RootElement.Clone();
         }
         catch
         {
             // A timeout or malformed reply never authorizes an order retry.
+            Faulted = true;
             _wire.Dispose();
             throw;
         }

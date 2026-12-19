@@ -16,7 +16,9 @@ internal sealed class AlgoPortfolioWire : IPortfolioWire
     {
         _dispatch = dispatch;
         _socket.Connected += _ => _connected.TrySetResult(true);
-        _socket.Disconnected += _ => Fail(new IOException("cTrader portfolio bridge disconnected"));
+        _socket.Disconnected += message => Fail(message.Client.CloseStatusDescription == "F3M_PORTFOLIO_DISABLED"
+            ? new PortfolioBridgeRejectedException("F3M_PORTFOLIO_DISABLED")
+            : new IOException("cTrader portfolio bridge disconnected"));
         _socket.TextReceived += message =>
         {
             var pending = Volatile.Read(ref _pending);

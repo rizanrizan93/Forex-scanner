@@ -53,8 +53,20 @@ def test_order_claim_recovers_across_vps_restart(tmp_path):
     with pytest.raises(ValueError, match="LEASE_EXPIRED"):
         store.resolve(KEY, LEASE, first["id"], "POSITION_CONFIRMED", 1001)
 
+    assert [item["kind"] for item in store.events(KEY, other, 0, 10)] == ["RESERVED"]
     store.resolve(KEY, other, first["id"], "POSITION_CONFIRMED", 1001)
     store.resolve(KEY, other, first["id"], "POSITION_CONFIRMED", 1001)
+    closed = intent(now[0])["observed_utc"]
+    with pytest.raises(ValueError, match="BROKER_CLOSE_UNMATCHED"):
+        store.record_close(KEY, other, first["id"], 2001, closed)
+    store.record_close(KEY, other, first["id"], 1001, closed)
+    store.record_close(KEY, other, first["id"], 1001, closed)
+    with pytest.raises(ValueError, match="BROKER_CLOSE_CONFLICT"):
+        store.record_close(KEY, other, first["id"], 1001, first["observed_utc"])
+    assert [item["kind"] for item in store.events(KEY, other, 1, 10)] == ["POSITION_CONFIRMED", "POSITION_CLOSED"]
+    secondary = "F3M:1235:PORTFOLIO"
+    store.acquire(secondary, other)
+    assert store.events(secondary, other, 0, 10) == []
     with pytest.raises(ValueError, match="BROKER_RESULT_CONFLICT"):
         store.resolve(KEY, other, first["id"], "REJECTED_CONFIRMED", None)
     assert store.pending(KEY) is None

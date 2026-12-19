@@ -30,7 +30,7 @@ async def main(dotnet, fixture):
     with TemporaryDirectory() as folder:
         store = PortfolioStore(Path(folder) / "f3m-portfolios.sqlite3")
         token = "synthetic-local-integration-token"
-        bridge = Bridge(store, token, ["1234"])
+        bridge = Bridge(store, token, ["1234", "1235"])
         try:
             async with serve(bridge.handle, "127.0.0.1", 0) as server:
                 port = server.sockets[0].getsockname()[1]
@@ -39,7 +39,7 @@ async def main(dotnet, fixture):
                 print("PASS credential-free F3M health probe", flush=True)
                 child = await asyncio.create_subprocess_exec(dotnet, fixture, endpoint, token)
                 try:
-                    outcome = await asyncio.wait_for(child.wait(), 25)
+                    outcome = await asyncio.wait_for(child.wait(), 35)
                 except TimeoutError:
                     child.kill()
                     await child.wait()

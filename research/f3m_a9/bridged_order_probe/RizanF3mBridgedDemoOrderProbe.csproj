@@ -14,5 +14,6 @@
     <Compile Include="../order_probe/OrderAdmission.cs" />
     <Compile Include="../portfolio_bridge/dotnet/PortfolioBridgeClient.cs" />
     <Compile Include="../portfolio_bridge/dotnet/PortfolioOrderRouter.cs" />
+    <Compile Include="../portfolio_bridge/dotnet/PortfolioRecoveryConnection.cs" />
   </ItemGroup>
 </Project>
