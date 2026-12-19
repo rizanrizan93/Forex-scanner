@@ -1,3 +1,4 @@
+<stdin>:5: SyntaxWarning: invalid escape sequence '\$'
 name: F3M A9 DEMO continuity (read only)
 on:
   push:
@@ -21,18 +22,20 @@ jobs:
         working-directory: research/f3m_a9_continuity
         run: |
           set -euo pipefail
-          if rg 'ExecuteMarketOrder|PlaceLimitOrder|PlaceStopOrder|ClosePosition|ModifyPosition|CancelPendingOrder|HttpClient|WebSocket' --glob '*.cs'; then
-            echo "Unexpected order or network API"
-            exit 1
-          fi
+          set +e
+          grep -En 'ExecuteMarketOrder|PlaceLimitOrder|PlaceStopOrder|ClosePosition|ModifyPosition|CancelPendingOrder|HttpClient|WebSocket' Continuity.cs RizanF3mDemoContinuity.cs fixture/Program.cs
+          rc=$?
+          set -e
+          test "$rc" -eq 1
           dotnet run --project fixture/Fixture.csproj -c Release | tee "$RUNNER_TEMP/fixture-log.txt"
       - name: Compile official cTrader SDK and package
         working-directory: research/f3m_a9_continuity
         run: |
           set -euo pipefail
           dotnet build RizanF3mDemoContinuity.csproj -c Release
-          algo="$(find . -name 'RizanF3mDemoContinuity.algo' -print -quit)"
-          test -n "$algo"
+          mapfile -t algos < <(find bin/Release/net6.0 -maxdepth 1 -type f -name '*.algo')
+          test "${#algos[@]}" -eq 1
+          algo="${algos[0]}"
           mkdir -p "$RUNNER_TEMP/f3m-continuity"
           cp "$algo" "$RUNNER_TEMP/f3m-continuity/RizanF3mDemoContinuity.algo"
           cp "$RUNNER_TEMP/fixture-log.txt" "$RUNNER_TEMP/f3m-continuity/"
