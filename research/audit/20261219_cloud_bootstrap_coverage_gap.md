@@ -1,0 +1,9 @@
+# Cloud bootstrap coverage vs bridge deployment
+
+Read-only [prerequisite audit](https://github.com/rizanrizan93/Forex-scanner/actions/runs/50469612415) observed 185 price-file candidates, not a complete per-symbol replay input manifest. Some captured price bounds end March 31; October file modification times do not establish October price coverage. Do not infer exact missing market bars from those samples.
+
+- Freeze cutoff: 2026-10-09 20:59 UTC. Up to the 09:15 UTC December 19 inventory this is 101536 UTC wall-clock minutes, **not** the number of missing tradable bars.
+- The legacy XAU macro snapshot observed before the upgrade covered only through 2026-11-15 05:00 UTC (820.3 hours short of inventory time). This concerns the old snapshot only; it says nothing about post-upgrade freshness.
+- The independent [release job](https://github.com/rizanrizan93/Forex-scanner/actions/runs/50470464191) reports the isolated bridge deployment and `broker_execution_authority=NONE`. Infrastructure deployment is not a cTrader Robot journal receipt, not a macro as-of history receipt, and not strategy parity.
+
+**No-order next check.** Require a manifest for each XAU/EUR/BTC input: source, first/last finalized bar, session-aware missing intervals, clock and duplicate handling. Replay from the exact freeze cutoff to a pinned start boundary. For macro history use observations actually available before each decision; today's fresh snapshot cannot retroactively fill historical dates. If a symbol or macro interval is unknown, record it as unknown rather than treating it as zero gaps. This was a metadata check and UTC boundary calculation, not a price replay, contact with the VPS, or modification to any service.
