@@ -58,6 +58,32 @@ ExpectFault(() => session.Tick(1, first.AddSeconds(1), 2500, 2500.1, first.AddSe
 
 Console.WriteLine("PASS native feed: quote pairing, prior-close ordering, OHLC, late tick, stall, session closure");
 
+var growth = new BrokerGrowthShadow();
+var btcStart = new DateTime(2026, 1, 4, 0, 0, 0, DateTimeKind.Utc);
+const int warmup = 108 * 240;
+for (int index = 0; index < warmup; index++)
+{
+    var at = btcStart.AddMinutes(index);
+    var bid = 45000 + index * 0.01;
+    growth.CloseBtc(new F3mSource15.Minute(at, bid, bid + 0.04, bid - 0.04, bid + 0.01, 0.10));
+}
+var impulseStart = btcStart.AddMinutes(warmup);
+var before = growth.BtcCore;
+for (int index = 0; index < 240; index++)
+{
+    var bid = 45300 + index * 4.0;
+    growth.CloseBtc(new F3mSource15.Minute(impulseStart.AddMinutes(index), bid, bid + 4.1, bid - 0.1, bid + 4.0, 0.10));
+    if (index < 239)
+        Check(growth.BtcCore == before, "unclosed H4 impulse cannot produce a core mark");
+}
+Check(growth.BtcCore > before, "closed BTC impulse reaches the frozen growth generator");
+growth.OpenEur(new(first, 1.2, 0.001));
+growth.CloseFx(new(first, 1.2, 1.21, 1.19, 1.2, 0.001), new(first, 2500, 2501, 2499, 2500, 0.1));
+Check(growth.BtcMinutes == warmup + 240 && growth.EurMinutes == 1 && growth.XauMinutes == 1,
+    "each broker growth stream retains independent minute counts");
+Console.WriteLine("PASS broker growth: BTC H4 trigger requires closure; EUR, XAU and BTC maintain independent input clocks");
+
+
 static void Check(bool condition, string message)
 {
     if (!condition)

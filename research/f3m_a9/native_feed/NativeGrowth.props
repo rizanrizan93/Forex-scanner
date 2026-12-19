@@ -1,0 +1,21 @@
+<Project>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)BrokerGrowthShadow.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../f3m_a7_eur/F3mEurGrowth.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../f3m_a7_native_growth/F3mGrowthRecords.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../f3m_a7_native_growth/F3mGrowthBars.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../f3m_a7_native_growth/F3mBtcGrowth.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../f3m_a7_native_growth/F3mXauBase.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../f3m_a7_native_growth/F3mXauSwing.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../f3m_a7_native_growth/F3mNativeXauTape.cs" />
+    <Compile Include="$(F3mProtectedSource)/source/BtcCore.cs" />
+    <Compile Include="$(F3mProtectedSource)/source/CompressionEntry.cs" />
+    <Compile Include="$(F3mProtectedSource)/source/BtcEntryGate.cs" />
+    <Compile Include="$(F3mProtectedSource)/source/EntryFamilies.cs" />
+    <Compile Include="$(F3mProtectedSource)/source/eur/FrozenCore.cs" />
+    <Compile Include="$(F3mProtectedSource)/source/xau/FrozenCore.cs" />
+  </ItemGroup>
+  <Target Name="VerifyF3mProtectedSource" BeforeTargets="BeforeBuild" Condition="!Exists('$(F3mProtectedSource)/source/EntryFamilies.cs')">
+    <Error Text="Set F3mProtectedSource to the checksum-verified CP205C protected source artifact 16684711102." />
+  </Target>
+</Project>

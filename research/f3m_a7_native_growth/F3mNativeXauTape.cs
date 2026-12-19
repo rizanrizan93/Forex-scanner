@@ -5,13 +5,12 @@ using X = Rizan.Portfolio.Xau;
 
 static class F3mNativeXauTape
 {
-    sealed class Stream
+    internal sealed class Stream(F3mXauSwing swing, Func<DateTime, bool> canStart)
     {
         // Process longer closes first when several periods end at the same instant.
         readonly F3mGrowthBucket[] buckets = { new(1440), new(240), new(120), new(60), new(15), new(5) };
         readonly F3mGrowthFeatures hourlyExtras = new();
-        readonly F3mXauBase original = new();
-        readonly F3mXauSwing swing = new();
+        readonly F3mXauBase original = new(canStart);
         DateTime watermark;
 
         public readonly Dictionary<DateTime, SignalPoint> Primary = new(), Displacement = new();
@@ -62,9 +61,14 @@ static class F3mNativeXauTape
         }
     }
 
+#if REPLAY
     static Stream Generate(IEnumerable<Row> rows)
     {
-        var stream = new Stream();
+        var stream = new Stream(new F3mXauSwing(
+            NativeArmContext.GetSetting("RESEARCH_XAU_H2_COMPRESS32") == "1",
+            NativeArmContext.GetSetting("RESEARCH_XAU_H4_SWEEP16") == "1",
+            NativeArmContext.GetSetting("RESEARCH_XAU_H4_TREND24") == "1"),
+            at => at.Year >= Period.StartYear && at.Hour >= ReplaySizing.StartHour);
         foreach (var row in rows) stream.Close(row);
         return stream;
     }
@@ -130,4 +134,5 @@ static class F3mNativeXauTape
             throw new InvalidOperationException("XAU growth parity failed");
         }
     }
+#endif
 }

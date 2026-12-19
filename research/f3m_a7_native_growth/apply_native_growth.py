@@ -119,9 +119,20 @@ if(incrementalBtc){
                      'var (xauPrimary,xauExtra)=NativeArmContext.GetSetting("RESEARCH_F3M_NATIVE_XAU_GROWTH")=="1"'
                      '?F3mNativeXauTape.Build(xdata):(Data.XauTape(xdata),ResearchXau.Generate(xdata));'
                      'var xtape=ResearchXau.Attach(xauPrimary,xauExtra,args[2]);')
+    shared = (Path(__file__).with_name("F3mGrowthRecords.cs")).read_text()
+    for definition in shared.splitlines():
+        if definition.startswith(("record struct Row(", "record SignalPoint(")):
+            source = replace(source, definition + "\n", "")
     path.write_text(source)
+
+    router = native / "ResearchShadowRouter.cs"
+    code = router.read_text()
+    if "static partial class ResearchShadowRouter {" not in code:
+        raise ValueError("Chronological growth router must be applied before the native growth patch")
+    declaration = next(line for line in shared.splitlines() if "internal sealed record Candidate(" in line)
+    router.write_text(replace(code, declaration + "\n", ""))
     install_wallet_inputs(native)
-    for name in ("F3mGrowthBars.cs", "F3mBtcGrowth.cs", "F3mNativeBtcTape.cs",
+    for name in ("F3mGrowthRecords.cs", "F3mGrowthBars.cs", "F3mBtcGrowth.cs", "F3mNativeBtcTape.cs",
                  "F3mXauBase.cs", "F3mXauSwing.cs", "F3mNativeXauTape.cs", "F3mNativeWalletGrowth.cs"):
         shutil.copyfile(Path(__file__).with_name(name), native / name)
 

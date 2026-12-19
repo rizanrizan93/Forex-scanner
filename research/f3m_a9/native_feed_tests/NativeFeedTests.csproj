@@ -16,4 +16,5 @@
     <EmbeddedResource Include="../../rizan_v7_20261204/cp17/source15/profile.json" LogicalName="F3m.Source15Profile" />
     <EmbeddedResource Include="../../rizan_v8_unified_20261205/cp117_frozen/profile.json" LogicalName="F3m.Cp117Profile" />
   </ItemGroup>
+  <Import Project="../native_feed/NativeGrowth.props" />
 </Project>

@@ -4,7 +4,7 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AlgoName>RizanF3mNativeSeedShadow</AlgoName>
+    <AlgoName>RizanF3mNativeGrowthShadow</AlgoName>
     <AlgoPublish>false</AlgoPublish>
     <IncludeSource>true</IncludeSource>
     <Deterministic>true</Deterministic>
@@ -19,4 +19,8 @@
     <EmbeddedResource Include="../../rizan_v7_20261204/cp17/source15/profile.json" LogicalName="F3m.Source15Profile" />
     <EmbeddedResource Include="../../rizan_v8_unified_20261205/cp117_frozen/profile.json" LogicalName="F3m.Cp117Profile" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="BrokerGrowthShadow.cs" />
+  </ItemGroup>
+  <Import Project="NativeGrowth.props" />
 </Project>

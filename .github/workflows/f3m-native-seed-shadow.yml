@@ -1,4 +1,4 @@
-name: F3M broker tick native seed shadow
+name: F3M broker tick native growth shadow
 
 on:
   push:
@@ -7,6 +7,8 @@ on:
       - '.github/workflows/f3m-native-seed-shadow.yml'
       - 'research/f3m_a9/native_feed/**'
       - 'research/f3m_a9/native_feed_tests/**'
+      - 'research/f3m_a7_native_growth/**'
+      - 'research/f3m_a7_eur/F3mEurGrowth.cs'
       - 'research/f3m_a6/F3mFamily1.cs'
       - 'research/f3m_a6c/F3mSource15.cs'
       - 'research/f3m_a4/F3mCausalInputs.cs'
@@ -29,13 +31,20 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp205c-protected-recovery-source
+          run-id: 49133708353
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/cp205c
       - name: Verify frozen profiles and native chronology
         run: |
+          (cd "$RUNNER_TEMP/cp205c" && sha256sum -c SHA256SUMS)
           sha256sum -c <<'HASHES'
           e2845de519dbbd8a15749f51792f7acb46f0bf11c18ef8393ebfba5c31de1262  research/rizan_v7_20261204/cp17/source15/profile.json
           c883e5af277dd5c53c028299da13d66b6384d01e789bc886517a2ed3d0027191  research/rizan_v8_unified_20261205/cp117_frozen/profile.json
           HASHES
-          dotnet run --project research/f3m_a9/native_feed_tests/NativeFeedTests.csproj -c Release
+          dotnet run --project research/f3m_a9/native_feed_tests/NativeFeedTests.csproj -c Release -p:F3mProtectedSource="$RUNNER_TEMP/cp205c"
       - name: Compile and hash the DEMO shadow Algo
         shell: bash
         run: |
@@ -46,11 +55,11 @@ jobs:
           test "${#packages[@]}" -eq 1
           out="$RUNNER_TEMP/native-seed-shadow"
           mkdir -p "$out"
-          cp "${packages[0]}" "$out/RizanF3mNativeSeedShadow.algo"
+          cp "${packages[0]}" "$out/RizanF3mNativeGrowthShadow.algo"
           cd "$out"
-          sha256sum RizanF3mNativeSeedShadow.algo > SHA256SUMS
+          sha256sum RizanF3mNativeGrowthShadow.algo > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: RizanF3mNativeSeedShadow-DEMO
+          name: RizanF3mNativeGrowthShadow-DEMO
           path: ${{ runner.temp }}/native-seed-shadow/
           if-no-files-found: error

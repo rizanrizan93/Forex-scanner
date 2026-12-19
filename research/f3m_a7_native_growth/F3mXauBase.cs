@@ -28,7 +28,7 @@ sealed class F3mXauTrend
     }
 }
 
-sealed class F3mXauBase
+sealed class F3mXauBase(Func<DateTime, bool> canStart)
 {
     readonly F3mXauTrend hourly = new(), quarters = new();
     readonly F3mXauTrend fullHourly = new(), fullQuarters = new();
@@ -103,8 +103,7 @@ sealed class F3mXauBase
         UpdateRegression();
 
         X.Signal? signal = null;
-        if (count >= 100 && hourly.Count >= 200 && quarters.Count >= 200 && at.Year >= Period.StartYear
-            && at.Hour >= ReplaySizing.StartHour && at.Hour < 17
+        if (count >= 100 && hourly.Count >= 200 && quarters.Count >= 200 && canStart(at) && at.Hour < 17
             && at.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday))
         {
             if (sell) signal = new X.Signal(at, -1, 0, atr, anchor);

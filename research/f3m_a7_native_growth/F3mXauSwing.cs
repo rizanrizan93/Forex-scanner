@@ -1,6 +1,6 @@
 using Rizan.Portfolio;
 
-sealed class F3mXauSwing
+sealed class F3mXauSwing(bool h2, bool sweep, bool h4Trend)
 {
     sealed class RangeState(int capacity)
     {
@@ -43,9 +43,6 @@ sealed class F3mXauSwing
     readonly RangeState twoHours = new(32), fourHours = new(24);
     double e20, e80;
     int dailyCount, trend;
-    readonly bool h2 = NativeArmContext.GetSetting("RESEARCH_XAU_H2_COMPRESS32") == "1";
-    readonly bool sweep = NativeArmContext.GetSetting("RESEARCH_XAU_H4_SWEEP16") == "1";
-    readonly bool h4Trend = NativeArmContext.GetSetting("RESEARCH_XAU_H4_TREND24") == "1";
 
     public bool Enabled => h2 || sweep || h4Trend;
 
