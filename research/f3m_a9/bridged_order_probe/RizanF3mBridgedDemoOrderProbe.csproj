@@ -13,5 +13,6 @@
     <PackageReference Include="cTrader.Automate" Version="1.0.21" />
     <Compile Include="../order_probe/OrderAdmission.cs" />
     <Compile Include="../portfolio_bridge/dotnet/PortfolioBridgeClient.cs" />
+    <Compile Include="../portfolio_bridge/dotnet/PortfolioOrderRouter.cs" />
   </ItemGroup>
 </Project>

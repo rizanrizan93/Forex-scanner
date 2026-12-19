@@ -24,3 +24,55 @@ if (await client.Reserve(intent, CancellationToken.None))
 
 await client.Ping(CancellationToken.None);
 Console.WriteLine("PASS .NET to Python WebSocket protocol: hello, fresh reserve, duplicate refusal, confirm, ping");
+
+var router = new PortfolioOrderRouter(client);
+var cancel = CancellationToken.None;
+int brokerCalls = 0;
+Task<long?> Confirm(OrderIntent reserved)
+{
+    brokerCalls++;
+    if (reserved.Id != "F3M-ROUTER-FILL")
+        throw new InvalidOperationException("Unexpected request reached the fake broker");
+    return Task.FromResult<long?>(1002);
+}
+
+var fill = intent with { Id = "F3M-ROUTER-FILL", ObservedUtc = DateTime.UtcNow };
+if (await router.Submit(fill, Confirm, cancel) != new PortfolioOrderResult(PortfolioOrderStatus.PositionConfirmed, 1002)
+    || (await router.Submit(fill, Confirm, cancel)).Status != PortfolioOrderStatus.ReconciliationRequired
+    || brokerCalls != 1)
+    throw new InvalidOperationException("Router did not stop a repeated fill");
+
+var skipped = intent with { Id = "F3M-ROUTER-SKIP", ObservedUtc = DateTime.UtcNow };
+if ((await router.Submit(skipped, _ => Task.FromResult<long?>(null), cancel)).Status != PortfolioOrderStatus.NoSubmission
+    || (await router.Submit(skipped, Confirm, cancel)).Status != PortfolioOrderStatus.ReconciliationRequired
+    || brokerCalls != 1)
+    throw new InvalidOperationException("Router did not journal a proved no-submission");
+
+var unknown = intent with { Id = "F3M-ROUTER-UNKNOWN", ObservedUtc = DateTime.UtcNow };
+async Task<long?> TimeoutAfterSubmission(OrderIntent _)
+{
+    brokerCalls++;
+    await Task.Yield();
+    throw new TimeoutException();
+}
+
+try
+{
+    await router.Submit(unknown, TimeoutAfterSubmission, cancel);
+    throw new InvalidOperationException("Unknown broker status must stop execution");
+}
+catch (TimeoutException) { }
+
+if ((await router.Submit(unknown, Confirm, cancel)).Status != PortfolioOrderStatus.ReconciliationRequired
+    || brokerCalls != 2)
+    throw new InvalidOperationException("An uncertain submit could reach the broker a second time");
+
+var afterUnknown = intent with { Id = "F3M-ROUTER-AFTER-UNKNOWN", ObservedUtc = DateTime.UtcNow };
+try
+{
+    await router.Submit(afterUnknown, Confirm, cancel);
+    throw new InvalidOperationException("An uncertain submit must block other order IDs");
+}
+catch (InvalidDataException) when (brokerCalls == 2) { }
+
+Console.WriteLine("PASS portfolio router: broker callback once, no-send journal, ambiguous submit blocks repeat and new intents");

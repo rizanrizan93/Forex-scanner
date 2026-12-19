@@ -103,17 +103,11 @@ public sealed class RizanF3mBridgedDemoOrderProbe : Robot
                     Symbol.GetEstimatedMargin(side, volume), Account.FreeMargin,
                     DateTime.SpecifyKind(Server.TimeInUtc, DateTimeKind.Utc), revision);
             });
-            stage = "DURABLE_RESERVATION";
-            if (!await client.Reserve(intent, cancelled))
+            stage = "RESERVE_AND_SUBMIT";
+            var result = await new PortfolioOrderRouter(client).Submit(intent, reserved =>
+                OnAlgoThread(() => SubmitAfterReservation(reserved, side, number)), cancelled);
+            if (result.Status == PortfolioOrderStatus.ReconciliationRequired)
                 throw new InvalidOperationException("BRIDGED_DEMO_RECONCILIATION_REQUIRED");
-
-            stage = "BROKER_SUBMIT";
-            long? position = await OnAlgoThread(() => SubmitAfterReservation(intent, side, number));
-            stage = "BROKER_ACK_PERSISTENCE";
-            if (position.HasValue)
-                await client.Resolve(label, "POSITION_CONFIRMED", position.Value, cancelled);
-            else
-                await client.Resolve(label, "REJECTED_CONFIRMED", null, cancelled);
         }
         catch (Exception error)
         {
@@ -128,7 +122,7 @@ public sealed class RizanF3mBridgedDemoOrderProbe : Robot
     private long? SubmitAfterReservation(OrderIntent intent, TradeType side, long account)
     {
         var age = Server.TimeInUtc - intent.ObservedUtc;
-        if (!ApprovedAccount() || Account.Number != account || SymbolName != intent.Symbol
+        if (!Armed || !ApprovedAccount() || Account.Number != account || SymbolName != intent.Symbol
             || age < TimeSpan.Zero || age > TimeSpan.FromSeconds(10)
             || !ValidMarket(intent.Id, side, intent.Units))
         {

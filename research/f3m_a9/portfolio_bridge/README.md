@@ -11,3 +11,11 @@ Kontrak A9 mematok native frozen `f2878471425b6371b384c1f88ba43677a5a83a83`. XAU
 Loopback Python menguji CAS, batas margin, konflik lease, checkpoint versi lama, dan pemulihan klaim ketika proses restart. Fixture C# menguji hello, save, reserve, penolakan duplikat, resolve, serta ping pada server Python. Holdout ini belum mencakup TLS/nginx pada VPS aktual, fill broker, atau adapter tick strategi F3 Medium.
 
 Bila koneksi terputus setelah `RESERVED`, buka state bersama dan cocokkan ID order dengan Positions dan History broker sebelum menyelesaikan klaim. Jangan menggunakan ulang ID order yang ambigu. Direktori dan token F3M khusus dipisahkan dari bridge BUY050.
+
+## Verifikasi endpoint VPS
+
+Route yang disiapkan untuk F3 Medium adalah `wss://rizan-bridge.duckdns.org:25345/f3m/portfolio`. Uji publik pada 19 Desember 2026 menerima HTTP 502 untuk route ini. Bootstrap125 pada host yang sama menerima upgrade WebSocket HTTP 101. Penyebab 502 F3M perlu diperiksa pada konfigurasi nginx dan service lokal.
+
+Jalankan `python -m research.f3m_a9.portfolio_bridge.check_wss wss://rizan-bridge.duckdns.org:25345/f3m/portfolio` untuk memeriksa TLS, upgrade WebSocket, dan identitas layanan. Probe ini bebas token, tidak mengambil lease, dan tidak berinteraksi dengan broker. [Audit GitHub](../../../.github/workflows/f3m-vps-bridge-audit.yml) juga memeriksa apakah route nginx, unit systemd, dan listener loopback tersedia melalui SSH yang telah dikonfigurasi.
+
+Router .NET memanggil broker hanya setelah reservasi durabel. Hasil yang benar-benar tidak mengirim order dapat ditutup sebagai tidak terkirim. Jika hasil submit belum pasti, klaim tetap terbuka dan order baru tertahan hingga rekonsiliasi.

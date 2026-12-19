@@ -20,6 +20,7 @@ FROZEN_NATIVE = "f2878471425b6371b384c1f88ba43677a5a83a83"
 SYMBOLS = frozenset({"XAUUSD", "EURUSD", "BTCUSD"})
 PATH = "/f3m/portfolio"
 MODEL = "F3M_NATIVE_WARM_RECOVERY_V1"
+HEALTH = {"type": "health", "service": "f3m-portfolio", "protocol": 1}
 
 
 def account_number(value):
@@ -139,6 +140,9 @@ class Bridge:
         claimed = None
         try:
             hello = strict_load(await asyncio.wait_for(ws.recv(), 10))
+            if ws.request.path == PATH and hello == {"type": "health"}:
+                await ws.send(json.dumps(HEALTH))
+                return
             token = hello.get("token") if isinstance(hello, dict) else None
             if not isinstance(token, str) or not compare_digest(token.encode(), self.token):
                 raise ValueError("AUTH_FAILED")

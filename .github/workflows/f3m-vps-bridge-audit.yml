@@ -1,0 +1,63 @@
+name: F3M VPS bridge read-only audit
+
+on:
+  push:
+    branches: [research/f3m-a7c-native-medium-20261218]
+    paths:
+      - '.github/workflows/f3m-vps-bridge-audit.yml'
+      - 'research/f3m_a9/portfolio_bridge/check_wss.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    if: github.repository == 'rizanrizan93/Forex-scanner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the public F3M WebSocket service
+        run: |
+          python -m pip install websockets==15.0.1
+          python -m research.f3m_a9.portfolio_bridge.check_wss wss://rizan-bridge.duckdns.org:25345/f3m/portfolio
+      - name: Check the isolated VPS service and routing
+        if: always()
+        shell: bash
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          set +x
+          set -euo pipefail
+          umask 077
+          [[ -n "$SSH_PRIVATE_KEY" && -n "$SSH_KNOWN_HOSTS" ]] || { echo 'SSH_PREREQUISITES_UNAVAILABLE'; exit 1; }
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$d/key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$d/known_hosts"
+          ssh -T -i "$d/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o "UserKnownHostsFile=$d/known_hosts" -o ConnectTimeout=12 'Rizanrizan@202.74.74.172' 'bash -s' <<'REMOTE'
+          set -eu
+          echo "f3m_unit=$(systemctl show --property=LoadState,ActiveState --value rizan-f3m-bridge.service | paste -sd, -)"
+          if ss -Hltn 'sport = :25353' | awk '$4 == "127.0.0.1:25353" {found=1} END {exit !found}'; then
+            echo "f3m_loopback_25353=listening"
+          else
+            echo "f3m_loopback_25353=absent"
+          fi
+          if config=$(sudo -n nginx -T 2>/dev/null); then
+            if printf '%s\n' "$config" | grep -Eq '^[[:space:]]*location[[:space:]]+=[[:space:]]+/f3m/portfolio[[:space:]]*\{'; then
+              echo "f3m_nginx_route=declared"
+            else
+              echo "f3m_nginx_route=absent"
+            fi
+          else
+            echo "f3m_nginx_route=inspection_unavailable"
+          fi
+          REMOTE

@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 
 from websockets.asyncio.server import serve
 
+from .check_wss import check_route
 from .server import Bridge, PortfolioStore
 
 
@@ -17,7 +18,10 @@ async def main(dotnet, fixture):
         try:
             async with serve(bridge.handle, "127.0.0.1", 0) as server:
                 port = server.sockets[0].getsockname()[1]
-                child = await asyncio.create_subprocess_exec(dotnet, fixture, f"ws://127.0.0.1:{port}/f3m/portfolio", token)
+                endpoint = f"ws://127.0.0.1:{port}/f3m/portfolio"
+                await check_route(endpoint)
+                print("PASS credential-free F3M health probe", flush=True)
+                child = await asyncio.create_subprocess_exec(dotnet, fixture, endpoint, token)
                 try:
                     outcome = await asyncio.wait_for(child.wait(), 25)
                 except TimeoutError:
