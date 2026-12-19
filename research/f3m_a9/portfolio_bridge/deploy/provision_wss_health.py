@@ -65,6 +65,7 @@ def atomic_site(path, text):
 def main(source):
     if os.geteuid() != 0:
         raise RuntimeError("ROOT_REQUIRED")
+    os.umask(0o022)
     if any(path.exists() or path.is_symlink() for path in
            (ROOT, UNIT_PATH, SNIPPET, Path("/etc/rizan/f3m-bridge.env"))):
         raise RuntimeError("INSTALL_ALREADY_PRESENT")
@@ -82,11 +83,20 @@ def main(source):
     try:
         ROOT.mkdir()
         for relative in ("cbot_bridge", "research"):
-            shutil.copytree(source / relative, ROOT / relative)
+            source_dir, target_dir = source / relative, ROOT / relative
+            for item in source_dir.rglob("*.py"):
+                if item.name == "nginx_layout.py" or item.parent.name == "deploy":
+                    continue
+                if item.is_symlink():
+                    raise RuntimeError("SOURCE_SYMLINK_REFUSED")
+                destination = target_dir / item.relative_to(source_dir)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(item, destination)
         run("python3", "-m", "venv", str(ROOT / ".venv"))
         python = str(ROOT / ".venv/bin/python")
         run(python, "-m", "pip", "install", "--disable-pip-version-check", "websockets==15.0.1")
         shutil.copyfile(deploy / UNIT, UNIT_PATH)
+        UNIT_PATH.chmod(0o644)
         run("systemctl", "daemon-reload")
         run("systemctl", "start", UNIT)
         probe = "import asyncio; from research.f3m_a9.portfolio_bridge.check_wss import check_route; asyncio.run(check_route('ws://127.0.0.1:25353/f3m/portfolio'))"
