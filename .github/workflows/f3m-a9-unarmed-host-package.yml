@@ -1,0 +1,90 @@
+name: F3M A9 unarmed host package
+on:
+  push:
+    branches: ['research/f3m-a9-unarmed-host-package-20261219']
+    paths: ['.github/workflows/f3m-a9-unarmed-host-package.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cp205c-protected-recovery-source
+          run-id: 49133708353
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/source
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Reconstruct frozen F3M source from verified archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          source="$RUNNER_TEMP/source"
+          evidence="$RUNNER_TEMP/evidence"
+          mkdir -p "$evidence"
+          (cd "$source" && sha256sum -c SHA256SUMS) | tee "$evidence/source-integrity.log"
+          for patch in apply_cp220f apply_cp220f2 apply_cp220f3 apply_cp220f4a apply_cp220f4b apply_cp220f4c apply_cp220_f3_episode apply_cp220_f3_episode_scale_support apply_cp220_f3_episode_medium_anchor; do
+            python "research/cp212_multi_expert/cp220/$patch.py" "$source"
+          done
+          python research/f3m_a2/qualify_isolation.py "$source" > "$evidence/a2-audit.json"
+          for stage in a3 a4 a5 a6 a6c; do
+            python "research/f3m_$stage/apply_$stage.py" "$source"
+          done
+          cp -a "$source" "$RUNNER_TEMP/candidate"
+          python research/f3m_a7/apply_a7.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7b/apply_a7b.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7_caae/apply_a7_caae.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7_seed/apply_a7_seed.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7_eur/apply_a7_eur.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7_router/apply_a7_router.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7_native_growth/apply_native_growth.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7c/apply_a7c.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7c/apply_shared_market_inputs.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7c/apply_daily_replay_watermark.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7c/apply_cohort_births.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7c/apply_dwell_challenger.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7c/apply_parallel_shadow_days.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7c/apply_incumbent_guard.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7c/apply_cohort_drought_gate.py "$RUNNER_TEMP/candidate"
+          python research/f3m_a7c/apply_warm_recovery.py "$RUNNER_TEMP/candidate"
+      - name: Compile unarmed host with independent DEMO-only gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          source="$RUNNER_TEMP/candidate"
+          evidence="$RUNNER_TEMP/evidence"
+          python research/f3m_a9/apply_algo_boundaries.py "$source"
+          python - "$source/source/PortfolioHost.cs" <<'PY'
+          from pathlib import Path
+          import sys
+          p = Path(sys.argv[1])
+          s = p.read_text()
+          anchor = 'if(EnableTrading){Print("F3M_BROKER_SELECTOR_NOT_CONNECTED");Stop();return;}'
+          if s.count(anchor) != 1:
+              raise RuntimeError("expected unarmed host gate missing")
+          s = s.replace(anchor, 'if(Account.IsLive){Print("F3M_RESEARCH_HOST_DEMO_ONLY");Stop();return;}\n        ' + anchor)
+          p.write_text(s)
+          PY
+          dotnet build "$source/source/RizanBuy050Frozen.csproj" -c Release | tee "$evidence/algo-boundary-build.log"
+          mapfile -t algos < <(find "$source/source/bin/Release" -type f -name '*.algo')
+          test "${#algos[@]}" -eq 1
+          mkdir -p "$RUNNER_TEMP/unarmed"
+          cp "${algos[0]}" "$RUNNER_TEMP/unarmed/RizanF3mUnarmedHost.algo"
+          cp "$evidence/algo-boundary-build.log" "$RUNNER_TEMP/unarmed/"
+          printf '%s\n' 'SDK host boundary only. DEMO account only. No execution release. The F3M autonomous research selector is not wired to broker events. Not a qualified strategy engine.' > "$RUNNER_TEMP/unarmed/SCOPE.txt"
+          cd "$RUNNER_TEMP/unarmed"
+          sha256sum RizanF3mUnarmedHost.algo algo-boundary-build.log SCOPE.txt > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RizanF3mUnarmedHost-algo
+          path: ${{ runner.temp }}/unarmed
+          if-no-files-found: error
