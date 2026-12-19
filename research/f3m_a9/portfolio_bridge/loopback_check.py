@@ -4,13 +4,29 @@ import asyncio
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from websockets.asyncio.client import connect
 from websockets.asyncio.server import serve
+from websockets.exceptions import ConnectionClosedError
 
 from .check_wss import check_route
-from .server import Bridge, PortfolioStore
+from .server import Bridge, PortfolioStore, health_only
 
 
 async def main(dotnet, fixture):
+    async with serve(health_only, "127.0.0.1", 0) as server:
+        port = server.sockets[0].getsockname()[1]
+        endpoint = f"ws://127.0.0.1:{port}/f3m/portfolio"
+        await check_route(endpoint)
+        async with connect(endpoint) as ws:
+            await ws.send('{"type":"hello"}')
+            try:
+                await ws.recv()
+            except ConnectionClosedError as exc:
+                if exc.rcvd is None or exc.rcvd.code != 1008 or exc.rcvd.reason != "F3M_PORTFOLIO_DISABLED":
+                    raise
+            else:
+                raise RuntimeError("Health-only service accepted a portfolio hello")
+        print("PASS isolated health-only service refuses portfolio authorization", flush=True)
     with TemporaryDirectory() as folder:
         store = PortfolioStore(Path(folder) / "f3m-portfolios.sqlite3")
         token = "synthetic-local-integration-token"

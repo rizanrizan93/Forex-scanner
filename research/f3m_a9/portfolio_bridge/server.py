@@ -192,13 +192,29 @@ class Bridge:
                 self.active.remove(claimed)
 
 
+async def health_only(ws):
+    try:
+        request = strict_load(await asyncio.wait_for(ws.recv(), 5))
+        if ws.request.path == PATH and request == {"type": "health"}:
+            await ws.send(json.dumps(HEALTH))
+        else:
+            await ws.close(code=1008, reason="F3M_PORTFOLIO_DISABLED")
+    except Exception:
+        with suppress(Exception):
+            await ws.close(code=1008, reason="F3M_PORTFOLIO_DISABLED")
+
+
 async def main():
+    port = int(os.environ["F3M_BRIDGE_PORT"])
+    if os.environ.get("F3M_BRIDGE_HEALTH_ONLY") == "1":
+        async with serve(health_only, "127.0.0.1", port, max_size=4096):
+            await asyncio.Future()
+        return
     token = os.environ.get("F3M_BRIDGE_TOKEN", "")
     accounts = os.environ.get("F3M_BRIDGE_ACCOUNTS", "").split(",")
     path = Path(os.environ["F3M_BRIDGE_STATE_DIR"])
     path.mkdir(mode=0o700, parents=True, exist_ok=True)
     bridge = Bridge(PortfolioStore(path / "f3m-portfolios.sqlite3"), token, accounts)
-    port = int(os.environ["F3M_BRIDGE_PORT"])
     async with serve(bridge.handle, "127.0.0.1", port):
         await asyncio.Future()
 

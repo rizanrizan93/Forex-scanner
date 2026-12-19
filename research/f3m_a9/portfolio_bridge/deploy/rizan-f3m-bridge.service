@@ -9,7 +9,9 @@ UMask=0077
 WorkingDirectory=/opt/rizan-f3m
 StateDirectory=rizan-f3m-bridge
 Environment=F3M_BRIDGE_STATE_DIR=/var/lib/rizan-f3m-bridge
-EnvironmentFile=/etc/rizan/f3m-bridge.env
+Environment=F3M_BRIDGE_HEALTH_ONLY=1
+Environment=F3M_BRIDGE_PORT=25353
+EnvironmentFile=-/etc/rizan/f3m-bridge.env
 ExecStart=/opt/rizan-f3m/.venv/bin/python -m research.f3m_a9.portfolio_bridge.server
 Restart=on-failure
 RestartSec=5s
