@@ -16,7 +16,7 @@ async def main(dotnet, fixture):
     async with serve(health_only, "127.0.0.1", 0) as server:
         port = server.sockets[0].getsockname()[1]
         endpoint = f"ws://127.0.0.1:{port}/f3m/portfolio"
-        await check_route(endpoint)
+        await check_route(endpoint, test_loopback=True)
         async with connect(endpoint) as ws:
             await ws.send('{"type":"hello"}')
             try:
@@ -35,7 +35,7 @@ async def main(dotnet, fixture):
             async with serve(bridge.handle, "127.0.0.1", 0) as server:
                 port = server.sockets[0].getsockname()[1]
                 endpoint = f"ws://127.0.0.1:{port}/f3m/portfolio"
-                await check_route(endpoint)
+                await check_route(endpoint, test_loopback=True)
                 print("PASS credential-free F3M health probe", flush=True)
                 child = await asyncio.create_subprocess_exec(dotnet, fixture, endpoint, token)
                 try:
