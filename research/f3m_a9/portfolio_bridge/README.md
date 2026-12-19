@@ -14,7 +14,7 @@ Bila koneksi terputus setelah `RESERVED`, buka state bersama dan cocokkan ID ord
 
 ## Verifikasi endpoint VPS
 
-Route yang disiapkan untuk F3 Medium adalah `wss://rizan-bridge.duckdns.org:25345/f3m/portfolio`. Uji publik pada 19 Desember 2026 menerima HTTP 502 untuk route ini. Bootstrap125 pada host yang sama menerima upgrade WebSocket HTTP 101. Penyebab 502 F3M perlu diperiksa pada konfigurasi nginx dan service lokal.
+Route yang disiapkan untuk F3 Medium adalah `wss://rizan-bridge.duckdns.org:25345/f3m/portfolio`. Audit awal pada 19 Desember 2026 menerima HTTP 502 karena route nginx dan service F3M belum tersedia. [Deploy VPS](https://github.com/rizanrizan93/Forex-scanner/actions/runs/50432298712) berhasil memasang service dan mengonfirmasi koneksi TLS dari luar VPS. Endpoint menolak sesi akun dengan status `F3M_PORTFOLIO_DISABLED` selama mode pemeriksaan koneksi.
 
 Jalankan `python -m research.f3m_a9.portfolio_bridge.check_wss wss://rizan-bridge.duckdns.org:25345/f3m/portfolio` untuk memeriksa TLS, upgrade WebSocket, dan identitas layanan. Probe ini bebas token, tidak mengambil lease, dan tidak berinteraksi dengan broker. [Audit GitHub](../../../.github/workflows/f3m-vps-bridge-audit.yml) juga memeriksa apakah route nginx, unit systemd, dan listener loopback tersedia melalui SSH yang telah dikonfigurasi.
 

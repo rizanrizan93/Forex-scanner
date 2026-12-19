@@ -1,0 +1,27 @@
+{
+  "classification": "F3M_VPS_WSS_HEALTH_ONLY",
+  "endpoint": "wss://rizan-bridge.duckdns.org:25345/f3m/portfolio",
+  "observed_utc": "2026-12-19T02:34:01Z",
+  "runtime_source_commit": "1e95695d9e23a155f28f7c6e4ef951ed2f1c1216",
+  "native_frozen_commit": "f2878471425b6371b384c1f88ba43677a5a83a83",
+  "vps_run": 50432298712,
+  "initial_audit_run": 50431916640,
+  "first_provision_attempt_run": 50432189322,
+  "first_provision_result": "Health check on the service user failed and installation was rolled back. The successful build explicitly installs runtime code with readable permissions.",
+  "ctrader_demo_sdk_run": 50431916624,
+  "tests": {
+    "origin_wss_tls_verified": true,
+    "independent_ci_wss_tls_verified": true,
+    "independent_workspace_wss_tls_verified": true,
+    "public_portfolio_hello_rejected": true,
+    "public_rejection_code": 1008,
+    "public_rejection_reason": "F3M_PORTFOLIO_DISABLED",
+    "existing_bridge_process_start_and_state_unchanged": true
+  },
+  "release": {
+    "portfolio_sessions_enabled": false,
+    "autonomous_broker_feed_connected": false,
+    "broker_orders_sent": 0,
+    "live_algo_available": false
+  }
+}
