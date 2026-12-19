@@ -1,0 +1,30 @@
+{
+  "classification": "CLOUD_MIGRATION_WORK_IN_PROGRESS",
+  "date_jakarta": "2026-12-19",
+  "target": "cTrader Cloud from mobile with VPS support",
+  "complete_algo_available": false,
+  "old_local_http_file_journal_candidate_cloud_compatible": false,
+  "cloud_requirements_source": "https://help.ctrader.com/ctrader-algo/documentation/cbots/cloud-requirements/",
+  "wss_endpoint": "wss://rizan-bridge.duckdns.org:25345/f3m/portfolio",
+  "public_tls_and_health_verified": true,
+  "vps_ssh_via_github_audit_verified": true,
+  "vps_service_active": true,
+  "vps_listener_25353": true,
+  "vps_audit_run": 50465818179,
+  "bridged_sdk_fixture_ci_run": 50465724045,
+  "vps_dotnet_in_path": false,
+  "portfolio_sessions_enabled": false,
+  "native_recovery_component_local_test_groups": 15,
+  "historical_port_full_financial_parity": false,
+  "real_cloud_instance_tested": false,
+  "cloud_check_artifact": "RizanF3MediumCloudLinkCheck_20261219.algo",
+  "cloud_check_broker_orders_possible": false,
+  "cloud_check_sha256": "2c07812cc140498928c0a3755b07ef842444d9cf58c6577bcac0bf650dda69a6",
+  "remaining": [
+    "Replace HTTP snapshot and local journal dependencies with durable WSS service",
+    "Connect actual native financial bootstrap and live-host initialization",
+    "Validate full 2023/2024/2026 port ledgers against repaired freeze",
+    "Validate actual Cloud connectivity, account reconciliation and restart before production qualification"
+  ],
+  "next": "Use the preserved native source and bootstrap component, not the DEMO order probe as a substitute engine."
+}
