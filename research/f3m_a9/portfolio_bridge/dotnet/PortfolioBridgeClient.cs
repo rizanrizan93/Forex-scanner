@@ -63,6 +63,37 @@ internal sealed class PortfolioBridgeClient : IDisposable
 
     public Task<JsonElement> Ping(CancellationToken cancel) => Exchange(new { type = "ping" }, "pong", cancel);
 
+    public async Task<long> AppendJournal(string stream, long after, IReadOnlyList<ReplayRecord> records, CancellationToken cancel)
+    {
+        var reply = await Exchange(new { type = "journal_append", stream, after, records }, "journal_ack", cancel);
+        long end = checked(after + records.Count);
+        if (reply.GetProperty("stream").GetString() != stream || reply.GetProperty("after").GetInt64() != after
+            || reply.GetProperty("committed_through").GetInt64() != end || reply.GetProperty("head").GetInt64() < end)
+            throw new InvalidDataException("Replay journal acknowledgment mismatch");
+        return end;
+    }
+
+    public async Task<JsonElement> ReadJournal(string stream, long after, int limit, CancellationToken cancel)
+    {
+        var reply = await Exchange(new { type = "journal_read", stream, after, limit }, "journal_page", cancel);
+        if (reply.GetProperty("stream").GetString() != stream || reply.GetProperty("after").GetInt64() != after)
+            throw new InvalidDataException("Replay journal identity mismatch");
+        long head = reply.GetProperty("head").GetInt64(), expected = after;
+        var records = reply.GetProperty("records");
+        if (head < after || records.GetArrayLength() > limit)
+            throw new InvalidDataException("Replay journal page outside requested range");
+        foreach (var row in records.EnumerateArray())
+        {
+            if (row.GetProperty("sequence").GetInt64() != ++expected || expected > head)
+                throw new InvalidDataException("Replay journal sequence gap");
+            _ = row.GetProperty("record").Deserialize<ReplayRecord>() ??
+                throw new InvalidDataException("Replay journal record missing");
+        }
+        if (expected == after && after < head)
+            throw new InvalidDataException("Replay journal page prematurely empty");
+        return reply;
+    }
+
     public async Task<long> Save(long @base, long revision, object state, CancellationToken cancel)
     {
         var reply = await Exchange(new { type = "save", base_revision = @base, client_revision = revision, state }, "ack", cancel);

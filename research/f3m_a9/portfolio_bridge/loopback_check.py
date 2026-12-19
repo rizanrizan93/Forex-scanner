@@ -30,7 +30,7 @@ async def main(dotnet, fixture):
     with TemporaryDirectory() as folder:
         store = PortfolioStore(Path(folder) / "f3m-portfolios.sqlite3")
         token = "synthetic-local-integration-token"
-        bridge = Bridge(store, token, ["1234", "1235"])
+        bridge = Bridge(store, token, ["1234", "1235", "1236"])
         try:
             async with serve(bridge.handle, "127.0.0.1", 0) as server:
                 port = server.sockets[0].getsockname()[1]

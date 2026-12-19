@@ -29,3 +29,11 @@ Klien memakai lease yang sama saat menyambung ulang. Heartbeat dan baca event da
 SQLite menyimpan event reservasi, konfirmasi posisi, konfirmasi tidak terkirim, dan konfirmasi penutupan. Nomor urut terpisah per akun. Setelah putus, klien membaca kembali mulai dari nomor terakhir yang telah diproses. Pengujian lokal membuang respons setelah reservasi tersimpan dan membuktikan callback broker tidak dipanggil ulang. Pengujian juga memutus baca event dan heartbeat, memulihkan checkpoint, dan menolak catatan close ganda.
 
 Event ini mencatat siklus order. Tick harga tetap datang dari cTrader. Endpoint VPS yang sudah terpasang masih melayani health check dan menolak sesi akun. Belum ada build F3 Medium untuk order LIVE.
+
+## Jurnal replay engine — checkpoint 19 Desember 2026
+
+`journal_append` menyimpan batch masukan engine secara atomik dalam SQLite dengan lease akun yang sama. Setiap stream memiliki nomor urut sendiri. Pengulangan batch setelah ACK hilang diterima hanya bila seluruh isinya identik; konflik atau lompatan nomor ditolak. `journal_read` mengembalikan halaman berurutan yang dibatasi ukuran. Jurnal terpisah dari event order dan tidak mengirim order broker.
+
+`DurableReplayJournal` memutar ulang jurnal sampai selesai sebelum mengizinkan append. Sambungan yang putus setelah commit dapat pulih dan mengirim ulang batch yang sama. Append dengan hasil yang masih ambigu menghentikan penulisan berikutnya. `CloudPortfolioWire` memakai SDK `WebSocketClient` pada port 25345 dan menjadwalkan operasi socket di thread utama cTrader; pemanggil harus await dari koordinator asinkron.
+
+Uji lokal mencakup restart database, ACK hilang, pemisahan akun/stream, konflik payload, lease salah, serta interoperabilitas C#–Python. Proyek native net6.0 sudah menautkan protokol dan transport Cloud ini. `RizanF3MediumRobot.OnStart` masih memakai `BrokerJournal` lokal dan belum memakai jurnal Cloud atau `NativeRecoveryBootstrap`; belum ada klaim kesetaraan freeze atau hasil Cloud untuk jurnal baru ini. VPS publik tetap dalam mode health-only.

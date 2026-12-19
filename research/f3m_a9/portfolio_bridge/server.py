@@ -14,6 +14,7 @@ import time
 from websockets.asyncio.server import serve
 
 from cbot_bridge.server import Store, strict_load
+from .journal import ReplayJournal
 
 
 FROZEN_NATIVE = "f2878471425b6371b384c1f88ba43677a5a83a83"
@@ -33,7 +34,7 @@ def numeric(value, *, zero=False):
     return type(value) in (int, float) and math.isfinite(value) and (value >= 0 if zero else value > 0)
 
 
-class PortfolioStore(Store):
+class PortfolioStore(ReplayJournal, Store):
     def __init__(self, path, *, clock=time.time):
         super().__init__(path, clock=clock)
         self.db.execute(
@@ -51,6 +52,7 @@ class PortfolioStore(Store):
             "payload TEXT NOT NULL, PRIMARY KEY(key, sequence), UNIQUE(key, id, kind))"
         )
         self.db.commit()
+        self.initialize_journal()
 
     @staticmethod
     def _validate_state_identity(key, revision, state):
@@ -239,6 +241,12 @@ class Bridge:
                 elif kind == "record_close":
                     self.store.record_close(key, lease, req.get("id"), req.get("position_id"), req.get("observed_utc"))
                     reply = {"type": "close_recorded", "id": req["id"], "position_id": req["position_id"]}
+                elif kind == "journal_append":
+                    result = self.store.append_journal(key, lease, req.get("stream"), req.get("after"), req.get("records"))
+                    reply = {"type": "journal_ack", "stream": req["stream"], "after": req["after"], **result}
+                elif kind == "journal_read":
+                    result = self.store.read_journal(key, lease, req.get("stream"), req.get("after"), req.get("limit"))
+                    reply = {"type": "journal_page", "stream": req["stream"], "after": req["after"], **result}
                 else:
                     raise ValueError("MESSAGE_INVALID")
                 await ws.send(json.dumps(reply, allow_nan=False))

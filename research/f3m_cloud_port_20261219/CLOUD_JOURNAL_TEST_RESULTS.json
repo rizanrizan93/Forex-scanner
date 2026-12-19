@@ -1,0 +1,25 @@
+{
+  "classification": "LOCAL_INTEGRATION_ONLY",
+  "date_jakarta": "2026-12-19",
+  "python_tests_passed": 6,
+  "dotnet_python_protocol_groups_passed": 4,
+  "native_sdk_build_errors": 0,
+  "native_sdk_build_warnings": 13,
+  "cloud_wire_compiled": true,
+  "cloud_wire_real_session_tested": false,
+  "durable_replay_journal_cloud_tested": false,
+  "robot_uses_cloud_journal": false,
+  "robot_uses_native_recovery_bootstrap": false,
+  "vps_deployed_new_journal": false,
+  "historical_financial_parity": false,
+  "complete_algo_available": false,
+  "tests": [
+    "restart_persistence",
+    "lost_append_ack_no_duplicate",
+    "per_account_and_stream_isolation",
+    "reject_payload_rewrite_or_cursor_gap",
+    "reject_wrong_lease_or_oversized_batch",
+    "CSharp_Python_append_restore_reconnect"
+  ],
+  "native_port_test_groups_passed": 15
+}

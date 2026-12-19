@@ -1,0 +1,67 @@
+{
+  "classification": "SYNTHETIC_PORT_INTEGRATION_TESTS",
+  "liveBrokerTested": false,
+  "historicalFinancialParity": false,
+  "results": [
+    {
+      "name": "original_18_wallet_fixture",
+      "pass": true
+    },
+    {
+      "name": "original_medium_40_selector_fixtures",
+      "pass": true
+    },
+    {
+      "name": "original_warm_recovery_policy",
+      "pass": true
+    },
+    {
+      "name": "original_evidence_causality",
+      "pass": true
+    },
+    {
+      "name": "original_source15_chronology",
+      "pass": true
+    },
+    {
+      "name": "original_seed_trial_and_risk",
+      "pass": true
+    },
+    {
+      "name": "original_caae_watermark",
+      "pass": true
+    },
+    {
+      "name": "older_cohorts_replay_native_finances_and_promote_without_reset",
+      "pass": true
+    },
+    {
+      "name": "recovery_cohort_membership_matches_frozen_2023_2024_2026",
+      "pass": true
+    },
+    {
+      "name": "closed_daily_import_matches_minute_aggregation_and_rejects_partial",
+      "pass": true
+    },
+    {
+      "name": "observed_quote_seed_open_close_and_gap_chronology",
+      "pass": true
+    },
+    {
+      "name": "streaming_router_matches_original_selection",
+      "pass": true
+    },
+    {
+      "name": "actual_primary_uses_broker_callbacks_only",
+      "pass": true
+    },
+    {
+      "name": "journal_roundtrip_and_exclusive_writer",
+      "pass": true
+    },
+    {
+      "name": "default_order_no_and_no_live_account_block",
+      "pass": true
+    }
+  ]
+}

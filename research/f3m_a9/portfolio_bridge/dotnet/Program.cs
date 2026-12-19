@@ -78,6 +78,52 @@ catch (PortfolioBridgeRejectedException error) when (error.Code == "PENDING_BROK
 Console.WriteLine("PASS portfolio router: broker callback once, no-send journal, ambiguous submit blocks repeat and new intents");
 
 await RecoveryFixture.Run(new Uri(args[0]), args[1], intent, cancel);
+await JournalFixture.Run(new Uri(args[0]), args[1], cancel);
+
+internal static class JournalFixture
+{
+    internal static async Task Run(Uri endpoint, string token, CancellationToken cancel)
+    {
+        int connections = 0;
+        using var session = new PortfolioRecoveryConnection(_ => Task.FromResult(
+            new PortfolioBridgeClient(endpoint, TimeSpan.FromSeconds(5),
+                ++connections == 1 ? new LostJournalAck() : new LoopbackWire(), testLoopback: true)), "1236", token);
+        await session.Reconnect(cancel);
+        var journal = new DurableReplayJournal(session, "F3M_No_testbuild");
+        await foreach (var _ in journal.Restore(cancel)) throw new Exception("Fixture journal not empty");
+        var batch = new[] { ReplayRecord.Create("Header", new { Build = "testbuild", Order = "No" }),
+                            ReplayRecord.Create("Ready", new { Birth = DateTime.UtcNow }) };
+        await journal.Append(batch, cancel);
+        if (connections != 2 || journal.Sequence != 2) throw new Exception("Lost ACK recovery failed");
+        await journal.Append(new[] { ReplayRecord.Create("Event", new { Kind = "MARK", Balance = 100 }) }, cancel);
+        var recovered = new DurableReplayJournal(session, "F3M_No_testbuild");
+        var rows = new List<ReplayRecord>();
+        await foreach (var row in recovered.Restore(cancel)) rows.Add(row);
+        if (recovered.Sequence != 3 || string.Join(',', rows.Select(r => r.Kind)) != "Header,Ready,Event")
+            throw new Exception("Restored engine input journal is incomplete or duplicated");
+        await recovered.Append(new[] { ReplayRecord.Create("Claim", new { Request = "test-only" }) }, cancel);
+        if (recovered.Sequence != 4) throw new Exception("Restored journal cannot append at durable cursor");
+        Console.WriteLine("PASS durable replay journal: ACK loss, reconnect, exact replay, append after restore");
+    }
+
+    private sealed class LostJournalAck : IPortfolioWire
+    {
+        private readonly LoopbackWire socket = new();
+        public Task Connect(Uri endpoint, CancellationToken cancel) => socket.Connect(endpoint, cancel);
+        public async Task<string> RoundTrip(string payload, CancellationToken cancel)
+        {
+            var response = await socket.RoundTrip(payload, cancel);
+            using var request = System.Text.Json.JsonDocument.Parse(payload);
+            if (request.RootElement.GetProperty("type").GetString() == "journal_append")
+            {
+                socket.Dispose();
+                throw new IOException("Simulated lost durable journal ACK");
+            }
+            return response;
+        }
+        public void Dispose() => socket.Dispose();
+    }
+}
 
 internal static class RecoveryFixture
 {

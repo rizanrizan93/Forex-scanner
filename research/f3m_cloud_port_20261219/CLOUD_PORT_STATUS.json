@@ -21,7 +21,7 @@
   "cloud_check_broker_orders_possible": false,
   "cloud_check_sha256": "2c07812cc140498928c0a3755b07ef842444d9cf58c6577bcac0bf650dda69a6",
   "remaining": [
-    "Replace HTTP snapshot and local journal dependencies with durable WSS service",
+    "Wire asynchronous durable WSS journal into Robot.OnStart and broker transaction callbacks; protocol, store and SDK wire compile and pass local tests but are not used by Robot yet. Replace HTTP macro snapshot.",
     "Connect actual native financial bootstrap and live-host initialization",
     "Validate full 2023/2024/2026 port ledgers against repaired freeze",
     "Validate account reconciliation and restart recovery before production qualification; actual Cloud health connectivity has passed"
@@ -35,5 +35,12 @@
     "stopped_itself": true,
     "account_type_verified": false,
     "restart_recovery_verified": false
-  }
+  },
+  "durable_replay_journal_implemented": true,
+  "durable_replay_journal_local_tests_passed": true,
+  "cloud_sdk_wire_compiled": true,
+  "robot_uses_cloud_journal": false,
+  "robot_uses_native_recovery_bootstrap": false,
+  "new_journal_deployed_on_vps": false,
+  "cloud_journal_real_session_tested": false
 }
