@@ -1,4 +1,3 @@
-<stdin>:5: SyntaxWarning: invalid escape sequence '\$'
 name: F3M A9 DEMO continuity (read only)
 on:
   push:
