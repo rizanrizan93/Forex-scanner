@@ -16,7 +16,7 @@
   "portfolio_sessions_enabled": false,
   "native_recovery_component_local_test_groups": 15,
   "historical_port_full_financial_parity": false,
-  "real_cloud_instance_tested": false,
+  "real_cloud_instance_tested": true,
   "cloud_check_artifact": "RizanF3MediumCloudLinkCheck_20261219.algo",
   "cloud_check_broker_orders_possible": false,
   "cloud_check_sha256": "2c07812cc140498928c0a3755b07ef842444d9cf58c6577bcac0bf650dda69a6",
@@ -24,7 +24,16 @@
     "Replace HTTP snapshot and local journal dependencies with durable WSS service",
     "Connect actual native financial bootstrap and live-host initialization",
     "Validate full 2023/2024/2026 port ledgers against repaired freeze",
-    "Validate actual Cloud connectivity, account reconciliation and restart before production qualification"
+    "Validate account reconciliation and restart recovery before production qualification; actual Cloud health connectivity has passed"
   ],
-  "next": "Use the preserved native source and bootstrap component, not the DEMO order probe as a substitute engine."
+  "next": "Use the preserved native source and bootstrap component, not the DEMO order probe as a substitute engine.",
+  "real_cloud_connectivity_result": {
+    "source": "User-supplied cTrader Journal screenshots in this conversation",
+    "journal_time_utc": "2026-12-19T08:48:35.911Z",
+    "result": "F3M_CLOUD_LINK_OK TLS_AND_HEALTH_PROTOCOL_OK",
+    "scope": "network_only=True; strategy_equivalence=False; broker_orders=0",
+    "stopped_itself": true,
+    "account_type_verified": false,
+    "restart_recovery_verified": false
+  }
 }
