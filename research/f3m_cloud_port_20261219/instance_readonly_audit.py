@@ -105,7 +105,29 @@ def trading_inventory():
         except (OSError,PermissionError):pass
     return {'units':rows,'processes':procs}
 
+
+def f3m105_financial_readiness(root=ROOT):
+    """Inspect only the active F3M105 journal; no broker API calls or order actions."""
+    p=root/'f3m-portfolios.sqlite3'
+    if not p.is_file():return {}
+    with sqlite3.connect(p.as_uri()+'?mode=ro',uri=True,timeout=3) as db:
+        db.execute('PRAGMA query_only=ON')
+        row=db.execute("SELECT key,payload FROM f3m_replay_journal WHERE stream='F3M105_Yes_V4' AND json_extract(payload,'$.Kind')='Header' ORDER BY sequence DESC LIMIT 1").fetchone()
+        if not row:return {}
+        key,raw=row;h=json.loads(raw)['Data']
+        result={'initial_balance_recorded':h.get('InitialBalance'),'birth':h.get('Birth'),
+                'contracts':[{k:c.get(k) for k in ['PipSize','PipValue','TickSize','Minimum','Maximum','Step','LongRatio','ShortRatio','Leverage']} for c in h.get('Contracts',[])],
+                'symbols':h.get('Symbols'),'order':h.get('Order')}
+        addr=(key,'F3M105_Yes_V4')
+        state=db.execute("SELECT payload FROM f3m_replay_journal WHERE key=? AND stream=? AND json_type(payload,'$.Data.State')='object' ORDER BY sequence DESC LIMIT 1",addr).fetchone()
+        if state:
+            d=json.loads(state[0])['Data'];b=d['State']
+            result['latest_observed_broker_state']={k:b.get(k) for k in ['Balance','Equity','Margin','Observed','Foreign','EquityPeak','MaximumDrawdown']}
+            result['latest_observed_broker_state']['position_count']=len(b.get('Positions') or [])
+            result['latest_observed_quotes']=[{k:q.get(k) for k in ['Symbol','At','Bid','Ask']} for q in b.get('Quotes') or []]
+        return result
+
 if __name__=='__main__':
     for index in range(3):
-        print('F3M_INSTANCE_OBSERVATION '+json.dumps(dict(snapshot(),capacity=capacity_snapshot(),trading_inventory=trading_inventory()),separators=(',',':'),allow_nan=False),flush=True)
+        print('F3M_INSTANCE_OBSERVATION '+json.dumps(dict(snapshot(),capacity=capacity_snapshot(),trading_inventory=trading_inventory(),f3m105_financial_readiness=f3m105_financial_readiness()),separators=(',',':'),allow_nan=False),flush=True)
         if index<2:time.sleep(20)
