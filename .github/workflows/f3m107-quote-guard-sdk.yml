@@ -1,0 +1,69 @@
+name: F3M107 quote guard candidate SDK qualification
+on:
+  push:
+    branches: [research/f3m106-funding-20261220]
+    paths:
+      - '.github/workflows/f3m107-quote-guard-sdk.yml'
+      - 'research/f3m_cloud_port_20261219/F3M107_QUOTE_GUARD.patch'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/f3m_cloud_port_20261219/F3M_V105_SOURCE_CHECKPOINT_20261220.zip
+            research/f3m_cloud_port_20261219/F3M106_FUNDING_LIFECYCLE.patch
+            research/f3m_cloud_port_20261219/F3M107_QUOTE_GUARD.patch
+            research/f3m_a9/portfolio_bridge/dotnet
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            6.0.x
+            8.0.x
+      - name: Verify source lineage and apply isolated patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=research/f3m_cloud_port_20261219/F3M_V105_SOURCE_CHECKPOINT_20261220.zip
+          echo "451184f2a84c527a17d472d5f2bc1f9d2293bddd5885df85b9d72515112bd827  $archive" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/f3m107" "$RUNNER_TEMP/evidence"
+          unzip -q "$archive" -d "$RUNNER_TEMP/f3m107"
+          cd "$RUNNER_TEMP/f3m107"
+          patch -p1 --batch --forward < "$GITHUB_WORKSPACE/research/f3m_cloud_port_20261219/F3M106_FUNDING_LIFECYCLE.patch"
+          patch -p1 --batch --forward < "$GITHUB_WORKSPACE/research/f3m_cloud_port_20261219/F3M107_QUOTE_GUARD.patch"
+          ln -s "$GITHUB_WORKSPACE" repo
+          zip -qr "$RUNNER_TEMP/evidence/F3M_V107_SOURCE_CHECKPOINT_20261221.zip" RizanF3Medium port-tests
+      - name: Complete native port regression with funding and quote-guard fixtures (no broker/VPS)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/f3m107"
+          dotnet run --project port-tests/F3mPortTests.csproj -c Release -- "$RUNNER_TEMP/evidence/PORT_TEST_RESULTS.json" | tee "$RUNNER_TEMP/evidence/tests.log"
+      - name: Build token-free cTrader SDK candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/f3m107"
+          dotnet build RizanF3Medium/RizanF3Medium.csproj -c Release | tee "$RUNNER_TEMP/evidence/sdk-build.log"
+          mapfile -t algo < <(find RizanF3Medium -type f -name '*.algo')
+          if (( ${#algo[@]} == 0 )); then
+            echo 'SDK did not export .algo in project output'
+            exit 1
+          fi
+          cp "${algo[0]}" "$RUNNER_TEMP/evidence/RizanF3Medium_QuoteGuard_v1.0.7_20261221.algo"
+          cd "$RUNNER_TEMP/evidence"
+          sha256sum *.algo *.zip > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f3m107-quote-guard-candidate-token-free
+          path: ${{ runner.temp }}/evidence
+          retention-days: 30
