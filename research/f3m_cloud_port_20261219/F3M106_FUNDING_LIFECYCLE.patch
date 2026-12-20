@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/RizanF3Medium/FundingLifecycle.cs
-@@ -0,0 +1,58 @@
+@@ -0,0 +1,61 @@
 +namespace Rizan.CTrader;
 +
 +// Immutable broker transaction receipts; no balance-delta inference.
@@ -11,7 +11,7 @@
 +{
 +    private readonly Dictionary<long,ExternalCashFlow> seen=new();
 +    private readonly HashSet<long> baseline;
-+    private DateTime lastFlow;
++    private DateTime lastFlow,lastObservation;
 +    private long lastFlowId;
 +    private double units,navPeak;
 +    internal double NetContribution{get;private set;}
@@ -23,7 +23,7 @@
 +           initial.Observed.Kind!=DateTimeKind.Utc||initial.TransactionIds.Distinct().Count()!=initial.TransactionIds.Length)
 +            throw new InvalidDataException("FUNDING_BASELINE_INVALID");
 +        baseline=initial.TransactionIds.ToHashSet();
-+        lastFlow=initial.Observed;lastFlowId=long.MinValue;
++        lastFlow=lastObservation=initial.Observed;lastFlowId=long.MinValue;
 +        if(initial.Equity>0){units=initial.Equity;navPeak=1;}
 +    }
 +    private void Mark(double equity)
@@ -36,7 +36,7 @@
 +    }
 +    internal ExternalCashFlow[] Observe(double equity,DateTime at,ExternalCashFlow[] flows)
 +    {
-+        if(!double.IsFinite(equity)||at.Kind!=DateTimeKind.Utc)throw new InvalidDataException("FUNDING_OBSERVATION_INVALID");
++        if(!double.IsFinite(equity)||at.Kind!=DateTimeKind.Utc||at<lastObservation)throw new InvalidDataException("FUNDING_OBSERVATION_INVALID");
 +        var fresh=new List<ExternalCashFlow>();
 +        foreach(var f in flows.OrderBy(x=>x.At).ThenBy(x=>x.Id))
 +        {
@@ -48,6 +48,9 @@
 +                throw new InvalidDataException("FUNDING_RECEIPT_INVALID_OR_LATE");
 +            seen.Add(f.Id,f);lastFlow=f.At;lastFlowId=f.Id;NetContribution+=f.Amount;fresh.Add(f);
 +            if(AdjustedMaximumDrawdown==null)continue;
++            // A late receipt may mean earlier marks contained unadjusted deposits.
++            // Never report that path as an exact unitized DD without a re-mark.
++            if(units>0&&f.At<lastObservation){AdjustedMaximumDrawdown=null;continue;}
 +            // Use broker transaction equity, never infer it from current balance or a later quote.
 +            if(f.EquityAfter is not double after){AdjustedMaximumDrawdown=null;continue;}
 +            double before=after-f.Amount;
@@ -56,12 +59,12 @@
 +            Mark(before);double nav=before/units;units+=f.Amount/nav;
 +            if(!double.IsFinite(units)||units<=0)AdjustedMaximumDrawdown=null;
 +        }
-+        Mark(equity);return fresh.ToArray();
++        Mark(equity);lastObservation=at;return fresh.ToArray();
 +    }
 +}
 --- a/RizanF3Medium/BrokerNativeEngine.cs
 +++ b/RizanF3Medium/BrokerNativeEngine.cs
-@@ -31,14 +31,33 @@
+@@ -31,14 +31,36 @@
      private readonly Data empty = new();
      private readonly Tape emptyTape = new(new(), new());
      private readonly DateTime birth;
@@ -72,9 +75,12 @@
 +    internal bool PrimaryFunded{get;private set;}
 +    // A zero-balance placeholder never sees a financial frame. A real first
 +    // deposit creates the primary native wallet exactly once; shadows are retained.
++    internal bool CanFundPrimary(double balance,double equity,double contribution,bool flat)
++        =>!PrimaryFunded&&flat&&double.IsFinite(balance)&&double.IsFinite(equity)&&double.IsFinite(contribution)
++           &&balance>0&&Math.Abs(balance-equity)<=1e-6&&Math.Abs(balance-contribution)<=1e-6;
 +    internal void FundPrimary(double balance, double equity, double contribution, bool flat)
 +    {
-+        if(PrimaryFunded||!flat||balance<=0||Math.Abs(balance-equity)>1e-6||Math.Abs(balance-contribution)>1e-6)
++        if(!CanFundPrimary(balance,equity,contribution,flat))
 +            throw new InvalidDataException("FIRST_FUNDING_REQUIRES_VERIFIED_FLAT_BROKER_CONTRIBUTION");
 +        Primary=Create("I",100,1,true,balance,connectPrimary,null);
 +        PrimaryFunded=true;
@@ -97,7 +103,7 @@
          foreach(var arm in arms)arm.Scope.Run(()=>arm.Wallet.InstallObservedLatency(arm.Scope.Id,receipt));
          if(primaryPaper)Primary.Scope.Run(()=>Primary.Wallet.InstallObservedLatency(Primary.Scope.Id,receipt));
      }
-@@ -46,7 +65,7 @@
+@@ -46,7 +68,7 @@
      internal BrokerNativeEngine(DateTime birth, F3mDailyFeed daily, double balance,
          Action<Host> connectPrimary, Action<Host>? connectShadow = null,NativeRecoveryBootstrap? recovery=null)
      {
@@ -106,7 +112,7 @@
          this.daily = daily;
          configureShadow=connectShadow;
          if(recovery!=null)
-@@ -69,7 +88,9 @@
+@@ -69,7 +91,9 @@
          foreach (int cost in new[] { 1, 2 })
              if(!recoveredKeys.Contains((birth,mode,capital,cost)))arms.Add(Create(mode, capital, cost, false, 0, connectShadow,
                  evidence.Receive(mode, capital, cost)));
@@ -116,7 +122,7 @@
      }
  
      private Arm Create(string mode, int capital, int cost, bool primary, double balance,
-@@ -157,7 +178,7 @@
+@@ -157,7 +181,7 @@
  
      private void Each(Action<Arm> action)
      {
@@ -207,7 +213,7 @@
          if(item.Kind=="Open")
          {
              var f=item.Frame!;var selected=Source(()=>signals!.Open(f.At,f.Eur,f.Xau,f.Btc));
-@@ -550,6 +563,40 @@
+@@ -550,6 +563,42 @@
          &&double.IsFinite(s.Dgs10.Delta)&&double.IsFinite(s.Dfii10.Delta)
          &&s.Dgs10.AvailableUtc<=now&&s.Dfii10.AvailableUtc<=now;
  
@@ -234,11 +240,13 @@
 +        var flows=funding!.Observe(state.Equity,state.Observed,state.CashFlows??Array.Empty<ExternalCashFlow>());
 +        if(!engine!.PrimaryFunded)
 +        {
-+            if(state.Balance>0)
++            bool flat=!state.Foreign&&state.Positions.Length==0&&state.Closed.Length==0;
++            // Account.Balance can arrive before the broker transaction collection.
++            // Keep the primary unarmed until both agree, not a permanent zero-start fault.
++            if(engine.CanFundPrimary(state.Balance,state.Equity,funding.NetContribution,flat))
 +            {
 +                if(inPrimaryScope)throw new InvalidDataException("FIRST_FUNDING_DURING_ORDER");
-+                engine.FundPrimary(state.Balance,state.Equity,funding.NetContribution,
-+                    !state.Foreign&&state.Positions.Length==0&&state.Closed.Length==0);
++                engine.FundPrimary(state.Balance,state.Equity,funding.NetContribution,flat);
 +            }
 +        }
 +        else foreach(var f in flows)engine.ApplyExternalCashFlow(f.Amount,inPrimaryScope);
@@ -248,7 +256,7 @@
      private BrokerState Capture(){
          var positions=Positions.Where(p=>p.Label.StartsWith(prefix,StringComparison.Ordinal)).Select(ToVirtual).ToArray();
          if(historyCount!=History.Count){
-@@ -563,7 +610,8 @@
+@@ -563,7 +612,8 @@
          bool other=Positions.Any(p=>!p.Label.StartsWith(prefix,StringComparison.Ordinal))||PendingOrders.Any();
          var now=Utc(Server.TimeInUtc);var quotes=ticks.Select((t,i)=>new BrokerQuote(canonical[i],Utc(t.LastTick.Time),t.LastTick.Bid,t.LastTick.Ask)).Where(q=>q.At<=now&&q.Bid>0&&q.Ask>=q.Bid).ToArray();
          actualDrawdown.Observe(Account.Equity);
@@ -258,7 +266,7 @@
      }
      private V.Position ToVirtual(Position p)
      {
-@@ -601,7 +649,7 @@
+@@ -601,7 +651,7 @@
          string request=FormattableString.Invariant($"OPEN|{side}|{symbol}|{volume:R}|{label}|{sl:R}|{tp:R}");
          return Transaction(host,request,()=>
          {
@@ -267,7 +275,7 @@
              int sid=Array.IndexOf(canonical,symbol);var broker=symbols[sid];
              var direction=side==V.TradeType.Buy?TradeType.Buy:TradeType.Sell;
              var fresh=ticks[sid].LastTick;
-@@ -661,7 +709,7 @@
+@@ -661,7 +711,7 @@
              result=main!.Invoke(execute) with{Request=request};
              journal.Write("Result",result);journal.Flush();
          }
@@ -276,7 +284,7 @@
          if(result.Position!=null&&result.Success&&!request.StartsWith("MODIFY|",StringComparison.Ordinal))host.OnFillEvidence?.Invoke(host.Server.TimeInUtc,
              request.StartsWith("OPEN|",StringComparison.Ordinal)?"entry":"close");
          return new(){IsSuccessful=result.Success,Position=result.Position,Error=result.Error};
-@@ -689,10 +737,10 @@
+@@ -689,10 +739,10 @@
  internal sealed record MarketEvent(string Kind,DateTime Minute,DateTime Observed,MarketFrame? Frame=null,
      string? Symbol=null,double Bid=0,double Ask=0,X.ExternalSnapshot? Snapshot=null,BrokerState? State=null,double EquityPeak=0,double MaximumDrawdown=0);
  internal sealed record BrokerState(double Balance,double Equity,double Margin,V.Position[] Positions,
@@ -300,7 +308,7 @@
  <PropertyGroup Condition="'$(F3MPrivateTokenFile)' != ''"><DefineConstants>$(DefineConstants);F3M_PRIVATE</DefineConstants><IncludeSource>false</IncludeSource></PropertyGroup>
 --- a/port-tests/Program.cs
 +++ b/port-tests/Program.cs
-@@ -400,6 +400,61 @@
+@@ -400,6 +400,66 @@
      catch(InvalidDataException){rejected=true;}Check(rejected,"A foreign-symbol archive page was accepted");
  });
  
@@ -331,7 +339,8 @@
 +    var at=new DateTime(2026,1,5,9,0,0,DateTimeKind.Utc);
 +    var engine=new BrokerNativeEngine(at.Date,new F3mDailyFeed(at.Date),0,_=>{});
 +    bool reject=false;try{engine.FundPrimary(50,50,0,true);}catch(InvalidDataException){reject=true;}
-+    Check(reject&&!engine.PrimaryFunded,"Unverified funding activated primary");
++    Check(reject&&!engine.PrimaryFunded&&!engine.CanFundPrimary(50,50,0,true),"Unverified funding activated primary");
++    Check(engine.CanFundPrimary(50,50,50,true),"Delayed verified funding did not make primary eligible");
 +    engine.FundPrimary(50,50,50,true);
 +    engine.Primary.Scope.Run(()=>ReplaySizing.Settle(-10));
 +    engine.ApplyExternalCashFlow(50,false);
@@ -357,6 +366,10 @@
 +    Check(blocked,"Changed receipt accepted");
 +    var noEquity=new FundingLifecycle(baseline);noEquity.Observe(90,receipt.At,new[]{receipt with{EquityAfter=null}});
 +    Check(noEquity.AdjustedMaximumDrawdown==null&&noEquity.NetContribution==50,"Missing broker equity fabricated adjusted DD");
++    var delayed=new FundingLifecycle(baseline);
++    delayed.Observe(90,receipt.At.AddMinutes(1),Array.Empty<ExternalCashFlow>());
++    delayed.Observe(90,receipt.At.AddMinutes(2),new[]{receipt});
++    Check(delayed.NetContribution==50&&delayed.AdjustedMaximumDrawdown==null,"Late receipt falsely certified earlier adjusted DD");
 +});
 +
  var output=System.IO.Path.GetFullPath(args.Length>0?args[0]:"PORT_TEST_RESULTS.json");
