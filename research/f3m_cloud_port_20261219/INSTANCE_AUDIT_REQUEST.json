@@ -1,5 +1,5 @@
 {
-  "requested_utc": "2026-12-20T07:44:07.176Z",
-  "purpose": "Observe the user-started F3M instance with Order=Yes without changing service or broker state",
+  "requested_utc": "2026-12-20T08:02:02.897Z",
+  "purpose": "Follow up repeated Cloud Started messages and missing bootstrap progress, read-only",
   "observations": 3
 }
