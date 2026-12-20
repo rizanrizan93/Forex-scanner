@@ -219,7 +219,48 @@ def legacy_and_data_service_inventory():
         found.append(info)
     return found
 
+
+def recent_quote_admission_audit(root=ROOT, window_minutes=20):
+    """Bounded read-only count of journaled ticks and open frames in complete UTC minutes."""
+    from collections import Counter
+    from datetime import timedelta
+    p=root/'f3m-portfolios.sqlite3'
+    if not p.is_file():return {}
+    end=datetime.now(timezone.utc).replace(second=0,microsecond=0)
+    start=end-timedelta(minutes=window_minutes)
+    symbols=('EURUSD','XAUUSD','BTCUSD')
+    frame_names={'EURUSD':'Eur','XAUUSD':'Xau','BTCUSD':'Btc'}
+    ticks={s:Counter() for s in symbols};opened={s:set() for s in symbols}
+    counts=Counter();open_minutes=set();close_minutes=set();gap_minutes=set()
+    latest_ticks={};seen=0;hit_boundary=False
+    with sqlite3.connect(p.as_uri()+'?mode=ro',uri=True,timeout=3) as db:
+        db.execute('PRAGMA query_only=ON')
+        h=db.execute("SELECT key FROM f3m_replay_journal WHERE stream='F3M106_Yes_V4' LIMIT 1").fetchone()
+        if not h:return {}
+        for seq,raw in db.execute("SELECT sequence,payload FROM f3m_replay_journal WHERE key=? AND stream='F3M106_Yes_V4' AND sequence>2666 ORDER BY sequence DESC LIMIT 100000",(h[0],)):
+            seen+=1;j=json.loads(raw)
+            if j.get('Kind')!='Event':continue
+            e=j.get('Data',{});v=e.get('Minute')
+            if not v:continue
+            try:t=datetime.fromisoformat(v.replace('Z','+00:00'))
+            except (ValueError,TypeError):continue
+            if t<start:
+                hit_boundary=True;break
+            k=e.get('Kind');s=e.get('Symbol')
+            if k=='Tick' and s in symbols and s not in latest_ticks:
+                latest_ticks[s]=e.get('Observed')
+            if t>=end:continue
+            m=t.isoformat();counts[k]+=1
+            if k=='Tick' and s in ticks:ticks[s][m]+=1
+            elif k=='Open':
+                open_minutes.add(m);frame=e.get('Frame') or {}
+                for s in symbols:
+                    if frame.get(frame_names[s]) is not None:opened[s].add(m)
+            elif k=='Close':close_minutes.add(m)
+            elif k=='Gap':gap_minutes.add(m)
+    return {'start_utc':start.isoformat(),'end_utc':end.isoformat(),'complete_minutes_requested':window_minutes,'rows_examined':seen,'window_boundary_reached':hit_boundary,'journal_event_counts':dict(counts),'open_minutes':len(open_minutes),'close_minutes':len(close_minutes),'gap_minutes':len(gap_minutes),'assets':{s:{'journaled_tick_count':sum(ticks[s].values()),'minutes_with_ticks':len(ticks[s]),'open_frames_with_asset':len(opened[s]),'latest_journaled_tick_utc':latest_ticks.get(s),'min_ticks_per_nonempty_minute':min(ticks[s].values(),default=0),'max_ticks_per_minute':max(ticks[s].values(),default=0)} for s in symbols}}
+
 if __name__=='__main__':
     for index in range(2):
-        print('F3M_INSTANCE_OBSERVATION '+json.dumps(dict(snapshot(),capacity=capacity_snapshot(),trading_inventory=trading_inventory(),f3m105_financial_readiness=f3m105_financial_readiness(),f3m106_financial_readiness=f3m106_financial_readiness(),bridge_fault_summary=bridge_fault_summary(),f3m106_recent_event_timing=f3m106_recent_event_timing(),f3m107_funding_receipt_audit=f3m107_funding_receipt_audit(),legacy_and_data_service_inventory=legacy_and_data_service_inventory()),separators=(',',':'),allow_nan=False),flush=True)
+        print('F3M_INSTANCE_OBSERVATION '+json.dumps(dict(snapshot(),capacity=capacity_snapshot(),trading_inventory=trading_inventory(),f3m105_financial_readiness=f3m105_financial_readiness(),f3m106_financial_readiness=f3m106_financial_readiness(),bridge_fault_summary=bridge_fault_summary(),f3m106_recent_event_timing=f3m106_recent_event_timing(),f3m107_funding_receipt_audit=f3m107_funding_receipt_audit(),legacy_and_data_service_inventory=legacy_and_data_service_inventory(),recent_quote_admission_audit=recent_quote_admission_audit()),separators=(',',':'),allow_nan=False),flush=True)
         if index<1:time.sleep(15)
