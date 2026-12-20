@@ -1,6 +1,6 @@
 diff -ruN f3m106/RizanF3Medium/FundingPilotMetrics.cs replay-research/pilot-source/RizanF3Medium/FundingPilotMetrics.cs
---- f3m106/RizanF3Medium/FundingPilotMetrics.cs	1970-01-01 07:00:00.000000000 +0700
-+++ replay-research/pilot-source/RizanF3Medium/FundingPilotMetrics.cs	2026-12-20 23:31:16.014663901 +0700
+--- a/RizanF3Medium/FundingPilotMetrics.cs	1970-01-01 07:00:00.000000000 +0700
++++ b/RizanF3Medium/FundingPilotMetrics.cs	2026-12-20 23:31:16.014663901 +0700
 @@ -0,0 +1,13 @@
 +using Rizan.Portfolio;
 +sealed partial class Simulation
@@ -16,8 +16,8 @@ diff -ruN f3m106/RizanF3Medium/FundingPilotMetrics.cs replay-research/pilot-sour
 + };
 +}
 diff -ruN f3m106/RizanF3Medium/NativeRecoveryBootstrap.cs replay-research/pilot-source/RizanF3Medium/NativeRecoveryBootstrap.cs
---- f3m106/RizanF3Medium/NativeRecoveryBootstrap.cs	2026-12-20 19:30:36.000000000 +0700
-+++ replay-research/pilot-source/RizanF3Medium/NativeRecoveryBootstrap.cs	2026-12-20 23:31:16.008745586 +0700
+--- a/RizanF3Medium/NativeRecoveryBootstrap.cs	2026-12-20 19:30:36.000000000 +0700
++++ b/RizanF3Medium/NativeRecoveryBootstrap.cs	2026-12-20 23:31:16.008745586 +0700
 @@ -8,6 +8,7 @@
          NativeArmContext Scope,Simulation Wallet);
      internal F3mWalletEvidence Evidence {get;}
@@ -36,8 +36,8 @@ diff -ruN f3m106/RizanF3Medium/NativeRecoveryBootstrap.cs replay-research/pilot-
          ["F3M_NATIVE_WALLET_BIRTH"]=a.Birth.ToString("O",System.Globalization.CultureInfo.InvariantCulture)
      };
 diff -ruN f3m106/RizanF3Medium/native_replay/ApiStubs.cs replay-research/pilot-source/RizanF3Medium/native_replay/ApiStubs.cs
---- f3m106/RizanF3Medium/native_replay/ApiStubs.cs	2026-12-20 19:30:36.000000000 +0700
-+++ replay-research/pilot-source/RizanF3Medium/native_replay/ApiStubs.cs	2026-12-20 23:31:16.008951976 +0700
+--- a/RizanF3Medium/native_replay/ApiStubs.cs	2026-12-20 19:30:36.000000000 +0700
++++ b/RizanF3Medium/native_replay/ApiStubs.cs	2026-12-20 23:31:16.008951976 +0700
 @@ -28,13 +28,14 @@
   public Action? BrokerMark;
   public Func<TradeType,string,double,string,double,double,string,TradeResult>? BrokerOpen;
@@ -57,8 +57,8 @@ diff -ruN f3m106/RizanF3Medium/native_replay/ApiStubs.cs replay-research/pilot-s
    Positions.Add(pos);Account.Balance-=actualVolume*feeUnit;Mark();OnFillEvidence?.Invoke(pos.EntryTime,"entry");return new(){Position=pos};
   }
 diff -ruN f3m106/RizanF3Medium/native_replay/Replay.cs replay-research/pilot-source/RizanF3Medium/native_replay/Replay.cs
---- f3m106/RizanF3Medium/native_replay/Replay.cs	2026-12-20 19:30:36.000000000 +0700
-+++ replay-research/pilot-source/RizanF3Medium/native_replay/Replay.cs	2026-12-20 23:31:16.009469063 +0700
+--- a/RizanF3Medium/native_replay/Replay.cs	2026-12-20 19:30:36.000000000 +0700
++++ b/RizanF3Medium/native_replay/Replay.cs	2026-12-20 23:31:16.009469063 +0700
 @@ -92,6 +92,12 @@
    if(evidence!=null)host.OnFillEvidence=(at,kind)=>evidence(at,kind,0);
    bd=b;bt=tb;cfg=c;xd=x;ed=e;xt=tx;et=te;host.Account.Balance=host.Account.Equity=Cp220ShadowCapital.Initial;host.EnableBtc=c.Btc;host.Symbols.GetSymbol("BTCUSD").Leverage=double.Parse(global::NativeArmContext.GetSetting("RESEARCH_BTC_LEVERAGE")??"200",CultureInfo.InvariantCulture);host.Symbols.GetSymbol("BTCUSD").MarketHours.Calendar=BrokerCalendar.Open;host.EnableXau=c.Xau;host.EnableEur=c.Eur;host.EnableTrading=true;host.ExpectedAccount=host.Account.Number.ToString();host.BridgeUrl="wss://example.invalid:25345";host.BridgeToken="synthetic-only";host.PortfolioRiskPercent=c.Risk;host.FeeFactor=c.Cost;host.Account.PreciseLeverage=c.Leverage;host.Symbols.GetSymbol("XAUUSD").Leverage=c.Leverage;host.Symbols.GetSymbol("EURUSD").Leverage=c.Leverage;host.BeforeMarketFill=WaitForBroker;host.CreateEngines();host.Btc?.ReplayStart();if(c.Eur)legs.Add(new(host.Eur!,false,host));if(c.Xau)legs.Add(new(host.Xau!,true,host));seed=new(host,c.Cost,h=>{ReplaySizing.Settle(h.NetProfit);RecordV5(new(h.EntryTime,h.ClosingTime,h.SymbolName,h.NetProfit,host.Account.Balance,1,0,1,"SEED"));},generatedSeeds,sharedDaily,brokerDaily);addon=new(host,c.Cost,h=>{ReplaySizing.Settle(h.NetProfit);RecordV5(new(h.EntryTime,h.ClosingTime,h.SymbolName,h.NetProfit,host.Account.Balance,1,0,1,"ADDON"));});}
@@ -84,8 +84,8 @@ diff -ruN f3m106/RizanF3Medium/native_replay/Replay.cs replay-research/pilot-sou
   readonly Dictionary<long,List<HistoricalTrade>> btcGroups=new();readonly HashSet<long> btcRecorded=new();readonly List<long> pendingBtcGroups=new();
   void RecordBtc(){
 diff -ruN f3m106/port-tests/FundingPilot.cs replay-research/pilot-source/port-tests/FundingPilot.cs
---- f3m106/port-tests/FundingPilot.cs	1970-01-01 07:00:00.000000000 +0700
-+++ replay-research/pilot-source/port-tests/FundingPilot.cs	2026-12-20 23:31:16.015082460 +0700
+--- a/port-tests/FundingPilot.cs	1970-01-01 07:00:00.000000000 +0700
++++ b/port-tests/FundingPilot.cs	2026-12-20 23:31:16.015082460 +0700
 @@ -0,0 +1,79 @@
 +using System.Globalization;
 +using System.Text.Json;
@@ -167,8 +167,8 @@ diff -ruN f3m106/port-tests/FundingPilot.cs replay-research/pilot-source/port-te
 + }
 +}
 diff -ruN f3m106/port-tests/Program.cs replay-research/pilot-source/port-tests/Program.cs
---- f3m106/port-tests/Program.cs	2026-12-20 22:32:08.274905618 +0700
-+++ replay-research/pilot-source/port-tests/Program.cs	2026-12-20 23:31:16.009586169 +0700
+--- a/port-tests/Program.cs	2026-12-20 22:32:08.274905618 +0700
++++ b/port-tests/Program.cs	2026-12-20 23:31:16.009586169 +0700
 @@ -3,6 +3,7 @@
  using Rizan.CTrader;
  using V=Rizan.Virtual.API;
