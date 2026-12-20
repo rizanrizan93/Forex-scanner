@@ -1,0 +1,32 @@
+{
+  "classification": "READ_ONLY_OBSERVATION_NOT_LIVE_ACCOUNT_PROBE",
+  "audit_run": 50687819963,
+  "job": 156407851131,
+  "observed_utc": "2026-12-20T22:21:43.514459Z",
+  "observed_wib": "2026-12-21T05:21:43.514459+07:00",
+  "bridge": {
+    "active": true,
+    "memory_bytes": 248373248,
+    "lease_active_by_ttl": false,
+    "last_touch_age_seconds": 1091.5,
+    "expires_in_seconds": -1046.5
+  },
+  "vps": {
+    "logical_cpus": 1,
+    "mem_available_bytes": 519618560
+  },
+  "journal": {
+    "ready_recorded": true,
+    "head": 2666,
+    "last_event": "Tick",
+    "last_observed_utc": "2026-12-20T22:03:31.2790834Z",
+    "order": "Yes",
+    "claims": 0,
+    "results": 0,
+    "latest_recorded_balance": 0,
+    "latest_recorded_equity": 0,
+    "cash_flow_receipts_in_latest_state": 0,
+    "stop_out_level_pct": 20
+  },
+  "conclusion": "Bridge service active but F3M106 lease expired and journal stale. Root cause unknown; require cTrader Cloud instance status/error logs. Do not infer current live equity from stale journal or enable trading. No service/account/journal changes."
+}
