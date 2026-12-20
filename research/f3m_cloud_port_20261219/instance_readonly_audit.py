@@ -36,6 +36,10 @@ def snapshot(root=ROOT):
             if opened:
                 e=json.loads(opened[0])['Data'];frame=e.get('Frame') or {};m=e.get('Snapshot') or {}
                 row['latest_open']={'minute':e.get('Minute'),'assets_present':[k for k in ['Eur','Xau','Btc'] if frame.get(k) is not None],'macro_snapshot_present':bool(m),'macro_produced':m.get('ProducedUtc'),'FF':m.get('ForexFactoryOk'),'BLS':m.get('BlsOk')}
+            progress=db.execute("SELECT payload FROM f3m_replay_journal WHERE key=? AND stream=? AND json_extract(payload,'$.Kind')='Warm' ORDER BY sequence DESC LIMIT 1",addr).fetchone()
+            if progress:
+                value=json.loads(progress[0])['Data']
+                row['startup_progress']={name:value.get(name) for name in ['Stage','Observed','Symbol','Bars','First','Requested','ManagedMb']}
             row['broker_claims_recorded']=kinds.get('Claim',0);row['broker_results_recorded']=kinds.get('Result',0)
             production.append(row)
         result['production_journals']=production
