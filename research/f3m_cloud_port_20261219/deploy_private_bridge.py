@@ -15,6 +15,7 @@ UNIT='rizan-f3m-bridge.service'
 BRIDGE='research/f3m_a9/portfolio_bridge'
 FILES=['cbot_bridge/server.py','cbot_bridge/timestamps.py','cbot_bridge/feeds.py','cbot_bridge/treasury.py',
        'research/f3m_cloud_port_20261219/archived_admission_mask.json.gz','research/f3m_cloud_port_20261219/initial_admission_tail.json.gz',
+       'research/f3m_cloud_port_20261219/price_cache.py',
        f'{BRIDGE}/server.py',f'{BRIDGE}/journal.py',f'{BRIDGE}/history_admission.py',f'{BRIDGE}/check_wss.py']
 
 def run(*args):

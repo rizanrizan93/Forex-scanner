@@ -56,6 +56,10 @@ internal sealed class PortfolioRecoveryConnection : IDisposable
     public Task<JsonElement> ReadEvents(long after, int limit, CancellationToken cancel) =>
         Read(client => client.ReadEvents(after, limit, cancel), cancel);
 
+    public Task<JsonElement> GetSnapshot(CancellationToken cancel)=>Read(client=>client.GetSnapshot(cancel),cancel);
+    public Task<JsonElement> HistoryAdmission(long start,long end,CancellationToken cancel)=>Read(client=>client.HistoryAdmission(start,end,cancel),cancel);
+    public Task<JsonElement> PriceManifest(CancellationToken cancel)=>Read(client=>client.PriceManifest(cancel),cancel);
+    public Task<JsonElement> PricePage(string symbol,long start,long end,string dataset,CancellationToken cancel)=>Read(client=>client.PricePage(symbol,start,end,dataset,cancel),cancel);
     public Task<JsonElement> Heartbeat(CancellationToken cancel) =>
         Read(client => client.Ping(cancel), cancel);
 

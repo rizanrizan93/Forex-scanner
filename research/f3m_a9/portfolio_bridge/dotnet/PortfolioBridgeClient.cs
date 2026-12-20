@@ -61,8 +61,11 @@ internal sealed class PortfolioBridgeClient : IDisposable
         return await Exchange(new { type = "hello", account, token, lease, contract = FrozenNative }, "ready", cancel);
     }
 
+    public Task<JsonElement> GetSnapshot(CancellationToken cancel)=>Exchange(new{type="snapshot_get"},"snapshot",cancel);
+    public Task<JsonElement> HistoryAdmission(long start,long end,CancellationToken cancel)=>Exchange(new{type="history_admission",start,end},"history_admission",cancel);
+    public Task<JsonElement> PriceManifest(CancellationToken cancel)=>Exchange(new{type="price_manifest"},"price_manifest",cancel);
+    public Task<JsonElement> PricePage(string symbol,long start,long end,string dataset,CancellationToken cancel)=>Exchange(new{type="price_page",symbol,start,end,dataset},"price_page",cancel);
     public Task<JsonElement> Ping(CancellationToken cancel) => Exchange(new { type = "ping" }, "pong", cancel);
-    public Task<JsonElement> GetSnapshot(CancellationToken cancel) => Exchange(new { type = "snapshot_get" }, "snapshot", cancel);
 
     public async Task<long> AppendJournal(string stream, long after, IReadOnlyList<ReplayRecord> records, CancellationToken cancel)
     {

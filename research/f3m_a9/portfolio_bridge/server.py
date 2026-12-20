@@ -191,7 +191,7 @@ class PortfolioStore(ReplayJournal, Store):
 
 class Bridge:
     def __init__(self, store, token, accounts, *, snapshot_provider=lambda: None,
-                 token_digest=None, account_binding=None,history_provider=None):
+                 token_digest=None, account_binding=None,history_provider=None,price_provider=None):
         self.accounts = {account_number(account) for account in accounts}
         if token_digest is None:
             if not self.accounts or len(token) < 32 or not token.isascii():
@@ -203,6 +203,7 @@ class Bridge:
         self.store, self.token_digest, self.account_binding = store, token_digest, account_binding
         self.snapshot_provider = snapshot_provider
         self.history_provider=history_provider
+        self.price_provider=price_provider
         self.active = set()
 
     async def handle(self, ws):
@@ -245,6 +246,13 @@ class Bridge:
                     self.store.touch(key,lease)
                     if self.history_provider is None:raise ValueError("ADMISSION_HISTORY_UNAVAILABLE")
                     reply={"type":"history_admission",**self.history_provider(req.get("start"),req.get("end"))}
+                elif kind == "price_manifest":
+                    self.store.touch(key,lease)
+                    reply={"type":"price_manifest",**(self.price_provider.manifest() if self.price_provider else {'ready':False,'reason':'PRICE_CACHE_NOT_INSTALLED'})}
+                elif kind == "price_page":
+                    self.store.touch(key,lease)
+                    if self.price_provider is None:raise ValueError('PRICE_CACHE_NOT_INSTALLED')
+                    reply={"type":"price_page",**self.price_provider.query(req.get('symbol'),req.get('start'),req.get('end'),req.get('dataset'))}
                 elif kind == "save":
                     version = self.store.save(key, lease, req.get("base_revision"), req.get("client_revision"), req.get("state"))
                     reply = {"type": "ack", "revision": version, "client_revision": req["client_revision"]}
@@ -306,6 +314,8 @@ async def main():
     path = Path(os.environ["F3M_BRIDGE_STATE_DIR"])
     path.mkdir(mode=0o700, parents=True, exist_ok=True)
     from .history_admission import HistoricalAdmission
+    from research.f3m_cloud_port_20261219.price_cache import PriceCache
+    prices=PriceCache(path/'frozen-price-cache.sqlite3')
     history=HistoricalAdmission(Path(__file__).resolve().parents[2]/"f3m_cloud_port_20261219/archived_admission_mask.json.gz",path/"f3m-admission-tail.json.gz")
     latest = None
     async def publish_history():
@@ -324,7 +334,7 @@ async def main():
             await asyncio.sleep(60)
     bridge = Bridge(PortfolioStore(path / "f3m-portfolios.sqlite3"), token, accounts,
                     token_digest=os.environ.get("F3M_BRIDGE_TOKEN_SHA256"),
-                    account_binding=os.environ.get("F3M_BRIDGE_ACCOUNT_BINDING"), snapshot_provider=lambda: latest,history_provider=history.query)
+                    account_binding=os.environ.get("F3M_BRIDGE_ACCOUNT_BINDING"), snapshot_provider=lambda: latest,history_provider=history.query,price_provider=prices)
     async with serve(bridge.handle, "127.0.0.1", port):
         await asyncio.gather(publish(),publish_history())
 

@@ -38,7 +38,8 @@ jobs:
           trap cleanup EXIT
           folder=research/f3m_cloud_port_20261219
           mkdir -p "$d/source/$folder"
-          cp "$folder/prepare_cache_transfer.py" "$d/source/$folder/"
+          cp "$folder/prepare_cache_transfer.py" "$folder/price_cache.py" "$d/source/$folder/"
           if [[ -f "$folder/F3M_HISTORY_TRANSFER_ENVELOPE.json" ]]; then cp "$folder/F3M_HISTORY_TRANSFER_ENVELOPE.json" "$d/source/$folder/"; fi
+          if [[ -d "$folder/encrypted_price_cache" ]]; then cp -r "$folder/encrypted_price_cache" "$d/source/$folder/"; fi
           scp -rq "${opts[@]}" "$d/source" "$target:$remote/"
           ssh "${opts[@]}" "$target" "sudo -n /opt/rizan-bootstrap125-monitor/.venv/bin/python '$remote/source/$folder/prepare_cache_transfer.py' '$remote/source'"
