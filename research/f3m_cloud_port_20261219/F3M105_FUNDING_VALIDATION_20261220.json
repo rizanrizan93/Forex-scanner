@@ -1,0 +1,296 @@
+{
+  "classification": "ACTUAL_READONLY_RUNTIME_AUDIT_AND_NATIVE_SYNTHETIC_FUNDING_FIXTURE",
+  "date": "2026-12-20",
+  "verdict": "BLOCK_FINANCIAL_CERTIFICATION_ZERO_START",
+  "source": {
+    "commit": "129f40db028d26016b6be1be801fdf6c142ea2e8",
+    "zip_sha256": "451184f2a84c527a17d472d5f2bc1f9d2293bddd5885df85b9d72515112bd827",
+    "verified": true,
+    "engine_modified": false
+  },
+  "read_only_audit": {
+    "request_commit": "b671de9ab05361454941d8ce19d6edc604687b58",
+    "run": 50641562950,
+    "conclusion": "success",
+    "observed_utc": [
+      "2026-12-20T15:07:00.005965+00:00",
+      "2026-12-20T15:07:21.330321+00:00",
+      "2026-12-20T15:07:42.614717+00:00"
+    ],
+    "service_active": true,
+    "active_lease_all_samples": true,
+    "stream": "F3M105_Yes_V4",
+    "header_initial_balance": 0,
+    "order_actual": "Yes",
+    "ready": true,
+    "ready_certified": "2026-12-20T14:03:00Z",
+    "bootstrap_rows": [
+      {
+        "symbol_index": 0,
+        "rows": 1424788
+      },
+      {
+        "symbol_index": 1,
+        "rows": 1360399
+      },
+      {
+        "symbol_index": 2,
+        "rows": 2056094
+      }
+    ],
+    "head": 2460,
+    "latest_event": {
+      "Kind": "Gap",
+      "Minute": "2026-12-20T15:05:00Z",
+      "Observed": "2026-12-20T15:06:00.7410654Z"
+    },
+    "broker_claims": 0,
+    "broker_results": 0,
+    "latest_observed_broker_state": {
+      "Balance": 0,
+      "Equity": 0,
+      "Margin": 0,
+      "Observed": "2026-12-20T15:06:00.7410654Z",
+      "Foreign": false,
+      "EquityPeak": 0,
+      "MaximumDrawdown": 0,
+      "position_count": 0
+    },
+    "bridge_memory_bytes": [
+      151207936,
+      151199744,
+      151064576
+    ],
+    "available_ram_bytes": [
+      426217472,
+      486121472,
+      399548416
+    ],
+    "logical_cpus": 1,
+    "service_changes": false
+  },
+  "native_fixture": {
+    "run": 50641882159,
+    "commit": "fe627d8754c6ec0d756afb36a93bd47a6f2ec017",
+    "scope": "checkpoint zip compiled against existing SDK; simulated broker-mark callback, two chronological minutes; deposit interval simulated, not one-month historical replay. Direct -1 settlement probe separately executed in same primary scope. No broker access or order dispatch.",
+    "cases": [
+      {
+        "start": 0,
+        "before": {
+          "halted": false,
+          "ddFinite": true,
+          "dd": 0
+        },
+        "zeroObservation": {
+          "halted": true,
+          "ddFinite": false,
+          "dd": null
+        },
+        "afterDeposit": {
+          "seed": {
+            "halted": true,
+            "ddFinite": false,
+            "dd": null
+          },
+          "balance": 50,
+          "equity": 50,
+          "attemptsBeforeDeposit": 0
+        },
+        "attempts": 0,
+        "error": null,
+        "settlementError": "Exception:INVALID_SETTLED_BALANCE"
+      },
+      {
+        "start": 50,
+        "before": {
+          "halted": false,
+          "ddFinite": true,
+          "dd": 0
+        },
+        "zeroObservation": {
+          "halted": false,
+          "ddFinite": true,
+          "dd": 0
+        },
+        "afterDeposit": {
+          "seed": {
+            "halted": false,
+            "ddFinite": true,
+            "dd": 0
+          },
+          "balance": 100,
+          "equity": 100,
+          "attemptsBeforeDeposit": 0
+        },
+        "attempts": 0,
+        "error": null,
+        "settlementError": null
+      },
+      {
+        "start": 100,
+        "before": {
+          "halted": false,
+          "ddFinite": true,
+          "dd": 0
+        },
+        "zeroObservation": {
+          "halted": false,
+          "ddFinite": true,
+          "dd": 0
+        },
+        "afterDeposit": {
+          "seed": {
+            "halted": false,
+            "ddFinite": true,
+            "dd": 0
+          },
+          "balance": 100,
+          "equity": 100,
+          "attemptsBeforeDeposit": 0
+        },
+        "attempts": 0,
+        "error": null,
+        "settlementError": null
+      }
+    ]
+  },
+  "source_findings": [
+    {
+      "file": "RizanF3MediumRobot.cs",
+      "finding": "Initialize records broker balance even at zero; Restore rebuilds frozen initial balance from Header; Sync changes virtual adapter broker balance/equity/margin from observed account only."
+    },
+    {
+      "file": "native_replay/SeedController.cs",
+      "finding": "Observe divides by peak (zero); Manage sets absorbing halted at non-positive balance/equity; deposit does not clear it."
+    },
+    {
+      "file": "native_replay/ReplaySizing.cs",
+      "finding": "Settled ledger reset uses recorded initial cash; no explicit external contribution synchronization; negative first settlement with zero start throws."
+    },
+    {
+      "file": "EquityDrawdownTracker.cs",
+      "finding": "Raw observed equity high-water tracker; no cash-flow adjusted NAV."
+    },
+    {
+      "file": "native_replay/Replay.cs",
+      "finding": "Legacy hardcoded deposit loop is unreachable (nextDepositYear=2016, condition <=2015); no general monthly contribution."
+    },
+    {
+      "file": "native_replay/ReplayDiagnostics.cs",
+      "finding": "StopOutPolicyImplemented=false; minimum margin level observational only."
+    },
+    {
+      "file": "native_replay/F3mHistoricalWallets.cs",
+      "finding": "Historical Medium validation explicitly requires a separate $100 wallet per cost; $50 arm requires isolated experimental harness."
+    }
+  ],
+  "broker_contract_snapshot": {
+    "quote_observed_at": [
+      {
+        "symbol": "EURUSD",
+        "at": "2026-12-18T21:59:00.013Z"
+      },
+      {
+        "symbol": "XAUUSD",
+        "at": "2026-12-18T21:58:00.003Z"
+      },
+      {
+        "symbol": "BTCUSD",
+        "at": "2026-12-18T21:59:00.013Z"
+      }
+    ],
+    "minimum_margin_estimate_buy": [
+      {
+        "asset": "EURUSD",
+        "volume": 1000,
+        "bid": 1.06663,
+        "ask": 1.06669,
+        "margin_buy": 5.33,
+        "margin_sell": 5.33,
+        "spread_cost": 0.05999999999994898,
+        "ratio": 0.004996765695750406
+      },
+      {
+        "asset": "XAUUSD",
+        "volume": 1,
+        "bid": 3656.89,
+        "ask": 3657.11,
+        "margin_buy": 18.29,
+        "margin_sell": 18.28,
+        "spread_cost": 0.22000000000025466,
+        "ratio": 0.005001216807807257
+      },
+      {
+        "asset": "BTCUSD",
+        "volume": 0.01,
+        "bid": 45990.7,
+        "ask": 46010.5,
+        "margin_buy": 9.2,
+        "margin_sell": 9.2,
+        "spread_cost": 0.1980000000000291,
+        "ratio": 0.019995435824431376
+      }
+    ],
+    "cap_at_50": 25,
+    "cap_at_100": 50,
+    "all_three_minimum_margin_buy": 32.82,
+    "scope": "Calculated from journal recorded minimum units, ask and buy margin ratios; not a fresh broker estimate or order suitability; excludes fees and floating losses. StopOutLevel not recorded."
+  },
+  "historical_replay": {
+    "status": "NOT_RUN",
+    "reason": "Canonical private archives found in Library; not materialized in current workspace; no local .NET SDK; deposit scheduling and stop-out accounting not yet qualified. Prior frozen-policy reference must not be presented as v105 run.",
+    "archives": [
+      "RIZAN_REPLAY_SETTLEMENT_2016_2026_20261017.zip",
+      "RIZAN_BTC_RAW_20261113_PART_1.zip",
+      "RIZAN_BTC_RAW_20261113_PART_2.zip"
+    ],
+    "input_checksum_reference": "research/f3m_a4/A4_RECOVERY_AND_CONTROL_REPORT.json",
+    "frozen_parity_reference": "research/f3m_a7c/A8_NATIVE_2023_RECOVERY_FREEZE.json",
+    "matrix_plan": {
+      "starts": "2012..2026 on Jan 1 UTC",
+      "end": "min(start+5 years, verified input cutoff)",
+      "arms_per_start": 4,
+      "total_arms": 60,
+      "capital_schedules": [
+        {
+          "initial": 50,
+          "external_contribution": 50,
+          "one_calendar_month_after_start": true
+        },
+        {
+          "initial": 100,
+          "external_contribution": 0
+        }
+      ],
+      "cost_factors": [
+        1,
+        2
+      ],
+      "shadow_grid": "unchanged",
+      "metrics": [
+        "closed balance",
+        "ending equity",
+        "cash flows",
+        "cash adjusted NAV and raw simultaneous multi-asset floating DD",
+        "actual/model order rejection",
+        "margin max",
+        "minimum margin level",
+        "stop-out model with verified per-account threshold",
+        "baskets",
+        "orders",
+        "first funding",
+        "ledger conservation"
+      ],
+      "parity_control": "Separate original $100 frozen-contract parity from actual broker-contract research. Verify protected 2023/2024 and 2026 first; no strategy retuning."
+    }
+  },
+  "deployment": {
+    "broker_orders_sent": false,
+    "journal_modified": false,
+    "stopout_level_verified": false,
+    "live_execution_verified": false,
+    "authorization_changed": false,
+    "production_source_untouched": true,
+    "qualification": "Not financially ready. User controls parameter Order; recommend keep trading disabled until zero-start and cash-flow lifecycle is qualified."
+  }
+}
