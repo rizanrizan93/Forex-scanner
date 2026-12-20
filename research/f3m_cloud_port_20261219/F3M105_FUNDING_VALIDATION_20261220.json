@@ -292,5 +292,46 @@
     "authorization_changed": false,
     "production_source_untouched": true,
     "qualification": "Not financially ready. User controls parameter Order; recommend keep trading disabled until zero-start and cash-flow lifecycle is qualified."
+  },
+  "additional_native_fixture": {
+    "run": 50642346069,
+    "commit": "04d89bd31fd4aa91e4238870bfee51be449616b2",
+    "status": "completed_success_defect_reproduced",
+    "scope": "actual source synthetic no broker events; first deposit before initial tradable observation; funded account contribution one calendar month later with no intervening trading events; explicit negative settlement probe",
+    "cases": [
+      {
+        "firstFundingBeforeOpen": true,
+        "headerInitial": 0,
+        "pre": 0,
+        "synced": 50,
+        "internalCash": 0,
+        "seed": {
+          "halted": false,
+          "ddFinite": true,
+          "dd": 0
+        },
+        "settlementError": "Exception:INVALID_SETTLED_BALANCE",
+        "error": null
+      },
+      {
+        "firstFundingBeforeOpen": false,
+        "headerInitial": 50,
+        "pre": 50,
+        "synced": 100,
+        "internalCash": 50,
+        "seed": {
+          "halted": false,
+          "ddFinite": true,
+          "dd": 0
+        },
+        "settlementError": null,
+        "error": null
+      }
+    ],
+    "conclusions": [
+      "Funding before first Open avoids the observed zero-equity seed halt but does not synchronize ReplaySizing settled cash; first negative settlement throws.",
+      "Starting with 50 and adding 50 after one calendar month produces actual adapter broker balance 100, but ReplaySizing settled cash remains 50.",
+      "Do not claim current weekend instance already halted; its last observed record is Gap. Both first-funding timelines require accounting qualification."
+    ]
   }
 }
