@@ -1,0 +1,749 @@
+{
+  "classification": "POSTHOC_STATIC_VOLUME_SCREEN_NOT_LIVE_BROKER_PARITY",
+  "broker_contract_audit": 50653390768,
+  "contracts": {
+    "EURUSD": {
+      "minimum": 1000,
+      "maximum": 5000000,
+      "step": 1000
+    },
+    "XAUUSD": {
+      "minimum": 1,
+      "maximum": 2000,
+      "step": 1
+    },
+    "BTCUSD": {
+      "minimum": 0.01,
+      "maximum": 10,
+      "step": 0.01
+    }
+  },
+  "completed_arms": 24,
+  "arms_with_incompatible_orders": 0,
+  "rows": [
+    {
+      "year": 2012,
+      "initial": 100,
+      "cost": 1,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 682,
+          "min_volume": 1000,
+          "max_volume": 1900000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 531,
+          "min_volume": 1,
+          "max_volume": 1900,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2012,
+      "initial": 100,
+      "cost": 2,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 681,
+          "min_volume": 1000,
+          "max_volume": 1900000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 534,
+          "min_volume": 1,
+          "max_volume": 1900,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2012,
+      "initial": 50,
+      "cost": 1,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 680,
+          "min_volume": 1000,
+          "max_volume": 1900000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 533,
+          "min_volume": 1,
+          "max_volume": 1900,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2012,
+      "initial": 50,
+      "cost": 2,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 681,
+          "min_volume": 1000,
+          "max_volume": 1900000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 532,
+          "min_volume": 1,
+          "max_volume": 1900,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2013,
+      "initial": 100,
+      "cost": 1,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 681,
+          "min_volume": 1000,
+          "max_volume": 1900000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 483,
+          "min_volume": 1,
+          "max_volume": 1189,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2013,
+      "initial": 100,
+      "cost": 2,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 287,
+          "min_volume": 1000,
+          "max_volume": 16000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 139,
+          "min_volume": 1,
+          "max_volume": 6,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2013,
+      "initial": 50,
+      "cost": 1,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 672,
+          "min_volume": 1000,
+          "max_volume": 1900000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 476,
+          "min_volume": 1,
+          "max_volume": 1189,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2013,
+      "initial": 50,
+      "cost": 2,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 616,
+          "min_volume": 1000,
+          "max_volume": 82000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 397,
+          "min_volume": 1,
+          "max_volume": 58,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2014,
+      "initial": 100,
+      "cost": 1,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 777,
+          "min_volume": 1000,
+          "max_volume": 459000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 473,
+          "min_volume": 1,
+          "max_volume": 282,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2014,
+      "initial": 100,
+      "cost": 2,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 772,
+          "min_volume": 1000,
+          "max_volume": 132000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 466,
+          "min_volume": 1,
+          "max_volume": 94,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2014,
+      "initial": 50,
+      "cost": 1,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 772,
+          "min_volume": 1000,
+          "max_volume": 469000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 472,
+          "min_volume": 1,
+          "max_volume": 283,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2014,
+      "initial": 50,
+      "cost": 2,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 766,
+          "min_volume": 1000,
+          "max_volume": 166000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 467,
+          "min_volume": 1,
+          "max_volume": 118,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2015,
+      "initial": 100,
+      "cost": 1,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 857,
+          "min_volume": 1000,
+          "max_volume": 133000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 574,
+          "min_volume": 1,
+          "max_volume": 45,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 7,
+          "min_volume": 0.03,
+          "max_volume": 0.63,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2015,
+      "initial": 100,
+      "cost": 2,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 776,
+          "min_volume": 1000,
+          "max_volume": 35000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 346,
+          "min_volume": 1,
+          "max_volume": 16,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 11,
+          "min_volume": 0.02,
+          "max_volume": 0.24,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2015,
+      "initial": 50,
+      "cost": 1,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 857,
+          "min_volume": 1000,
+          "max_volume": 138000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 574,
+          "min_volume": 1,
+          "max_volume": 47,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 6,
+          "min_volume": 0.04,
+          "max_volume": 0.64,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2015,
+      "initial": 50,
+      "cost": 2,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 719,
+          "min_volume": 1000,
+          "max_volume": 29000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 293,
+          "min_volume": 1,
+          "max_volume": 13,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 11,
+          "min_volume": 0.02,
+          "max_volume": 0.18,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2025,
+      "initial": 100,
+      "cost": 1,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 67,
+          "min_volume": 1000,
+          "max_volume": 6000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 11,
+          "min_volume": 1,
+          "max_volume": 1,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 2,
+          "min_volume": 0.01,
+          "max_volume": 0.01,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2025,
+      "initial": 100,
+      "cost": 2,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 60,
+          "min_volume": 1000,
+          "max_volume": 5000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 15,
+          "min_volume": 1,
+          "max_volume": 1,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 2,
+          "min_volume": 0.01,
+          "max_volume": 0.01,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2025,
+      "initial": 50,
+      "cost": 1,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 61,
+          "min_volume": 1000,
+          "max_volume": 6000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 11,
+          "min_volume": 1,
+          "max_volume": 1,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 2,
+          "min_volume": 0.01,
+          "max_volume": 0.01,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2025,
+      "initial": 50,
+      "cost": 2,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 60,
+          "min_volume": 1000,
+          "max_volume": 5000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 16,
+          "min_volume": 1,
+          "max_volume": 1,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 2,
+          "min_volume": 0.01,
+          "max_volume": 0.01,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2026,
+      "initial": 100,
+      "cost": 1,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 84,
+          "min_volume": 1000,
+          "max_volume": 4000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 11,
+          "min_volume": 1,
+          "max_volume": 3,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2026,
+      "initial": 100,
+      "cost": 2,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 84,
+          "min_volume": 1000,
+          "max_volume": 3000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 11,
+          "min_volume": 1,
+          "max_volume": 3,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2026,
+      "initial": 50,
+      "cost": 1,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 83,
+          "min_volume": 1000,
+          "max_volume": 4000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 11,
+          "min_volume": 1,
+          "max_volume": 3,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    },
+    {
+      "year": 2026,
+      "initial": 50,
+      "cost": 2,
+      "runner_variant": "original_rolling",
+      "symbols": {
+        "EURUSD": {
+          "orders": 81,
+          "min_volume": 1000,
+          "max_volume": 3000,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "XAUUSD": {
+          "orders": 11,
+          "min_volume": 1,
+          "max_volume": 3,
+          "incompatible_orders": 0,
+          "examples": []
+        },
+        "BTCUSD": {
+          "orders": 0,
+          "min_volume": null,
+          "max_volume": null,
+          "incompatible_orders": 0,
+          "examples": []
+        }
+      },
+      "incompatible_orders": 0
+    }
+  ],
+  "limitations": [
+    "Current static min/max/step only. Does not re-execute with actual broker contracts or model dynamic margin tiers, commission, spread, protection or stop-out.",
+    "A compatible order ledger does not prove identical sizing with the current maximums or dynamic margin; static-contract replay still required where sensitivity matters."
+  ]
+}
