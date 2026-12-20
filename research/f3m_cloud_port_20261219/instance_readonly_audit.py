@@ -10,6 +10,18 @@ def command(*args):
     return result.stdout.strip()[:400] if result.returncode==0 else 'unavailable'
 def snapshot(root=ROOT):
     now=time.time();result={'utc':utc(now),'observer':'read_only_no_account_lease','service':command('systemctl','show','rizan-f3m-bridge.service','--property=ActiveState,SubState,MemoryCurrent','--no-pager')}
+    cache=root/'frozen-price-cache.sqlite3'
+    result['price_cache_installed']=cache.is_file()
+    if cache.is_file():
+        result['price_cache_bytes']=cache.stat().st_size
+        with sqlite3.connect(cache.as_uri()+'?mode=ro',uri=True,timeout=2) as data:
+            manifest=json.loads(data.execute("SELECT value FROM metadata WHERE name='manifest'").fetchone()[0])
+        result['price_cache_manifest']=manifest
+    incoming=[]
+    for folder in Path('/tmp').glob('f3m-preload.*/source/research/f3m_cloud_port_20261219/encrypted_price_cache'):
+        parts=list(folder.glob('part*.bin'))
+        incoming.append({'parts':len(parts),'bytes':sum(p.stat().st_size for p in parts)})
+    result['price_cache_incoming']=incoming
     p=root/'f3m-portfolios.sqlite3'
     if not p.is_file():result['db']='not_found';return result
     result['db_bytes']=p.stat().st_size;result['wal_bytes']=p.with_name(p.name+'-wal').stat().st_size if p.with_name(p.name+'-wal').exists() else 0
