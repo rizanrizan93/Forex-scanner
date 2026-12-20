@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/f3m-private-bridge-release.yml'
       - 'research/f3m_cloud_port_20261219/deploy_private_bridge.py'
+      - 'cbot_bridge/**'
+      - 'research/f3m_a9/portfolio_bridge/**'
+      - 'research/f3m_cloud_port_20261219/*admission*.json.gz'
   workflow_dispatch:
 permissions:
   contents: read

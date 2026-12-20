@@ -190,7 +190,12 @@ def snapshot(now: datetime | None = None) -> dict[str, object]:
             except Exception as fallback:
                 errors.append(f"{series}:{type(exc).__name__}/{type(fallback).__name__}")
     try:
-        events, start, end = ff_events(fetch(FF, now, timedelta(minutes=15)), now)
+        try:
+            events,start,end=ff_events(fetch(FF,now,timedelta(minutes=15)),now)
+            if start>now-timedelta(minutes=30) or end<now+timedelta(minutes=495):raise ValueError("FF_SNAPSHOT_WINDOW_CROSSES_WEEK")
+        except Exception:
+            events,start,end=ff_html_events(now)
+            result.setdefault("Sources",{})["ForexFactory"]="DATED_WEEK_CALENDAR"
         result.update(
             ForexFactoryOk=True,
             CoverageFromUtc=utc_text(start),
@@ -212,6 +217,38 @@ def snapshot(now: datetime | None = None) -> dict[str, object]:
     except Exception as exc:
         errors.append(f"BLS:{type(exc).__name__}")
     return result
+
+
+
+
+
+def ff_html_events(now):
+    """Dated FF weeks cover the whole frozen past/future news window."""
+    begin=(now-timedelta(minutes=30)).astimezone(ZoneInfo('America/New_York'))
+    day=(begin-timedelta(days=(begin.weekday()+1)%7)).date()
+    through=now+timedelta(minutes=495)
+    all_events=[];first=None;last=None
+    for _ in range(3):
+        url='https://www.forexfactory.com/calendar?week='+day.strftime('%b%d.%Y').lower()+'&perpage=1000'
+        text=fetch(url,now,timedelta(minutes=15)).decode()
+        match=re.search(r'window\.calendarComponentStates\[\d+\]\s*=\s*\{\s*days:\s*',text)
+        if not match:raise ValueError('FF_DATED_SCHEMA_INVALID')
+        rows,_=json.JSONDecoder().raw_decode(text[match.end():])
+        if not isinstance(rows,list) or len(rows)!=7:raise ValueError('FF_DATED_WEEK_INCOMPLETE')
+        starts=[datetime.fromtimestamp(int(v['dateline']),UTC) for v in rows]
+        if any(not timedelta(hours=23)<=b-a<=timedelta(hours=25) for a,b in zip(starts,starts[1:])):raise ValueError('FF_DATED_DAY_GAP')
+        if first is None:first=starts[0]
+        elif last!=starts[0]:raise ValueError('FF_DATED_WEEK_GAP')
+        last=starts[-1]+timedelta(days=1)
+        for row in rows:
+            for event in row.get('events',[]):
+                cat=category(event.get('name',''))
+                if str(event.get('currency','')).upper()!='USD' or cat is None:continue
+                if event.get('timeMasked') or not isinstance(event.get('dateline'),(int,float)):raise ValueError('FF_DATED_UNTIMED_EVENT')
+                all_events.append({'AtUtc':utc_text(datetime.fromtimestamp(event['dateline'],UTC)),'Category':cat})
+        if first<=now-timedelta(minutes=30) and last>=through:return all_events,first,last
+        day+=timedelta(days=7)
+    raise ValueError('FF_DATED_COVERAGE_INCOMPLETE')
 
 
 if __name__ == "__main__":
