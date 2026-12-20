@@ -213,6 +213,76 @@
       "all_summary_metrics_match": true
     },
     {
+      "year": 2015,
+      "cost": 1,
+      "reference_type": "earlier_native_policy_reference_only",
+      "metrics": [
+        "ending_balance",
+        "floating_dd_pct",
+        "max_margin_pct",
+        "baskets",
+        "switch_count"
+      ],
+      "reference": [
+        1626.1692316404988,
+        52.461627716733005,
+        41.27879936519843,
+        1292,
+        3
+      ],
+      "actual": [
+        1626.1692316404988,
+        52.461627716733005,
+        41.27879936519843,
+        1292,
+        3
+      ],
+      "metric_matches": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact_switch_trace": null,
+      "all_summary_metrics_match": true
+    },
+    {
+      "year": 2015,
+      "cost": 2,
+      "reference_type": "earlier_native_policy_reference_only",
+      "metrics": [
+        "ending_balance",
+        "floating_dd_pct",
+        "max_margin_pct",
+        "baskets",
+        "switch_count"
+      ],
+      "reference": [
+        492.7101287707568,
+        53.43019023150275,
+        40.19685791980205,
+        1100,
+        6
+      ],
+      "actual": [
+        492.62525068662694,
+        53.341774088356445,
+        40.20261949204767,
+        1100,
+        6
+      ],
+      "metric_matches": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "exact_switch_trace": null,
+      "all_summary_metrics_match": false
+    },
+    {
       "year": 2025,
       "cost": 1,
       "reference_type": "earlier_native_policy_reference_only",
