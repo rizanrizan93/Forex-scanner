@@ -78,7 +78,34 @@ def capacity_snapshot(root=ROOT):
             'disk_bytes':{'total':disk.total,'used':disk.used,'free':disk.free},
             'bridge_cgroup':limits}
 
+
+def trading_inventory():
+    """Only unit names, CPU/memory counters and process names; no command arguments."""
+    rows=[]
+    units=subprocess.run(['systemctl','list-units','--all','--type=service','--no-legend','--plain','--no-pager'],capture_output=True,text=True,timeout=8)
+    import re
+    for line in units.stdout.splitlines():
+        parts=line.split()
+        if not parts:continue
+        unit=parts[0]
+        if not re.search(r'rizan|forex|ctrader|cbot|spotware|trading|dukascopy|turso|streamlit|f3m',unit,re.I):continue
+        info=command('systemctl','show',unit,'--property=Id,ActiveState,SubState,UnitFileState,MainPID,MemoryCurrent,Requires,Wants,PartOf,TriggeredBy,Triggers','--no-pager')
+        rows.append(info)
+    procs=[]
+    from pathlib import Path
+    for folder in Path('/proc').iterdir():
+        if not folder.name.isdigit():continue
+        try:
+            comm=(folder/'comm').read_text().strip()
+            cg=(folder/'cgroup').read_text()
+            if re.search(r'rizan|forex|ctrader|cbot|spotware|trading|dukascopy|streamlit|dotnet',comm+' '+cg,re.I):
+                status=(folder/'status').read_text().splitlines()
+                rss=next((x for x in status if x.startswith('VmRSS:')),'')
+                procs.append({'pid':int(folder.name),'name':comm,'service':cg.strip().split('/')[-1],'rss':rss})
+        except (OSError,PermissionError):pass
+    return {'units':rows,'processes':procs}
+
 if __name__=='__main__':
     for index in range(3):
-        print('F3M_INSTANCE_OBSERVATION '+json.dumps(dict(snapshot(),capacity=capacity_snapshot()),separators=(',',':'),allow_nan=False),flush=True)
+        print('F3M_INSTANCE_OBSERVATION '+json.dumps(dict(snapshot(),capacity=capacity_snapshot(),trading_inventory=trading_inventory()),separators=(',',':'),allow_nan=False),flush=True)
         if index<2:time.sleep(20)
