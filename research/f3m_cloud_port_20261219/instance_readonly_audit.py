@@ -1,0 +1,51 @@
+"""Observe an existing F3M service/SQLite journal without acquiring a lease."""
+import gzip,json,sqlite3,subprocess,time
+from pathlib import Path
+from datetime import datetime,timezone
+ROOT=Path('/var/lib/rizan-f3m-bridge')
+
+def utc(t):return datetime.fromtimestamp(t,timezone.utc).isoformat()
+def command(*args):
+    result=subprocess.run(args,capture_output=True,text=True,timeout=8)
+    return result.stdout.strip()[:400] if result.returncode==0 else 'unavailable'
+def snapshot(root=ROOT):
+    now=time.time();result={'utc':utc(now),'observer':'read_only_no_account_lease','service':command('systemctl','show','rizan-f3m-bridge.service','--property=ActiveState,SubState,MemoryCurrent','--no-pager')}
+    p=root/'f3m-portfolios.sqlite3'
+    if not p.is_file():result['db']='not_found';return result
+    result['db_bytes']=p.stat().st_size;result['wal_bytes']=p.with_name(p.name+'-wal').stat().st_size if p.with_name(p.name+'-wal').exists() else 0
+    with sqlite3.connect(p.as_uri()+'?mode=ro',uri=True,timeout=2) as db:
+        db.execute('PRAGMA query_only=ON')
+        result['leases']=[{'account_suffix':k.split(':')[1][-4:],'active_by_ttl':expire>now,'last_touch_age_seconds':round(now-touched,1),'expires_in_seconds':round(expire-now,1)} for k,expire,touched in db.execute('SELECT key,expires_at,touched_at FROM bridge_leases WHERE key LIKE ? LIMIT 12',('F3M:%:PORTFOLIO',))]
+        production=[]
+        for key,stream,head,count in db.execute("SELECT key,stream,MAX(sequence),COUNT(*) FROM f3m_replay_journal WHERE stream GLOB '*_V4' GROUP BY key,stream LIMIT 12"):
+            addr=(key,stream)
+            latest=db.execute('SELECT sequence,payload FROM f3m_replay_journal WHERE key=? AND stream=? ORDER BY sequence DESC LIMIT 1',addr).fetchone()
+            kinds=dict(db.execute("SELECT json_extract(payload,'$.Kind'),COUNT(*) FROM f3m_replay_journal WHERE key=? AND stream=? GROUP BY 1",addr))
+            row={'account_suffix':key.split(':')[1][-4:],'stream':stream,'head':head,'records':count,'kinds':kinds,'latest_kind':json.loads(latest[1]).get('Kind')}
+            header=db.execute("SELECT payload FROM f3m_replay_journal WHERE key=? AND stream=? AND json_extract(payload,'$.Kind')='Header' ORDER BY sequence DESC LIMIT 1",addr).fetchone()
+            if header:
+                h=json.loads(header[0])['Data'];row['header']={k:h.get(k) for k in ['Version','Order','Symbols','Birth','WarmStart','Build']}
+            row['bootstrap_rows']=[{'symbol_index':sid,'rows':total} for sid,total in db.execute("SELECT json_extract(payload,'$.Data.Symbol'),SUM(json_extract(payload,'$.Data.Count')) FROM f3m_replay_journal WHERE key=? AND stream=? AND json_extract(payload,'$.Kind')='Bootstrap' GROUP BY 1",addr)]
+            ready=db.execute("SELECT payload FROM f3m_replay_journal WHERE key=? AND stream=? AND json_extract(payload,'$.Kind')='Ready' ORDER BY sequence DESC LIMIT 1",addr).fetchone()
+            row['bootstrap_ready_recorded']=bool(ready)
+            if ready:row['bootstrap_certified']=json.loads(ready[0])['Data'].get('Certified')
+            event=db.execute("SELECT payload FROM f3m_replay_journal WHERE key=? AND stream=? AND json_extract(payload,'$.Kind')='Event' ORDER BY sequence DESC LIMIT 1",addr).fetchone()
+            if event:
+                e=json.loads(event[0])['Data'];row['latest_event']={k:e.get(k) for k in ['Kind','Minute','Observed']}
+            opened=db.execute("SELECT payload FROM f3m_replay_journal WHERE key=? AND stream=? AND json_extract(payload,'$.Kind')='Event' AND json_extract(payload,'$.Data.Kind')='Open' ORDER BY sequence DESC LIMIT 1",addr).fetchone()
+            if opened:
+                e=json.loads(opened[0])['Data'];frame=e.get('Frame') or {};m=e.get('Snapshot') or {}
+                row['latest_open']={'minute':e.get('Minute'),'assets_present':[k for k in ['Eur','Xau','Btc'] if frame.get(k) is not None],'macro_snapshot_present':bool(m),'macro_produced':m.get('ProducedUtc'),'FF':m.get('ForexFactoryOk'),'BLS':m.get('BlsOk')}
+            row['broker_claims_recorded']=kinds.get('Claim',0);row['broker_results_recorded']=kinds.get('Result',0)
+            production.append(row)
+        result['production_journals']=production
+    tail=root/'f3m-admission-tail.json.gz'
+    if tail.exists():
+        t=json.loads(gzip.decompress(tail.read_bytes()));head=t['through']*60
+        result['historical_metadata']={'certified_through_utc':utc(head),'age_seconds':round(now-head,1),'append_only_tail':True}
+    return result
+
+if __name__=='__main__':
+    for index in range(3):
+        print('F3M_INSTANCE_OBSERVATION '+json.dumps(snapshot(),separators=(',',':'),allow_nan=False),flush=True)
+        if index<2:time.sleep(20)
