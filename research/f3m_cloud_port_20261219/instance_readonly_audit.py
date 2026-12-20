@@ -184,7 +184,42 @@ def f3m106_recent_event_timing(root=ROOT):
             out.append({'sequence':seq,'kind':e.get('Kind'),'minute':e.get('Minute'),'observed':e.get('Observed'),'symbol':e.get('Symbol'),'state_observed':b.get('Observed')})
         return out[::-1]
 
+
+def f3m107_funding_receipt_audit(root=ROOT):
+    """Read broker cash flow receipts and recovery progression; no identifiers or mutations."""
+    p=root/'f3m-portfolios.sqlite3'
+    if not p.is_file():return {}
+    with sqlite3.connect(p.as_uri()+'?mode=ro',uri=True,timeout=3) as db:
+        db.execute('PRAGMA query_only=ON')
+        stream='F3M106_Yes_V4'
+        header=db.execute("SELECT key,payload FROM f3m_replay_journal WHERE stream=? AND json_extract(payload,'$.Kind')='Header' ORDER BY sequence DESC LIMIT 1",(stream,)).fetchone()
+        if not header:return {}
+        key,raw=header;h=json.loads(raw)['Data'];baseline=h.get('Funding') or {}
+        seen={};first_positive=None;event_counts={}
+        for seq,raw in db.execute("SELECT sequence,payload FROM f3m_replay_journal WHERE key=? AND stream=? AND sequence>2666 AND json_extract(payload,'$.Kind') IN ('Event','Result') ORDER BY sequence",(key,stream)):
+            d=json.loads(raw)['Data'];kind=d.get('Kind','Result');event_counts[kind]=event_counts.get(kind,0)+1
+            b=d.get('State') or {};balance=b.get('Balance')
+            if balance is not None and balance>0 and first_positive is None:
+                first_positive={'sequence':seq,'balance':balance,'equity':b.get('Equity'),'observed':b.get('Observed')}
+            for f in b.get('CashFlows') or []:
+                if 'Id' in f and f['Id'] not in seen:
+                    seen[f['Id']]={'sequence':seq,'amount':f.get('Amount'),'observed':f.get('At'),'balance_after':f.get('BalanceAfter'),'equity_after':f.get('EquityAfter')}
+        return {'baseline_balance':baseline.get('Balance'),'baseline_equity':baseline.get('Equity'),'head_at_startup_replacement':2666,'event_counts_after_head':event_counts,'first_positive_observation':first_positive,'distinct_external_cash_flow_receipts':list(seen.values()),'net_external_amount_after_head':sum(f['amount'] for f in seen.values() if isinstance(f['amount'],(float,int)))}
+
+def legacy_and_data_service_inventory():
+    """Inventory installed old units, only unit metadata and safe role classification."""
+    import re
+    units=subprocess.run(['systemctl','list-unit-files','--type=service,timer','--no-legend','--no-pager'],capture_output=True,text=True,timeout=10)
+    found=[]
+    for line in units.stdout.splitlines():
+        fields=line.split()
+        if not fields or not re.search(r'rizan|forex|ctrader|cbot|spotware|dukascopy|bridge|bootstrap125|f3m',fields[0],re.I):continue
+        unit=fields[0]
+        info=command('systemctl','show',unit,'--property=Id,ActiveState,SubState,UnitFileState,MainPID,MemoryCurrent,Description,TriggeredBy,Triggers','--no-pager')
+        found.append(info)
+    return found
+
 if __name__=='__main__':
-    for index in range(3):
-        print('F3M_INSTANCE_OBSERVATION '+json.dumps(dict(snapshot(),capacity=capacity_snapshot(),trading_inventory=trading_inventory(),f3m105_financial_readiness=f3m105_financial_readiness(),f3m106_financial_readiness=f3m106_financial_readiness(),bridge_fault_summary=bridge_fault_summary(),f3m106_recent_event_timing=f3m106_recent_event_timing()),separators=(',',':'),allow_nan=False),flush=True)
-        if index<2:time.sleep(20)
+    for index in range(2):
+        print('F3M_INSTANCE_OBSERVATION '+json.dumps(dict(snapshot(),capacity=capacity_snapshot(),trading_inventory=trading_inventory(),f3m105_financial_readiness=f3m105_financial_readiness(),f3m106_financial_readiness=f3m106_financial_readiness(),bridge_fault_summary=bridge_fault_summary(),f3m106_recent_event_timing=f3m106_recent_event_timing(),f3m107_funding_receipt_audit=f3m107_funding_receipt_audit(),legacy_and_data_service_inventory=legacy_and_data_service_inventory()),separators=(',',':'),allow_nan=False),flush=True)
+        if index<1:time.sleep(15)
