@@ -1,0 +1,271 @@
+diff -ruN f3m106/RizanF3Medium/FundingPilotMetrics.cs replay-research/contract-source/RizanF3Medium/FundingPilotMetrics.cs
+--- a/RizanF3Medium/FundingPilotMetrics.cs	1970-01-01 07:00:00.000000000 +0700
++++ b/RizanF3Medium/FundingPilotMetrics.cs	2026-12-21 00:00:47.251483562 +0700
+@@ -0,0 +1,22 @@
++using Rizan.Portfolio;
++sealed partial class Simulation
++{
++ internal DateTime? PilotDepositAt;
++ internal bool PilotDepositDone;
++ internal double PilotMinimumMarginLevel=double.PositiveInfinity;
++ internal void PilotApplyDeposit(DateTime requested){
++    if(PilotDepositDone||PilotDepositAt is not DateTime due||requested<due)throw new InvalidOperationException("PILOT_DEPOSIT_ORDER");
++    host.Mark();double before=host.Account.Equity;if(before<=0)throw new Exception("PILOT_NONPOSITIVE_NAV");
++    double nav=before/units;navPeak=Math.Max(navPeak,nav);navDD=Math.Max(navDD,(navPeak-nav)/navPeak);
++    peak=Math.Max(peak,before);dd=Math.Max(dd,(peak-before)/peak);
++    units+=50/nav;host.Account.Balance+=50;host.Mark();
++    ReplaySizing.ExternalContribution(50);PilotDepositDone=true;peak=Math.Max(peak,host.Account.Equity);
++    cashFlows.Add(new(_clock>requested?_clock:requested,50,host.Account.Balance,before,host.Account.Equity,nav));
++ }
++ internal object PilotMetrics()=>new{
++    DepositBooked=PilotDepositDone, MinimumMarginLevelPct=double.IsFinite(PilotMinimumMarginLevel)?(double?)PilotMinimumMarginLevel:null,
++    RejectedRequests=host.PilotRejected, Requests=host.Requests, Balance=host.Account.Balance,
++    Equity=host.Account.Equity,Positions=host.Positions.Count, MarkedEquityDdPct=dd*100,NavDdPct=navDD*100,
++    CashFlows=cashFlows, MaxObservedMarginPct=maxMargin, MinEquity=minimumEquity, DrawdownSampling="native historical quote marks"
++ };
++}
+diff -ruN f3m106/RizanF3Medium/NativeRecoveryBootstrap.cs replay-research/contract-source/RizanF3Medium/NativeRecoveryBootstrap.cs
+--- a/RizanF3Medium/NativeRecoveryBootstrap.cs	2026-12-20 19:30:36.000000000 +0700
++++ b/RizanF3Medium/NativeRecoveryBootstrap.cs	2026-12-21 00:00:47.277940156 +0700
+@@ -8,6 +8,7 @@
+         NativeArmContext Scope,Simulation Wallet);
+     internal F3mWalletEvidence Evidence {get;}
+     internal F3mDailyFeed Daily=>daily.Feed;
++    internal F3mHistoricalDailyInput PilotDaily=>daily;
+     internal RecoveryCohortPlan.Address[] Plan {get;}
+     internal readonly List<Recovered> Older=new();
+     private readonly F3mHistoricalDailyInput daily;
+@@ -23,7 +24,7 @@
+         IReadOnlyList<SeedPoint> seeds,string? xauPath,DailyGateBootstrap? dailyBootstrap=null,bool includePrimary=false,DateTime? certifiedHistory=null)
+     {
+         this.primary=primary;
+-        var historyStart=new[]{xau.Rows[0].At,eur.Rows[0].At,btc.Rows[0].At}.Max().Date;
++        var historyStart=new[]{xau.Rows[0].At.Date,eur.Rows[0].At.Date,new DateTime(2012,1,1,0,0,0,DateTimeKind.Utc)}.Max(); // history begins with FX/metals; BTC may be absent
+         if((certifiedHistory??new[]{xau.Rows[^1].At,eur.Rows[^1].At,btc.Rows[^1].At}.Min().AddMinutes(1))<primary)
+             throw new InvalidDataException("BOOTSTRAP_HISTORY_ENDS_BEFORE_PRIMARY_BIRTH");
+         Plan=RecoveryCohortPlan.Build(primary,historyStart,cutoff);
+@@ -32,7 +33,7 @@
+         var indicators=BtcResearchFilter.Prepare(btc);
+         try
+         {
+-            foreach(var address in Plan.Where(a=>a.Role=="older"||includePrimary&&a.Role=="primary"))
++            foreach(var address in Plan.Where(a=>a.Role=="older"||includePrimary))
+             {
+                 var settings=Settings(address);
+                 var scope=new NativeArmContext($"recovery-{address.Birth.Ticks}-{address.Mode}-{address.Capital}-{address.Cost}",settings);
+@@ -62,7 +63,7 @@
+         ["RESEARCH_SHADOW_ROUTER"]="1",["RESEARCH_ENTRY_MARGIN"]="0.40",
+         ["RESEARCH_NATIVE_BEAR"]="off",["CP220F4_REFERENCE_ONLY"]="1",
+         ["CP220F4_SHADOW_CAPITAL"]=a.Capital.ToString(System.Globalization.CultureInfo.InvariantCulture),
+-        ["RESEARCH_COST"]=a.Cost.ToString(System.Globalization.CultureInfo.InvariantCulture),
++        ["PILOT_FP_STATIC_CONTRACTS"]="1",["RESEARCH_BTC_LEVERAGE"]="50",["RESEARCH_COST"]=a.Cost.ToString(System.Globalization.CultureInfo.InvariantCulture),
+         ["RESEARCH_F3M_CAAE_XAU"]=a.Mode=="I"?"shared-bootstrap":null,
+         ["F3M_NATIVE_WALLET_BIRTH"]=a.Birth.ToString("O",System.Globalization.CultureInfo.InvariantCulture)
+     };
+diff -ruN f3m106/RizanF3Medium/PilotBrokerContracts.cs replay-research/contract-source/RizanF3Medium/PilotBrokerContracts.cs
+--- a/RizanF3Medium/PilotBrokerContracts.cs	1970-01-01 07:00:00.000000000 +0700
++++ b/RizanF3Medium/PilotBrokerContracts.cs	2026-12-21 00:00:47.282365762 +0700
+@@ -0,0 +1,20 @@
++using Rizan.Portfolio;
++using Rizan.Virtual.API;
++// Offline research only: broker contract snapshot from read-only audit on Dec 20.
++// Does not claim historical dynamic leverage, commissions, sessions or tick parity.
++internal static class PilotBrokerContracts
++{
++ internal static void Apply(Host host)
++ {
++  if(NativeArmContext.GetSetting("PILOT_FP_STATIC_CONTRACTS")!="1")return;
++  void Set(string name,double pip,double tick,double minimum,double maximum,double step,double lr,double sr)
++  {
++   var s=host.Symbols.GetSymbol(name);s.BrokerPipSize=pip;s.BrokerPipValue=pip;s.BrokerTickSize=tick;
++   s.BrokerMinimum=minimum;s.BrokerMaximum=maximum;s.BrokerStep=step;
++   s.BrokerMargin=(side,v)=>v*s.Ask*(side==TradeType.Buy?lr:sr);
++  }
++  Set("EURUSD",.0001,.00001,1000,5000000,1000,.004996765695750406,.004996765695750406);
++  Set("XAUUSD",.01,.01,1,2000,1,.005001216807807257,.004998482408240387);
++  Set("BTCUSD",1,.01,.01,10,.01,.019995435824431376,.019995435824431376);
++ }
++}
+diff -ruN f3m106/RizanF3Medium/native_replay/ApiStubs.cs replay-research/contract-source/RizanF3Medium/native_replay/ApiStubs.cs
+--- a/RizanF3Medium/native_replay/ApiStubs.cs	2026-12-20 19:30:36.000000000 +0700
++++ b/RizanF3Medium/native_replay/ApiStubs.cs	2026-12-21 00:00:47.251154166 +0700
+@@ -28,13 +28,14 @@
+  public Action? BrokerMark;
+  public Func<TradeType,string,double,string,double,double,string,TradeResult>? BrokerOpen;
+  public Func<Position,double,double,TradeResult>? BrokerModify;
+- public Func<Position,TradeResult>? BrokerClose;public Action<DateTime,string>? OnFillEvidence;public int Requests,Closes;public bool Reject,FailProtection,FailClose;public double ExtraSlip=.05,ExtraFee;public double FeeFactor=1;public double ReturnVolumeFactor=1;public double LastVolume;
++ public Func<Position,TradeResult>? BrokerClose;public Action<DateTime,string>? OnFillEvidence;public int Requests,Closes,PilotRejected;public bool PilotCap;public bool Reject,FailProtection,FailClose;public double ExtraSlip=.05,ExtraFee;public double FeeFactor=1;public double ReturnVolumeFactor=1;public double LastVolume;
+  protected virtual void OnException(Exception exception){}protected virtual void OnStart(){}protected virtual void OnTick(){}protected virtual void OnTimer(){}protected virtual void OnStop(){}public void Stop(){}public void Print(string s,params object[] o){}public void BeginInvokeOnMainThread(Action a)=>a();
+ 
+  protected TradeResult ExecuteMarketOrder(TradeType side,string symbol,double volume,string label,double sl,double tp,string comment){
+   Requests++;if(BrokerOpen!=null)return BrokerOpen(side,symbol,volume,label,sl,tp,comment);BeforeMarketFill?.Invoke();LastVolume=volume;var sym=Symbols.GetSymbol(symbol);double slip=(symbol=="BTCUSD"?sym.Bid*.0001:symbol=="XAUUSD"?.05:.00001)*FeeFactor,feeUnit=(symbol=="BTCUSD"?((side==TradeType.Buy?sym.Ask:sym.Bid)+ (side==TradeType.Buy?1:-1)*slip)*.0005:symbol=="XAUUSD"?.03:.00003)*FeeFactor;
+-  if(Reject)return new(){IsSuccessful=false};double quote=side==TradeType.Buy?sym.Ask:sym.Bid;int sign=side==TradeType.Buy?1:-1;double entry=quote+sign*slip;double actualVolume=volume*ReturnVolumeFactor;
+-  if(sym.GetEstimatedMargin(side,volume)+actualVolume*feeUnit>Account.FreeMargin)return new(){IsSuccessful=false,Error="BROKER_MARGIN"};
++  if(Reject){PilotRejected++;return new(){IsSuccessful=false};}double quote=side==TradeType.Buy?sym.Ask:sym.Bid;int sign=side==TradeType.Buy?1:-1;double entry=quote+sign*slip;double actualVolume=volume*ReturnVolumeFactor;
++  if(PilotCap && (!double.IsFinite(volume)||volume<sym.VolumeInUnitsMin||volume>sym.VolumeInUnitsMax||Math.Abs(sym.NormalizeVolumeInUnits(volume,RoundingMode.Down)-volume)>sym.VolumeInUnitsStep*1e-6||sl<=0||tp<=0||Account.Equity<=0||Account.Margin+sym.GetEstimatedMargin(side,volume)>Account.Equity*.5)){PilotRejected++;return new(){IsSuccessful=false,Error="PILOT_CAP_OR_VOLUME"};}
++  if(sym.GetEstimatedMargin(side,volume)+actualVolume*feeUnit>Account.FreeMargin){PilotRejected++;return new(){IsSuccessful=false,Error="BROKER_MARGIN"};}
+   var pos=new Position{EntryTime=Server.TimeInUtc,Id=Requests,SymbolName=symbol,Label=label,VolumeInUnits=actualVolume,TradeType=side,EntryPrice=entry,StopLoss=entry-sign*sl*sym.PipSize,TakeProfit=entry+sign*tp*sym.PipSize,Comment=comment,Commissions=-actualVolume*feeUnit};
+   Positions.Add(pos);Account.Balance-=actualVolume*feeUnit;Mark();OnFillEvidence?.Invoke(pos.EntryTime,"entry");return new(){Position=pos};
+  }
+diff -ruN f3m106/RizanF3Medium/native_replay/Replay.cs replay-research/contract-source/RizanF3Medium/native_replay/Replay.cs
+--- a/RizanF3Medium/native_replay/Replay.cs	2026-12-20 19:30:36.000000000 +0700
++++ b/RizanF3Medium/native_replay/Replay.cs	2026-12-21 00:00:47.277805893 +0700
+@@ -90,8 +90,9 @@
+   growthSelector=medium??new Cp220GrowthSelector();
+   walletEvidence=evidence;
+   if(evidence!=null)host.OnFillEvidence=(at,kind)=>evidence(at,kind,0);
+-  bd=b;bt=tb;cfg=c;xd=x;ed=e;xt=tx;et=te;host.Account.Balance=host.Account.Equity=Cp220ShadowCapital.Initial;host.EnableBtc=c.Btc;host.Symbols.GetSymbol("BTCUSD").Leverage=double.Parse(global::NativeArmContext.GetSetting("RESEARCH_BTC_LEVERAGE")??"200",CultureInfo.InvariantCulture);host.Symbols.GetSymbol("BTCUSD").MarketHours.Calendar=BrokerCalendar.Open;host.EnableXau=c.Xau;host.EnableEur=c.Eur;host.EnableTrading=true;host.ExpectedAccount=host.Account.Number.ToString();host.BridgeUrl="wss://example.invalid:25345";host.BridgeToken="synthetic-only";host.PortfolioRiskPercent=c.Risk;host.FeeFactor=c.Cost;host.Account.PreciseLeverage=c.Leverage;host.Symbols.GetSymbol("XAUUSD").Leverage=c.Leverage;host.Symbols.GetSymbol("EURUSD").Leverage=c.Leverage;host.BeforeMarketFill=WaitForBroker;host.CreateEngines();host.Btc?.ReplayStart();if(c.Eur)legs.Add(new(host.Eur!,false,host));if(c.Xau)legs.Add(new(host.Xau!,true,host));seed=new(host,c.Cost,h=>{ReplaySizing.Settle(h.NetProfit);RecordV5(new(h.EntryTime,h.ClosingTime,h.SymbolName,h.NetProfit,host.Account.Balance,1,0,1,"SEED"));},generatedSeeds,sharedDaily,brokerDaily);addon=new(host,c.Cost,h=>{ReplaySizing.Settle(h.NetProfit);RecordV5(new(h.EntryTime,h.ClosingTime,h.SymbolName,h.NetProfit,host.Account.Balance,1,0,1,"ADDON"));});}
++  bd=b;bt=tb;cfg=c;xd=x;ed=e;xt=tx;et=te;host.Account.Balance=host.Account.Equity=Cp220ShadowCapital.Initial;host.EnableBtc=c.Btc;host.Symbols.GetSymbol("BTCUSD").Leverage=double.Parse(global::NativeArmContext.GetSetting("RESEARCH_BTC_LEVERAGE")??"200",CultureInfo.InvariantCulture);host.Symbols.GetSymbol("BTCUSD").MarketHours.Calendar=BrokerCalendar.Open;host.EnableXau=c.Xau;host.EnableEur=c.Eur;host.EnableTrading=true;host.ExpectedAccount=host.Account.Number.ToString();host.BridgeUrl="wss://example.invalid:25345";host.BridgeToken="synthetic-only";host.PortfolioRiskPercent=c.Risk;host.FeeFactor=c.Cost;host.Account.PreciseLeverage=c.Leverage;host.Symbols.GetSymbol("XAUUSD").Leverage=c.Leverage;host.Symbols.GetSymbol("EURUSD").Leverage=c.Leverage;host.BeforeMarketFill=WaitForBroker;PilotBrokerContracts.Apply(host);host.CreateEngines();host.Btc?.ReplayStart();if(c.Eur)legs.Add(new(host.Eur!,false,host));if(c.Xau)legs.Add(new(host.Xau!,true,host));seed=new(host,c.Cost,h=>{ReplaySizing.Settle(h.NetProfit);RecordV5(new(h.EntryTime,h.ClosingTime,h.SymbolName,h.NetProfit,host.Account.Balance,1,0,1,"SEED"));},generatedSeeds,sharedDaily,brokerDaily);addon=new(host,c.Cost,h=>{ReplaySizing.Settle(h.NetProfit);RecordV5(new(h.EntryTime,h.ClosingTime,h.SymbolName,h.NetProfit,host.Account.Balance,1,0,1,"ADDON"));});}
+  void ApplyFlows(DateTime at){
++  if(PilotDepositAt is DateTime depositAt && !PilotDepositDone && at>=depositAt)PilotApplyDeposit(at);
+   if(at.Year>lastYear){Console.Error.WriteLine("REPLAY_PROGRESS "+cfg.Name+" "+at.Year);for(int y=lastYear;y<at.Year;y++)yearBalances[y]=host.Account.Balance;lastYear=at.Year;}
+   while(nextDepositYear<=2015&&new DateTime(nextDepositYear,1,1,0,0,0,DateTimeKind.Utc)<=at){
+    host.Mark();double before=host.Account.Equity;if(before<=0)throw new Exception("NONPOSITIVE_NAV_AT_DEPOSIT");
+@@ -100,7 +101,9 @@
+   }
+  }
+  readonly ReplayDiagnostics diagnostics=new();
+- void Observe(){host.Mark();Cp220Execution.Observe(host);AdaptiveGrowthBrain.Observe(host.Server.TimeInUtc,host.Account.Equity,seed.GrowthEnabled);host.ResearchObserveAdmission(seed.GrowthEnabled);diagnostics.Observe(host.Server.TimeInUtc,host.Account.Balance,host.Account.Equity,host.Account.Margin,host.Positions);if(host.Account.Balance>=EarlyPolicy.Threshold&&host.Account.Equity>=EarlyPolicy.Threshold)earlyGraduated=true;if(first1000==null&&host.Account.Balance>=1000&&host.Account.Equity>=1000)first1000=host.Server.TimeInUtc;seed.Observe();if(seed.GrowthEnabled)addon.Observe();if(host.Account.Balance!=lastCash){cashEvents.Add(new{At=host.Server.TimeInUtc,Balance=host.Account.Balance});
++ void Observe(){host.Mark();
++  if(host.PilotCap && host.Account.Margin>0){double level=100*host.Account.Equity/host.Account.Margin;PilotMinimumMarginLevel=Math.Min(PilotMinimumMarginLevel,level);}
++  Cp220Execution.Observe(host);AdaptiveGrowthBrain.Observe(host.Server.TimeInUtc,host.Account.Equity,seed.GrowthEnabled);host.ResearchObserveAdmission(seed.GrowthEnabled);diagnostics.Observe(host.Server.TimeInUtc,host.Account.Balance,host.Account.Equity,host.Account.Margin,host.Positions);if(host.Account.Balance>=EarlyPolicy.Threshold&&host.Account.Equity>=EarlyPolicy.Threshold)earlyGraduated=true;if(first1000==null&&host.Account.Balance>=1000&&host.Account.Equity>=1000)first1000=host.Server.TimeInUtc;seed.Observe();if(seed.GrowthEnabled)addon.Observe();if(host.Account.Balance!=lastCash){cashEvents.Add(new{At=host.Server.TimeInUtc,Balance=host.Account.Balance});
+  walletEvidence?.Invoke(host.Server.TimeInUtc,"cash",host.Account.Balance);lastCash=host.Account.Balance;}closedPeak=Math.Max(closedPeak,host.Account.Balance);closedDd=Math.Max(closedDd,(closedPeak-host.Account.Balance)/closedPeak);double nav=host.Account.Equity/units;navPeak=Math.Max(navPeak,nav);navDD=Math.Max(navDD,(navPeak-nav)/navPeak);int ny=host.Server.TimeInUtc.Year;var nr=yearNavRisk.GetValueOrDefault(ny,(Peak:nav,DD:0d));nr.Peak=Math.Max(nr.Peak,nav);nr.DD=Math.Max(nr.DD,(nr.Peak-nav)/nr.Peak);yearNavRisk[ny]=nr;minimumEquity=Math.Min(minimumEquity,host.Account.Equity);int year=host.Server.TimeInUtc.Year;var yr=yearRisk.GetValueOrDefault(year,(Peak:host.Account.Equity,DD:0d));yr.Peak=Math.Max(yr.Peak,host.Account.Equity);yr.DD=Math.Max(yr.DD,yr.Peak>0?(yr.Peak-host.Account.Equity)/yr.Peak:0);yearRisk[year]=yr;peak=Math.Max(peak,host.Account.Equity);dd=Math.Max(dd,(peak-host.Account.Equity)/peak);if(host.Account.Equity>0){maxMargin=Math.Max(maxMargin,100*host.Account.Margin/host.Account.Equity);maxRisk=Math.Max(maxRisk,100*host.OpenRisk()/Math.Min(host.Account.Balance,host.Account.Equity));}}
+  readonly Dictionary<long,List<HistoricalTrade>> btcGroups=new();readonly HashSet<long> btcRecorded=new();readonly List<long> pendingBtcGroups=new();
+  void RecordBtc(){
+diff -ruN f3m106/port-tests/FundingPilot.cs replay-research/contract-source/port-tests/FundingPilot.cs
+--- a/port-tests/FundingPilot.cs	1970-01-01 07:00:00.000000000 +0700
++++ b/port-tests/FundingPilot.cs	2026-12-21 00:00:47.252330778 +0700
+@@ -0,0 +1,122 @@
++using System.Globalization;
++using System.Text.Json;
++using System.Diagnostics;
++using Rizan.Portfolio;
++internal static class FundingPilot
++{
++ record Arm(NativeArmContext Scope,Simulation Wallet,F3mHistoricalMarketFeed Feed,string Id,bool Main);
++ static DateTime Day(string s)=>DateTime.Parse(s,CultureInfo.InvariantCulture,DateTimeStyles.AssumeUniversal|DateTimeStyles.AdjustToUniversal);
++ static readonly JsonSerializerOptions Json=new(){WriteIndented=true};
++ static PackedRows Load(string p,string symbol,DateTime from,DateTime until)
++ {
++    List<Row> rows=new();
++    foreach(var line in File.ReadLines(p).Skip(1)){
++       var span=line.AsSpan();int i=span.IndexOf(',');var at=DateTime.Parse(span[..i],CultureInfo.InvariantCulture,DateTimeStyles.AssumeUniversal|DateTimeStyles.AdjustToUniversal);
++       if(at<from)continue;if(at>=until)break;var t=line.Split(',');
++       double D(int j)=>double.Parse(t[j],CultureInfo.InvariantCulture);
++       bool x=symbol=="XAUUSD"; rows.Add(new(at,D(1),D(2),D(3),D(4),x?D(5):symbol=="EURUSD"?.00001:0,x?int.Parse(t[6]):0,x&&t[7]=="1",x&&t[8]=="1"));
++    }
++    Console.WriteLine(rows.Count>0?$"INPUT {symbol} {rows.Count} {rows[0].At:o} {rows[^1].At:o}":$"INPUT {symbol} NO_DATA_IN_WINDOW");return (PackedRows)rows.ToArray();
++ }
++ internal static void Run(string[] args)
++ {
++   var clock=Stopwatch.StartNew();var birth=Day(args[4]);var until=Day(args[5]);var outdir=args[6];Directory.CreateDirectory(outdir);
++   bool checkpoint=birth.Year>=2022;
++   using var source=checkpoint?new NativeBootstrapFactory(birth):null;
++   var from=source?.FeatureStart??new DateTime(2011,11,1,0,0,0,DateTimeKind.Utc);
++   var ed=new Data();var xd=new Data();var bd=new Data();
++   var eur=Load(args[1],"EURUSD",from,until);var xau=Load(args[2],"XAUUSD",from,until);var btc=Load(args[3],"BTCUSD",from,until);
++   (Tape XPrimary,Tape XExtra,Tape Eur,Dictionary<DateTime,BtcSignal> Btc,IReadOnlyList<SeedPoint> Seeds) tapes;
++   DailyGateBootstrap? dailyCheckpoint=null;
++   if(source!=null){
++      int pulse=0;source.Pulse=()=>{if((++pulse%128)==0)Console.WriteLine($"SIGNAL_BUILD {clock.Elapsed.TotalSeconds:F1}s");};
++      source.Supply(eur,xau,btc,until);tapes=source.MarketSnapshot();ed=source.Eur;xd=source.Xau;bd=source.Btc;
++      dailyCheckpoint=NativeBootstrapFactory.Resource<DailyGateBootstrap>("DailyGate_"+birth.AddYears(-2).Year);
++   }else{
++      ed.Rows=eur;xd.Rows=xau;bd.Rows=btc;
++      tapes=BuildEarly(ed,xd,bd,from,until);
++   }
++   Console.WriteLine($"NATIVE_SIGNALS {tapes.Seeds.Count} elapsed={clock.Elapsed.TotalSeconds:F1}s checkpoint={checkpoint}");
++   using var recovery=new NativeRecoveryBootstrap(birth,until,xd,ed,bd,tapes.XPrimary,tapes.XExtra,tapes.Eur,tapes.Btc,tapes.Seeds,checkpoint?null:args[2],dailyCheckpoint,true,until);
++   var arms=new List<Arm>();
++   foreach(var a in recovery.Older){
++      var feed=new F3mHistoricalMarketFeed(xd,ed,bd,a.Address.Birth,until,a.Wallet.BootstrapSignalTimes());
++      arms.Add(new(a.Scope,a.Wallet,feed,a.Scope.Id,false));
++   }
++   // One independent primary per funding schedule/cost, sharing causal evidence.
++   var indicators=BtcResearchFilter.Prepare(bd);
++   foreach(int initial in new[]{50,100})foreach(int cost in new[]{1,2}){
++      string id=$"F3M106-{initial}-{cost}x";
++      var address=new RecoveryCohortPlan.Address(birth,100,"I",cost,"primary");
++      var settings=NativeRecoveryBootstrap.Settings(address);
++      settings.Remove("CP220F4_REFERENCE_ONLY");settings.Remove("CP220F4_SHADOW_CAPITAL");
++      foreach(var key in new[]{"RESEARCH_CP220F_GROWTH","RESEARCH_CP220F_MATCH_ALL","RESEARCH_CP220F4_PAIRWISE","RESEARCH_CP220F4_COHORT","RESEARCH_CP220_F3_EPISODE_GUARD","RESEARCH_CP220_F3_EPISODE_SCALE_SUPPORT","RESEARCH_CP220_F3_EPISODE_MEDIUM_ANCHOR","RESEARCH_F3M_WARM_START_RECOVERY"})settings[key]="1";
++      settings["F3M_BROKER_PRIMARY_BALANCE"]=initial.ToString(CultureInfo.InvariantCulture);
++      var scope=new NativeArmContext(id,settings);
++      scope.Run(()=>{
++        var profile=NativeRecoveryBootstrap.Profile(address) with {EndYear=until.AddTicks(-1).Year,Id=id};
++        var scenario=F3mHistoricalReplayProfile.Configure(profile,'B',cost);
++        BtcResearchFilter.Initialize(indicators);
++        var xt=ResearchXau.Attach(tapes.XPrimary,tapes.XExtra,"");
++        AdaptiveGrowthBrain.Build(xd,ed,bd,xt,tapes.Eur,tapes.Btc,"",birth.Year);
++        Cp220Execution.Reset();
++        var wallet=new Simulation(scenario,xd,ed,xt,tapes.Eur,bd,tapes.Btc,tapes.Seeds,recovery.Evidence.NewMedium(),sharedDaily:recovery.PilotDaily);
++        wallet.Initialize(until);wallet.BrokerHost.PilotCap=true;
++        if(initial==50)wallet.PilotDepositAt=birth.AddMonths(1);
++        var times=wallet.BootstrapSignalTimes().Concat(initial==50?new[]{birth.AddMonths(1)}:Array.Empty<DateTime>()).Distinct().OrderBy(t=>t).ToArray();
++        arms.Add(new(scope,wallet,new(xd,ed,bd,birth,until,times),id,true));
++      });
++   }
++   var queue=new PriorityQueue<(int Index,F3mHistoricalMinute Frame,bool Deposit),(DateTime,int,int)>();
++   void Schedule(int i){var a=arms[i];a.Scope.Run(()=>{if(a.Feed.TryTakeNext(a.Wallet.HistoricalWalletIdle,out var frame))queue.Enqueue((i,frame,false),(frame.At,a.Main?0:1,i));});}
++   for(int i=0;i<arms.Count;i++){
++      Schedule(i);var a=arms[i];if(a.Main&&a.Wallet.PilotDepositAt is DateTime due&&due<until)queue.Enqueue((i,default,true),(due,-1,i));
++   }
++   long frames=0;DateTime latest=DateTime.MinValue;
++   while(queue.TryDequeue(out var next,out _)){
++     var a=arms[next.Index];var at=next.Deposit?a.Wallet.PilotDepositAt!.Value:next.Frame.At;
++     if(next.Deposit){a.Scope.Run(()=>a.Wallet.PilotApplyDeposit(at));continue;}
++     if(at>latest){latest=at;if(a.Main)recovery.Evidence.Certify(at);}
++     else if(a.Main)recovery.Evidence.Certify(at);
++     a.Scope.Run(()=>a.Wallet.AdvanceMarket(next.Frame));
++     Schedule(next.Index);frames++;
++     if(frames%100000==0)Console.WriteLine($"FINANCIAL {at:o} {frames} {clock.Elapsed.TotalSeconds:F1}s");
++   }
++   foreach(var a in arms.Where(a=>a.Main))a.Scope.Run(()=>{
++      var preLiquidation=a.Wallet.PilotMetrics();var result=a.Wallet.FinalizeReplay();var metrics=a.Wallet.PilotMetrics();
++      using var file=File.Create(Path.Combine(outdir,a.Id+".json"));JsonSerializer.Serialize(file,new{Classification="OFFLINE_NATIVE_HISTORICAL_OHLC_PILOT_NOT_CTRADER_TICK_PARITY",birth,until,checkpoint,preLiquidation,metrics,result},Json);
++      Console.WriteLine($"COMPLETE {a.Id} {JsonSerializer.Serialize(metrics)}");
++   });
++   recovery.Evidence.Certify(until);
++   recovery.Evidence.WriteAudit(Path.Combine(outdir,"selector-evidence.json"));
++ }
++
++ static (Tape,Tape,Tape,Dictionary<DateTime,BtcSignal>,IReadOnlyList<SeedPoint>) BuildEarly(Data ed,Data xd,Data bd,DateTime from,DateTime until)
++ {
++    var daily=new F3mDailyFeed(from);var signals=new BrokerNativeSignals(daily,2012);
++    var scope=new NativeArmContext("early-causal-source",new Dictionary<string,string?>{["RESEARCH_SHADOW_ROUTER"]="1"});
++    var xp=new Tape(new(),new());var xe=new Tape(new(),new());var ee=new Tape(new(),new());
++    var btc=new Dictionary<DateTime,BtcSignal>();var seed=new List<SeedPoint>();
++    scope.Run(()=>{
++     int ie=0,ix=0,ib=0;long n=0;var begin=new DateTime(2012,1,1,0,0,0,DateTimeKind.Utc);
++     while(true){
++       var at=new[]{ie<ed.Rows.Length?ed.Rows[ie].At:DateTime.MaxValue,ix<xd.Rows.Length?xd.Rows[ix].At:DateTime.MaxValue,ib<bd.Rows.Length?bd.Rows[ib].At:DateTime.MaxValue}.Min();
++       if(at>=until)break;
++       Row? e=ie<ed.Rows.Length&&ed.Rows[ie].At==at?ed.Rows[ie++]:null;
++       Row? x=ix<xd.Rows.Length&&xd.Rows[ix].At==at?xd.Rows[ix++]:null;
++       Row? b=ib<bd.Rows.Length&&bd.Rows[ib].At==at?bd.Rows[ib++]:null;
++       var v=signals.Open(at,e,x,b);
++       if(at>=begin){
++         seed.AddRange(v.Seeds);
++         if(v.Eur!=null)ee.Signals[at]=v.Eur;
++         if(v.Xau!=null){var sig=(Rizan.Portfolio.Xau.Signal)v.Xau.Signal;(EntryFamilies.IsAddedXau(sig.Origin)?xe:xp).Signals[at]=v.Xau;}
++         if(v.Confirmation!=0)xp.Confirmations[at.AddTicks(-(at.Ticks%TimeSpan.FromMinutes(5).Ticks))]=v.Confirmation;
++         if(v.Btc!=null)btc[at]=v.Btc;
++       }
++       signals.Close(at,e,x,b);
++       if(++n%1000000==0)Console.WriteLine($"EARLY_CAUSAL_SOURCE {at:o} {n}");
++     }
++    });
++    return (xp,xe,ee,btc,seed);
++ }
++}
+diff -ruN f3m106/port-tests/Program.cs replay-research/contract-source/port-tests/Program.cs
+--- a/port-tests/Program.cs	2026-12-20 22:32:08.274905618 +0700
++++ b/port-tests/Program.cs	2026-12-21 00:00:47.251858637 +0700
+@@ -3,6 +3,7 @@
+ using Rizan.CTrader;
+ using V=Rizan.Virtual.API;
+ 
++if(args.Length>0&&args[0]=="--funding-pilot"){FundingPilot.Run(args);return;}
+ if(args.Length>0&&args[0]=="--memory-bootstrap"){MemoryBootstrap.Run(args);return;}
+ 
+ var results=new List<object>();
