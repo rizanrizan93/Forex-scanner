@@ -263,6 +263,35 @@
     "real_broker_balance_observed": true,
     "production_journal_progress_confirmed": true,
     "actual_order_execution_unverified": true,
-    "full_rolling_replay_unfinished": true
+    "full_rolling_replay_unfinished": true,
+    "internal_funded_flag_confirmed": true,
+    "quote_guard_runtime_continuity_observed": true
+  },
+  "ctrader_user_journal_confirmation": {
+    "observed_utc": "2026-12-20T22:56:19.547Z",
+    "observed_wib": "2026-12-21T05:56:19.547+07:00",
+    "funded": true,
+    "net_external": 50,
+    "adjusted_dd_pct": 0,
+    "broker_stop_out_level": 20,
+    "order": "Yes",
+    "donor": "I",
+    "balance": 50,
+    "equity": 50,
+    "margin": 0,
+    "positions": 0,
+    "XAU_snapshot": true,
+    "shadows": 24,
+    "actual_account_floating_dd_pct": 0,
+    "quote_guard_evidence": {
+      "at": "2026-12-20T22:56:00.246Z",
+      "symbol": "EURUSD",
+      "reason": "OutsideCurrentMinute",
+      "tick_at": "2026-12-20T22:55:56.834Z",
+      "observed": "2026-12-20T22:56:00.1870642Z",
+      "cumulative_symbol_skips": 225,
+      "continued_status_after_skip": true
+    },
+    "interpretation": "Screenshot corroborates actual funded flag, net external contribution and new quote guard log; no trade execution evidence; no strategy or financial journal change."
   }
 }
