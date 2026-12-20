@@ -22,7 +22,7 @@ for year in range(2012,2027):
   if len(files)!=4 or not (folder/'selector-evidence.json').exists():continue
   try:
    rows=[extract(f,True,year) for f in files]
-   runner='grid_diagnostic' if 'rolling-grid' in folder.parts else 'original_rolling'
+   runner='grid_diagnostic' if 'rolling-grid' in folder.resolve().parts else 'original_rolling'
    for row in rows:row['runner_variant']=runner
    canonical.extend(rows);break
   except (json.JSONDecodeError,KeyError,TypeError) as e:print('INCOMPLETE_OR_INVALID',folder,e)
@@ -33,6 +33,14 @@ for name in ('rolling-matrix','rolling-extra','rolling-extra-2','rolling-grid'):
   try:
    status.extend(dict(row,runner=name) for row in json.loads(progress.read_text()))
   except json.JSONDecodeError:pass
+# Parallel diagnostic jobs may write different progress.json snapshots into one output folder; retain run log terminal messages.
+for log in sorted(a.root.glob('*.log')):
+ try:
+  for line in log.open():
+   if line.startswith('YEAR_RESULT '):
+    row=json.loads(line[len('YEAR_RESULT '):]);row['runner']=log.stem
+    if row not in status:status.append(row)
+ except (UnicodeDecodeError,json.JSONDecodeError):pass
 static=a.root/'F3M106_STATIC_CONTRACT_CONTROL_2026.json'
 static_control=json.loads(static.read_text()) if static.exists() else None
 summary={'classification':'NATIVE_HISTORICAL_OHLC_RESEARCH_NOT_LIVE_CERTIFICATION','engine':'F3M106 checkpoint + research-only harness','canonical_input_hashes':json.loads(a.inputs.read_text()),'pilot_build_run':50651057791,'rolling_build_run':50653157119,'cost_model':'Native commissions and slip 1x/2x; archived XAU spread, fixed EUR/BTC model; not observed broker tick/spread history','effective_leverage':{'EURUSD':200,'XAUUSD':200,'BTCUSD':50},'single_wallet_per_arm':True,'margin_admission_cap_pct':50,'funding_schedule':'50 at start + 50 after 1 calendar month; 100 comparator','no_real_orders':True,'provisional_uncorrected_timezone_pilot':initial,'canonical_results':canonical,'rolling_progress':status,'static_contract_control_2026':static_control,'grid_diagnostic_build_run':50655213966,'completed_canonical_arms':len(canonical),'expected_arms':60,'limits':['Canonical A4 input hashes verified; native historical OHLC results are not exact cTrader tick/broker parity','Margin uses nominal effective 200/200/50 and provided minimum/step; actual observed BTC pip size and maximum volume differ from stub; isolated static contract sensitivity control 2026 reported separately','The 2012–2021 starts regenerate causal input from archived origin without a certified cloud checkpoint; BTC data absent before 2019','Actual broker stop-out liquidation not modeled; margin-level threshold comparison only','Historical fee/spread/slip assumptions not actual FP Markets transactions','Monte Carlo P95 not qualified','Terminal liquidation, if any, occurs at test cutoff only, not annual reset'],'data_not_published':True}
