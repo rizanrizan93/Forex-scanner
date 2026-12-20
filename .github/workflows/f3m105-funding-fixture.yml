@@ -87,6 +87,43 @@ jobs:
               });
               Console.WriteLine("F3M105_FUNDING_FIXTURE "+JsonSerializer.Serialize(new {start,before,zeroObservation,afterDeposit,attempts,error,settlementError}));
           }
+          // Separate fixture: funding before the first tradable event versus a calendar-month contribution.
+          foreach(bool firstFundingBeforeOpen in new[]{true,false}) {
+              var at=new DateTime(2026,1,5,9,0,0,DateTimeKind.Utc);
+              double headerInitial=firstFundingBeforeOpen?0:50;
+              double brokerBalance=firstFundingBeforeOpen?50:50;
+              var feed=new F3mDailyFeed(at.Date);
+              var engine=new BrokerNativeEngine(at.Date,feed,headerInitial,host=>{
+                  host.BrokerMark=()=>{host.Account.Balance=brokerBalance;host.Account.Equity=brokerBalance;host.Account.Margin=0;};
+                  host.BrokerOpen=(side,symbol,volume,label,sl,tp,comment)=>throw new Exception("UNEXPECTED_FIXTURE_ORDER");
+              });
+              double Settled() {
+                  double v=double.NaN;
+                  engine.Primary.Scope.Run(()=>{var audit=ReplaySizing.Audit();v=(double)audit.GetType().GetProperty("SettledBalance")!.GetValue(audit)!;});
+                  return v;
+              }
+              var quote=new F3mBrokerWalletQuote(at,1.1,1.1001);
+              var pre=Settled();
+              string? error=null,settlementError=null;
+              double synced=0,internalCash=0;
+              object? seed=null;
+              try {
+                  engine.Open(new(at,at,null,quote,null),Array.Empty<SeedPoint>());
+                  engine.Close(at.AddMinutes(1));
+                  if(!firstFundingBeforeOpen){
+                      var later=at.AddMonths(1);
+                      feed.Advance(later);
+                      brokerBalance+=50;
+                      engine.PrimaryHost.Account.Balance=brokerBalance;
+                      engine.PrimaryHost.Account.Equity=brokerBalance;
+                      engine.Open(new(later,later,null,quote with{At=later},null),Array.Empty<SeedPoint>());
+                      engine.Close(later.AddMinutes(1));
+                  }
+                  synced=engine.PrimaryHost.Account.Balance;internalCash=Settled();seed=ReadSeed(engine);
+                  engine.Primary.Scope.Run(()=>{try{ReplaySizing.Settle(-1);}catch(Exception e){settlementError=e.GetType().Name+":"+e.Message;}});
+              } catch(Exception e){error=e.GetType().Name+":"+e.Message;}
+              Console.WriteLine("F3M105_CONTRIBUTION_FIXTURE "+JsonSerializer.Serialize(new{firstFundingBeforeOpen,headerInitial,pre,synced,internalCash,seed,settlementError,error}));
+          }
           Console.WriteLine("F3M105_FIXTURE_COMPLETE synthetic_only_no_orders_no_historical_replay");
           ''')
           PY
