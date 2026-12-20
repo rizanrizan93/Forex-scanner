@@ -1,0 +1,216 @@
+{
+  "classification": "FROZEN_WARM_CONTROL_AT_2023_2024_2026_AND_EARLIER_POLICY_COMPARISON_ELSEWHERE",
+  "limits": "Different approximate broker volume/margin assumptions and warm cohort rules can change outputs; metric equality is not identical event ledger or live parity. Earlier-policy comparisons are not parity gates.",
+  "rows": [
+    {
+      "year": 2012,
+      "cost": 1,
+      "reference_type": "earlier_native_policy_reference_only",
+      "metrics": [
+        "ending_balance",
+        "floating_dd_pct",
+        "max_margin_pct",
+        "baskets",
+        "switch_count"
+      ],
+      "reference": [
+        479055.3974999354,
+        36.442062968674,
+        37.21041774012722,
+        1213,
+        0
+      ],
+      "actual": [
+        479055.3974999354,
+        36.442062968674,
+        37.21041774012722,
+        1213,
+        0
+      ],
+      "metric_matches": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact_switch_trace": null,
+      "all_summary_metrics_match": true
+    },
+    {
+      "year": 2012,
+      "cost": 2,
+      "reference_type": "earlier_native_policy_reference_only",
+      "metrics": [
+        "ending_balance",
+        "floating_dd_pct",
+        "max_margin_pct",
+        "baskets",
+        "switch_count"
+      ],
+      "reference": [
+        264065.8735001413,
+        38.41626578028637,
+        33.85744393597467,
+        1215,
+        0
+      ],
+      "actual": [
+        264065.8735001413,
+        38.41626578028637,
+        33.85744393597467,
+        1215,
+        0
+      ],
+      "metric_matches": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact_switch_trace": null,
+      "all_summary_metrics_match": true
+    },
+    {
+      "year": 2025,
+      "cost": 1,
+      "reference_type": "earlier_native_policy_reference_only",
+      "metrics": [
+        "ending_balance",
+        "floating_dd_pct",
+        "max_margin_pct",
+        "baskets",
+        "switch_count"
+      ],
+      "reference": [
+        88.26028195345626,
+        51.422667012006244,
+        32.29844903289557,
+        70,
+        6
+      ],
+      "actual": [
+        88.26028195345626,
+        51.422667012006244,
+        32.29844903289557,
+        70,
+        6
+      ],
+      "metric_matches": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact_switch_trace": null,
+      "all_summary_metrics_match": true
+    },
+    {
+      "year": 2025,
+      "cost": 2,
+      "reference_type": "earlier_native_policy_reference_only",
+      "metrics": [
+        "ending_balance",
+        "floating_dd_pct",
+        "max_margin_pct",
+        "baskets",
+        "switch_count"
+      ],
+      "reference": [
+        79.55224000727947,
+        52.88407816534241,
+        28.938819749606566,
+        70,
+        6
+      ],
+      "actual": [
+        79.55224000727947,
+        52.88407816534241,
+        28.938819749606566,
+        70,
+        6
+      ],
+      "metric_matches": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact_switch_trace": null,
+      "all_summary_metrics_match": true
+    },
+    {
+      "year": 2026,
+      "cost": 1,
+      "reference_type": "frozen_warm_policy",
+      "metrics": [
+        "ending_balance",
+        "floating_dd_pct",
+        "max_margin_pct",
+        "baskets",
+        "switch_count"
+      ],
+      "reference": [
+        293.5815999999694,
+        44.84082021368634,
+        26.0209952774639,
+        92,
+        4
+      ],
+      "actual": [
+        293.5815999999694,
+        44.84082021368634,
+        26.0209952774639,
+        92,
+        4
+      ],
+      "metric_matches": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact_switch_trace": true,
+      "all_summary_metrics_match": true
+    },
+    {
+      "year": 2026,
+      "cost": 2,
+      "reference_type": "frozen_warm_policy",
+      "metrics": [
+        "ending_balance",
+        "floating_dd_pct",
+        "max_margin_pct",
+        "baskets",
+        "switch_count"
+      ],
+      "reference": [
+        287.28910000001,
+        45.41003588025768,
+        26.481445269997646,
+        92,
+        4
+      ],
+      "actual": [
+        287.28910000001,
+        45.41003588025768,
+        26.481445269997646,
+        92,
+        4
+      ],
+      "metric_matches": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact_switch_trace": true,
+      "all_summary_metrics_match": true
+    }
+  ]
+}
