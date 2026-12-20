@@ -183,7 +183,12 @@ def snapshot(now: datetime | None = None) -> dict[str, object]:
                 fetch(FRED.format(series), now, timedelta(hours=1)), series, now
             )
         except Exception as exc:
-            errors.append(f"{series}:{type(exc).__name__}")
+            try:
+                from .treasury import point
+                result[key]=point(series,now)
+                result.setdefault("Sources",{})[series]="US_TREASURY_OFFICIAL_XML"
+            except Exception as fallback:
+                errors.append(f"{series}:{type(exc).__name__}/{type(fallback).__name__}")
     try:
         events, start, end = ff_events(fetch(FF, now, timedelta(minutes=15)), now)
         result.update(

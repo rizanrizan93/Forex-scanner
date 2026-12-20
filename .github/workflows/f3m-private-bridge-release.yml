@@ -25,8 +25,8 @@ jobs:
           python-version: '3.12'
       - name: Verify the server before deployment
         run: |
-          python -m pip install pytest websockets==15.0.1
-          python -m pytest research/f3m_a9/portfolio_bridge/test_server.py research/f3m_a9/portfolio_bridge/test_journal.py -q
+          python -m pip install pytest websockets==15.0.1 pandas==2.2.3 icalendar==6.3.2
+          python -m pytest research/f3m_a9/portfolio_bridge/test_server.py research/f3m_a9/portfolio_bridge/test_journal.py research/f3m_a9/portfolio_bridge/test_history_admission.py -q
       - name: Upgrade isolated F3M persistence and macro publisher
         shell: bash
         env:
@@ -51,9 +51,9 @@ jobs:
           bridge=research/f3m_a9/portfolio_bridge
           release=research/f3m_cloud_port_20261219
           mkdir -p "$dest/cbot_bridge" "$dest/$bridge" "$dest/$release"
-          cp cbot_bridge/{server,timestamps,feeds}.py "$dest/cbot_bridge/"
-          cp "$bridge"/{server,journal,check_wss}.py "$dest/$bridge/"
-          cp "$release"/{deploy_private_bridge.py,private_session_verifiers.json} "$dest/$release/"
+          cp cbot_bridge/{server,timestamps,feeds,treasury}.py "$dest/cbot_bridge/"
+          cp "$bridge"/{server,journal,history_admission,check_wss}.py "$dest/$bridge/"
+          cp "$release"/{deploy_private_bridge.py,private_session_verifiers.json,archived_admission_mask.json.gz,initial_admission_tail.json.gz} "$dest/$release/"
           scp -r "${opts[@]}" "$dest" "$target:$remote/"
           ssh "${opts[@]}" "$target" "sudo -n python3 '$remote/source/$release/deploy_private_bridge.py' '$remote/source'"
       - name: Verify public TLS route after upgrade

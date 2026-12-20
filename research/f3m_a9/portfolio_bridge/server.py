@@ -191,7 +191,7 @@ class PortfolioStore(ReplayJournal, Store):
 
 class Bridge:
     def __init__(self, store, token, accounts, *, snapshot_provider=lambda: None,
-                 token_digest=None, account_binding=None):
+                 token_digest=None, account_binding=None,history_provider=None):
         self.accounts = {account_number(account) for account in accounts}
         if token_digest is None:
             if not self.accounts or len(token) < 32 or not token.isascii():
@@ -202,6 +202,7 @@ class Bridge:
             raise ValueError("F3M_AUTH_CONFIGURATION_INVALID")
         self.store, self.token_digest, self.account_binding = store, token_digest, account_binding
         self.snapshot_provider = snapshot_provider
+        self.history_provider=history_provider
         self.active = set()
 
     async def handle(self, ws):
@@ -240,6 +241,10 @@ class Bridge:
                 elif kind == "snapshot_get":
                     self.store.touch(key, lease)
                     reply = {"type": "snapshot", "data": self.snapshot_provider()}
+                elif kind == "history_admission":
+                    self.store.touch(key,lease)
+                    if self.history_provider is None:raise ValueError("ADMISSION_HISTORY_UNAVAILABLE")
+                    reply={"type":"history_admission",**self.history_provider(req.get("start"),req.get("end"))}
                 elif kind == "save":
                     version = self.store.save(key, lease, req.get("base_revision"), req.get("client_revision"), req.get("state"))
                     reply = {"type": "ack", "revision": version, "client_revision": req["client_revision"]}
@@ -300,7 +305,14 @@ async def main():
     accounts = [a for a in os.environ.get("F3M_BRIDGE_ACCOUNTS", "").split(",") if a]
     path = Path(os.environ["F3M_BRIDGE_STATE_DIR"])
     path.mkdir(mode=0o700, parents=True, exist_ok=True)
+    from .history_admission import HistoricalAdmission
+    history=HistoricalAdmission(Path(__file__).resolve().parents[2]/"f3m_cloud_port_20261219/archived_admission_mask.json.gz",path/"f3m-admission-tail.json.gz")
     latest = None
+    async def publish_history():
+        while True:
+            try:await asyncio.to_thread(history.refresh)
+            except Exception as e:print("F3M_HISTORY_NOT_READY",type(e).__name__,str(e),flush=True)
+            await asyncio.sleep(60)
     async def publish():
         nonlocal latest
         from cbot_bridge import feeds
@@ -312,9 +324,9 @@ async def main():
             await asyncio.sleep(60)
     bridge = Bridge(PortfolioStore(path / "f3m-portfolios.sqlite3"), token, accounts,
                     token_digest=os.environ.get("F3M_BRIDGE_TOKEN_SHA256"),
-                    account_binding=os.environ.get("F3M_BRIDGE_ACCOUNT_BINDING"), snapshot_provider=lambda: latest)
+                    account_binding=os.environ.get("F3M_BRIDGE_ACCOUNT_BINDING"), snapshot_provider=lambda: latest,history_provider=history.query)
     async with serve(bridge.handle, "127.0.0.1", port):
-        await publish()
+        await asyncio.gather(publish(),publish_history())
 
 
 if __name__ == "__main__":

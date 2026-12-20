@@ -29,7 +29,7 @@ class ReplayJournal:
         self._journal_address(stream, after)
         if not isinstance(records, list) or not 1 <= len(records) <= 128:
             raise ValueError("JOURNAL_BATCH_INVALID")
-        allowed = {"Header", "Daily", "Warm", "Ready", "Event", "Claim", "Result", "Bootstrap"}
+        allowed = {"Header", "Daily", "Warm", "Ready", "Event", "Claim", "Result", "Bootstrap", "PaperReceipt"}
         encoded = []
         for record in records:
             if (not isinstance(record, dict) or set(record) != {"Kind", "Data"}
