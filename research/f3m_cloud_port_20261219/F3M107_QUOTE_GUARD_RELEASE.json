@@ -1,0 +1,55 @@
+{
+  "version": "1.0.7",
+  "label": "QuoteGuard candidate",
+  "classification": "SDK_COMPILED_SYNTHETIC_REGRESSION_PASS_NOT_LIVE_QUALIFIED",
+  "date_wib": "2026-12-21",
+  "incident": {
+    "journal_time_utc": "2026-12-20T22:03:34.659Z",
+    "reported": "F3M_FAULT stage=ready InvalidDataException: INVALID_BROKER_QUOTE; new orders paused; broker SL/TP remain active",
+    "exact_quote_failure_reason": "unknown",
+    "preceding_balance": 0,
+    "preceding_equity": 0,
+    "preceding_positions": 0,
+    "preceding_shadows": 24,
+    "preceding_funded": false,
+    "bridge_followup": "lease expired, service remained active"
+  },
+  "patch_commit": "7214bd552106f654d731972dab4e82f4a580ba90",
+  "workflow_commit": "79823b956560b59a5a61dfbc3e7407d3eae2859c",
+  "workflow_run_id": 50689305706,
+  "artifact_id": 17390809274,
+  "artifact_name": "f3m107-quote-guard-candidate-token-free",
+  "algo": {
+    "filename": "RizanF3Medium_QuoteGuard_v1.0.7_20261221.algo",
+    "bytes": 924147,
+    "sha256": "d3045c7e7d23f8b179a96096a32266ddea9cd92c335138c38578936656d6e1ca"
+  },
+  "source": {
+    "filename": "F3M_V107_SOURCE_CHECKPOINT_20261221.zip",
+    "sha256": "51f2b68a9112ae89068bb908361a032eefe0941b1a1459e8f5b6766cf7e7f6dd"
+  },
+  "qualification": {
+    "sdk_build": "PASS, 0 warnings, 0 errors",
+    "synthetic_test_groups_pass": 35,
+    "synthetic_test_groups_total": 35,
+    "journal_restore_allowlist_fixture": true,
+    "production_journal_restore_tested": false,
+    "live_broker_tested": false,
+    "full_rolling_v107_tested": false,
+    "v106_rolling_completed_cases": 24,
+    "v106_rolling_total_cases": 60,
+    "default_order": "No",
+    "frozen_donor_and_strategy_files_changed": false,
+    "bridge_service_changed": false,
+    "deployed": false,
+    "financial_journal_modified": false
+  },
+  "decisions": [
+    "Reject invalid quote before event admission; record symbol and specific reason; continue processing subsequent valid quotes.",
+    "Never fabricate or correct quote prices or timestamps.",
+    "Quote age checked at open and execution; invalid execution inputs fail closed.",
+    "Permit known deployed v106 build lineage for same F3M106 key, subject to existing strict journal header checks; allowlist unit test is not production restore proof.",
+    "Order=No uses isolated paper balance, not broker account funding proof."
+  ],
+  "library_save": "failed due to storage quota; verified GitHub artifact available"
+}
