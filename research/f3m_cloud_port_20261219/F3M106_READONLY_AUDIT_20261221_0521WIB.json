@@ -28,5 +28,41 @@
     "cash_flow_receipts_in_latest_state": 0,
     "stop_out_level_pct": 20
   },
-  "conclusion": "Bridge service active but F3M106 lease expired and journal stale. Root cause unknown; require cTrader Cloud instance status/error logs. Do not infer current live equity from stale journal or enable trading. No service/account/journal changes."
+  "conclusion": "Bridge service active but F3M106 lease expired and journal stale. Root cause unknown; require cTrader Cloud instance status/error logs. Do not infer current live equity from stale journal or enable trading. No service/account/journal changes.",
+  "followup": {
+    "audit_run": 50688164210,
+    "job": 156408968428,
+    "observed_utc": "2026-12-20T22:24:56.964433Z",
+    "lease_active_by_ttl": false,
+    "lease_last_touch_age_seconds": 1284.9,
+    "journal_head": 2666,
+    "last_observed_utc": "2026-12-20T22:03:31.2790834Z",
+    "recent_event_sequence": [
+      {
+        "seq": 2663,
+        "kind": "Close",
+        "at": "2026-12-20T22:03:00.8650693Z"
+      },
+      {
+        "seq": 2664,
+        "kind": "Open",
+        "at": "2026-12-20T22:03:30.6870834Z"
+      },
+      {
+        "seq": 2665,
+        "kind": "Tick EURUSD",
+        "at": "2026-12-20T22:03:30.6870834Z"
+      },
+      {
+        "seq": 2666,
+        "kind": "Tick BTCUSD",
+        "at": "2026-12-20T22:03:31.2790834Z"
+      }
+    ],
+    "bridge_journal_window_hours": 2,
+    "bridge_log_lines_examined": 0,
+    "root_cause": "not established; bridge had no log lines in queried interval, not proof absence of errors",
+    "no_service_changes": true
+  },
+  "order_no_limit": "Current Order=No uses an isolated paper wallet and does not journal real broker cash flow. Broker UI balance must be independently checked in Order=No; actual funding receipt qualification remains pending. Do not present paper 100 as broker cash."
 }
