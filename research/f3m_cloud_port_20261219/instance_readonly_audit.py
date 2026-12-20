@@ -148,7 +148,43 @@ def f3m106_financial_readiness(root=ROOT):
             result['cash_flow_receipts_in_latest_state']=len(b.get('CashFlows') or [])
         return result
 
+
+def bridge_fault_summary():
+    """Allowlisted journal diagnostics only; never emit raw log messages or connection details."""
+    import re
+    from collections import Counter
+    args=['journalctl','-u','rizan-f3m-bridge.service','--since','2 hours ago','-n','2000','-o','json','--no-pager']
+    run=subprocess.run(args,capture_output=True,text=True,timeout=10)
+    counts=Counter();events=[];total=0
+    patterns={'lease_expired':r'LEASE_EXPIRED|lease expired','lease_busy':r'LEASE_BUSY|lease busy',
+              'timeout':r'TimeoutError|timed out|timeout','websocket_closed':r'ConnectionClosed|websocket.*clos|connection.*clos|disconnect',
+              'exception':r'Traceback|exception|error','service_restart':r'Stopped|Started|Stopping|Starting|Main process exited',
+              'oom':r'out of memory|oom-kill|Killed process'}
+    for line in run.stdout.splitlines():
+        try:row=json.loads(line)
+        except (ValueError,TypeError):continue
+        total+=1;msg=str(row.get('MESSAGE',''));cats=[k for k,p in patterns.items() if re.search(p,msg,re.I)]
+        for k in cats:counts[k]+=1
+        if cats:
+            try:when=utc(int(row['__REALTIME_TIMESTAMP'])/1e6)
+            except (KeyError,ValueError,TypeError):when=None
+            events.append({'utc':when,'categories':cats})
+    return {'window_hours':2,'command_exit':run.returncode,'lines_examined':total,'category_counts':dict(counts),'recent_allowlisted_events':events[-20:]}
+
+def f3m106_recent_event_timing(root=ROOT):
+    """Read-only chronological tail; never return payload, prices, labels, or identifiers."""
+    p=root/'f3m-portfolios.sqlite3'
+    if not p.is_file():return []
+    with sqlite3.connect(p.as_uri()+'?mode=ro',uri=True,timeout=3) as db:
+        db.execute('PRAGMA query_only=ON')
+        rows=db.execute("SELECT sequence,payload FROM f3m_replay_journal WHERE stream='F3M106_Yes_V4' AND json_extract(payload,'$.Kind')='Event' ORDER BY sequence DESC LIMIT 16")
+        out=[]
+        for seq,raw in rows:
+            e=json.loads(raw)['Data'];b=e.get('State') or {}
+            out.append({'sequence':seq,'kind':e.get('Kind'),'minute':e.get('Minute'),'observed':e.get('Observed'),'symbol':e.get('Symbol'),'state_observed':b.get('Observed')})
+        return out[::-1]
+
 if __name__=='__main__':
     for index in range(3):
-        print('F3M_INSTANCE_OBSERVATION '+json.dumps(dict(snapshot(),capacity=capacity_snapshot(),trading_inventory=trading_inventory(),f3m105_financial_readiness=f3m105_financial_readiness(),f3m106_financial_readiness=f3m106_financial_readiness()),separators=(',',':'),allow_nan=False),flush=True)
+        print('F3M_INSTANCE_OBSERVATION '+json.dumps(dict(snapshot(),capacity=capacity_snapshot(),trading_inventory=trading_inventory(),f3m105_financial_readiness=f3m105_financial_readiness(),f3m106_financial_readiness=f3m106_financial_readiness(),bridge_fault_summary=bridge_fault_summary(),f3m106_recent_event_timing=f3m106_recent_event_timing()),separators=(',',':'),allow_nan=False),flush=True)
         if index<2:time.sleep(20)
