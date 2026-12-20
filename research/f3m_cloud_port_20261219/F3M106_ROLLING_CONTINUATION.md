@@ -29,3 +29,8 @@ Read-only audit run 50653390768 observed READY, broker equity/balance zero, no p
 
 ## Report
 F3M106_ROLLING_FUNDING_REPORT.json is incremental and distinguishes canonical actual results from provisional input-uncorrected pilot. Count 60 canonical arms only when all receipt validations pass. F3M106_CANONICAL_MARGIN_SCREEN_20261220.json is price-only capacity, not financial backtest.
+
+## Diagnostic 2017 and static contracts
+- Initial 2017 run failed with BTC_ORDER_NOT_CONFIRMED before completing any primary arm. Do not label 2017 as passed or assign an ending balance from the failed run. The research harness's exact floor-based volume grid check can incorrectly reject valid multiples (0.29/0.01 = 28.999999999999996). A separate diagnostic build changes only the grid-validation predicate to compare with the nearest integer grid multiple and logs discrepancies/other rejections. It does not change native sizing or broker execution. Patch F3M106_OFFLINE_GRID_DIAGNOSTIC.patch, build 50655213966, artifact 17377453455. Re-run failed 2017 separately, check PILOT_GRID_PRECISION and PILOT_REJECT logs, and retain original failure as evidence. Use diagnostic variant only for failed windows, not blanket replacement.
+- Static contract control 2026 complete, four receipts reconcile. Exact primary order ledger, switch trace, funding flows and financial ending results match the nominal leverage model. Margin metrics differ slightly. There were no BTC primary trades; does not qualify BTC execution. See F3M106_STATIC_CONTRACT_CONTROL_2026.json.
+- Local workspace runners are queued, but continuation must verify actual files/progress rather than assume background sessions persisted. If interrupted, preserve completed receipt results and run missing windows only.
