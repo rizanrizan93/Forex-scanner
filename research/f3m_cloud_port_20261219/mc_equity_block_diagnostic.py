@@ -34,8 +34,11 @@ def run(f):
  for _ in weeks:
   ix=rng.integers(len(w),size=n);b=w[ix];dd=np.maximum(dd,np.maximum(b[:,3],1-eq*b[:,2]/peak));peak=np.maximum(peak,eq*b[:,1]);eq*=b[:,0]
  return {'year':birth.year,'initial':initial,'cost':cost,'weeks':len(weeks),'hourly_and_funding_marks':len(marks),'trials':n,'p95_drawdown_pct':float(np.quantile(dd,.95)*100),'p50_drawdown_pct':float(np.quantile(dd,.5)*100),'p99_drawdown_pct':float(np.quantile(dd,.99)*100),'fraction_dd_over_60_pct':float((dd>.6).mean()*100),'raw_unitized_hourly_dd_pct':float(max(1-v/max(x[1] for x in marks[:i+1]) for i,(_,v) in enumerate(marks))*100) if len(marks)<3000 else float(np.max(1-np.array([x[1] for x in marks])/np.maximum.accumulate([x[1] for x in marks]))*100)}
-files=list((a.root/'canonical-2026').glob('F3M106-*.json'))
-for year in range(2012,2026):files+=list((a.root/'rolling-matrix'/str(year)).glob('F3M106-*.json'))
+files=[]
+for year in range(2012,2027):
+ folders=[a.root/'canonical-2026'] if year==2026 else [a.root/name/str(year) for name in ('rolling-matrix','rolling-extra','rolling-extra-2','rolling-grid')]
+ complete=next((f for f in folders if len(list(f.glob('F3M106-*.json')))==4 and (f/'selector-evidence.json').exists()),None)
+ if complete is not None:files.extend(sorted(complete.glob('F3M106-*.json')))
 rows=[]
 for f in files:
  try:rows.append(run(f))
