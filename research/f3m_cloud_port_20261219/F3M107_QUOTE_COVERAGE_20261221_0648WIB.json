@@ -1,0 +1,84 @@
+{
+  "classification": "READ_ONLY_LIVE_QUOTE_ADMISSION_COVERAGE",
+  "run": 50696759672,
+  "job": 156436231067,
+  "observed_utc": "2026-12-20T23:48:35.650297+00:00",
+  "screenshot": {
+    "observed_wib": "2026-12-21T06:46:00+07:00",
+    "EURUSD_skip_count": 2583,
+    "EURUSD_last_reason": "StaleTimestamp",
+    "EURUSD_stale_seconds": 16.3270666,
+    "BTCUSD_skip_count": 18,
+    "BTCUSD_last_reason": "FutureTimestamp",
+    "BTCUSD_future_milliseconds": 2.9334,
+    "previous_EURUSD_count": 1462,
+    "previous_observed_wib": "2026-12-21T06:24:00+07:00"
+  },
+  "recent_window": {
+    "start_utc": "2026-12-20T23:28:00+00:00",
+    "end_utc": "2026-12-20T23:48:00+00:00",
+    "complete_minutes_requested": 20,
+    "rows_examined": 7403,
+    "window_boundary_reached": true,
+    "journal_event_counts": {
+      "Close": 20,
+      "Tick": 7064,
+      "Open": 20
+    },
+    "open_minutes": 20,
+    "close_minutes": 20,
+    "gap_minutes": 0,
+    "assets": {
+      "EURUSD": {
+        "journaled_tick_count": 340,
+        "minutes_with_ticks": 20,
+        "open_frames_with_asset": 20,
+        "latest_journaled_tick_utc": "2026-12-20T23:48:39.9860668Z",
+        "min_ticks_per_nonempty_minute": 4,
+        "max_ticks_per_minute": 60
+      },
+      "XAUUSD": {
+        "journaled_tick_count": 1614,
+        "minutes_with_ticks": 20,
+        "open_frames_with_asset": 20,
+        "latest_journaled_tick_utc": "2026-12-20T23:48:41.8180668Z",
+        "min_ticks_per_nonempty_minute": 25,
+        "max_ticks_per_minute": 170
+      },
+      "BTCUSD": {
+        "journaled_tick_count": 5110,
+        "minutes_with_ticks": 20,
+        "open_frames_with_asset": 20,
+        "latest_journaled_tick_utc": "2026-12-20T23:48:42.0980668Z",
+        "min_ticks_per_nonempty_minute": 124,
+        "max_ticks_per_minute": 312
+      }
+    }
+  },
+  "heads": [
+    {
+      "utc": "2026-12-20T23:48:11.406382+00:00",
+      "head": 23202,
+      "lease": true
+    },
+    {
+      "utc": "2026-12-20T23:48:35.650297+00:00",
+      "head": 23382,
+      "lease": true
+    }
+  ],
+  "last_account": {
+    "Balance": 50,
+    "Equity": 50,
+    "Margin": 0,
+    "Observed": "2026-12-20T23:48:38.2180668Z",
+    "Foreign": false,
+    "EquityPeak": 50,
+    "MaximumDrawdown": 0,
+    "StopOutLevel": 20,
+    "position_count": 0
+  },
+  "claims": 0,
+  "results": 0,
+  "qualification": "20/20 open and close frames; all 3 assets present every observed minute, zero gaps. EURUSD 340 accepted journal tick events; reject rate and missed fills not established because screenshot counts callback skips (not necessarily unique) with nonidentical times. No change to engine or financial journal. Continue monitoring; compare matched windows and distinct tick identity before modifying validation."
+}
