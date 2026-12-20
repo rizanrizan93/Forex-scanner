@@ -1,0 +1,268 @@
+{
+  "classification": "READ_ONLY_PRODUCTION_BRIDGE_AND_FUNDING_RECEIPT_OBSERVATION",
+  "audits": [
+    {
+      "run": 50691020676,
+      "job": 156418070884
+    },
+    {
+      "run": 50691265001,
+      "job": 156418847729
+    }
+  ],
+  "latest_utc": "2026-12-20T22:54:33.302367+00:00",
+  "lease_observations": [
+    {
+      "utc": "2026-12-20T22:51:46.387408+00:00",
+      "active": true,
+      "lease_touch_age_seconds": 2.6,
+      "head": 2666
+    },
+    {
+      "utc": "2026-12-20T22:52:09.374628+00:00",
+      "active": true,
+      "lease_touch_age_seconds": 11.8,
+      "head": 2666
+    },
+    {
+      "utc": "2026-12-20T22:52:32.880188+00:00",
+      "active": true,
+      "lease_touch_age_seconds": 0.5,
+      "head": 2776
+    },
+    {
+      "utc": "2026-12-20T22:54:13.386906+00:00",
+      "active": true,
+      "lease_touch_age_seconds": 13,
+      "head": 3258
+    },
+    {
+      "utc": "2026-12-20T22:54:33.302367+00:00",
+      "active": true,
+      "lease_touch_age_seconds": 0.9,
+      "head": 3285
+    }
+  ],
+  "bridge": {
+    "service": "rizan-f3m-bridge.service",
+    "active": true,
+    "memory_bytes": 229859328
+  },
+  "capacity": {
+    "logical_cpus": 1,
+    "mem_available_bytes": 391045120,
+    "mem_total_bytes": 1008177152,
+    "load_1_5_15": [
+      0.64306640625,
+      0.357421875,
+      0.29736328125
+    ]
+  },
+  "prior_journal": {
+    "stream": "F3M106_Yes_V4",
+    "header_build": "9377b35f-1448-4f9f-a102-92c6aead1eeb",
+    "prior_head": 2666,
+    "latest_head": 3285,
+    "latest_event": {
+      "Kind": "Tick",
+      "Minute": "2026-12-20T22:54:00Z",
+      "Observed": "2026-12-20T22:54:32.1760707Z"
+    },
+    "ready": true,
+    "claims": 0,
+    "results": 0,
+    "order": "Yes"
+  },
+  "funding_receipt": {
+    "baseline_balance": 0,
+    "baseline_equity": 0,
+    "head_at_startup_replacement": 2666,
+    "event_counts_after_head": {
+      "Close": 3,
+      "Gap": 24,
+      "Open": 3,
+      "Tick": 625
+    },
+    "first_positive_observation": {
+      "sequence": 2667,
+      "balance": 50,
+      "equity": 50,
+      "observed": "2026-12-20T22:52:17.2490707Z"
+    },
+    "distinct_external_cash_flow_receipts": [
+      {
+        "sequence": 2667,
+        "amount": 50,
+        "observed": "2026-12-20T22:50:08.85Z",
+        "balance_after": 50,
+        "equity_after": 50
+      }
+    ],
+    "net_external_amount_after_head": 50
+  },
+  "latest_recorded_broker_state": {
+    "Balance": 50,
+    "Equity": 50,
+    "Margin": 0,
+    "Observed": "2026-12-20T22:54:37.1920707Z",
+    "Foreign": false,
+    "EquityPeak": 50,
+    "MaximumDrawdown": 0,
+    "StopOutLevel": 20,
+    "position_count": 0
+  },
+  "installed_units": [
+    {
+      "id": "rizan-bootstrap125-bridge.service",
+      "active": "inactive",
+      "unit_file_state": "disabled",
+      "description": "RIZAN Bootstrap125 V1 isolated state and read-only feed bridge"
+    },
+    {
+      "id": "rizan-bootstrap125-broker.service",
+      "active": "inactive",
+      "unit_file_state": "static",
+      "description": "Read-only Bootstrap125 broker history and market evidence"
+    },
+    {
+      "id": "rizan-bootstrap125-status.service",
+      "active": "inactive",
+      "unit_file_state": "static",
+      "description": "Read-only Bootstrap125 checkpoint publication"
+    },
+    {
+      "id": "rizan-bootstrap125-watchdog.service",
+      "active": "inactive",
+      "unit_file_state": "static",
+      "description": "RIZAN V1 independent read-only heartbeat observer"
+    },
+    {
+      "id": "rizan-btc10-bridge.service",
+      "active": "inactive",
+      "unit_file_state": "disabled",
+      "description": "RIZAN BTC10 frozen isolated checkpoint and data bridge"
+    },
+    {
+      "id": "rizan-btc7d130.service",
+      "active": "inactive",
+      "unit_file_state": "disabled",
+      "description": "RIZAN BTC 7D data and checkpoint bridge"
+    },
+    {
+      "id": "rizan-buy050-bridge.service",
+      "active": "inactive",
+      "unit_file_state": "disabled",
+      "description": "RIZAN BUY050 frozen isolated checkpoint and data bridge"
+    },
+    {
+      "id": "rizan-cbot-bridge.service",
+      "active": "inactive",
+      "unit_file_state": "disabled",
+      "description": "RIZAN cBot frozen state + XAU macro/event bridge"
+    },
+    {
+      "id": "rizan-compression-bridge.service",
+      "active": "inactive",
+      "unit_file_state": "disabled",
+      "description": "RIZAN R3 isolated checkpoint and data bridge"
+    },
+    {
+      "id": "rizan-disp1506-bridge.service",
+      "active": "inactive",
+      "unit_file_state": "disabled",
+      "description": "RIZAN BTC10 frozen isolated checkpoint and data bridge"
+    },
+    {
+      "id": "rizan-entry-r2.service",
+      "active": "activating",
+      "unit_file_state": "static",
+      "description": "Independent R2 manual-entry market reader"
+    },
+    {
+      "id": "rizan-f3m-bridge.service",
+      "active": "active",
+      "unit_file_state": "enabled",
+      "description": "RIZAN F3M isolated portfolio bridge"
+    },
+    {
+      "id": "rizan-manual-r3.service",
+      "active": "activating",
+      "unit_file_state": "static",
+      "description": "Independent manual R3 market-data reader"
+    },
+    {
+      "id": "rizan-r3-bridge.service",
+      "active": "inactive",
+      "unit_file_state": "disabled",
+      "description": "RIZAN R3 isolated checkpoint and data bridge"
+    },
+    {
+      "id": "rizan-research-cloud.service",
+      "active": "inactive",
+      "unit_file_state": "disabled",
+      "description": "RIZAN FP Markets cTrader research-cloud runtime"
+    },
+    {
+      "id": "rizan-tp500-bridge.service",
+      "active": "inactive",
+      "unit_file_state": "disabled",
+      "description": "RIZAN TP500 frozen isolated checkpoint and data bridge"
+    },
+    {
+      "id": "rizan-v8frozen-bridge.service",
+      "active": "inactive",
+      "unit_file_state": "disabled",
+      "description": "RIZAN Frozen V8 staging bridge (synthetic account only)"
+    },
+    {
+      "id": "rizan-xau-candles.service",
+      "active": "activating",
+      "unit_file_state": "static",
+      "description": "Independent read-only XAU closed candle collector"
+    },
+    {
+      "id": "rizan-bootstrap125-broker.timer",
+      "active": "inactive",
+      "unit_file_state": "disabled",
+      "description": "Refresh read-only Bootstrap125 broker evidence"
+    },
+    {
+      "id": "rizan-bootstrap125-status.timer",
+      "active": "inactive",
+      "unit_file_state": "disabled",
+      "description": "Refresh sanitized Bootstrap125 status"
+    },
+    {
+      "id": "rizan-bootstrap125-watchdog.timer",
+      "active": "inactive",
+      "unit_file_state": "disabled",
+      "description": "Check V1 role lease freshness every ten seconds"
+    },
+    {
+      "id": "rizan-entry-r2.timer",
+      "active": "active",
+      "unit_file_state": "enabled",
+      "description": "Refresh independent R2 entry observation"
+    },
+    {
+      "id": "rizan-manual-r3.timer",
+      "active": "active",
+      "unit_file_state": "enabled",
+      "description": "Refresh the independent manual R3 feed"
+    },
+    {
+      "id": "rizan-xau-candles.timer",
+      "active": "active",
+      "unit_file_state": "enabled",
+      "description": "Refresh XAU candles independently of GitHub Actions and browser sessions"
+    }
+  ],
+  "decision": "No legacy engine bridge or research-cloud runtime active: no service stopped. Preserve R2/manual R3/XAU data readers and timers per user's data-service constraint; intermittent failed status observed for two readers, not cBot fault. Old journal kept intact. User reported v107 launch, preserved v106 header is by design; build identity and internal funded flag need corroborating cTrader journal. A single account lease is not a complete inventory of cloud cBot UI instances. No orders sent or account changes performed by audit.",
+  "qualification": {
+    "deposit_receipt_verified": true,
+    "real_broker_balance_observed": true,
+    "production_journal_progress_confirmed": true,
+    "actual_order_execution_unverified": true,
+    "full_rolling_replay_unfinished": true
+  }
+}
