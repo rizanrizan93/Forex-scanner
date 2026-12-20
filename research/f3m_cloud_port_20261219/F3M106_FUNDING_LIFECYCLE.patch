@@ -1,0 +1,375 @@
+--- /dev/null
++++ b/RizanF3Medium/FundingLifecycle.cs
+@@ -0,0 +1,58 @@
++namespace Rizan.CTrader;
++
++// Immutable broker transaction receipts; no balance-delta inference.
++internal sealed record ExternalCashFlow(long Id,DateTime At,double Amount,double BalanceAfter,double? EquityAfter);
++internal sealed record FundingBaseline(double Balance,double Equity,long[] TransactionIds,DateTime Observed);
++
++internal sealed class FundingLifecycle
++{
++    private readonly Dictionary<long,ExternalCashFlow> seen=new();
++    private readonly HashSet<long> baseline;
++    private DateTime lastFlow;
++    private long lastFlowId;
++    private double units,navPeak;
++    internal double NetContribution{get;private set;}
++    internal double? AdjustedMaximumDrawdown{get;private set;}=0;
++    internal bool HasSeen(long id)=>baseline.Contains(id)||seen.ContainsKey(id);
++    internal FundingLifecycle(FundingBaseline initial)
++    {
++        if(!double.IsFinite(initial.Balance)||!double.IsFinite(initial.Equity)||initial.Balance<0||initial.Equity<0||
++           initial.Observed.Kind!=DateTimeKind.Utc||initial.TransactionIds.Distinct().Count()!=initial.TransactionIds.Length)
++            throw new InvalidDataException("FUNDING_BASELINE_INVALID");
++        baseline=initial.TransactionIds.ToHashSet();
++        lastFlow=initial.Observed;lastFlowId=long.MinValue;
++        if(initial.Equity>0){units=initial.Equity;navPeak=1;}
++    }
++    private void Mark(double equity)
++    {
++        if(AdjustedMaximumDrawdown is not double dd||units<=0)return;
++        double nav=equity/units;
++        if(!double.IsFinite(nav)){AdjustedMaximumDrawdown=null;return;}
++        navPeak=Math.Max(navPeak,nav);
++        if(navPeak>0)AdjustedMaximumDrawdown=Math.Max(dd,(navPeak-nav)/navPeak);
++    }
++    internal ExternalCashFlow[] Observe(double equity,DateTime at,ExternalCashFlow[] flows)
++    {
++        if(!double.IsFinite(equity)||at.Kind!=DateTimeKind.Utc)throw new InvalidDataException("FUNDING_OBSERVATION_INVALID");
++        var fresh=new List<ExternalCashFlow>();
++        foreach(var f in flows.OrderBy(x=>x.At).ThenBy(x=>x.Id))
++        {
++            if(baseline.Contains(f.Id))throw new InvalidDataException("FUNDING_BASELINE_RECEIPT_REPEATED");
++            if(seen.TryGetValue(f.Id,out var prior)){if(prior!=f)throw new InvalidDataException("FUNDING_RECEIPT_CHANGED");continue;}
++            if(f.At.Kind!=DateTimeKind.Utc||f.At<lastFlow||f.At>at||
++               (f.At==lastFlow&&f.Id<=lastFlowId)||!double.IsFinite(f.Amount)||f.Amount==0||
++               !double.IsFinite(f.BalanceAfter)||(f.EquityAfter.HasValue&&!double.IsFinite(f.EquityAfter.Value)))
++                throw new InvalidDataException("FUNDING_RECEIPT_INVALID_OR_LATE");
++            seen.Add(f.Id,f);lastFlow=f.At;lastFlowId=f.Id;NetContribution+=f.Amount;fresh.Add(f);
++            if(AdjustedMaximumDrawdown==null)continue;
++            // Use broker transaction equity, never infer it from current balance or a later quote.
++            if(f.EquityAfter is not double after){AdjustedMaximumDrawdown=null;continue;}
++            double before=after-f.Amount;
++            if(units==0&&before==0&&after>0&&f.Amount>0){units=after;navPeak=1;continue;}
++            if(units<=0||before<=0||after<=0){AdjustedMaximumDrawdown=null;continue;}
++            Mark(before);double nav=before/units;units+=f.Amount/nav;
++            if(!double.IsFinite(units)||units<=0)AdjustedMaximumDrawdown=null;
++        }
++        Mark(equity);return fresh.ToArray();
++    }
++}
+--- a/RizanF3Medium/BrokerNativeEngine.cs
++++ b/RizanF3Medium/BrokerNativeEngine.cs
+@@ -31,14 +31,33 @@
+     private readonly Data empty = new();
+     private readonly Tape emptyTape = new(new(), new());
+     private readonly DateTime birth;
+-    internal readonly Arm Primary;
++    internal Arm Primary {get;private set;}
++    private readonly Action<Host> connectPrimary;
++    private bool primaryPaper;
++    internal bool PrimaryFunded{get;private set;}
++    // A zero-balance placeholder never sees a financial frame. A real first
++    // deposit creates the primary native wallet exactly once; shadows are retained.
++    internal void FundPrimary(double balance, double equity, double contribution, bool flat)
++    {
++        if(PrimaryFunded||!flat||balance<=0||Math.Abs(balance-equity)>1e-6||Math.Abs(balance-contribution)>1e-6)
++            throw new InvalidDataException("FIRST_FUNDING_REQUIRES_VERIFIED_FLAT_BROKER_CONTRIBUTION");
++        Primary=Create("I",100,1,true,balance,connectPrimary,null);
++        PrimaryFunded=true;
++        if(primaryPaper&&paperLatency!=null)Primary.Scope.Run(()=>Primary.Wallet.InstallObservedLatency(Primary.Scope.Id,paperLatency));
++    }
++    internal void ApplyExternalCashFlow(double amount,bool inPrimaryScope)
++    {
++        if(!PrimaryFunded)throw new InvalidOperationException("PRIMARY_NOT_FUNDED");
++        if(inPrimaryScope)ReplaySizing.ExternalContribution(amount);
++        else Primary.Scope.Run(()=>ReplaySizing.ExternalContribution(amount));
++    }
+     internal Host PrimaryHost => Primary.Wallet.BrokerHost;
+     internal string Mode { get; private set; } = "I";
+     internal DateTime PrimaryClock=>Primary.Wallet.BrokerClock;
+     internal void BrokerReceipt(DateTime at,Rizan.CTrader.BrokerQuote[] quotes)=>Primary.Wallet.ReceiveBrokerReceipt(at,quotes);
+     Func<string,DateTime,DateTime,Rizan.CTrader.PaperMarketFrame[]>? paperLatency;
+     internal void InstallObservedLatency(Func<string,DateTime,DateTime,Rizan.CTrader.PaperMarketFrame[]> receipt,bool primaryPaper){
+-        paperLatency=receipt;
++        paperLatency=receipt;this.primaryPaper=primaryPaper;
+         foreach(var arm in arms)arm.Scope.Run(()=>arm.Wallet.InstallObservedLatency(arm.Scope.Id,receipt));
+         if(primaryPaper)Primary.Scope.Run(()=>Primary.Wallet.InstallObservedLatency(Primary.Scope.Id,receipt));
+     }
+@@ -46,7 +65,7 @@
+     internal BrokerNativeEngine(DateTime birth, F3mDailyFeed daily, double balance,
+         Action<Host> connectPrimary, Action<Host>? connectShadow = null,NativeRecoveryBootstrap? recovery=null)
+     {
+-        this.birth = birth;
++        this.birth = birth;this.connectPrimary=connectPrimary;
+         this.daily = daily;
+         configureShadow=connectShadow;
+         if(recovery!=null)
+@@ -69,7 +88,9 @@
+         foreach (int cost in new[] { 1, 2 })
+             if(!recoveredKeys.Contains((birth,mode,capital,cost)))arms.Add(Create(mode, capital, cost, false, 0, connectShadow,
+                 evidence.Receive(mode, capital, cost)));
++        if(!double.IsFinite(balance)||balance<0)throw new InvalidDataException("PRIMARY_INITIAL_BALANCE_INVALID");
+         Primary = Create("I", 100, 1, true, balance, connectPrimary, null);
++        PrimaryFunded=balance>0;
+     }
+ 
+     private Arm Create(string mode, int capital, int cost, bool primary, double balance,
+@@ -157,7 +178,7 @@
+ 
+     private void Each(Action<Arm> action)
+     {
+-        Primary.Scope.Run(()=>action(Primary));
++        if(PrimaryFunded)Primary.Scope.Run(()=>action(Primary));
+         foreach(var arm in arms)arm.Scope.Run(()=>action(arm));
+     }
+ }
+--- a/RizanF3Medium/RizanF3MediumRobot.cs
++++ b/RizanF3Medium/RizanF3MediumRobot.cs
+@@ -19,8 +19,8 @@
+ {
+     [Parameter("Order",DefaultValue=OrderSwitch.No,Group="Execution")]
+     public OrderSwitch Order {get;set;}
+-    [Parameter("Instance key",DefaultValue="F3M105",Group="Execution")]
+-    public string InstanceKey {get;set;}="F3M105";
++    [Parameter("Instance key",DefaultValue="F3M106",Group="Execution")]
++    public string InstanceKey {get;set;}="F3M106";
+     [Parameter("EURUSD symbol",DefaultValue="EURUSD",Group="Symbols")]
+     public string EuroSymbol {get;set;}="EURUSD";
+     [Parameter("XAUUSD symbol",DefaultValue="XAUUSD",Group="Symbols")]
+@@ -63,6 +63,8 @@
+     private bool readingArchive;private int archiveRows;private DateTime? archiveFirst;
+     private DateTime? historyRequestedFrom;
+     private readonly EquityDrawdownTracker actualDrawdown=new();
++    private FundingLifecycle? funding;
++    private readonly ConcurrentDictionary<long,byte> knownFunding=new();
+     private MarketObservation? currentObservation;
+     private readonly ObservedQuoteTape quoteTape=new();
+     private readonly Queue<PaperReceipt> replayPaper=new();
+@@ -82,7 +84,7 @@
+                 InstanceKey.Any(c=>!char.IsLetterOrDigit(c)))throw new InvalidOperationException("INSTANCE_KEY_ALPHANUMERIC_1_TO_12");
+             if(Account.Asset.Name!="USD"||Account.AccountType!=AccountType.Hedged)
+                 throw new InvalidOperationException("F3M_REQUIRES_USD_HEDGED_ACCOUNT");
+-            Print("F3M_STARTUP build=1.0.5 order={0} instance={1}",Order,InstanceKey);
++            Print("F3M_STARTUP build=1.0.6 order={0} instance={1}",Order,InstanceKey);
+             prefix="F3M:"+InstanceKey+"|";
+             symbols=new[]{EuroSymbol,GoldSymbol,BitcoinSymbol}.Select(Symbols.GetSymbol).ToArray();
+             if(symbols.Any(s=>s==null)||symbols.Select(s=>s.Name).Distinct().Count()!=3)
+@@ -233,8 +235,11 @@
+         birth=main!.Invoke(()=>Utc(Server.TimeInUtc).Date);
+         if(Order==OrderSwitch.Yes&&main.Invoke(()=>Positions.Any(p=>p.Label.StartsWith(prefix,StringComparison.Ordinal))))throw new InvalidOperationException("MANAGED_POSITIONS_EXIST_WITHOUT_MATCHING_JOURNAL");
+         if(!EnsureBrokerTail())return;
+-        bootstrap=new(birth){Pulse=Pulse};double balance=Order==OrderSwitch.Yes?main.Invoke(()=>Account.Balance):100;
+-        var header=new JournalHeader(4,accountNumber,InstanceKey,Order.ToString(),mapped,birth,balance,bootstrap.FeatureStart,typeof(RizanF3Medium).Module.ModuleVersionId.ToString(),contracts);
++        bootstrap=new(birth){Pulse=Pulse};
++        var baseline=Order==OrderSwitch.Yes?main.Invoke(ReadFundingBaseline):new FundingBaseline(100,100,Array.Empty<long>(),main.Invoke(()=>Utc(Server.TimeInUtc)));
++        double balance=baseline.Balance;
++        InstallFundingBaseline(baseline);
++        var header=new JournalHeader(4,accountNumber,InstanceKey,Order.ToString(),mapped,birth,balance,bootstrap.FeatureStart,typeof(RizanF3Medium).Module.ModuleVersionId.ToString(),contracts,baseline);
+         journal!.Write("Header",header);journal.Flush();bootstrapJournalOpen=true;SetStartupStage("history_prepare");
+         DateTime since=bootstrap.FeatureStart;
+         for(int round=0;;round++){
+@@ -317,6 +322,7 @@
+                 bootstrap.Supply(prices[0],prices[1],prices[2],at);
+                 for(int j=0;j<3;j++)prices[j]=new();
+                 bootstrap.Replay();bootstrap.Complete();daily=bootstrap.Daily;signals=bootstrap.Signals;logical=at;
++                InstallFundingBaseline(header.Funding??throw new InvalidDataException("FUNDING_BASELINE_MISSING"));
+                 CreateEngine(header.InitialBalance);booted=true;has=records.MoveNext();continue;
+             }
+             if(row.Kind!="Event"||!booted)throw new InvalidDataException("JOURNAL_UNEXPECTED_RECORD");
+@@ -424,11 +430,15 @@
+             var observation=ObserveMarket();
+             worker!.Post(()=>{
+                 currentObservation=observation;var now=observation.Observed;
+-                PollSnapshot(now);Advance(now);journal!.Flush();
++                PollSnapshot(now);
++                if(Order==OrderSwitch.Yes&&observation.State is {} state&&state.CashFlows?.Length>0)
++                    Record(new("FundingObservation",logical,now));
++                Advance(now);journal!.Flush();
+                 if(now>=lastTelemetry.AddSeconds(60)){
+                     lastTelemetry=now;
+                     var h=engine!.PrimaryHost;var mode=engine.Mode;var bal=h.Account.Balance;var eq=h.Account.Equity;var margin=h.Account.Margin;var count=h.Positions.Count;var dd=observation.MaximumDrawdown;var valid=ValidSnapshot(now);int wallets=engine.ActiveShadowWallets;
+                     BeginInvokeOnMainThread(()=>Print("F3M_STATUS order={0} donor={1} balance={2:F2} equity={3:F2} margin={4:F2} positions={5} XAU_snapshot={6} shadows={7} actual_account_floating_dd_pct={8:F4}",Order,mode,bal,eq,margin,count,valid,wallets,100*dd));
++                    if(Order==OrderSwitch.Yes){var adjusted=funding?.AdjustedMaximumDrawdown;var net=funding?.NetContribution;var funded=engine.PrimaryFunded;var so=observation.State?.StopOutLevel;BeginInvokeOnMainThread(()=>Print("F3M_FUNDING funded={0} net_external={1} adjusted_dd_pct={2} broker_stop_out_level={3}",funded,net,adjusted.HasValue?(100*adjusted.Value).ToString("F4",CultureInfo.InvariantCulture):"unavailable",so));}
+                 }
+             });
+         }catch(Exception e){Fault(e);}
+@@ -477,7 +487,10 @@
+ 
+     private void Apply(MarketEvent item)
+     {
+-        if(Order==OrderSwitch.Yes&&item.State!=null&&item.State.Observed>=engine!.PrimaryClock){cached=item.State;foreign=cached.Foreign;Sync(engine.PrimaryHost,cached);}
++        if(Order==OrderSwitch.Yes&&item.State!=null&&item.State.Observed>=engine!.PrimaryClock&&(cached==null||item.State.Observed>=cached.Observed)){
++            cached=item.State;foreign=cached.Foreign;ApplyFunding(cached,false);Sync(engine.PrimaryHost,cached);
++        }
++        if(item.Kind=="FundingObservation")return;
+         if(item.Kind=="Open")
+         {
+             var f=item.Frame!;var selected=Source(()=>signals!.Open(f.At,f.Eur,f.Xau,f.Btc));
+@@ -550,6 +563,40 @@
+         &&double.IsFinite(s.Dgs10.Delta)&&double.IsFinite(s.Dfii10.Delta)
+         &&s.Dgs10.AvailableUtc<=now&&s.Dfii10.AvailableUtc<=now;
+ 
++    private ExternalCashFlow[] ReadExternalCashFlows(DateTime now)
++    {
++        return Transactions.Where(t=>Utc(t.Time)<=now).Select(t=>new ExternalCashFlow(t.Id,Utc(t.Time),
++            t.Type==TransactionType.Deposit?Math.Abs(t.Amount):t.Type==TransactionType.Withdrawal?-Math.Abs(t.Amount):throw new InvalidDataException("UNRECOGNIZED_ACCOUNT_TRANSACTION"),
++            t.Balance,t.Equity)).ToArray();
++    }
++    private FundingBaseline ReadFundingBaseline()
++    {
++        var now=Utc(Server.TimeInUtc);double balance=Account.Balance,equity=Account.Equity;
++        var ids=ReadExternalCashFlows(now).Select(f=>f.Id).Distinct().ToArray();
++        if(Account.Balance!=balance)throw new InvalidDataException("FUNDING_BASELINE_CONCURRENT_CHANGE");
++        if(Positions.Count>0||PendingOrders.Count>0)throw new InvalidDataException("NEW_FUNDING_GENERATION_REQUIRES_FLAT_ACCOUNT");
++        return new(balance,equity,ids,now);
++    }
++    private void InstallFundingBaseline(FundingBaseline baseline)
++    {
++        funding=new(baseline);knownFunding.Clear();foreach(long id in baseline.TransactionIds)knownFunding.TryAdd(id,0);
++    }
++    private void ApplyFunding(BrokerState state,bool inPrimaryScope)
++    {
++        var flows=funding!.Observe(state.Equity,state.Observed,state.CashFlows??Array.Empty<ExternalCashFlow>());
++        if(!engine!.PrimaryFunded)
++        {
++            if(state.Balance>0)
++            {
++                if(inPrimaryScope)throw new InvalidDataException("FIRST_FUNDING_DURING_ORDER");
++                engine.FundPrimary(state.Balance,state.Equity,funding.NetContribution,
++                    !state.Foreign&&state.Positions.Length==0&&state.Closed.Length==0);
++            }
++        }
++        else foreach(var f in flows)engine.ApplyExternalCashFlow(f.Amount,inPrimaryScope);
++        foreach(var f in flows)knownFunding.TryAdd(f.Id,0);
++    }
++
+     private BrokerState Capture(){
+         var positions=Positions.Where(p=>p.Label.StartsWith(prefix,StringComparison.Ordinal)).Select(ToVirtual).ToArray();
+         if(historyCount!=History.Count){
+@@ -563,7 +610,8 @@
+         bool other=Positions.Any(p=>!p.Label.StartsWith(prefix,StringComparison.Ordinal))||PendingOrders.Any();
+         var now=Utc(Server.TimeInUtc);var quotes=ticks.Select((t,i)=>new BrokerQuote(canonical[i],Utc(t.LastTick.Time),t.LastTick.Bid,t.LastTick.Ask)).Where(q=>q.At<=now&&q.Bid>0&&q.Ask>=q.Bid).ToArray();
+         actualDrawdown.Observe(Account.Equity);
+-        return new(Account.Balance,Account.Equity,Account.Margin,positions,closedCache.Where(h=>!deliveredClosed.ContainsKey(h.PositionId)).ToArray(),other,now,quotes,actualDrawdown.Peak,actualDrawdown.Maximum);
++        var flows=ReadExternalCashFlows(now).Where(f=>!knownFunding.ContainsKey(f.Id)).ToArray();
++        return new(Account.Balance,Account.Equity,Account.Margin,positions,closedCache.Where(h=>!deliveredClosed.ContainsKey(h.PositionId)).ToArray(),other,now,quotes,actualDrawdown.Peak,actualDrawdown.Maximum,flows,Account.StopOutLevel);
+     }
+     private V.Position ToVirtual(Position p)
+     {
+@@ -601,7 +649,7 @@
+         string request=FormattableString.Invariant($"OPEN|{side}|{symbol}|{volume:R}|{label}|{sl:R}|{tp:R}");
+         return Transaction(host,request,()=>
+         {
+-            if(Order!=OrderSwitch.Yes||faulted||Positions.Any(p=>!p.Label.StartsWith(prefix,StringComparison.Ordinal))||PendingOrders.Any())return new(false,null,"ORDER_NOT_AUTHORIZED",Capture());
++            if(Order!=OrderSwitch.Yes||faulted||!engine!.PrimaryFunded||Positions.Any(p=>!p.Label.StartsWith(prefix,StringComparison.Ordinal))||PendingOrders.Any())return new(false,null,"ORDER_NOT_AUTHORIZED",Capture());
+             int sid=Array.IndexOf(canonical,symbol);var broker=symbols[sid];
+             var direction=side==V.TradeType.Buy?TradeType.Buy:TradeType.Sell;
+             var fresh=ticks[sid].LastTick;
+@@ -661,7 +709,7 @@
+             result=main!.Invoke(execute) with{Request=request};
+             journal.Write("Result",result);journal.Flush();
+         }
+-        cached=result.State;foreign=cached.Foreign;Sync(host,cached);engine!.BrokerReceipt(cached.Observed,cached.Quotes);
++        cached=result.State;foreign=cached.Foreign;ApplyFunding(cached,true);Sync(host,cached);engine!.BrokerReceipt(cached.Observed,cached.Quotes);
+         if(result.Position!=null&&result.Success&&!request.StartsWith("MODIFY|",StringComparison.Ordinal))host.OnFillEvidence?.Invoke(host.Server.TimeInUtc,
+             request.StartsWith("OPEN|",StringComparison.Ordinal)?"entry":"close");
+         return new(){IsSuccessful=result.Success,Position=result.Position,Error=result.Error};
+@@ -689,10 +737,10 @@
+ internal sealed record MarketEvent(string Kind,DateTime Minute,DateTime Observed,MarketFrame? Frame=null,
+     string? Symbol=null,double Bid=0,double Ask=0,X.ExternalSnapshot? Snapshot=null,BrokerState? State=null,double EquityPeak=0,double MaximumDrawdown=0);
+ internal sealed record BrokerState(double Balance,double Equity,double Margin,V.Position[] Positions,
+-    V.HistoricalTrade[] Closed,bool Foreign,DateTime Observed,BrokerQuote[] Quotes,double EquityPeak=0,double MaximumDrawdown=0);
++    V.HistoricalTrade[] Closed,bool Foreign,DateTime Observed,BrokerQuote[] Quotes,double EquityPeak=0,double MaximumDrawdown=0,ExternalCashFlow[]? CashFlows=null,double StopOutLevel=0);
+ internal sealed record BrokerResult(bool Success,V.Position? Position,string Error,BrokerState State,string Request="");
+ internal sealed record JournalHeader(int Version,long Account,string Key,string Order,string[] Symbols,
+-    DateTime Birth,double InitialBalance,DateTime WarmStart,string Build,BrokerContract[] Contracts);
++    DateTime Birth,double InitialBalance,DateTime WarmStart,string Build,BrokerContract[] Contracts,FundingBaseline? Funding=null);
+ internal sealed record BrokerContract(double PipSize,double PipValue,double TickSize,double Minimum,
+     double Maximum,double Step,double LongRatio,double ShortRatio,double Leverage);
+ internal sealed record JournalRecord(string Kind,JsonElement Data);
+--- a/RizanF3Medium/RizanF3Medium.csproj
++++ b/RizanF3Medium/RizanF3Medium.csproj
+@@ -1,5 +1,5 @@
+ <Project Sdk="Microsoft.NET.Sdk">
+-<PropertyGroup><TargetFramework>net6.0</TargetFramework><LangVersion>latest</LangVersion><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><DefineConstants>REPLAY</DefineConstants><Version>1.0.5</Version><AlgoName>RizanF3Medium</AlgoName><AlgoPublish>false</AlgoPublish><IncludeSource>true</IncludeSource><Deterministic>true</Deterministic><CheckEolTargetFramework>false</CheckEolTargetFramework></PropertyGroup>
++<PropertyGroup><TargetFramework>net6.0</TargetFramework><LangVersion>latest</LangVersion><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><DefineConstants>REPLAY</DefineConstants><Version>1.0.6</Version><AlgoName>RizanF3Medium</AlgoName><AlgoPublish>false</AlgoPublish><IncludeSource>true</IncludeSource><Deterministic>true</Deterministic><CheckEolTargetFramework>false</CheckEolTargetFramework></PropertyGroup>
+ <ItemGroup><PackageReference Include="cTrader.Automate" Version="1.0.21" /></ItemGroup>
+ <ItemGroup><EmbeddedResource Include="profiles/*.json" /></ItemGroup>
+ <PropertyGroup Condition="'$(F3MPrivateTokenFile)' != ''"><DefineConstants>$(DefineConstants);F3M_PRIVATE</DefineConstants><IncludeSource>false</IncludeSource></PropertyGroup>
+--- a/port-tests/Program.cs
++++ b/port-tests/Program.cs
+@@ -400,6 +400,61 @@
+     catch(InvalidDataException){rejected=true;}Check(rejected,"A foreign-symbol archive page was accepted");
+ });
+ 
++Test("funding_zero_start_waits_without_financial_halt_then_funds_once",()=>{
++    var at=new DateTime(2026,1,5,9,0,0,DateTimeKind.Utc);
++    var feed=new F3mDailyFeed(at.Date);int requests=0;
++    var engine=new BrokerNativeEngine(at.Date,feed,0,host=>{
++        host.BrokerOpen=(side,symbol,volume,label,sl,tp,comment)=>{requests++;throw new Exception("UNEXPECTED_FIXTURE_ORDER");};
++    });
++    var q=new F3mBrokerWalletQuote(at,1.1,1.1001);
++    engine.Open(new(at,at,null,q,null),Array.Empty<SeedPoint>());
++    engine.Close(at.AddMinutes(1));
++    Check(!engine.PrimaryFunded&&requests==0,"Zero capital generated native primary orders");
++    int shadows=engine.ActiveShadowWallets;
++    engine.FundPrimary(50,50,50,true);
++    bool rejected=false;try{engine.FundPrimary(50,50,50,true);}catch(InvalidDataException){rejected=true;}
++    Check(rejected&&engine.PrimaryFunded&&engine.ActiveShadowWallets==shadows,"First funding replaced shadows or restarted primary twice");
++    var later=at.AddMinutes(1);
++    engine.Open(new(later,later,null,q with{At=later},null),Array.Empty<SeedPoint>());
++    engine.Close(later.AddMinutes(1));
++    engine.Primary.Scope.Run(()=>{
++        ReplaySizing.Settle(-1);
++        var audit=ReplaySizing.Audit();
++        Check((double)audit.GetType().GetProperty("SettledBalance")!.GetValue(audit)! ==49,"First real loss did not use actual funding");
++    });
++});
++Test("funding_deposit_before_first_open_and_after_month_preserves_settled_cash",()=>{
++    var at=new DateTime(2026,1,5,9,0,0,DateTimeKind.Utc);
++    var engine=new BrokerNativeEngine(at.Date,new F3mDailyFeed(at.Date),0,_=>{});
++    bool reject=false;try{engine.FundPrimary(50,50,0,true);}catch(InvalidDataException){reject=true;}
++    Check(reject&&!engine.PrimaryFunded,"Unverified funding activated primary");
++    engine.FundPrimary(50,50,50,true);
++    engine.Primary.Scope.Run(()=>ReplaySizing.Settle(-10));
++    engine.ApplyExternalCashFlow(50,false);
++    engine.Primary.Scope.Run(()=>{
++        var audit=ReplaySizing.Audit();
++        Check((double)audit.GetType().GetProperty("SettledBalance")!.GetValue(audit)! ==90,"Additional deposit lost or counted twice");
++    });
++});
++Test("funding_receipts_unitized_drawdown_restart_and_duplicates",()=>{
++    var at=new DateTime(2026,1,1,0,0,0,DateTimeKind.Utc);
++    var baseline=new FundingBaseline(50,50,new long[]{7},at);
++    var receipt=new ExternalCashFlow(8,at.AddMonths(1),50,90,90);
++    FundingLifecycle Run(){
++        var book=new FundingLifecycle(baseline);
++        Check(book.Observe(40,at.AddDays(10),Array.Empty<ExternalCashFlow>()).Length==0,"Invented flow");
++        Check(book.Observe(90,receipt.At,new[]{receipt}).Length==1,"Deposit not applied");
++        Check(book.Observe(81,receipt.At.AddMinutes(1),new[]{receipt}).Length==0,"Duplicate receipt credited");
++        Check(book.NetContribution==50&&Math.Abs(book.AdjustedMaximumDrawdown!.Value-.28)<1e-10,"Unitized drawdown not conserved");
++        return book;
++    }
++    var original=Run();var replay=Run();Check(original.NetContribution==replay.NetContribution&&original.AdjustedMaximumDrawdown==replay.AdjustedMaximumDrawdown,"Restored accounting differs");
++    bool blocked=false;try{original.Observe(81,receipt.At.AddMinutes(2),new[]{receipt with{Amount=51}});}catch(InvalidDataException){blocked=true;}
++    Check(blocked,"Changed receipt accepted");
++    var noEquity=new FundingLifecycle(baseline);noEquity.Observe(90,receipt.At,new[]{receipt with{EquityAfter=null}});
++    Check(noEquity.AdjustedMaximumDrawdown==null&&noEquity.NetContribution==50,"Missing broker equity fabricated adjusted DD");
++});
++
+ var output=System.IO.Path.GetFullPath(args.Length>0?args[0]:"PORT_TEST_RESULTS.json");
+ System.IO.File.WriteAllText(output,JsonSerializer.Serialize(new{classification="SYNTHETIC_PORT_INTEGRATION_TESTS",
+     liveBrokerTested=false,historicalFinancialParity=false,results},new JsonSerializerOptions{WriteIndented=true}));
+--- a/RizanF3Medium/native_replay/ReplaySizing.cs
++++ b/RizanF3Medium/native_replay/ReplaySizing.cs
+@@ -25,6 +25,8 @@
+ static int settlements {get=>A2.settlements;set=>A2.settlements=value;}
+ 
+  internal static void Reset(){balance=peak=global::Cp220ShadowCapital.Initial;settlements=0;decisions.Clear();}
++ // Called exclusively from verified external account transaction receipts.
++ internal static void ExternalContribution(double amount){if(!double.IsFinite(amount)||amount==0)throw new InvalidDataException("INVALID_EXTERNAL_CONTRIBUTION");balance+=amount;if(!double.IsFinite(balance))throw new InvalidDataException("INVALID_SETTLED_BALANCE");peak=Math.Max(peak,balance);}
+  internal static void Settle(double pnl){balance+=pnl;if(balance<=0||!double.IsFinite(balance))throw new Exception("INVALID_SETTLED_BALANCE");peak=Math.Max(peak,balance);settlements++;}
+  internal static double Factor(string sym,DateTime now){symbol=sym;at=now;lastDd=100*Math.Max(0,peak-balance)/peak;return Enabled?(sym=="XAUUSD"&&lastDd>30?.9:1.05):1;}
+  internal static double Cap(double risk,double factor,double hard){double effective=Math.Min(risk*factor,hard);decisions.Add(new{At=at,Symbol=symbol,SettledBalance=balance,Peak=peak,DD=lastDd,RequestedFactor=factor,EffectiveFactor=effective/risk,ClippingReason=effective<risk*factor-1e-12?"FROZEN_INSTRUMENT_RISK_CAP":"NONE"});return effective;}
