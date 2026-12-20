@@ -1,0 +1,188 @@
+{
+  "classification": "FUNDING_LIFECYCLE_SDK_CANDIDATE_NOT_LIVE_CERTIFIED",
+  "base_source_sha256": "451184f2a84c527a17d472d5f2bc1f9d2293bddd5885df85b9d72515112bd827",
+  "candidate_commit": "a5e60b405cb1cad3612db656ffdcfc505dc76a00",
+  "run": 50644363571,
+  "artifact": 17372764866,
+  "algo": {
+    "filename": "RizanF3Medium_FundingLifecycle_v1.0.6_20261220.algo",
+    "bytes": 921634,
+    "sha256": "a5d72c5379609ea2539d676ddc0a7bc9a581ce4d8b3347c162d7e6499f99c4e5",
+    "token_free": true,
+    "default_order": "No",
+    "default_instance_key": "F3M106",
+    "access_rights": "None"
+  },
+  "source_zip": {
+    "filename": "F3M_V106_SOURCE_CHECKPOINT_20261220.zip",
+    "sha256": "3143ebd8e51bb951a6ef5d362566ac3daee68576454ef8aee8aab6074d205206"
+  },
+  "test_results": {
+    "classification": "SYNTHETIC_PORT_INTEGRATION_TESTS",
+    "liveBrokerTested": false,
+    "historicalFinancialParity": false,
+    "results": [
+      {
+        "name": "original_18_wallet_fixture",
+        "pass": true
+      },
+      {
+        "name": "original_medium_40_selector_fixtures",
+        "pass": true
+      },
+      {
+        "name": "original_warm_recovery_policy",
+        "pass": true
+      },
+      {
+        "name": "original_evidence_causality",
+        "pass": true
+      },
+      {
+        "name": "original_source15_chronology",
+        "pass": true
+      },
+      {
+        "name": "original_seed_trial_and_risk",
+        "pass": true
+      },
+      {
+        "name": "original_caae_watermark",
+        "pass": true
+      },
+      {
+        "name": "older_cohorts_replay_native_finances_and_promote_without_reset",
+        "pass": true
+      },
+      {
+        "name": "recovery_cohort_membership_matches_frozen_2023_2024_2026",
+        "pass": true
+      },
+      {
+        "name": "closed_daily_import_matches_minute_aggregation_and_rejects_partial",
+        "pass": true
+      },
+      {
+        "name": "observed_quote_seed_open_close_and_gap_chronology",
+        "pass": true
+      },
+      {
+        "name": "streaming_router_matches_original_selection",
+        "pass": true
+      },
+      {
+        "name": "actual_primary_uses_broker_callbacks_only",
+        "pass": true
+      },
+      {
+        "name": "journal_roundtrip_and_exclusive_writer",
+        "pass": true
+      },
+      {
+        "name": "cloud_entrypoint_requires_no_elevated_access",
+        "pass": true
+      },
+      {
+        "name": "default_order_no_and_no_live_account_block",
+        "pass": true
+      },
+      {
+        "name": "observed_two_second_paper_fill_and_no_clock_rewind",
+        "pass": true
+      },
+      {
+        "name": "utc_snapshot_offsets_and_missing_zone_rejection",
+        "pass": true
+      },
+      {
+        "name": "actual_equity_floating_dd_includes_open_losses_and_survives_restore",
+        "pass": true
+      },
+      {
+        "name": "bootstrap_chunks_preserve_native_rows_and_funding_boundary",
+        "pass": true
+      },
+      {
+        "name": "worker_serialization_and_main_thread_gate",
+        "pass": true
+      },
+      {
+        "name": "history_async_callback_wait_keeps_main_dispatch_and_heartbeat_alive",
+        "pass": true
+      },
+      {
+        "name": "history_async_wait_cancels_and_preserves_sdk_errors",
+        "pass": true
+      },
+      {
+        "name": "history_missing_callback_has_deadline_and_ignores_late_completion",
+        "pass": true
+      },
+      {
+        "name": "history_sdk_timeout_is_propagated_instead_of_swallowed",
+        "pass": true
+      },
+      {
+        "name": "archive_overlap_join_retains_prefix_and_uses_closed_broker_tail",
+        "pass": true
+      },
+      {
+        "name": "packed_rows_random_access_lower_gap_and_checkpoint_chunking",
+        "pass": true
+      },
+      {
+        "name": "broker_tail_checkpoint_partial_restart_is_idempotent_and_wire_compatible",
+        "pass": true
+      },
+      {
+        "name": "packed_metadata_transform_preserves_exact_unchanged_pages_and_changes_only_suffix",
+        "pass": true
+      },
+      {
+        "name": "funding_zero_start_waits_without_financial_halt_then_funds_once",
+        "pass": true
+      },
+      {
+        "name": "funding_deposit_before_first_open_and_after_month_preserves_settled_cash",
+        "pass": true
+      },
+      {
+        "name": "funding_receipts_unitized_drawdown_restart_and_duplicates",
+        "pass": true
+      }
+    ]
+  },
+  "SDKBuild": {
+    "errors": 0,
+    "warnings": 14
+  },
+  "scope": [
+    "zero-start primary deferred until verified genuine transaction and flat broker balance/equity reconcile",
+    "native shadow wallet cohort retained",
+    "external transaction IDs deduped from existing immutable journal event snapshots, no invented balance",
+    "external contribution adjusts settled sizing ledger, not classified as trade pnl",
+    "unitized drawdown invalidated if broker transaction equity missing or arrives late",
+    "SDK stop out level telemetry; no stop-out execution replay model"
+  ],
+  "unchanged": [
+    "strategy profiles",
+    "native strategy selector",
+    "shadow policies",
+    "trade geometry",
+    "margin ceiling",
+    "default order No"
+  ],
+  "deployment": {
+    "broker_orders_sent": false,
+    "live_account_changed": false,
+    "VPS_changed": false,
+    "existing_journal_changed": false,
+    "actual_cloud_startup_verified": false,
+    "new_broker_actual_funding_verified": false,
+    "full_rolling_2012_2026_verified": false,
+    "live_order_execution_verified": false,
+    "monte_carlo_controller_in_loop_verified": false,
+    "artifact_requires_existing_private_bridge_token_in_instance_parameter": true
+  },
+  "recommendation": "Import only as SDK-built candidate; stop old instance before starting new F3M106. Preserve old journal and bridge. Use Order=No first; exact broker funding qualification needs controlled broker observation, and rolling historical parity remains open. Never publish private token."
+}
