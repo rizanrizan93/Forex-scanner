@@ -1,0 +1,149 @@
+{
+  "classification": "2026_FROZEN_SUMMARY_AND_SWITCH_TRACE_CONTROL",
+  "source": "research/f3m_a7c/A7C_PUBLISHED_2026_PARITY.json and A8_WARM_RECOVERY_2026.json",
+  "canonical_frozen_inputs_verified": true,
+  "reference_freeze_branch": "freeze/f3m-native-2023-recovery-20261219",
+  "results": [
+    {
+      "cost": 1,
+      "actual": {
+        "ending": 293.5815999999694,
+        "floating_dd": 44.84082021368634,
+        "max_margin": 26.0209952774639,
+        "baskets": 92,
+        "switches": 4,
+        "evaluations": 191,
+        "missing": 10,
+        "terminal_mode": "I"
+      },
+      "eq": {
+        "ending": true,
+        "floating_dd": true,
+        "max_margin": true,
+        "baskets": true,
+        "switches": true,
+        "switch_dates_and_modes": true,
+        "switch_trace_exact": true,
+        "evaluations": true,
+        "missing_evidence": true,
+        "terminal_mode": true
+      }
+    },
+    {
+      "cost": 2,
+      "actual": {
+        "ending": 287.28910000001,
+        "floating_dd": 45.41003588025768,
+        "max_margin": 26.481445269997646,
+        "baskets": 92,
+        "switches": 4,
+        "evaluations": 191,
+        "missing": 10,
+        "terminal_mode": "I"
+      },
+      "eq": {
+        "ending": true,
+        "floating_dd": true,
+        "max_margin": true,
+        "baskets": true,
+        "switches": true,
+        "switch_dates_and_modes": true,
+        "switch_trace_exact": true,
+        "evaluations": true,
+        "missing_evidence": true,
+        "terminal_mode": true
+      }
+    }
+  ],
+  "warm_reference": [
+    {
+      "year": 2023,
+      "path": "research/f3m_a7c/A8_WARM_RECOVERY_2023.json",
+      "arms": [
+        {
+          "cost": 1,
+          "candidate": 255179.50505329078,
+          "floating_dd": 57.94834339686693,
+          "max_margin": 42.36635582166739,
+          "baskets": 352,
+          "switches": 26,
+          "missing_evidence": 768,
+          "evaluations": 882,
+          "terminal_mode": "X"
+        },
+        {
+          "cost": 2,
+          "candidate": 240434.0829019434,
+          "floating_dd": 58.7664779591309,
+          "max_margin": 46.093355747132314,
+          "baskets": 357,
+          "switches": 28,
+          "missing_evidence": 662,
+          "evaluations": 885,
+          "terminal_mode": "X"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "path": "research/f3m_a7c/A8_WARM_RECOVERY_2024.json",
+      "arms": [
+        {
+          "cost": 1,
+          "candidate": 28941.137609247307,
+          "floating_dd": 55.905616790964366,
+          "max_margin": 43.704689850745424,
+          "baskets": 256,
+          "switches": 14,
+          "missing_evidence": 312,
+          "evaluations": 677,
+          "terminal_mode": "X"
+        },
+        {
+          "cost": 2,
+          "candidate": 24129.624840892717,
+          "floating_dd": 55.37950531005169,
+          "max_margin": 44.21418332378182,
+          "baskets": 259,
+          "switches": 14,
+          "missing_evidence": 295,
+          "evaluations": 676,
+          "terminal_mode": "X"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "path": "research/f3m_a7c/A8_WARM_RECOVERY_2026.json",
+      "arms": [
+        {
+          "cost": 1,
+          "candidate": 293.5815999999694,
+          "floating_dd": 44.84082021368634,
+          "max_margin": 26.0209952774639,
+          "baskets": 92,
+          "switches": 4,
+          "missing_evidence": 10,
+          "evaluations": 191,
+          "terminal_mode": "I"
+        },
+        {
+          "cost": 2,
+          "candidate": 287.28910000001,
+          "floating_dd": 45.41003588025768,
+          "max_margin": 26.481445269997646,
+          "baskets": 92,
+          "switches": 4,
+          "missing_evidence": 10,
+          "evaluations": 191,
+          "terminal_mode": "I"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Matched summary and exact serialized selector switch trace to A7C; warm-reference metric endpoints are identical",
+    "Not full byte-level financial receipt parity or broker tick parity",
+    "2023 and 2024 comparisons pending current rolling execution"
+  ]
+}
