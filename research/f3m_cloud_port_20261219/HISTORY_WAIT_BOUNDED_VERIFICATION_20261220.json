@@ -1,0 +1,23 @@
+{
+  "classification": "SOURCE_PATCH_NOT_DEPLOYED",
+  "base_checkpoint_sha256": "c012dbcd42bcd53f880798ea3ceb9b302d8418473df49d85458ba71b15dd3b40",
+  "patch_sha256": "5fa00ceda4be58a27f40a654cea54c9275e915201ecb3483150e764fd1968407",
+  "test_groups": 25,
+  "all_passed": true,
+  "changes": [
+    "90 second per-request deadline, keeps heartbeat while pending",
+    "Propagate completed SDK TimeoutException instead of swallowing it",
+    "Reject queued SDK work after timeout; ignore late callback completion",
+    "Include symbol, bar count, first and requested date in timeout diagnosis"
+  ],
+  "does_not_complete_missing_history": true,
+  "live_instance_unchanged": true,
+  "broker_source_probe": {
+    "workflow_run": 50605773579,
+    "job_id": 156150637064,
+    "stage": "account_grants",
+    "code": "CH_ACCESS_TOKEN_INVALID"
+  },
+  "historical_financial_parity": false,
+  "cache_source_selection": "pending_user_reply"
+}
