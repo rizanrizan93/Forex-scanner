@@ -1,0 +1,47 @@
+name: F3M106 offline rolling research build
+on:
+  push:
+    branches: [research/f3m106-funding-20261220]
+    paths:
+      - '.github/workflows/f3m106-offline-rolling-build.yml'
+      - 'research/f3m_cloud_port_20261219/F3M106_OFFLINE_ROLLING_HARNESS.patch'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/f3m_cloud_port_20261219/F3M_V105_SOURCE_CHECKPOINT_20261220.zip
+            research/f3m_cloud_port_20261219/F3M106_FUNDING_LIFECYCLE.patch
+            research/f3m_cloud_port_20261219/F3M106_OFFLINE_ROLLING_HARNESS.patch
+            research/f3m_a9/portfolio_bridge/dotnet
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            6.0.x
+            8.0.x
+      - name: Build research-only replay runner (no prices, no VPS, no broker)
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=research/f3m_cloud_port_20261219/F3M_V105_SOURCE_CHECKPOINT_20261220.zip
+          echo "451184f2a84c527a17d472d5f2bc1f9d2293bddd5885df85b9d72515112bd827  $archive" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/work" "$RUNNER_TEMP/runner"
+          unzip -q "$archive" -d "$RUNNER_TEMP/work"
+          cd "$RUNNER_TEMP/work"
+          patch -p1 --batch --forward < "$GITHUB_WORKSPACE/research/f3m_cloud_port_20261219/F3M106_FUNDING_LIFECYCLE.patch"
+          patch -p1 --batch --forward < "$GITHUB_WORKSPACE/research/f3m_cloud_port_20261219/F3M106_OFFLINE_ROLLING_HARNESS.patch"
+          ln -s "$GITHUB_WORKSPACE" repo
+          dotnet build port-tests/F3mPortTests.csproj -c Release -o "$RUNNER_TEMP/runner"
+          # No source archives, account data, cBot deployment or live credentials.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-funding-rolling-runner
+          path: ${{ runner.temp }}/runner
+          retention-days: 7
