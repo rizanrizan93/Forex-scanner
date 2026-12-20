@@ -1,0 +1,52 @@
+name: F3M106 offline research toolchain
+on:
+  push:
+    branches: [research/f3m106-funding-20261220]
+    paths: ['.github/workflows/f3m106-offline-replay-toolchain.yml']
+permissions:
+  contents: read
+jobs:
+  toolchain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/f3m_cloud_port_20261219/F3M_V105_SOURCE_CHECKPOINT_20261220.zip
+            research/f3m_cloud_port_20261219/F3M106_FUNDING_LIFECYCLE.patch
+            research/f3m_a9/portfolio_bridge/dotnet
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build offline-only research toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=research/f3m_cloud_port_20261219/F3M_V105_SOURCE_CHECKPOINT_20261220.zip
+          echo "451184f2a84c527a17d472d5f2bc1f9d2293bddd5885df85b9d72515112bd827  $archive" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/work" "$RUNNER_TEMP/bundle/sdk" "$RUNNER_TEMP/bundle/bridge"
+          unzip -q "$archive" -d "$RUNNER_TEMP/work"
+          cd "$RUNNER_TEMP/work"
+          patch -p1 --batch --forward < "$GITHUB_WORKSPACE/research/f3m_cloud_port_20261219/F3M106_FUNDING_LIFECYCLE.patch"
+          ln -s "$GITHUB_WORKSPACE" repo
+          export NUGET_PACKAGES="$RUNNER_TEMP/bundle/nuget"
+          dotnet restore port-tests/F3mPortTests.csproj
+          root="$(dirname "$(readlink -f "$(command -v dotnet)")")"
+          sdk="$(dotnet --version)"
+          # SDK binaries and package cache only; no repository credentials, user data, logs, or market data.
+          cp "$root/dotnet" "$RUNNER_TEMP/bundle/sdk/"
+          for d in host packs shared sdk sdk-manifests; do mkdir -p "$RUNNER_TEMP/bundle/sdk/$d"; done
+          cp -a "$root/host/fxr/" "$RUNNER_TEMP/bundle/sdk/host/"
+          cp -a "$root/sdk/$sdk" "$RUNNER_TEMP/bundle/sdk/sdk/"
+          for d in "$root"/shared/*/8.*; do dest="$RUNNER_TEMP/bundle/sdk/shared/$(basename "$(dirname "$d")")"; mkdir -p "$dest"; cp -a "$d" "$dest/"; done
+          for d in "$root"/packs/*/8.*; do dest="$RUNNER_TEMP/bundle/sdk/packs/$(basename "$(dirname "$d")")"; mkdir -p "$dest"; cp -a "$d" "$dest/"; done
+          cp -a "$GITHUB_WORKSPACE/research/f3m_a9/portfolio_bridge/dotnet/." "$RUNNER_TEMP/bundle/bridge/"
+          tar -C "$RUNNER_TEMP/bundle" -czf "$RUNNER_TEMP/offline-replay-toolchain.tar.gz" sdk nuget bridge
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-replay-toolchain
+          path: ${{ runner.temp }}/offline-replay-toolchain.tar.gz
+          retention-days: 2
