@@ -1,0 +1,102 @@
+{
+  "classification": "STATIC_BROKER_CONTRACT_SENSITIVITY_NOT_HISTORICAL_BROKER_EXECUTION_PARITY",
+  "run_id": 50653860656,
+  "broker_audit_run": 50653390768,
+  "window": "2026-01-01T00:00Z until 2026-10-09T20:59Z exclusive",
+  "observed_static_contracts": {
+    "EURUSD": {
+      "min": 1000,
+      "max": 5000000,
+      "step": 1000,
+      "pip": 0.0001,
+      "margin_ratio": 0.004996765695750406
+    },
+    "XAUUSD": {
+      "min": 1,
+      "max": 2000,
+      "step": 1,
+      "pip": 0.01,
+      "margin_ratio_buy": 0.005001216807807257,
+      "margin_ratio_sell": 0.004998482408240387
+    },
+    "BTCUSD": {
+      "min": 0.01,
+      "max": 10,
+      "step": 0.01,
+      "pip": 1,
+      "margin_ratio": 0.019995435824431376
+    }
+  },
+  "rows": [
+    {
+      "initial": 100,
+      "cost": 1,
+      "ending_balance": 293.5815999999694,
+      "dd_cashflow_adjusted_pct": 44.84082021368634,
+      "max_margin_pct": 26.027327787505147,
+      "minimum_margin_level_pct": 384.2115518597598,
+      "orders": 95,
+      "rejected": 0,
+      "reconciled": true,
+      "ending_balance_matches": true,
+      "order_ledger_matches": true,
+      "switch_trace_matches": true,
+      "cashflows_match": true,
+      "receipt_sha256": "c57a0ef40de18bfe2513d3b87bb5fdf5bd89dd6b57aec0e91b44ed20f3116102"
+    },
+    {
+      "initial": 100,
+      "cost": 2,
+      "ending_balance": 287.28910000001,
+      "dd_cashflow_adjusted_pct": 45.41003588025768,
+      "max_margin_pct": 26.48788983586805,
+      "minimum_margin_level_pct": 377.53101745608666,
+      "orders": 95,
+      "rejected": 0,
+      "reconciled": true,
+      "ending_balance_matches": true,
+      "order_ledger_matches": true,
+      "switch_trace_matches": true,
+      "cashflows_match": true,
+      "receipt_sha256": "c006ef257bd45721f0a2efb3d690044891ef1ad630d9a066d409829e845f1c7d"
+    },
+    {
+      "initial": 50,
+      "cost": 1,
+      "ending_balance": 289.13359999997215,
+      "dd_cashflow_adjusted_pct": 45.3344144804989,
+      "max_margin_pct": 26.292192771069697,
+      "minimum_margin_level_pct": 380.3410421896565,
+      "orders": 94,
+      "rejected": 0,
+      "reconciled": true,
+      "ending_balance_matches": true,
+      "order_ledger_matches": true,
+      "switch_trace_matches": true,
+      "cashflows_match": true,
+      "receipt_sha256": "dcdb083c407eda5ac084054744f647fcff71dab575ff8344d8cfcbdc09fde954"
+    },
+    {
+      "initial": 50,
+      "cost": 2,
+      "ending_balance": 278.4286000000069,
+      "dd_cashflow_adjusted_pct": 45.889200818181756,
+      "max_margin_pct": 30.100676146120183,
+      "minimum_margin_level_pct": 332.2184508898132,
+      "orders": 92,
+      "rejected": 0,
+      "reconciled": true,
+      "ending_balance_matches": true,
+      "order_ledger_matches": true,
+      "switch_trace_matches": true,
+      "cashflows_match": true,
+      "receipt_sha256": "baabfdbbd989379d068bbe13b51d7fe2f1ec2883e5e40b579a7bdb56363fe398"
+    }
+  ],
+  "limits": [
+    "Static snapshot ratios and lot sizes applied across simulated wallets; no historical broker dynamic leverage or real tick fills",
+    "No BTC trades in primary controls; BTC behavior not demonstrated by these primary rows",
+    "Stop-out liquidation not implemented; compare modeled minimum margin level to actual broker StopOutLevel 20%",
+    "No orders sent to actual broker"
+  ]
+}
