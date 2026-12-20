@@ -1,0 +1,104 @@
+--- a/RizanF3Medium/AsyncSdkOperation.cs
++++ b/RizanF3Medium/AsyncSdkOperation.cs
+@@ -4,20 +4,39 @@
+ internal static class AsyncSdkOperation
+ {
+     internal static T Wait<T>(Action<Action> dispatch,Action<Action<T>> begin,
+-        CancellationToken cancel,Action pulse,TimeSpan? interval=null)
++        CancellationToken cancel,Action pulse,TimeSpan? interval=null,TimeSpan? timeout=null)
+     {
++        var poll=interval??TimeSpan.FromSeconds(2);
++        var budget=timeout??TimeSpan.FromSeconds(90);
++        if(poll<=TimeSpan.Zero||budget<=TimeSpan.Zero)throw new ArgumentOutOfRangeException(nameof(timeout));
+         cancel.ThrowIfCancellationRequested();
++        var clock=System.Diagnostics.Stopwatch.StartNew();
+         var completion=new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
+         using var registration=cancel.Register(()=>completion.TrySetCanceled(cancel));
+-        dispatch(()=>{
+-            if(cancel.IsCancellationRequested)return;
+-            try{begin(value=>completion.TrySetResult(value));}
+-            catch(Exception error){completion.TrySetException(error);}
+-        });
+-        while(true){
+-            cancel.ThrowIfCancellationRequested();
+-            try{return completion.Task.WaitAsync(interval??TimeSpan.FromSeconds(2),cancel).GetAwaiter().GetResult();}
+-            catch(TimeoutException){pulse();}
++        int finished=0;
++        try{
++            dispatch(()=>{
++                if(cancel.IsCancellationRequested||Volatile.Read(ref finished)!=0)return;
++                try{begin(value=>completion.TrySetResult(value));}
++                catch(Exception error){completion.TrySetException(error);}
++            });
++            while(true){
++                cancel.ThrowIfCancellationRequested();
++                var remaining=budget-clock.Elapsed;
++                if(remaining<=TimeSpan.Zero)throw new TimeoutException("SDK_HISTORY_REQUEST_TIMEOUT");
++                try{return completion.Task.WaitAsync(remaining<poll?remaining:poll,cancel).GetAwaiter().GetResult();}
++                catch(TimeoutException){
++                    // A TimeoutException returned by the SDK is a completed failure,
++                    // not a polling interval. Never swallow it and wait forever.
++                    if(completion.Task.IsCompleted)return completion.Task.GetAwaiter().GetResult();
++                    if(clock.Elapsed>=budget)throw new TimeoutException("SDK_HISTORY_REQUEST_TIMEOUT");
++                    pulse();
++                }
++            }
++        }
++        finally{
++            Interlocked.Exchange(ref finished,1);
++            completion.TrySetCanceled();
+         }
+     }
+ }
+--- a/RizanF3Medium/RizanF3MediumRobot.cs
++++ b/RizanF3Medium/RizanF3MediumRobot.cs
+@@ -118,8 +118,16 @@
+             int index=sid;loadingSymbol=sid;SetStartupStage("history_"+canonical[sid]);
+             while(main!.Invoke(()=>bars[index].Count==0||Utc(bars[index].OpenTimes[0])>since)){
+                 worker!.Cancel.ThrowIfCancellationRequested();
+-                int added=AsyncSdkOperation.Wait<int>(BeginInvokeOnMainThread,
+-                    callback=>bars[index].LoadMoreHistoryAsync(args=>callback(args.Count)),worker.Cancel,Pulse);
++                int added;
++                try{
++                    added=AsyncSdkOperation.Wait<int>(BeginInvokeOnMainThread,
++                        callback=>bars[index].LoadMoreHistoryAsync(args=>callback(args.Count)),worker.Cancel,Pulse);
++                }catch(TimeoutException error){
++                    var detail=main.Invoke(()=>" symbol="+canonical[index]+" bars="+bars[index].Count+
++                        " first="+(bars[index].Count==0?"none":Utc(bars[index].OpenTimes[0]).ToString("O"))+
++                        " requested="+since.ToString("O"));
++                    throw new TimeoutException("BROKER_HISTORY_REQUEST_TIMED_OUT"+detail,error);
++                }
+                 Pulse();if(added==0)break;
+             }
+             ReportStartupProgress(true);
+--- a/port-tests/Program.cs
++++ b/port-tests/Program.cs
+@@ -301,6 +301,28 @@
+     bool failed=false;try{AsyncSdkOperation.Wait<int>(action=>action(),callback=>throw new InvalidOperationException("SDK_HISTORY_ERROR"),CancellationToken.None,()=>{});}catch(InvalidOperationException e)when(e.Message=="SDK_HISTORY_ERROR"){failed=true;}
+     Check(failed,"SDK history failure was hidden");
+ });
++Test("history_missing_callback_has_deadline_and_ignores_late_completion",()=>{
++    Action<int>? complete=null;int pulses=0;
++    bool expired=false;
++    try{AsyncSdkOperation.Wait<int>(action=>action(),callback=>complete=callback,CancellationToken.None,
++        ()=>pulses++,TimeSpan.FromMilliseconds(5),TimeSpan.FromMilliseconds(40));}
++    catch(TimeoutException e)when(e.Message=="SDK_HISTORY_REQUEST_TIMEOUT"){expired=true;}
++    Check(expired&&pulses>0,"Missing callback waited forever or lost heartbeat");
++    complete!(250); // Must not revive an expired operation or execute another request.
++    var queue=new System.Collections.Concurrent.ConcurrentQueue<Action>();int starts=0;
++    try{AsyncSdkOperation.Wait<int>(queue.Enqueue,callback=>starts++,CancellationToken.None,()=>{},
++        TimeSpan.FromMilliseconds(5),TimeSpan.FromMilliseconds(20));}
++    catch(TimeoutException){}
++    while(queue.TryDequeue(out var request))request();
++    Check(starts==0,"An expired queued request started later on the main thread");
++});
++Test("history_sdk_timeout_is_propagated_instead_of_swallowed",()=>{
++    int pulses=0;bool failed=false;
++    try{AsyncSdkOperation.Wait<int>(action=>action(),callback=>throw new TimeoutException("SDK_BACKEND_TIMEOUT"),
++        CancellationToken.None,()=>pulses++,TimeSpan.FromMilliseconds(5),TimeSpan.FromMilliseconds(40));}
++    catch(TimeoutException e)when(e.Message=="SDK_BACKEND_TIMEOUT"){failed=true;}
++    Check(failed&&pulses==0,"SDK timeout was mistaken for an incomplete polling interval");
++});
+ 
+ var output=System.IO.Path.GetFullPath(args.Length>0?args[0]:"PORT_TEST_RESULTS.json");
+ System.IO.File.WriteAllText(output,JsonSerializer.Serialize(new{classification="SYNTHETIC_PORT_INTEGRATION_TESTS",
