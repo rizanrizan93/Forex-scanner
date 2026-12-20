@@ -1,0 +1,44 @@
+name: F3M private historical archive preload
+on:
+  push:
+    branches: [research/f3m-cloud-port-20261219]
+    paths:
+      - '.github/workflows/f3m-price-cache-preload.yml'
+      - 'research/f3m_cloud_port_20261219/prepare_cache_transfer.py'
+      - 'research/f3m_cloud_port_20261219/F3M_HISTORY_TRANSFER_ENVELOPE.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preload:
+    if: github.repository == 'rizanrizan93/Forex-scanner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare private transfer or receive checksum-locked original archives
+        env:
+          VPS_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST_KEYS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set +x
+          set -euo pipefail
+          umask 077
+          d=$(mktemp -d)
+          printf '%s\n' "$VPS_KEY" > "$d/key"
+          printf '%s\n' "$VPS_HOST_KEYS" > "$d/hosts"
+          opts=(-i "$d/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$d/hosts" -o ConnectTimeout=12)
+          target='Rizanrizan@202.74.74.172'
+          remote=$(ssh "${opts[@]}" "$target" 'umask 077; mktemp -d /tmp/f3m-preload.XXXXXXXX')
+          [[ "$remote" =~ ^/tmp/f3m-preload\.[a-zA-Z0-9]+$ ]]
+          cleanup() { ssh "${opts[@]}" "$target" "rm -rf -- '$remote'" >/dev/null 2>&1 || true; rm -rf "$d"; }
+          trap cleanup EXIT
+          folder=research/f3m_cloud_port_20261219
+          mkdir -p "$d/source/$folder"
+          cp "$folder/prepare_cache_transfer.py" "$d/source/$folder/"
+          if [[ -f "$folder/F3M_HISTORY_TRANSFER_ENVELOPE.json" ]]; then cp "$folder/F3M_HISTORY_TRANSFER_ENVELOPE.json" "$d/source/$folder/"; fi
+          scp -rq "${opts[@]}" "$d/source" "$target:$remote/"
+          ssh "${opts[@]}" "$target" "sudo -n /opt/rizan-bootstrap125-monitor/.venv/bin/python '$remote/source/$folder/prepare_cache_transfer.py' '$remote/source'"
