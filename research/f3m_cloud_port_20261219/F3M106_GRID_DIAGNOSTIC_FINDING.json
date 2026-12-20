@@ -1,0 +1,21 @@
+{
+  "classification": "OBSERVED_OFFLINE_SIMULATOR_VALIDATOR_FALSE_REJECTION_NOT_LIVE_ORDER",
+  "first_failed_windows": [
+    2017,
+    2019,
+    2016
+  ],
+  "confirmed_first_failure_2017": {
+    "at": "2019-04-02T04:00:02Z",
+    "symbol": "BTCUSD",
+    "requested_volume": 0.58,
+    "step": 0.01,
+    "old_floor_validation_result": 0.5700000000000001,
+    "new_nearest_integer_grid_validation": true,
+    "original_failure": "BTC_ORDER_NOT_CONFIRMED",
+    "diagnostic_log": "PILOT_GRID_PRECISION at=2019-04-02T04:00:02.0000000Z symbol=BTCUSD volume=0.58 step=0.01 oldNormalized=0.5700000000000001"
+  },
+  "scope": "Research-only validator; native sizing, order volume, margin admission, strategy, production source unchanged. Retry still running; not full-window pass.",
+  "diagnostic_build_run": 50655213966,
+  "broker_contract_audit": 50653390768
+}
