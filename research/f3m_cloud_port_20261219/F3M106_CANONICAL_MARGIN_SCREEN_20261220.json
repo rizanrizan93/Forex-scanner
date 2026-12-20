@@ -1,0 +1,1451 @@
+{
+  "classification": "ARCHIVED_M1_PRICE_ONLY_MINIMUM_VOLUME_CAPACITY_SCREEN_NOT_STRATEGY_REPLAY",
+  "cutoff_utc_exclusive": "2026-10-09T20:59:00+00:00",
+  "canonical_a4_inputs": true,
+  "margin_admission_cap_fraction": 0.5,
+  "assumptions": {
+    "fixed_equity_usd": [
+      50,
+      100
+    ],
+    "leverage": {
+      "EURUSD": 200,
+      "XAUUSD": 200,
+      "BTCUSD": 50
+    },
+    "minimum_units": {
+      "EURUSD": 1000,
+      "XAUUSD": 1,
+      "BTCUSD": 0.01
+    },
+    "spread": "EUR 0.00001, XAU archived row, BTC bid * 0.0005; spread unchanged in stress per frozen historical implementation",
+    "fee_and_slippage_stress": "1x and 2x native modeled entry commission and slippage; not verified FP Markets fee schedule",
+    "screen": "M1 open bid and modeled ask, one minimum-volume buy per asset, no existing positions; cost-adjusted ratio after immediate fill, not future PnL",
+    "btc_session": "exclude weekends and Friday at/after 22 UTC, historical native session assumption, not broker-certified",
+    "no_fills_no_signals_no_profit_claim": true
+  },
+  "inputs": {
+    "EURUSD": {
+      "sha256_file_bytes": "e4089744a9c2f101c3ca88eefd572a4cdf9f64f6416d33acf05d175abf4c5865",
+      "raw_rows": 5499926,
+      "first_utc": "2011-11-01T05:00:00+00:00",
+      "last_utc": "2026-10-09T20:58:00+00:00"
+    },
+    "XAUUSD": {
+      "sha256_file_bytes": "be6db0585c8da7b9397904992b76ddd781723297a37f3c27c2810dbcd979fb0e",
+      "raw_rows": 5238193,
+      "first_utc": "2011-11-01T05:00:00+00:00",
+      "last_utc": "2026-10-09T20:58:00+00:00"
+    },
+    "BTCUSD": {
+      "sha256_file_bytes": "1a789e0f8f461addc40bb03adf57eb387d55492816548f28db0160786941caeb",
+      "raw_rows": 4087980,
+      "first_utc": "2019-01-01T00:00:00+00:00",
+      "last_utc": "2026-10-09T20:59:00+00:00"
+    }
+  },
+  "per_asset": {
+    "EURUSD": {
+      "2012": {
+        "rows": 372161,
+        "first_utc": "2012-01-02T07:00:00+00:00",
+        "last_utc": "2012-12-31T21:58:00+00:00",
+        "min_margin_usd": 6.02245,
+        "median_margin_usd": 6.4649,
+        "max_margin_usd": 6.74225,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2013": {
+        "rows": 370611,
+        "first_utc": "2013-01-01T22:00:00+00:00",
+        "last_utc": "2013-12-31T20:59:00+00:00",
+        "min_margin_usd": 6.377000000000001,
+        "median_margin_usd": 6.639200000000001,
+        "max_margin_usd": 6.941,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2014": {
+        "rows": 366477,
+        "first_utc": "2014-01-01T22:00:00+00:00",
+        "last_utc": "2014-12-31T21:59:00+00:00",
+        "min_margin_usd": 6.0484,
+        "median_margin_usd": 6.77265,
+        "max_margin_usd": 6.9948500000000005,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2015": {
+        "rows": 372210,
+        "first_utc": "2015-01-01T18:00:00+00:00",
+        "last_utc": "2015-12-31T21:58:00+00:00",
+        "min_margin_usd": 5.23135,
+        "median_margin_usd": 5.5547,
+        "max_margin_usd": 6.05225,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2016": {
+        "rows": 372679,
+        "first_utc": "2016-01-03T22:00:00+00:00",
+        "last_utc": "2016-12-30T21:58:00+00:00",
+        "min_margin_usd": 5.1763,
+        "median_margin_usd": 5.567699999999999,
+        "max_margin_usd": 5.80725,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2017": {
+        "rows": 371635,
+        "first_utc": "2017-01-02T07:00:00+00:00",
+        "last_utc": "2017-12-29T21:57:00+00:00",
+        "min_margin_usd": 5.1722,
+        "median_margin_usd": 5.680350000000001,
+        "max_margin_usd": 6.045350000000001,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2018": {
+        "rows": 372607,
+        "first_utc": "2018-01-01T22:00:00+00:00",
+        "last_utc": "2018-12-31T21:59:00+00:00",
+        "min_margin_usd": 5.608300000000001,
+        "median_margin_usd": 5.846100000000002,
+        "max_margin_usd": 6.27705,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2019": {
+        "rows": 372470,
+        "first_utc": "2019-01-01T22:02:00+00:00",
+        "last_utc": "2019-12-31T21:59:00+00:00",
+        "min_margin_usd": 5.440200000000001,
+        "median_margin_usd": 5.59865,
+        "max_margin_usd": 5.784800000000001,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2020": {
+        "rows": 372275,
+        "first_utc": "2020-01-01T22:00:00+00:00",
+        "last_utc": "2020-12-31T21:58:00+00:00",
+        "min_margin_usd": 5.3191,
+        "median_margin_usd": 5.660000000000001,
+        "max_margin_usd": 6.1545000000000005,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2021": {
+        "rows": 369442,
+        "first_utc": "2021-01-03T22:00:00+00:00",
+        "last_utc": "2021-12-31T21:58:00+00:00",
+        "min_margin_usd": 5.5935500000000005,
+        "median_margin_usd": 5.92445,
+        "max_margin_usd": 6.1743999999999994,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2022": {
+        "rows": 372805,
+        "first_utc": "2022-01-02T22:03:00+00:00",
+        "last_utc": "2022-12-30T21:58:00+00:00",
+        "min_margin_usd": 4.7692,
+        "median_margin_usd": 5.2616499999999995,
+        "max_margin_usd": 5.746950000000001,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2023": {
+        "rows": 322578,
+        "first_utc": "2023-01-01T22:04:00+00:00",
+        "last_utc": "2023-12-29T21:58:00+00:00",
+        "min_margin_usd": 5.2247,
+        "median_margin_usd": 5.4079500000000005,
+        "max_margin_usd": 5.63775,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2024": {
+        "rows": 372379,
+        "first_utc": "2024-01-01T22:00:00+00:00",
+        "last_utc": "2024-12-31T21:58:00+00:00",
+        "min_margin_usd": 5.16985,
+        "median_margin_usd": 5.41745,
+        "max_margin_usd": 5.606150000000001,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2025": {
+        "rows": 372024,
+        "first_utc": "2025-01-01T22:00:00+00:00",
+        "last_utc": "2025-12-31T21:57:00+00:00",
+        "min_margin_usd": 5.089799999999999,
+        "median_margin_usd": 5.7681000000000004,
+        "max_margin_usd": 5.955850000000001,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2026": {
+        "rows": 286325,
+        "first_utc": "2026-01-01T22:04:00+00:00",
+        "last_utc": "2026-10-09T20:58:00+00:00",
+        "min_margin_usd": 5.5813,
+        "median_margin_usd": 5.80415,
+        "max_margin_usd": 6.037600000000001,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      }
+    },
+    "XAUUSD": {
+      "2012": {
+        "rows": 354797,
+        "first_utc": "2012-01-02T23:03:00+00:00",
+        "last_utc": "2012-12-31T21:58:00+00:00",
+        "min_margin_usd": 7.6392999999999995,
+        "median_margin_usd": 8.319049999999999,
+        "max_margin_usd": 8.9796,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2013": {
+        "rows": 355160,
+        "first_utc": "2013-01-01T22:00:00+00:00",
+        "last_utc": "2013-12-31T20:59:00+00:00",
+        "min_margin_usd": 5.90515,
+        "median_margin_usd": 6.8638,
+        "max_margin_usd": 8.479800000000001,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2014": {
+        "rows": 351606,
+        "first_utc": "2014-01-01T23:04:00+00:00",
+        "last_utc": "2014-12-31T21:58:00+00:00",
+        "min_margin_usd": 5.663099999999999,
+        "median_margin_usd": 6.38135,
+        "max_margin_usd": 6.9587,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2015": {
+        "rows": 351666,
+        "first_utc": "2015-01-01T23:01:00+00:00",
+        "last_utc": "2015-12-31T21:58:00+00:00",
+        "min_margin_usd": 5.23375,
+        "median_margin_usd": 5.8389,
+        "max_margin_usd": 6.5313,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2016": {
+        "rows": 353415,
+        "first_utc": "2016-01-03T23:01:00+00:00",
+        "last_utc": "2016-12-30T21:48:00+00:00",
+        "min_margin_usd": 5.3098,
+        "median_margin_usd": 6.285,
+        "max_margin_usd": 6.874849999999999,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2017": {
+        "rows": 352360,
+        "first_utc": "2017-01-02T23:01:00+00:00",
+        "last_utc": "2017-12-29T21:58:00+00:00",
+        "min_margin_usd": 5.731999999999999,
+        "median_margin_usd": 6.305650000000001,
+        "max_margin_usd": 6.7868,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2018": {
+        "rows": 353778,
+        "first_utc": "2018-01-01T23:01:00+00:00",
+        "last_utc": "2018-12-31T21:58:00+00:00",
+        "min_margin_usd": 5.8043000000000005,
+        "median_margin_usd": 6.317149999999999,
+        "max_margin_usd": 6.82995,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2019": {
+        "rows": 352628,
+        "first_utc": "2019-01-01T23:00:00+00:00",
+        "last_utc": "2019-12-31T21:58:00+00:00",
+        "min_margin_usd": 6.333189999999999,
+        "median_margin_usd": 7.032924999999999,
+        "max_margin_usd": 7.78554,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2020": {
+        "rows": 354291,
+        "first_utc": "2020-01-01T23:00:00+00:00",
+        "last_utc": "2020-12-31T21:58:00+00:00",
+        "min_margin_usd": 7.260039999999999,
+        "median_margin_usd": 8.87129,
+        "max_margin_usd": 10.375025,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2021": {
+        "rows": 353386,
+        "first_utc": "2021-01-03T23:00:00+00:00",
+        "last_utc": "2021-12-31T21:58:00+00:00",
+        "min_margin_usd": 8.386975,
+        "median_margin_usd": 8.9686425,
+        "max_margin_usd": 9.793675,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2022": {
+        "rows": 354568,
+        "first_utc": "2022-01-02T23:00:00+00:00",
+        "last_utc": "2022-12-30T21:57:00+00:00",
+        "min_margin_usd": 8.07484,
+        "median_margin_usd": 9.023332499999999,
+        "max_margin_usd": 10.34814,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2023": {
+        "rows": 308752,
+        "first_utc": "2023-01-02T23:00:00+00:00",
+        "last_utc": "2023-12-29T21:57:00+00:00",
+        "min_margin_usd": 9.033525,
+        "median_margin_usd": 9.707125,
+        "max_margin_usd": 10.72122,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2024": {
+        "rows": 355592,
+        "first_utc": "2024-01-01T23:00:00+00:00",
+        "last_utc": "2024-12-31T21:57:00+00:00",
+        "min_margin_usd": 9.925575,
+        "median_margin_usd": 11.905675,
+        "max_margin_usd": 13.950125,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2025": {
+        "rows": 353951,
+        "first_utc": "2025-01-01T23:00:00+00:00",
+        "last_utc": "2025-12-31T21:57:00+00:00",
+        "min_margin_usd": 13.083720000000001,
+        "median_margin_usd": 16.723575,
+        "max_margin_usd": 22.748175,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2026": {
+        "rows": 273491,
+        "first_utc": "2026-01-01T23:00:00+00:00",
+        "last_utc": "2026-10-09T20:58:00+00:00",
+        "min_margin_usd": 19.725375,
+        "median_margin_usd": 22.517775,
+        "max_margin_usd": 27.965574999999998,
+        "50": {
+          "pre_fill_cap_pass_pct": 86.06754884072969,
+          "post_fill_within_cap_cost_1x_pct": 84.46164590425279,
+          "post_fill_within_cap_cost_2x_pct": 84.22397811993814
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      }
+    },
+    "BTCUSD": {
+      "2019": {
+        "rows": 369600,
+        "first_utc": "2019-01-01T00:00:00+00:00",
+        "last_utc": "2019-12-31T23:59:00+00:00",
+        "min_margin_usd": 0.6671334,
+        "median_margin_usd": 1.5636384285,
+        "max_margin_usd": 2.772035325,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2020": {
+        "rows": 371040,
+        "first_utc": "2020-01-01T00:00:00+00:00",
+        "last_utc": "2020-12-31T23:59:00+00:00",
+        "min_margin_usd": 0.772039827,
+        "median_margin_usd": 1.943295162,
+        "max_margin_usd": 5.862917993999999,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2021": {
+        "rows": 369480,
+        "first_utc": "2021-01-01T00:00:00+00:00",
+        "last_utc": "2021-12-31T21:59:00+00:00",
+        "min_margin_usd": 5.6215693799999995,
+        "median_margin_usd": 9.569072145,
+        "max_margin_usd": 13.8069,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2022": {
+        "rows": 368160,
+        "first_utc": "2022-01-03T00:00:00+00:00",
+        "last_utc": "2022-12-30T21:59:00+00:00",
+        "min_margin_usd": 3.1015500000000005,
+        "median_margin_usd": 4.6244720805,
+        "max_margin_usd": 9.644838008999999,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2023": {
+        "rows": 368160,
+        "first_utc": "2023-01-02T00:00:00+00:00",
+        "last_utc": "2023-12-29T21:59:00+00:00",
+        "min_margin_usd": 3.3122553,
+        "median_margin_usd": 5.562579899999999,
+        "max_margin_usd": 8.950272900000002,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2024": {
+        "rows": 371040,
+        "first_utc": "2024-01-01T00:00:00+00:00",
+        "last_utc": "2024-12-31T23:59:00+00:00",
+        "min_margin_usd": 7.7068515,
+        "median_margin_usd": 12.841617600000001,
+        "max_margin_usd": 21.6694293,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2025": {
+        "rows": 369600,
+        "first_utc": "2025-01-01T00:00:00+00:00",
+        "last_utc": "2025-12-31T23:59:00+00:00",
+        "min_margin_usd": 14.9092509,
+        "median_margin_usd": 20.715852750000003,
+        "max_margin_usd": 25.2530202,
+        "50": {
+          "pre_fill_cap_pass_pct": 99.85714285714286,
+          "post_fill_within_cap_cost_1x_pct": 97.97267316017316,
+          "post_fill_within_cap_cost_2x_pct": 96.47564935064935
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2026": {
+        "rows": 285899,
+        "first_utc": "2026-01-01T00:00:00+00:00",
+        "last_utc": "2026-10-09T20:58:00+00:00",
+        "min_margin_usd": 11.564853537000001,
+        "median_margin_usd": 14.4204066,
+        "max_margin_usd": 19.5783843,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      }
+    }
+  },
+  "simultaneous": {
+    "EURUSD+XAUUSD": {
+      "2012": {
+        "rows": 354293,
+        "first_utc": "2012-01-02T23:03:00+00:00",
+        "last_utc": "2012-12-31T21:58:00+00:00",
+        "min_margin_usd": 13.85255,
+        "median_margin_usd": 14.8583,
+        "max_margin_usd": 15.693950000000001,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2013": {
+        "rows": 354090,
+        "first_utc": "2013-01-01T22:00:00+00:00",
+        "last_utc": "2013-12-31T20:59:00+00:00",
+        "min_margin_usd": 12.421199999999999,
+        "median_margin_usd": 13.50025,
+        "max_margin_usd": 15.220049999999997,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2014": {
+        "rows": 347604,
+        "first_utc": "2014-01-01T23:04:00+00:00",
+        "last_utc": "2014-12-31T21:58:00+00:00",
+        "min_margin_usd": 11.849749999999998,
+        "median_margin_usd": 13.1114,
+        "max_margin_usd": 13.91135,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2015": {
+        "rows": 351381,
+        "first_utc": "2015-01-01T23:01:00+00:00",
+        "last_utc": "2015-12-31T21:58:00+00:00",
+        "min_margin_usd": 10.5229,
+        "median_margin_usd": 11.355899999999998,
+        "max_margin_usd": 12.33635,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2016": {
+        "rows": 353209,
+        "first_utc": "2016-01-03T23:01:00+00:00",
+        "last_utc": "2016-12-30T21:48:00+00:00",
+        "min_margin_usd": 10.72745,
+        "median_margin_usd": 11.86385,
+        "max_margin_usd": 12.449349999999999,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2017": {
+        "rows": 351912,
+        "first_utc": "2017-01-02T23:01:00+00:00",
+        "last_utc": "2017-12-29T21:57:00+00:00",
+        "min_margin_usd": 10.91365,
+        "median_margin_usd": 11.9341,
+        "max_margin_usd": 12.83145,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2018": {
+        "rows": 353324,
+        "first_utc": "2018-01-01T23:01:00+00:00",
+        "last_utc": "2018-12-31T21:58:00+00:00",
+        "min_margin_usd": 11.473400000000002,
+        "median_margin_usd": 12.1217825,
+        "max_margin_usd": 13.07575,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2019": {
+        "rows": 352494,
+        "first_utc": "2019-01-01T23:00:00+00:00",
+        "last_utc": "2019-12-31T21:58:00+00:00",
+        "min_margin_usd": 11.919575,
+        "median_margin_usd": 12.6573325,
+        "max_margin_usd": 13.35119,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2020": {
+        "rows": 354068,
+        "first_utc": "2020-01-01T23:00:00+00:00",
+        "last_utc": "2020-12-31T21:58:00+00:00",
+        "min_margin_usd": 12.631375,
+        "median_margin_usd": 14.5010325,
+        "max_margin_usd": 16.315325,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2021": {
+        "rows": 350935,
+        "first_utc": "2021-01-03T23:00:00+00:00",
+        "last_utc": "2021-12-31T21:58:00+00:00",
+        "min_margin_usd": 14.24454,
+        "median_margin_usd": 14.87604,
+        "max_margin_usd": 15.964224999999999,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2022": {
+        "rows": 354331,
+        "first_utc": "2022-01-02T23:00:00+00:00",
+        "last_utc": "2022-12-30T21:57:00+00:00",
+        "min_margin_usd": 12.84944,
+        "median_margin_usd": 14.33674,
+        "max_margin_usd": 15.78861,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2023": {
+        "rows": 284597,
+        "first_utc": "2023-01-02T23:00:00+00:00",
+        "last_utc": "2023-12-29T21:57:00+00:00",
+        "min_margin_usd": 14.302475,
+        "median_margin_usd": 15.112725000000001,
+        "max_margin_usd": 16.166670000000003,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2024": {
+        "rows": 354176,
+        "first_utc": "2024-01-01T23:00:00+00:00",
+        "last_utc": "2024-12-31T21:57:00+00:00",
+        "min_margin_usd": 15.282275,
+        "median_margin_usd": 17.299675,
+        "max_margin_usd": 19.383390000000002,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2025": {
+        "rows": 353503,
+        "first_utc": "2025-01-01T23:00:00+00:00",
+        "last_utc": "2025-12-31T21:57:00+00:00",
+        "min_margin_usd": 18.26372,
+        "median_margin_usd": 22.529425,
+        "max_margin_usd": 28.635475,
+        "50": {
+          "pre_fill_cap_pass_pct": 74.58465699018113,
+          "post_fill_within_cap_cost_1x_pct": 74.25255231214445,
+          "post_fill_within_cap_cost_2x_pct": 74.11054503073524
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2026": {
+        "rows": 272462,
+        "first_utc": "2026-01-01T23:00:00+00:00",
+        "last_utc": "2026-10-09T20:58:00+00:00",
+        "min_margin_usd": 25.431125,
+        "median_margin_usd": 28.319475,
+        "max_margin_usd": 33.957975,
+        "50": {
+          "pre_fill_cap_pass_pct": 0.0,
+          "post_fill_within_cap_cost_1x_pct": 0.0,
+          "post_fill_within_cap_cost_2x_pct": 0.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      }
+    },
+    "EURUSD+BTCUSD": {
+      "2019": {
+        "rows": 364509,
+        "first_utc": "2019-01-01T22:02:00+00:00",
+        "last_utc": "2019-12-31T21:59:00+00:00",
+        "min_margin_usd": 6.33398824,
+        "median_margin_usd": 7.115392303,
+        "max_margin_usd": 8.456985325000002,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2020": {
+        "rows": 364320,
+        "first_utc": "2020-01-01T22:00:00+00:00",
+        "last_utc": "2020-12-31T21:58:00+00:00",
+        "min_margin_usd": 6.361839827000001,
+        "median_margin_usd": 7.5386019235,
+        "max_margin_usd": 12.012367994,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2021": {
+        "rows": 361619,
+        "first_utc": "2021-01-04T00:00:00+00:00",
+        "last_utc": "2021-12-31T21:58:00+00:00",
+        "min_margin_usd": 11.733270065,
+        "median_margin_usd": 15.412027198999999,
+        "max_margin_usd": 19.58795,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2022": {
+        "rows": 364849,
+        "first_utc": "2022-01-03T00:00:00+00:00",
+        "last_utc": "2022-12-30T21:58:00+00:00",
+        "min_margin_usd": 8.135613300000001,
+        "median_margin_usd": 9.7311102,
+        "max_margin_usd": 15.194314004,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2023": {
+        "rows": 316697,
+        "first_utc": "2023-01-02T00:00:00+00:00",
+        "last_utc": "2023-12-29T21:58:00+00:00",
+        "min_margin_usd": 8.586819,
+        "median_margin_usd": 10.9413338,
+        "max_margin_usd": 14.385540900000002,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2024": {
+        "rows": 364431,
+        "first_utc": "2024-01-01T22:00:00+00:00",
+        "last_utc": "2024-12-31T21:58:00+00:00",
+        "min_margin_usd": 13.1399515,
+        "median_margin_usd": 18.295853700000002,
+        "max_margin_usd": 26.9219793,
+        "50": {
+          "pre_fill_cap_pass_pct": 96.65039472492735,
+          "post_fill_within_cap_cost_1x_pct": 92.97617381616821,
+          "post_fill_within_cap_cost_2x_pct": 90.95082471030182
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2025": {
+        "rows": 363984,
+        "first_utc": "2025-01-01T22:00:00+00:00",
+        "last_utc": "2025-12-31T21:57:00+00:00",
+        "min_margin_usd": 20.4179509,
+        "median_margin_usd": 26.2804499,
+        "max_margin_usd": 31.1093702,
+        "50": {
+          "pre_fill_cap_pass_pct": 41.08889401731945,
+          "post_fill_within_cap_cost_1x_pct": 32.46296540507275,
+          "post_fill_within_cap_cost_2x_pct": 27.267407358565208
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2026": {
+        "rows": 279940,
+        "first_utc": "2026-01-01T22:04:00+00:00",
+        "last_utc": "2026-10-09T20:58:00+00:00",
+        "min_margin_usd": 17.267453537,
+        "median_margin_usd": 20.1876684,
+        "max_margin_usd": 25.3998843,
+        "50": {
+          "pre_fill_cap_pass_pct": 99.41237408016003,
+          "post_fill_within_cap_cost_1x_pct": 97.65878402514825,
+          "post_fill_within_cap_cost_2x_pct": 95.9780667285847
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      }
+    },
+    "XAUUSD+BTCUSD": {
+      "2019": {
+        "rows": 347681,
+        "first_utc": "2019-01-01T23:00:00+00:00",
+        "last_utc": "2019-12-31T21:58:00+00:00",
+        "min_margin_usd": 7.092511884,
+        "median_margin_usd": 8.780989146,
+        "max_margin_usd": 9.963995748999999,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2020": {
+        "rows": 349203,
+        "first_utc": "2020-01-01T23:00:00+00:00",
+        "last_utc": "2020-12-31T21:58:00+00:00",
+        "min_margin_usd": 8.188195104999998,
+        "median_margin_usd": 10.731902526999999,
+        "max_margin_usd": 15.346910000000001,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2021": {
+        "rows": 348290,
+        "first_utc": "2021-01-04T00:00:00+00:00",
+        "last_utc": "2021-12-31T21:58:00+00:00",
+        "min_margin_usd": 14.65989003,
+        "median_margin_usd": 18.5193154285,
+        "max_margin_usd": 23.08504,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2022": {
+        "rows": 349532,
+        "first_utc": "2022-01-03T00:00:00+00:00",
+        "last_utc": "2022-12-30T21:57:00+00:00",
+        "min_margin_usd": 11.6582483,
+        "median_margin_usd": 13.483546293500002,
+        "max_margin_usd": 19.270935826,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2023": {
+        "rows": 305215,
+        "first_utc": "2023-01-02T23:00:00+00:00",
+        "last_utc": "2023-12-29T21:57:00+00:00",
+        "min_margin_usd": 12.464155700000001,
+        "median_margin_usd": 15.3529219,
+        "max_margin_usd": 19.1670504,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2024": {
+        "rows": 350505,
+        "first_utc": "2024-01-01T23:00:00+00:00",
+        "last_utc": "2024-12-31T21:57:00+00:00",
+        "min_margin_usd": 17.8215788,
+        "median_margin_usd": 24.831192700000003,
+        "max_margin_usd": 34.853219300000006,
+        "50": {
+          "pre_fill_cap_pass_pct": 54.07198185475243,
+          "post_fill_within_cap_cost_1x_pct": 42.83476697907305,
+          "post_fill_within_cap_cost_2x_pct": 36.559535527310594
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2025": {
+        "rows": 348898,
+        "first_utc": "2025-01-01T23:00:00+00:00",
+        "last_utc": "2025-12-31T21:57:00+00:00",
+        "min_margin_usd": 29.7573351,
+        "median_margin_usd": 38.3923787,
+        "max_margin_usd": 45.102390400000004,
+        "50": {
+          "pre_fill_cap_pass_pct": 0.0,
+          "post_fill_within_cap_cost_1x_pct": 0.0,
+          "post_fill_within_cap_cost_2x_pct": 0.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2026": {
+        "rows": 269301,
+        "first_utc": "2026-01-01T23:00:00+00:00",
+        "last_utc": "2026-10-09T20:58:00+00:00",
+        "min_margin_usd": 31.470078537000003,
+        "median_margin_usd": 37.917379499999996,
+        "max_margin_usd": 45.7693345,
+        "50": {
+          "pre_fill_cap_pass_pct": 0.0,
+          "post_fill_within_cap_cost_1x_pct": 0.0,
+          "post_fill_within_cap_cost_2x_pct": 0.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      }
+    },
+    "EURUSD+XAUUSD+BTCUSD": {
+      "2019": {
+        "rows": 347548,
+        "first_utc": "2019-01-01T23:00:00+00:00",
+        "last_utc": "2019-12-31T21:58:00+00:00",
+        "min_margin_usd": 12.757526673000001,
+        "median_margin_usd": 14.320062552499998,
+        "max_margin_usd": 15.582645749,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2020": {
+        "rows": 348992,
+        "first_utc": "2020-01-01T23:00:00+00:00",
+        "last_utc": "2020-12-31T21:58:00+00:00",
+        "min_margin_usd": 13.755600456,
+        "median_margin_usd": 16.3504007195,
+        "max_margin_usd": 21.491007994,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2021": {
+        "rows": 346027,
+        "first_utc": "2021-01-04T00:00:00+00:00",
+        "last_utc": "2021-12-31T21:58:00+00:00",
+        "min_margin_usd": 20.610340030000003,
+        "median_margin_usd": 24.356903123000002,
+        "max_margin_usd": 28.86609,
+        "50": {
+          "pre_fill_cap_pass_pct": 62.30005173006731,
+          "post_fill_within_cap_cost_1x_pct": 55.61357928716545,
+          "post_fill_within_cap_cost_2x_pct": 50.70269083048433
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2022": {
+        "rows": 349300,
+        "first_utc": "2022-01-03T00:00:00+00:00",
+        "last_utc": "2022-12-30T21:57:00+00:00",
+        "min_margin_usd": 16.5767967,
+        "median_margin_usd": 18.624175121,
+        "max_margin_usd": 24.779827470999997,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 98.7537933008875,
+          "post_fill_within_cap_cost_2x_pct": 98.03034640709991
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2023": {
+        "rows": 281740,
+        "first_utc": "2023-01-02T23:00:00+00:00",
+        "last_utc": "2023-12-29T21:57:00+00:00",
+        "min_margin_usd": 17.7453881,
+        "median_margin_usd": 20.71639635,
+        "max_margin_usd": 24.723700400000002,
+        "50": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 99.7224391282743,
+          "post_fill_within_cap_cost_2x_pct": 98.21928018740684
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2024": {
+        "rows": 349132,
+        "first_utc": "2024-01-01T23:00:00+00:00",
+        "last_utc": "2024-12-31T21:57:00+00:00",
+        "min_margin_usd": 23.250328800000002,
+        "median_margin_usd": 30.2500845,
+        "max_margin_usd": 40.105769300000006,
+        "50": {
+          "pre_fill_cap_pass_pct": 10.741209628449983,
+          "post_fill_within_cap_cost_1x_pct": 8.45324977372455,
+          "post_fill_within_cap_cost_2x_pct": 7.53611814442675
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 100.0,
+          "post_fill_within_cap_cost_1x_pct": 100.0,
+          "post_fill_within_cap_cost_2x_pct": 100.0
+        }
+      },
+      "2025": {
+        "rows": 348471,
+        "first_utc": "2025-01-01T23:00:00+00:00",
+        "last_utc": "2025-12-31T21:57:00+00:00",
+        "min_margin_usd": 35.130402000000004,
+        "median_margin_usd": 44.178573,
+        "max_margin_usd": 50.9056404,
+        "50": {
+          "pre_fill_cap_pass_pct": 0.0,
+          "post_fill_within_cap_cost_1x_pct": 0.0,
+          "post_fill_within_cap_cost_2x_pct": 0.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 98.38322270719802,
+          "post_fill_within_cap_cost_1x_pct": 96.4898083341225,
+          "post_fill_within_cap_cost_2x_pct": 94.80903719391284
+        }
+      },
+      "2026": {
+        "rows": 268299,
+        "first_utc": "2026-01-01T23:00:00+00:00",
+        "last_utc": "2026-10-09T20:58:00+00:00",
+        "min_margin_usd": 37.172678537,
+        "median_margin_usd": 43.699562,
+        "max_margin_usd": 51.757184499999994,
+        "50": {
+          "pre_fill_cap_pass_pct": 0.0,
+          "post_fill_within_cap_cost_1x_pct": 0.0,
+          "post_fill_within_cap_cost_2x_pct": 0.0
+        },
+        "100": {
+          "pre_fill_cap_pass_pct": 99.21878203049582,
+          "post_fill_within_cap_cost_1x_pct": 98.93029791389458,
+          "post_fill_within_cap_cost_2x_pct": 98.74878400590386
+        }
+      }
+    }
+  }
+}
