@@ -1,0 +1,97 @@
+name: F3M105 isolated funding lifecycle audit
+on:
+  push:
+    branches: [research/f3m-cloud-port-20261219]
+    paths:
+      - '.github/workflows/f3m105-funding-fixture.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    if: github.repository == 'rizanrizan93/Forex-scanner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/f3m_cloud_port_20261219/F3M_V105_SOURCE_CHECKPOINT_20261220.zip
+            research/f3m_a9/portfolio_bridge/dotnet
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            6.0.x
+            8.0.x
+      - name: Verify frozen source and create isolated synthetic fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=research/f3m_cloud_port_20261219/F3M_V105_SOURCE_CHECKPOINT_20261220.zip
+          echo "451184f2a84c527a17d472d5f2bc1f9d2293bddd5885df85b9d72515112bd827  $archive" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/f3m105"
+          unzip -q "$archive" -d "$RUNNER_TEMP/f3m105"
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/f3m105/repo"
+          cd "$RUNNER_TEMP/f3m105"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('port-tests/Program.cs')
+          p.write_text('''using System.Text.Json;
+          using Rizan.Portfolio;
+          using Rizan.CTrader;
+          using V=Rizan.Virtual.API;
+          using System.Reflection;
+
+          static object ReadSeed(BrokerNativeEngine engine) {
+              object? value=null;
+              engine.Primary.Scope.Run(()=>{
+                  var native=engine.Primary.Wallet;
+                  var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+                  var seed=native.GetType().GetField("seed",flags)!.GetValue(native)!;
+                  bool halted=(bool)seed.GetType().GetField("halted",flags)!.GetValue(seed)!;
+                  double dd=(double)seed.GetType().GetField("dd",flags)!.GetValue(seed)!;
+                  value=new {halted,ddFinite=double.IsFinite(dd),dd=double.IsFinite(dd)?(double?)dd:null};
+              });
+              return value!;
+          }
+          foreach(double start in new[]{0d,50d,100d}) {
+              var at=new DateTime(2026,1,5,9,0,0,DateTimeKind.Utc);
+              var feed=new F3mDailyFeed(at.Date);
+              double brokerBalance=start;
+              int attempts=0;
+              var engine=new BrokerNativeEngine(at.Date,feed,start,host=>{
+                  host.BrokerMark=()=>{host.Account.Balance=brokerBalance;host.Account.Equity=brokerBalance;host.Account.Margin=0;};
+                  host.BrokerOpen=(side,symbol,volume,label,sl,tp,comment)=>{attempts++;return new V.TradeResult{IsSuccessful=false,Error="SYNTHETIC_REJECTION_NO_ORDER"};};
+              });
+              var before=ReadSeed(engine);
+              var quote=new F3mBrokerWalletQuote(at,1.1,1.1001);
+              string? error=null;
+              object? zeroObservation=null,afterDeposit=null;
+              try {
+                  engine.Open(new(at,at,null,quote,null),Array.Empty<SeedPoint>());
+                  engine.Close(at.AddMinutes(1));
+                  zeroObservation=ReadSeed(engine);
+                  int attemptsBeforeDeposit=attempts;
+                  if(start==0||start==50)brokerBalance+=50;
+                  var later=at.AddMinutes(1);
+                  engine.Open(new(later,later,null,quote with {At=later},null),Array.Empty<SeedPoint>());
+                  engine.Close(later.AddMinutes(1));
+                  afterDeposit=new {seed=ReadSeed(engine),balance=engine.PrimaryHost.Account.Balance,equity=engine.PrimaryHost.Account.Equity,attemptsBeforeDeposit};
+              } catch(Exception e) {error=e.GetType().Name+":"+e.Message;}
+              string? settlementError=null;
+              engine.Primary.Scope.Run(()=>{
+                  try {ReplaySizing.Settle(-1);}
+                  catch(Exception e){settlementError=e.GetType().Name+":"+e.Message;}
+              });
+              Console.WriteLine("F3M105_FUNDING_FIXTURE "+JsonSerializer.Serialize(new {start,before,zeroObservation,afterDeposit,attempts,error,settlementError}));
+          }
+          Console.WriteLine("F3M105_FIXTURE_COMPLETE synthetic_only_no_orders_no_historical_replay");
+          ''')
+          PY
+      - name: Run native funding fixture (no secrets, no VPS, no broker)
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/f3m105"
+          dotnet run --project port-tests/F3mPortTests.csproj -c Release
