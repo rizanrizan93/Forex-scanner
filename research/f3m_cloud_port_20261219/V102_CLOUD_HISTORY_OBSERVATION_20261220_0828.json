@@ -1,0 +1,274 @@
+{
+  "status": "connected_history_stalled_not_ready",
+  "workflow_run": 50601872355,
+  "workflow_job": 156138457764,
+  "observations": [
+    {
+      "utc": "2026-12-20T08:27:48.450743+00:00",
+      "observer": "read_only_no_account_lease",
+      "service": "MemoryCurrent=84021248\nActiveState=active\nSubState=running",
+      "db_bytes": 4096,
+      "wal_bytes": 613912,
+      "leases": [
+        {
+          "account_suffix": "7903",
+          "active_by_ttl": true,
+          "last_touch_age_seconds": 7.9,
+          "expires_in_seconds": 37.1
+        }
+      ],
+      "production_journals": [
+        {
+          "account_suffix": "7903",
+          "stream": "F3M102_Yes_V4",
+          "head": 17,
+          "records": 17,
+          "kinds": {
+            "Header": 1,
+            "Warm": 16
+          },
+          "latest_kind": "Warm",
+          "header": {
+            "Version": 4,
+            "Order": "Yes",
+            "Symbols": [
+              "EURUSD",
+              "XAUUSD",
+              "BTCUSD"
+            ],
+            "Birth": "2026-12-20T00:00:00Z",
+            "WarmStart": "2023-01-01T00:00:00Z",
+            "Build": "bb88616e-53a9-4334-9f81-0bc4d34a592b"
+          },
+          "bootstrap_rows": [],
+          "bootstrap_ready_recorded": false,
+          "startup_progress": {
+            "Stage": "history_EURUSD",
+            "Observed": "2026-12-20T08:27:40.4491722Z",
+            "Symbol": "EURUSD",
+            "Bars": 910175,
+            "First": "2024-07-07T21:46:00Z",
+            "Requested": "2023-01-01T00:00:00Z",
+            "ManagedMb": 151.49842071533203
+          },
+          "broker_claims_recorded": 0,
+          "broker_results_recorded": 0
+        },
+        {
+          "account_suffix": "7903",
+          "stream": "F3M_Yes_V4",
+          "head": 5,
+          "records": 5,
+          "kinds": {
+            "Header": 5
+          },
+          "latest_kind": "Header",
+          "header": {
+            "Version": 4,
+            "Order": "Yes",
+            "Symbols": [
+              "EURUSD",
+              "XAUUSD",
+              "BTCUSD"
+            ],
+            "Birth": "2026-12-20T00:00:00Z",
+            "WarmStart": "2023-01-01T00:00:00Z",
+            "Build": "7cdc4e19-082b-42bb-a0b6-11d66584c6d5"
+          },
+          "bootstrap_rows": [],
+          "bootstrap_ready_recorded": false,
+          "broker_claims_recorded": 0,
+          "broker_results_recorded": 0
+        }
+      ],
+      "historical_metadata": {
+        "certified_through_utc": "2026-12-20T08:27:00+00:00",
+        "age_seconds": 48.5,
+        "append_only_tail": true
+      }
+    },
+    {
+      "utc": "2026-12-20T08:28:08.470620+00:00",
+      "observer": "read_only_no_account_lease",
+      "service": "MemoryCurrent=81100800\nActiveState=active\nSubState=running",
+      "db_bytes": 4096,
+      "wal_bytes": 646872,
+      "leases": [
+        {
+          "account_suffix": "7903",
+          "active_by_ttl": true,
+          "last_touch_age_seconds": 6.8,
+          "expires_in_seconds": 38.2
+        }
+      ],
+      "production_journals": [
+        {
+          "account_suffix": "7903",
+          "stream": "F3M102_Yes_V4",
+          "head": 19,
+          "records": 19,
+          "kinds": {
+            "Header": 1,
+            "Warm": 18
+          },
+          "latest_kind": "Warm",
+          "header": {
+            "Version": 4,
+            "Order": "Yes",
+            "Symbols": [
+              "EURUSD",
+              "XAUUSD",
+              "BTCUSD"
+            ],
+            "Birth": "2026-12-20T00:00:00Z",
+            "WarmStart": "2023-01-01T00:00:00Z",
+            "Build": "bb88616e-53a9-4334-9f81-0bc4d34a592b"
+          },
+          "bootstrap_rows": [],
+          "bootstrap_ready_recorded": false,
+          "startup_progress": {
+            "Stage": "history_EURUSD",
+            "Observed": "2026-12-20T08:28:01.5480773Z",
+            "Symbol": "EURUSD",
+            "Bars": 910175,
+            "First": "2024-07-07T21:46:00Z",
+            "Requested": "2023-01-01T00:00:00Z",
+            "ManagedMb": 151.99947357177734
+          },
+          "broker_claims_recorded": 0,
+          "broker_results_recorded": 0
+        },
+        {
+          "account_suffix": "7903",
+          "stream": "F3M_Yes_V4",
+          "head": 5,
+          "records": 5,
+          "kinds": {
+            "Header": 5
+          },
+          "latest_kind": "Header",
+          "header": {
+            "Version": 4,
+            "Order": "Yes",
+            "Symbols": [
+              "EURUSD",
+              "XAUUSD",
+              "BTCUSD"
+            ],
+            "Birth": "2026-12-20T00:00:00Z",
+            "WarmStart": "2023-01-01T00:00:00Z",
+            "Build": "7cdc4e19-082b-42bb-a0b6-11d66584c6d5"
+          },
+          "bootstrap_rows": [],
+          "bootstrap_ready_recorded": false,
+          "broker_claims_recorded": 0,
+          "broker_results_recorded": 0
+        }
+      ],
+      "historical_metadata": {
+        "certified_through_utc": "2026-12-20T08:27:00+00:00",
+        "age_seconds": 68.5,
+        "append_only_tail": true
+      }
+    },
+    {
+      "utc": "2026-12-20T08:28:28.497708+00:00",
+      "observer": "read_only_no_account_lease",
+      "service": "MemoryCurrent=81133568\nActiveState=active\nSubState=running",
+      "db_bytes": 4096,
+      "wal_bytes": 679832,
+      "leases": [
+        {
+          "account_suffix": "7903",
+          "active_by_ttl": true,
+          "last_touch_age_seconds": 5.7,
+          "expires_in_seconds": 39.3
+        }
+      ],
+      "production_journals": [
+        {
+          "account_suffix": "7903",
+          "stream": "F3M102_Yes_V4",
+          "head": 21,
+          "records": 21,
+          "kinds": {
+            "Header": 1,
+            "Warm": 20
+          },
+          "latest_kind": "Warm",
+          "header": {
+            "Version": 4,
+            "Order": "Yes",
+            "Symbols": [
+              "EURUSD",
+              "XAUUSD",
+              "BTCUSD"
+            ],
+            "Birth": "2026-12-20T00:00:00Z",
+            "WarmStart": "2023-01-01T00:00:00Z",
+            "Build": "bb88616e-53a9-4334-9f81-0bc4d34a592b"
+          },
+          "bootstrap_rows": [],
+          "bootstrap_ready_recorded": false,
+          "startup_progress": {
+            "Stage": "history_EURUSD",
+            "Observed": "2026-12-20T08:28:22.6440773Z",
+            "Symbol": "EURUSD",
+            "Bars": 910175,
+            "First": "2024-07-07T21:46:00Z",
+            "Requested": "2023-01-01T00:00:00Z",
+            "ManagedMb": 152.35672760009766
+          },
+          "broker_claims_recorded": 0,
+          "broker_results_recorded": 0
+        },
+        {
+          "account_suffix": "7903",
+          "stream": "F3M_Yes_V4",
+          "head": 5,
+          "records": 5,
+          "kinds": {
+            "Header": 5
+          },
+          "latest_kind": "Header",
+          "header": {
+            "Version": 4,
+            "Order": "Yes",
+            "Symbols": [
+              "EURUSD",
+              "XAUUSD",
+              "BTCUSD"
+            ],
+            "Birth": "2026-12-20T00:00:00Z",
+            "WarmStart": "2023-01-01T00:00:00Z",
+            "Build": "7cdc4e19-082b-42bb-a0b6-11d66584c6d5"
+          },
+          "bootstrap_rows": [],
+          "bootstrap_ready_recorded": false,
+          "broker_claims_recorded": 0,
+          "broker_results_recorded": 0
+        }
+      ],
+      "historical_metadata": {
+        "certified_through_utc": "2026-12-20T08:27:00+00:00",
+        "age_seconds": 88.5,
+        "append_only_tail": true
+      }
+    }
+  ],
+  "interpretation": {
+    "confirmed": [
+      "V1.0.2 instance F3M102_Yes_V4 updates Warm journal and account lease",
+      "EURUSD history remains 910175 bars, first 2024-07-07, requested 2023-01-01",
+      "No Ready, Bootstrap, Claim or Result records for this instance during observation"
+    ],
+    "uncertain": [
+      "A pending broker/SDK history operation versus remote history coverage or server request failure; no callback completion/error telemetry available"
+    ],
+    "limitations": [
+      "Journal claims/results are not an independent broker-account order audit",
+      "No live financial parity certification"
+    ],
+    "next_diagnostic": "Record request age/completion/error for history pagination and establish broker history coverage before selecting a recovery path. Do not silently shorten warm-up or substitute historical prices."
+  }
+}
