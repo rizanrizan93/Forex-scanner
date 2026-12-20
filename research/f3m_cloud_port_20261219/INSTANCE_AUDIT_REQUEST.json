@@ -1,5 +1,5 @@
 {
   "scope": "read_only_no_account_lease_no_orders",
-  "reason": "Observe new F3M106 instance after operator launch; verify lease and journal progression",
-  "requested_utc": "2026-12-20T16:06:47.879Z"
+  "reason": "Observe F3M106 after restart and before first funding",
+  "requested_utc": "2026-12-20T16:10:14.474Z"
 }
