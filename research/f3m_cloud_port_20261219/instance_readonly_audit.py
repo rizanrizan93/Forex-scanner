@@ -61,7 +61,24 @@ def snapshot(root=ROOT):
         result['historical_metadata']={'certified_through_utc':utc(head),'age_seconds':round(now-head,1),'append_only_tail':True}
     return result
 
+
+def capacity_snapshot(root=ROOT):
+    """Read-only host capacity; no processes or configuration are modified."""
+    import os
+    import shutil
+    info={}
+    for line in Path('/proc/meminfo').read_text().splitlines():
+        name,_,value=line.partition(':')
+        if name in ('MemTotal','MemAvailable','MemFree','SwapTotal','SwapFree','Cached'):
+            info[name]=int(value.split()[0])*1024
+    disk=shutil.disk_usage(root if root.is_dir() else '/')
+    load=os.getloadavg()
+    limits=command('systemctl','show','rizan-f3m-bridge.service','--property=MemoryCurrent,MemoryMax,CPUQuotaPerSecUSec,TasksCurrent','--no-pager')
+    return {'logical_cpus':os.cpu_count(),'load_1_5_15':list(load),'memory_bytes':info,
+            'disk_bytes':{'total':disk.total,'used':disk.used,'free':disk.free},
+            'bridge_cgroup':limits}
+
 if __name__=='__main__':
     for index in range(3):
-        print('F3M_INSTANCE_OBSERVATION '+json.dumps(snapshot(),separators=(',',':'),allow_nan=False),flush=True)
+        print('F3M_INSTANCE_OBSERVATION '+json.dumps(dict(snapshot(),capacity=capacity_snapshot()),separators=(',',':'),allow_nan=False),flush=True)
         if index<2:time.sleep(20)
