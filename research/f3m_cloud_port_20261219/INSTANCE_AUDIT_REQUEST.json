@@ -1,5 +1,5 @@
 {
-  "requested_utc": "2026-12-20T08:48:50.882Z",
-  "purpose": "Read-only follow-up to prolonged EURUSD history wait; determine progress before ETA",
-  "observations": 3
+  "scope": "read_only_no_account_lease_no_orders",
+  "reason": "v104 restart after broker history copy",
+  "requested_utc": "2026-12-20T12:23:00Z"
 }
