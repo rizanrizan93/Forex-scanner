@@ -1350,6 +1350,15 @@
       "runner": "rolling-matrix"
     },
     {
+      "year": 2019,
+      "until": "2024-01-01T00:00:00+00:00",
+      "exit": -6,
+      "results": 0,
+      "seconds": 368.82,
+      "status": "failed",
+      "runner": "rolling-matrix"
+    },
+    {
       "year": 2025,
       "until": "2026-10-09T20:59:00+00:00",
       "exit": 0,
@@ -1357,6 +1366,15 @@
       "seconds": 1271.01,
       "status": "complete",
       "runner": "rolling-matrix"
+    },
+    {
+      "year": 2016,
+      "until": "2021-01-01T00:00:00+00:00",
+      "exit": -6,
+      "results": 0,
+      "seconds": 1389.79,
+      "status": "failed",
+      "runner": "rolling-extra"
     },
     {
       "year": 2017,
