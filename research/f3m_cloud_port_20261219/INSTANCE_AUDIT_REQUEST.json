@@ -1,5 +1,5 @@
 {
   "scope": "read_only_no_account_lease_no_orders",
-  "reason": "v104 restart after broker history copy",
-  "requested_utc": "2026-12-20T12:23:00Z"
+  "reason": "F3M105 continuation: confirm existing runtime, broker snapshot and journal state before deposit research",
+  "requested_utc": "2026-12-20T15:06:38.111Z"
 }
