@@ -1,0 +1,200 @@
+--- /dev/null
++++ b/RizanF3Medium/BrokerQuoteAdmission.cs
+@@ -0,0 +1,28 @@
++namespace Rizan.CTrader;
++
++// Data quality observation only: no clamping prices/timestamps, no signal or sizing changes.
++internal enum QuoteRejection { None, NonFinitePrice, NonPositivePrice, CrossedQuote, NonUtcClock, FutureTimestamp, StaleTimestamp, OutsideCurrentMinute }
++internal static class BrokerQuoteAdmission
++{
++    internal static QuoteRejection Check(DateTime tickAt,DateTime observed,double bid,double ask,int maxAgeSeconds=-1,bool requireCurrentMinute=false)
++    {
++        if(!double.IsFinite(bid)||!double.IsFinite(ask))return QuoteRejection.NonFinitePrice;
++        if(bid<=0||ask<=0)return QuoteRejection.NonPositivePrice;
++        if(ask<bid)return QuoteRejection.CrossedQuote;
++        if(tickAt.Kind!=DateTimeKind.Utc||observed.Kind!=DateTimeKind.Utc)return QuoteRejection.NonUtcClock;
++        if(tickAt>observed)return QuoteRejection.FutureTimestamp;
++        if(maxAgeSeconds>=0&&observed-tickAt>TimeSpan.FromSeconds(maxAgeSeconds))return QuoteRejection.StaleTimestamp;
++        if(requireCurrentMinute&&tickAt.Ticks/TimeSpan.TicksPerMinute!=observed.Ticks/TimeSpan.TicksPerMinute)return QuoteRejection.OutsideCurrentMinute;
++        return QuoteRejection.None;
++    }
++    internal static bool Valid(BrokerQuote q,DateTime now)=>Check(q.At,now,q.Bid,q.Ask)==QuoteRejection.None;
++}
++
++// Exact deployed v1.0.6 build whose V4 journal schema and valid-event semantics
++// are unchanged. All other journal build mismatches remain fail closed.
++internal static class QuoteGuardJournalCompatibility
++{
++    internal const string ApprovedV106Build="9377b35f-1448-4f9f-a102-92c6aead1eeb";
++    internal static bool CanRestore(string stored,string current,string instanceKey)=>
++        stored==current||(instanceKey=="F3M106"&&stored==ApprovedV106Build);
++}
+--- a/RizanF3Medium/RizanF3Medium.csproj
++++ b/RizanF3Medium/RizanF3Medium.csproj
+@@ -1,5 +1,5 @@
+ <Project Sdk="Microsoft.NET.Sdk">
+-<PropertyGroup><TargetFramework>net6.0</TargetFramework><LangVersion>latest</LangVersion><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><DefineConstants>REPLAY</DefineConstants><Version>1.0.6</Version><AlgoName>RizanF3Medium</AlgoName><AlgoPublish>false</AlgoPublish><IncludeSource>true</IncludeSource><Deterministic>true</Deterministic><CheckEolTargetFramework>false</CheckEolTargetFramework></PropertyGroup>
++<PropertyGroup><TargetFramework>net6.0</TargetFramework><LangVersion>latest</LangVersion><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><DefineConstants>REPLAY</DefineConstants><Version>1.0.7</Version><AlgoName>RizanF3Medium</AlgoName><AlgoPublish>false</AlgoPublish><IncludeSource>true</IncludeSource><Deterministic>true</Deterministic><CheckEolTargetFramework>false</CheckEolTargetFramework></PropertyGroup>
+ <ItemGroup><PackageReference Include="cTrader.Automate" Version="1.0.21" /></ItemGroup>
+ <ItemGroup><EmbeddedResource Include="profiles/*.json" /></ItemGroup>
+ <PropertyGroup Condition="'$(F3MPrivateTokenFile)' != ''"><DefineConstants>$(DefineConstants);F3M_PRIVATE</DefineConstants><IncludeSource>false</IncludeSource></PropertyGroup>
+--- a/RizanF3Medium/RizanF3MediumRobot.cs
++++ b/RizanF3Medium/RizanF3MediumRobot.cs
+@@ -67,6 +67,7 @@
+     private readonly ConcurrentDictionary<long,byte> knownFunding=new();
+     private MarketObservation? currentObservation;
+     private readonly ObservedQuoteTape quoteTape=new();
++    private readonly long[] skippedQuotes=new long[3],lastQuoteSkipLog=new long[3];
+     private readonly Queue<PaperReceipt> replayPaper=new();
+     private readonly ConcurrentDictionary<long,byte> deliveredClosed=new();
+     private DateTime lastHeartbeat;
+@@ -84,7 +85,7 @@
+                 InstanceKey.Any(c=>!char.IsLetterOrDigit(c)))throw new InvalidOperationException("INSTANCE_KEY_ALPHANUMERIC_1_TO_12");
+             if(Account.Asset.Name!="USD"||Account.AccountType!=AccountType.Hedged)
+                 throw new InvalidOperationException("F3M_REQUIRES_USD_HEDGED_ACCOUNT");
+-            Print("F3M_STARTUP build=1.0.6 order={0} instance={1}",Order,InstanceKey);
++            Print("F3M_STARTUP build=1.0.7 order={0} instance={1}",Order,InstanceKey);
+             prefix="F3M:"+InstanceKey+"|";
+             symbols=new[]{EuroSymbol,GoldSymbol,BitcoinSymbol}.Select(Symbols.GetSymbol).ToArray();
+             if(symbols.Any(s=>s==null)||symbols.Select(s=>s.Name).Distinct().Count()!=3)
+@@ -296,7 +297,10 @@
+         using var records=journal!.Read().GetEnumerator();
+         if(!records.MoveNext()||records.Current.Kind!="Header")throw new InvalidDataException("JOURNAL_HEADER_MISSING");
+         var header=records.Current.Data.Deserialize<JournalHeader>()!;
+-        if(header.Version!=4||header.Account!=accountNumber||header.Key!=InstanceKey||header.Order!=Order.ToString()||!header.Symbols.SequenceEqual(mapped)||header.Build!=typeof(RizanF3Medium).Module.ModuleVersionId.ToString())throw new InvalidDataException("JOURNAL_CONFIGURATION_OR_BUILD_MISMATCH");
++        if(header.Version!=4||header.Account!=accountNumber||header.Key!=InstanceKey||header.Order!=Order.ToString()||!header.Symbols.SequenceEqual(mapped)||!QuoteGuardJournalCompatibility.CanRestore(header.Build,typeof(RizanF3Medium).Module.ModuleVersionId.ToString(),InstanceKey))throw new InvalidDataException("JOURNAL_CONFIGURATION_OR_BUILD_MISMATCH");
++        if(header.Build!=typeof(RizanF3Medium).Module.ModuleVersionId.ToString()){
++            var priorBuild=header.Build;BeginInvokeOnMainThread(()=>Print("F3M_QUOTE_GUARD_COMPAT_RESTORE prior_build={0} journal_schema=4",priorBuild));
++        }
+         contracts=header.Contracts;birth=header.Birth;main!.Invoke(()=>historyCount=-1);bootstrap=new(birth){Pulse=Pulse};
+         var prices=new[]{new PackedRows(),new PackedRows(),new PackedRows()};bool booted=false,has=records.MoveNext();double oldPeak=0,oldDd=0;
+         while(has){
+@@ -304,7 +308,7 @@
+             if(row.Kind=="Header"){
+                 if(booted)throw new InvalidDataException("NEW_BOOTSTRAP_HEADER_AFTER_READY");
+                 var nextHeader=row.Data.Deserialize<JournalHeader>()!;
+-                if(nextHeader.Version!=4||nextHeader.Account!=accountNumber||nextHeader.Key!=InstanceKey||nextHeader.Order!=Order.ToString()||!nextHeader.Symbols.SequenceEqual(mapped)||nextHeader.Build!=typeof(RizanF3Medium).Module.ModuleVersionId.ToString())throw new InvalidDataException("JOURNAL_CONFIGURATION_OR_BUILD_MISMATCH");
++                if(nextHeader.Version!=4||nextHeader.Account!=accountNumber||nextHeader.Key!=InstanceKey||nextHeader.Order!=Order.ToString()||!nextHeader.Symbols.SequenceEqual(mapped)||!QuoteGuardJournalCompatibility.CanRestore(nextHeader.Build,typeof(RizanF3Medium).Module.ModuleVersionId.ToString(),InstanceKey))throw new InvalidDataException("JOURNAL_CONFIGURATION_OR_BUILD_MISMATCH");
+                 header=nextHeader;contracts=header.Contracts;birth=header.Birth;main!.Invoke(()=>historyCount=-1);bootstrap.Dispose();bootstrap=new(birth){Pulse=Pulse};
+                 for(int j=0;j<3;j++)prices[j]=new();has=records.MoveNext();continue;
+             }
+@@ -395,8 +399,8 @@
+     private T Source<T>(Func<T> action){T value=default!;bootstrap!.SourceScope.Run(()=>value=action());return value;}
+     private MarketObservation ObserveMarket(){
+         actualDrawdown.Observe(Account.Equity);
+-        var now=Utc(Server.TimeInUtc);var latest=ticks.Select(t=>t.LastTick).ToArray();
+-        var quotes=latest.Select((q,i)=>new BrokerQuote(canonical[i],Utc(q.Time),q.Bid,q.Ask)).Where(q=>q.At<=now&&q.Bid>0&&q.Ask>=q.Bid).ToArray();
++        var latest=ticks.Select(t=>t.LastTick).ToArray();var now=Utc(Server.TimeInUtc);
++        var quotes=latest.Select((q,i)=>new BrokerQuote(canonical[i],Utc(q.Time),q.Bid,q.Ask)).Where(q=>BrokerQuoteAdmission.Valid(q,now)).ToArray();
+         quoteTape.Add(new(now,quotes));
+         return new(now,latest,symbols.Select(s=>s.MarketHours.IsOpened(now)).ToArray(),Order==OrderSwitch.Yes?Capture():null,actualDrawdown.Peak,actualDrawdown.Maximum);
+     }
+@@ -404,18 +408,26 @@
+     private void GoldTick(TicksTickEventArgs args)=>Receive(1,args.Ticks.LastTick);
+     private void BitcoinTick(TicksTickEventArgs args)=>Receive(2,args.Ticks.LastTick);
+ 
++    private void NoteQuoteSkip(int sid,QuoteRejection reason,DateTime tickAt,DateTime observed){
++        long count=Interlocked.Increment(ref skippedQuotes[sid]);
++        long now=DateTime.UtcNow.Ticks,previous=Interlocked.Read(ref lastQuoteSkipLog[sid]);
++        if(now-previous>=TimeSpan.FromSeconds(30).Ticks&&Interlocked.CompareExchange(ref lastQuoteSkipLog[sid],now,previous)==previous)
++            BeginInvokeOnMainThread(()=>Print("F3M_QUOTE_SKIPPED symbol={0} reason={1} tick_at={2:O} observed={3:O} count={4}; no price fabricated; waiting for valid quote",canonical[sid],reason,tickAt,observed,count));
++    }
+     private void Receive(int sid,Tick tick){
+         if(faulted)return;
+         if(!ready){actualDrawdown.Observe(Account.Equity);return;}
+         try{
+             var observation=ObserveMarket();
++            // Reject a bad input before it can enter the serialized financial journal.
++            // Do not advance a future timestamp or substitute another price.
++            var reason=BrokerQuoteAdmission.Check(Utc(tick.Time),observation.Observed,tick.Bid,tick.Ask,15,true);
++            if(reason!=QuoteRejection.None){NoteQuoteSkip(sid,reason,Utc(tick.Time),observation.Observed);return;}
+             worker!.Post(()=>{
+                 currentObservation=observation;var observed=observation.Observed;
+                 if(observed<lastTick)return;lastTick=observed;Advance(observed);
+-                if(opened&&openSymbols[sid]&&Floor(observed)==logical){
+-                    if(!double.IsFinite(tick.Bid)||!double.IsFinite(tick.Ask)||tick.Bid<=0||tick.Ask<tick.Bid||Utc(tick.Time)>observed)throw new InvalidDataException("INVALID_BROKER_QUOTE");
++                if(opened&&openSymbols[sid]&&Floor(observed)==logical)
+                     Record(new("Tick",logical,observed,Symbol:canonical[sid],Bid:tick.Bid,Ask:tick.Ask));
+-                }
+             });
+         }catch(Exception e){Fault(e);}
+     }
+@@ -470,7 +482,8 @@
+         {
+             if(currentObservation==null||!currentObservation.Open[sid])continue;
+             var tick=currentObservation.Ticks[sid];
+-            if(Utc(tick.Time)>now||Floor(Utc(tick.Time))!=logical||now-Utc(tick.Time)>TimeSpan.FromSeconds(15))return;
++            var reason=BrokerQuoteAdmission.Check(Utc(tick.Time),now,tick.Bid,tick.Ask,15,true);
++            if(reason!=QuoteRejection.None){NoteQuoteSkip(sid,reason,Utc(tick.Time),now);return;}
+             quotes[sid]=new(logical,tick.Bid,tick.Bid,tick.Bid,tick.Bid,tick.Ask-tick.Bid,sid==1?RollAt(logical):0,false,false);
+             any=true;
+         }
+@@ -610,7 +623,8 @@
+             }).ToArray();
+         }
+         bool other=Positions.Any(p=>!p.Label.StartsWith(prefix,StringComparison.Ordinal))||PendingOrders.Any();
+-        var now=Utc(Server.TimeInUtc);var quotes=ticks.Select((t,i)=>new BrokerQuote(canonical[i],Utc(t.LastTick.Time),t.LastTick.Bid,t.LastTick.Ask)).Where(q=>q.At<=now&&q.Bid>0&&q.Ask>=q.Bid).ToArray();
++        var latest=ticks.Select(t=>t.LastTick).ToArray();var now=Utc(Server.TimeInUtc);
++        var quotes=latest.Select((t,i)=>new BrokerQuote(canonical[i],Utc(t.Time),t.Bid,t.Ask)).Where(q=>BrokerQuoteAdmission.Valid(q,now)).ToArray();
+         actualDrawdown.Observe(Account.Equity);
+         var flows=ReadExternalCashFlows(now).Where(f=>!knownFunding.ContainsKey(f.Id)).ToArray();
+         return new(Account.Balance,Account.Equity,Account.Margin,positions,closedCache.Where(h=>!deliveredClosed.ContainsKey(h.PositionId)).ToArray(),other,now,quotes,actualDrawdown.Peak,actualDrawdown.Maximum,flows,Account.StopOutLevel);
+@@ -655,7 +669,8 @@
+             int sid=Array.IndexOf(canonical,symbol);var broker=symbols[sid];
+             var direction=side==V.TradeType.Buy?TradeType.Buy:TradeType.Sell;
+             var fresh=ticks[sid].LastTick;
+-            if(Utc(Server.TimeInUtc)-Utc(fresh.Time)>TimeSpan.FromSeconds(10)||Utc(fresh.Time)>Utc(Server.TimeInUtc))return new(false,null,"BROKER_QUOTE_STALE",Capture());
++            var observed=Utc(Server.TimeInUtc);var reason=BrokerQuoteAdmission.Check(Utc(fresh.Time),observed,fresh.Bid,fresh.Ask,10);
++            if(reason!=QuoteRejection.None){NoteQuoteSkip(sid,reason,Utc(fresh.Time),observed);return new(false,null,"BROKER_QUOTE_INVALID_OR_STALE",Capture());}
+             double rounded=broker.NormalizeVolumeInUnits(volume,RoundingMode.Down);
+             if(!double.IsFinite(volume)||volume<broker.VolumeInUnitsMin||volume>broker.VolumeInUnitsMax
+                 ||Math.Abs(rounded-volume)>broker.VolumeInUnitsStep*1e-6||!double.IsFinite(sl)||!double.IsFinite(tp)||sl<=0||tp<=0)
+--- a/port-tests/Program.cs
++++ b/port-tests/Program.cs
+@@ -460,6 +460,46 @@
+     Check(delayed.NetContribution==50&&delayed.AdjustedMaximumDrawdown==null,"Late receipt falsely certified earlier adjusted DD");
+ });
+ 
++Test("quote_guard_rejects_malformed_future_stale_without_price_or_clock_substitution",()=>{
++    var now=new DateTime(2026,12,20,22,3,34,DateTimeKind.Utc);
++    Check(BrokerQuoteAdmission.Check(now,now,1.1,1.1001,15,true)==QuoteRejection.None,"valid quote rejected");
++    Check(BrokerQuoteAdmission.Check(now.AddMilliseconds(1),now,1.1,1.1001,15,true)==QuoteRejection.FutureTimestamp,"future tick passed");
++    Check(BrokerQuoteAdmission.Check(now,now,double.NaN,1.1001)==QuoteRejection.NonFinitePrice,"NaN passed");
++    Check(BrokerQuoteAdmission.Check(now,now,1.1,double.PositiveInfinity)==QuoteRejection.NonFinitePrice,"infinite ask passed");
++    Check(BrokerQuoteAdmission.Check(now,now,0,1.1001)==QuoteRejection.NonPositivePrice,"zero bid passed");
++    Check(BrokerQuoteAdmission.Check(now,now,1.2,1.1)==QuoteRejection.CrossedQuote,"crossed quote passed");
++    Check(BrokerQuoteAdmission.Check(now.AddSeconds(-16),now,1.1,1.1001,15,true)==QuoteRejection.StaleTimestamp,"stale quote passed");
++    var minute=now.AddSeconds(-34);
++    Check(BrokerQuoteAdmission.Check(minute.AddMilliseconds(-1),minute,1.1,1.1001,15,true)==QuoteRejection.OutsideCurrentMinute,"prior minute tick passed");
++    Check(!BrokerQuoteAdmission.Valid(new("BTCUSD",now.AddMilliseconds(10),50000,50001),now),"future quote entered paper/broker snapshot");
++    Check(BrokerQuoteAdmission.Valid(new("BTCUSD",now,50000,50001),now),"valid next quote blocked");
++});
++Test("quote_guard_transient_invalid_tick_does_not_stop_native_shadow_lifecycle",()=>{
++    var minute=new DateTime(2026,12,20,22,3,0,DateTimeKind.Utc);int requests=0;
++    var engine=new BrokerNativeEngine(minute.Date,new F3mDailyFeed(minute.Date),0,host=>{
++        host.BrokerOpen=(side,symbol,volume,label,sl,tp,comment)=>{requests++;throw new Exception("UNEXPECTED_FIXTURE_ORDER");};
++    });
++    var open=minute.AddSeconds(30);engine.Open(new(minute,open,null,new F3mBrokerWalletQuote(open,1.1,1.1001),new F3mBrokerWalletQuote(open,50000,50001)),Array.Empty<SeedPoint>());
++    int shadows=engine.ActiveShadowWallets,accepted=0,rejected=0;
++    void Feed(string symbol,DateTime at,DateTime seen,double bid,double ask){
++        if(BrokerQuoteAdmission.Check(at,seen,bid,ask,15,true)!=QuoteRejection.None){rejected++;return;}
++        engine.Tick(symbol,seen,bid,ask);accepted++;
++    }
++    Feed("BTCUSD",minute.AddSeconds(32),minute.AddSeconds(31),50000,50001);
++    Feed("EURUSD",minute.AddSeconds(32),minute.AddSeconds(32),1.2,1.1);
++    Feed("BTCUSD",minute.AddSeconds(34),minute.AddSeconds(34),50002,50003);
++    engine.Close(minute.AddMinutes(1));
++    var next=minute.AddMinutes(1);engine.Open(new(next,next,null,new F3mBrokerWalletQuote(next,1.1001,1.1002),new F3mBrokerWalletQuote(next,50003,50004)),Array.Empty<SeedPoint>());engine.Close(next.AddMinutes(1));
++    Check(accepted==1&&rejected==2&&requests==0&&!engine.PrimaryFunded&&engine.ActiveShadowWallets==shadows,"quote skip changed funding, shadows or native chronology");
++});
++Test("quote_guard_legacy_journal_allowlist_not_arbitrary_build_bypass",()=>{
++    const string current="new-build";
++    Check(QuoteGuardJournalCompatibility.CanRestore(current,current,"F3M106"),"own build rejected");
++    Check(QuoteGuardJournalCompatibility.CanRestore(QuoteGuardJournalCompatibility.ApprovedV106Build,current,"F3M106"),"approved existing V106 journal rejected");
++    Check(!QuoteGuardJournalCompatibility.CanRestore("unverified-build",current,"F3M106"),"arbitrary prior build accepted");
++    Check(!QuoteGuardJournalCompatibility.CanRestore(QuoteGuardJournalCompatibility.ApprovedV106Build,current,"UNRELATED"),"legacy compatibility leaked to another key");
++});
++
+ var output=System.IO.Path.GetFullPath(args.Length>0?args[0]:"PORT_TEST_RESULTS.json");
+ System.IO.File.WriteAllText(output,JsonSerializer.Serialize(new{classification="SYNTHETIC_PORT_INTEGRATION_TESTS",
+     liveBrokerTested=false,historicalFinancialParity=false,results},new JsonSerializerOptions{WriteIndented=true}));
