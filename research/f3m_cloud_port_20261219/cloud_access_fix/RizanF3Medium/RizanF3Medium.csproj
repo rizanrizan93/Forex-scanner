@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net6.0</TargetFramework><LangVersion>latest</LangVersion><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><DefineConstants>REPLAY</DefineConstants><Version>1.0.1</Version><AlgoName>RizanF3Medium</AlgoName><AlgoPublish>false</AlgoPublish><IncludeSource>true</IncludeSource><Deterministic>true</Deterministic><CheckEolTargetFramework>false</CheckEolTargetFramework></PropertyGroup>
+<ItemGroup><PackageReference Include="cTrader.Automate" Version="1.0.21" /></ItemGroup>
+<ItemGroup><EmbeddedResource Include="profiles/*.json" /></ItemGroup>
+<PropertyGroup Condition="'$(F3MPrivateTokenFile)' != ''"><DefineConstants>$(DefineConstants);F3M_PRIVATE</DefineConstants><IncludeSource>false</IncludeSource></PropertyGroup>
+<ItemGroup Condition="'$(F3MPrivateTokenFile)' != ''"><Compile Include="$(F3MPrivateTokenFile)" Link="PrivateSessionDefaults.Generated.cs" /></ItemGroup>
+<ItemGroup>
+<Compile Include="../repo/research/f3m_a9/portfolio_bridge/dotnet/PortfolioBridgeClient.cs" Link="Cloud/PortfolioBridgeClient.cs" />
+<Compile Include="../repo/research/f3m_a9/portfolio_bridge/dotnet/PortfolioRecoveryConnection.cs" Link="Cloud/PortfolioRecoveryConnection.cs" />
+<Compile Include="../repo/research/f3m_a9/portfolio_bridge/dotnet/DurableReplayJournal.cs" Link="Cloud/DurableReplayJournal.cs" />
+</ItemGroup>
+</Project>
