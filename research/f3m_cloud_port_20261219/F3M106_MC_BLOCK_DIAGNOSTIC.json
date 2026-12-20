@@ -53,6 +53,58 @@
       "p99_drawdown_pct": 58.54451168098881,
       "fraction_dd_over_60_pct": 0.7333333333333333,
       "raw_unitized_hourly_dd_pct": 38.69748442534574
+    },
+    {
+      "year": 2012,
+      "initial": 100,
+      "cost": 2,
+      "weeks": 261,
+      "hourly_and_funding_marks": 4288,
+      "trials": 3000,
+      "p95_drawdown_pct": 54.778390010640344,
+      "p50_drawdown_pct": 39.70143202448498,
+      "p99_drawdown_pct": 62.32858795299773,
+      "fraction_dd_over_60_pct": 1.7000000000000002,
+      "raw_unitized_hourly_dd_pct": 37.03854487956886
+    },
+    {
+      "year": 2012,
+      "initial": 50,
+      "cost": 1,
+      "weeks": 261,
+      "hourly_and_funding_marks": 4296,
+      "trials": 3000,
+      "p95_drawdown_pct": 49.76809853644456,
+      "p50_drawdown_pct": 35.7448272134053,
+      "p99_drawdown_pct": 57.034611637371604,
+      "fraction_dd_over_60_pct": 0.4,
+      "raw_unitized_hourly_dd_pct": 34.88815730474004
+    },
+    {
+      "year": 2012,
+      "initial": 50,
+      "cost": 2,
+      "weeks": 261,
+      "hourly_and_funding_marks": 4290,
+      "trials": 3000,
+      "p95_drawdown_pct": 54.028837719987855,
+      "p50_drawdown_pct": 39.374014412988515,
+      "p99_drawdown_pct": 61.076354836873115,
+      "fraction_dd_over_60_pct": 1.1666666666666667,
+      "raw_unitized_hourly_dd_pct": 37.03799519414449
+    },
+    {
+      "year": 2012,
+      "initial": 100,
+      "cost": 1,
+      "weeks": 261,
+      "hourly_and_funding_marks": 4291,
+      "trials": 3000,
+      "p95_drawdown_pct": 50.053443121346085,
+      "p50_drawdown_pct": 36.117156605263794,
+      "p99_drawdown_pct": 56.49680769708421,
+      "fraction_dd_over_60_pct": 0.6333333333333333,
+      "raw_unitized_hourly_dd_pct": 34.856315893784505
     }
   ]
 }
