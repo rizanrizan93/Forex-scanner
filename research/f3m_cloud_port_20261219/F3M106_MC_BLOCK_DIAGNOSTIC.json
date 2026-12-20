@@ -1,0 +1,58 @@
+{
+  "classification": "NON_QUALIFYING_WEEKLY_EQUITY_BLOCK_BOOTSTRAP_DIAGNOSTIC",
+  "model": "Resample 7-calendar-day blocks of unitized hourly aggregate equity, preserving within-block observed path; no strategy rerun, no actual broker stop-out, no intrahour extrema; cannot establish live MC P95 compliance",
+  "rows": [
+    {
+      "year": 2026,
+      "initial": 100,
+      "cost": 2,
+      "weeks": 41,
+      "hourly_and_funding_marks": 432,
+      "trials": 3000,
+      "p95_drawdown_pct": 50.14285742429499,
+      "p50_drawdown_pct": 33.846303756824234,
+      "p99_drawdown_pct": 58.532358924278505,
+      "fraction_dd_over_60_pct": 0.8333333333333334,
+      "raw_unitized_hourly_dd_pct": 39.254336157348845
+    },
+    {
+      "year": 2026,
+      "initial": 50,
+      "cost": 1,
+      "weeks": 41,
+      "hourly_and_funding_marks": 430,
+      "trials": 3000,
+      "p95_drawdown_pct": 48.29719818443186,
+      "p50_drawdown_pct": 33.45920092435015,
+      "p99_drawdown_pct": 54.86215884849081,
+      "fraction_dd_over_60_pct": 0.4,
+      "raw_unitized_hourly_dd_pct": 39.201886972284186
+    },
+    {
+      "year": 2026,
+      "initial": 50,
+      "cost": 2,
+      "weeks": 41,
+      "hourly_and_funding_marks": 427,
+      "trials": 3000,
+      "p95_drawdown_pct": 53.871122046222,
+      "p50_drawdown_pct": 36.19738077111372,
+      "p99_drawdown_pct": 62.76215042131438,
+      "fraction_dd_over_60_pct": 1.633333333333333,
+      "raw_unitized_hourly_dd_pct": 39.63104100847801
+    },
+    {
+      "year": 2026,
+      "initial": 100,
+      "cost": 1,
+      "weeks": 41,
+      "hourly_and_funding_marks": 432,
+      "trials": 3000,
+      "p95_drawdown_pct": 50.4672324483406,
+      "p50_drawdown_pct": 33.71790816383619,
+      "p99_drawdown_pct": 58.54451168098881,
+      "fraction_dd_over_60_pct": 0.7333333333333333,
+      "raw_unitized_hourly_dd_pct": 38.69748442534574
+    }
+  ]
+}
