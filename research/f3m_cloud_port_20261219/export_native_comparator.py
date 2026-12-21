@@ -13,7 +13,8 @@ DB=Path('/var/lib/rizan-f3m-bridge/f3m-portfolios.sqlite3')
 STREAM='F3M106_Yes_V4'
 BATCH=128
 MAX_ROWS=1_000_000
-MAX_SECONDS=480
+MAX_SECONDS=180
+MIN_AVAILABLE_BYTES=256*1024*1024
 
 def fields(x,names):
     if x is None:return None
@@ -77,7 +78,16 @@ def clean(kind,d):
         return out
     raise ValueError('unsupported journal record kind')
 
+def capacity_guard():
+    available=None
+    for line in Path('/proc/meminfo').read_text().splitlines():
+        if line.startswith('MemAvailable:'):
+            available=int(line.split()[1])*1024;break
+    if available is None or available<MIN_AVAILABLE_BYTES:
+        raise RuntimeError('export RAM floor')
+
 def produce(db_path,output):
+    capacity_guard()
     deadline=time.monotonic()+MAX_SECONDS
     with sqlite3.connect(db_path.as_uri()+'?mode=ro',uri=True,timeout=2) as db:
         db.execute('PRAGMA query_only=ON')
@@ -95,6 +105,7 @@ def produce(db_path,output):
         # Each indexed batch ends promptly, permitting live WAL checkpoints.
         while sequence<head:
             if time.monotonic()>=deadline:raise TimeoutError
+            if sequence%(BATCH*64)==0:capacity_guard()
             rows=db.execute("SELECT sequence,payload FROM f3m_replay_journal WHERE key=? AND stream=? AND sequence>? AND sequence<=? ORDER BY sequence LIMIT ?",(key,STREAM,sequence,head,BATCH)).fetchall()
             if not rows:raise ValueError('prefix unexpectedly missing')
             for seq,raw in rows:
