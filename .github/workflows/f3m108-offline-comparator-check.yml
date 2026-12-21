@@ -1,0 +1,40 @@
+name: F3M V108 offline comparator qualification
+on:
+  push:
+    branches: [research/f3m108-readonly-comparator-20261222]
+    paths:
+      - '.github/workflows/f3m108-offline-comparator-check.yml'
+      - 'research/f3m_cloud_port_20261219/prepare_native_comparator.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    if: github.repository == 'rizanrizan93/Forex-scanner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: f3m108-causal-quote-ingress-candidate-token-free
+          run-id: 50703899398
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/f3m108-source
+      - name: Compile pinned native code and isolated matcher
+        shell: bash
+        run: |
+          set -euo pipefail
+          export DOTNET_CLI_TELEMETRY_OPTOUT=1
+          src=$(find "$RUNNER_TEMP/f3m108-source" -name F3M_V108_SOURCE_CHECKPOINT_20261221.zip -type f -print -quit)
+          test -n "$src"
+          python3 research/f3m_cloud_port_20261219/prepare_native_comparator.py "$src" "$RUNNER_TEMP/f3m108-comparator"
+          dotnet build "$RUNNER_TEMP/f3m108-comparator/Comparator.csproj" -c Release --nologo
+          dotnet "$RUNNER_TEMP/f3m108-comparator/bin/Release/net8.0/F3MReadOnlyComparator.dll" --self-test
+      - name: Remove isolated build and source
+        if: always()
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/f3m108-comparator" "$RUNNER_TEMP/f3m108-source"
