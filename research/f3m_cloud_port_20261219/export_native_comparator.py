@@ -6,7 +6,7 @@ no database mutation, no raw log output. Header account is anonymized.
 Financial IDs/labels required for native equality are passed only to the
 ephemeral comparator and MUST NOT be printed, committed or uploaded.
 """
-import gzip,json,sqlite3,sys,time
+import gzip,json,sqlite3,sys,time,os
 from pathlib import Path
 
 DB=Path('/var/lib/rizan-f3m-bridge/f3m-portfolios.sqlite3')
@@ -108,6 +108,7 @@ def produce(db_path,output):
 
 if __name__=='__main__':
     try:
+        os.nice(19)  # Exporter process only; never touch the bridge priority.
         with gzip.GzipFile(fileobj=sys.stdout.buffer,mode='wb',compresslevel=1,mtime=0) as out:
             produce(DB,out)
     except Exception as e:
