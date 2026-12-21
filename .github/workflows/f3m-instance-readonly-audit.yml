@@ -36,3 +36,63 @@ jobs:
             -o "UserKnownHostsFile=$d/known_hosts" -o ConnectTimeout=12 \
             'Rizanrizan@202.74.74.172' 'sudo -n python3 -' \
             < research/f3m_cloud_port_20261219/instance_readonly_audit.py
+  compare:
+    needs: observe
+    if: github.repository == 'rizanrizan93/Forex-scanner' && github.event_name == 'push' && contains(github.event.head_commit.message, '[native-compare]')
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: c004a2c09e36a8510070636ba59f981b6f6d10dd
+      - uses: actions/download-artifact@v4
+        with:
+          name: f3m108-causal-quote-ingress-candidate-token-free
+          run-id: 50703899398
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/f3m108-source
+      - name: Verify and compile frozen disconnected comparator
+        shell: bash
+        run: |
+          set -euo pipefail
+          export DOTNET_CLI_TELEMETRY_OPTOUT=1
+          src=$(find "$RUNNER_TEMP/f3m108-source" -name F3M_V108_SOURCE_CHECKPOINT_20261221.zip -type f -print -quit)
+          test -n "$src"
+          python3 research/f3m_cloud_port_20261219/prepare_native_comparator.py "$src" "$RUNNER_TEMP/f3m108-comparator"
+          dotnet build "$RUNNER_TEMP/f3m108-comparator/Comparator.csproj" -c Release --nologo
+          dotnet "$RUNNER_TEMP/f3m108-comparator/bin/Release/net8.0/F3MReadOnlyComparator.dll" --self-test
+      - name: Stream one fixed journal prefix read-only at low priority
+        shell: bash
+        env:
+          VPS_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST_KEYS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          set +x
+          set -euo pipefail
+          umask 077
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          test -n "$VPS_KEY" && test -n "$VPS_HOST_KEYS"
+          printf '%s\n' "$VPS_KEY" > "$d/key"
+          printf '%s\n' "$VPS_HOST_KEYS" > "$d/known_hosts"
+          timeout 210s ssh -T -i "$d/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o "UserKnownHostsFile=$d/known_hosts" -o ConnectTimeout=12 \
+            'Rizanrizan@202.74.74.172' 'sudo -n python3 -' \
+            < research/f3m_cloud_port_20261219/export_native_comparator.py > "$RUNNER_TEMP/f3m108-private-journal.jsonl.gz"
+          gzip -t "$RUNNER_TEMP/f3m108-private-journal.jsonl.gz"
+          echo F3M_COMPARATOR_EXPORT_COMPLETE
+      - name: Compare complete event groups with native recovery (no broker connection)
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          gzip -dc "$RUNNER_TEMP/f3m108-private-journal.jsonl.gz" | \
+            dotnet "$RUNNER_TEMP/f3m108-comparator/bin/Release/net8.0/F3MReadOnlyComparator.dll" --stdin
+      - name: Remove private journal and isolated files, never upload them
+        if: always()
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/f3m108-private-journal.jsonl.gz" "$RUNNER_TEMP/f3m108-comparator" "$RUNNER_TEMP/f3m108-source"
