@@ -1,0 +1,61 @@
+{
+  "classification": "SDK_COMPILED_SYNTHETIC_REGRESSION_PASS_NOT_LIVE_QUALIFIED",
+  "version": "1.0.8",
+  "date_wib": "2026-12-21",
+  "trigger": {
+    "reported_EURUSD_skip_count": 3629,
+    "reason": "OutsideCurrentMinute",
+    "observed_user_journal_utc": "2026-12-21T00:49:00.0170618Z",
+    "quote_tick_utc": "2026-12-21T00:48:59.329Z",
+    "donor": "M",
+    "balance": 50,
+    "equity": 50,
+    "positions": 0,
+    "funded": true,
+    "net_external": 50,
+    "prior_audit_20min": {
+      "eur_ticks": 340,
+      "xau_ticks": 1614,
+      "btc_ticks": 5110,
+      "open_frames_all_assets": 20,
+      "gap_minutes": 0
+    }
+  },
+  "source_patch_commit": "48482881ef76a58982aba3c98c55fc21a3f45873",
+  "build_workflow_commit": "b997f9fb639d9f557abef10dc50af2f247519286",
+  "workflow_run": 50703899398,
+  "artifact_id": 17397029875,
+  "algo": {
+    "filename": "RizanF3Medium_CausalQuoteIngress_v1.0.8_20261221.algo",
+    "bytes": 930740,
+    "sha256": "b32e5e02801705ab6649e8ed4d1a4c18b32f7744b42cbc7594be1a6a617e2688"
+  },
+  "source": {
+    "filename": "F3M_V108_SOURCE_CHECKPOINT_20261221.zip",
+    "sha256": "5543563626f327a45ed8dd2ad7d0befd3333cedb89631e467e7da7143c6352e6"
+  },
+  "changes": [
+    "Separate callback rejection, duplicate consecutive rejection, opening wait attempt, distinct opening wait, and actual order quote rejection counters.",
+    "Micro-future <=50 ms deferred per symbol and released only when real observation clock catches original timestamp and exact pending quote still latest, valid and within current minute. Superseded or expired pending quote discarded, never backdated or price fabricated.",
+    "Preserve 15s/current-minute input/open checks and 10s execution check; opening frame still requires all open-market assets valid, not a strategy or time-routing change.",
+    "Bookkeeping and logs use F3M_QUOTE_STATS and F3M_OPEN_WAIT_QUOTE; callback accepted count is not journal tick count. Distinct rejected is consecutive identity only, not a unique global count."
+  ],
+  "qualification": {
+    "native_regression_groups_passed": 38,
+    "native_regression_groups_total": 38,
+    "build_errors": 0,
+    "build_warnings": 0,
+    "default_order": "No",
+    "strategy_files_modified": false,
+    "production_deployed": false,
+    "real_broker_execution_tested": false,
+    "v108_production_restore_tested": false,
+    "full_rolling_replay_complete": false,
+    "existing_deployed_header_compatible": "exact approved V106 MVID and key F3M106 only; no financial journal reset or rewrite"
+  },
+  "delivery": {
+    "google_drive_metadata_sha256_verified": true,
+    "library_save_failed_storage_quota": true
+  },
+  "limits": "Synthetic test fixtures not broker execution proof. Actual v108 impact on quote coverage and real execution must be monitored; open wait can still delay entry; 50ms chosen conservative threshold for observed 2-4ms skew, not acceptance of future data."
+}
