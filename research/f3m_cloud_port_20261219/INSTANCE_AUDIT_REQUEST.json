@@ -1,5 +1,5 @@
 {
   "scope": "read_only_no_account_lease_no_orders",
-  "reason": "Scheduled read-only observation and native comparator after owner-reported RC1 restart; preserve V4 stream",
-  "requested_utc": "2026-12-22T07:01:19.788Z"
+  "reason": "Read-only observation and native comparator after 15:00 WIB owner screenshot during journal_restore_signals",
+  "requested_utc": "2026-12-22T08:04:11.813Z"
 }
