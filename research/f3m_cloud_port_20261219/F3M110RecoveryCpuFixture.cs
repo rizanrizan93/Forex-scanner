@@ -37,12 +37,17 @@ internal static class RecoveryCpuFixture
         return new {hash=Hash(new{XPrimary=TapeState(s.XPrimary),XExtra=TapeState(s.XExtra),Eur=TapeState(s.Eur),Btc=s.Btc.OrderBy(p=>p.Key).ToArray(),Seeds=s.Seeds.ToArray()}),
             counts=new[]{s.XPrimary.Signals.Count,s.XExtra.Signals.Count,s.Eur.Signals.Count,s.Btc.Count,s.Seeds.Count,s.XPrimary.Confirmations.Count}};
     }
-    static object Wallets(NativeBootstrapFactory b)
+    static object Wallets(NativeBootstrapFactory b,bool promoted)
     {
         var evidence=new List<object>();
         foreach(var arm in b.Recovery.Older)arm.Scope.Run(()=>{
-            var s=arm.Wallet.BrokerWalletSnapshot();
-            evidence.Add(new{arm.Address,hash=arm.Wallet.RecoveryFingerprint(),s.Balance,s.Equity,s.Orders,s.Closed});
+            var hash=arm.Wallet.RecoveryFingerprint();
+            if(promoted)
+            {
+                var s=arm.Wallet.BrokerWalletSnapshot();
+                evidence.Add(new{arm.Address,hash,s.Balance,s.Equity,s.Orders,s.Closed});
+            }
+            else evidence.Add(new{arm.Address,hash});
         });
         if(evidence.Count!=24)throw new Exception("FIXTURE_WALLET_COUNT");
         return new{count=evidence.Count,hash=Hash(evidence),wallets=evidence};
@@ -72,10 +77,10 @@ internal static class RecoveryCpuFixture
         Console.WriteLine("F3M_CPU_SIGNALS "+JsonSerializer.Serialize(new{seconds=signalSeconds,first}));
         long signalAllocated=GC.GetTotalAllocatedBytes(true)-allocated;
         b.Replay();double walletSeconds=clock.Elapsed.TotalSeconds-signalSeconds;
-        var firstWallets=Wallets(b);
+        var firstWallets=Wallets(b,false);
         Console.WriteLine($"F3M_CPU_WALLETS seconds={walletSeconds:F3}");
         b.Supply(tail[0],tail[1],tail[2],through.AddDays(2));
-        b.Replay();b.Complete();var final=Signals(b);var finalWallets=Wallets(b);
+        b.Replay();b.Complete();var final=Signals(b);var finalWallets=Wallets(b,true);
         var result=new{synthetic=true,rows=counts,first,final,firstWallets,finalWallets,signalSeconds,walletSeconds,
             signalAllocated,peakManagedBytes=peak,peakRssBytes=Process.GetCurrentProcess().PeakWorkingSet64,elapsedSeconds=clock.Elapsed.TotalSeconds};
         File.WriteAllText(output,JsonSerializer.Serialize(result,JsonOptions));
