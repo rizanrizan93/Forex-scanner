@@ -1,5 +1,5 @@
 {
   "scope": "read_only_no_account_lease_no_orders",
-  "reason": "Owner requested immediate VPS read-only check after recovery RC1 deployment; verify journal head progression and lease",
-  "requested_utc": "2026-12-22T06:07:14.263Z"
+  "reason": "Owner restarted v1.0.9 RC1 after targeted bridge maintenance; verify journal recovery and native parity read-only",
+  "requested_utc": "2026-12-22T06:42:33.017Z"
 }
