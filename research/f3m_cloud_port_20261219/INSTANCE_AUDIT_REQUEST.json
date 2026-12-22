@@ -1,5 +1,5 @@
 {
   "scope": "read_only_no_account_lease_no_orders",
-  "reason": "Routine read-only native comparison and F3M108 observation",
-  "requested_utc": "2026-12-22T05:04:37.493Z"
+  "reason": "Read-only observation after owner reported deployment of v1.0.9 RC1; native comparison and recovery journal progression",
+  "requested_utc": "2026-12-22T05:59:05.498Z"
 }
