@@ -1,0 +1,170 @@
+--- a/RizanF3Medium/BrokerNativeEngine.cs
++++ b/RizanF3Medium/BrokerNativeEngine.cs
+@@ -306,6 +306,7 @@
+         private readonly List<GrowthTrial> active=new();
+         private readonly Dictionary<string,List<(long Sequence,Outcome Value)>> history=new();
+         private readonly List<Row> days=new();
++        private readonly ClosedDayRegimeCursor closedRegimes=new();
+         private DateTime previous;
+         private long sequence;
+         private int index;
+@@ -314,8 +315,7 @@
+         {
+             var candidates=input.OrderBy(c=>c.Origin,StringComparer.Ordinal).ToArray();
+             if(candidates.Length==0)return null;
+-            var regimes=Regimes(new Data{Rows=days.ToArray()});
+-            int rg=regimes.LastOrDefault(r=>r.At<=row.At).Regime;
++            int rg=closedRegimes.Advance(days,row.At);
+             var scores=new List<(Candidate C,double Score)>();
+             foreach(var c in candidates)
+             {
+--- a/RizanF3Medium/native_replay/ResearchShadowRouter.cs
++++ b/RizanF3Medium/native_replay/ResearchShadowRouter.cs
+@@ -29,6 +29,39 @@
+         }
+         return result;
+     }
++    // An open decision may see only completed calendar days. Earlier entries
++    // in BrokerStream.days are immutable once a following day is observed.
++    // The arithmetic and trailing 120-volatility order are identical to Regimes.
++    internal sealed class ClosedDayRegimeCursor
++    {
++        readonly List<double> vol=new(121);
++        int count,regime;
++        double f,s,atr,previousClose;
++        DateTime lastDay;
++        internal int CompletedDays=>count;
++        internal int Advance(IReadOnlyList<Row> days,DateTime at)
++        {
++            if(count>days.Count)throw new InvalidOperationException("REGIME_DAY_PREFIX_REGRESSION");
++            while(count<days.Count&&days[count].At.AddDays(1)<=at)
++            {
++                var d=days[count];int i=count;
++                if(d.At.TimeOfDay!=TimeSpan.Zero||(i>0&&d.At<=lastDay))
++                    throw new InvalidOperationException("REGIME_DAY_PREFIX_CHRONOLOGY");
++                double prev=i==0?d.Close:previousClose;
++                double tr=Math.Max(d.High-d.Low,Math.Max(Math.Abs(d.High-prev),Math.Abs(d.Low-prev)));
++                atr=i==0?tr:atr+(tr-atr)*2/15;f=i==0?d.Close:f+(d.Close-f)*2/21;s=i==0?d.Close:s+(d.Close-s)*2/81;
++                double v=atr/d.Close;var past=vol.OrderBy(z=>z).ToArray();
++                bool stress=past.Length>=60&&v>past[(int)Math.Floor(.85*(past.Length-1))];vol.Add(v);
++                if(vol.Count>120)vol.RemoveAt(0);
++                regime=i<79?0:stress?3:f-s>.5*atr?1:s-f>.5*atr?-1:0;
++                previousClose=d.Close;lastDay=d.At;count++;
++            }
++            return regime;
++        }
++    }
++    // Disconnected fixture oracle; never called by the live router.
++    internal static int ClosedDayRegimeOracle(IReadOnlyList<Row> days,DateTime at)=>
++        Regimes(new Data{Rows=days.ToArray()}).LastOrDefault(r=>r.At<=at).Regime;
+     static Outcome? Shadow(Data data,Candidate x,int regime,bool btc){
+         int i=data.Lower(x.At);
+         if(i>=data.Rows.Length||data.Rows[i].At!=x.At||!double.IsFinite(x.Atr)||x.Atr<=0)return null;
+--- a/RizanF3Medium/native_replay/F3mSource15.cs
++++ b/RizanF3Medium/native_replay/F3mSource15.cs
+@@ -18,6 +18,7 @@
+  sealed class Frame {
+   internal readonly int Tf;
+   internal readonly List<Bar> History=new();
++  readonly Dictionary<(int N,int Min),double> medianAtrCache=new();
+   internal Bar? Pending;
+   internal Bar? Last=>History.Count==0?null:History[^1];
+   internal int Count;
+@@ -38,7 +39,7 @@
+    b.Atr=p==null?tr:Ew(p.Atr,tr,1d/14);
+    b.E20=p==null?b.C:Ew(p.E20,b.C,2d/21);
+    b.E80=p==null?b.C:Ew(p.E80,b.C,2d/81);
+-   b.Index=Count++;History.Add(b);
++   b.Index=Count++;History.Add(b);medianAtrCache.Clear();
+    if(History.Count>100)History.RemoveAt(0);
+    return b;
+   }
+@@ -51,9 +52,11 @@
+    return result;
+   }
+   internal double MedianAtr(int n,int min){
++   if(medianAtrCache.TryGetValue((n,min),out var cached))return cached;
+    var xs=History.Take(History.Count-1).TakeLast(n).Select(b=>b.Atr).OrderBy(v=>v).ToArray();
+-   if(xs.Length<min)return double.NaN;
+-   return xs.Length%2==1?xs[xs.Length/2]:(xs[xs.Length/2-1]+xs[xs.Length/2])/2;
++   double result=xs.Length<min?double.NaN:xs.Length%2==1?xs[xs.Length/2]:(xs[xs.Length/2-1]+xs[xs.Length/2])/2;
++   medianAtrCache.Add((n,min),result);
++   return result;
+   }
+   internal double Efficiency(){
+    if(History.Count<21)return double.NaN;
+--- a/RizanF3Medium/NativeBootstrapFactory.cs
++++ b/RizanF3Medium/NativeBootstrapFactory.cs
+@@ -19,6 +19,8 @@
+     readonly Tape xprimary=new(new(),new()),xextra=new(new(),new()),euro=new(new(),new());
+     readonly Dictionary<DateTime,BtcSignal> bitcoin=new();readonly List<SeedPoint> seeds=new();
+     internal Action? Pulse{get;set;}
++    internal long ProcessedSignalMinutes{get;private set;}
++    internal DateTime? LastSignalMinute{get;private set;}
+     DateTime generated;
+     bool riskImported;
+     internal DateTime FeatureStart{get;}
+@@ -54,7 +56,10 @@
+         int pulses=0;
+         while(true){
+             if((++pulses&8191)==0)Pulse?.Invoke();
+-            DateTime at=new[]{ie<Eur.Rows.Length?Eur.Rows[ie].At:DateTime.MaxValue,ix<Xau.Rows.Length?Xau.Rows[ix].At:DateTime.MaxValue,ib<Btc.Rows.Length?Btc.Rows[ib].At:DateTime.MaxValue}.Min();
++            DateTime et=ie<Eur.Rows.Length?Eur.Rows[ie].At:DateTime.MaxValue;
++            DateTime xt=ix<Xau.Rows.Length?Xau.Rows[ix].At:DateTime.MaxValue;
++            DateTime bt=ib<Btc.Rows.Length?Btc.Rows[ib].At:DateTime.MaxValue;
++            DateTime at=et<xt?et:xt;if(bt<at)at=bt;
+             if(at>=through)break;
+             if(!riskImported&&at>=seedCheckpoint.CertifiedThrough){
+                 Signals.RestoreSeedRisk(seedCheckpoint,seedCheckpoint.CertifiedThrough);
+@@ -62,9 +67,9 @@
+                 Signals.RebindDaily(new F3mDailyFeed(dailyCheckpoint.CertifiedThrough){Bootstrap=dailyCheckpoint});
+                 riskImported=true;
+             }
+-            Row? e=ie<Eur.Rows.Length&&Eur.Rows[ie].At==at?Eur.Rows[ie++]:null;
+-            Row? x=ix<Xau.Rows.Length&&Xau.Rows[ix].At==at?Xau.Rows[ix++]:null;
+-            Row? b=ib<Btc.Rows.Length&&Btc.Rows[ib].At==at?Btc.Rows[ib++]:null;
++            Row? e=et==at?Eur.Rows[ie++]:null;
++            Row? x=xt==at?Xau.Rows[ix++]:null;
++            Row? b=bt==at?Btc.Rows[ib++]:null;
+             var selected=Signals.Open(at,e,x,b);
+             if(riskImported){
+                 seeds.AddRange(selected.Seeds);
+@@ -74,6 +79,7 @@
+                 if(selected.Btc!=null)bitcoin[at]=selected.Btc;
+             }
+             Signals.Close(at,e,x,b);
++            ProcessedSignalMinutes++;LastSignalMinute=at;
+         }
+         generated=through;
+     }
+--- a/RizanF3Medium/RizanF3MediumRobot.cs
++++ b/RizanF3Medium/RizanF3MediumRobot.cs
+@@ -87,7 +87,7 @@
+                 InstanceKey.Any(c=>!char.IsLetterOrDigit(c)))throw new InvalidOperationException("INSTANCE_KEY_ALPHANUMERIC_1_TO_12");
+             if(Account.Asset.Name!="USD"||Account.AccountType!=AccountType.Hedged)
+                 throw new InvalidOperationException("F3M_REQUIRES_USD_HEDGED_ACCOUNT");
+-            Print("F3M_STARTUP build=1.0.9-rc1 order={0} instance={1}",Order,InstanceKey);
++            Print("F3M_STARTUP build=1.0.10-rc1 order={0} instance={1}",Order,InstanceKey);
+             prefix="F3M:"+InstanceKey+"|";
+             symbols=new[]{EuroSymbol,GoldSymbol,BitcoinSymbol}.Select(Symbols.GetSymbol).ToArray();
+             if(symbols.Any(s=>s==null)||symbols.Select(s=>s.Name).Distinct().Count()!=3)
+@@ -288,6 +288,10 @@
+             readingArchive?archiveFirst:sid>=0&&bars[sid].Count>0?Utc(bars[sid].OpenTimes[0]):null,
+             historyRequestedFrom??bootstrap?.FeatureStart,GC.GetTotalMemory(false)/(1024d*1024d)));
+         BeginInvokeOnMainThread(()=>Print("F3M_STARTUP_PROGRESS stage={0} symbol={1} bars={2} first={3:O} requested={4:O} managed_mb={5:F1}",progress.Stage,progress.Symbol??"-",progress.Bars,progress.First,progress.Requested,progress.ManagedMb));
++        if(bootstrap!=null&&(progress.Stage=="journal_restore_signals"||progress.Stage=="bootstrap_signal_replay")){
++            var minutes=bootstrap.ProcessedSignalMinutes;var at=bootstrap.LastSignalMinute;
++            BeginInvokeOnMainThread(()=>Print("F3M_SIGNAL_RESTORE_PROGRESS processed_minutes={0} last_signal_minute={1:O}",minutes,at));
++        }
+         if(bootstrapJournalOpen&&!restoring){journal!.Write("Warm",progress);journal.Flush();}
+     }
+     private void Pulse(){
+--- a/RizanF3Medium/RizanF3Medium.csproj
++++ b/RizanF3Medium/RizanF3Medium.csproj
+@@ -1,5 +1,5 @@
+ <Project Sdk="Microsoft.NET.Sdk">
+-<PropertyGroup><TargetFramework>net6.0</TargetFramework><LangVersion>latest</LangVersion><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><DefineConstants>REPLAY</DefineConstants><Version>1.0.9</Version><AlgoName>RizanF3Medium</AlgoName><AlgoPublish>false</AlgoPublish><IncludeSource>true</IncludeSource><Deterministic>true</Deterministic><CheckEolTargetFramework>false</CheckEolTargetFramework></PropertyGroup>
++<PropertyGroup><TargetFramework>net6.0</TargetFramework><LangVersion>latest</LangVersion><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><DefineConstants>REPLAY</DefineConstants><Version>1.0.10</Version><AlgoName>RizanF3Medium</AlgoName><AlgoPublish>false</AlgoPublish><IncludeSource>true</IncludeSource><Deterministic>true</Deterministic><CheckEolTargetFramework>false</CheckEolTargetFramework></PropertyGroup>
+ <ItemGroup><PackageReference Include="cTrader.Automate" Version="1.0.21" /></ItemGroup>
+ <ItemGroup><EmbeddedResource Include="profiles/*.json" /></ItemGroup>
+ <PropertyGroup Condition="'$(F3MPrivateTokenFile)' != ''"><DefineConstants>$(DefineConstants);F3M_PRIVATE</DefineConstants><IncludeSource>false</IncludeSource></PropertyGroup>
