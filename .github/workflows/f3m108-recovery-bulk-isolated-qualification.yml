@@ -60,8 +60,22 @@ jobs:
           PY
           (cd "$GITHUB_WORKSPACE/frozen" && patch -p1 --batch --forward < "$RUNNER_TEMP/f3m-bulk-bridge.patch")
           patch -p1 --batch --forward < "$RUNNER_TEMP/f3m-bulk-robot.patch"
+          # Transport-only version marker: preserve F3M106 journal stream and header.
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("RizanF3Medium/RizanF3MediumRobot.cs")
+          s=p.read_text()
+          needle="F3M_STARTUP build=1.0.8 order="
+          assert s.count(needle)==1
+          p.write_text(s.replace(needle,"F3M_STARTUP build=1.0.9-rc1 order="))
+          p=Path("RizanF3Medium/RizanF3Medium.csproj")
+          s=p.read_text()
+          needle="<Version>1.0.8</Version>"
+          assert s.count(needle)==1
+          p.write_text(s.replace(needle,"<Version>1.0.9</Version>"))
+          PY
           ln -s "$GITHUB_WORKSPACE/frozen" repo
-          zip -qr "$RUNNER_TEMP/evidence/F3M_V108_SOURCE_CHECKPOINT_20261221.zip" RizanF3Medium port-tests
+          zip -qr "$RUNNER_TEMP/evidence/F3M_V109_RC1_SOURCE.zip" RizanF3Medium port-tests
       - name: Exact multi-page recovery through interrupted WebSocket and original legacy server (synthetic only)
         shell: bash
         run: |
@@ -80,17 +94,19 @@ jobs:
           s=p.read_text()
           needle='["1234", "1235", "1236"]'
           assert s.count(needle)==1
-          p.write_text(s.replace(needle,'["1234", "1235", "1236", "1237"]'))
+          s=s.replace(needle,'["1234", "1235", "1236", "1237"]')
+          assert s.count('child.wait(), 35')==1
+          p.write_text(s.replace('child.wait(), 35','child.wait(), 240'))
           PY
           dotnet build research/f3m_a9/portfolio_bridge/dotnet/PortfolioBridgeLoopback.csproj -c Release
           fixture="$PWD/research/f3m_a9/portfolio_bridge/dotnet/bin/Release/net8.0/PortfolioBridgeLoopback.dll"
           export PYTHONPATH="$PWD:$PWD/research/f3m_a9"
-          F3M_EXPECT_LEGACY=0 python3 -m portfolio_bridge.loopback_check dotnet "$fixture"
+          F3M_FIXTURE_COUNT=660000 F3M_EXPECT_LEGACY=0 python3 -m portfolio_bridge.loopback_check dotnet "$fixture"
           # Read against an unmodified bridge journal from the pinned V108 source.
           journal=research/f3m_a9/portfolio_bridge/journal.py
           cp "$journal" "$RUNNER_TEMP/qualified-journal.py"
           git show "HEAD:$journal" > "$journal"
-          F3M_EXPECT_LEGACY=1 python3 -m portfolio_bridge.loopback_check dotnet "$fixture"
+          F3M_FIXTURE_COUNT=660000 F3M_EXPECT_LEGACY=1 python3 -m portfolio_bridge.loopback_check dotnet "$fixture"
           cp "$RUNNER_TEMP/qualified-journal.py" "$journal"
       - name: Complete native port regression with funding and quote-guard fixtures (no broker/VPS)
         shell: bash
@@ -109,7 +125,19 @@ jobs:
             echo 'SDK did not export .algo in project output'
             exit 1
           fi
-          cp "${algo[0]}" "$RUNNER_TEMP/evidence/RizanF3Medium_CausalQuoteIngress_v1.0.8_20261221.algo"
+          cp "${algo[0]}" "$RUNNER_TEMP/evidence/RizanF3Medium_Recovery_v1.0.9_RC1_20261222.algo"
           cd "$RUNNER_TEMP/evidence"
           sha256sum *.algo *.zip > SHA256SUMS
           cat SHA256SUMS
+      - name: Publish isolated recovery candidate only
+        uses: actions/upload-artifact@v4
+        with:
+          name: F3M109_RC1_ISOLATED_RECOVERY_CANDIDATE
+          path: |
+            ${{ runner.temp }}/evidence/RizanF3Medium_Recovery_v1.0.9_RC1_20261222.algo
+            ${{ runner.temp }}/evidence/F3M_V109_RC1_SOURCE.zip
+            ${{ runner.temp }}/evidence/SHA256SUMS
+            ${{ runner.temp }}/evidence/PORT_TEST_RESULTS.json
+          if-no-files-found: error
+          retention-days: 14
+
