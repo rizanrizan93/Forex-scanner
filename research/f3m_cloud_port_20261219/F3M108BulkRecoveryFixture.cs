@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Diagnostics;
 using Rizan.F3m;
 
 // Synthetic isolated test only. No production inputs or broker calls.
@@ -22,7 +23,9 @@ internal static class BulkRecoveryFixture
 
         // Two large bootstrap records exercise the wire byte cap, followed by
         // sufficiently many event records for multi-page and legacy reads.
-        const int count = 1500;
+        int count = int.TryParse(Environment.GetEnvironmentVariable("F3M_FIXTURE_COUNT"), out int requested) ? requested : 1500;
+        if (count is < 1500 or > 1000000) throw new ArgumentOutOfRangeException(nameof(count));
+        var seedClock = Stopwatch.StartNew();
         string Payload(int index) => index < 2 ? new string((char)('A' + index), 240000)
             : new string((char)('a' + index % 26), 100);
         for (int start = 0; start < count; start += 128)
@@ -33,11 +36,14 @@ internal static class BulkRecoveryFixture
             await writer.Append(batch, cancel);
         }
         if (writer.Sequence != count) throw new Exception("Fixture append head mismatch");
+        seedClock.Stop();
+        var restoreClock = Stopwatch.StartNew();
 
         state.Enabled = true;
         int connectionBaseline = connections;
         var recovered = new DurableReplayJournal(session, stream);
         int seen = 0;
+        long peakManagedSample = 0;
         await foreach (var row in recovered.Restore(cancel))
         {
             if (seen >= count || row.Kind != (seen < 2 ? "Bootstrap" : "Event") ||
@@ -45,7 +51,9 @@ internal static class BulkRecoveryFixture
                 row.Data.GetProperty("Payload").GetString() != Payload(seen))
                 throw new Exception("Record loss, corruption, duplication or reordering");
             seen++;
+            if ((seen & 4095) == 0) peakManagedSample = Math.Max(peakManagedSample, GC.GetTotalMemory(false));
         }
+        restoreClock.Stop();
         if (seen != count || recovered.Sequence != count || !state.Dropped)
             throw new Exception("Restore or forced disconnection incomplete");
         int expectedLimit = legacy ? 128 : 512;
@@ -63,7 +71,7 @@ internal static class BulkRecoveryFixture
             tail.GetProperty("records").GetArrayLength() != 1 ||
             tail.GetProperty("records")[0].GetProperty("record").GetProperty("Data").GetProperty("Index").GetInt32() != count)
             throw new Exception("Durable tail mismatch");
-        Console.WriteLine($"F3M_BULK_RESTORE_PASS legacy={legacy} records={seen} reads={state.Requests.Count} reconnects={connections - connectionBaseline} dropped_after={state.DroppedAfter} head={recovered.Sequence}");
+        Console.WriteLine($"F3M_BULK_RESTORE_PASS legacy={legacy} records={seen} reads={state.Requests.Count} reconnects={connections - connectionBaseline} dropped_after={state.DroppedAfter} head={recovered.Sequence} seed_ms={seedClock.ElapsedMilliseconds} restore_ms={restoreClock.ElapsedMilliseconds} peak_process_rss_bytes={Process.GetCurrentProcess().PeakWorkingSet64} sampled_managed_bytes={peakManagedSample}");
     }
 
     private sealed class ReadState
