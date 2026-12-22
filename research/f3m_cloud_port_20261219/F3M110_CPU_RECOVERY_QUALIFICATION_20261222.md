@@ -1,0 +1,19 @@
+# F3M native CPU recovery investigation — 22 Dec 2026 (not live-qualified)
+
+Production observation at 15:04 WIB (run 51006503556): lease active; journal head 685695 had not advanced since 12:53 WIB, 0/20 M1 coverage, last broker snapshot $50/$50, margin 0, positions 0; native comparator matched admitted complete prefix 685694 with 0/0/0 intent/claim/result. No evidence about missed signals outside admitted prefix. Owner screenshot at 15:00 showed journal_restore_signals. Source inspection: bars=0 is generic status, not a native-minute count. Repeated STARTUP_PROGRESS pulses during Generate indicate processing, not proof of a deadlock. Root cause of Cloud restart/long wall time remains unverified.
+
+Candidate, based on exact RC1 source artifact 17514803916, changes only causal closed-day regime memoization, cached identical frame median calculation, empty-path allocation reduction, sequential merge cursor and progress telemetry. No risk math, selector, strategy, financial journal schema, account, order authorization, bridge config or VPS change. Frozen output and chronological decision order are preserved in the tested fixtures. Candidate adds F3M_SIGNAL_RESTORE_PROGRESS processed_minutes and last_signal_minute. No credentials included.
+
+Run 51010810452: compile and existing port tests succeeded; oracle checked 1291 completed/intraday/gap boundaries, all four regimes. Benchmark aborted because harness called BrokerWalletSnapshot before wallet promotion. Corrected only harness snapshot timing plus additional exact allocation reductions, reran on isolated branch.
+
+Run 51011698377, job 157489363450, commit 76adf9ef572b8cc8dbf7680cbf1e01429d7774a9:
+- Both builds compile; existing port regression and oracle PASS.
+- 4,939,613 synthetic bars (EUR 1,426,848; XAU 1,426,859; BTC 2,085,906), plus deterministic two-day continuation. One CPU affinity, 512 MiB managed heap budget, isolated runner. No actual market/production journal data used.
+- Selected signals exact initial SHA256 92AE24C2B92D33A41A26090734E12A743187978CCE75627B78BEEEE20EE4E1ED and final SHA256 459D5EF2778211CE9C326628AC85A41C6A58B9D2A0890879B1326C320F9A693C. Counts initial [456,272,44,9,454,12044] for XAU primary, XAU extra, EUR, BTC, seed, XAU confirmations respectively; final [456,272,44,9,455,12080].
+- 24 wallet fingerprints/financial state exact before and after incremental continuation/promotion; first aggregate hash 669B57878B412B62D0745A5373348FAE51AD398510046E06DC1B6E4F7405DEC0; final 1BF3DE57C3C6630203F20BB7827DF861F87AE1A6FB5E27856F0230B1537C46CF.
+- Signal regeneration: baseline 20.1038292 s vs candidate 21.0628763 s (4.77% slower).
+- Total measured bootstrap: baseline 102.8767878 s vs candidate 101.0139264 s (1.81% faster).
+- Total allocated bytes during signal stage including digest: 7,120,916,896 vs 3,018,808,368 (57.61% less). Peak RSS: 353,562,624 vs 356,048,896 bytes (not improved).
+- Exact synthetic parity PASS; configured material improvement gate (>=10% signal-stage speedup) FAILED; workflow therefore deliberately did NOT package a new .algo. No broker orders sent. Do not change gate retroactively or represent as live-qualified.
+
+Next: confirm actual cTrader Cloud stage/restart sequence (user screenshot and scheduled existing read-only observer), isolate phase elapsed time/processed-minute throughput and actual Cloud memory limits; a validated restart-safe checkpoint of full native state, with causal journal prefix, recovery receipts, selector and financial state integrity, is needed if repeated reconstruction remains material. Do not reset financial journal, fake balance, weaken quote/margin guards or skip historical events. Current small synthetic time does not explain hours-long Cloud downtime; no root cause of original restart has been proven. No production branch, VPS service, account or deployment modified by this investigation.
