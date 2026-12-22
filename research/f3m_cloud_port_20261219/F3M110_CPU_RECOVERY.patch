@@ -1,6 +1,47 @@
 --- a/RizanF3Medium/BrokerNativeEngine.cs
 +++ b/RizanF3Medium/BrokerNativeEngine.cs
-@@ -306,6 +306,7 @@
+@@ -260,8 +260,10 @@
+         {
+             xrouter.Close(x);
+             xau.Close(x);
+-            foreach(var group in xau.Proposals.GroupBy(c=>c.At))proposals[group.Key]=group.ToArray();
+-            xau.Proposals.Clear();
++            if(xau.Proposals.Count!=0){
++                foreach(var group in xau.Proposals.GroupBy(c=>c.At))proposals[group.Key]=group.ToArray();
++                xau.Proposals.Clear();
++            }
+             daily.Ingest(x.At,x.High,x.Close,at.AddMinutes(1));
+             PreviousXau=x;
+         }
+@@ -284,13 +286,22 @@
+         Close(at,euro,gold,bitcoinRow);
+     }
+ 
++    private readonly List<DateTime> expiredKeys=new();
++    private void RemoveOlder<T>(Dictionary<DateTime,T> source,DateTime cutoff)
++    {
++        if(source.Count==0)return;
++        expiredKeys.Clear();
++        foreach(var key in source.Keys)if(key<cutoff)expiredKeys.Add(key);
++        foreach(var key in expiredKeys)source.Remove(key);
++    }
+     private void Prune(DateTime at)
+     {
+-        foreach(var key in xau.Primary.Keys.Where(k=>k<at.AddMinutes(-5)).ToArray())xau.Primary.Remove(key);
+-        foreach(var key in xau.Displacement.Keys.Where(k=>k<at.AddMinutes(-5)).ToArray())xau.Displacement.Remove(key);
+-        foreach(var key in xau.Confirmations.Keys.Where(k=>k<at.AddMinutes(-10)).ToArray())xau.Confirmations.Remove(key);
+-        foreach(var key in proposals.Keys.Where(k=>k<at).ToArray())proposals.Remove(key);
+-        foreach(var key in bitcoin.Keys.Where(k=>k<at).ToArray())bitcoin.Remove(key);
++        var five=at.AddMinutes(-5);
++        RemoveOlder(xau.Primary,five);
++        RemoveOlder(xau.Displacement,five);
++        RemoveOlder(xau.Confirmations,at.AddMinutes(-10));
++        RemoveOlder(proposals,at);
++        RemoveOlder(bitcoin,at);
+     }
+ 
+     private static F3mSource15.Minute? Minute(Row? row)=>row is Row r
+@@ -306,16 +317,17 @@
          private readonly List<GrowthTrial> active=new();
          private readonly Dictionary<string,List<(long Sequence,Outcome Value)>> history=new();
          private readonly List<Row> days=new();
@@ -8,8 +49,10 @@
          private DateTime previous;
          private long sequence;
          private int index;
-@@ -314,8 +315,7 @@
+ 
+         internal Candidate? Open(Row row,IEnumerable<Candidate> input)
          {
++            if(input is Candidate[] empty&&empty.Length==0)return null;
              var candidates=input.OrderBy(c=>c.Origin,StringComparer.Ordinal).ToArray();
              if(candidates.Length==0)return null;
 -            var regimes=Regimes(new Data{Rows=days.ToArray()});
@@ -93,6 +136,15 @@
    }
    internal double Efficiency(){
     if(History.Count<21)return double.NaN;
+@@ -240,6 +243,8 @@
+    var f=family1.Open(at);
+    if(f.HasValue)output.Add(new(at,1,1,f.Value.Side,f.Value.Atr,f.Value.Anchor));
+   }
++  if(output.Count==0)return Array.Empty<Signal>();
++  if(output.Count==1)return output.ToArray();
+   return output.OrderBy(q=>q.Symbol).ThenBy(q=>q.Family).ToArray();
+  }
+  static bool Match(Quote? q,Minute? m)=>q.HasValue==m.HasValue&&(!q.HasValue||(Valid(m!.Value)&&q.Value.At==m.Value.At&&q.Value.Bid==m.Value.O&&q.Value.Spread==m.Value.Spread));
 --- a/RizanF3Medium/NativeBootstrapFactory.cs
 +++ b/RizanF3Medium/NativeBootstrapFactory.cs
 @@ -19,6 +19,8 @@
@@ -104,32 +156,41 @@
      DateTime generated;
      bool riskImported;
      internal DateTime FeatureStart{get;}
-@@ -54,7 +56,10 @@
+@@ -51,10 +53,16 @@
+     }
+     void Generate(DateTime through){
+         int ie=Eur.Lower(generated==default?FeatureStart:generated),ix=Xau.Lower(generated==default?FeatureStart:generated),ib=Btc.Lower(generated==default?FeatureStart:generated);
++        Row? en=ie<Eur.Rows.Length?Eur.Rows[ie]:null;
++        Row? xn=ix<Xau.Rows.Length?Xau.Rows[ix]:null;
++        Row? bn=ib<Btc.Rows.Length?Btc.Rows[ib]:null;
          int pulses=0;
          while(true){
              if((++pulses&8191)==0)Pulse?.Invoke();
 -            DateTime at=new[]{ie<Eur.Rows.Length?Eur.Rows[ie].At:DateTime.MaxValue,ix<Xau.Rows.Length?Xau.Rows[ix].At:DateTime.MaxValue,ib<Btc.Rows.Length?Btc.Rows[ib].At:DateTime.MaxValue}.Min();
-+            DateTime et=ie<Eur.Rows.Length?Eur.Rows[ie].At:DateTime.MaxValue;
-+            DateTime xt=ix<Xau.Rows.Length?Xau.Rows[ix].At:DateTime.MaxValue;
-+            DateTime bt=ib<Btc.Rows.Length?Btc.Rows[ib].At:DateTime.MaxValue;
++            DateTime et=en?.At??DateTime.MaxValue;
++            DateTime xt=xn?.At??DateTime.MaxValue;
++            DateTime bt=bn?.At??DateTime.MaxValue;
 +            DateTime at=et<xt?et:xt;if(bt<at)at=bt;
              if(at>=through)break;
              if(!riskImported&&at>=seedCheckpoint.CertifiedThrough){
                  Signals.RestoreSeedRisk(seedCheckpoint,seedCheckpoint.CertifiedThrough);
-@@ -62,9 +67,9 @@
+@@ -62,9 +70,12 @@
                  Signals.RebindDaily(new F3mDailyFeed(dailyCheckpoint.CertifiedThrough){Bootstrap=dailyCheckpoint});
                  riskImported=true;
              }
 -            Row? e=ie<Eur.Rows.Length&&Eur.Rows[ie].At==at?Eur.Rows[ie++]:null;
 -            Row? x=ix<Xau.Rows.Length&&Xau.Rows[ix].At==at?Xau.Rows[ix++]:null;
 -            Row? b=ib<Btc.Rows.Length&&Btc.Rows[ib].At==at?Btc.Rows[ib++]:null;
-+            Row? e=et==at?Eur.Rows[ie++]:null;
-+            Row? x=xt==at?Xau.Rows[ix++]:null;
-+            Row? b=bt==at?Btc.Rows[ib++]:null;
++            Row? e=et==at?en:null;
++            Row? x=xt==at?xn:null;
++            Row? b=bt==at?bn:null;
++            if(e.HasValue){ie++;en=ie<Eur.Rows.Length?Eur.Rows[ie]:null;}
++            if(x.HasValue){ix++;xn=ix<Xau.Rows.Length?Xau.Rows[ix]:null;}
++            if(b.HasValue){ib++;bn=ib<Btc.Rows.Length?Btc.Rows[ib]:null;}
              var selected=Signals.Open(at,e,x,b);
              if(riskImported){
                  seeds.AddRange(selected.Seeds);
-@@ -74,6 +79,7 @@
+@@ -74,6 +85,7 @@
                  if(selected.Btc!=null)bitcoin[at]=selected.Btc;
              }
              Signals.Close(at,e,x,b);
