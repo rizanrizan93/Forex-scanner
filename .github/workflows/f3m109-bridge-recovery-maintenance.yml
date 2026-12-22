@@ -1,0 +1,65 @@
+name: F3M109 bounded bridge recovery maintenance
+on:
+  push:
+    branches: [research/f3m-recovery-bulk-candidate-20261222]
+    paths:
+      - '.github/workflows/f3m109-bridge-recovery-maintenance.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rizan-cbot-bridge-production-ssh
+  cancel-in-progress: false
+jobs:
+  maintenance:
+    if: github.repository == 'rizanrizan93/Forex-scanner' && contains(github.event.head_commit.message, '[owner-approved-bridge-maintenance]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/f3m_cloud_port_20261219
+            research/f3m_a9/portfolio_bridge
+            cbot_bridge
+      - name: Verify exact maintenance transform equals qualified candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import importlib.util,pathlib,subprocess,tempfile
+          prefix=pathlib.Path("research/f3m_cloud_port_20261219")
+          spec=importlib.util.spec_from_file_location("maintenance",prefix/"recovery_bulk_bridge_maintenance.py")
+          m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          source=pathlib.Path("research/f3m_a9/portfolio_bridge/journal.py")
+          candidate=m.patched_source(source.read_bytes())
+          doc=(prefix/"F3M108_RECOVERY_BULK_CANDIDATE_20261222.md").read_text()
+          diff=doc.split("\x60\x60\x60diff\n",1)[1].split("--- a/research/f3m_a9/portfolio_bridge/dotnet/",1)[0]
+          with tempfile.TemporaryDirectory() as folder:
+              copy=pathlib.Path(folder)/source;copy.parent.mkdir(parents=True)
+              copy.write_bytes(source.read_bytes())
+              subprocess.run(["patch","-p1","--batch","--forward"],cwd=folder,input=diff.encode(),check=True)
+              assert copy.read_bytes()==candidate, "Qualified patch mismatch"
+          print("F3M_MAINTENANCE_PATCH_EXACT_PASS")
+          PY
+      - name: Preflight flat idle and update only journal reader, rollback on failed local health
+        shell: bash
+        env:
+          VPS_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST_KEYS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          set +x
+          set -euo pipefail
+          umask 077
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          test -n "$VPS_KEY" && test -n "$VPS_HOST_KEYS"
+          printf '%s\n' "$VPS_KEY" > "$d/key"
+          printf '%s\n' "$VPS_HOST_KEYS" > "$d/known_hosts"
+          opts=(-i "$d/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$d/known_hosts" -o ConnectTimeout=12)
+          target='Rizanrizan@202.74.74.172'
+          timeout 240s ssh -T "${opts[@]}" "$target" 'sudo -n python3 -' < research/f3m_cloud_port_20261219/recovery_bulk_bridge_maintenance.py
+      - name: Verify public bridge TLS route
+        run: python3 -m pip install websockets==15.0.1
+      - name: Credential-free public bridge health
+        run: python -m research.f3m_a9.portfolio_bridge.check_wss wss://rizan-bridge.duckdns.org:25345/f3m/portfolio
