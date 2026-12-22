@@ -17,6 +17,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             research/f3m_cloud_port_20261219/F3M108_RECOVERY_BULK_CANDIDATE_20261222.md
+            research/f3m_cloud_port_20261219/F3M108BulkRecoveryFixture.cs
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with:
@@ -28,8 +29,8 @@ jobs:
             research/f3m_cloud_port_20261219/F3M106_FUNDING_LIFECYCLE.patch
             research/f3m_cloud_port_20261219/F3M107_QUOTE_GUARD.patch
             research/f3m_cloud_port_20261219/F3M108_CAUSAL_QUOTE_INGRESS.patch
-            research/f3m_a9/portfolio_bridge/dotnet
-            research/f3m_a9/portfolio_bridge/journal.py
+            research/f3m_a9/portfolio_bridge
+            cbot_bridge
           sparse-checkout-cone-mode: false
       - uses: actions/setup-dotnet@v4
         with:
@@ -61,6 +62,36 @@ jobs:
           patch -p1 --batch --forward < "$RUNNER_TEMP/f3m-bulk-robot.patch"
           ln -s "$GITHUB_WORKSPACE/frozen" repo
           zip -qr "$RUNNER_TEMP/evidence/F3M_V108_SOURCE_CHECKPOINT_20261221.zip" RizanF3Medium port-tests
+      - name: Exact multi-page recovery through interrupted WebSocket and original legacy server (synthetic only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/frozen"
+          python3 -m pip install 'websockets==15.0.1'
+          cp "$GITHUB_WORKSPACE/research/f3m_cloud_port_20261219/F3M108BulkRecoveryFixture.cs" research/f3m_a9/portfolio_bridge/dotnet/
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("research/f3m_a9/portfolio_bridge/dotnet/Program.cs")
+          s=p.read_text()
+          needle="await JournalFixture.Run(new Uri(args[0]), args[1], cancel);"
+          assert s.count(needle)==1
+          p.write_text(s.replace(needle,needle+"\nawait BulkRecoveryFixture.Run(new Uri(args[0]), args[1], cancel);"))
+          p=Path("research/f3m_a9/portfolio_bridge/loopback_check.py")
+          s=p.read_text()
+          needle='["1234", "1235", "1236"]'
+          assert s.count(needle)==1
+          p.write_text(s.replace(needle,'["1234", "1235", "1236", "1237"]'))
+          PY
+          dotnet build research/f3m_a9/portfolio_bridge/dotnet/PortfolioBridgeLoopback.csproj -c Release
+          fixture="$PWD/research/f3m_a9/portfolio_bridge/dotnet/bin/Release/net8.0/PortfolioBridgeLoopback.dll"
+          export PYTHONPATH="$PWD:$PWD/research/f3m_a9"
+          F3M_EXPECT_LEGACY=0 python3 -m portfolio_bridge.loopback_check dotnet "$fixture"
+          # Read against an unmodified bridge journal from the pinned V108 source.
+          journal=research/f3m_a9/portfolio_bridge/journal.py
+          cp "$journal" "$RUNNER_TEMP/qualified-journal.py"
+          git show "HEAD:$journal" > "$journal"
+          F3M_EXPECT_LEGACY=1 python3 -m portfolio_bridge.loopback_check dotnet "$fixture"
+          cp "$RUNNER_TEMP/qualified-journal.py" "$journal"
       - name: Complete native port regression with funding and quote-guard fixtures (no broker/VPS)
         shell: bash
         run: |
