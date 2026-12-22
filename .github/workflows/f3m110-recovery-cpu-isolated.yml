@@ -1,4 +1,4 @@
-name: F3M recovery CPU candidate isolated qualification
+name: F3M recovery CPU candidate paired qualification (corrected fixture)
 on:
   push:
     branches: [research/f3m-recovery-cpu-candidate-20261222]
