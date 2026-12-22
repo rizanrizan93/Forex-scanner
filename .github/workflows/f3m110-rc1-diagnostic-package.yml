@@ -1,0 +1,138 @@
+name: F3M v1.0.10 RC1 diagnostic package (owner requested)
+on:
+  push:
+    branches: [research/f3m-recovery-cpu-candidate-20261222]
+    paths:
+      - '.github/workflows/f3m110-rc1-diagnostic-package.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 76adf9ef572b8cc8dbf7680cbf1e01429d7774a9
+          sparse-checkout: |
+            research/f3m_cloud_port_20261219/F3M108_RECOVERY_BULK_CANDIDATE_20261222.md
+            research/f3m_cloud_port_20261219/F3M110_CPU_RECOVERY.patch
+            research/f3m_cloud_port_20261219/F3M110RecoveryCpuFixture.cs
+            research/f3m_cloud_port_20261219/F3M110RegimeOracleFixture.cs
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: b997f9fb639d9f557abef10dc50af2f247519286
+          path: frozen
+          sparse-checkout: |
+            research/f3m_a9/portfolio_bridge
+            cbot_bridge
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: F3M109_RC1_ISOLATED_RECOVERY_CANDIDATE
+          run-id: 50983614311
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/pinned-rc1
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            6.0.x
+            8.0.x
+      - name: Verify pinned RC1, prepare exact baseline and non-deployment candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/research/f3m_cloud_port_20261219"
+          archive="$RUNNER_TEMP/pinned-rc1/F3M_V109_RC1_SOURCE.zip"
+          echo "bf3dd5a7a1aeea582fdaa123467223da6f420ee08df809ab4f93cf13c0298121  $archive" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/base" "$RUNNER_TEMP/evidence"
+          unzip -q "$archive" -d "$RUNNER_TEMP/base"
+          cp -a "$RUNNER_TEMP/base" "$RUNNER_TEMP/candidate"
+          python3 - "$src/F3M108_RECOVERY_BULK_CANDIDATE_20261222.md" "$RUNNER_TEMP" <<'PY'
+          import pathlib,sys
+          content=pathlib.Path(sys.argv[1]).read_text()
+          body=content.split("\x60\x60\x60diff\n",1)[1].split("\n\x60\x60\x60",1)[0]+"\n"
+          at=body.index("--- a/RizanF3Medium/RizanF3MediumRobot.cs")
+          (pathlib.Path(sys.argv[2])/"f3m-rc1-bridge.patch").write_text(body[:at])
+          PY
+          (cd "$GITHUB_WORKSPACE/frozen" && patch -p1 --batch --forward < "$RUNNER_TEMP/f3m-rc1-bridge.patch")
+          (cd "$RUNNER_TEMP/candidate" && patch -p1 --batch --forward < "$src/F3M110_CPU_RECOVERY.patch")
+          # Preserve existing RC1 journal format, not its build identity. Build without any private token.
+          for arm in base candidate; do
+            cd "$RUNNER_TEMP/$arm"
+            ln -s "$GITHUB_WORKSPACE/frozen" repo
+            cp "$src/F3M110RecoveryCpuFixture.cs" port-tests/RecoveryCpuFixture.cs
+            if [[ "$arm" == candidate ]]; then
+              cp "$src/F3M110RegimeOracleFixture.cs" port-tests/RegimeOracleFixture.cs
+            fi
+            python3 - "$arm" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path("port-tests/Program.cs")
+          s=p.read_text()
+          needle='if(args.Length>0&&args[0]=="--memory-bootstrap"){MemoryBootstrap.Run(args);return;}'
+          assert s.count(needle)==1
+          extra='\nif(args.Length>0&&args[0]=="--cpu-recovery"){RecoveryCpuFixture.Run(args[1]);return;}'
+          if sys.argv[1]=='candidate':
+              extra+='\nif(args.Length>0&&args[0]=="--regime-oracle"){RegimeOracleFixture.Run();return;}'
+          p.write_text(s.replace(needle,needle+extra))
+          PY
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          name: F3M110_RC1_ISOLATED_CPU_QUALIFICATION
+          run-id: 51011698377
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/qualification
+      - name: Verify prior exact parity while retaining failed speed-gate status
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/qualification" <<'PY'
+          import json,pathlib,sys
+          d=pathlib.Path(sys.argv[1])
+          p=json.loads((d/"CPU_QUALIFICATION.json").read_text())
+          assert p["status"]=="PASS_EXACT_SYNTHETIC_BOOTSTRAP_PARITY"
+          assert sum(p["rows"])==4939613 and p["wallets"]==24
+          assert p["walletFingerprint"]=="669B57878B412B62D0745A5373348FAE51AD398510046E06DC1B6E4F7405DEC0"
+          assert p["finalWalletFingerprint"]=="1BF3DE57C3C6630203F20BB7827DF861F87AE1A6FB5E27856F0230B1537C46CF"
+          assert p["materialImprovement"] is False and p["actualCloudReadyVerified"] is False
+          assert p["brokerOrdersSent"]==0
+          print("F3M_DIAGNOSTIC_PACKAGE prior_exact_synthetic_parity=PASS speed_gate=FAILED live_qualified=False")
+          PY
+          cp "$RUNNER_TEMP/qualification/CPU_QUALIFICATION.json" "$RUNNER_TEMP/evidence/"
+          cp "$RUNNER_TEMP/qualification/PORT_TEST_RESULTS.json" "$RUNNER_TEMP/evidence/"
+      - name: Build exact pinned diagnostic candidate without private token
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/candidate"
+          grep -Fq '[Parameter("Order",DefaultValue=OrderSwitch.No' RizanF3Medium/RizanF3MediumRobot.cs
+          dotnet build RizanF3Medium/RizanF3Medium.csproj -c Release
+          mapfile -t algo < <(find RizanF3Medium -type f -name '*.algo')
+          if (( ${#algo[@]} == 0 )); then exit 1; fi
+          cp "${algo[0]}" "$RUNNER_TEMP/evidence/RizanF3Medium_Recovery_v1.0.10_RC1_20261222.algo"
+          cd "$RUNNER_TEMP/evidence"
+          sha256sum *.algo > SHA256SUMS
+          cat SHA256SUMS
+          cat > READ_ME.txt <<'TXT'
+          F3M v1.0.10 RC1 diagnostic candidate. Exact synthetic signal and wallet parity passed (run 51011698377).
+          Material recovery speed gate failed; actual cTrader Cloud startup and live execution not validated.
+          Owner-requested diagnostic packaging only; no deployment, bridge change, financial journal reset or broker orders.
+          Order defaults No. Do not run two instances against the same live stream.
+          TXT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: F3M110_RC1_DIAGNOSTIC_PACKAGE_NOT_LIVE_QUALIFIED
+          path: |
+            ${{ runner.temp }}/evidence/*.algo
+            ${{ runner.temp }}/evidence/CPU_QUALIFICATION.json
+            ${{ runner.temp }}/evidence/PORT_TEST_RESULTS.json
+            ${{ runner.temp }}/evidence/SHA256SUMS
+            ${{ runner.temp }}/evidence/READ_ME.txt
+          if-no-files-found: error
+          retention-days: 14
