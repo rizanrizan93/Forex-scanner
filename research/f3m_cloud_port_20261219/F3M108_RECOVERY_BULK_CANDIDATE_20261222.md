@@ -124,3 +124,9 @@ Before release: compile using exact frozen V108 lineage and SDK, run full existi
              // No Ready/Event means this generation could not have called the broker.
 
 ```
+
+## Qualification update (22 Dec 2026, 12:26 WIB)
+
+- GitHub Actions run 50980888038 (commit b0d8efdc174f65488b45543c6122cb8d1a01e108), job 157388444181: SUCCESS. Pinned V108 lineage applied; full existing native port regression and token-free cTrader SDK build completed with 0 warnings and 0 errors.
+- Actual isolated C# client ↔ Python bridge WebSocket fixture: 1,500 synthetic records including two 240,000-character bootstrap payloads, exact kind/index/payload equality in order and durable head 1501 after append. Candidate bridge: 5 read attempts including one intentionally lost response at cursor 297, 1 reconnect. Original V108 server: 14 read attempts including limit rejection and intentionally lost response at cursor 128, 2 reconnects; exact repeat at same cursor, compatibility fallback to 128 verified. Both PASS. Existing lost-ACK and ambiguous-reservation fixtures also PASS (mock broker only).
+- No live journal exported; no production changes, no release artifact uploaded. These tests verify journal transport correctness, not full-size native reconstruction elapsed time or actual cTrader Cloud RSS. Root cause of original unexpected stop remains unconfirmed; full replay is still O(N). Before replacement, need isolated representative-scale measurement of full restore, recovery/state parity, and Cloud runtime validation. Keep frozen strategy and order default unchanged. Do not apply bridge/server or deploy cBot without owner decision.
