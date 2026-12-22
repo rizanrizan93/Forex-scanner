@@ -1,5 +1,5 @@
 {
   "scope": "read_only_no_account_lease_no_orders",
-  "reason": "Read-only investigation of reported cBot restart during journal_restore and previous journal stagnation",
-  "requested_utc": "2026-12-22T04:02:30.614Z"
+  "reason": "Routine read-only native comparison and F3M108 observation",
+  "requested_utc": "2026-12-22T05:04:37.493Z"
 }
