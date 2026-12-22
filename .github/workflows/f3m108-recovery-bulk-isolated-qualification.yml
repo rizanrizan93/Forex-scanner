@@ -16,13 +16,20 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            research/f3m_cloud_port_20261219/F3M108_RECOVERY_BULK_CANDIDATE_20261222.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: b997f9fb639d9f557abef10dc50af2f247519286
+          path: frozen
+          sparse-checkout: |
             research/f3m_cloud_port_20261219/F3M_V105_SOURCE_CHECKPOINT_20261220.zip
             research/f3m_cloud_port_20261219/F3M106_FUNDING_LIFECYCLE.patch
             research/f3m_cloud_port_20261219/F3M107_QUOTE_GUARD.patch
             research/f3m_cloud_port_20261219/F3M108_CAUSAL_QUOTE_INGRESS.patch
             research/f3m_a9/portfolio_bridge/dotnet
             research/f3m_a9/portfolio_bridge/journal.py
-            research/f3m_cloud_port_20261219/F3M108_RECOVERY_BULK_CANDIDATE_20261222.md
           sparse-checkout-cone-mode: false
       - uses: actions/setup-dotnet@v4
         with:
@@ -33,14 +40,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          archive=research/f3m_cloud_port_20261219/F3M_V105_SOURCE_CHECKPOINT_20261220.zip
+          archive=frozen/research/f3m_cloud_port_20261219/F3M_V105_SOURCE_CHECKPOINT_20261220.zip
           echo "451184f2a84c527a17d472d5f2bc1f9d2293bddd5885df85b9d72515112bd827  $archive" | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/f3m108" "$RUNNER_TEMP/evidence"
           unzip -q "$archive" -d "$RUNNER_TEMP/f3m108"
           cd "$RUNNER_TEMP/f3m108"
-          patch -p1 --batch --forward < "$GITHUB_WORKSPACE/research/f3m_cloud_port_20261219/F3M106_FUNDING_LIFECYCLE.patch"
-          patch -p1 --batch --forward < "$GITHUB_WORKSPACE/research/f3m_cloud_port_20261219/F3M107_QUOTE_GUARD.patch"
-          patch -p1 --batch --forward < "$GITHUB_WORKSPACE/research/f3m_cloud_port_20261219/F3M108_CAUSAL_QUOTE_INGRESS.patch"
+          patch -p1 --batch --forward < "$GITHUB_WORKSPACE/frozen/research/f3m_cloud_port_20261219/F3M106_FUNDING_LIFECYCLE.patch"
+          patch -p1 --batch --forward < "$GITHUB_WORKSPACE/frozen/research/f3m_cloud_port_20261219/F3M107_QUOTE_GUARD.patch"
+          patch -p1 --batch --forward < "$GITHUB_WORKSPACE/frozen/research/f3m_cloud_port_20261219/F3M108_CAUSAL_QUOTE_INGRESS.patch"
           python3 - "$GITHUB_WORKSPACE/research/f3m_cloud_port_20261219/F3M108_RECOVERY_BULK_CANDIDATE_20261222.md" "$RUNNER_TEMP" <<'PY'
           import pathlib,sys
           content=pathlib.Path(sys.argv[1]).read_text()
@@ -50,9 +57,9 @@ jobs:
           (tmp/"f3m-bulk-bridge.patch").write_text(body[:at])
           (tmp/"f3m-bulk-robot.patch").write_text(body[at:])
           PY
-          (cd "$GITHUB_WORKSPACE" && patch -p1 --batch --forward < "$RUNNER_TEMP/f3m-bulk-bridge.patch")
+          (cd "$GITHUB_WORKSPACE/frozen" && patch -p1 --batch --forward < "$RUNNER_TEMP/f3m-bulk-bridge.patch")
           patch -p1 --batch --forward < "$RUNNER_TEMP/f3m-bulk-robot.patch"
-          ln -s "$GITHUB_WORKSPACE" repo
+          ln -s "$GITHUB_WORKSPACE/frozen" repo
           zip -qr "$RUNNER_TEMP/evidence/F3M_V108_SOURCE_CHECKPOINT_20261221.zip" RizanF3Medium port-tests
       - name: Complete native port regression with funding and quote-guard fixtures (no broker/VPS)
         shell: bash
