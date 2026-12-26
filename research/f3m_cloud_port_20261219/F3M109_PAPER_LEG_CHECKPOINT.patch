@@ -144,7 +144,7 @@
      {
 --- a/RizanF3Medium/native_replay/Replay.cs
 +++ b/RizanF3Medium/native_replay/Replay.cs
-@@ -64,6 +64,40 @@
+@@ -64,6 +64,44 @@
   public Leg(EngineContext c,bool xau,Host host){HostClock=host;Context=c;IsXau=xau;Type=xau?typeof(X.RizanRobot):typeof(E.RizanRobot);object state=xau?new X.Checkpoint{ContractHash=X.FrozenContract.Xau.Hash,ExecutionModel="XAU_BATCH_SEND_REF_COOLDOWN_V1",AccountNumber=host.Account.Number,Symbol="XAUUSD",PeakEquity=host.Account.Equity}:new E.Checkpoint{ContractHash=E.F0245Policy.ConfigHash,ExecutionModel=E.EurBatchExecution.Model,AccountNumber=host.Account.Number,Symbol="EURUSD",PeakEquity=host.Account.Equity};Set("_state",state);Set("_storageKey",Prefix.Replace("_","")+" fixture");Set("_bridge",Socket);Set("_bridgeReady",true);}
   public void Set(string n,object v)=>Type.GetField(n,BindingFlags.Instance|BindingFlags.NonPublic)!.SetValue(Context,v);
   public void Call(string n,params object[] args){try{Type.GetMethod(n,BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(Context,args);}catch(TargetInvocationException e){throw e.InnerException!;}}
@@ -152,6 +152,10 @@
 +  long Remote,F3mPaperLegAck[] Acks,bool TrackedAttached,string? DetachedTrackedJson,double EntryBalance,int BudgetAborts,bool AccountingBlocked);
 + private F3mPaperLegState ExportNative()=>IsXau?((X.RizanRobot)Context).ExportPaperLeg(Socket):((E.RizanRobot)Context).ExportPaperLeg(Socket);
 + private object? NativeBasket()=>IsXau?(object?)((X.RizanRobot)Context).PaperBasket:((E.RizanRobot)Context).PaperBasket;
++ // Native checkpoint decoding canonicalizes every DateTime to UTC, including
++ // default timestamps. Detached pre-refresh basket tracking must use the same
++ // encoding, otherwise an equivalent recovered basket has different JSON.
++ private static readonly JsonSerializerOptions PaperBasketJson=new(){Converters={new X.UtcDateTimeConverter()}};
 + private void ValidatePaperAcks(F3mPaperLegState s,long remote,F3mPaperLegAck[] acks,DateTime clock){
 +  if(acks==null||remote!=s.RemoteRevision||acks.Length!=(s.SaveInFlight?1:0)||
 +    acks.Any(a=>a==null||a.Due.Kind!=DateTimeKind.Utc||a.Due<clock||a.Client!=s.SentRevision))
@@ -162,7 +166,7 @@
 +   throw new InvalidDataException("PAPER_LEG_UNDRAINED_SOCKET");
 +  var s=ExportNative();var acks=Acks.Select(x=>new F3mPaperLegAck(x.Due,x.Client)).ToArray();ValidatePaperAcks(s,Remote,acks,clock);
 +  bool attached=Tracked!=null&&ReferenceEquals(Tracked,NativeBasket());
-+  return new(1,Symbol,clock,s,Remote,acks,attached,Tracked==null||attached?null:JsonSerializer.Serialize(Tracked),
++  return new(1,Symbol,clock,s,Remote,acks,attached,Tracked==null||attached?null:JsonSerializer.Serialize(Tracked,PaperBasketJson),
 +   EntryBalance,BudgetAborts,AccountingBlocked);
 + }
 + internal void ImportPaperCheckpoint(PaperCheckpoint c,DateTime clock){
@@ -171,7 +175,7 @@
 +    c.TrackedAttached&&c.DetachedTrackedJson!=null||Socket.Sent.Count!=0||Sent!=0||Acks.Count!=0||Remote!=0||Tracked!=null)
 +   throw new InvalidDataException("PAPER_LEG_IDENTITY_OR_BOUNDARY");
 +  ValidatePaperAcks(c.State,c.Remote,c.Acks,clock);
-+  object? detached=c.DetachedTrackedJson==null?null:IsXau?JsonSerializer.Deserialize<X.Basket>(c.DetachedTrackedJson):JsonSerializer.Deserialize<E.Basket>(c.DetachedTrackedJson);
++  object? detached=c.DetachedTrackedJson==null?null:IsXau?JsonSerializer.Deserialize<X.Basket>(c.DetachedTrackedJson,PaperBasketJson):JsonSerializer.Deserialize<E.Basket>(c.DetachedTrackedJson,PaperBasketJson);
 +  if(c.TrackedAttached){
 +   using var doc=JsonDocument.Parse(c.State.NativeStateJson);
 +   if(!doc.RootElement.TryGetProperty("Basket",out var value)||value.ValueKind==JsonValueKind.Null)
