@@ -1,0 +1,111 @@
+--- a/RizanF3Medium/RizanF3MediumRobot.cs
++++ b/RizanF3Medium/RizanF3MediumRobot.cs
+@@ -15,7 +15,7 @@
+ public enum OrderSwitch { No,Yes }
+ 
+ [Robot(TimeZone=TimeZones.UTC,AccessRights=AccessRights.None)]
+-public sealed class RizanF3Medium : Robot
++public sealed partial class RizanF3Medium : Robot
+ {
+     [Parameter("Order",DefaultValue=OrderSwitch.No,Group="Execution")]
+     public OrderSwitch Order {get;set;}
+@@ -90,7 +90,7 @@
+                 InstanceKey.Any(c=>!char.IsLetterOrDigit(c)))throw new InvalidOperationException("INSTANCE_KEY_ALPHANUMERIC_1_TO_12");
+             if(Account.Asset.Name!="USD"||Account.AccountType!=AccountType.Hedged)
+                 throw new InvalidOperationException("F3M_REQUIRES_USD_HEDGED_ACCOUNT");
+-            Print("F3M_STARTUP build=1.0.9-rc1 order={0} instance={1}",Order,InstanceKey);
++            Print("F3M_STARTUP build=1.0.10-rc1 order={0} instance={1}",Order,InstanceKey);
+             prefix="F3M:"+InstanceKey+"|";
+             symbols=new[]{EuroSymbol,GoldSymbol,BitcoinSymbol}.Select(Symbols.GetSymbol).ToArray();
+             if(symbols.Any(s=>s==null)||symbols.Select(s=>s.Name).Distinct().Count()!=3)
+@@ -118,7 +118,8 @@
+         startupStage="journal_open";
+         BeginInvokeOnMainThread(()=>Print("F3M_BRIDGE_CONNECTED account={0}",accountNumber));
+         journal=new CloudBrokerJournal(session,InstanceKey+"_"+Order+"_V4",worker.Cancel);
+-        if(journal.Exists){Restore();if(!awaitingRestart){SetStartupStage("history_delta_after_restore");_ = ReadHistory(logical);}}else Initialize();
++        durableWire=new(session,((CloudBrokerJournal)journal).Stream);
++        if(journal.Exists){if(!TryRestoreDurable())Restore();if(!awaitingRestart){SetStartupStage("history_delta_after_restore");_ = ReadHistory(logical);}}else Initialize();
+         if(awaitingRestart)return;
+         startupStage="macro_snapshot";
+         PollSnapshot(main!.Invoke(()=>Utc(Server.TimeInUtc)));
+@@ -246,7 +247,7 @@
+         double balance=baseline.Balance;
+         InstallFundingBaseline(baseline);
+         var header=new JournalHeader(4,accountNumber,InstanceKey,Order.ToString(),mapped,birth,balance,bootstrap.FeatureStart,typeof(RizanF3Medium).Module.ModuleVersionId.ToString(),contracts,baseline);
+-        journal!.Write("Header",header);journal.Flush();bootstrapJournalOpen=true;SetStartupStage("history_prepare");
++        checkpointHeader=header;journal!.Write("Header",header);journal.Flush();bootstrapJournalOpen=true;SetStartupStage("history_prepare");
+         DateTime since=bootstrap.FeatureStart;
+         for(int round=0;;round++){
+             worker!.Cancel.ThrowIfCancellationRequested();
+@@ -304,7 +305,7 @@
+         long restoredEvents=0;var lastRestoreReport=DateTime.UtcNow;
+         using var records=journal!.Read().GetEnumerator();
+         if(!records.MoveNext()||records.Current.Kind!="Header")throw new InvalidDataException("JOURNAL_HEADER_MISSING");
+-        var header=records.Current.Data.Deserialize<JournalHeader>()!;
++        var header=records.Current.Data.Deserialize<JournalHeader>()!;checkpointHeader=header;
+         if(header.Version!=4||header.Account!=accountNumber||header.Key!=InstanceKey||header.Order!=Order.ToString()||!header.Symbols.SequenceEqual(mapped)||!QuoteGuardJournalCompatibility.CanRestore(header.Build,typeof(RizanF3Medium).Module.ModuleVersionId.ToString(),InstanceKey))throw new InvalidDataException("JOURNAL_CONFIGURATION_OR_BUILD_MISMATCH");
+         if(header.Build!=typeof(RizanF3Medium).Module.ModuleVersionId.ToString()){
+             var priorBuild=header.Build;BeginInvokeOnMainThread(()=>Print("F3M_QUOTE_GUARD_COMPAT_RESTORE prior_build={0} journal_schema=4",priorBuild));
+@@ -321,7 +322,7 @@
+                 if(booted)throw new InvalidDataException("NEW_BOOTSTRAP_HEADER_AFTER_READY");
+                 var nextHeader=row.Data.Deserialize<JournalHeader>()!;
+                 if(nextHeader.Version!=4||nextHeader.Account!=accountNumber||nextHeader.Key!=InstanceKey||nextHeader.Order!=Order.ToString()||!nextHeader.Symbols.SequenceEqual(mapped)||!QuoteGuardJournalCompatibility.CanRestore(nextHeader.Build,typeof(RizanF3Medium).Module.ModuleVersionId.ToString(),InstanceKey))throw new InvalidDataException("JOURNAL_CONFIGURATION_OR_BUILD_MISMATCH");
+-                header=nextHeader;contracts=header.Contracts;birth=header.Birth;main!.Invoke(()=>historyCount=-1);bootstrap.Dispose();bootstrap=new(birth){Pulse=Pulse};
++                header=nextHeader;checkpointHeader=header;contracts=header.Contracts;birth=header.Birth;main!.Invoke(()=>historyCount=-1);bootstrap.Dispose();bootstrap=new(birth){Pulse=Pulse};
+                 for(int j=0;j<3;j++)prices[j]=new();has=records.MoveNext();continue;
+             }
+             if(row.Kind=="Warm"){
+@@ -387,18 +388,7 @@
+     }
+     private void CreateEngine(double balance)
+     {
+-        engine=new(birth,daily!,balance,host=>
+-        {
+-            ConfigureSymbols(host);
+-            if(Order==OrderSwitch.Yes)
+-            {
+-                host.BrokerMark=()=>{if(cached!=null)Sync(host,cached);};
+-                host.BrokerOpen=(side,symbol,volume,label,sl,tp,comment)=>BrokerOpen(host,side,symbol,volume,label,sl,tp,comment);
+-                host.BrokerModify=(position,sl,tp)=>BrokerModify(host,position,sl,tp);
+-                host.BrokerClose=position=>BrokerClose(host,position);
+-            }
+-        },ConfigureSymbols,bootstrap!.Recovery);
+-        engine.InstallObservedLatency(PaperFill,Order==OrderSwitch.No);
++        engine=BrokerNativeEngine.CreateIsolatedWithRuntime(birth,daily!,balance,CheckpointRuntime(),bootstrap!.Recovery);
+     }
+ 
+     private void ConfigureSymbols(Host host)
+@@ -495,7 +485,7 @@
+                 PollSnapshot(now);
+                 if(Order==OrderSwitch.Yes&&observation.State is {} state&&state.CashFlows?.Length>0)
+                     Record(new("FundingObservation",logical,now));
+-                Advance(now);RecordAdmittedTicks(observation,admitted);journal!.Flush();
++                Advance(now);RecordAdmittedTicks(observation,admitted);journal!.Flush();PumpDurableCheckpoint();
+                 if(now>=lastTelemetry.AddSeconds(60)){
+                     lastTelemetry=now;
+                     var h=engine!.PrimaryHost;var mode=engine.Mode;var bal=h.Account.Balance;var eq=h.Account.Equity;var margin=h.Account.Margin;var count=h.Positions.Count;var dd=observation.MaximumDrawdown;var valid=ValidSnapshot(now);int wallets=engine.ActiveShadowWallets;
+@@ -547,6 +537,7 @@
+         item=item with{EquityPeak=currentObservation?.EquityPeak??0,MaximumDrawdown=currentObservation?.MaximumDrawdown??0};
+         journal!.Write("Event",item);
+         Apply(item);
++        if(item.Kind=="Close")TryStageDurableCheckpoint(item);
+     }
+ 
+     private void Apply(MarketEvent item)
+--- a/RizanF3Medium/CloudBrokerJournal.cs
++++ b/RizanF3Medium/CloudBrokerJournal.cs
+@@ -17,9 +17,12 @@
+         exists=session.Client.ReadJournal(stream,0,1,cancel).GetAwaiter().GetResult().GetProperty("head").GetInt64()>0;
+         if(!exists){foreach(var unused in Read())throw new InvalidDataException("JOURNAL_CHANGED_DURING_OPEN");}
+     }
+-    public IEnumerable<JournalRecord> Read(){
++    internal long CommittedSequence=>remote.Sequence;
++    internal string Stream=>Path.Substring(4);
++    public IEnumerable<JournalRecord> Read()=>ReadFrom(0,null);
++    internal IEnumerable<JournalRecord> ReadFrom(long cursor,long? expectedHead){
+         if(read)throw new InvalidOperationException("JOURNAL_ALREADY_READ");read=true;
+-        var source=remote.Restore(cancel).GetAsyncEnumerator(cancel);
++        var source=remote.RestoreFrom(cursor,expectedHead,cancel).GetAsyncEnumerator(cancel);
+         try{while(source.MoveNextAsync().AsTask().GetAwaiter().GetResult()){var row=source.Current;yield return new(row.Kind,row.Data);}}
+         finally{source.DisposeAsync().AsTask().GetAwaiter().GetResult();}
+     }
