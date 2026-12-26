@@ -1,0 +1,10 @@
+--- a/RizanF3Medium/NativeRecoveryBootstrap.cs
++++ b/RizanF3Medium/NativeRecoveryBootstrap.cs
+@@ -124,6 +124,7 @@
+         if(lifecycle!=Lifecycle.Running||brokerWallet||_clock>boundary||_lastDataAt>=boundary)
+             throw new InvalidOperationException("RECOVERY_FINANCIAL_CLOCK_CROSSES_PRIMARY_BIRTH");
+         brokerWallet=true;host.BeforeMarketFill=null;brokerCertified=boundary;
++        promotedHistoricalWallet=true;
+         historicalCutoff=new DateTime(9998,12,31,0,0,0,DateTimeKind.Utc);
+         seed.PromoteToBrokerSeeds();
+     }
