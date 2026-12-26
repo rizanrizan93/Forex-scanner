@@ -1,0 +1,116 @@
+name: F3M110 durable checkpoint and suffix recovery
+on:
+  push:
+    branches: [research/f3m-checkpoint-foundation-20261226]
+    paths:
+      - '.github/workflows/f3m110-durable-checkpoint-isolated.yml'
+      - 'research/f3m_cloud_port_20261219/F3M110CheckpointWireFixture.cs'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: b997f9fb639d9f557abef10dc50af2f247519286
+          path: frozen
+          sparse-checkout: |
+            research/f3m_a9/portfolio_bridge
+            cbot_bridge
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: F3M109_RC1_ISOLATED_RECOVERY_CANDIDATE
+          run-id: 50983614311
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/pinned-rc1
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            6.0.x
+            8.0.x
+      - name: Verify pinned baseline and apply candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/research/f3m_cloud_port_20261219"
+          archive="$RUNNER_TEMP/pinned-rc1/F3M_V109_RC1_SOURCE.zip"
+          echo "bf3dd5a7a1aeea582fdaa123467223da6f420ee08df809ab4f93cf13c0298121  $archive" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/evidence"
+          unzip -q "$archive" -d "$RUNNER_TEMP/candidate"
+          python3 - "$src/F3M108_RECOVERY_BULK_CANDIDATE_20261222.md" "$RUNNER_TEMP" <<'PY'
+          import pathlib,sys
+          content=pathlib.Path(sys.argv[1]).read_text()
+          body=content.split("\x60\x60\x60diff\n",1)[1].split("\n\x60\x60\x60",1)[0]+"\n"
+          at=body.index("--- a/RizanF3Medium/RizanF3MediumRobot.cs")
+          (pathlib.Path(sys.argv[2])/"f3m-rc1-bridge.patch").write_text(body[:at])
+          PY
+          (cd "$GITHUB_WORKSPACE/frozen" && patch -p1 --batch --forward < "$RUNNER_TEMP/f3m-rc1-bridge.patch")
+          cd "$GITHUB_WORKSPACE/frozen"
+          patch -p1 --batch --forward < "$src/F3M110_DURABLE_WIRE.patch"
+          cp "$src/F3M110_checkpoint_store.py" research/f3m_a9/portfolio_bridge/checkpoint_store.py
+          mkdir -p "$RUNNER_TEMP/sidecar"
+          cp "$src/F3M110_checkpoint_store.py" "$RUNNER_TEMP/sidecar/checkpoint_store.py"
+          cp "$src/F3M110_test_checkpoint_store.py" "$RUNNER_TEMP/sidecar/test_checkpoint_store.py"
+          cp research/f3m_a9/portfolio_bridge/journal.py "$RUNNER_TEMP/sidecar/"
+          (cd "$RUNNER_TEMP/sidecar" && python3 test_checkpoint_store.py)
+          python3 -m py_compile research/f3m_a9/portfolio_bridge/server.py
+          cd "$RUNNER_TEMP/candidate"
+          patch -p1 --batch --forward < "$src/F3M109_RESTART_DIAGNOSTICS.patch"
+          patch -p1 --batch --forward < "$src/F3M109_GAP_CURSOR_REPAIR.patch"
+          for patch in F3M109_FUNDING_CHECKPOINT.patch F3M109_EVIDENCE_CHECKPOINT.patch F3M109_SELECTOR_CHECKPOINT.patch F3M109_SEED_GENERATOR_CHECKPOINT.patch F3M109_GROWTH_SIGNAL_CHECKPOINT.patch F3M109_SIZING_CHECKPOINT.patch F3M109_CAAE_CHECKPOINT.patch F3M109_PAPER_LEG_CHECKPOINT.patch F3M109_BTC_SEED_CHECKPOINT.patch F3M109_SIM_SUPPORT.patch F3M109_PAPER_COORDINATOR.patch F3M109_PROMOTED_SCOPE.patch F3M109_MARGIN_LATENCY_BINDING.patch F3M109_BOUND_COORDINATOR.patch F3M109_COMPOSITE_FEED.patch F3M109_PRIMARY_TRANSPORT_FENCE.patch; do
+            patch -p1 --batch --forward < "$src/$patch"
+          done
+          cp "$src/NativeSignalCheckpoint.cs" RizanF3Medium/native_replay/NativeSignalCheckpoint.cs
+          cp "$src/F3mPrimaryWalletCheckpoint.cs" RizanF3Medium/native_replay/F3mPaperWalletCheckpoint.cs
+          cp "$src/F3mPaperLegState.cs" RizanF3Medium/native_replay/
+          cp "$src/F3mPrimarySimulationCheckpoint.cs" RizanF3Medium/native_replay/F3mPaperSimulationCheckpoint.cs
+          cp "$src/F3mObservedRecoveredCoordinator.cs" RizanF3Medium/F3mPaperNativeCoordinator.cs
+          cp "$src/F3M109RecoveredCoordinatorFixture.cs" port-tests/
+          cp "$src/F3M109MarginLatencyFixture.cs" port-tests/
+          cp "$src/F3M109BoundCoordinatorFixture.cs" port-tests/
+          cp "$src/F3mBrokerRecoveryAnchor.cs" RizanF3Medium/
+          cp "$src/F3M109BrokerAnchorFixture.cs" port-tests/
+          cp "$src/F3mObservedCompositeCheckpoint.cs" RizanF3Medium/
+          cp "$src/F3M109CompositeFixture.cs" port-tests/
+          cp "$src/F3mPrimaryRecoveryBinding.cs" RizanF3Medium/
+          cp "$src/F3M109ObservedPrimaryFixtureForCoordinator.cs" port-tests/
+          cp "$src/F3M109ObservedCoordinatorFixture.cs" port-tests/
+          cp "$src/F3mCheckpointWire.cs" RizanF3Medium/
+          cp "$src/F3M110CheckpointWireFixture.cs" port-tests/
+          cp "$src/F3M109PaperCoordinatorFixture.cs" port-tests/
+          cp "$src/F3M109PaperSimulationFixture.cs" port-tests/
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('port-tests/Program.cs')
+          s=p.read_text()
+          needle='Test("original_source15_chronology",F3mSource15Qualification.SelfTest);'
+          assert s.count(needle)==1
+          p.write_text(s.replace(needle,needle+'\nTest("paper_simulation_checkpoint",F3M109PaperSimulationFixture.Run);\nTest("paper_native_coordinator_checkpoint",F3M109PaperCoordinatorFixture.Run);\nTest("paper_recovered_coordinator_checkpoint",F3M109RecoveredCoordinatorFixture.Run);\nTest("paper_margin_latency_checkpoint",F3M109MarginLatencyFixture.Run);\nTest("paper_bound_coordinator_checkpoint",F3M109BoundCoordinatorFixture.Run);\nTest("broker_observation_anchor_checkpoint",F3M109BrokerAnchorFixture.Run);\nTest("composite_dual_clock_checkpoint",F3M109CompositeFixture.Run);\nTest("observed_primary_checkpoint",F3M109ObservedPrimaryFixture.Run);\nTest("observed_native_coordinator_checkpoint",F3M109ObservedCoordinatorFixture.Run);\nTest("checkpoint_wire",F3M110CheckpointWireFixture.Run);'))
+          PY
+          ln -s "$GITHUB_WORKSPACE/frozen" repo
+          grep -Fq 'DefaultValue=OrderSwitch.No' RizanF3Medium/RizanF3MediumRobot.cs
+          grep -Fq 'F3M_DONOR_TRANSITION' RizanF3Medium/RizanF3MediumRobot.cs
+      - name: Token-free compile and isolated native port regression (no deployment)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/candidate"
+          dotnet build port-tests/F3mPortTests.csproj -c Release
+          dotnet port-tests/bin/Release/net8.0/F3mPortTests.dll "$RUNNER_TEMP/evidence/PORT_TEST_RESULTS.json"
+          dotnet build RizanF3Medium/RizanF3Medium.csproj -c Release
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: F3M110_DURABLE_CHECKPOINT_TEST_ONLY
+          path: ${{ runner.temp }}/evidence/PORT_TEST_RESULTS.json
+          if-no-files-found: error
+          retention-days: 14
