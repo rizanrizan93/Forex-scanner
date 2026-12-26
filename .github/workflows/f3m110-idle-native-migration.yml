@@ -149,3 +149,5 @@ jobs:
               f.write(pathlib.Path(sys.argv[2]).read_bytes())
           PY
           timeout 330s ssh -T "${opts[@]}" "$target" 'sudo -n python3 -' < "$d/install.py"
+
+# Isolated runner namespace correction; no migration was attempted by failed build.
