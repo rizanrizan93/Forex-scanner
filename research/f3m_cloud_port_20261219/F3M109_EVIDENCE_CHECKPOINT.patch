@@ -1,0 +1,138 @@
+--- a/RizanF3Medium/native_replay/F3mShadowBook.cs
++++ b/RizanF3Medium/native_replay/F3mShadowBook.cs
+@@ -71,5 +71,45 @@
+   }
+   return rows.ToArray();
+  }
++ internal sealed record MarkState(DateTime At,double Value);
++ internal sealed record ArmState(string Key,double Cash,int Open,double Equity,DateTime EquityAt,
++  DateTime ChangeAt,MarkState[] Marks,int Rejected);
++ internal sealed record Checkpoint(int Version,string Id,DateTime Birth,double Capital,DateTime Watermark,
++  long Events,DateTime Next,DateTime Last,ArmState[] Arms);
++ internal Checkpoint ExportCheckpoint()=>new(1,Id,Birth,Capital,Watermark,Events,next,last,
++  arms.Select(p=>new ArmState(p.Key,p.Value.Cash,p.Value.Open,p.Value.Equity,p.Value.EquityAt,
++  p.Value.ChangeAt,p.Value.Marks.Select(m=>new MarkState(m.Key,m.Value)).ToArray(),p.Value.Rejected)).ToArray());
++
++ internal static F3mShadowBook ImportCheckpoint(Checkpoint c){
++  if(c==null||c.Version!=1||c.Birth.Kind!=DateTimeKind.Utc||c.Birth.TimeOfDay!=TimeSpan.Zero||
++     c.Watermark.Kind!=DateTimeKind.Utc||c.Watermark<c.Birth||
++     c.Next!=c.Watermark.Date.AddDays(1)||c.Next.Kind!=DateTimeKind.Utc||c.Events<0||
++     (c.Events==0?c.Last!=default:c.Last.Kind!=DateTimeKind.Utc||c.Last<c.Birth||c.Last>c.Watermark)||
++     !Positive(c.Capital)||string.IsNullOrWhiteSpace(c.Id)||c.Arms==null||c.Arms.Length!=6)
++    throw new InvalidDataException("SHADOW_BOOK_CHECKPOINT_IDENTITY_OR_CURSOR");
++  var result=new F3mShadowBook(c.Id,c.Birth,c.Capital);
++  int completed=(c.Watermark.Date-c.Birth).Days;
++  bool TimeValid(DateTime t)=>t==default||(t.Kind==DateTimeKind.Utc&&t>=c.Birth&&t<=c.Last);
++  var keys=result.arms.Keys.ToArray();
++  for(int i=0;i<keys.Length;i++){
++   var a=c.Arms[i];
++   if(a==null||a.Key!=keys[i]||!double.IsFinite(a.Cash)||!double.IsFinite(a.Equity)||a.Open<0||
++      !TimeValid(a.EquityAt)||!TimeValid(a.ChangeAt)||a.Rejected<0||a.Marks==null||
++      (long)a.Marks.Length+a.Rejected!=completed)
++    throw new InvalidDataException("SHADOW_BOOK_CHECKPOINT_ARM");
++   var target=result.arms[a.Key];
++   target.Cash=a.Cash;target.Open=a.Open;target.Equity=a.Equity;
++   target.EquityAt=a.EquityAt;target.ChangeAt=a.ChangeAt;target.Rejected=a.Rejected;
++   DateTime previous=c.Birth;
++   foreach(var m in a.Marks){
++    if(m==null||m.At.Kind!=DateTimeKind.Utc||m.At.TimeOfDay!=TimeSpan.Zero||
++      m.At<=previous||m.At>c.Watermark||!Positive(m.Value))
++     throw new InvalidDataException("SHADOW_BOOK_CHECKPOINT_MARK");
++    target.Marks.Add(m.At,m.Value);previous=m.At;
++   }
++  }
++  result.Watermark=c.Watermark;result.Events=c.Events;result.last=c.Last;result.next=c.Next;
++  return result;
++ }
+  internal int Rejections(string mode,int cost)=>arms[mode+"/"+cost].Rejected;
+ }
+--- a/RizanF3Medium/native_replay/F3mWalletEvidence.cs
++++ b/RizanF3Medium/native_replay/F3mWalletEvidence.cs
+@@ -52,6 +52,47 @@
+         certified = before;
+     }
+ 
++    internal sealed record PendingState(DateTime Birth,int Capital,string Mode,int Cost,DateTime At,string Kind,double Value,long Sequence);
++    internal sealed record Checkpoint(int Version,DateTime Birth,DateTime Certified,long Sequence,
++        F3mShadowBook.Checkpoint[] Books,PendingState[] Pending);
++    internal Checkpoint ExportCheckpoint()=>new(1,birth,certified,sequence,
++        books.Values.Select(b=>b.ExportCheckpoint()).ToArray(),
++        pending.UnorderedItems.OrderBy(x=>x.Priority.At).ThenBy(x=>x.Priority.Sequence).Select(x=>
++            new PendingState(x.Element.Book.Birth,checked((int)x.Element.Book.Capital),x.Element.Mode,x.Element.Cost,
++                x.Element.At,x.Element.Kind,x.Element.Value,x.Priority.Sequence)).ToArray());
++
++    internal static F3mWalletEvidence ImportCheckpoint(Checkpoint c)
++    {
++        if(c==null||c.Version!=1||c.Birth.Kind!=DateTimeKind.Utc||c.Birth.TimeOfDay!=TimeSpan.Zero||
++            c.Certified.Kind!=DateTimeKind.Utc||c.Sequence<0||c.Books==null||c.Books.Length==0||c.Pending==null)
++            throw new InvalidDataException("WALLET_EVIDENCE_CHECKPOINT_IDENTITY");
++        var restored=c.Books.Select(F3mShadowBook.ImportCheckpoint).ToArray();
++        if(restored.Any(b=>b.Capital>int.MaxValue||b.Capital!=(int)b.Capital||
++            b.Id!=$"Y{b.Birth.Year}_C{(int)b.Capital}"||b.Watermark!=(b.Birth>c.Certified?b.Birth:c.Certified))||
++            !restored.Any(b=>b.Birth==c.Birth&&b.Capital==100)||
++            restored.Select(b=>(b.Birth,b.Capital)).Distinct().Count()!=restored.Length||
++            c.Certified<restored.Min(b=>b.Birth))
++            throw new InvalidDataException("WALLET_EVIDENCE_CHECKPOINT_COHORT");
++        var result=new F3mWalletEvidence(c.Birth,restored.Select(b=>(b.Birth,checked((int)b.Capital))));
++        result.certified=c.Certified;result.sequence=c.Sequence;
++        foreach(var b in restored)result.books[(b.Birth,checked((int)b.Capital))]=b;
++        var ids=new HashSet<long>();
++        foreach(var p in c.Pending)
++        {
++            if(p==null||p.Sequence<0||p.Sequence>=c.Sequence||!ids.Add(p.Sequence)||
++                !result.books.TryGetValue((p.Birth,p.Capital),out var book)||p.At.Kind!=DateTimeKind.Utc||
++                p.At<c.Certified||p.At<book.Birth||!F3mShadowBook.Modes.Contains(p.Mode,StringComparer.Ordinal)||
++                p.Cost is not (1 or 2)||p.Kind is not ("cash" or "entry" or "close" or "equity")||!double.IsFinite(p.Value))
++                throw new InvalidDataException("WALLET_EVIDENCE_CHECKPOINT_PENDING");
++            result.pending.Enqueue(new Event(book,p.Mode,p.Cost,p.At,p.Kind,p.Value),(p.At,p.Sequence));
++        }
++        // Each event is either certified into a book or remains in the pending
++        // queue, with no reuse or omission of sequence identities.
++        if(restored.Sum(b=>b.Events)+c.Pending.LongLength!=c.Sequence)
++            throw new InvalidDataException("WALLET_EVIDENCE_CHECKPOINT_EVENT_TOTAL");
++        return result;
++    }
++
+     public void WriteAudit(string path)
+     {
+         Dictionary<string, int> Marks(F3mShadowBook book) =>
+--- a/RizanF3Medium/native_replay/F3mCausalInputs.cs
++++ b/RizanF3Medium/native_replay/F3mCausalInputs.cs
+@@ -27,6 +27,37 @@
+    throw new ArgumentException("F3M_INVALID_CLOSED_DAILY_IMPORT");
+   rows.Add(bar);Watermark=bar.DayUtc.AddDays(1);
+  }
++ internal sealed record Checkpoint(int Version,DailyGateBar[] Rows,DateTime Day,DateTime LastMinute,
++  double High,double Close,bool Active,DateTime Watermark,DailyGateBootstrap? Bootstrap);
++ internal Checkpoint ExportCheckpoint()=>new(1,rows.ToArray(),day,lastMinute,high,close,active,Watermark,Bootstrap);
++ internal static F3mDailyFeed ImportCheckpoint(Checkpoint c){
++  if(c==null||c.Version!=1||c.Rows==null||c.Watermark.Kind!=DateTimeKind.Utc||
++     !double.IsFinite(c.High)||!double.IsFinite(c.Close)||
++     (c.LastMinute!=default&&(c.LastMinute.Kind!=DateTimeKind.Utc||
++       c.LastMinute.Ticks%TimeSpan.TicksPerMinute!=0||c.LastMinute.AddMinutes(1)>c.Watermark||
++       c.Day!=c.LastMinute.Date||c.Day.Kind!=DateTimeKind.Utc||c.Close<=0||c.High<c.Close))||
++     (c.Active&&(c.LastMinute==default||c.Day.AddDays(1)<=c.Watermark)))
++   throw new InvalidDataException("DAILY_FEED_CHECKPOINT_CURSOR");
++  if(c.Bootstrap is {} bootstrap){
++   if(bootstrap.CertifiedThrough.Kind!=DateTimeKind.Utc||bootstrap.CertifiedThrough>c.Watermark)
++    throw new InvalidDataException("DAILY_FEED_CHECKPOINT_BOOTSTRAP");
++   var gate=new D1HandoffGate(bootstrap.State.Look);
++   gate.Import(bootstrap.State,bootstrap.CertifiedThrough);
++  }
++  var result=new F3mDailyFeed(c.Watermark.Date);
++  DateTime previous=default;
++  foreach(var b in c.Rows){
++   if(b==null||b.DayUtc.Kind!=DateTimeKind.Utc||b.DayUtc.TimeOfDay!=TimeSpan.Zero||
++      b.DayUtc<=previous||b.DayUtc.AddDays(1)>c.Watermark||
++      (c.Active&&b.DayUtc>=c.Day)||!double.IsFinite(b.High)||!double.IsFinite(b.Close)||
++      b.Close<=0||b.High<b.Close)
++    throw new InvalidDataException("DAILY_FEED_CHECKPOINT_ROW");
++   result.rows.Add(b);previous=b.DayUtc;
++  }
++  result.day=c.Day;result.lastMinute=c.LastMinute;result.high=c.High;result.close=c.Close;
++  result.active=c.Active;result.Watermark=c.Watermark;result.Bootstrap=c.Bootstrap;
++  return result;
++ }
+  static void RequireUtc(DateTime t){if(t.Kind!=DateTimeKind.Utc)throw new ArgumentException("A4_UTC_REQUIRED");}
+  void Seal(DateTime at){
+   if(active&&day.AddDays(1)<=at){rows.Add(new DailyGateBar(day,high,close));active=false;}
