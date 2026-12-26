@@ -1,0 +1,72 @@
+name: F3M110 durable checkpoint bridge maintenance
+on:
+  push:
+    branches: [research/f3m-checkpoint-foundation-20261226]
+    paths:
+      - '.github/workflows/f3m110-checkpoint-bridge-maintenance.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rizan-cbot-bridge-production-ssh
+  cancel-in-progress: false
+jobs:
+  maintenance:
+    if: github.repository == 'rizanrizan93/Forex-scanner' && contains(github.event.head_commit.message, '[owner-approved-f3m110-maintenance]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/f3m_cloud_port_20261219
+            research/f3m_a9/portfolio_bridge
+            cbot_bridge
+      - name: Prepare exact qualified checkpoint bridge code
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64,hashlib,importlib.util,pathlib,subprocess,tempfile,os
+          prefix=pathlib.Path("research/f3m_cloud_port_20261219")
+          path=prefix/"F3M110_bridge_maintenance.py"
+          spec=importlib.util.spec_from_file_location("maintenance",path)
+          m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          source=pathlib.Path("research/f3m_a9/portfolio_bridge/server.py")
+          assert m.git_blob(source.read_bytes())==m.OLD_BLOB
+          diff=(prefix/"F3M110_DURABLE_WIRE.patch").read_text().split("--- a/research/f3m_a9/portfolio_bridge/dotnet/",1)[0]
+          with tempfile.TemporaryDirectory() as folder:
+              copy=pathlib.Path(folder)/source;copy.parent.mkdir(parents=True)
+              copy.write_bytes(source.read_bytes())
+              subprocess.run(["patch","-p1","--batch","--forward"],cwd=folder,input=diff.encode(),check=True)
+              server=copy.read_bytes()
+          sidecar=(prefix/"F3M110_checkpoint_store.py").read_bytes()
+          assert hashlib.sha256(server).hexdigest()==m.SERVER_SHA256
+          assert hashlib.sha256(sidecar).hexdigest()==m.SIDECAR_SHA256
+          compile(server,"server.py","exec");compile(sidecar,"checkpoint_store.py","exec")
+          output=pathlib.Path(os.environ["RUNNER_TEMP"])/"f3m110-maintenance.py"
+          output.write_text("F3M110_SERVER_B64 = "+repr(base64.b64encode(server).decode())+"\nF3M110_SIDECAR_B64 = "+repr(base64.b64encode(sidecar).decode())+"\n"+path.read_text())
+          compile(output.read_text(),str(output),"exec")
+          print("F3M110_MAINTENANCE_PATCH_EXACT_PASS")
+          PY
+      - name: Verify flat idle, backup DB, update only F3M bridge, rollback code on failure
+        shell: bash
+        env:
+          VPS_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST_KEYS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          set +x
+          set -euo pipefail
+          umask 077
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          test -n "$VPS_KEY" && test -n "$VPS_HOST_KEYS"
+          printf '%s\n' "$VPS_KEY" > "$d/key"
+          printf '%s\n' "$VPS_HOST_KEYS" > "$d/known_hosts"
+          opts=(-i "$d/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$d/known_hosts" -o ConnectTimeout=12)
+          target='Rizanrizan@202.74.74.172'
+          timeout 420s ssh -T "${opts[@]}" "$target" 'sudo -n python3 -' < "$RUNNER_TEMP/f3m110-maintenance.py"
+      - name: Verify public bridge TLS route
+        run: python3 -m pip install websockets==15.0.1
+      - name: Credential-free public bridge health
+        run: python -m research.f3m_a9.portfolio_bridge.check_wss wss://rizan-bridge.duckdns.org:25345/f3m/portfolio
