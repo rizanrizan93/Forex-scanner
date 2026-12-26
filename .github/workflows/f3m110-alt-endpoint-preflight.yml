@@ -1,0 +1,35 @@
+name: F3M110 read-only alternate WSS endpoint preflight
+on:
+  push:
+    branches: [research/f3m-checkpoint-foundation-20261226]
+    paths:
+      - '.github/workflows/f3m110-alt-endpoint-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.repository == 'rizanrizan93/Forex-scanner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect public certificate SANs and ACME capabilities only
+        shell: bash
+        env:
+          VPS_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST_KEYS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          set +x
+          set -euo pipefail
+          umask 077
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          test -n "$VPS_KEY" && test -n "$VPS_HOST_KEYS"
+          printf '%s\n' "$VPS_KEY" > "$d/key"
+          printf '%s\n' "$VPS_HOST_KEYS" > "$d/known_hosts"
+          unset VPS_KEY VPS_HOST_KEYS
+          opts=(-i "$d/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$d/known_hosts" -o ConnectTimeout=12)
+          target='Rizanrizan@202.74.74.172'
+          timeout 55s ssh -T "${opts[@]}" "$target" 'sudo -n python3 -B -' < research/f3m_cloud_port_20261219/F3M110_alt_endpoint_preflight.py
