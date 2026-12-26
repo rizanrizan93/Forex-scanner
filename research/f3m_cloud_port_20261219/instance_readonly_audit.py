@@ -243,6 +243,31 @@ def bridge_fault_summary():
 
 
 
+def host_restart_history():
+    """Bounded, read-only historical host/bridge termination metadata."""
+    import re
+    from collections import Counter
+    state=command('systemctl','show','rizan-f3m-bridge.service','--property=NRestarts,ExecMainStartTimestamp,ActiveEnterTimestamp,Result,ExecMainCode,ExecMainStatus','--no-pager')
+    def scan(args,patterns):
+        run=subprocess.run(args,capture_output=True,text=True,timeout=10)
+        counts=Counter();events=[]
+        for line in run.stdout.splitlines():
+            try:row=json.loads(line)
+            except (ValueError,TypeError):continue
+            msg=str(row.get('MESSAGE',''))
+            cats=[k for k,p in patterns.items() if re.search(p,msg,re.I)]
+            if cats:
+                for k in cats:counts[k]+=1
+                try:when=utc(int(row['__REALTIME_TIMESTAMP'])/1e6)
+                except (KeyError,ValueError,TypeError):when=None
+                events.append({'utc':when,'categories':cats})
+        return {'command_exit':run.returncode,'category_counts':dict(counts),'recent_allowlisted_events':events[-20:]}
+    bridge=scan(['journalctl','-u','rizan-f3m-bridge.service','--since','7 days ago','-n','1000','-o','json','--no-pager'],
+        {'service_started':r'Started .*bridge','service_stopped':r'Stopped .*bridge','process_exit':r'Main process exited|Failed with result','oom':r'out of memory|oom-kill|Killed process','lease_expired':r'LEASE_EXPIRED|lease expired','lease_busy':r'LEASE_BUSY|lease busy','connection_timeout':r'timed out|TimeoutError'})
+    kernel=scan(['journalctl','-k','--since','7 days ago','--grep','out of memory|oom-kill|Killed process|oom_reaper','-n','100','-o','json','--no-pager'],
+        {'oom_related':r'out of memory|oom-kill|Killed process|oom_reaper','bridge_named':r'rizan-f3m-bridge'})
+    return {'host_uptime_seconds':float(Path('/proc/uptime').read_text().split()[0]),'service_status':state,'bridge_7d_bounded_last_1000_lines':bridge,'kernel_oom_current_boot_7d_bounded_last_100_matches':kernel}
+    
 def observe(root=ROOT):
     errors=[];started=time.monotonic()
     now=datetime.now(timezone.utc)
@@ -251,6 +276,7 @@ def observe(root=ROOT):
     out.update(safe_call(lambda:read_journal(root,now),{'audit_scope':{'status':'unavailable','stream':STREAM}},errors,'journal'))
     out['capacity']=safe_call(lambda:capacity_snapshot(root),{},errors,'capacity')
     out['bridge_fault_summary']=safe_call(bridge_fault_summary,{},errors,'bridge_fault_summary')
+    out['host_restart_history']=safe_call(host_restart_history,{},errors,'host_restart_history')
     out['observation_errors']=errors
     out['elapsed_seconds']=round(time.monotonic()-started,3)
     return out
