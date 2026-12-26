@@ -6,11 +6,12 @@ on:
       - '.github/workflows/f3m110-bridge-connect-diagnosis.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   diagnose:
     if: github.repository == 'rizanrizan93/Forex-scanner'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,6 +24,25 @@ jobs:
           sparse-checkout: |
             research/f3m_a9/portfolio_bridge
           sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: F3M109_RC1_ISOLATED_RECOVERY_CANDIDATE
+          run-id: 50983614311
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/pinned-rc1
+      - name: Compare previous SDK connection configuration without exposing source values
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import zipfile, os, re, json, pathlib
+          a=pathlib.Path(os.environ["RUNNER_TEMP"])/"pinned-rc1"/"F3M_V109_RC1_SOURCE.zip"
+          with zipfile.ZipFile(a) as z:
+              files=[n for n in z.namelist() if n.endswith("/CloudPortfolioWire.cs")]
+              s=z.read(files[0]).decode() if len(files)==1 else ""
+              print("F3M110_OLD_SDK "+json.dumps({"source_found":bool(s),"default_ctor":bool(re.search(r"new\s+WebSocketClient\s*\(\s*\)",s)),"options_ctor":"WebSocketClientOptions" in s,"sdk_connect":".Connect(endpoint)" in s,"dispatch": "dispatch(" in s}))
+          PY
+      - name: Install isolated probe dependency
+        run: python3 -m pip install --quiet websockets==15.0.1
       - name: Observe transport-control packet counts without saving packets or changing services
         shell: bash
         env:
@@ -40,15 +60,32 @@ jobs:
           unset VPS_KEY VPS_HOST_KEYS
           opts=(-i "$d/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$d/known_hosts" -o ConnectTimeout=12)
           target='Rizanrizan@202.74.74.172'
-          timeout 145s ssh -T "${opts[@]}" "$target" 'sudo -n python3 -' < research/f3m_cloud_port_20261219/F3M110_bridge_ingress_observe.py
-      - name: Probe credential-free WSS route from isolated runner
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -m pip install --quiet websockets==15.0.1
+          timeout 145s ssh -T "${opts[@]}" "$target" 'sudo -n python3 -' < research/f3m_cloud_port_20261219/F3M110_bridge_ingress_control.py &
+          capture=$!
+          sleep 25
+          python3 - <<'PY'
+          import socket,ssl,json,datetime
+          host="rizan-bridge.duckdns.org"
+          out={"utc":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          try:
+              ips={a[4][0] for a in socket.getaddrinfo(host,25345,type=socket.SOCK_STREAM)}
+              out["ipv4_count"]=sum(":" not in x for x in ips);out["ipv6_count"]=sum(":" in x for x in ips)
+              out["dns_matches_vps"]= "202.74.74.172" in ips
+              with socket.create_connection((host,25345),timeout=8) as sock:
+                  with ssl.create_default_context().wrap_socket(sock,server_hostname=host) as tls:
+                      cert=tls.getpeercert()
+                      out["tls_valid"]=True;out["tls_version"]=tls.version()
+                      out["san_dns_count"]=sum(t=="DNS" for t,_ in cert.get("subjectAltName",[]))
+                      out["san_ip_count"]=sum(t=="IP Address" for t,_ in cert.get("subjectAltName",[]))
+          except Exception as e:out["error_type"]=type(e).__name__
+          print("F3M110_DNS_TLS "+json.dumps(out))
+          PY
           cd frozen
-          if timeout 25s python3 -m research.f3m_a9.portfolio_bridge.check_wss wss://rizan-bridge.duckdns.org:25345/f3m/portfolio >/dev/null 2>&1; then
+          echo "F3M110_CONTROL_BEGIN $(date -u +%FT%TZ)"
+          if timeout 20s python3 -m research.f3m_a9.portfolio_bridge.check_wss wss://rizan-bridge.duckdns.org:25345/f3m/portfolio >/dev/null 2>&1; then
             echo 'F3M110_PUBLIC_WSS_HEALTH PASS'
           else
             echo 'F3M110_PUBLIC_WSS_HEALTH FAIL'
           fi
+          echo "F3M110_CONTROL_END $(date -u +%FT%TZ)"
+          wait "$capture"
