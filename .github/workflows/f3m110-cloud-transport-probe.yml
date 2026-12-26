@@ -1,0 +1,60 @@
+name: F3M cloud transport probe only
+on:
+  push:
+    branches: [research/f3m-checkpoint-foundation-20261226]
+    paths:
+      - '.github/workflows/f3m110-cloud-transport-probe.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    if: github.repository == 'rizanrizan93/Forex-scanner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: F3M109_RC1_ISOLATED_RECOVERY_CANDIDATE
+          run-id: 50983614311
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/pinned-rc1
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+      - name: Use same SDK version as verified RC1
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/probe" "$RUNNER_TEMP/out"
+          cp research/f3m_cloud_port_20261219/F3MCloudLinkProbe.cs "$RUNNER_TEMP/probe/"
+          python3 - <<'PY'
+          import os,pathlib,zipfile,xml.etree.ElementTree as E
+          d=pathlib.Path(os.environ["RUNNER_TEMP"])
+          with zipfile.ZipFile(d/"pinned-rc1"/"F3M_V109_RC1_SOURCE.zip") as z:
+              names=[n for n in z.namelist() if n.endswith("/RizanF3Medium.csproj")]
+              assert len(names)==1
+              x=E.fromstring(z.read(names[0]))
+          pr=[p for p in x.iter("PackageReference") if p.get("Include","").lower()=="ctrader.automate"]
+          assert len(pr)==1
+          ver=pr[0].get("Version") or pr[0].findtext("Version")
+          assert ver and all(c.isalnum() or c in ".-+" for c in ver)
+          framework=x.findtext(".//TargetFramework")
+          assert framework=="net6.0"
+          (d/"probe"/"F3MCloudLinkProbe.csproj").write_text(f'<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>{framework}</TargetFramework><AlgoBuild>true</AlgoBuild><AlgoPublish>false</AlgoPublish><Nullable>disable</Nullable></PropertyGroup><ItemGroup><PackageReference Include="cTrader.Automate" Version="{ver}" /></ItemGroup></Project>')
+          print("F3M_PROBE_BUILD sdk_pinned=true framework="+framework)
+          PY
+          cd "$RUNNER_TEMP/probe"
+          dotnet build F3MCloudLinkProbe.csproj -c Release
+          mapfile -t artifacts < <(find . -type f -name '*.algo')
+          test "${#artifacts[@]}" = 1
+          cp "${artifacts[0]}" "$RUNNER_TEMP/out/F3MCloudLinkProbe.algo"
+          (cd "$RUNNER_TEMP/out" && sha256sum *.algo)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: F3M_CLOUD_LINK_PROBE_NO_TRADING
+          path: ${{ runner.temp }}/out/F3MCloudLinkProbe.algo
+          if-no-files-found: error
+          retention-days: 14
