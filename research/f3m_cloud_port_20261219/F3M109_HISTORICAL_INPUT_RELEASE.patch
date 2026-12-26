@@ -94,14 +94,15 @@
          using var input = new F3mHistoricalDailyInput(xau);
 --- a/port-tests/HistoryReleaseFixture.cs
 +++ b/port-tests/HistoryReleaseFixture.cs
-@@ -0,0 +1,74 @@
+@@ -0,0 +1,89 @@
 +using Rizan.CTrader;
 +using Rizan.Portfolio;
 +using System.Text.Json;
++using System.Runtime.CompilerServices;
 +
 +internal static class HistoryReleaseFixture
 +{
-+    sealed record Result(string[] Pre,string[] Post,string Mode,long Rows,long PackedBytes,long ManagedBefore,long ManagedAfter);
++    sealed record Result(string[] Pre,string[] Post,string Mode,long Rows,long PackedBytes,long ManagedBefore,long ManagedAfter,int RootedInputsAfter);
 +    static void Require(bool valid,string message){if(!valid)throw new InvalidOperationException(message);}
 +    internal static void Run(string output){
 +        var retained=Arm(false);
@@ -112,6 +113,7 @@
 +            pass=true,classification="SYNTHETIC_NATIVE_CONTINUATION_ONLY",wallets=released.Post.Length,
 +            rowsReleased=released.Rows,packedBytesReleased=released.PackedBytes,
 +            managedBefore=released.ManagedBefore,managedAfter=released.ManagedAfter,
++            retainedInputRoots=retained.RootedInputsAfter,releasedInputRoots=released.RootedInputsAfter,
 +            retainedManaged=retained.ManagedAfter,bootParity=true,continuationParity=true,
 +            donor= released.Mode,realCloudRestartTested=false,actualBrokerJournalTested=false
 +        },new JsonSerializerOptions{WriteIndented=true}));
@@ -128,11 +130,21 @@
 +        if(page.Count>0)result.Add(page.ToArray());
 +        return result;
 +    }
++    [MethodImpl(MethodImplOptions.NoInlining)]
++    static WeakReference<PackedRows>[] InputReferences(NativeBootstrapFactory boot)=>
++        new[]{new WeakReference<PackedRows>(boot.Xau.Rows),new WeakReference<PackedRows>(boot.Eur.Rows),new WeakReference<PackedRows>(boot.Btc.Rows)};
++    [MethodImpl(MethodImplOptions.NoInlining)]
++    static void Supply(NativeBootstrapFactory boot,DateTime birth)=>
++        boot.Supply(Market(boot.FeatureStart,birth,0),Market(boot.FeatureStart,birth,1),Market(boot.FeatureStart,birth,2),birth);
++    [MethodImpl(MethodImplOptions.NoInlining)]
++    static long HeapAfterCollection(){GC.Collect(2,GCCollectionMode.Forced,true,true);GC.WaitForPendingFinalizers();GC.Collect(2,GCCollectionMode.Forced,true,true);return GC.GetTotalMemory(false);}
++    [MethodImpl(MethodImplOptions.NoInlining)]
++    static int LiveRoots(WeakReference<PackedRows>[] roots)=>roots.Count(r=>r.TryGetTarget(out _));
 +    static Result Arm(bool release){
 +        var birth=new DateTime(2026,1,1,0,0,0,DateTimeKind.Utc);
 +        using var boot=new NativeBootstrapFactory(birth);
 +        Require(!boot.ReleaseHistoricalInputs().Released,"HISTORY_RELEASE_BEFORE_SUPPLY");
-+        boot.Supply(Market(boot.FeatureStart,birth,0),Market(boot.FeatureStart,birth,1),Market(boot.FeatureStart,birth,2),birth);
++        Supply(boot,birth);
 +        Require(!boot.ReleaseHistoricalInputs().Released,"HISTORY_RELEASE_BEFORE_REPLAY");
 +        boot.Replay();
 +        Require(!boot.ReleaseHistoricalInputs().Released,"HISTORY_RELEASE_BEFORE_COMPLETE");
@@ -146,16 +158,19 @@
 +            return list.ToArray();
 +        }
 +        var pre=Fingerprints();
-+        long count=0,bytes=0,managedBefore=GC.GetTotalMemory(true);
++        var inputRefs=InputReferences(boot);
++        long count=0,bytes=0,managedBefore=HeapAfterCollection();
 +        if(release){
 +            var report=boot.ReleaseHistoricalInputs();
 +            Require(report.Released&&report.Rows>300000&&report.PackedBytes>0,"HISTORY_RELEASE_NOT_APPLIED");
 +            Require(boot.Xau.Rows.Length==0&&boot.Eur.Rows.Length==0&&boot.Btc.Rows.Length==0,"HISTORY_RELEASE_ROWS_RETAINED");
 +            Require(!boot.ReleaseHistoricalInputs().Released,"HISTORY_RELEASE_DUPLICATE");
-+            Require(pre.SequenceEqual(Fingerprints()),"HISTORY_RELEASE_CHANGED_FINANCIAL_STATE");
 +            count=report.Rows;bytes=report.PackedBytes;
 +        }
-+        long managedAfter=GC.GetTotalMemory(true);
++        long managedAfter=HeapAfterCollection();
++        int rootsAfter=LiveRoots(inputRefs);
++        Require(rootsAfter==(release?0:3),"HISTORY_RELEASE_PHYSICAL_INPUTS_STILL_ROOTED_"+rootsAfter);
++        if(release)Require(pre.SequenceEqual(Fingerprints()),"HISTORY_RELEASE_CHANGED_FINANCIAL_STATE");
 +        for(int i=0;i<120;i++){
 +            var minute=birth.AddMinutes(i);boot.Daily.Advance(minute);
 +            double e=1.1+Math.Sin(i/31d)*.003,x=2000+Math.Sin(i/37d)*15,b=40000+Math.Sin(i/47d)*150;
@@ -166,7 +181,7 @@
 +            engine.Tick("BTCUSD",minute.AddSeconds(30),b+5,b+25);
 +            engine.Close(minute.AddMinutes(1));
 +        }
-+        return new(pre,Fingerprints(),engine.Mode,count,bytes,managedBefore,managedAfter);
++        return new(pre,Fingerprints(),engine.Mode,count,bytes,managedBefore,managedAfter,rootsAfter);
 +    }
 +}
 --- a/port-tests/Program.cs
