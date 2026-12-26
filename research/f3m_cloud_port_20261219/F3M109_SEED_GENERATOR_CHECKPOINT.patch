@@ -1,0 +1,289 @@
+--- a/RizanF3Medium/native_replay/F3mFamily1.cs
++++ b/RizanF3Medium/native_replay/F3mFamily1.cs
+@@ -7,14 +7,21 @@
+ // Only prior closed M1 bars feed the higher timeframes. Gaps are not filled.
+ internal sealed class F3mFamily1 {
+  internal readonly record struct Signal(DateTime At,int Side,double Atr,double Anchor);
+- sealed class Bucket {
++ internal sealed class Bucket {
+   internal DateTime Start;
+   internal double O,H,L,C;
+   internal int Count;
+   internal Bucket(DateTime start,double o,double h,double l,double c){Start=start;O=o;H=h;L=l;C=c;Count=1;}
++  internal sealed record State(DateTime Start,double O,double H,double L,double C,int Count);
++  internal State Export()=>new(Start,O,H,L,C,Count);
++  internal static Bucket Restore(State q,int tf,DateTime boundary){
++   if(q==null||q.Start.Kind!=DateTimeKind.Utc||q.Start.Ticks%(tf*TimeSpan.TicksPerMinute)!=0||q.Start>=boundary||
++      q.Count<=0||q.Count>tf||!Geometry(q.O,q.H,q.L,q.C))throw new InvalidDataException("FAMILY1_BUCKET_STATE");
++   return new Bucket(q.Start,q.O,q.H,q.L,q.C){Count=q.Count};
++  }
+   internal void Add(double h,double l,double c){H=Math.Max(H,h);L=Math.Min(L,l);C=c;Count++;}
+  }
+- sealed class Frame {
++ internal sealed class Frame {
+   internal readonly int Tf,Look;
+   readonly Queue<double> priorAtr=new(),priorHigh=new(),priorLow=new();
+   internal Bucket? Active;
+@@ -23,6 +30,28 @@
+   internal double Atr,E20,E80,PrevClose;
+   double top,bottom,median,prevAtr;
+   internal Frame(int tf,int look){Tf=tf;Look=look;}
++  internal sealed record State(int Tf,int Look,Bucket.State? Active,DateTime Available,int Count,int Total,int Trend,
++   double Atr,double E20,double E80,double PrevClose,double Top,double Bottom,double Median,double PrevAtr,
++   double[] PriorAtr,double[] PriorHigh,double[] PriorLow);
++  internal State Export()=>new(Tf,Look,Active?.Export(),Available,Count,Total,Trend,Atr,E20,E80,PrevClose,
++   top,bottom,median,prevAtr,priorAtr.ToArray(),priorHigh.ToArray(),priorLow.ToArray());
++  internal void Restore(State q,DateTime boundary){
++   if(q==null||q.Tf!=Tf||q.Look!=Look||!Clock(q.Available,boundary)||q.Total<0||q.Count<0||q.Count>Tf||
++    q.Trend< -1||q.Trend>1||(q.Total==0)!=(q.Available==default)||
++    new[]{q.Atr,q.E20,q.E80,q.PrevClose,q.PrevAtr}.Any(x=>!double.IsFinite(x))||
++    new[]{q.Top,q.Bottom,q.Median}.Any(double.IsInfinity)||
++    q.PriorAtr==null||q.PriorHigh==null||q.PriorLow==null||
++    q.PriorAtr.Length!=Math.Min(60,q.Total)||q.PriorHigh.Length!=Math.Min(Look,q.Total)||
++    q.PriorLow.Length!=Math.Min(Look,q.Total)||q.PriorAtr.Concat(q.PriorHigh).Concat(q.PriorLow).Any(x=>!double.IsFinite(x)||x<0))
++     throw new InvalidDataException("FAMILY1_FRAME_STATE");
++   Active=q.Active==null?null:Bucket.Restore(q.Active,Tf,boundary);
++   if(Active!=null&&q.Available!=default&&Active.Start<q.Available)throw new InvalidDataException("FAMILY1_OVERLAP");
++   Available=q.Available;Count=q.Count;Total=q.Total;Trend=q.Trend;Atr=q.Atr;E20=q.E20;E80=q.E80;PrevClose=q.PrevClose;
++   top=q.Top;bottom=q.Bottom;median=q.Median;prevAtr=q.PrevAtr;
++   priorAtr.Clear();foreach(var v in q.PriorAtr)priorAtr.Enqueue(v);
++   priorHigh.Clear();foreach(var v in q.PriorHigh)priorHigh.Enqueue(v);
++   priorLow.Clear();foreach(var v in q.PriorLow)priorLow.Enqueue(v);
++  }
+   internal void Ingest(DateTime at,double o,double h,double l,double c){
+    var start=new DateTime(at.Ticks/(Tf*TimeSpan.TicksPerMinute)*(Tf*TimeSpan.TicksPerMinute),DateTimeKind.Utc);
+    if(Active==null)Active=new(start,o,h,l,c);
+@@ -63,6 +92,20 @@
+  }
+  readonly Frame h4=new(240,0),h1=new(60,16),m30=new(30,8);
+  DateTime last,openAt;
++ internal sealed record Checkpoint(int Version,DateTime Last,Frame.State H4,Frame.State H1,Frame.State M30);
++ static bool Geometry(double o,double h,double l,double c)=>double.IsFinite(o)&&double.IsFinite(h)&&double.IsFinite(l)&&
++  double.IsFinite(c)&&l>0&&h>=Math.Max(o,c)&&l<=Math.Min(o,c);
++ static bool Clock(DateTime t,DateTime boundary)=>t==default||(t.Kind==DateTimeKind.Utc&&t<=boundary);
++ internal Checkpoint ExportCheckpoint(){
++  if(openAt!=default)throw new InvalidOperationException("FAMILY1_CHECKPOINT_OPEN");
++  return new(1,last,h4.Export(),h1.Export(),m30.Export());
++ }
++ internal void ImportCheckpoint(Checkpoint q,DateTime boundary){
++  if(q==null||q.Version!=1||boundary.Kind!=DateTimeKind.Utc||!Clock(q.Last,boundary)||
++     q.Last!=default&&q.Last.AddMinutes(1)>boundary||openAt!=default||last!=default)
++   throw new InvalidDataException("FAMILY1_CHECKPOINT_BOUNDARY");
++  h4.Restore(q.H4,boundary);h1.Restore(q.H1,boundary);m30.Restore(q.M30,boundary);last=q.Last;
++ }
+  internal Signal? Open(DateTime at){
+   if(at.Kind!=DateTimeKind.Utc||at.Ticks%TimeSpan.TicksPerMinute!=0||openAt!=default||at<=last)throw new ArgumentException("A6B_OPEN_CLOCK");
+   openAt=at;
+--- a/RizanF3Medium/native_replay/F3mSource15.cs
++++ b/RizanF3Medium/native_replay/F3mSource15.cs
+@@ -8,14 +8,23 @@
+ internal sealed class F3mSource15 {
+  internal readonly record struct Minute(DateTime At,double O,double H,double L,double C,double Spread);
+  internal readonly record struct Signal(DateTime At,int Symbol,int Family,int Side,double Atr,double Anchor);
+- sealed class Bar {
++ internal sealed class Bar {
+   internal DateTime End;
+   internal double O,H,L,C,Atr,E20,E80;
+   internal int Count,Index;
+   internal Bar(DateTime end,Minute m){End=end;O=m.O;H=m.H;L=m.L;C=m.C;Count=1;}
++  internal sealed record State(DateTime End,double O,double H,double L,double C,double Atr,double E20,double E80,int Count,int Index);
++  internal State Export()=>new(End,O,H,L,C,Atr,E20,E80,Count,Index);
++  internal static Bar Restore(State q,int tf){
++   if(q==null||q.End.Kind!=DateTimeKind.Utc||q.End.Ticks%(tf*TimeSpan.TicksPerMinute)!=0||
++     q.Count<=0||q.Count>tf||q.Index<0||!Valid(new Minute(q.End.AddMinutes(-tf),q.O,q.H,q.L,q.C,0))||
++     !Finite(q.Atr)||q.Atr<0||!Finite(q.E20)||!Finite(q.E80))throw new InvalidDataException("SOURCE15_BAR_STATE");
++   return new Bar(q.End,new(q.End.AddMinutes(-tf),q.O,q.H,q.L,q.C,0)){
++      Count=q.Count,Index=q.Index,Atr=q.Atr,E20=q.E20,E80=q.E80};
++  }
+   internal void Add(Minute m){H=Math.Max(H,m.H);L=Math.Min(L,m.L);C=m.C;Count++;}
+  }
+- sealed class Frame {
++ internal sealed class Frame {
+   internal readonly int Tf;
+   internal readonly List<Bar> History=new();
+   internal Bar? Pending;
+@@ -23,6 +32,23 @@
+   internal int Count;
+   internal Frame(int tf){Tf=tf;}
+   static double Ew(double prev,double x,double a)=>prev==x?prev:(1-a)*prev+a*x;
++  internal sealed record State(int Tf,int Count,Bar.State[] History,Bar.State? Pending);
++  internal State Export()=>new(Tf,Count,History.Select(b=>b.Export()).ToArray(),Pending?.Export());
++  internal void Restore(State q,DateTime boundary){
++   if(q==null||q.Tf!=Tf||q.Count<0||q.History==null||q.History.Length!=Math.Min(q.Count,100))
++    throw new InvalidDataException("SOURCE15_FRAME_STATE");
++   History.Clear();DateTime previous=default;
++   for(int i=0;i<q.History.Length;i++){
++    var b=Bar.Restore(q.History[i],Tf);
++    if(b.End<=previous||b.End>boundary||b.Index!=q.Count-q.History.Length+i||b.E20<=0||b.E80<=0)
++     throw new InvalidDataException("SOURCE15_HISTORY_STATE");
++    History.Add(b);previous=b.End;
++   }
++   Pending=q.Pending==null?null:Bar.Restore(q.Pending,Tf);
++   if(Pending!=null&&(Pending.End<=previous||Pending.End.AddMinutes(-Tf)>=boundary))
++     throw new InvalidDataException("SOURCE15_PENDING_BAR_STATE");
++   Count=q.Count;
++  }
+   internal void Push(Minute m){
+    long ticks=Tf*TimeSpan.TicksPerMinute;
+    var end=new DateTime(m.At.Ticks/ticks*ticks+ticks,DateTimeKind.Utc);
+@@ -61,18 +87,39 @@
+    return Math.Abs(Prior(0)!.C-Prior(20)!.C)/sum;
+   }
+  }
+- sealed class Reference {
++ internal sealed class Reference {
+   internal DateTime Day,Available;
+   internal double H=double.NegativeInfinity,L=double.PositiveInfinity;
+   internal int N;
+   internal Reference(DateTime day,DateTime available){Day=day;Available=available;}
++  internal sealed record State(DateTime Day,DateTime Available,double H,double L,int N);
++  internal State Export()=>new(Day,Available,H,L,N);
++  internal static Reference Restore(State q,int from,int to,DateTime boundary){
++   if(q==null||q.Day.Kind!=DateTimeKind.Utc||q.Day.TimeOfDay!=TimeSpan.Zero||
++      q.Available!=q.Day.AddHours(to)||q.Day.AddHours(from)>=boundary||
++      q.N<=0||q.N>(to-from)*60||!Finite(q.H)||!Finite(q.L)||q.H<q.L||q.L<=0)
++    throw new InvalidDataException("SOURCE15_RANGE_STATE");
++   return new Reference(q.Day,q.Available){H=q.H,L=q.L,N=q.N};
++  }
+   internal void Add(Minute m){N++;H=Math.Max(H,m.H);L=Math.Min(L,m.L);}
+  }
+- sealed class Ranges {
++ internal sealed class Ranges {
+   readonly int from,to,min;
+   Reference? active;
+   readonly List<Reference> closed=new();
+   internal Ranges(int from,int to,int min){this.from=from;this.to=to;this.min=min;}
++  internal sealed record State(int From,int To,int Min,Reference.State? Active,Reference.State[] Closed);
++  internal State Export()=>new(from,to,min,active?.Export(),closed.Select(r=>r.Export()).ToArray());
++  internal void Restore(State q,DateTime boundary){
++   if(q==null||q.From!=from||q.To!=to||q.Min!=min||q.Closed==null||q.Closed.Length>8)
++    throw new InvalidDataException("SOURCE15_RANGE_CONFIG");
++   closed.Clear();DateTime previous=default;
++   foreach(var r in q.Closed){var value=Reference.Restore(r,from,to,boundary);
++    if(value.Available<=previous||value.Available>boundary||value.N<min)throw new InvalidDataException("SOURCE15_CLOSED_RANGE");
++    closed.Add(value);previous=value.Available;}
++   active=q.Active==null?null:Reference.Restore(q.Active,from,to,boundary);
++   if(active!=null&&active.Available<=previous)throw new InvalidDataException("SOURCE15_ACTIVE_RANGE");
++  }
+   internal void Seal(DateTime at){
+    if(active==null||active.Available>at)return;
+    if(active.N>=min){closed.Add(active);if(closed.Count>8)closed.RemoveAt(0);}
+@@ -86,14 +133,33 @@
+   }
+   internal Reference? At(DateTime at)=>closed.LastOrDefault(x=>x.Available<=at);
+  }
+- sealed class BreakState {
++ internal sealed class BreakState {
+   double value=double.NaN;
+   int remaining;
++  internal sealed record State(double Value,int Remaining);
++  internal State Export()=>new(value,remaining);
++  internal void Restore(State q){
++   if(q==null||q.Remaining<0||q.Remaining>4||double.IsInfinity(q.Value)||q.Remaining>0&&(!Finite(q.Value)||q.Value<=0))
++    throw new InvalidDataException("SOURCE15_BREAK_STATE");
++   value=q.Value;remaining=q.Remaining;
++  }
+   internal double Prior()=>remaining>0?value:double.NaN;
+   internal void Advance(bool hit,double edge){if(hit){value=edge;remaining=4;} /* shift(1) then ffill(limit=3) */ else if(remaining>0)remaining--;}
+  }
+- sealed class CrossState {
++ internal sealed class CrossState {
+   readonly List<(double Own,double Peer)> closes=new(),returns=new();
++  internal sealed record PairState(double Own,double Peer);
++  internal sealed record State(PairState[] Closes,PairState[] Returns);
++  internal State Export()=>new(closes.Select(x=>new PairState(x.Own,x.Peer)).ToArray(),
++    returns.Select(x=>new PairState(x.Own,x.Peer)).ToArray());
++  internal void Restore(State q){
++   if(q==null||q.Closes==null||q.Returns==null||q.Closes.Length>8||q.Returns.Length>80||
++    q.Closes.Any(x=>x==null||!Finite(x.Own)||x.Own<=0||double.IsInfinity(x.Peer)||Finite(x.Peer)&&x.Peer<=0)||
++    q.Returns.Any(x=>x==null||double.IsInfinity(x.Own)||double.IsInfinity(x.Peer)))
++      throw new InvalidDataException("SOURCE15_CROSS_STATE");
++   closes.Clear();closes.AddRange(q.Closes.Select(x=>(x.Own,x.Peer)));
++   returns.Clear();returns.AddRange(q.Returns.Select(x=>(x.Own,x.Peer)));
++  }
+   internal (double Z,double Corr,double PeerRet) Update(double own,double peer){
+    double x=closes.Count>=8?Math.Log(own/closes[^8].Own):double.NaN;
+    double y=closes.Count>=8?Math.Log(peer/closes[^8].Peer):double.NaN;
+@@ -113,7 +179,7 @@
+    return(z,corr,y);
+   }
+  }
+- sealed class Symbol {
++ internal sealed class Symbol {
+   internal readonly int Id;
+   internal readonly Dictionary<int,Frame> Frames=new();
+   internal readonly Dictionary<int,Bar> Just=new();
+@@ -121,6 +187,24 @@
+   internal readonly BreakState Legacy4=new(),Asia9=new();
+   internal readonly CrossState Cross=new();
+   internal Symbol(int id){Id=id;foreach(int tf in new[]{10,15,30,60,120,240})Frames.Add(tf,new Frame(tf));}
++  internal sealed record JustState(int Tf,DateTime End);
++  internal sealed record State(int Id,Frame.State[] Frames,JustState[] Just,Ranges.State Asia,Ranges.State Opening,
++    Ranges.State Daily,BreakState.State Legacy4,BreakState.State Asia9,CrossState.State Cross);
++  internal State Export()=>new(Id,Frames.Values.Select(f=>f.Export()).ToArray(),
++    Just.Select(x=>new JustState(x.Key,x.Value.End)).ToArray(),Asia.Export(),Opening.Export(),Daily.Export(),
++    Legacy4.Export(),Asia9.Export(),Cross.Export());
++  internal void Restore(State q,DateTime boundary){
++   if(q==null||q.Id!=Id||q.Frames==null||q.Just==null||!q.Frames.Select(f=>f.Tf).SequenceEqual(Frames.Keys))
++    throw new InvalidDataException("SOURCE15_SYMBOL_STATE");
++   foreach(var frame in q.Frames)Frames[frame.Tf].Restore(frame,boundary);
++   Asia.Restore(q.Asia,boundary);Opening.Restore(q.Opening,boundary);Daily.Restore(q.Daily,boundary);
++   Legacy4.Restore(q.Legacy4);Asia9.Restore(q.Asia9);Cross.Restore(q.Cross);
++   Just.Clear();foreach(var j in q.Just){
++    if(!Frames.TryGetValue(j.Tf,out var f)||f.Last is not {} b||b.End!=j.End||Just.ContainsKey(j.Tf))
++     throw new InvalidDataException("SOURCE15_JUST_STATE");
++    Just.Add(j.Tf,b);
++   }
++  }
+   internal void Seal(DateTime at){
+    Asia.Seal(at);Opening.Seal(at);Daily.Seal(at);
+    Just.Clear();foreach(var f in Frames){var b=f.Value.Seal(at);if(b!=null)Just.Add(f.Key,b);}
+@@ -215,6 +299,18 @@
+  DateTime pendingAt;
+  static bool ValidQuote(Quote q)=>q.At.Kind==DateTimeKind.Utc&&q.At.Ticks%TimeSpan.TicksPerMinute==0&&Finite(q.Bid)&&q.Bid>0&&Finite(q.Spread)&&q.Spread>=0;
+  static Minute? Placeholder(Quote? q)=>q.HasValue?new Minute(q.Value.At,q.Value.Bid,q.Value.Bid,q.Value.Bid,q.Value.Bid,q.Value.Spread):null;
++ internal sealed record Checkpoint(int Version,DateTime Last,Symbol.State[] Symbols,F3mFamily1.Checkpoint Family1);
++ internal Checkpoint ExportCheckpoint(){
++  if(pendingAt!=default)throw new InvalidOperationException("SOURCE15_CHECKPOINT_OPEN");
++  return new(1,last,symbols.Select(x=>x.Export()).ToArray(),family1.ExportCheckpoint());
++ }
++ internal void ImportCheckpoint(Checkpoint q,DateTime boundary){
++  if(q==null||q.Version!=1||boundary.Kind!=DateTimeKind.Utc||q.Last!=default&&
++     (q.Last.Kind!=DateTimeKind.Utc||q.Last.AddMinutes(1)>boundary)||q.Symbols==null||q.Symbols.Length!=2||
++     pendingAt!=default||last!=default)throw new InvalidDataException("SOURCE15_CHECKPOINT_BOUNDARY");
++  for(int i=0;i<symbols.Length;i++)symbols[i].Restore(q.Symbols[i],boundary);
++  family1.ImportCheckpoint(q.Family1,boundary);last=q.Last;
++ }
+  internal Signal[] Open(Quote? eurQuote,Quote? xauQuote){
+   if(pendingAt!=default||(!eurQuote.HasValue&&!xauQuote.HasValue))throw new ArgumentException("A6D_OPEN_STATE");
+   DateTime at=(eurQuote??xauQuote)!.Value.At;
+--- a/RizanF3Medium/native_replay/F3mNativeSeedAdmission.cs
++++ b/RizanF3Medium/native_replay/F3mNativeSeedAdmission.cs
+@@ -22,6 +22,27 @@
+         closedThrough=featureBoundary;
+     }
+ 
++    // The original Checkpoint intentionally omitted the warmed raw generator.
++    // Full recovery needs both that generator and the pending paired risk trials.
++    internal sealed record FullCheckpoint(int Version,Checkpoint Risk,F3mSource15.Checkpoint Generator,int[] Settled,
++        DateTime ClosedThrough,F3mSource15.Minute? LastEur,F3mSource15.Minute? LastXau);
++    internal FullCheckpoint ExportFullCheckpoint(DateTime boundary)
++    {
++        return new(1,Export(boundary),generator.ExportCheckpoint(),Settled.ToArray(),closedThrough,eur,xau);
++    }
++    internal void ImportFullCheckpoint(FullCheckpoint c,DateTime boundary)
++    {
++        if(c==null||c.Version!=1||c.Settled==null||c.Settled.Length!=2||c.Settled.Any(x=>x<0)||
++            c.ClosedThrough>boundary||(c.ClosedThrough!=default&&c.ClosedThrough.Kind!=DateTimeKind.Utc)||
++            closedThrough!=default||open||c.Generator==null||
++            c.Generator.Last!=default&&c.Generator.Last.AddMinutes(1)>c.ClosedThrough)
++            throw new InvalidDataException("FULL_SEED_CHECKPOINT_BOUNDARY");
++        generator.ImportCheckpoint(c.Generator,boundary);
++        Import(c.Risk,boundary);
++        closedThrough=c.ClosedThrough;eur=c.LastEur;xau=c.LastXau;
++        Array.Copy(c.Settled,Settled,2);
++    }
++
+     public int[] Settled { get; } = new int[2];
+     public int[] Pending => books.Select(book => book.Pending).ToArray();
+ 
