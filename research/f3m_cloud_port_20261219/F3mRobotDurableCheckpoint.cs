@@ -96,6 +96,18 @@ public sealed partial class RizanF3Medium
             events++;
         }
         main.Invoke(()=>actualDrawdown.Restore(peak,dd));
+        if(Order==OrderSwitch.Yes){
+            // Reconcile actual current account before enabling the timer or
+            // any new order. This event is an observation only, not a trade.
+            SetStartupStage("checkpoint_broker_reconcile");
+            var observation=main.Invoke(ObserveMarket);
+            var current=observation.State??throw new InvalidDataException("CHECKPOINT_RECONCILE_BROKER_MISSING");
+            F3mCheckpointBrokerReconcile.Validate(cached!,current,engine.PrimaryClock,booked);
+            currentObservation=observation;
+            // Record uses Apply(FundingObservation) without any native trade
+            // decision. Restore's transaction gate remains on until complete.
+            Record(new("FundingObservation",logical,current.Observed));journal.Flush();
+        }
         lastCheckpointLogical=c.Boundary;restoring=false;
         BeginInvokeOnMainThread(()=>Print("F3M_CHECKPOINT_RESTORED checkpoint_seq={0} head={1} suffix_events={2} logical={3:O} wallets={4}",
             c.Sequence,manifest.Head,events,logical,engine.ActiveShadowWallets));
