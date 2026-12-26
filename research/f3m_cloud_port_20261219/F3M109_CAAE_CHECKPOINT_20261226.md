@@ -1,3 +1,6 @@
 # CAAE native seed/growth handoff checkpoint (research only)
 
 Typed CaaeShadowSelector state: original D1_756 gate checkpoint, causal daily prefix hash verified against separately restored feed, daily wallet equity marks, incumbent/preferred growth, actual switch clocks, pending confirmation and audit. Live-daily-backed sources only. A native paired synthetic daily fixture crosses an actual growth transition after a checkpoint during pending confirmation. Requires exact continued state, decision and non-default qualified recovery. No change to equations or decision logic; no live deployment. Qualification pending. Still not full wallet/controller checkpoint.
+
+## Actual qualification
+Run [51897743573](https://github.com/rizanrizan93/Forex-scanner/actions/runs/51897743573), job 160453754658, commit feb7c6673af0de2681cccb42f6c74fd3cd5e7e4c: both SDK and port-test builds PASS; integrated regression PASS. Six targeted CAAE assertions passed. Cut index 756 (pending native transition), 143 subsequent daily observations, one actual mode change, exact state and behavior; restore from nondefault active growth state exact. Wrong daily prefix, wallet birth, and cursor rejected. Synthetic test only; not proof of production cBot restoration, receipt identity, or timing at real journal scale.
