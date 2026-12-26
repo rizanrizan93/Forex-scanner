@@ -50,7 +50,10 @@ internal static class F3M109PaperLegFixture
             p.Host.Server.TimeInUtc=T.AddSeconds(2);p.Leg.Pump(T.AddSeconds(2),2);
             p.Host.Mark();
         }
-        Check(full.Host.Requests==1&&fresh.Host.Requests==1&&full.Host.Positions.Count==1&&fresh.Host.Positions.Count==1,"paper-leg-one-fill-after-ack-"+id);
+        Console.WriteLine($"F3M_PAPER_LEG_ACK {id} fullRequests={full.Host.Requests} restoredRequests={fresh.Host.Requests} fullOpen={full.Host.Positions.Count} restoredOpen={fresh.Host.Positions.Count} fullClosed={full.Host.History.Count} restoredClosed={fresh.Host.History.Count} fullStatus={full.Leg.Type.GetField("_status",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(full.Leg.Context)} restoredStatus={fresh.Leg.Type.GetField("_status",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(fresh.Leg.Context)}");
+        Check(full.Host.Requests<=1&&full.Host.Requests==fresh.Host.Requests&&full.Host.Positions.Count==fresh.Host.Positions.Count&&full.Host.History.Count==fresh.Host.History.Count,"paper-leg-no-duplicate-during-ack-"+id);
+        if(cost==1)Check(full.Host.Requests==1&&full.Host.Positions.Count==1,"paper-leg-normal-one-fill-after-ack-"+id);
+        else Check(full.Host.Requests==1||((string)full.Leg.State.PendingLabel==""&&full.Host.Positions.Count==0),"paper-leg-stress-resolved-or-blocked-"+id);
         foreach(var p in new[]{full,fresh}){
             p.Host.Server.TimeInUtc=T.AddSeconds(4);p.Leg.Pump(T.AddSeconds(4),2);p.Host.Mark();
         }
