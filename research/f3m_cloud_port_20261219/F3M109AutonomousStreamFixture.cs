@@ -24,16 +24,33 @@ internal static class F3M109AutonomousStreamFixture
         }
         return bars;
     }
-    static void Warm(BrokerNativeSignals s,Bar b)=>s.Warm(b.E.At,b.E,b.X,b.B);
+    static (Row? E,Row? X,Row? B) Input(Bar b,int i)=>
+        (i%211==0?null:b.E,i%503==0?null:b.X,i%307==0?null:b.B);
+    static bool Complete(int i)=>i%211!=0&&i%503!=0&&i%307!=0;
+    static void Warm(BrokerNativeSignals s,Bar b,int i){var q=Input(b,i);s.Warm(b.E.At,q.E,q.X,q.B);}
     static int FindNaturalSeed(Bar[] bars){
         var d=new F3mDailyFeed(Start);var s=new BrokerNativeSignals(d);
-        for(int i=0;i<bars.Length-6;i++){
-            var b=bars[i];var decisions=s.Open(b.E.At,b.E,b.X,b.B);s.Close(b.E.At,b.E,b.X,b.B);
-            // Select an exercise window from an emitted signal, not from future
-            // price or outcome. The actual engine receives every signal in it.
-            if(i>120017&&b.E.At.DayOfWeek is not (DayOfWeek.Friday or DayOfWeek.Saturday or DayOfWeek.Sunday)&&
-                b.E.At.Hour>=7&&b.E.At.Hour<18&&decisions.Seeds.Any(p=>p.Symbol==0&&p.Side*(b.E.Open-p.Anchor)>0))return i;
+        int total=0,eur=0,xau=0,eligible=0;
+        var modules=BrokerProfiles.Read("MediumProfile").Seed!.Modules!.ToDictionary(x=>x.Id);
+        bool Feasible(SeedPoint p,Bar bar){
+            var row=p.Symbol==0?bar.E:bar.X;
+            if(!modules.TryGetValue(p.Trend>>8,out var module)||p.Symbol is not(0 or 1)||(p.Trend&1)==0||
+               p.Side*(row.Open-p.Anchor)<=0)return false;
+            var distance=Math.Max(Math.Max(new[]{.35,.75,1.25}[module.Sl]*p.Atr,Math.Abs(row.Open-p.Anchor)),p.Symbol==0?.00005:.5);
+            var min=p.Symbol==0?1000d:1d;
+            return min*(distance+(p.Symbol==0?.00025:.8))<500*new[]{.02,.03,.04,.05}[module.Risk]*.8;
         }
+        for(int i=0;i<bars.Length-6;i++){
+            var b=bars[i];var q=Input(b,i);var decisions=s.Open(b.E.At,q.E,q.X,q.B);s.Close(b.E.At,q.E,q.X,q.B);
+            total+=decisions.Seeds.Length;eur+=decisions.Seeds.Count(p=>p.Symbol==0);xau+=decisions.Seeds.Count(p=>p.Symbol==1);
+            bool candidate=decisions.Seeds.Any(p=>Feasible(p,b));if(candidate)eligible++;
+            if(i>1440&&b.E.At.Hour<20&&b.E.At.DayOfWeek is not(DayOfWeek.Saturday or DayOfWeek.Sunday)&&
+               Enumerable.Range(i-1,5).All(Complete)&&candidate){
+                Console.WriteLine($"F3M_AUTONOMOUS_SCAN seeds={total} eur={eur} xau={xau} feasibleFixture={eligible} selected={i}");
+                return i;
+            }
+        }
+        Console.WriteLine($"F3M_AUTONOMOUS_SCAN seeds={total} eur={eur} xau={xau} feasibleFixture={eligible}");
         throw new Exception("NATURAL_SEED_WINDOW_MISSING");
     }
     static BrokerQuote[] Quotes(Bar bar,DateTime at,int kind){
@@ -62,7 +79,7 @@ internal static class F3M109AutonomousStreamFixture
     static (int Claims,int Filled,int ReceiptCalls,int Frames,int AdvancedWhileWaiting,double Balance) RunAt(Bar[] bars,int index,double cash){
         var tape=new ObservedQuoteTape();using var cancel=new CancellationTokenSource(TimeSpan.FromSeconds(45));
         var d=new F3mDailyFeed(Start);var s=new BrokerNativeSignals(d);
-        for(int i=0;i<index-1;i++)Warm(s,bars[i]);
+        for(int i=0;i<index-1;i++)Warm(s,bars[i],i);
         var birth=bars[index-1].E.At.Date;
         // First minute initializes a real native portfolio, source checkpoint and
         // observed latency binding. No direct call to order or forced SeedPoint.
