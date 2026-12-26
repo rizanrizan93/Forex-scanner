@@ -1,0 +1,65 @@
+--- a/RizanF3Medium/native_replay/Replay.cs
++++ b/RizanF3Medium/native_replay/Replay.cs
+@@ -61,7 +61,26 @@
+  public dynamic State=>Type.GetField("_state",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(Context)!;
+  public dynamic? Basket=>State.Basket;
+  public bool AccountingBlocked;public bool Active=>!AccountingBlocked&&((!(bool)State.Quarantined&&Basket!=null)||Acks.Count>0||HostClock.Positions.Any(p=>p.SymbolName==Symbol));
+- public Leg(EngineContext c,bool xau,Host host){HostClock=host;Context=c;IsXau=xau;Type=xau?typeof(X.RizanRobot):typeof(E.RizanRobot);object state=xau?new X.Checkpoint{ContractHash=X.FrozenContract.Xau.Hash,ExecutionModel="XAU_BATCH_SEND_REF_COOLDOWN_V1",AccountNumber=host.Account.Number,Symbol="XAUUSD",PeakEquity=host.Account.Equity}:new E.Checkpoint{ContractHash=E.F0245Policy.ConfigHash,ExecutionModel=E.EurBatchExecution.Model,AccountNumber=host.Account.Number,Symbol="EURUSD",PeakEquity=host.Account.Equity};Set("_state",state);Set("_storageKey",Prefix.Replace("_","")+" fixture");Set("_bridge",Socket);Set("_bridgeReady",true);}
++ public Leg(EngineContext c,bool xau,Host host){HostClock=host;Context=c;IsXau=xau;Type=xau?typeof(X.RizanRobot):typeof(E.RizanRobot);object state=xau?new X.Checkpoint{ContractHash=X.FrozenContract.Xau.Hash,ExecutionModel="XAU_BATCH_SEND_REF_COOLDOWN_V1",AccountNumber=host.Account.Number,Symbol="XAUUSD",PeakEquity=host.Account.Equity}:new E.Checkpoint{ContractHash=E.F0245Policy.ConfigHash,ExecutionModel=E.EurBatchExecution.Model,AccountNumber=host.Account.Number,Symbol="EURUSD",PeakEquity=host.Account.Equity};Set("_state",state);Set("_storageKey",Prefix.Replace("_","")+" fixture");Set("_bridge",Socket);Set("_bridgeReady",true);if(!UseReference){fastManage=DateCallback("ManagePositions");fastQueue=DateCallback("ProcessQueue");fastPersist=VoidCallback("Persist");fastAck=Type.GetField("_lastBridgeAck",BindingFlags.Instance|BindingFlags.NonPublic)!;}}
++ readonly Action<DateTime>? fastManage,fastQueue;
++ readonly Action? fastPersist;
++ readonly FieldInfo? fastAck;
++ // Offline fixtures can force the original invocation path for exact paired replay.
++ // Production setting is not changed by this diagnostic branch.
++ bool UseReference {
++ get {
++#if F3M_EVENT_REFLECTION_REFERENCE
++ return true;
++#else
++ return false;
++#endif
++ }
++ }
++ Action<DateTime> DateCallback(string method)=>(Action<DateTime>)Type.GetMethod(method,BindingFlags.Instance|BindingFlags.NonPublic)!.CreateDelegate(typeof(Action<DateTime>),Context);
++ Action VoidCallback(string method)=>(Action)Type.GetMethod(method,BindingFlags.Instance|BindingFlags.NonPublic)!.CreateDelegate(typeof(Action),Context);
++ public void ManageAt(DateTime at){if(fastManage==null){Set("_lastBridgeAck",at);Call("ManagePositions",at);}else{fastAck!.SetValue(Context,at);fastManage(at);}}
++ public void QueueAt(DateTime at){if(fastQueue==null)Call("ProcessQueue",at);else fastQueue(at);}
++ public void PersistAtTick(){if(fastPersist==null)Call("Persist");else fastPersist();}
+  public void Set(string n,object v)=>Type.GetField(n,BindingFlags.Instance|BindingFlags.NonPublic)!.SetValue(Context,v);
+  public void Call(string n,params object[] args){try{Type.GetMethod(n,BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(Context,args);}catch(TargetInvocationException e){throw e.InnerException!;}}
+  public void Pump(DateTime ignored,double delay){for(int repeat=0;repeat<100;repeat++){var at=HostClock.Server.TimeInUtc;while(Sent<Socket.Sent.Count){using var doc=JsonDocument.Parse(Socket.Sent[Sent++]);if(doc.RootElement.GetProperty("type").GetString()=="save")Acks.Enqueue((at.AddSeconds(delay),doc.RootElement.GetProperty("client_revision").GetInt64()));}if(Sent==Socket.Sent.Count){Socket.Sent.Clear();Sent=0;}if(Acks.Count==0||Acks.Peek().Due>at)return;var a=Acks.Dequeue();Call("ReceiveBridge",JsonSerializer.Serialize(new{type="ack",revision=++Remote,client_revision=a.Client}));}throw new Exception("ACK_LOOP");}
+@@ -118,7 +137,7 @@
+  void BtcMinute(DateTime at,Row row){if(host.BrokerMark!=null)return;foreach(var p in host.Positions.Where(p=>p.SymbolName=="BTCUSD")){var last=btcFunding.GetValueOrDefault(p.Id,ResearchAccounting.FundingStart(p));if(at>last){double fee=p.VolumeInUnits*row.Open*.0003*(at-last).TotalDays*cfg.Cost;p.Swap-=fee;host.Account.Balance-=fee;}btcFunding[p.Id]=at;}}
+  void RecordV5(Trade t){trades.Add(t);EarlyRiskPolicy.Record(t.Symbol,t.Exit,t.Pnl);}
+  void Record(Leg l,DateTime at){if(l.Tracked==null)return;dynamic b=l.Tracked;int accepted=((int[])b.Accepted).Sum();long ticks=((DateTime)b.AtUtc).Ticks;string label=l.Prefix+"|"+ticks+"|";if(recorded.Contains(label)){l.Tracked=null;return;}if(!host.Positions.Any(p=>p.SymbolName==l.Symbol&&p.Label.StartsWith(label,StringComparison.Ordinal))){var history=host.HistoryForBasket(l.Symbol,label).ToArray();if(history.Length==0)return;double pnl=history.Sum(h=>h.NetProfit);ReplaySizing.Settle(pnl);int children=(int)Math.Round(history.Sum(h=>h.VolumeInUnits)/(l.IsXau?1:1000));RecordV5(new((DateTime)b.AtUtc,at,l.Symbol,pnl,host.Account.Balance,children,l.EntryBalance,accepted));recorded.Add(label);closedPeak=Math.Max(closedPeak,host.Account.Balance);closedDd=Math.Max(closedDd,(closedPeak-host.Account.Balance)/closedPeak);l.Tracked=null;}}
+- void Manage(Leg l,DateTime at){l.Set("_lastBridgeAck",at);l.Call("ManagePositions",at);Record(l,at);if(l.IsXau&&l.Basket!=null&&!host.Positions.Any(p=>p.SymbolName==l.Symbol)&&(string)l.Type.GetField("_status",BindingFlags.NonPublic|BindingFlags.Instance)!.GetValue(l.Context)! =="XAU_CLOSED_HISTORY_SETTLEMENT_WAIT"){
++ void Manage(Leg l,DateTime at){l.ManageAt(at);Record(l,at);if(l.IsXau&&l.Basket!=null&&!host.Positions.Any(p=>p.SymbolName==l.Symbol)&&(string)l.Type.GetField("_status",BindingFlags.NonPublic|BindingFlags.Instance)!.GetValue(l.Context)! =="XAU_CLOSED_HISTORY_SETTLEMENT_WAIT"){
+  dynamic basket=l.Basket;double expected=((int[])basket.Accepted).Sum()+((X.Checkpoint)l.State).RejectedFills.Sum(r=>r.Volume);
+  double closed=host.HistoryForBasket(l.Symbol,l.Prefix+"|"+((DateTime)basket.AtUtc).Ticks+"|").Sum(p=>p.VolumeInUnits);
+  if(closed>expected+1e-8)throw new Exception("SETTLEMENT_REGRESSION_OVERCOUNT");
+@@ -264,7 +283,7 @@
+  void ProcessWalletQuote(DateTime time,bool hx,bool he,bool hb){
+     Observe();foreach(var position in host.Positions.ToArray()){if(position.SymbolName=="BTCUSD"?!hb:position.SymbolName=="XAUUSD"?!hx:!he)continue;var s=host.Symbols.GetSymbol(position.SymbolName);int sign=position.TradeType==TradeType.Buy?1:-1;double exit=sign==1?s.Bid:s.Ask;if(sign*(exit-position.StopLoss!.Value)<=0||sign*(exit-position.TakeProfit!.Value)>=0)host.ClosePosition(position);}
+     foreach(var l in legs){if(l.IsXau?!hx:!he)continue;time=host.Server.TimeInUtc;Manage(l,time);dynamic? b=l.Basket;if(!l.IsXau&&b!=null&&(int)b.QueueStage<0&&(int)b.NextStage<E.F0245Policy.Contract.Stages&&host.Positions.Any(p=>p.SymbolName==l.Symbol)&&time<=((DateTime)b.AtUtc).AddMinutes(E.F0245Policy.Contract.AddMinutes)){var s=host.Symbols.GetSymbol(l.Symbol);double quote=(int)b.Side==1?s.Ask:s.Bid;double depth=(int)b.Side*((double)b.Entry-quote)/Math.Abs((double)b.Entry-(double)b.Stop);if(depth>=E.F0245Policy.Contract.Depths[(int)b.NextStage])l.Call("QueueStage",(int)b.NextStage,quote);}
+-      l.Call("ProcessQueue",time);time=host.Server.TimeInUtc;l.Call("Persist");l.Pump(time,cfg.Delay);if(l.Basket!=null)l.Tracked=l.Basket;Record(l,time);
++      l.QueueAt(time);time=host.Server.TimeInUtc;l.PersistAtTick();l.Pump(time,cfg.Delay);if(l.Basket!=null)l.Tracked=l.Basket;Record(l,time);
+     }
+     RecordBtc();seed.Manage(host.Server.TimeInUtc);if(seed.GrowthEnabled)addon.Manage(host.Server.TimeInUtc);Observe();
+  }
+--- a/RizanF3Medium/BrokerNativeEngine.cs
++++ b/RizanF3Medium/BrokerNativeEngine.cs
+@@ -179,6 +179,14 @@
+ 
+     internal void Close(DateTime certified) => Each(arm=>{if(arm.Wallet.HasBrokerMinute)arm.Wallet.CloseBrokerMinute(certified>arm.Wallet.BrokerClock?certified:arm.Wallet.BrokerClock);});
+ 
++    // Offline diagnostics only: expose hashes, not executable state or broker access.
++    internal string[] EventReplayFingerprints()
++    {
++        var hashes=new List<string>();
++        Each(arm=>hashes.Add(arm.Wallet.RecoveryFingerprint()));
++        return hashes.ToArray();
++    }
++
+     private void Each(Action<Arm> action)
+     {
+         if(PrimaryFunded)Primary.Scope.Run(()=>action(Primary));
