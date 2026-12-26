@@ -1,0 +1,81 @@
+--- a/RizanF3Medium/RizanF3MediumRobot.cs
++++ b/RizanF3Medium/RizanF3MediumRobot.cs
+@@ -54,6 +54,9 @@
+     private string[] mapped=Array.Empty<string>();
+     private volatile bool ready;
+     private volatile string startupStage="initializing";
++    // Diagnostic-only clocks: monotonic elapsed time is independent of market time.
++    private readonly System.Diagnostics.Stopwatch startupElapsed=System.Diagnostics.Stopwatch.StartNew();
++    private long restoredEventCount;
+     private bool bootstrapJournalOpen;
+     private DateTime lastStartupRecord,lastStartupUi;
+     private int loadingSymbol=-1;
+@@ -296,6 +299,8 @@
+     }
+     private void Restore(){
+         restoring=true;startupStage="journal_restore_bootstrap";
++        var restoreClock=System.Diagnostics.Stopwatch.StartNew();
++        Interlocked.Exchange(ref restoredEventCount,0);
+         long restoredEvents=0;var lastRestoreReport=DateTime.UtcNow;
+         using var records=journal!.Read().GetEnumerator();
+         if(!records.MoveNext()||records.Current.Kind!="Header")throw new InvalidDataException("JOURNAL_HEADER_MISSING");
+@@ -307,6 +312,10 @@
+         contracts=header.Contracts;birth=header.Birth;main!.Invoke(()=>historyCount=-1);bootstrap=new(birth){Pulse=Pulse};
+         var prices=new[]{new PackedRows(),new PackedRows(),new PackedRows()};bool booted=false,has=records.MoveNext();double oldPeak=0,oldDd=0;
+         while(has){
++            // Bootstrap/header/warm records also need cooperative cancellation
++            // and lease heartbeats, not only financial Event records.
++            worker!.Cancel.ThrowIfCancellationRequested();
++            Pulse();
+             var row=records.Current;
+             if(row.Kind=="Header"){
+                 if(booted)throw new InvalidDataException("NEW_BOOTSTRAP_HEADER_AFTER_READY");
+@@ -348,9 +357,11 @@
+             Apply(item);Pulse();
+             if(replayResults.Count!=0||replayPaper.Count!=0)throw new InvalidDataException("JOURNAL_UNUSED_RECEIPT");
+             restoredEvents++;
++            Interlocked.Exchange(ref restoredEventCount,restoredEvents);
+             if(DateTime.UtcNow-lastRestoreReport>=TimeSpan.FromSeconds(30)){
+                 lastRestoreReport=DateTime.UtcNow;long events=restoredEvents;var observed=item.Observed;
+-                BeginInvokeOnMainThread(()=>Print("F3M_RESTORE_PROGRESS events={0} last_observed={1:O} managed_mb={2:F1}",events,observed,GC.GetTotalMemory(false)/(1024d*1024d)));
++                var elapsed=restoreClock.Elapsed.TotalSeconds;
++                BeginInvokeOnMainThread(()=>Print("F3M_RESTORE_PROGRESS events={0} last_observed={1:O} managed_mb={2:F1} restore_seconds={3:F1} average_events_per_second={4:F1}",events,observed,GC.GetTotalMemory(false)/(1024d*1024d),elapsed,events/Math.Max(.001,elapsed)));
+             }
+         }
+         if(!booted){
+@@ -361,7 +372,9 @@
+         }
+         main!.Invoke(()=>actualDrawdown.Restore(oldPeak,oldDd));
+         restoring=false;
+-        BeginInvokeOnMainThread(()=>Print("F3M_JOURNAL_RESTORED last_minute={0:O} wallets={1}",logical,engine!.ActiveShadowWallets));
++        var elapsedTotal=restoreClock.Elapsed.TotalSeconds;
++        var restoredMode=engine!.Mode;
++        BeginInvokeOnMainThread(()=>Print("F3M_JOURNAL_RESTORED last_minute={0:O} wallets={1} events={2} restore_seconds={3:F1} donor={4}",logical,engine!.ActiveShadowWallets,restoredEvents,elapsedTotal,restoredMode));
+     }
+     private PaperMarketFrame[] PaperFill(string wallet,DateTime after,DateTime due){
+         if(restoring){
+@@ -555,7 +568,14 @@
+                 XauSellOk:current&&ExternalAllowed(external!,-1,f.At),XauSignal:selected.Xau,EurSignal:selected.Eur,
+                 BtcSignal:selected.Btc,XauConfirmation:selected.Confirmation,XauSnapshot:current?external:null);
+             engine!.LatestBtc(signals.PreviousBtc);
++            var priorMode=engine.Mode;
+             engine.Open(frame,selected.Seeds);
++            var nextMode=engine.Mode;
++            if(priorMode!=nextMode){
++                var decisionAt=item.Observed;
++                var replayed=restoring;
++                BeginInvokeOnMainThread(()=>Print("F3M_DONOR_TRANSITION at={0:O} from={1} to={2} phase={3}",decisionAt,priorMode,nextMode,replayed?"journal_restore":"observed_open"));
++            }
+             openSymbols=new[]{f.Eur.HasValue,f.Xau.HasValue,f.Btc.HasValue};
+             observedBars=new[]{f.Eur,f.Xau,f.Btc};
+             logical=f.At;opened=true;
+@@ -779,6 +799,9 @@
+ 
+     protected override void OnStop()
+     {
++        // OnStop is best-effort: an external kill may not invoke it.
++        // Do not invent an exit reason or change the stop/recovery policy.
++        Print("F3M_STOP stage={0} ready={1} faulted={2} startup_seconds={3:F1} restored_events={4} controlled_preload={5}",startupStage,ready,faulted,startupElapsed.Elapsed.TotalSeconds,Interlocked.Read(ref restoredEventCount),awaitingRestart);
+         Timer.Stop();
+         if(ticks.Length==3){ticks[0].Tick-=EuroTick;ticks[1].Tick-=GoldTick;ticks[2].Tick-=BitcoinTick;}
+         worker?.Dispose();
