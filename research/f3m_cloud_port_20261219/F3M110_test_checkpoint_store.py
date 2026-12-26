@@ -91,9 +91,22 @@ class Tests(unittest.TestCase):
         p=self.begin(sha="0"*64)
         for i in range(p["parts"]):self.put(p["upload"],i)
         with self.assertRaisesRegex(ValueError,"CHECKPOINT_PAYLOAD_MISMATCH"):self.publish(p["upload"])
-    def test_head_race(self):
-        p=self.begin();self.close()
-        with self.assertRaisesRegex(ValueError,"CHECKPOINT_NOT_HEAD"):self.put(p["upload"],0)
+    def test_suffix_grows_during_upload(self):
+        p=self.begin()
+        self.close()
+        for i in range(p["parts"]):
+            self.put(p["upload"],i)
+            self.close()
+        self.assertTrue(self.publish(p["upload"])["published"])
+        m=self.s.checkpoint_latest(self.key,self.lease,self.stream)
+        self.assertEqual(m["checkpoint"]["sequence"],1)
+        self.assertEqual(m["head"],self.seq)
+    def test_stale_prefix_cannot_begin(self):
+        c=self.cert();self.close()
+        with self.assertRaisesRegex(ValueError,"CHECKPOINT_UNCERTIFIED_PREFIX"):self.begin(cert=c)
+        self.cert()
+        with self.assertRaisesRegex(ValueError,"CHECKPOINT_NOT_HEAD"):
+            self.s.checkpoint_begin(self.key,self.lease,self.stream,1,c["digest"],c["boundary"],c["observed"],self.schema,len(self.bytes),hashlib.sha256(self.bytes).hexdigest(),"b"*32)
     def test_unresolved_claim(self):
         self.append([{"Kind":"Claim","Data":{"Request":"synthetic-request"}}])
         with self.assertRaisesRegex(ValueError,"CHECKPOINT_UNRESOLVED_RECEIPT"):self.cert()
