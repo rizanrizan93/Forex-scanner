@@ -175,6 +175,8 @@ class CheckpointStore:
             if existing:
                 require(existing==fields,"CHECKPOINT_UPLOAD_CONFLICT")
             else:
+                prior=self.db.execute("SELECT seq FROM f3m_checkpoint_meta WHERE key=? AND stream=? AND published=1",(key,stream)).fetchone()
+                require(prior is None or sequence>prior[0],"CHECKPOINT_NOT_NEWER")
                 self._ck_remove(key,stream,"published=0",())
                 self.db.execute("INSERT INTO f3m_checkpoint_meta VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",fields)
         return {"upload":upload,"parts":parts}
@@ -195,7 +197,7 @@ class CheckpointStore:
             self.db.execute("BEGIN IMMEDIATE")
             self._touch(key,lease)
             _,sequence,_,size,_,parts,published=self._ck_upload(key,lease,stream,upload)
-            require(sequence==self._journal_head(key,stream),"CHECKPOINT_NOT_HEAD")
+            require(sequence<=self._journal_head(key,stream),"CHECKPOINT_HEAD_REGRESSION")
             require(part<parts and len(blob)==min(MAX_CHUNK,size-part*MAX_CHUNK),"CHECKPOINT_PART_LENGTH")
             previous=self.db.execute("SELECT payload FROM f3m_checkpoint_parts WHERE key=? AND stream=? AND upload=? AND part=?",(key,stream,upload,part)).fetchone()
             if previous:
@@ -212,8 +214,14 @@ class CheckpointStore:
             self._touch(key,lease)
             _,seq,digest,size,sha,parts,published=self._ck_upload(key,lease,stream,upload)
             if not published:
-                require(self._journal_head(key,stream)==seq,"CHECKPOINT_NOT_HEAD")
-                require(self.db.execute("SELECT seq,digest FROM f3m_checkpoint_scan WHERE key=? AND stream=?",(key,stream)).fetchone()==(seq,digest),"CHECKPOINT_UNCERTIFIED_PREFIX")
+                # The manifest's prefix was independently certified at begin.
+                # Appends after that immutable prefix are allowed between chunks,
+                # never require the trading loop to pause until upload completes.
+                require(self._journal_head(key,stream)>=seq,"CHECKPOINT_HEAD_REGRESSION")
+                proof=self.db.execute("SELECT seq,digest FROM f3m_checkpoint_scan WHERE key=? AND stream=?",(key,stream)).fetchone()
+                require(proof is not None and (proof[0]>seq or proof==(seq,digest)),"CHECKPOINT_UNCERTIFIED_PREFIX")
+                prior=self.db.execute("SELECT seq FROM f3m_checkpoint_meta WHERE key=? AND stream=? AND published=1",(key,stream)).fetchone()
+                require(prior is None or seq>prior[0],"CHECKPOINT_NOT_NEWER")
                 self._ck_closed_group(key,stream,seq)
                 h=hashlib.sha256()
                 count=total=0
