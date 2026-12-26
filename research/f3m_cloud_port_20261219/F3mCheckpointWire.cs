@@ -68,7 +68,14 @@ internal sealed class F3mCheckpointWire
             Digest(sha)&&parts==(size+Chunk-1)/Chunk,"CHECKPOINT_MANIFEST");
         return new(head,upload,new(sequence,digest,boundary,observed),schemaId,size,sha,parts);
     }
-    internal async Task Publish(Certificate prefix,string schema,byte[] payload,CancellationToken cancel){
+    // Only one stage is held by a serialized actor. Between Pump calls the
+    // financial journal may continue appending; the server keeps this prefix.
+    internal sealed class UploadState{
+        internal readonly Certificate Prefix;internal readonly string Upload;
+        internal readonly byte[] Payload;internal readonly int Parts;internal int Next;
+        internal UploadState(Certificate prefix,string upload,byte[] payload,int parts){Prefix=prefix;Upload=upload;Payload=payload;Parts=parts;}
+    }
+    internal async Task<UploadState> BeginUpload(Certificate prefix,string schema,byte[] payload,CancellationToken cancel){
         Need(Digest(schema)&&Digest(prefix.Digest)&&prefix.Sequence>0&&prefix.Boundary.Kind==DateTimeKind.Utc&&
             prefix.Boundary.Ticks%TimeSpan.TicksPerMinute==0&&prefix.Observed.Kind==DateTimeKind.Utc&&prefix.Observed>=prefix.Boundary&&
             payload.Length>0&&payload.Length<=MaxCompressed,"CHECKPOINT_PUBLISH_ARGUMENT");
@@ -76,14 +83,28 @@ internal sealed class F3mCheckpointWire
         var r=await Request(new{type="checkpoint_begin",stream,sequence=prefix.Sequence,digest=prefix.Digest,
             boundary=prefix.Boundary,observed=prefix.Observed,schema_id=schema,size=payload.Length,sha=Hash(payload),upload},"checkpoint_begun",cancel);
         Need(Id(r,"upload")==upload&&r.GetProperty("parts").GetInt32()==parts,"CHECKPOINT_BEGIN_ACK");
-        for(int part=0;part<parts;part++){
+        return new(prefix,upload,payload,parts);
+    }
+    internal async Task<bool> Pump(UploadState stage,CancellationToken cancel){
+        // One network request per call; never a burst of chunks on an order path.
+        var upload=stage.Upload;int part=stage.Next;JsonElement r;
+        Need(part>=0&&part<=stage.Parts,"CHECKPOINT_STAGE_CURSOR");
+        if(part<stage.Parts){
+            var payload=stage.Payload;
             string data=Convert.ToBase64String(payload,part*Chunk,Math.Min(Chunk,payload.Length-part*Chunk));
             r=await Request(new{type="checkpoint_put",stream,upload,part,data},"checkpoint_staged",cancel);
             Need(Id(r,"upload")==upload&&r.GetProperty("part").GetInt32()==part,"CHECKPOINT_PART_ACK");
+            stage.Next++;
+            return false;
         }
         r=await Request(new{type="checkpoint_publish",stream,upload},"checkpoint_published",cancel);
-        Need(Id(r,"upload")==upload&&r.GetProperty("sequence").GetInt64()==prefix.Sequence&&
-            Id(r,"digest")==prefix.Digest&&r.GetProperty("published").GetBoolean(),"CHECKPOINT_PUBLISH_ACK");
+        Need(Id(r,"upload")==upload&&r.GetProperty("sequence").GetInt64()==stage.Prefix.Sequence&&
+            Id(r,"digest")==stage.Prefix.Digest&&r.GetProperty("published").GetBoolean(),"CHECKPOINT_PUBLISH_ACK");
+        return true;
+    }
+    internal async Task Publish(Certificate prefix,string schema,byte[] payload,CancellationToken cancel){
+        var stage=await BeginUpload(prefix,schema,payload,cancel);
+        while(!await Pump(stage,cancel)){}
     }
     internal async Task<T> Load<T>(Manifest m,CancellationToken cancel){
         Need(m.Size>0&&m.Size<=MaxCompressed&&m.Parts==(m.Size+Chunk-1)/Chunk,"CHECKPOINT_PAYLOAD_SIZE");
