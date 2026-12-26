@@ -1,0 +1,62 @@
+--- a/RizanF3Medium/native_replay/ReplayDiagnostics.cs
++++ b/RizanF3Medium/native_replay/ReplayDiagnostics.cs
+@@ -22,5 +22,23 @@
+    int n=(flags&1)+((flags>>1)&1)+((flags>>2)&1)+(other?.Count??0);maxSymbols=Math.Max(maxSymbols,n);maxGrossNotional=Math.Max(maxGrossNotional,gross);
+   }
+  }
++ internal sealed record PaperCheckpoint(double Peak,double MaxDD,double? MinimumMarginLevel,DateTime? PeakAt,
++  DateTime? DdPeakAt,DateTime? DdTroughAt,DateTime? DdRecoveredAt,DateTime Last,long UnderwaterTicks,int MaxPositions,int MaxSymbols,
++  bool EquityBelowMargin,double MaxGrossNotional,Dictionary<double,System.Text.Json.JsonElement> Milestones);
++ internal PaperCheckpoint ExportPaperCheckpoint()=>new(peak,maxDD,double.IsFinite(minimumMarginLevel)?minimumMarginLevel:null,
++  peakAt,ddPeakAt,ddTroughAt,ddRecoveredAt,last,longestUnderwater.Ticks,maxPositions,maxSymbols,equityBelowMargin,maxGrossNotional,
++  milestones.ToDictionary(x=>x.Key,x=>System.Text.Json.JsonSerializer.SerializeToElement(x.Value)));
++ internal void ImportPaperCheckpoint(PaperCheckpoint c,DateTime boundary){
++  bool Time(DateTime? t)=>!t.HasValue||t.Value==default||t.Value.Kind==DateTimeKind.Utc&&t.Value<=boundary;
++  if(c==null||last!=default||milestones.Count!=0||!Time(c.Last)||!Time(c.PeakAt)||!Time(c.DdPeakAt)||!Time(c.DdTroughAt)||!Time(c.DdRecoveredAt)||
++     !new[]{c.Peak,c.MaxDD,c.MaxGrossNotional}.All(double.IsFinite)||c.Peak<=0||c.MaxDD<0||
++     c.MinimumMarginLevel.HasValue&&!double.IsFinite(c.MinimumMarginLevel.Value)||c.UnderwaterTicks<0||c.MaxPositions<0||c.MaxSymbols<0||
++     c.MaxGrossNotional<0||c.Milestones==null||c.Milestones.Any(x=>!levels.Contains(x.Key)||x.Value.ValueKind!=System.Text.Json.JsonValueKind.Object))
++   throw new InvalidDataException("PAPER_SIM_DIAGNOSTICS");
++  peak=c.Peak;maxDD=c.MaxDD;minimumMarginLevel=c.MinimumMarginLevel??double.PositiveInfinity;peakAt=c.PeakAt;ddPeakAt=c.DdPeakAt;
++  ddTroughAt=c.DdTroughAt;ddRecoveredAt=c.DdRecoveredAt;last=c.Last;longestUnderwater=TimeSpan.FromTicks(c.UnderwaterTicks);
++  maxPositions=c.MaxPositions;maxSymbols=c.MaxSymbols;equityBelowMargin=c.EquityBelowMargin;maxGrossNotional=c.MaxGrossNotional;
++  foreach(var x in c.Milestones)milestones.Add(x.Key,x.Value.Clone());
++ }
+  public object Result()=>new{Milestones=milestones,PeakEquity=peak,PeakEquityAt=peakAt,MaximumFloatingDDPct=100*maxDD,MaxDDPeakAt=ddPeakAt,MaxDDTroughAt=ddTroughAt,MaxDDRecoveredAt=ddRecoveredAt,MaxDDRecoveryDays=ddRecoveredAt!=null&&ddPeakAt!=null?(double?)(ddRecoveredAt.Value-ddPeakAt.Value).TotalDays:null,LongestObservedUnderwaterDays=longestUnderwater.TotalDays,UnrecoveredAtEnd=last>peakAt,MinimumMarginLevelPct=double.IsFinite(minimumMarginLevel)?(double?)minimumMarginLevel:null,EquityBelowRequiredMarginObserved=equityBelowMargin,MaximumSimultaneousPositions=maxPositions,MaximumSimultaneousSymbols=maxSymbols,MaximumGrossEntryNotionalUSD=maxGrossNotional,StopOutPolicyImplemented=false};
+ }
+--- a/RizanF3Medium/source/PortfolioHost.cs
++++ b/RizanF3Medium/source/PortfolioHost.cs
+@@ -265,6 +265,14 @@
+         return nominal;
+     }
+     double ResearchAdmissionMargin(double reference)=>Math.Min(SharedMarginBudget(reference),reference*ResearchMarginFraction);
++    internal sealed record PaperAdmission(double Peak,bool Halted,long SlotBlocks,long HaltBlocks,long Reduced,long BudgetBlocks);
++    internal PaperAdmission ExportPaperAdmission()=>new(researchPeak,researchHalted,researchSlotBlocks,researchHaltBlocks,researchReducedChecks,PortfolioBudgetBlocks);
++    internal void ImportPaperAdmission(PaperAdmission c){
++        if(c==null||!double.IsFinite(c.Peak)||c.Peak<=0||c.SlotBlocks<0||c.HaltBlocks<0||c.Reduced<0||c.BudgetBlocks<0)
++            throw new InvalidDataException("PAPER_SIM_ADMISSION");
++        researchPeak=c.Peak;researchHalted=c.Halted;researchSlotBlocks=c.SlotBlocks;researchHaltBlocks=c.HaltBlocks;
++        researchReducedChecks=c.Reduced;PortfolioBudgetBlocks=c.BudgetBlocks;
++    }
+     internal object ResearchAdmissionAudit()=>new {SlotLimit=ResearchSlotLimit,EntryMarginFraction=ResearchMarginFraction,DDGuard=ResearchDDEnabled,Peak=researchPeak,Halted=researchHalted,SlotBlocks=researchSlotBlocks,HaltBlocks=researchHaltBlocks,ReducedChecks=researchReducedChecks};
+ #endif
+     internal int CapQuantity(EngineContext caller,int requested,double perChildRisk,double childUnits,int side,double quote,double spread)
+--- a/RizanF3Medium/native_replay/ResearchXau.cs
++++ b/RizanF3Medium/native_replay/ResearchXau.cs
+@@ -85,5 +85,16 @@
+   if(EntryFamilies.IsAddedXau(signal.Origin)){added.Add(signal.AtUtc);directions[signal.AtUtc]=signal.Side;origins[signal.AtUtc]=signal.Origin;}
+   else original.Add(signal.AtUtc);
+  }
++ internal sealed record PaperCheckpoint(DateTime[] Added,DateTime[] Original,Dictionary<DateTime,int> Directions,Dictionary<DateTime,string> Origins);
++ internal static PaperCheckpoint ExportPaperCheckpoint()=>new(added.OrderBy(x=>x).ToArray(),original.OrderBy(x=>x).ToArray(),directions.ToDictionary(x=>x.Key,x=>x.Value),origins.ToDictionary(x=>x.Key,x=>x.Value));
++ internal static void ImportPaperCheckpoint(PaperCheckpoint c,DateTime boundary){
++  if(c==null||c.Added==null||c.Original==null||c.Directions==null||c.Origins==null||
++     c.Added.Distinct().Count()!=c.Added.Length||c.Original.Distinct().Count()!=c.Original.Length||
++     c.Added.Concat(c.Original).Any(t=>t.Kind!=DateTimeKind.Utc||t>boundary)||
++     !c.Directions.Keys.ToHashSet().SetEquals(c.Added)||!c.Origins.Keys.ToHashSet().SetEquals(c.Added)||
++     c.Directions.Values.Any(x=>x is not(1 or -1))||c.Origins.Values.Any(x=>!EntryFamilies.IsAddedXau(x)))
++   throw new InvalidDataException("PAPER_SIM_XAU_ORIGIN");
++  added=new(c.Added);original=new(c.Original);directions=new(c.Directions);origins=new(c.Origins);
++ }
+  public static void Handoff(DateTime at,DateTime entry){}
+ }
