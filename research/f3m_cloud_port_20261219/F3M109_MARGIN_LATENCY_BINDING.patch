@@ -1,0 +1,72 @@
+--- a/RizanF3Medium/native_replay/ApiStubs.cs
++++ b/RizanF3Medium/native_replay/ApiStubs.cs
+@@ -81,6 +81,21 @@
+ public class Symbol {
+ public double? BrokerPipSize,BrokerPipValue,BrokerTickSize,BrokerMinimum,BrokerMaximum,BrokerStep;
+ public Func<TradeType,double,double>? BrokerMargin;
++// A typed linear shadow-margin formula; not a promise of actual broker fills.
++internal sealed record LinearMargin(double LongRatio,double ShortRatio);
++LinearMargin? checkpointMargin;Func<TradeType,double,double>? boundMargin;
++internal void BindCheckpointMargin(double longRatio,double shortRatio){
++ if(!double.IsFinite(longRatio)||!double.IsFinite(shortRatio)||longRatio<=0||shortRatio<=0)
++  throw new InvalidDataException("CHECKPOINT_MARGIN_GEOMETRY");
++ checkpointMargin=new(longRatio,shortRatio);
++ boundMargin=(side,volume)=>volume*Ask*(side==TradeType.Buy?longRatio:shortRatio);
++ BrokerMargin=boundMargin;
++}
++internal LinearMargin? CheckpointMargin(){
++ if(BrokerMargin==null&&boundMargin==null)return null;
++ if(checkpointMargin==null||!ReferenceEquals(BrokerMargin,boundMargin))throw new InvalidDataException("CHECKPOINT_UNKNOWN_MARGIN_CALLBACK");
++ return checkpointMargin;
++}
+ public MarketHours MarketHours{get;}=new();public string Name{get;set;}="XAUUSD";public double Ask{get;set;}=1.10001;public double Bid{get;set;}=1.1;public double PipValue=>BrokerPipValue??PipSize;public double TickSize=>BrokerTickSize??(Name=="BTCUSD"?.01:Name=="XAUUSD"?.01:.00001);public double PipSize=>BrokerPipSize??(Name=="BTCUSD"?.01:Name=="XAUUSD"?.01:.0001);public double VolumeInUnitsMin=>BrokerMinimum??(Name=="BTCUSD"?.01:Name=="XAUUSD"?1:1000);public double VolumeInUnitsMax=>BrokerMaximum??(Name=="BTCUSD"?100:Name=="XAUUSD"?2000:2000000);public double VolumeInUnitsStep=>BrokerStep??VolumeInUnitsMin;public double Leverage{get;set;}=200;
+ public double QuantityToVolumeInUnits(double lots)=>lots*(Name=="XAUUSD"?100:100000);public double VolumeInUnitsToQuantity(double volume)=>volume/(Name=="XAUUSD"?100:100000);public double NormalizeVolumeInUnits(double v,Rizan.Virtual.API.RoundingMode m)=>Math.Floor(v/VolumeInUnitsStep)*VolumeInUnitsStep;public double GetEstimatedMargin(Rizan.Virtual.API.TradeType t,double v)=>BrokerMargin?.Invoke(t,v)??v*Ask/Leverage;public event Action<Rizan.Virtual.API.SymbolTickEventArgs>? Tick;public void Emit()=>Tick?.Invoke(new());}
+ }
+--- a/RizanF3Medium/source/BtcEngine.cs
++++ b/RizanF3Medium/source/BtcEngine.cs
+@@ -66,9 +66,10 @@
+     void RequirePaperBtc(){
+         if(!replay||!ready||Stopped||link!=null||prepared!=null||lockRepairRecoveryEligible||Account.IsLive||
+            Host.BrokerMark!=null||Host.BrokerOpen!=null||Host.BrokerClose!=null||Host.BrokerModify!=null||
+-           Host.BeforeMarketFill!=null||Host.PendingOrders.Count!=0||Symbol.BrokerMargin!=null||
++           Host.BeforeMarketFill!=null||Host.PendingOrders.Count!=0||
+            LocalStorage.FailWrite||LocalStorage.FailFlush||LocalStorage.CorruptRead)
+             throw new InvalidDataException("PAPER_BTC_NOT_DISCONNECTED");
++        _=Symbol.CheckpointMargin();
+     }
+     static bool PaperClock(DateTime t)=>t==default||t.Kind==DateTimeKind.Utc;
+     void ValidatePaperBtc(State x,DateTime boundary){
+--- a/RizanF3Medium/native_replay/Simulation.ObservedReceipt.cs
++++ b/RizanF3Medium/native_replay/Simulation.ObservedReceipt.cs
+@@ -12,8 +12,21 @@
+             var s=host.Symbols.GetSymbol(q.Symbol);s.Bid=q.Bid;s.Ask=q.Ask;
+         }
+     }
++    string? checkpointReceiptWalletId;Action? checkpointReceiptCallback;bool checkpointReceiptBusy;
++    internal string? CheckpointReceiptBinding(){
++        if(checkpointReceiptBusy)throw new InvalidDataException("PAPER_RECEIPT_IN_FLIGHT");
++        if(host.BeforeMarketFill==null&&checkpointReceiptCallback==null)return null;
++        if(checkpointReceiptWalletId==null||!ReferenceEquals(host.BeforeMarketFill,checkpointReceiptCallback))
++            throw new InvalidDataException("PAPER_RECEIPT_CALLBACK_UNKNOWN");
++        return checkpointReceiptWalletId;
++    }
+     internal void InstallObservedLatency(string id,Func<string,DateTime,DateTime,PaperMarketFrame[]> receipt){
+-        host.BeforeMarketFill=()=>{
++        if(string.IsNullOrWhiteSpace(id)||receipt==null||checkpointReceiptBusy)throw new InvalidDataException("PAPER_RECEIPT_BINDING");
++        checkpointReceiptWalletId=id;
++        checkpointReceiptCallback=()=>{
++            if(checkpointReceiptBusy)throw new InvalidDataException("PAPER_RECEIPT_REENTRANT");
++            checkpointReceiptBusy=true;
++            try{
+             var path=receipt(id,_clock,_clock.AddSeconds(2));
+             foreach(var frame in path){
+                 ReceiveBrokerReceipt(frame.Observed,frame.Quotes);BrokerMarketEvents++;
+@@ -25,6 +38,8 @@
+                 }
+                 Observe();
+             }
++            }finally{checkpointReceiptBusy=false;}
+         };
++        host.BeforeMarketFill=checkpointReceiptCallback;
+     }
+ }
