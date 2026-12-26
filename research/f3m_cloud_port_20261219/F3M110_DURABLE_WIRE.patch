@@ -1,0 +1,89 @@
+--- a/research/f3m_a9/portfolio_bridge/server.py
++++ b/research/f3m_a9/portfolio_bridge/server.py
+@@ -16,6 +16,7 @@
+ 
+ from cbot_bridge.server import Store, strict_load
+ from .journal import ReplayJournal
++from .checkpoint_store import CheckpointStore
+ 
+ 
+ FROZEN_NATIVE = "f2878471425b6371b384c1f88ba43677a5a83a83"
+@@ -35,7 +36,7 @@
+     return type(value) in (int, float) and math.isfinite(value) and (value >= 0 if zero else value > 0)
+ 
+ 
+-class PortfolioStore(ReplayJournal, Store):
++class PortfolioStore(CheckpointStore, ReplayJournal, Store):
+     def __init__(self, path, *, clock=time.time):
+         super().__init__(path, clock=clock)
+         self.db.execute(
+@@ -54,6 +55,7 @@
+         )
+         self.db.commit()
+         self.initialize_journal()
++        self.initialize_checkpoints()
+ 
+     @staticmethod
+     def _validate_state_identity(key, revision, state):
+@@ -271,6 +273,26 @@
+                 elif kind == "journal_append":
+                     result = self.store.append_journal(key, lease, req.get("stream"), req.get("after"), req.get("records"))
+                     reply = {"type": "journal_ack", "stream": req["stream"], "after": req["after"], **result}
++                elif kind == "checkpoint_certify":
++                    result = self.store.checkpoint_certify(key, lease, req.get("stream"), req.get("target"))
++                    reply = {"type": "checkpoint_certified", "stream": req["stream"], **result}
++                elif kind == "checkpoint_begin":
++                    result = self.store.checkpoint_begin(key, lease, req.get("stream"), req.get("sequence"),
++                        req.get("digest"), req.get("boundary"), req.get("observed"), req.get("schema_id"),
++                        req.get("size"), req.get("sha"), req.get("upload"))
++                    reply = {"type": "checkpoint_begun", "stream": req["stream"], **result}
++                elif kind == "checkpoint_put":
++                    result = self.store.checkpoint_put(key, lease, req.get("stream"), req.get("upload"), req.get("part"), req.get("data"))
++                    reply = {"type": "checkpoint_staged", "stream": req["stream"], **result}
++                elif kind == "checkpoint_publish":
++                    result = self.store.checkpoint_publish(key, lease, req.get("stream"), req.get("upload"))
++                    reply = {"type": "checkpoint_published", "stream": req["stream"], **result}
++                elif kind == "checkpoint_latest":
++                    result = self.store.checkpoint_latest(key, lease, req.get("stream"))
++                    reply = {"type": "checkpoint_metadata", "stream": req["stream"], **result}
++                elif kind == "checkpoint_part":
++                    result = self.store.checkpoint_part(key, lease, req.get("stream"), req.get("upload"), req.get("part"))
++                    reply = {"type": "checkpoint_data", "stream": req["stream"], **result}
+                 elif kind == "journal_read":
+                     result = self.store.read_journal(key, lease, req.get("stream"), req.get("after"), req.get("limit"))
+                     reply = {"type": "journal_page", "stream": req["stream"], "after": req["after"], **result}
+--- a/research/f3m_a9/portfolio_bridge/dotnet/PortfolioBridgeClient.cs
++++ b/research/f3m_a9/portfolio_bridge/dotnet/PortfolioBridgeClient.cs
+@@ -31,7 +31,7 @@
+     public string Code { get; } = code;
+ }
+ 
+-internal sealed class PortfolioBridgeClient : IDisposable
++internal sealed partial class PortfolioBridgeClient : IDisposable
+ {
+     internal const string FrozenNative = "f2878471425b6371b384c1f88ba43677a5a83a83";
+     private readonly IPortfolioWire _wire;
+--- a/research/f3m_a9/portfolio_bridge/dotnet/DurableReplayJournal.cs
++++ b/research/f3m_a9/portfolio_bridge/dotnet/DurableReplayJournal.cs
+@@ -25,13 +25,19 @@
+         this.stream = stream;
+     }
+ 
+-    public async IAsyncEnumerable<ReplayRecord> Restore([EnumeratorCancellation] CancellationToken cancel)
++    public IAsyncEnumerable<ReplayRecord> Restore(CancellationToken cancel)=>RestoreFrom(0,null,cancel);
++
++    // The caller has already loaded and validated the checkpoint before
++    // choosing this cursor. Remote head must equal the certified observed head.
++    internal async IAsyncEnumerable<ReplayRecord> RestoreFrom(long after,long? requiredHead,[EnumeratorCancellation] CancellationToken cancel)
+     {
++        if(after<0||requiredHead.HasValue&&requiredHead.Value<after)throw new InvalidDataException("CHECKPOINT_JOURNAL_CURSOR");
+         if (opened || busy) throw new InvalidOperationException("JOURNAL_ALREADY_OPENED");
+         opened = busy = true;
+         try
+         {
+-            long? expectedHead = null;
++            Sequence=after;
++            long? expectedHead = requiredHead;
+             do
+             {
+                 var page = await RetryRead(Sequence, cancel);
