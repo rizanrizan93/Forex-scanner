@@ -4,6 +4,7 @@ on:
     branches: [research/f3m-checkpoint-foundation-20261226]
     paths:
       - '.github/workflows/f3m109-paper-leg-checkpoint-isolated.yml'
+      - 'research/f3m_cloud_port_20261219/F3M109PaperLegFixture.cs'
   workflow_dispatch:
 permissions:
   contents: read
