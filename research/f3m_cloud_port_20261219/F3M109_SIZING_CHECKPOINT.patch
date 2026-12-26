@@ -1,0 +1,52 @@
+--- a/RizanF3Medium/native_replay/ReplaySizing.cs
++++ b/RizanF3Medium/native_replay/ReplaySizing.cs
+@@ -24,6 +24,23 @@
+ static List<object> decisions {get=>A2.decisions;}
+ static int settlements {get=>A2.settlements;set=>A2.settlements=value;}
+ 
++ // Research checkpoint only; no sizing or contribution formula changes.
++ internal sealed record Checkpoint(int Version,bool Enabled,int StartHour,double Initial,double Balance,double Peak,double LastDd,
++  string Symbol,DateTime At,int Settlements,System.Text.Json.JsonElement[] Decisions);
++ static readonly System.Text.Json.JsonSerializerOptions checkpointJson=new(){NumberHandling=System.Text.Json.Serialization.JsonNumberHandling.AllowNamedFloatingPointLiterals};
++ internal static Checkpoint ExportCheckpoint()=>new(1,Enabled,StartHour,global::Cp220ShadowCapital.Initial,balance,peak,lastDd,symbol,at,
++  settlements,decisions.Select(v=>System.Text.Json.JsonSerializer.SerializeToElement(v,checkpointJson)).ToArray());
++ internal static void ImportCheckpoint(Checkpoint c,DateTime boundary){
++  if(c==null||c.Version!=1||boundary.Kind!=DateTimeKind.Utc||c.Enabled!=Enabled||c.StartHour!=StartHour||
++     c.Initial!=global::Cp220ShadowCapital.Initial||!new[]{c.Balance,c.Peak,c.LastDd}.All(double.IsFinite)||
++     c.Peak<c.Balance||c.Peak<0||c.LastDd<0||c.Settlements<0||c.Symbol==null||
++     c.At!=default&&(c.At.Kind!=DateTimeKind.Utc||c.At>boundary)||
++     c.Decisions==null||c.Decisions.Any(v=>v.ValueKind!=System.Text.Json.JsonValueKind.Object))
++    throw new InvalidDataException("SIZING_CHECKPOINT");
++  // Decisions are audit-only; never consulted by Factor, Cap or Settle.
++  balance=c.Balance;peak=c.Peak;lastDd=c.LastDd;symbol=c.Symbol;at=c.At;settlements=c.Settlements;
++  decisions.Clear();decisions.AddRange(c.Decisions.Select(v=>(object)v.Clone()));
++ }
+  internal static void Reset(){balance=peak=global::Cp220ShadowCapital.Initial;settlements=0;decisions.Clear();}
+  // Called exclusively from verified external account transaction receipts.
+  internal static void ExternalContribution(double amount){if(!double.IsFinite(amount)||amount==0)throw new InvalidDataException("INVALID_EXTERNAL_CONTRIBUTION");balance+=amount;if(!double.IsFinite(balance))throw new InvalidDataException("INVALID_SETTLED_BALANCE");peak=Math.Max(peak,balance);}
+--- a/RizanF3Medium/native_replay/EarlyRiskPolicy.cs
++++ b/RizanF3Medium/native_replay/EarlyRiskPolicy.cs
+@@ -22,6 +22,23 @@
+ static double factor {get=>A2.factor;set=>A2.factor=value;}
+ static double limit {get=>A2.limit;set=>A2.limit=value;}
+ 
++ internal sealed record Settlement(DateTime At,double Pnl);
++ internal sealed record SymbolHistory(string Symbol,Settlement[] Items);
++ internal sealed record Checkpoint(int Version,int Mask,int Look,double Threshold,double Factor,double Limit,SymbolHistory[] History);
++ internal static Checkpoint ExportCheckpoint()=>new(1,mask,look,threshold,factor,limit,
++  history.Select(p=>new SymbolHistory(p.Key,p.Value.Select(v=>new Settlement(v.At,v.Pnl)).ToArray())).ToArray());
++ internal static void ImportCheckpoint(Checkpoint c,DateTime boundary){
++  if(c==null||c.Version!=1||boundary.Kind!=DateTimeKind.Utc||c.Mask!=mask||c.Look!=look||c.Threshold!=threshold||
++     c.Factor!=factor||c.Limit!=limit||c.History==null)
++   throw new InvalidDataException("EARLY_POLICY_CHECKPOINT_CONFIG");
++  var seen=new HashSet<string>(StringComparer.Ordinal);
++  foreach(var row in c.History){
++   if(row==null||row.Symbol is not ("EURUSD" or "XAUUSD" or "BTCUSD")||!seen.Add(row.Symbol)||row.Items==null||
++      row.Items.Any(v=>v==null||v.At.Kind!=DateTimeKind.Utc||v.At>boundary||!double.IsFinite(v.Pnl)))
++    throw new InvalidDataException("EARLY_POLICY_CHECKPOINT_HISTORY");
++  }
++  history.Clear();foreach(var row in c.History)history.Add(row.Symbol,row.Items.Select(v=>(v.At,v.Pnl)).ToList());
++ }
+  internal static void Configure(int m,int l,double t,double f,double cap){
+   if(m<0||m>7||l<1||l>64||!double.IsFinite(t)||t<0||t>1||!double.IsFinite(f)||f<=0||f>1||!double.IsFinite(cap)||cap<125)
+    throw new InvalidOperationException("INVALID_EARLY_RISK_POLICY");

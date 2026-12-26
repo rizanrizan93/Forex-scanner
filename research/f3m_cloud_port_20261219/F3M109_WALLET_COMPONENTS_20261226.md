@@ -1,0 +1,7 @@
+# Native wallet component checkpoint work (26 Dec 2026)
+
+Growth checkpoint baseline [51888572221](https://github.com/rizanrizan93/Forex-scanner/actions/runs/51888572221) succeeded (job 160424391446). 135017 synthetic minutes, 15000 suffix; seed/EUR/XAU/BTC decisions 26/12/41/0 and suffix 7/1/4/0, 455122 bytes. Exact native signals and state across tested boundary, not financial/native wallet parity. No BTC decision in that fixture: extend with controlled price impulses and active/settled router trial fixture.
+
+This next candidate adds explicit typed disconnected paper account/position/settlement/symbol geometry checkpoint (no account number, no external margin delegate, no connected broker callback, no pending orders). Independently configured virtual contract identity and quote-mark reconciliation required before mutation. No callbacks invoked on restore. Includes normal and stress 2× component tests and active positions; not yet qualified. Also adds scoped ReplaySizing (contributions, realized PnL, peak, last DD, audit) and EarlyRiskPolicy history/config state adapters; no calculation changes. Tests cover deposits and exact sizing suffix.
+
+These are isolated components. They do not capture live broker primary, external margin ratios, native basket/child-queue controllers, Simulation clocks and ledger, all NativeArmContext state, actual receipts, or bridge checkpoint publication. Never deploy this candidate. No production or VPS modifications, no data migration, no live activity. No proof Cloud restarts resolved.
