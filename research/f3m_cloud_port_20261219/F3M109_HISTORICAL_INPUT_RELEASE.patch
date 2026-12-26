@@ -1,0 +1,181 @@
+--- a/RizanF3Medium/NativeBootstrapFactory.cs
++++ b/RizanF3Medium/NativeBootstrapFactory.cs
+@@ -20,7 +20,7 @@
+     readonly Dictionary<DateTime,BtcSignal> bitcoin=new();readonly List<SeedPoint> seeds=new();
+     internal Action? Pulse{get;set;}
+     DateTime generated;
+-    bool riskImported;
++    bool riskImported,historicalInputsReleased;
+     internal DateTime FeatureStart{get;}
+     internal static T Resource<T>(string name){using var s=Assembly.GetExecutingAssembly().GetManifestResourceStream("RizanF3Medium.profiles."+name+".json")??throw new InvalidDataException("BOOTSTRAP_CHECKPOINT_MISSING_"+name);return JsonSerializer.Deserialize<T>(s)!;}
+     internal NativeBootstrapFactory(DateTime birth){
+@@ -36,6 +36,7 @@
+         Signals=new(sourceDaily,birth.AddYears(-2).Year);
+     }
+     internal void Supply(PackedRows eur,PackedRows xau,PackedRows btc,DateTime certified){
++        if(historicalInputsReleased)throw new InvalidOperationException("BOOTSTRAP_HISTORICAL_INPUTS_RELEASED");
+         if(certified.Kind!=DateTimeKind.Utc||certified.Ticks%TimeSpan.TicksPerMinute!=0||certified<=Certified)throw new InvalidDataException("BOOTSTRAP_CERTIFIED_CLOCK");
+         void Append(Data data,PackedRows input){
+             if(input.Length==0)return;
+@@ -88,6 +89,18 @@
+         Recovery.Advance(Xau,Eur,Btc,Certified);
+     }
+     internal void Complete(){Recovery.Complete();Signals.RebindDaily(Recovery.Daily);}
++    // The recovered fixed-donor wallets and daily reader share these Data objects.
++    // Only the immutable physical M1 input is released, not signals, risk,
++    // evidence, financial ledger, daily bars, or any live quote/position state.
++    internal (bool Released,long Rows,long PackedBytes) ReleaseHistoricalInputs(){
++        if(historicalInputsReleased||Recovery==null||!Recovery.CanReleasePhysicalHistory(Xau,Eur,Btc,Certified))
++            return (false,0,0);
++        var inputs=new[]{Xau,Eur,Btc};
++        long count=inputs.Sum(d=>(long)d.Rows.Length),bytes=inputs.Sum(d=>d.Rows.PackedBytes);
++        foreach(var input in inputs)input.Rows=new PackedRows();
++        historicalInputsReleased=true;
++        return (true,count,bytes);
++    }
+     public void Dispose()=>Recovery?.Dispose();
+ }
+ sealed partial class Simulation
+--- a/RizanF3Medium/NativeRecoveryBootstrap.cs
++++ b/RizanF3Medium/NativeRecoveryBootstrap.cs
+@@ -111,6 +111,17 @@
+     }
+ 
+     internal void RequireComplete(){if(!complete)throw new InvalidOperationException("RECOVERY_BOOTSTRAP_INCOMPLETE");}
++    internal bool CanReleasePhysicalHistory(Data xau,Data eur,Data btc,DateTime boundary){
++        // No partial bootstrap, file-backed daily reader, active historical
++        // reader, or adaptive wallet can use this optimization.
++        if(!complete||replayedThrough!=boundary||!daily.PhysicalHistoryConsumed(xau,boundary))return false;
++        foreach(var arm in Older){
++            bool eligible=false;
++            arm.Scope.Run(()=>eligible=arm.Wallet.CanReleasePhysicalHistory(xau,eur,btc));
++            if(!eligible)return false;
++        }
++        return true;
++    }
+     public void Dispose()=>daily.Dispose();
+ }
+ 
+@@ -119,6 +130,10 @@
+     internal DateTime[] BootstrapSignalTimes()=>xt.Signals.Keys.Concat(et.Signals.Keys)
+         .Concat(bt.Keys).Concat(seed.SignalTimes).Distinct().OrderBy(t=>t).ToArray();
+ 
++    internal bool CanReleasePhysicalHistory(Data xau,Data eur,Data btc)=>
++        brokerWallet&&lifecycle==Lifecycle.Running&&!brokerMinute.HasValue&&!growthSelector.Enabled
++        &&ReferenceEquals(xd,xau)&&ReferenceEquals(ed,eur)&&ReferenceEquals(bd,btc);
++
+     internal void PromoteRecoveredWallet(DateTime boundary)
+     {
+         if(lifecycle!=Lifecycle.Running||brokerWallet||_clock>boundary||_lastDataAt>=boundary)
+--- a/RizanF3Medium/RizanF3MediumRobot.cs
++++ b/RizanF3Medium/RizanF3MediumRobot.cs
+@@ -399,6 +399,9 @@
+             }
+         },ConfigureSymbols,bootstrap!.Recovery);
+         engine.InstallObservedLatency(PaperFill,Order==OrderSwitch.No);
++        var released=bootstrap.ReleaseHistoricalInputs();
++        BeginInvokeOnMainThread(()=>Print("F3M_BOOTSTRAP_INPUT_RELEASE released={0} rows={1} packed_mb={2:F2}",
++            released.Released,released.Rows,released.PackedBytes/1048576d));
+     }
+ 
+     private void ConfigureSymbols(Host host)
+--- a/RizanF3Medium/native_replay/F3mHistoricalDailyInput.cs
++++ b/RizanF3Medium/native_replay/F3mHistoricalDailyInput.cs
+@@ -67,6 +67,10 @@
+         Feed.Advance(certifiedMinute);
+     }
+ 
++    internal bool PhysicalHistoryConsumed(Data source,DateTime boundary)=>
++        ReferenceEquals(physical,source)&&nextRow==null&&next==null
++        &&physicalIndex==source.Rows.Length&&Feed.Watermark==boundary;
++
+     public static void ExportClosedDays(string xau, DateTime cutoff, string output)
+     {
+         using var input = new F3mHistoricalDailyInput(xau);
+--- a/port-tests/HistoryReleaseFixture.cs
++++ b/port-tests/HistoryReleaseFixture.cs
+@@ -0,0 +1,74 @@
++using Rizan.CTrader;
++using Rizan.Portfolio;
++using System.Text.Json;
++
++internal static class HistoryReleaseFixture
++{
++    sealed record Result(string[] Pre,string[] Post,string Mode,long Rows,long PackedBytes,long ManagedBefore,long ManagedAfter);
++    static void Require(bool valid,string message){if(!valid)throw new InvalidOperationException(message);}
++    internal static void Run(string output){
++        var retained=Arm(false);
++        var released=Arm(true);
++        Require(retained.Pre.SequenceEqual(released.Pre),"HISTORY_RELEASE_BOOTSTRAP_PARITY");
++        Require(retained.Post.SequenceEqual(released.Post)&&retained.Mode==released.Mode,"HISTORY_RELEASE_CONTINUATION_PARITY");
++        File.WriteAllText(output,JsonSerializer.Serialize(new{
++            pass=true,classification="SYNTHETIC_NATIVE_CONTINUATION_ONLY",wallets=released.Post.Length,
++            rowsReleased=released.Rows,packedBytesReleased=released.PackedBytes,
++            managedBefore=released.ManagedBefore,managedAfter=released.ManagedAfter,
++            retainedManaged=retained.ManagedAfter,bootParity=true,continuationParity=true,
++            donor= released.Mode,realCloudRestartTested=false,actualBrokerJournalTested=false
++        },new JsonSerializerOptions{WriteIndented=true}));
++    }
++    static PackedRows Market(DateTime start,DateTime end,int sid){
++        var result=new PackedRows();var page=new List<Row>(2048);
++        for(var at=start;at<end;at=at.AddMinutes(15)){
++            double n=(at-start).TotalMinutes/15;
++            double price=sid==0?1.1+Math.Sin(n/83)*.001:sid==1?2000+Math.Sin(n/83)*10:40000+Math.Sin(n/83)*200;
++            double range=sid==0?.0002:sid==1?.4:8,spread=sid==0?.0001:sid==1?.26:20;
++            page.Add(new Row(at,price,price+range,price-range,price,spread,0,sid==1,sid==1));
++            if(page.Count==2048){result.Add(page.ToArray());page.Clear();}
++        }
++        if(page.Count>0)result.Add(page.ToArray());
++        return result;
++    }
++    static Result Arm(bool release){
++        var birth=new DateTime(2026,1,1,0,0,0,DateTimeKind.Utc);
++        using var boot=new NativeBootstrapFactory(birth);
++        Require(!boot.ReleaseHistoricalInputs().Released,"HISTORY_RELEASE_BEFORE_SUPPLY");
++        boot.Supply(Market(boot.FeatureStart,birth,0),Market(boot.FeatureStart,birth,1),Market(boot.FeatureStart,birth,2),birth);
++        Require(!boot.ReleaseHistoricalInputs().Released,"HISTORY_RELEASE_BEFORE_REPLAY");
++        boot.Replay();
++        Require(!boot.ReleaseHistoricalInputs().Released,"HISTORY_RELEASE_BEFORE_COMPLETE");
++        boot.Complete();
++        var engine=new BrokerNativeEngine(birth,boot.Daily,100,_=>{},recovery:boot.Recovery);
++        Require(engine.ActiveShadowWallets==24&&boot.Recovery.Older.Count==24,"HISTORY_RELEASE_WALLET_GRID");
++        string[] Fingerprints(){
++            var list=new List<string>();
++            engine.Primary.Scope.Run(()=>list.Add(engine.Primary.Wallet.RecoveryFingerprint()));
++            foreach(var arm in boot.Recovery.Older)arm.Scope.Run(()=>list.Add(arm.Wallet.RecoveryFingerprint()));
++            return list.ToArray();
++        }
++        var pre=Fingerprints();
++        long count=0,bytes=0,managedBefore=GC.GetTotalMemory(true);
++        if(release){
++            var report=boot.ReleaseHistoricalInputs();
++            Require(report.Released&&report.Rows>300000&&report.PackedBytes>0,"HISTORY_RELEASE_NOT_APPLIED");
++            Require(boot.Xau.Rows.Length==0&&boot.Eur.Rows.Length==0&&boot.Btc.Rows.Length==0,"HISTORY_RELEASE_ROWS_RETAINED");
++            Require(!boot.ReleaseHistoricalInputs().Released,"HISTORY_RELEASE_DUPLICATE");
++            Require(pre.SequenceEqual(Fingerprints()),"HISTORY_RELEASE_CHANGED_FINANCIAL_STATE");
++            count=report.Rows;bytes=report.PackedBytes;
++        }
++        long managedAfter=GC.GetTotalMemory(true);
++        for(int i=0;i<120;i++){
++            var minute=birth.AddMinutes(i);boot.Daily.Advance(minute);
++            double e=1.1+Math.Sin(i/31d)*.003,x=2000+Math.Sin(i/37d)*15,b=40000+Math.Sin(i/47d)*150;
++            engine.LatestBtc(new Row(minute.AddMinutes(-1),b,b+10,b-10,b,20,0,false,false));
++            engine.Open(new F3mBrokerWalletOpening(minute,minute,new F3mBrokerWalletQuote(minute,x,x+.26),new F3mBrokerWalletQuote(minute,e,e+.0001),new F3mBrokerWalletQuote(minute,b,b+20)),Array.Empty<SeedPoint>());
++            engine.Tick("EURUSD",minute.AddSeconds(5),e+.00002,e+.00012);
++            engine.Tick("XAUUSD",minute.AddSeconds(15),x+.2,x+.46);
++            engine.Tick("BTCUSD",minute.AddSeconds(30),b+5,b+25);
++            engine.Close(minute.AddMinutes(1));
++        }
++        return new(pre,Fingerprints(),engine.Mode,count,bytes,managedBefore,managedAfter);
++    }
++}
+--- a/port-tests/Program.cs
++++ b/port-tests/Program.cs
+@@ -4,6 +4,7 @@
+ using V=Rizan.Virtual.API;
+ 
+ if(args.Length>0&&args[0]=="--memory-bootstrap"){MemoryBootstrap.Run(args);return;}
++if(args.Length>0&&args[0]=="--history-release"){HistoryReleaseFixture.Run(args[1]);return;}
+ 
+ var results=new List<object>();
+ void Test(string name,Action body){body();results.Add(new{name,pass=true});Console.WriteLine("PASS "+name);}
