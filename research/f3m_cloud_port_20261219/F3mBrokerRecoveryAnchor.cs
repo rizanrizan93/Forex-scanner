@@ -7,7 +7,7 @@ namespace Rizan.CTrader;
 // An expected anchor must come from an independently certified, append-only journal prefix.
 internal static class F3mBrokerRecoveryAnchor
 {
-    internal sealed record Prefix(long Account,string Stream,long Sequence,string Digest,DateTime Boundary);
+    internal sealed record Prefix(long Account,string Stream,long Sequence,string Digest,DateTime Boundary,DateTime? ObservedThrough=null);
     internal sealed record State(int Version,Prefix Identity,BrokerState Broker,V.HistoricalTrade[] History,
         long[] Booked,long[] Delivered,long[] KnownFunding,FundingCheckpoint Funding,double Peak,double MaximumDrawdown);
     static readonly string[] Symbols={"EURUSD","XAUUSD","BTCUSD"};
@@ -21,7 +21,8 @@ internal static class F3mBrokerRecoveryAnchor
     static void Identity(Prefix p)
     {
         Need(p!=null&&p.Account>0&&!string.IsNullOrWhiteSpace(p.Stream)&&p.Sequence>0&&p.Digest!=null&&p.Digest.Length==64&&
-            p.Digest.All(c=>(c>='0'&&c<='9'||c>='a'&&c<='f'||c>='A'&&c<='F'))&&p.Boundary.Kind==DateTimeKind.Utc&&p.Boundary.Ticks%TimeSpan.TicksPerMinute==0,"BROKER_CHECKPOINT_PREFIX");
+            p.Digest.All(c=>(c>='0'&&c<='9'||c>='a'&&c<='f'||c>='A'&&c<='F'))&&p.Boundary.Kind==DateTimeKind.Utc&&p.Boundary.Ticks%TimeSpan.TicksPerMinute==0&&
+            (p.ObservedThrough==null||p.ObservedThrough.Value.Kind==DateTimeKind.Utc&&p.ObservedThrough.Value>=p.Boundary),"BROKER_CHECKPOINT_PREFIX");
     }
     internal static State Capture(Prefix certified,BrokerState cached,V.HistoricalTrade[] history,
         IEnumerable<long> booked,IEnumerable<long> delivered,IEnumerable<long> fundingIds,FundingLifecycle funding,
@@ -36,14 +37,14 @@ internal static class F3mBrokerRecoveryAnchor
         Identity(independentlyCertified);
         Need(s!=null&&s.Version==1&&s.Identity==independentlyCertified,"BROKER_CHECKPOINT_PREFIX_MISMATCH");
         var b=s.Broker;
-        Need(b!=null&&Timestamp(b.Observed,independentlyCertified.Boundary)&&
+        Need(b!=null&&Timestamp(b.Observed,independentlyCertified.ObservedThrough??independentlyCertified.Boundary)&&
             Finite(b.Balance,b.Equity,b.Margin,b.EquityPeak,b.MaximumDrawdown,b.StopOutLevel,s.Peak,s.MaximumDrawdown)&&
             b.Margin>=0&&b.StopOutLevel>=0&&b.EquityPeak>=0&&b.MaximumDrawdown>=0&&s.Peak>=b.EquityPeak&&
             s.MaximumDrawdown>=b.MaximumDrawdown&&s.Peak>=Math.Max(0,b.Equity)&&
             b.Positions!=null&&b.Closed!=null&&b.Quotes!=null&&s.History!=null&&s.Booked!=null&&s.Delivered!=null&&s.KnownFunding!=null,
             "BROKER_CHECKPOINT_OBSERVATION");
         var funding=FundingLifecycle.ImportCheckpoint(s.Funding);
-        Need(s.Funding.LastObservation<=b.Observed&&s.Funding.LastObservation<=s.Identity.Boundary,"BROKER_CHECKPOINT_FUNDING_CLOCK");
+        Need(s.Funding.LastObservation<=b.Observed&&s.Funding.LastObservation<=(s.Identity.ObservedThrough??s.Identity.Boundary),"BROKER_CHECKPOINT_FUNDING_CLOCK");
         var fundIds=s.Funding.BaselineIds.Concat(s.Funding.Seen.Select(x=>x.Id)).ToHashSet();
         Need(fundIds.SetEquals(s.KnownFunding)&&fundIds.Count==s.KnownFunding.Length,"BROKER_CHECKPOINT_FUNDING_IDENTITIES");
         foreach(var receipt in b.CashFlows??Array.Empty<ExternalCashFlow>()){
