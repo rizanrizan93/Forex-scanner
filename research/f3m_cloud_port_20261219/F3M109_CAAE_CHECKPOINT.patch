@@ -1,0 +1,54 @@
+--- a/RizanF3Medium/native_replay/CaaeShadowSelector.cs
++++ b/RizanF3Medium/native_replay/CaaeShadowSelector.cs
+@@ -37,6 +37,51 @@
+   if(bars.Count==0)throw new Exception("CAAE_EMPTY_DAILY");
+   for(int i=1;i<bars.Count;i++)if(bars[i].DayUtc<=bars[i-1].DayUtc)throw new Exception("CAAE_DAILY_ORDER");
+  }
++ // Typed state for a live-daily-backed native gate in an isolated recovery
++ // qualification. Does not change the gate, actual/preferred transition rules,
++ // or publish any checkpoint to a production sidecar.
++ internal sealed record WalletMark(DateTime At,double Equity);
++ internal sealed record Checkpoint(int Version,DateTime Start,DateTime Boundary,int Index,int Days,
++   DateTime LastAt,DateTime LastApplied,DateTime GrowthStart,double LastEquity,bool ActualGrowth,bool PreferGrowth,
++   bool? Pending,int Confirmations,D1HandoffGate.Checkpoint Gate,WalletMark[] History,
++   System.Text.Json.JsonElement[] Changes,string DailyPrefixSha256,string BootstrapSha256);
++ static bool Clock(DateTime t,DateTime boundary)=>t==default||(t.Kind==DateTimeKind.Utc&&t<=boundary);
++ static string Hash<T>(T value)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(value))).ToLowerInvariant();
++ string Prefix(int n)=>Hash(bars.Take(n).ToArray());
++ string BootstrapIdentity()=>Hash(liveDaily?.Bootstrap);
++ internal Checkpoint ExportCheckpoint(DateTime boundary){
++  if(liveDaily==null||boundary.Kind!=DateTimeKind.Utc||liveDaily.Watermark<boundary||lastAt>boundary)
++   throw new InvalidDataException("CAAE_CHECKPOINT_UNCERTIFIED_BOUNDARY");
++  return new(1,start,boundary,index,days,lastAt,lastApplied,growthStart,lastEquity,actualGrowth,preferGrowth,pending,confirmations,
++    gate.Export(),history.Select(x=>new WalletMark(x.At,x.Equity)).ToArray(),
++    changes.Select(x=>System.Text.Json.JsonSerializer.SerializeToElement(x)).ToArray(),Prefix(index),BootstrapIdentity());
++ }
++ internal void ImportCheckpoint(Checkpoint c,DateTime boundary){
++  if(c==null||c.Version!=1||liveDaily==null||c.Start!=start||c.Boundary!=boundary||boundary.Kind!=DateTimeKind.Utc||
++   liveDaily.Watermark<boundary||lastAt!=default||index!=0||history.Count!=0||changes.Count!=0||
++   c.Index<0||c.Index>bars.Count||c.Days<0||c.Days>c.Index||!Clock(c.LastAt,boundary)||
++   !Clock(c.LastApplied,boundary)||!Clock(c.GrowthStart,boundary)||!double.IsFinite(c.LastEquity)||
++   c.Confirmations<0||c.Confirmations>3||(c.Pending==null)!=(c.Confirmations==0)||c.Pending==c.PreferGrowth||
++   c.History==null||c.Changes==null||c.Changes.Any(x=>x.ValueKind!=System.Text.Json.JsonValueKind.Object)||
++   c.Gate==null||c.DailyPrefixSha256!=Prefix(c.Index)||c.BootstrapSha256!=BootstrapIdentity())
++   throw new InvalidDataException("CAAE_CHECKPOINT_IDENTITY_OR_CURSOR");
++  if(c.Index>0&&(bars[c.Index-1].DayUtc.AddDays(1)>c.LastAt||c.Gate.Last!=bars[c.Index-1].DayUtc)||
++   c.Index<bars.Count&&bars[c.Index].DayUtc.AddDays(1)<=c.LastAt||
++   c.Gate.Count!=(liveDaily.Bootstrap?.State.Count??0)+c.Index||
++   c.Days!=bars.Take(c.Index).Count(x=>x.DayUtc.AddDays(1)>=start))
++   throw new InvalidDataException("CAAE_CHECKPOINT_DAILY_SEQUENCE");
++  DateTime prior=default;
++  foreach(var mark in c.History){
++   if(mark==null||mark.At.Kind!=DateTimeKind.Utc||mark.At<=prior||mark.At>=c.LastAt||!double.IsFinite(mark.Equity))
++    throw new InvalidDataException("CAAE_CHECKPOINT_WALLET_MARK");
++   prior=mark.At;
++  }
++  // Native D1 gate has its own bounded-state import; do not replay future bars.
++  gate.Import(c.Gate,boundary);
++  lastAt=c.LastAt;lastApplied=c.LastApplied;growthStart=c.GrowthStart;lastEquity=c.LastEquity;actualGrowth=c.ActualGrowth;
++  preferGrowth=c.PreferGrowth;pending=c.Pending;confirmations=c.Confirmations;index=c.Index;days=c.Days;
++  history.AddRange(c.History.Select(x=>new Mark(x.At,x.Equity)));changes.AddRange(c.Changes.Select(x=>(object)x.Clone()));
++ }
+  Mark? Prior(DateTime at){
+   int lo=0,hi=history.Count;
+   while(lo<hi){int m=lo+(hi-lo)/2;if(history[m].At<at)lo=m+1;else hi=m;}

@@ -1,0 +1,3 @@
+# CAAE native seed/growth handoff checkpoint (research only)
+
+Typed CaaeShadowSelector state: original D1_756 gate checkpoint, causal daily prefix hash verified against separately restored feed, daily wallet equity marks, incumbent/preferred growth, actual switch clocks, pending confirmation and audit. Live-daily-backed sources only. A native paired synthetic daily fixture crosses an actual growth transition after a checkpoint during pending confirmation. Requires exact continued state, decision and non-default qualified recovery. No change to equations or decision logic; no live deployment. Qualification pending. Still not full wallet/controller checkpoint.
