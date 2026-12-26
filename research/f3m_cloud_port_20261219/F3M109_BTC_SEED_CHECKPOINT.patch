@@ -1,0 +1,128 @@
+--- a/RizanF3Medium/source/BtcEngine.cs
++++ b/RizanF3Medium/source/BtcEngine.cs
+@@ -57,6 +57,65 @@
+     }
+     // Explicit fake-broker replay entry point, never called by native OnStart.
+     internal void ReplayStart(){key=FrozenR3.BtcStorageKey(Account.Number);state.AccountNumber=Account.Number;ready=true;replay=true;}
++#if REPLAY
++    // Disconnected native BTC engine only. No live transport, authorization,
++    // network submission or actual financial receipt is reconstructed here.
++    internal sealed record PaperCheckpoint(int Version,DateTime Boundary,string Profile,string StateJson,
++        DateTime NextSchedule,DateTime NextExitAttempt,DateTime NextCloseLog,DateTime? WeekClose,
++        bool MarketOpen,double EarlyRiskFactor,bool Restored,string? LocalJson);
++    void RequirePaperBtc(){
++        if(!replay||!ready||Stopped||link!=null||prepared!=null||lockRepairRecoveryEligible||Account.IsLive||
++           Host.BrokerMark!=null||Host.BrokerOpen!=null||Host.BrokerClose!=null||Host.BrokerModify!=null||
++           Host.BeforeMarketFill!=null||Host.PendingOrders.Count!=0||Symbol.BrokerMargin!=null||
++           LocalStorage.FailWrite||LocalStorage.FailFlush||LocalStorage.CorruptRead)
++            throw new InvalidDataException("PAPER_BTC_NOT_DISCONNECTED");
++    }
++    static bool PaperClock(DateTime t)=>t==default||t.Kind==DateTimeKind.Utc;
++    void ValidatePaperBtc(State x,DateTime boundary){
++        Validate(x);
++        if(x.Sending||x.NativePendingSequence!=0||x.NativePendingLabel!=""||x.NativePendingReference!=0||x.NativePendingMaxUnits!=0||
++           x.NativeProfileHash!=FrozenR3.ConfigSha256||!EntryFamilies.ValidBtcOrigin(x.EntryOrigin)||
++           x.LastSignal>boundary||x.EntryAt>boundary||!PaperClock(x.LastSignal)||!PaperClock(x.EntryAt)||
++           !PaperClock(x.Expiry)||!PaperClock(x.BatchDeadline)||!PaperClock(x.BatchNext)||!PaperClock(x.WeekendLockUntil)||
++           x.BatchSent<0||x.BatchRemaining<0||x.BatchSent+x.BatchRemaining>RP.C.BtcBatchOrders||
++           x.BatchRemaining>0&&(!x.BatchActive||x.BatchSent<1||x.BatchSide is not(1 or -1)||x.BatchAtr<=0||x.BatchSignalReference<=0||x.BatchBalance<=0)||
++           !new[]{x.BatchAtr,x.BatchSignalReference,x.BatchBalance}.All(double.IsFinite)||
++           x.HandoffSignal!=null&&(x.HandoffSignal.At>boundary||x.HandoffSignal.Side is not(1 or -1)||!double.IsFinite(x.HandoffSignal.Atr)||x.HandoffSignal.Atr<=0))
++            throw new InvalidDataException("PAPER_BTC_UNCERTAIN_STATE");
++        var positions=Owned.ToArray();
++        if(positions.Length>RP.C.BtcBatchOrders||positions.Any(p=>p.StopLoss==null||p.TakeProfit==null||p.EntryTime>boundary)||
++           positions.Length>0&&(x.Expiry==default||x.EntryAt==default||x.BatchSide is not(1 or -1))||
++           positions.Any(p=>!p.Label.StartsWith(Prefix+"|"+x.EntryAt.Ticks,StringComparison.Ordinal)||p.TradeType!=(x.BatchSide>0?TradeType.Buy:TradeType.Sell))||
++           positions.Select(p=>p.Label).Distinct().Count()!=positions.Length||
++           x.BatchRemaining>0&&positions.Length<x.BatchSent)
++            throw new InvalidDataException("PAPER_BTC_POSITION_IDENTITY");
++    }
++    internal PaperCheckpoint ExportPaperCheckpoint(DateTime boundary){
++        RequirePaperBtc();if(boundary.Kind!=DateTimeKind.Utc||boundary!=Server.TimeInUtc)throw new InvalidDataException("PAPER_BTC_CLOCK");
++        ValidatePaperBtc(state,boundary);
++        return new(1,boundary,JsonSerializer.Serialize(RP.C),JsonSerializer.Serialize(state),nextSchedule,nextExitAttempt,nextCloseLog,
++            weekClose,marketOpen,_earlyRiskFactor,restored,LocalStorage.GetString(key,LocalStorageScope.Instance));
++    }
++    internal void ImportPaperCheckpoint(PaperCheckpoint c,DateTime boundary){
++        RequirePaperBtc();
++        if(c==null||c.Version!=1||c.Boundary!=boundary||boundary.Kind!=DateTimeKind.Utc||boundary!=Server.TimeInUtc||
++           c.Profile!=JsonSerializer.Serialize(RP.C)||state.Revision!=0||state.LastSignal!=default||state.EntryAt!=default||
++           nextSchedule!=default||nextExitAttempt!=default||nextCloseLog!=default||restored||
++           LocalStorage.GetString(key,LocalStorageScope.Instance)!=null||!PaperClock(c.NextSchedule)||!PaperClock(c.NextExitAttempt)||
++           !PaperClock(c.NextCloseLog)||c.WeekClose.HasValue&&!PaperClock(c.WeekClose.Value)||
++           !double.IsFinite(c.EarlyRiskFactor)||c.EarlyRiskFactor<0||c.StateJson==null||c.StateJson.Length>1_000_000)
++            throw new InvalidDataException("PAPER_BTC_CHECKPOINT_IDENTITY");
++        var x=JsonSerializer.Deserialize<State>(c.StateJson)??throw new InvalidDataException("PAPER_BTC_EMPTY_STATE");
++        ValidatePaperBtc(x,boundary);
++        if(c.LocalJson!=null){
++            var local=JsonSerializer.Deserialize<State>(c.LocalJson)??throw new InvalidDataException("PAPER_BTC_LOCAL_STATE");
++            Validate(local);if(local.Revision>x.Revision)throw new InvalidDataException("PAPER_BTC_LOCAL_REVISION");
++        }
++        state=x;nextSchedule=c.NextSchedule;nextExitAttempt=c.NextExitAttempt;nextCloseLog=c.NextCloseLog;
++        weekClose=c.WeekClose;marketOpen=c.MarketOpen;_earlyRiskFactor=c.EarlyRiskFactor;restored=c.Restored;
++        if(c.LocalJson!=null)LocalStorage.Values[key]=c.LocalJson;
++    }
++#endif
+     public override void OnTick()=>Manage(Server.TimeInUtc);
+     internal void InvalidateSchedule()=>nextSchedule=default;
+     void RefreshSchedule(DateTime now)
+--- a/RizanF3Medium/native_replay/SeedController.cs
++++ b/RizanF3Medium/native_replay/SeedController.cs
+@@ -181,5 +181,57 @@
+    Manage(host.Server.TimeInUtc);return;
+   }
+  }
++ // Restore only promoted streaming paper seed controllers; no historical tape,
++ // live receipts, order calls or externally connected host is admitted.
++ internal sealed record PaperCheckpoint(int Version,DateTime Boundary,string Config,double Friction,string? Manifest,
++   DateTime Deadline,DateTime NextEntry,DateTime Day,int Count,double Peak,double DD,bool Halted,
++   int Requests,int Unaffordable,int PostfillCloses,int Entries,DateTime? Graduated,double GraduationBalance,
++   int GateBlocks,bool CaaeGrowth,int CaaeBlocked,int CaaeHistoryCursor,CaaeShadowSelector.Checkpoint? Caae,
++   System.Text.Json.JsonElement[] CaaeApplied,DateTime NativeAt,SeedPoint[]? NativePoints,int NativeSignalTimes,long[] Recorded);
++ void RequirePaperCheckpoint(){
++  if(host.Account.IsLive||host.BrokerOpen!=null||host.BrokerClose!=null||host.BrokerModify!=null||host.BrokerMark!=null||
++     host.BeforeMarketFill!=null||host.PendingOrders.Count!=0||historicalDaily!=null||ownsDaily||gateDays!=null||tape.Count!=0||
++     c!=null&&NativeSeedManifest==null)
++    throw new InvalidDataException("PAPER_SEED_NOT_STREAMING_DISCONNECTED");
++ }
++ internal PaperCheckpoint ExportPaperCheckpoint(DateTime boundary){
++  RequirePaperCheckpoint();
++  if(boundary!=host.Server.TimeInUtc||boundary.Kind!=DateTimeKind.Utc)throw new InvalidDataException("PAPER_SEED_CLOCK");
++  return new(1,boundary,System.Text.Json.JsonSerializer.Serialize(c),friction,NativeSeedManifest,deadline,nextEntry,day,count,peak,dd,halted,
++   requests,unaffordable,postfillCloses,entries,graduated,graduationBalance,gateBlocks,caaeGrowth,caaeBlocked,caaeHistoryCursor,
++   caae?.ExportCheckpoint(boundary),caaeApplied.Select(x=>System.Text.Json.JsonSerializer.SerializeToElement(x)).ToArray(),
++   nativeAt,nativePoints?.ToArray(),nativeSignalTimes,recorded.OrderBy(i=>i).ToArray());
++ }
++ internal void ImportPaperCheckpoint(PaperCheckpoint s,DateTime boundary){
++  RequirePaperCheckpoint();
++  bool Through(DateTime time)=>time==default||time.Kind==DateTimeKind.Utc&&time<=boundary;
++  bool Clock(DateTime time)=>time==default||time.Kind==DateTimeKind.Utc;
++  if(s==null||s.Version!=1||s.Boundary!=boundary||boundary.Kind!=DateTimeKind.Utc||boundary!=host.Server.TimeInUtc||
++     s.Config!=System.Text.Json.JsonSerializer.Serialize(c)||s.Friction!=friction||s.Manifest!=NativeSeedManifest||
++     requests!=0||entries!=0||recorded.Count!=0||nativeSignalTimes!=0||caaeApplied.Count!=0||graduated.HasValue||
++     !Clock(s.Deadline)||!Clock(s.NextEntry)||!Through(s.Day)||!Through(s.NativeAt)||s.Graduated.HasValue&&!Through(s.Graduated.Value)||
++     !new[]{s.Peak,s.DD,s.GraduationBalance}.All(double.IsFinite)||s.Peak<=0||s.DD<0||
++     s.Requests<0||s.Entries<0||s.Entries>s.Requests||s.Unaffordable<0||s.PostfillCloses<0||s.PostfillCloses>s.Entries||
++     s.Count<0||s.Count>s.Requests||s.GateBlocks<0||s.CaaeBlocked<0||s.CaaeHistoryCursor<0||s.CaaeHistoryCursor>host.History.Count||
++     s.NativeSignalTimes<0||s.Recorded==null||s.Recorded.Distinct().Count()!=s.Recorded.Length||
++     s.Recorded.Any(id=>!host.History.Any(h=>h.PositionId==id&&h.Label.StartsWith("RZSEED|")))||
++     s.CaaeApplied==null||s.CaaeApplied.Any(x=>x.ValueKind!=System.Text.Json.JsonValueKind.Object)||
++     (s.Caae==null)!=(caae==null)||s.NativePoints!=null&&s.NativePoints.Any(p=>p==null||p.At!=s.NativeAt||p.Symbol is <0 or >1||
++     p.Side is not(1 or -1)||!double.IsFinite(p.Atr)||p.Atr<=0||!double.IsFinite(p.Anchor)))
++    throw new InvalidDataException("PAPER_SEED_CHECKPOINT_IDENTITY");
++  if(s.NativePoints!=null){
++   if(c==null||s.NativePoints.Any(p=>!MatchesSeedPolicy(p.At,p.Symbol,p.Side,p.Trend)))throw new InvalidDataException("PAPER_SEED_SIGNAL_POLICY");
++   foreach(var p in s.NativePoints)ValidateSeed(p.Symbol,p.Symbol,p.Trend,p.Atr);
++  }
++  var owned=host.Positions.Where(p=>p.Label.StartsWith("RZSEED|")).ToArray();
++  if(owned.Length>1||owned.Any(p=>p.StopLoss==null||p.TakeProfit==null)||owned.Length>0&&(s.Deadline==default||s.Entries==0))
++   throw new InvalidDataException("PAPER_SEED_POSITION_BOUNDARY");
++  if(s.Caae!=null)caae!.ImportCheckpoint(s.Caae,boundary);
++  deadline=s.Deadline;nextEntry=s.NextEntry;day=s.Day;count=s.Count;peak=s.Peak;dd=s.DD;halted=s.Halted;
++  requests=s.Requests;unaffordable=s.Unaffordable;postfillCloses=s.PostfillCloses;entries=s.Entries;graduated=s.Graduated;
++  graduationBalance=s.GraduationBalance;gateBlocks=s.GateBlocks;caaeGrowth=s.CaaeGrowth;caaeBlocked=s.CaaeBlocked;
++  caaeHistoryCursor=s.CaaeHistoryCursor;caaeApplied.AddRange(s.CaaeApplied.Cast<object>());
++  nativeAt=s.NativeAt;nativePoints=s.NativePoints?.ToList();nativeSignalTimes=s.NativeSignalTimes;recorded.UnionWith(s.Recorded);
++ }
+  public object Audit()=>new{Enabled,c,HandoffEquity=c==null?0:Goal,Entries=entries,Requests=requests,UnaffordableMinLot=unaffordable,PostfillBudgetCloses=postfillCloses,GraduatedUtc=graduated,GraduationBalance=graduationBalance,GrowthEnabled,Halted=halted,HandoffGate=c?.HandoffGate??"off",HandoffGateBlocks=gateBlocks,SeedMaxEquityDDPct=dd*100,SignalTimes=NativeSeedManifest!=null?nativeSignalTimes:tape.Count,CaaeSelection=caae?.Audit(),CaaeApplied=caaeApplied,CaaeBusyBlocks=caaeBlocked};
+ }
