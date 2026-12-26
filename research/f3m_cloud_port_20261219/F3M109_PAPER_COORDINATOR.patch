@@ -1,0 +1,32 @@
+--- a/RizanF3Medium/BrokerNativeEngine.cs
++++ b/RizanF3Medium/BrokerNativeEngine.cs
+@@ -17,7 +17,7 @@
+ 
+ // The financial model and selector are the original native sources. This adapter
+ // owns chronological input delivery; it never selects a donor from future results.
+-internal sealed class BrokerNativeEngine
++internal sealed partial class BrokerNativeEngine
+ {
+     internal sealed record Arm(NativeArmContext Scope, Simulation Wallet,DateTime Birth=default);
+     private readonly List<Arm> arms = new();
+@@ -66,8 +66,9 @@
+     }
+ 
+     internal BrokerNativeEngine(DateTime birth, F3mDailyFeed daily, double balance,
+-        Action<Host> connectPrimary, Action<Host>? connectShadow = null,NativeRecoveryBootstrap? recovery=null)
+-    {
++        Action<Host> connectPrimary, Action<Host>? connectShadow = null,NativeRecoveryBootstrap? recovery=null,F3mWalletEvidence? isolatedEvidence=null)
++    {
++        if(isolatedEvidence!=null&&(recovery!=null||connectShadow!=null))throw new InvalidDataException("ISOLATED_EVIDENCE_SCOPE");
+         this.birth = birth;this.connectPrimary=connectPrimary;
+         this.daily = daily;
+         configureShadow=connectShadow;
+@@ -85,7 +86,7 @@
+             }
+             pendingCohorts.AddRange(recovery.Plan.Where(a=>a.Role=="anniversary"));
+         }
+-        else evidence = new(birth);
++        else evidence = isolatedEvidence??new(birth);
+         foreach (var mode in F3mShadowBook.Modes)
+         foreach (int capital in F3mWalletEvidence.Capitals)
+         foreach (int cost in new[] { 1, 2 })
