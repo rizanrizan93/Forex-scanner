@@ -1,0 +1,13 @@
+--- a/RizanF3Medium/BrokerNativeEngine.cs
++++ b/RizanF3Medium/BrokerNativeEngine.cs
+@@ -68,7 +68,9 @@
+     internal BrokerNativeEngine(DateTime birth, F3mDailyFeed daily, double balance,
+         Action<Host> connectPrimary, Action<Host>? connectShadow = null,NativeRecoveryBootstrap? recovery=null,F3mWalletEvidence? isolatedEvidence=null)
+     {
+-        if(isolatedEvidence!=null&&(recovery!=null||connectShadow!=null))throw new InvalidDataException("ISOLATED_EVIDENCE_SCOPE");
++        if(isolatedEvidence!=null&&(recovery!=null||
++            connectShadow!=null&&(!(connectShadow.Target is IsolatedRuntime)||connectPrimary.Target!=connectShadow.Target)))
++            throw new InvalidDataException("ISOLATED_EVIDENCE_SCOPE");
+         this.birth = birth;this.connectPrimary=connectPrimary;
+         this.daily = daily;
+         configureShadow=connectShadow;
