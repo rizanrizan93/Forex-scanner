@@ -1,0 +1,24 @@
+--- a/research/f3m_a9/portfolio_bridge/dotnet/PortfolioBridgeClient.cs
++++ b/research/f3m_a9/portfolio_bridge/dotnet/PortfolioBridgeClient.cs
+@@ -39,6 +39,7 @@
+     private readonly TimeSpan _timeout;
+     private readonly Uri _endpoint;
+     internal bool Faulted { get; private set; }
++    internal string ConnectStage { get; private set; } = "transport";
+ 
+     public PortfolioBridgeClient(Uri endpoint, TimeSpan timeout, IPortfolioWire wire, bool testLoopback = false)
+     {
+@@ -57,8 +58,12 @@
+     {
+         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancel);
+         timeout.CancelAfter(_timeout);
++        ConnectStage = "transport";
+         await _wire.Connect(_endpoint, timeout.Token);
+-        return await Exchange(new { type = "hello", account, token, lease, contract = FrozenNative }, "ready", cancel);
++        ConnectStage = "hello";
++        var ready = await Exchange(new { type = "hello", account, token, lease, contract = FrozenNative }, "ready", cancel);
++        ConnectStage = "ready";
++        return ready;
+     }
+ 
+     public Task<JsonElement> GetSnapshot(CancellationToken cancel)=>Exchange(new{type="snapshot_get"},"snapshot",cancel);

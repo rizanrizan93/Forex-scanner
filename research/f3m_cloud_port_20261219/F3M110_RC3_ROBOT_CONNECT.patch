@@ -1,0 +1,22 @@
+--- a/RizanF3Medium/RizanF3MediumRobot.cs
++++ b/RizanF3Medium/RizanF3MediumRobot.cs
+@@ -90,7 +90,7 @@
+                 InstanceKey.Any(c=>!char.IsLetterOrDigit(c)))throw new InvalidOperationException("INSTANCE_KEY_ALPHANUMERIC_1_TO_12");
+             if(Account.Asset.Name!="USD"||Account.AccountType!=AccountType.Hedged)
+                 throw new InvalidOperationException("F3M_REQUIRES_USD_HEDGED_ACCOUNT");
+-            Print("F3M_STARTUP build=1.0.10-rc2 order={0} instance={1}",Order,InstanceKey);
++            Print("F3M_STARTUP build=1.0.10-rc3 order={0} instance={1}",Order,InstanceKey);
+             prefix="F3M:"+InstanceKey+"|";
+             symbols=new[]{EuroSymbol,GoldSymbol,BitcoinSymbol}.Select(Symbols.GetSymbol).ToArray();
+             if(symbols.Any(s=>s==null)||symbols.Select(s=>s.Name).Distinct().Count()!=3)
+@@ -113,8 +113,8 @@
+ 
+     private void StartEngine(){
+         startupStage="bridge_connect";
+-        session=new PortfolioRecoveryConnection(_=>Task.FromResult(new PortfolioBridgeClient(new Uri(BridgeWss),TimeSpan.FromSeconds(30),new CloudPortfolioWire(BeginInvokeOnMainThread))),accountNumber.ToString(CultureInfo.InvariantCulture),BridgeToken);
+-        session.Reconnect(worker!.Cancel).GetAwaiter().GetResult();
++        session=new PortfolioRecoveryConnection(_=>Task.FromResult(new PortfolioBridgeClient(new Uri(BridgeWss),TimeSpan.FromSeconds(30),new CloudPortfolioWire(BeginInvokeOnMainThread,phase=>Print("F3M_BRIDGE_WIRE {0}",phase)))),accountNumber.ToString(CultureInfo.InvariantCulture),BridgeToken);
++        session.ReconnectStartup(worker!.Cancel,(attempt,stage,reason,retry)=>BeginInvokeOnMainThread(()=>Print("F3M_BRIDGE_ATTEMPT attempt={0} phase={1} result={2} retry={3}",attempt,stage,reason,retry))).GetAwaiter().GetResult();
+         startupStage="journal_open";
+         BeginInvokeOnMainThread(()=>Print("F3M_BRIDGE_CONNECTED account={0}",accountNumber));
+         journal=new CloudBrokerJournal(session,InstanceKey+"_"+Order+"_V4",worker.Cancel);
