@@ -1,0 +1,103 @@
+--- a/RizanF3Medium/native_replay/Cp220GrowthSelector.cs
++++ b/RizanF3Medium/native_replay/Cp220GrowthSelector.cs
+@@ -291,6 +291,100 @@
+   confirmations++;if(fallback)fallbackSwitches++;if(selectedCohort!=null)cohortSwitches++;switches.Add(new{At=at,From=Mode,To=best,Wallet=wallet,Evidence=a,FallbackPairwise=fallback,Cohort=selectedCohort});Mode=best;lastSwitch=at;challenger=null;
+   if(episodeGuardEnabled){episodeStart=at;episodeStartBalance=wallet;}
+  }
++ // Explicit research checkpoint for the autonomous selector only. It is never
++ // used by the deployed engine until complete native-state parity is proven.
++ internal sealed record MarkState(DateTime At,double Normal,double Stress);
++ internal sealed record StreamState(string Mode,MarkState[] Marks);
++ internal sealed record CohortState(string Id,DateTime Birth,StreamState[] Streams);
++ internal sealed record SelectorConfiguration(bool MatchAll,bool Pairwise,bool Cohort,bool Guard,
++    bool Scale,bool MediumAnchor,bool AllBirths,bool YoungerDrought,bool WarmRecovery,int Dwell);
++ internal sealed record Checkpoint(int Version,SelectorConfiguration Configuration,string PrimaryId,string[] CohortIds,
++    string Mode,DateTime LastDay,DateTime LastSwitch,DateTime ChallengerDay,string? Challenger,
++    int Evaluations,int Missing,int Confirmations,int FallbackAttempts,int FallbackUsable,int FallbackSwitches,
++    int CohortAttempts,int CohortUsable,int CohortSwitches,DateTime WalletBirth,DateTime EpisodeStart,
++    DateTime LastFlatAt,DateTime LastComparableEvidenceDay,bool RecoveredWarmStart,
++    double EpisodeStartBalance,double LastFlatBalance,Dictionary<string,int> RejectionReasons,
++    System.Text.Json.JsonElement[] Switches,System.Text.Json.JsonElement[] EpisodeGuardRejections,
++    StreamState[] Streams,CohortState[] Cohorts);
++ SelectorConfiguration Configuration()=>new(global::NativeArmContext.GetSetting("RESEARCH_CP220F_MATCH_ALL")=="1",
++    PairwiseEnabled,CohortEnabled,episodeGuardEnabled,episodeScaleSupportEnabled,episodeMediumAnchorEnabled,
++    GuardAllCohortBirths,GateYoungerCohorts,WarmStartRecovery,MediumDwellDays);
++ static StreamState[] ExportStreams(Dictionary<string,Mark[]> values)=>values.Select(p=>
++    new StreamState(p.Key,p.Value.Select(m=>new MarkState(m.At,m.N,m.S)).ToArray())).ToArray();
++ internal Checkpoint ExportCheckpoint(){
++  if(autonomousPrimary==null||autonomousCohorts==null||!Enabled)
++   throw new InvalidDataException("SELECTOR_CHECKPOINT_AUTONOMOUS_ONLY");
++  return new(1,Configuration(),autonomousPrimary.Id,autonomousCohorts.Select(b=>b.Id).ToArray(),
++    Mode,lastDay,lastSwitch,challengerDay,challenger,evaluates,missing,confirmations,
++    fallbackAttempts,fallbackUsable,fallbackSwitches,cohortAttempts,cohortUsable,cohortSwitches,
++    walletBirth,episodeStart,lastFlatAt,lastComparableEvidenceDay,recoveredWarmStart,episodeStartBalance,lastFlatBalance,
++    new(rejectionReasons),switches.Select(x=>System.Text.Json.JsonSerializer.SerializeToElement(x)).ToArray(),
++    episodeGuardRejections.Select(x=>System.Text.Json.JsonSerializer.SerializeToElement(x)).ToArray(),
++    ExportStreams(streams),cohorts.Select(x=>new CohortState(x.Key,cohortBirth[x.Key],ExportStreams(x.Value))).ToArray());
++ }
++ internal void ImportCheckpoint(Checkpoint c,DateTime boundary){
++  if(c==null||c.Version!=1||autonomousPrimary==null||autonomousCohorts==null||!Enabled||
++     boundary.Kind!=DateTimeKind.Utc||c.Configuration!=Configuration()||c.PrimaryId!=autonomousPrimary.Id||
++     c.CohortIds==null||!c.CohortIds.SequenceEqual(autonomousCohorts.Select(b=>b.Id),StringComparer.Ordinal)||
++     evaluationsStarted()||c.Mode is not ("I" or "X" or "M")||
++     c.Challenger!=null&&(c.Challenger is not ("I" or "X" or "M")||c.Challenger==c.Mode)||
++     !ValidTime(c.LastDay)||!ValidTime(c.LastSwitch)||!ValidTime(c.ChallengerDay)||!ValidTime(c.WalletBirth)||
++     !ValidTime(c.EpisodeStart)||!ValidTime(c.LastFlatAt)||!ValidTime(c.LastComparableEvidenceDay)||
++     c.LastDay.TimeOfDay!=TimeSpan.Zero||c.ChallengerDay.TimeOfDay!=TimeSpan.Zero||
++     c.LastComparableEvidenceDay.TimeOfDay!=TimeSpan.Zero||
++     c.Evaluations<0||c.Missing<0||c.Missing>c.Evaluations||c.Confirmations<0||c.Confirmations>c.Evaluations||
++     c.FallbackAttempts<0||c.FallbackUsable<0||c.FallbackUsable>c.FallbackAttempts||c.FallbackSwitches<0||c.FallbackSwitches>c.FallbackUsable||
++     c.CohortAttempts<0||c.CohortUsable<0||c.CohortUsable>c.CohortAttempts||c.CohortSwitches<0||c.CohortSwitches>c.CohortUsable||
++     !double.IsFinite(c.EpisodeStartBalance)||!double.IsFinite(c.LastFlatBalance)||c.EpisodeStartBalance<0||c.LastFlatBalance<0||
++     c.RejectionReasons==null||c.RejectionReasons.Any(p=>string.IsNullOrWhiteSpace(p.Key)||p.Value<0)||
++     c.Switches==null||c.Switches.Length!=c.Confirmations||c.EpisodeGuardRejections==null||
++     c.Switches.Concat(c.EpisodeGuardRejections).Any(x=>x.ValueKind!=System.Text.Json.JsonValueKind.Object)||
++     c.Streams==null||c.Cohorts==null)
++   throw new InvalidDataException("SELECTOR_CHECKPOINT_CONFIG_OR_STATE");
++  bool ValidTime(DateTime t)=>t==default||(t.Kind==DateTimeKind.Utc&&t<=boundary);
++  bool evaluationsStarted()=>evaluates!=0||lastDay!=default||switches.Count!=0||streams.Count!=0||cohorts.Count!=0;
++  Dictionary<string,Mark[]> RestoreStreams(StreamState[] rows,bool allowEmpty){
++   if(rows==null||!(allowEmpty&&rows.Length==0)&&rows.Length!=3)
++    throw new InvalidDataException("SELECTOR_CHECKPOINT_STREAM_SET");
++   var output=new Dictionary<string,Mark[]>();
++   foreach(var row in rows){
++    if(row==null||row.Mode is not ("I" or "X" or "M")||row.Marks==null||output.ContainsKey(row.Mode))
++     throw new InvalidDataException("SELECTOR_CHECKPOINT_STREAM");
++    DateTime previous=default;
++    foreach(var mark in row.Marks){
++     if(mark==null||mark.At.Kind!=DateTimeKind.Utc||mark.At<=previous||mark.At>=c.LastDay||
++        !double.IsFinite(mark.Normal)||!double.IsFinite(mark.Stress)||mark.Normal<=0||mark.Stress<=0)
++      throw new InvalidDataException("SELECTOR_CHECKPOINT_MARK");
++     previous=mark.At;
++    }
++    output.Add(row.Mode,row.Marks.Select(m=>new Mark(m.At,m.Normal,m.Stress)).ToArray());
++   }
++   return output;
++  }
++  var restoredStreams=RestoreStreams(c.Streams,c.Evaluations==0);
++  var restoredCohorts=new Dictionary<string,(DateTime Birth,Dictionary<string,Mark[]> Streams)>();
++  if(c.Cohorts.Length!=(c.Evaluations==0?0:autonomousCohorts.Length))
++   throw new InvalidDataException("SELECTOR_CHECKPOINT_COHORT_COUNT");
++  foreach(var cohort in c.Cohorts){
++   if(cohort==null||!autonomousCohorts.Any(b=>b.Id==cohort.Id&&b.Birth==cohort.Birth)||
++      restoredCohorts.ContainsKey(cohort.Id))
++    throw new InvalidDataException("SELECTOR_CHECKPOINT_COHORT");
++   restoredCohorts.Add(cohort.Id,(cohort.Birth,RestoreStreams(cohort.Streams,false)));
++  }
++  // No mutable object is installed until all candidate components validate.
++  Mode=c.Mode;lastDay=c.LastDay;lastSwitch=c.LastSwitch;challengerDay=c.ChallengerDay;challenger=c.Challenger;
++  evaluates=c.Evaluations;missing=c.Missing;confirmations=c.Confirmations;
++  fallbackAttempts=c.FallbackAttempts;fallbackUsable=c.FallbackUsable;fallbackSwitches=c.FallbackSwitches;
++  cohortAttempts=c.CohortAttempts;cohortUsable=c.CohortUsable;cohortSwitches=c.CohortSwitches;
++  walletBirth=c.WalletBirth;episodeStart=c.EpisodeStart;lastFlatAt=c.LastFlatAt;
++  lastComparableEvidenceDay=c.LastComparableEvidenceDay;recoveredWarmStart=c.RecoveredWarmStart;
++  episodeStartBalance=c.EpisodeStartBalance;lastFlatBalance=c.LastFlatBalance;
++  foreach(var p in c.RejectionReasons)rejectionReasons.Add(p.Key,p.Value);
++  switches.AddRange(c.Switches.Select(x=>(object)x.Clone()));
++  episodeGuardRejections.AddRange(c.EpisodeGuardRejections.Select(x=>(object)x.Clone()));
++  foreach(var p in restoredStreams)streams.Add(p.Key,p.Value);
++  foreach(var p in restoredCohorts){cohortBirth.Add(p.Key,p.Value.Birth);cohorts.Add(p.Key,p.Value.Streams);}
++ }
+  public object Audit()=>new{Enabled,Mode,AutonomousEvidence=autonomousPrimary!=null,MatchAll=global::NativeArmContext.GetSetting("RESEARCH_CP220F_MATCH_ALL")=="1",RequiresPriorBtcForNewM=true,Hash=hash,Evaluations=evaluates,Missing=missing,Confirmations=confirmations,PairwiseEnabled,CohortEnabled,CohortHash=cohortHash,EpisodeGuardEnabled=episodeGuardEnabled,EpisodeScaleSupportEnabled=episodeScaleSupportEnabled,EpisodeMediumAnchorEnabled=episodeMediumAnchorEnabled,EpisodeGuardRejections=episodeGuardRejections,CohortAttempts=cohortAttempts,CohortUsable=cohortUsable,CohortSwitches=cohortSwitches,FallbackAttempts=fallbackAttempts,FallbackUsable=fallbackUsable,FallbackSwitches=fallbackSwitches,RejectionReasons=rejectionReasons,Switches=switches,Policy=$"14/28/84d paired growth 50/30/20; strictly prior common marks; {MediumDwellDays}d dwell, two evaluations; compare both costs, hard trailing DD60; no MC gate; native portfolio shadows not order-level counterfactuals"+(GuardAllCohortBirths?" | all-birth episode guard":"")+(GateYoungerCohorts?" | younger cohort gated by 84-day evidence drought":"")+(WarmStartRecovery?" | warm-start recovery with anniversary scale":"")};
+  public static void WarmRecoverySelfTest(){
+   var birth=new DateTime(2024,1,1,0,0,0,DateTimeKind.Utc);
