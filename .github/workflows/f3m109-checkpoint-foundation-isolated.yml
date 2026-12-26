@@ -1,0 +1,52 @@
+name: F3M isolated checkpoint foundation
+on:
+  push:
+    branches: [research/f3m-checkpoint-foundation-20261226]
+    paths:
+      - '.github/workflows/f3m109-checkpoint-foundation-isolated.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research/f3m_cloud_port_20261219
+      - uses: actions/download-artifact@v4
+        with:
+          name: F3M109_RC1_ISOLATED_RECOVERY_CANDIDATE
+          run-id: 50983614311
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/pinned-rc1
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Compile and exercise synthetic funding and checkpoint boundary only
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/research/f3m_cloud_port_20261219"
+          archive="$RUNNER_TEMP/pinned-rc1/F3M_V109_RC1_SOURCE.zip"
+          echo "bf3dd5a7a1aeea582fdaa123467223da6f420ee08df809ab4f93cf13c0298121  $archive" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/fixture"
+          unzip -q "$archive" -d "$RUNNER_TEMP/candidate"
+          (cd "$RUNNER_TEMP/candidate" && patch -p1 --batch --forward < "$src/F3M109_FUNDING_CHECKPOINT.patch")
+          cd "$RUNNER_TEMP/fixture"
+          cp "$RUNNER_TEMP/candidate/RizanF3Medium/FundingLifecycle.cs" .
+          cp "$src/F3M109CheckpointEnvelope.cs" "$src/F3M109CheckpointFixture.cs" .
+          cat > Fixture.csproj <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <Nullable>enable</Nullable>
+              <ImplicitUsings>enable</ImplicitUsings>
+            </PropertyGroup>
+          </Project>
+          EOF
+          dotnet run --project Fixture.csproj --configuration Release

@@ -1,0 +1,69 @@
+--- a/RizanF3Medium/FundingLifecycle.cs
++++ b/RizanF3Medium/FundingLifecycle.cs
+@@ -4,6 +4,12 @@
+ internal sealed record ExternalCashFlow(long Id,DateTime At,double Amount,double BalanceAfter,double? EquityAfter);
+ internal sealed record FundingBaseline(double Balance,double Equity,long[] TransactionIds,DateTime Observed);
+ 
++// Isolated checkpoint candidate: only the funding component, never a full
++// native-engine checkpoint by itself. Preserve broker receipt identities.
++internal sealed record FundingCheckpoint(int Version,long[] BaselineIds,ExternalCashFlow[] Seen,
++    DateTime LastFlow,DateTime LastObservation,long LastFlowId,double Units,double NavPeak,
++    double NetContribution,double? AdjustedMaximumDrawdown);
++
+ internal sealed class FundingLifecycle
+ {
+     private readonly Dictionary<long,ExternalCashFlow> seen=new();
+@@ -23,6 +29,53 @@
+         lastFlow=lastObservation=initial.Observed;lastFlowId=long.MinValue;
+         if(initial.Equity>0){units=initial.Equity;navPeak=1;}
+     }
++    internal FundingCheckpoint ExportCheckpoint()
++    {
++        var snapshot=new FundingCheckpoint(1,baseline.OrderBy(x=>x).ToArray(),
++            seen.Values.OrderBy(x=>x.At).ThenBy(x=>x.Id).ToArray(),lastFlow,lastObservation,lastFlowId,
++            units,navPeak,NetContribution,AdjustedMaximumDrawdown);
++        ValidateCheckpoint(snapshot);
++        return snapshot;
++    }
++
++    internal static FundingLifecycle ImportCheckpoint(FundingCheckpoint snapshot)
++    {
++        ValidateCheckpoint(snapshot);
++        var result=new FundingLifecycle(new FundingBaseline(0,0,snapshot.BaselineIds,snapshot.LastFlow))
++        {
++            lastFlow=snapshot.LastFlow,lastObservation=snapshot.LastObservation,lastFlowId=snapshot.LastFlowId,
++            units=snapshot.Units,navPeak=snapshot.NavPeak,NetContribution=snapshot.NetContribution,
++            AdjustedMaximumDrawdown=snapshot.AdjustedMaximumDrawdown
++        };
++        foreach(var flow in snapshot.Seen)result.seen.Add(flow.Id,flow);
++        return result;
++    }
++
++    private static void ValidateCheckpoint(FundingCheckpoint s)
++    {
++        if(s==null||s.Version!=1||s.BaselineIds==null||s.Seen==null||
++            s.LastFlow.Kind!=DateTimeKind.Utc||s.LastObservation.Kind!=DateTimeKind.Utc||s.LastFlow>s.LastObservation||
++            !double.IsFinite(s.Units)||!double.IsFinite(s.NavPeak)||s.NavPeak<0||!double.IsFinite(s.NetContribution)||
++            (s.AdjustedMaximumDrawdown is double dd&&(!double.IsFinite(dd)||dd<0||s.Units<0)))
++            throw new InvalidDataException("FUNDING_CHECKPOINT_INVALID");
++        var ids=new HashSet<long>(s.BaselineIds);
++        if(ids.Count!=s.BaselineIds.Length)throw new InvalidDataException("FUNDING_CHECKPOINT_BASELINE_DUPLICATE");
++        double net=0;
++        ExternalCashFlow? previous=null;
++        foreach(var f in s.Seen)
++        {
++            if(f==null||!ids.Add(f.Id)||f.At.Kind!=DateTimeKind.Utc||f.At>s.LastObservation||
++                !double.IsFinite(f.Amount)||f.Amount==0||!double.IsFinite(f.BalanceAfter)||
++                (f.EquityAfter.HasValue&&!double.IsFinite(f.EquityAfter.Value))||
++                (previous!=null&&(f.At<previous.At||(f.At==previous.At&&f.Id<=previous.Id))))
++                throw new InvalidDataException("FUNDING_CHECKPOINT_RECEIPT_INVALID");
++            net+=f.Amount;previous=f;
++        }
++        if(!double.IsFinite(net)||net!=s.NetContribution||
++            (previous==null?s.LastFlowId!=long.MinValue:previous.Id!=s.LastFlowId||previous.At!=s.LastFlow))
++            throw new InvalidDataException("FUNDING_CHECKPOINT_TOTAL_OR_CURSOR_MISMATCH");
++    }
++
+     private void Mark(double equity)
+     {
+         if(AdjustedMaximumDrawdown is not double dd||units<=0)return;
