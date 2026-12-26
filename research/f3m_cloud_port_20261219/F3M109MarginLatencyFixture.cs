@@ -34,7 +34,7 @@ internal static class F3M109MarginLatencyFixture
             w.InstallObservedLatency(id,(wallet,after,due)=>{
                 calls.Add(new(wallet,after,due));
                 return new[]{new PaperMarketFrame(due,new[]{
-                    new BrokerQuote("EURUSD",due,1.1002,1.1003),
+                    new BrokerQuote("EURUSD",due,1.1,1.1001),
                     new BrokerQuote("XAUUSD",due,2600,2600.2),
                     new BrokerQuote("BTCUSD",due,50000,50012)})};
             });
@@ -72,6 +72,7 @@ internal static class F3M109MarginLatencyFixture
         wrongId.Scope.Run(()=>Reject(()=>wrongId.Wallet.ImportPaperSimulation(cut,id,cap),"checkpoint-altered-receipt-identity-rejected-"+cost));
         Minute(full,cap,true,false);Minute(fresh,cap,true,false);
         var next=cap.AddMinutes(1);var active=Export(fresh,id,next);
+        Console.WriteLine($"F3M_MARGIN_LATENCY_BOUNDARY cost={cost} calls={fresh.Calls.Count} requests={active.Wallet.Requests} open={active.Wallet.Open.Length} closed={active.Wallet.Closed.Length} margin={active.Wallet.Margin:R} postfill={active.Seed.PostfillCloses}");
         Check(fresh.Calls.Count==1&&full.Calls.SequenceEqual(fresh.Calls)&&active.Wallet.Open.Length==1&&active.Wallet.Margin>0,
             "checkpoint-native-delayed-receipt-and-margin-"+cost);
         Check(Math.Abs(active.Wallet.Margin-active.Wallet.Open.Sum(p=>p.Units*active.Wallet.Contracts.Single(s=>s.Symbol==p.Symbol).Ask*.005))<1e-8,
