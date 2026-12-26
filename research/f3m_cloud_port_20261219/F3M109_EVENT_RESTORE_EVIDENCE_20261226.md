@@ -1,0 +1,10 @@
+# F3 Medium — journal event phase incident evidence, 24 Dec 2026
+User-supplied cTrader journal screenshot identifies build 1.0.9-rc1, instance F3M106, and order setting Yes. Visible sequence on 24 Dec UTC:
+- 11:48:02.093 Startup wait at journal_restore_events, managed_mb=150.6.
+- 11:48:09.731 Startup progress at journal_restore_events, managed_mb=158.5, symbol=-, bars=0, requested=2023-01-01T00:00Z.
+- 11:48:16.904 Starting cBot.
+- 11:48:17.734 Instance started; startup build 1.0.9-rc1.
+The gap from final visible progress to starting is 7.173 s; no stop/exception/killed/termination cause visible. User reports unintended restart. VPS bridge historical audit last started 22 Dec 13:30:57 WIB, so separate VPS restart on 24 Dec unsupported. Managed memory not process RSS; cTrader Cloud termination reason remains unknown. Full prefix reapplication is O(number of events); observed current journal exceeds 1.7M records. Existing gap cursor correction is separately qualified on synthetic tests but no production replacement has been made.
+
+## Event-phase candidate
+New disconnected benchmark focuses on Open/Tick/Close native wallet processing (not the prior signal/bootstrap benchmark). Candidate replaces three frequently reflected source invocations with exact bound delegates, with a separately compiled reference path; no strategy, quote, margin, risk, financial formula, account, journal, order permission, or live endpoint change. Benchmarks 240 minutes, 14,160 synthetic ticks across 24 shadows plus primary, fingerprints before/after; full isolated port regression plus build. This is an event-stage compute microbenchmark, not transport or real journal recovery and not a durable checkpoint. Must preserve exact tested results and show measurable performance improvement before further testing; no deployment artifact. Complete native checkpoint serialization still required for asymptotic recovery improvement; verify entire causal state and receipt prefix rather than skip any historical events. No change to running cBot or VPS.
