@@ -1,5 +1,5 @@
 {
   "scope": "read_only_no_account_lease_no_orders",
-  "reason": "Scheduled read-only observation and native comparison; weekend session coverage and journal progress",
-  "requested_utc": "2026-12-25T23:02:19.132Z"
+  "reason": "Scheduled read-only weekend observation and native comparator, F3M106 V4",
+  "requested_utc": "2026-12-26T01:02:48.724Z"
 }
