@@ -1,0 +1,88 @@
+--- a/RizanF3Medium/RizanF3MediumRobot.cs
++++ b/RizanF3Medium/RizanF3MediumRobot.cs
+@@ -518,16 +518,15 @@
+         }
+         // Recover feature chronology only from the broker's completed bars. No
+         // fabricated intraminute path or historical broker orders are generated.
+-        while(!opened&&logical<Floor(now))
+-        {
+-            var rows=new Row?[3];
+-            rows=main!.Invoke(()=>{
+-                var result=new Row?[3];for(int sid=0;sid<3;sid++){int index=bars[sid].OpenTimes.GetIndexByExactTime(logical);if(index>=0)result[sid]=Bar(sid,index);}return result;
++        GapMinuteCursor.CatchUp(()=>logical,Floor(now),()=>opened,minute=>{
++            var rows=main!.Invoke(()=>{
++                var result=new Row?[3];for(int sid=0;sid<3;sid++){int index=bars[sid].OpenTimes.GetIndexByExactTime(minute);if(index>=0)result[sid]=Bar(sid,index);}return result;
+             });
+             if(rows[1] is Row gold)rows[1]=gold with{Roll=RollAt(gold.At)};
+-            Record(new("Gap",logical,now,Frame:new(logical,rows[0],rows[1],rows[2])));
+-            logical=logical.AddMinutes(1);
+-        }
++            // Record applies the Gap and already advances logical by one minute.
++            // There is intentionally no second advance in the caller.
++            Record(new("Gap",minute,now,Frame:new(minute,rows[0],rows[1],rows[2])));
++        });
+         if(opened||logical!=Floor(now))return;
+         var quotes=new Row?[3];bool any=false;
+         for(int sid=0;sid<3;sid++)
+--- /dev/null
++++ b/RizanF3Medium/GapMinuteCursor.cs
+@@ -0,0 +1,19 @@
++namespace Rizan.CTrader;
++
++// Single owner of cursor progress: the recorded Gap event's Apply operation.
++// This helper is shared by the actual catch-up loop and native offline fixtures.
++internal static class GapMinuteCursor
++{
++    internal static void CatchUp(Func<DateTime> current,DateTime through,Func<bool> opened,Action<DateTime> record)
++    {
++        while(!opened()&&current()<through)
++        {
++            var minute=current();
++            record(minute);
++            // Fail closed on a no-progress, skipped-minute, or unexpected open
++            // transition instead of silently emitting a discontinuous timeline.
++            if(opened()||current()!=minute.AddMinutes(1))
++                throw new InvalidDataException("F3M_GAP_CURSOR_NOT_EXACTLY_ONE_MINUTE");
++        }
++    }
++}
+--- a/port-tests/Program.cs
++++ b/port-tests/Program.cs
+@@ -9,6 +9,37 @@
+ void Test(string name,Action body){body();results.Add(new{name,pass=true});Console.WriteLine("PASS "+name);}
+ void Check(bool ok,string reason){if(!ok)throw new Exception(reason);}
+ 
++Test("gap_catchup_records_every_minute_and_rejects_double_advance",()=>{
++    var start=new DateTime(2026,12,26,1,37,0,DateTimeKind.Utc);
++    // Inject the composite effect of the actual Record -> Apply(Gap) path:
++    // append one recorded minute and advance its logical clock exactly once.
++    DateTime clock=start;
++    var journal=new List<DateTime>();
++    void RecordGap(DateTime minute){journal.Add(minute);clock=minute.AddMinutes(1);}
++    GapMinuteCursor.CatchUp(()=>clock,start.AddMinutes(20),()=>false,RecordGap);
++    Check(journal.SequenceEqual(Enumerable.Range(0,20).Select(i=>start.AddMinutes(i))),
++        "Gap catch-up skipped, repeated, or reordered a completed minute");
++    Check(clock==start.AddMinutes(20),"Gap catch-up did not reach boundary");
++    GapMinuteCursor.CatchUp(()=>clock,start.AddMinutes(20),()=>false,RecordGap);
++    Check(journal.Count==20,"Already-caught-up minute was duplicated");
++    // Simulate a restart from a fully applied journal prefix.
++    clock=journal[9].AddMinutes(1);
++    var suffix=new List<DateTime>();
++    GapMinuteCursor.CatchUp(()=>clock,start.AddMinutes(20),()=>false,minute=>{
++        suffix.Add(minute);clock=minute.AddMinutes(1);
++    });
++    Check(suffix.SequenceEqual(journal.Skip(10)),"Resumed gap suffix differs from original prefix");
++    // A duplicate advancement, as in RC1, must never silently skip a minute.
++    foreach(int advance in new[]{0,2}){
++        clock=start;bool denied=false;
++        try{GapMinuteCursor.CatchUp(()=>clock,start.AddMinutes(20),()=>false,minute=>clock=minute.AddMinutes(advance));}
++        catch(InvalidDataException e){denied=e.Message=="F3M_GAP_CURSOR_NOT_EXACTLY_ONE_MINUTE";}
++        Check(denied,"Invalid cursor advancement was not rejected");
++    }
++    clock=start;bool called=false;
++    GapMinuteCursor.CatchUp(()=>clock,start.AddMinutes(20),()=>true,_=>called=true);
++    Check(!called,"Catch-up should not consume an open minute");
++});
+ Test("original_18_wallet_fixture",F3mBrokerWalletTests.Run);
+ Test("original_medium_40_selector_fixtures",Cp220GrowthSelector.SelfTest);
+ Test("original_warm_recovery_policy",Cp220GrowthSelector.WarmRecoverySelfTest);
