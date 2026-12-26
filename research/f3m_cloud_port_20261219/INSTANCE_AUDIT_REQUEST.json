@@ -1,5 +1,5 @@
 {
   "scope": "read_only_no_account_lease_no_orders",
-  "reason": "Owner-requested one-time fresh VPS health, bridge and journal observation after repeated Cloud cBot restart; no comparator export",
-  "requested_utc": "2026-12-26T01:57:17.128Z"
+  "reason": "Owner-requested post-deployment F3M110 RC2 fresh bridge/lease and journal observation; no comparator export",
+  "requested_utc": "2026-12-26T11:59:04.054Z"
 }
