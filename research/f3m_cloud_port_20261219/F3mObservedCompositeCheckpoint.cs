@@ -31,3 +31,30 @@ internal sealed partial class BrokerNativeEngine
         return (engine,signals);
     }
 }
+
+// Checkpoint-only typed codec. NaN is a native, explicitly admitted
+// uninitialized indicator sentinel, not a missing quote or a broker price.
+// Finite numbers remain JSON numbers; infinities and arbitrary strings fail.
+// Import validators still enforce each field's native domain and chronology.
+internal static class F3mDurableJson
+{
+    internal static readonly System.Text.Json.JsonSerializerOptions Options=Create();
+    static System.Text.Json.JsonSerializerOptions Create(){
+        var o=new System.Text.Json.JsonSerializerOptions();
+        o.Converters.Add(new NativeDouble());
+        return o;
+    }
+    sealed class NativeDouble : System.Text.Json.Serialization.JsonConverter<double>
+    {
+        public override double Read(ref System.Text.Json.Utf8JsonReader reader,Type type,System.Text.Json.JsonSerializerOptions options){
+            if(reader.TokenType==System.Text.Json.JsonTokenType.Number&&reader.TryGetDouble(out double v)&&double.IsFinite(v))return v;
+            if(reader.TokenType==System.Text.Json.JsonTokenType.String&&reader.ValueTextEquals("NaN"))return double.NaN;
+            throw new System.Text.Json.JsonException("CHECKPOINT_INVALID_DOUBLE");
+        }
+        public override void Write(System.Text.Json.Utf8JsonWriter writer,double value,System.Text.Json.JsonSerializerOptions options){
+            if(double.IsFinite(value))writer.WriteNumberValue(value);
+            else if(double.IsNaN(value))writer.WriteStringValue("NaN");
+            else throw new System.Text.Json.JsonException("CHECKPOINT_INFINITE_DOUBLE");
+        }
+    }
+}

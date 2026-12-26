@@ -66,6 +66,10 @@ internal static class F3M110CheckpointWireFixture
         var certificate=await wire.Certify(b.Sequence,1,c);
         Check(certificate?.Observed==b.Observed&&certificate.Digest==b.Digest,"checkpoint-wire-exact-observed-clock");
         var bytes=new byte[420000];new Random(109).NextBytes(bytes);
+        var sentinel=F3mCheckpointWire.Decode<double[]>(F3mCheckpointWire.Encode(new[]{0.0,double.NaN,1.25}));
+        Check(sentinel.Length==3&&sentinel[0]==0&&double.IsNaN(sentinel[1])&&sentinel[2]==1.25,"checkpoint-wire-native-nan-roundtrip");
+        bool infinityRejected=false;try{F3mCheckpointWire.Encode(double.PositiveInfinity);}catch(JsonException){infinityRejected=true;}
+        Check(infinityRejected,"checkpoint-wire-infinity-reject");
         var expected=new Payload("synthetic",bytes);var encoded=F3mCheckpointWire.Encode(expected);
         await wire.Publish(certificate!,schema,encoded,c);
         Check(b.Parts.Count>1&&b.Published,"checkpoint-wire-chunked-publish");

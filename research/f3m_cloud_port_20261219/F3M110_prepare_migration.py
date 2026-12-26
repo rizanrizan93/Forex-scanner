@@ -119,6 +119,7 @@ internal sealed class OfflineCompare : IDisposable
     private int bootstrapChunks;
     private string? terminalStatus;
     private string? exceptionType;
+    private string? migrationStage;
     private static DateTime Floor(DateTime value)=>value.AddTicks(-(value.Ticks%TimeSpan.TicksPerMinute));
 
     private static IEnumerable<RecordAt> ReadRows(TextReader input)
@@ -224,7 +225,7 @@ internal sealed class OfflineCompare : IDisposable
         catch(CompareStop e){terminalStatus=e.Code;}
         catch(Exception e){terminalStatus=matcher.FirstError??"NATIVE_REPLAY_OR_INPUT_FAILURE";exceptionType=e.GetType().Name;}
         return new{
-            version="F3M110_MIGRATION_V1",terminalStatus,exceptionType,ready,bootstrapChunks,restoredCheckpoint,checkpointBytes,
+            version="F3M110_MIGRATION_V1",terminalStatus,exceptionType,migrationStage,ready,bootstrapChunks,restoredCheckpoint,checkpointBytes,
             completedThrough,currentEvent,lastObserved,eventCounts,
             shadowWallets=engine?.ActiveShadowWallets,donor=engine?.Mode,
             brokerBalance=cached?.Balance,brokerEquity=cached?.Equity,brokerMargin=cached?.Margin,
@@ -271,27 +272,33 @@ internal sealed class OfflineCompare : IDisposable
     void CaptureAndRestore(JournalHeader header,MigrationPlan plan,string digest,string outputFile){
         if(opened||cached==null||funding==null||engine?.PrimaryFunded!=true||matcher.Remaining!=0||replayPaper.Count!=0)
             throw new CompareStop("MIGRATION_NOT_QUIESCENT");
+        migrationStage="broker_anchor";
         var p=new F3mBrokerRecoveryAnchor.Prefix(header.Account,"F3M106_Yes_V4",plan.Target,digest,logical,plan.Observed);
         F3mBrokerRecoveryAnchor.State? anchor=null;
         engine.Primary.Scope.Run(()=>anchor=F3mBrokerRecoveryAnchor.Capture(p,cached,engine.PrimaryHost.History.ToArray(),
             booked,deliveredClosed.Keys,knownFunding.Keys,funding,peak,dd));
         var certificate=new Certificate(plan.Target,digest,logical,plan.Observed);
+        migrationStage="native_export";
         var native=engine.ExportIsolatedComposite(signals!,logical,plan.Observed,anchor,p);
         var envelope=new DurableState(1,header,certificate,native,anchor,funding.ExportCheckpoint(),peak,dd);
-        byte[] json=JsonSerializer.SerializeToUtf8Bytes(envelope);
+        migrationStage="checkpoint_encode";
+        byte[] json=JsonSerializer.SerializeToUtf8Bytes(envelope,F3mDurableJson.Options);
         if(json.Length>96*1024*1024)throw new CompareStop("MIGRATION_DECODED_BUDGET");
         using(var file=new FileStream(outputFile,FileMode.CreateNew,FileAccess.Write))
         using(var gz=new GZipStream(file,CompressionLevel.Fastest))gz.Write(json);
         byte[] bytes=File.ReadAllBytes(outputFile);
         if(bytes.Length>16*1024*1024||bytes.Length==0)throw new CompareStop("MIGRATION_COMPRESSED_BUDGET");
+        migrationStage="checkpoint_decode";
         DurableState decoded;
         using(var file=File.OpenRead(outputFile))
         using(var gz=new GZipStream(file,CompressionMode.Decompress))
-            decoded=JsonSerializer.Deserialize<DurableState>(gz)??throw new CompareStop("MIGRATION_DECODE");
-        if(!JsonSerializer.SerializeToUtf8Bytes(decoded).SequenceEqual(json))throw new CompareStop("MIGRATION_PAYLOAD_NOT_EXACT");
+            decoded=JsonSerializer.Deserialize<DurableState>(gz,F3mDurableJson.Options)??throw new CompareStop("MIGRATION_DECODE");
+        if(!JsonSerializer.SerializeToUtf8Bytes(decoded,F3mDurableJson.Options).SequenceEqual(json))throw new CompareStop("MIGRATION_PAYLOAD_NOT_EXACT");
+        migrationStage="native_import";
         var restored=BrokerNativeEngine.ImportIsolatedComposite(decoded.Native,logical,plan.Observed,Runtime(),decoded.Broker,p,birth.AddYears(-2).Year);
+        migrationStage="native_recapture";
         var recapture=restored.Engine.ExportIsolatedComposite(restored.Signals,logical,plan.Observed,decoded.Broker,p);
-        if(!JsonSerializer.SerializeToUtf8Bytes(recapture).SequenceEqual(JsonSerializer.SerializeToUtf8Bytes(native)))
+        if(!JsonSerializer.SerializeToUtf8Bytes(recapture,F3mDurableJson.Options).SequenceEqual(JsonSerializer.SerializeToUtf8Bytes(native,F3mDurableJson.Options)))
             throw new CompareStop("MIGRATION_RESTORED_STATE_MISMATCH");
         engine=restored.Engine;signals=restored.Signals;daily=signals.CheckpointDaily;
         funding=FundingLifecycle.ImportCheckpoint(decoded.Funding);cached=decoded.Broker!.Broker;foreign=cached.Foreign;
@@ -300,11 +307,11 @@ internal sealed class OfflineCompare : IDisposable
         foreach(var id in decoded.Broker.Delivered)deliveredClosed.TryAdd(id,0);
         foreach(var id in decoded.Broker.KnownFunding)knownFunding.TryAdd(id,0);
         checkpointBytes=bytes.Length;
-        var schema=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes("F3M110-RC1:observed-primary:coordinator-v2:composite-v1:funding-v1:journal-v4"))).ToLowerInvariant();
+        var schema=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes("F3M110-RC2:observed-primary:coordinator-v2:composite-v1:funding-v1:journal-v4:nan-sentinel"))).ToLowerInvariant();
         var manifest=new{head=plan.Head,sequence=plan.Target,digest,boundary=logical,observed=plan.Observed,schema_id=schema,size=bytes.Length,
             sha=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()};
         File.WriteAllText(outputFile+".meta",JsonSerializer.Serialize(manifest));
-        restoredCheckpoint=true;
+        restoredCheckpoint=true;migrationStage="suffix";
     }
     public void Dispose()=>bootstrap?.Dispose();
     // Exact pure adapter methods recovered from the pinned V108 source.
@@ -322,6 +329,9 @@ internal static class AuditProgram
     }
     static object SelfTest()
     {
+        var sentinel=JsonSerializer.Deserialize<double[]>(JsonSerializer.Serialize(new[]{0.0,double.NaN,1.25},F3mDurableJson.Options),F3mDurableJson.Options)!;
+        Check(sentinel.Length==3&&sentinel[0]==0&&double.IsNaN(sentinel[1])&&sentinel[2]==1.25);
+        bool infinityRejected=false;try{JsonSerializer.Serialize(double.PositiveInfinity,F3mDurableJson.Options);}catch(JsonException){infinityRejected=true;}Check(infinityRejected);
         string request="OPEN|Buy|EURUSD|1000|SYNTHETIC|5|6";
         var success=new BrokerResult(true,null,"",null!,request);
         var denied=new BrokerResult(false,null,"BROKER_MARGIN_OVER_50_PERCENT",null!,request);
@@ -342,7 +352,7 @@ internal static class AuditProgram
         // Synthetic discontinuous journal must fail before any native replay.
         var discontinuous=JsonSerializer.SerializeToElement(cmp.Run(new StringReader("{\"Sequence\":2,\"Kind\":\"Header\",\"Data\":{}}\n")));
         Check(discontinuous.GetProperty("terminalStatus").GetString()=="JOURNAL_SEQUENCE_DISCONTINUITY");
-        return new{status="SYNTHETIC_MATCHER_AND_FROZEN_RESOURCE_PASS",fixtures=9,
+        return new{status="SYNTHETIC_MATCHER_AND_FROZEN_RESOURCE_PASS",fixtures=11,
             realJournalRead=false,realOrders=0,liveParityVerified=false};
     }
     public static int Main(string[] args)

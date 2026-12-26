@@ -12,7 +12,7 @@ public sealed partial class RizanF3Medium
     // Schema is pinned to these state adapters, not the SDK module GUID. A
     // change to serialized semantics requires a new schema and migration.
     static readonly string CheckpointSchema=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(
-        "F3M110-RC1:observed-primary:coordinator-v2:composite-v1:funding-v1:journal-v4"))).ToLowerInvariant();
+        "F3M110-RC2:observed-primary:coordinator-v2:composite-v1:funding-v1:journal-v4:nan-sentinel"))).ToLowerInvariant();
     JournalHeader? checkpointHeader;
     F3mCheckpointWire? durableWire;
     F3mCheckpointWire.UploadState? pendingCheckpoint;
@@ -145,10 +145,10 @@ public sealed partial class RizanF3Medium
             }
             var state=engine.ExportIsolatedComposite(signals!,c.Boundary,c.Observed,anchor,prefix);
             encoded=F3mCheckpointWire.Encode(new DurableState(1,checkpointHeader,c,state,anchor,funding.ExportCheckpoint(),peak,dd));
-        }catch(InvalidDataException e){
+        }catch(Exception e) when(e is InvalidDataException or System.Text.Json.JsonException or ArgumentException){
             // Not every completed minute is a quiescent native checkpoint cut.
             // Do not manufacture a compatible state or alter the journal.
-            BeginInvokeOnMainThread(()=>Print("F3M_CHECKPOINT_DEFERRED reason={0}",e.Message));return;
+            BeginInvokeOnMainThread(()=>Print("F3M_CHECKPOINT_DEFERRED reason={0}",e is InvalidDataException?e.Message:e.GetType().Name));return;
         }
         pendingCheckpoint=durableWire.BeginUpload(c,CheckpointSchema,encoded,worker.Cancel).GetAwaiter().GetResult();
         BeginInvokeOnMainThread(()=>Print("F3M_CHECKPOINT_STAGED seq={0} bytes={1}",c.Sequence,encoded.Length));

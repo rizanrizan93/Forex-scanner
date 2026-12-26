@@ -14,7 +14,7 @@
              if(Account.Asset.Name!="USD"||Account.AccountType!=AccountType.Hedged)
                  throw new InvalidOperationException("F3M_REQUIRES_USD_HEDGED_ACCOUNT");
 -            Print("F3M_STARTUP build=1.0.9-rc1 order={0} instance={1}",Order,InstanceKey);
-+            Print("F3M_STARTUP build=1.0.10-rc1 order={0} instance={1}",Order,InstanceKey);
++            Print("F3M_STARTUP build=1.0.10-rc2 order={0} instance={1}",Order,InstanceKey);
              prefix="F3M:"+InstanceKey+"|";
              symbols=new[]{EuroSymbol,GoldSymbol,BitcoinSymbol}.Select(Symbols.GetSymbol).ToArray();
              if(symbols.Any(s=>s==null)||symbols.Select(s=>s.Name).Distinct().Count()!=3)

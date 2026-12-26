@@ -7,7 +7,7 @@ MODULE=Path('/opt/rizan-f3m/research/f3m_a9/portfolio_bridge/checkpoint_store.py
 STREAM='F3M106_Yes_V4'
 HEAD=1711387
 SHA='4d99fa9470fc2cd2d576ea12903717ef9f90920dc689694a7443e7533a16f973'
-SCHEMA=hashlib.sha256(b'F3M110-RC1:observed-primary:coordinator-v2:composite-v1:funding-v1:journal-v4').hexdigest()
+SCHEMA=hashlib.sha256(b'F3M110-RC2:observed-primary:coordinator-v2:composite-v1:funding-v1:journal-v4:nan-sentinel').hexdigest()
 def require(ok,code):
     if not ok:raise RuntimeError(code)
 def ram():

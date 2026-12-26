@@ -128,7 +128,7 @@ internal sealed class F3mCheckpointWire
         using(var bounded=new LimitStream(target,MaxCompressed))
         using(var gzip=new GZipStream(bounded,CompressionLevel.Fastest,leaveOpen:true))
         using(var input=new LimitStream(gzip,MaxDecoded))
-            JsonSerializer.Serialize(input,value);
+            JsonSerializer.Serialize(input,value,global::F3mDurableJson.Options);
         return target.ToArray();
     }
     internal static T Decode<T>(byte[] bytes){
@@ -136,7 +136,7 @@ internal sealed class F3mCheckpointWire
         using var source=new MemoryStream(bytes,false);
         using var gzip=new GZipStream(source,CompressionMode.Decompress);
         using var bounded=new LimitStream(gzip,MaxDecoded);
-        return JsonSerializer.Deserialize<T>(bounded)??throw new InvalidDataException("CHECKPOINT_NULL");
+        return JsonSerializer.Deserialize<T>(bounded,global::F3mDurableJson.Options)??throw new InvalidDataException("CHECKPOINT_NULL");
     }
     sealed class LimitStream:Stream{
         readonly Stream inner;readonly long limit;long count;
