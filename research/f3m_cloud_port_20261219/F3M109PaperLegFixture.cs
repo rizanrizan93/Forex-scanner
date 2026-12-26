@@ -59,7 +59,15 @@ internal static class F3M109PaperLegFixture
         }
         var boundary=T.AddSeconds(4);
         Check(Json(F3mPaperWalletCheckpoint.Export(full.Host,id,boundary))==Json(F3mPaperWalletCheckpoint.Export(fresh.Host,id,boundary)),"paper-leg-wallet-suffix-exact-"+id);
-        Check(Json(full.Leg.ExportPaperCheckpoint(boundary))==Json(fresh.Leg.ExportPaperCheckpoint(boundary)),"paper-leg-native-suffix-exact-"+id);
+        var a=full.Leg.ExportPaperCheckpoint(boundary);var b=fresh.Leg.ExportPaperCheckpoint(boundary);
+        if(Json(a)!=Json(b)){
+            using var ja=JsonDocument.Parse(Json(a));using var jb=JsonDocument.Parse(Json(b));
+            foreach(var prop in ja.RootElement.EnumerateObject())
+                if(prop.Value.GetRawText()!=jb.RootElement.GetProperty(prop.Name).GetRawText())
+                    Console.WriteLine("F3M_PAPER_LEG_DIFF "+id+" "+prop.Name);
+        }
+        Check(Json(a)==Json(b),"paper-leg-native-suffix-exact-"+id);
+        if(xau&&cost==1)Check(!a.TrackedAttached&&a.DetachedTrackedJson!=null,"paper-leg-xau-detached-pre-refresh-basket-"+id);
         Console.WriteLine($"F3M_PAPER_LEG_RESULT {id} beforeAckRequests={wp.Requests} afterAckRequests={fresh.Host.Requests} positions={fresh.Host.Positions.Count} exact=true liveQualified=false");
     }
     internal static void Run(){
