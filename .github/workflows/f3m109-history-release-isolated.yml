@@ -4,6 +4,7 @@ on:
     branches: [research/f3m-historical-memory-release-20261226]
     paths:
       - '.github/workflows/f3m109-history-release-isolated.yml'
+      - 'research/f3m_cloud_port_20261219/F3M109_HISTORICAL_INPUT_RELEASE.patch'
   workflow_dispatch:
 permissions:
   contents: read
