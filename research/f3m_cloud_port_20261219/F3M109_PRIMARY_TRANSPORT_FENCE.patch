@@ -1,0 +1,34 @@
+--- a/RizanF3Medium/native_replay/ApiStubs.cs
++++ b/RizanF3Medium/native_replay/ApiStubs.cs
+@@ -25,6 +25,7 @@
+  public IEnumerable<HistoricalTrade> HistoryForLabel(string symbol,string label){IndexHistory();return historyLabels.TryGetValue((symbol,label),out var l)?l:Array.Empty<HistoricalTrade>();}
+  public IEnumerable<HistoricalTrade> HistoryForBasket(string symbol,string prefix){IndexHistory();return historyBaskets.TryGetValue((symbol,prefix),out var l)?l:Array.Empty<HistoricalTrade>();}
+  public IAccount Account{get;}=new();public SymbolsCollection Symbols{get;}=new();public Symbol Symbol=>Symbols.GetSymbol(SymbolName);public string SymbolName{get;set;}="XAUUSD";public List<Position> Positions{get;}=new();public List<HistoricalTrade> History{get;}=new();public List<object> PendingOrders{get;}=new();public IServer Server{get;}=new();public LocalStorage LocalStorage{get;}=new();public TimerObject Timer{get;}=new();public MarketData MarketData{get;}=new();public Action? BeforeMarketFill;
++ internal bool CheckpointTransportFenced;
+  public Action? BrokerMark;
+  public Func<TradeType,string,double,string,double,double,string,TradeResult>? BrokerOpen;
+  public Func<Position,double,double,TradeResult>? BrokerModify;
+@@ -32,19 +33,20 @@
+  protected virtual void OnException(Exception exception){}protected virtual void OnStart(){}protected virtual void OnTick(){}protected virtual void OnTimer(){}protected virtual void OnStop(){}public void Stop(){}public void Print(string s,params object[] o){}public void BeginInvokeOnMainThread(Action a)=>a();
+ 
+  protected TradeResult ExecuteMarketOrder(TradeType side,string symbol,double volume,string label,double sl,double tp,string comment){
++  if(CheckpointTransportFenced)throw new InvalidOperationException("CHECKPOINT_TRANSPORT_FENCED");
+   Requests++;if(BrokerOpen!=null)return BrokerOpen(side,symbol,volume,label,sl,tp,comment);BeforeMarketFill?.Invoke();LastVolume=volume;var sym=Symbols.GetSymbol(symbol);double slip=(symbol=="BTCUSD"?sym.Bid*.0001:symbol=="XAUUSD"?.05:.00001)*FeeFactor,feeUnit=(symbol=="BTCUSD"?((side==TradeType.Buy?sym.Ask:sym.Bid)+ (side==TradeType.Buy?1:-1)*slip)*.0005:symbol=="XAUUSD"?.03:.00003)*FeeFactor;
+   if(Reject)return new(){IsSuccessful=false};double quote=side==TradeType.Buy?sym.Ask:sym.Bid;int sign=side==TradeType.Buy?1:-1;double entry=quote+sign*slip;double actualVolume=volume*ReturnVolumeFactor;
+   if(sym.GetEstimatedMargin(side,volume)+actualVolume*feeUnit>Account.FreeMargin)return new(){IsSuccessful=false,Error="BROKER_MARGIN"};
+   var pos=new Position{EntryTime=Server.TimeInUtc,Id=Requests,SymbolName=symbol,Label=label,VolumeInUnits=actualVolume,TradeType=side,EntryPrice=entry,StopLoss=entry-sign*sl*sym.PipSize,TakeProfit=entry+sign*tp*sym.PipSize,Comment=comment,Commissions=-actualVolume*feeUnit};
+   Positions.Add(pos);Account.Balance-=actualVolume*feeUnit;Mark();OnFillEvidence?.Invoke(pos.EntryTime,"entry");return new(){Position=pos};
+  }
+- protected TradeResult ModifyPosition(Position p,double sl,double tp,ProtectionType t){if(BrokerModify!=null)return BrokerModify(p,sl,tp);if(FailProtection)return new(){IsSuccessful=false};p.StopLoss=sl;p.TakeProfit=tp;return new(){Position=p};}
+- public TradeResult ClosePosition(Position p){Closes++;if(BrokerClose!=null)return BrokerClose(p);if(FailClose)return new(){IsSuccessful=false};var sym=Symbols.GetSymbol(p.SymbolName);double slip=(p.SymbolName=="BTCUSD"?sym.Bid*.0001:p.SymbolName=="XAUUSD"?.05:.00001)*FeeFactor,feeUnit=(p.SymbolName=="BTCUSD"?((p.TradeType==TradeType.Buy?sym.Bid:sym.Ask)-(p.TradeType==TradeType.Buy?1:-1)*slip)*.0005:p.SymbolName=="XAUUSD"?.03:.00003)*FeeFactor;
++ protected TradeResult ModifyPosition(Position p,double sl,double tp,ProtectionType t){if(CheckpointTransportFenced)throw new InvalidOperationException("CHECKPOINT_TRANSPORT_FENCED");if(BrokerModify!=null)return BrokerModify(p,sl,tp);if(FailProtection)return new(){IsSuccessful=false};p.StopLoss=sl;p.TakeProfit=tp;return new(){Position=p};}
++ public TradeResult ClosePosition(Position p){if(CheckpointTransportFenced)throw new InvalidOperationException("CHECKPOINT_TRANSPORT_FENCED");Closes++;if(BrokerClose!=null)return BrokerClose(p);if(FailClose)return new(){IsSuccessful=false};var sym=Symbols.GetSymbol(p.SymbolName);double slip=(p.SymbolName=="BTCUSD"?sym.Bid*.0001:p.SymbolName=="XAUUSD"?.05:.00001)*FeeFactor,feeUnit=(p.SymbolName=="BTCUSD"?((p.TradeType==TradeType.Buy?sym.Bid:sym.Ask)-(p.TradeType==TradeType.Buy?1:-1)*slip)*.0005:p.SymbolName=="XAUUSD"?.03:.00003)*FeeFactor;
+   int sign=p.TradeType==TradeType.Buy?1:-1;double exit=(sign==1?sym.Bid:sym.Ask)-sign*slip;double pnl=sign*p.VolumeInUnits*(exit-p.EntryPrice)-p.VolumeInUnits*feeUnit;
+   Account.Balance+=pnl;Positions.Remove(p);History.Add(new(){EntryTime=p.EntryTime,GrossProfit=sign*p.VolumeInUnits*(exit-p.EntryPrice),ExitCommission=-p.VolumeInUnits*feeUnit,ExitPrice=exit,ClosingTime=Server.TimeInUtc,SymbolName=p.SymbolName,Label=p.Label,PositionId=p.Id,EntryPrice=p.EntryPrice,VolumeInUnits=p.VolumeInUnits,TradeType=p.TradeType,Commissions=p.Commissions,Comment=p.Comment,NetProfit=pnl+p.Commissions+p.Swap,Swap=p.Swap});Mark();OnFillEvidence?.Invoke(Server.TimeInUtc,"close");return new(){Position=p};
+  }
+  public void MarkReference(){Account.Equity=Account.Balance+Positions.Sum(p=>{var sym=Symbols.GetSymbol(p.SymbolName);return (p.TradeType==TradeType.Buy?1:-1)*p.VolumeInUnits*((p.TradeType==TradeType.Buy?sym.Bid:sym.Ask)-p.EntryPrice);});Account.Margin=Positions.Sum(p=>Symbols.GetSymbol(p.SymbolName).GetEstimatedMargin(p.TradeType,p.VolumeInUnits));}
+- public void Mark(){if(BrokerMark!=null){BrokerMark();return;}
++ public void Mark(){if(CheckpointTransportFenced)throw new InvalidOperationException("CHECKPOINT_TRANSPORT_FENCED");if(BrokerMark!=null){BrokerMark();return;}
+    if(Positions.Count==0){Account.Equity=Account.Balance;Account.Margin=0;return;}
+    double pnl=0,margin=0;
+    // Preserve list order and per-position arithmetic, including separate summation.
