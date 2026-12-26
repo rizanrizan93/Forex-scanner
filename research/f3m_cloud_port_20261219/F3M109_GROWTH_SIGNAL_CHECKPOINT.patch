@@ -1,0 +1,346 @@
+--- a/RizanF3Medium/native_replay/F3mGrowthBars.cs
++++ b/RizanF3Medium/native_replay/F3mGrowthBars.cs
+@@ -10,6 +10,17 @@
+     int count;
+ 
+     public DateTime End => count == 0 ? DateTime.MaxValue : start.AddTicks(width);
++
++    internal sealed record Checkpoint(int Minutes,DateTime Start,double Open,double High,double Low,double Close,int Count);
++    internal Checkpoint ExportCheckpoint()=>new(minutes,start,open,high,low,close,count);
++    internal void ImportCheckpoint(Checkpoint c,DateTime boundary){
++        if(c==null||c.Minutes!=minutes||c.Count<0||c.Count>minutes||!NativeSignalCheckpoint.Clock(c.Start,boundary)||
++           c.Start!=default&&c.Start.Ticks%width!=0||c.Count>0&&
++           (c.Start==default||c.Start>=boundary||!NativeSignalCheckpoint.Price(c.Open,c.High,c.Low,c.Close))||
++           new[]{c.Open,c.High,c.Low,c.Close}.Any(x=>!double.IsFinite(x)))
++            throw new InvalidDataException("GROWTH_BUCKET_CHECKPOINT");
++        start=c.Start;open=c.Open;high=c.High;low=c.Low;close=c.Close;count=c.Count;
++    }
+ 
+     public void Add(Row row)
+     {
+@@ -47,6 +58,22 @@
+ 
+     public IReadOnlyList<EntryFamilies.Feature> Bars => bars;
+ 
++    internal sealed record Checkpoint(EntryFamilies.Feature[] Bars,double Atr,double Up,double Down,double Fast,double Slow);
++    internal Checkpoint ExportCheckpoint()=>new(bars.ToArray(),atr,up,down,fast,slow);
++    internal void ImportCheckpoint(Checkpoint c,DateTime boundary){
++        if(c==null||c.Bars==null||c.Bars.Length>HistoryLimit||
++            new[]{c.Atr,c.Up,c.Down,c.Fast,c.Slow}.Any(x=>!double.IsFinite(x)||x<0))
++            throw new InvalidDataException("GROWTH_FEATURES_CHECKPOINT");
++        DateTime previous=default;bars.Clear();
++        foreach(var f in c.Bars){
++            if(f==null||!NativeSignalCheckpoint.Bar(f.Bar,boundary)||f.Bar.At<=previous||
++               new[]{f.Atr,f.E20,f.E80,f.Rsi}.Any(x=>!double.IsFinite(x))||double.IsInfinity(f.Efficiency))
++                throw new InvalidDataException("GROWTH_FEATURE_CHECKPOINT");
++            bars.Add(f);previous=f.Bar.At;
++        }
++        atr=c.Atr;up=c.Up;down=c.Down;fast=c.Fast;slow=c.Slow;
++    }
++
+     public EntryFamilies.Feature Add(BtcBar bar)
+     {
+         int i = bars.Count;
+--- a/RizanF3Medium/native_replay/F3mEurGrowth.cs
++++ b/RizanF3Medium/native_replay/F3mEurGrowth.cs
+@@ -13,6 +13,43 @@
+     double lastBid, asiaLow;
+     int asiaCount, hourlyBias = 99, hourlyCount;
+     bool pending;
++
++    internal sealed record VirtualState(DateTime AtUtc,DateTime LastUtc,double LastClose,int Side,double Entry,double Distance);
++    internal sealed record Checkpoint(double[] HourlyEma,E.Candle[] PriorQuarters,double[] TrueRanges,
++        E.Candle? Hourly,E.Candle? Quarter,E.Candle? PreviousQuarter,DateTime LastOpen,DateTime AsiaDay,
++        double LastBid,double AsiaLow,int AsiaCount,int HourlyBias,int HourlyCount,
++        double Fast,double Slow,DateTime Cursor,DateTime LastExit,E.H1Record[] H1,VirtualState? Virtual);
++    internal Checkpoint ExportCheckpoint(){
++        if(pending)throw new InvalidOperationException("EUR_FEATURE_MINUTE_OPEN");
++        var v=virtualState.Virtual;
++        return new(hourlyEma.ToArray(),priorQuarters.ToArray(),trueRanges.ToArray(),hourly,quarter,previousQuarter,
++          lastOpen,asiaDay,lastBid,asiaLow,asiaCount,hourlyBias,hourlyCount,virtualState.Fast,virtualState.Slow,
++          virtualState.CursorUtc,virtualState.LastExitUtc,virtualState.H1.ToArray(),v==null?null:new(v.AtUtc,v.LastUtc,v.LastClose,v.Side,v.Entry,v.Distance));
++    }
++    internal void ImportCheckpoint(Checkpoint c,DateTime boundary){
++        bool Candle(E.Candle? v,int width)=>v==null||NativeSignalCheckpoint.Clock(v.OpenUtc,boundary)&&v.OpenUtc<boundary&&
++            v.Count>0&&v.Count<=width&&NativeSignalCheckpoint.Price(v.Open,v.High,v.Low,v.Close);
++        if(c==null||pending||lastOpen!=default||c.HourlyEma==null||c.PriorQuarters==null||c.TrueRanges==null||c.H1==null||
++            c.HourlyEma.Length>3||c.PriorQuarters.Length>8||c.TrueRanges.Length>14||
++            c.HourlyEma.Concat(c.TrueRanges).Any(x=>!double.IsFinite(x)||x<0)||
++            c.PriorQuarters.Any(x=>!Candle(x,15))||!Candle(c.Hourly,60)||!Candle(c.Quarter,15)||!Candle(c.PreviousQuarter,15)||
++            !NativeSignalCheckpoint.Clock(c.LastOpen,boundary)||!NativeSignalCheckpoint.Clock(c.AsiaDay,boundary)||
++            !NativeSignalCheckpoint.Clock(c.Cursor,boundary)||!NativeSignalCheckpoint.Clock(c.LastExit,boundary)||
++            c.AsiaCount<0||c.AsiaCount>360||c.HourlyCount<0||c.HourlyCount>60||c.HourlyBias is not(-1 or 0 or 1 or 99)||
++            new[]{c.LastBid,c.AsiaLow,c.Fast,c.Slow}.Any(x=>!double.IsFinite(x)))
++            throw new InvalidDataException("EUR_FEATURE_CHECKPOINT");
++        if(c.Virtual is {} virtualTrade&&(!NativeSignalCheckpoint.Clock(virtualTrade.AtUtc,boundary)||!NativeSignalCheckpoint.Clock(virtualTrade.LastUtc,boundary)||
++            virtualTrade.LastUtc<virtualTrade.AtUtc||virtualTrade.Side is not(-1 or 1)||new[]{virtualTrade.LastClose,virtualTrade.Entry,virtualTrade.Distance}.Any(x=>!double.IsFinite(x)||x<=0)))
++            throw new InvalidDataException("EUR_VIRTUAL_CHECKPOINT");
++        foreach(var v in c.HourlyEma)hourlyEma.Enqueue(v);
++        foreach(var v in c.PriorQuarters)priorQuarters.Enqueue(v);
++        foreach(var v in c.TrueRanges)trueRanges.Enqueue(v);
++        hourly=c.Hourly;quarter=c.Quarter;previousQuarter=c.PreviousQuarter;lastOpen=c.LastOpen;asiaDay=c.AsiaDay;
++        lastBid=c.LastBid;asiaLow=c.AsiaLow;asiaCount=c.AsiaCount;hourlyBias=c.HourlyBias;hourlyCount=c.HourlyCount;
++        virtualState.Fast=c.Fast;virtualState.Slow=c.Slow;virtualState.CursorUtc=c.Cursor;virtualState.LastExitUtc=c.LastExit;
++        virtualState.H1=c.H1.ToList();
++        if(c.Virtual is {} v2)virtualState.Virtual=new(){AtUtc=v2.AtUtc,LastUtc=v2.LastUtc,LastClose=v2.LastClose,Side=v2.Side,Entry=v2.Entry,Distance=v2.Distance};
++    }
+ 
+     public SignalPoint? Open(DateTime at, double bid)
+     {
+--- a/RizanF3Medium/native_replay/F3mBtcGrowth.cs
++++ b/RizanF3Medium/native_replay/F3mBtcGrowth.cs
+@@ -11,6 +11,18 @@
+     readonly F3mGrowthFeatures quarterly = new();
+     DateTime watermark;
+     double h4Atr;
++
++    internal sealed record Checkpoint(DateTime Watermark,double H4Atr,F3mGrowthBucket.Checkpoint Hour,F3mGrowthBucket.Checkpoint FourHours,
++        F3mGrowthFeatures.Checkpoint Hourly,F3mGrowthFeatures.Checkpoint Quarterly);
++    internal Checkpoint ExportCheckpoint()=>new(watermark,h4Atr,hour.ExportCheckpoint(),fourHours.ExportCheckpoint(),
++        hourly.ExportCheckpoint(),quarterly.ExportCheckpoint());
++    internal void ImportCheckpoint(Checkpoint c,DateTime boundary){
++        if(c==null||watermark!=default||!NativeSignalCheckpoint.Clock(c.Watermark,boundary)||!double.IsFinite(c.H4Atr)||c.H4Atr<0)
++            throw new InvalidDataException("BTC_FEATURE_CHECKPOINT");
++        hour.ImportCheckpoint(c.Hour,boundary);fourHours.ImportCheckpoint(c.FourHours,boundary);
++        hourly.ImportCheckpoint(c.Hourly,boundary);quarterly.ImportCheckpoint(c.Quarterly,boundary);
++        watermark=c.Watermark;h4Atr=c.H4Atr;
++    }
+ 
+     public void Close(Row row, Action<F3mBtcGrowthMark> emit)
+     {
+--- a/RizanF3Medium/native_replay/F3mXauBase.cs
++++ b/RizanF3Medium/native_replay/F3mXauBase.cs
+@@ -10,6 +10,16 @@
+     public int Bias { get; private set; }
+     public BtcBar? Current { get; private set; }
+     public BtcBar? Previous { get; private set; }
++
++    internal sealed record Checkpoint(double[] FastHistory,double Fast,double Slow,int Count,int Bias,BtcBar? Current,BtcBar? Previous);
++    internal Checkpoint ExportCheckpoint()=>new(fastHistory.ToArray(),fast,slow,Count,Bias,Current,Previous);
++    internal void ImportCheckpoint(Checkpoint c,DateTime boundary){
++        if(c==null||c.FastHistory==null||c.Count<0||c.FastHistory.Length!=Math.Min(c.Count,2)||c.Bias is not(-1 or 0 or 1)||
++            c.FastHistory.Append(c.Fast).Append(c.Slow).Any(x=>!double.IsFinite(x)||x<0)||
++            c.Current!=null&&!NativeSignalCheckpoint.Bar(c.Current,boundary)||c.Previous!=null&&!NativeSignalCheckpoint.Bar(c.Previous,boundary))
++            throw new InvalidDataException("XAU_TREND_CHECKPOINT");
++        foreach(var v in c.FastHistory)fastHistory.Enqueue(v);fast=c.Fast;slow=c.Slow;Count=c.Count;Bias=c.Bias;Current=c.Current;Previous=c.Previous;
++    }
+ 
+     public void Add(BtcBar bar)
+     {
+@@ -39,6 +49,29 @@
+     double longHigh, longLow, shortLow, shortHigh;
+     double fit1 = double.NaN, fit2 = double.NaN, std1 = double.NaN, std2 = double.NaN;
+     BtcBar? fullFive;
++
++    internal sealed record Checkpoint(F3mXauTrend.Checkpoint Hourly,F3mXauTrend.Checkpoint Quarters,
++        F3mXauTrend.Checkpoint FullHourly,F3mXauTrend.Checkpoint FullQuarters,X.Candle[] Fives,double[] Atrs,double[] Tr,
++        int Count,int LongSweep,int ShortSweep,double LongHigh,double LongLow,double ShortLow,double ShortHigh,
++        double Fit1,double Fit2,double Std1,double Std2,BtcBar? FullFive);
++    internal Checkpoint ExportCheckpoint()=>new(hourly.ExportCheckpoint(),quarters.ExportCheckpoint(),fullHourly.ExportCheckpoint(),
++      fullQuarters.ExportCheckpoint(),fives.ToArray(),atrs.ToArray(),tr.ToArray(),count,longSweep,shortSweep,longHigh,longLow,shortLow,shortHigh,
++      fit1,fit2,std1,std2,fullFive);
++    internal void ImportCheckpoint(Checkpoint c,DateTime boundary){
++        if(c==null||count!=0||c.Count<0||c.Fives==null||c.Atrs==null||c.Tr==null||
++            c.Fives.Length!=Math.Min(c.Count,48)||c.Atrs.Length!=c.Fives.Length||c.Tr.Length!=Math.Min(c.Count,14)||
++            c.Fives.Any(v=>v==null||!NativeSignalCheckpoint.Clock(v.OpenUtc,boundary)||v.OpenUtc>=boundary||v.Count<=0||v.Count>5||
++             !NativeSignalCheckpoint.Price(v.Open,v.High,v.Low,v.Close))||
++            c.Atrs.Concat(new[]{c.Fit1,c.Fit2,c.Std1,c.Std2}).Any(double.IsInfinity)||
++            c.Tr.Concat(new[]{c.LongHigh,c.LongLow,c.ShortLow,c.ShortHigh}).Any(v=>!double.IsFinite(v)||v<0)||
++            c.FullFive!=null&&!NativeSignalCheckpoint.Bar(c.FullFive,boundary))
++            throw new InvalidDataException("XAU_BASE_CHECKPOINT");
++        hourly.ImportCheckpoint(c.Hourly,boundary);quarters.ImportCheckpoint(c.Quarters,boundary);
++        fullHourly.ImportCheckpoint(c.FullHourly,boundary);fullQuarters.ImportCheckpoint(c.FullQuarters,boundary);
++        fives.AddRange(c.Fives);atrs.AddRange(c.Atrs);foreach(var v in c.Tr)tr.Enqueue(v);
++        count=c.Count;longSweep=c.LongSweep;shortSweep=c.ShortSweep;longHigh=c.LongHigh;longLow=c.LongLow;
++        shortLow=c.ShortLow;shortHigh=c.ShortHigh;fit1=c.Fit1;fit2=c.Fit2;std1=c.Std1;std2=c.Std2;fullFive=c.FullFive;
++    }
+ 
+     public void Hour(BtcBar bar)
+     {
+--- a/RizanF3Medium/native_replay/F3mXauSwing.cs
++++ b/RizanF3Medium/native_replay/F3mXauSwing.cs
+@@ -2,7 +2,7 @@
+ 
+ sealed class F3mXauSwing(bool h2, bool sweep, bool h4Trend)
+ {
+-    sealed class RangeState(int capacity)
++    internal sealed class RangeState(int capacity)
+     {
+         readonly Queue<BtcBar> bars = new(capacity);
+         double previous;
+@@ -10,6 +10,16 @@
+         public double Atr { get; private set; }
+         public double Fast { get; private set; }
+         public double Slow { get; private set; }
++
++        internal sealed record Checkpoint(int Capacity,BtcBar[] Bars,double Previous,int Count,double Atr,double Fast,double Slow);
++        internal Checkpoint ExportCheckpoint()=>new(capacity,bars.ToArray(),previous,Count,Atr,Fast,Slow);
++        internal void ImportCheckpoint(Checkpoint c,DateTime boundary){
++            if(c==null||c.Capacity!=capacity||c.Count<0||c.Bars==null||c.Bars.Length!=Math.Min(capacity,c.Count)||
++                c.Bars.Any(b=>!NativeSignalCheckpoint.Bar(b,boundary))||
++                new[]{c.Previous,c.Atr,c.Fast,c.Slow}.Any(x=>!double.IsFinite(x)||x<0))
++                throw new InvalidDataException("XAU_SWING_RANGE_CHECKPOINT");
++            foreach(var b in c.Bars)bars.Enqueue(b);previous=c.Previous;Count=c.Count;Atr=c.Atr;Fast=c.Fast;Slow=c.Slow;
++        }
+ 
+         public void Read(BtcBar bar)
+         {
+@@ -45,6 +55,16 @@
+     int dailyCount, trend;
+ 
+     public bool Enabled => h2 || sweep || h4Trend;
++
++    internal sealed record Checkpoint(bool H2,bool Sweep,bool H4Trend,RangeState.Checkpoint Two,RangeState.Checkpoint Four,
++        double E20,double E80,int DailyCount,int Trend);
++    internal Checkpoint ExportCheckpoint()=>new(h2,sweep,h4Trend,twoHours.ExportCheckpoint(),fourHours.ExportCheckpoint(),e20,e80,dailyCount,trend);
++    internal void ImportCheckpoint(Checkpoint c,DateTime boundary){
++        if(c==null||c.H2!=h2||c.Sweep!=sweep||c.H4Trend!=h4Trend||c.DailyCount<0||c.Trend is not(-1 or 0 or 1)||
++            !double.IsFinite(c.E20)||!double.IsFinite(c.E80))throw new InvalidDataException("XAU_SWING_CHECKPOINT");
++        twoHours.ImportCheckpoint(c.Two,boundary);fourHours.ImportCheckpoint(c.Four,boundary);
++        e20=c.E20;e80=c.E80;dailyCount=c.DailyCount;trend=c.Trend;
++    }
+ 
+     public void Day(BtcBar bar)
+     {
+--- a/RizanF3Medium/native_replay/F3mNativeXauTape.cs
++++ b/RizanF3Medium/native_replay/F3mNativeXauTape.cs
+@@ -16,6 +16,36 @@
+         public readonly Dictionary<DateTime, SignalPoint> Primary = new(), Displacement = new();
+         public readonly Dictionary<DateTime, int> Confirmations = new();
+         public readonly List<ResearchShadowRouter.Candidate> Proposals = new();
++
++        internal sealed record SignalState(DateTime Key,X.Signal Signal,double Fast,double Slow);
++        internal sealed record Checkpoint(DateTime Watermark,F3mGrowthBucket.Checkpoint[] Buckets,F3mGrowthFeatures.Checkpoint Extras,
++            F3mXauBase.Checkpoint Original,F3mXauSwing.Checkpoint Swing,SignalState[] Primary,SignalState[] Displacement,
++            KeyValuePair<DateTime,int>[] Confirmations,ResearchShadowRouter.Candidate[] Proposals);
++        internal Checkpoint ExportCheckpoint()=>new(watermark,buckets.Select(b=>b.ExportCheckpoint()).ToArray(),hourlyExtras.ExportCheckpoint(),
++            original.ExportCheckpoint(),swing.ExportCheckpoint(),Primary.Select(p=>new SignalState(p.Key,(X.Signal)p.Value.Signal,p.Value.Fast,p.Value.Slow)).ToArray(),
++            Displacement.Select(p=>new SignalState(p.Key,(X.Signal)p.Value.Signal,p.Value.Fast,p.Value.Slow)).ToArray(),Confirmations.ToArray(),Proposals.ToArray());
++        internal void ImportCheckpoint(Checkpoint c,DateTime boundary){
++            if(c==null||watermark!=default||!NativeSignalCheckpoint.Clock(c.Watermark,boundary)||c.Buckets==null||
++                c.Buckets.Length!=buckets.Length||c.Primary==null||c.Displacement==null||c.Confirmations==null||c.Proposals==null)
++                throw new InvalidDataException("XAU_TAPE_CHECKPOINT");
++            for(int i=0;i<buckets.Length;i++)buckets[i].ImportCheckpoint(c.Buckets[i],boundary);
++            hourlyExtras.ImportCheckpoint(c.Extras,boundary);original.ImportCheckpoint(c.Original,boundary);swing.ImportCheckpoint(c.Swing,boundary);
++            void Restore(Dictionary<DateTime,SignalPoint> target,SignalState[] states){
++                foreach(var s in states){
++                    if(s==null||s.Signal==null||s.Key!=s.Signal.AtUtc||!NativeSignalCheckpoint.Clock(s.Key,boundary)||
++                       target.ContainsKey(s.Key))throw new InvalidDataException("XAU_SIGNAL_CHECKPOINT");
++                    target.Add(s.Key,new(s.Signal,s.Fast,s.Slow));
++                }
++            }
++            Restore(Primary,c.Primary);Restore(Displacement,c.Displacement);
++            foreach(var p in c.Confirmations){
++                if(!NativeSignalCheckpoint.Clock(p.Key,boundary)||p.Value is not(-1 or 1)||Confirmations.ContainsKey(p.Key))
++                    throw new InvalidDataException("XAU_CONFIRMATION_CHECKPOINT");
++                Confirmations.Add(p.Key,p.Value);
++            }
++            if(c.Proposals.Any(p=>!NativeSignalCheckpoint.Candidate(p,boundary)))throw new InvalidDataException("XAU_PROPOSAL_CHECKPOINT");
++            Proposals.AddRange(c.Proposals);watermark=c.Watermark;
++        }
+ 
+         public void Close(Row row)
+         {
+--- a/RizanF3Medium/native_replay/F3mGrowthTrialStream.cs
++++ b/RizanF3Medium/native_replay/F3mGrowthTrialStream.cs
+@@ -1,6 +1,7 @@
+ 
+ static partial class ResearchShadowRouter
+ {
++    internal sealed record GrowthTrialCheckpoint(Candidate Candidate,long Sequence,int Regime,int First,bool Btc,double Entry,double Distance,double Fee,double Last);
+     sealed class GrowthTrial
+     {
+         public Candidate Candidate { get; }
+@@ -21,6 +22,15 @@
+             this.entry = entry;
+             this.distance = distance;
+             this.fee = fee;
++        }
++
++        internal GrowthTrialCheckpoint ExportCheckpoint()=>new(Candidate,Sequence,regime,first,btc,entry,distance,fee,last);
++        internal static GrowthTrial Restore(GrowthTrialCheckpoint c,bool btc,long upperSequence,int index,DateTime boundary){
++            if(c==null||!NativeSignalCheckpoint.Candidate(c.Candidate,boundary)||c.Btc!=btc||c.Sequence<0||c.Sequence>=upperSequence||
++                c.First<0||c.First>index||c.Regime is not(-1 or 0 or 1 or 3)||
++                new[]{c.Entry,c.Distance,c.Fee,c.Last}.Any(x=>!double.IsFinite(x))||c.Entry<=0||c.Distance<=0||c.Fee<0)
++                throw new InvalidDataException("ROUTER_TRIAL_CHECKPOINT");
++            return new GrowthTrial(c.Candidate,c.Sequence,c.Regime,c.First,c.Btc,c.Entry,c.Distance,c.Fee){last=c.Last};
+         }
+ 
+         public Outcome? OnClose(Row row, int index, DateTime previousPhysicalMinute)
+--- a/RizanF3Medium/BrokerNativeEngine.cs
++++ b/RizanF3Medium/BrokerNativeEngine.cs
+@@ -208,10 +208,36 @@
+     private F3mDailyFeed daily;
+     private readonly Dictionary<DateTime,ResearchShadowRouter.Candidate[]> proposals=new();
+     private bool seedOpen,eurOpen;
++    private readonly int checkpointFirstGrowthYear;
+     internal Row? PreviousXau {get;private set;}
+     internal Row? PreviousBtc {get;private set;}
+ 
+-    internal BrokerNativeSignals(F3mDailyFeed daily,int firstGrowthYear=2012){this.daily=daily;xau=new(new F3mXauSwing(true,true,true),at=>at.Year>=firstGrowthYear&&at.Hour>=12);}
++    internal BrokerNativeSignals(F3mDailyFeed daily,int firstGrowthYear=2012){this.daily=daily;checkpointFirstGrowthYear=firstGrowthYear;xau=new(new F3mXauSwing(true,true,true),at=>at.Year>=firstGrowthYear&&at.Hour>=12);}
++    internal sealed record Checkpoint(int Version,int FirstGrowthYear,DateTime Boundary,F3mNativeSeedAdmission.FullCheckpoint Seed,
++        F3mEurGrowth.Checkpoint Eur,F3mNativeXauTape.Stream.Checkpoint Xau,F3mBtcGrowth.Checkpoint Btc,
++        ResearchShadowRouter.BrokerStream.Checkpoint XRouter,ResearchShadowRouter.BrokerStream.Checkpoint BRouter,
++        KeyValuePair<DateTime,F3mBtcGrowthMark>[] Bitcoin,KeyValuePair<DateTime,ResearchShadowRouter.Candidate[]>[] Proposals,
++        Row? PreviousXau,Row? PreviousBtc);
++    internal Checkpoint ExportCheckpoint(DateTime boundary){
++        if(seedOpen||eurOpen||boundary.Kind!=DateTimeKind.Utc||daily.Watermark!=boundary)
++            throw new InvalidDataException("NATIVE_SIGNALS_CHECKPOINT_BOUNDARY");
++        return new(1,checkpointFirstGrowthYear,boundary,seed.ExportFullCheckpoint(boundary),eur.ExportCheckpoint(),
++            xau.ExportCheckpoint(),btc.ExportCheckpoint(),xrouter.ExportCheckpoint(),brouter.ExportCheckpoint(),
++            bitcoin.ToArray(),proposals.ToArray(),PreviousXau,PreviousBtc);
++    }
++    internal void ImportCheckpoint(Checkpoint c,DateTime boundary){
++        if(c==null||c.Version!=1||c.FirstGrowthYear!=checkpointFirstGrowthYear||c.Boundary!=boundary||
++            daily.Watermark!=boundary||seedOpen||eurOpen||boundary.Kind!=DateTimeKind.Utc||c.Bitcoin==null||c.Proposals==null||
++            c.PreviousXau.HasValue&&!NativeSignalCheckpoint.Row(c.PreviousXau.Value,boundary)||
++            c.PreviousBtc.HasValue&&!NativeSignalCheckpoint.Row(c.PreviousBtc.Value,boundary))
++            throw new InvalidDataException("NATIVE_SIGNALS_CHECKPOINT_IDENTITY");
++        seed.ImportFullCheckpoint(c.Seed,boundary);eur.ImportCheckpoint(c.Eur,boundary);xau.ImportCheckpoint(c.Xau,boundary);
++        btc.ImportCheckpoint(c.Btc,boundary);xrouter.ImportCheckpoint(c.XRouter,boundary);brouter.ImportCheckpoint(c.BRouter,boundary);
++        foreach(var p in c.Bitcoin){if(!NativeSignalCheckpoint.Clock(p.Key,boundary)||bitcoin.ContainsKey(p.Key))throw new InvalidDataException("BTC_SIGNAL_CACHE");bitcoin.Add(p.Key,p.Value);}
++        foreach(var p in c.Proposals){if(!NativeSignalCheckpoint.Clock(p.Key,boundary)||proposals.ContainsKey(p.Key)||
++            p.Value==null||p.Value.Any(x=>x.At!=p.Key||!NativeSignalCheckpoint.Candidate(x,boundary)))throw new InvalidDataException("XAU_PROPOSAL_CACHE");proposals.Add(p.Key,p.Value);}
++        PreviousXau=c.PreviousXau;PreviousBtc=c.PreviousBtc;
++    }
+     internal void RestoreSeedRisk(F3mNativeSeedAdmission.Checkpoint checkpoint,DateTime boundary)=>seed.Import(checkpoint,boundary);
+     internal void RebindDaily(F3mDailyFeed feed)=>daily=feed;
+     internal (Tape Primary,Tape Extra) GrowthTapes()=> (new(new(xau.Primary),new(xau.Confirmations)),new(new(xau.Displacement),new()));
+@@ -309,6 +335,36 @@
+         private DateTime previous;
+         private long sequence;
+         private int index;
++
++        internal sealed record OutcomeState(long Sequence,DateTime Closed,double R,int Regime);
++        internal sealed record HistoryState(string Origin,OutcomeState[] Outcomes);
++        internal sealed record Checkpoint(bool Btc,DateTime Previous,long Sequence,int Index,GrowthTrialCheckpoint[] Active,HistoryState[] History,Row[] Days);
++        internal Checkpoint ExportCheckpoint()=>new(btc,previous,sequence,index,active.Select(x=>x.ExportCheckpoint()).ToArray(),
++            history.Select(x=>new HistoryState(x.Key,x.Value.Select(v=>new OutcomeState(v.Sequence,v.Value.Closed,v.Value.R,v.Value.Regime)).ToArray())).ToArray(),days.ToArray());
++        internal void ImportCheckpoint(Checkpoint c,DateTime boundary){
++            if(c==null||c.Btc!=btc||!NativeSignalCheckpoint.Clock(c.Previous,boundary)||c.Sequence<0||c.Index<0||
++                c.Active==null||c.History==null||c.Days==null||c.Days.Any(x=>!NativeSignalCheckpoint.Row(x,boundary)))
++                throw new InvalidDataException("ROUTER_STREAM_CHECKPOINT");
++            var ids=new HashSet<long>();
++            foreach(var t in c.Active){
++                var trial=GrowthTrial.Restore(t,btc,c.Sequence,c.Index,boundary);
++                if(!ids.Add(trial.Sequence))throw new InvalidDataException("ROUTER_DUPLICATE_TRIAL");active.Add(trial);
++            }
++            foreach(var h in c.History){
++                if(h==null||string.IsNullOrWhiteSpace(h.Origin)||history.ContainsKey(h.Origin)||h.Outcomes==null||h.Outcomes.Length>128)
++                    throw new InvalidDataException("ROUTER_HISTORY_CHECKPOINT");
++                var values=new List<(long,Outcome)>();
++                foreach(var v in h.Outcomes){
++                    if(v==null||v.Sequence<0||v.Sequence>=c.Sequence||!ids.Add(v.Sequence)||!NativeSignalCheckpoint.Clock(v.Closed,boundary)||
++                        !double.IsFinite(v.R)||v.Regime is not(-1 or 0 or 1 or 3))throw new InvalidDataException("ROUTER_OUTCOME_CHECKPOINT");
++                    values.Add((v.Sequence,new(v.Closed,v.R,v.Regime)));
++                }
++                history.Add(h.Origin,values);
++            }
++            DateTime prior=default;
++            foreach(var row in c.Days){if(row.At<=prior||row.At.TimeOfDay!=TimeSpan.Zero)throw new InvalidDataException("ROUTER_DAY_CHECKPOINT");days.Add(row);prior=row.At;}
++            previous=c.Previous;sequence=c.Sequence;index=c.Index;
++        }
+ 
+         internal Candidate? Open(Row row,IEnumerable<Candidate> input)
+         {
