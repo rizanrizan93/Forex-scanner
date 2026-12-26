@@ -16,6 +16,9 @@ internal static class F3M109PaperCoordinatorFixture
         e.Tick("EURUSD",at.AddSeconds(2),1.095,1.0951);
         e.Tick("XAUUSD",at.AddSeconds(3),2600.1,2600.3);
         e.Tick("BTCUSD",at.AddSeconds(4),49990,50002);
+        // Keep both EUR and XAU bridge acknowledgements within the existing 25s guard.
+        e.Tick("EURUSD",at.AddSeconds(58),1.095,1.0951);
+        e.Tick("XAUUSD",at.AddSeconds(59),2600.1,2600.3);
         e.Close(at.AddMinutes(1));
         e.AdvanceIsolatedDaily(at.AddMinutes(1));
     }
@@ -36,10 +39,12 @@ internal static class F3M109PaperCoordinatorFixture
         foreach(var e in new[]{full,fresh}){
             Minute(e,cap,false);
             Minute(e,At.AddDays(1),false);
+            Minute(e,At.AddDays(1).AddMinutes(1),false);
         }
-        var end=At.AddDays(1).AddMinutes(1);var after=fresh.ExportIsolatedCoordinator(end);
+        var end=At.AddDays(1).AddMinutes(2);var after=fresh.ExportIsolatedCoordinator(end);
         Check(Json(after)==Json(full.ExportIsolatedCoordinator(end)),"checkpoint-coordinator-suffix-exact");
-        Check(after.Evidence.Certified==At.AddDays(1)&&after.Primary.Selector!.Evaluations>=2,
+        Console.WriteLine($"F3M_COORDINATOR_DECISIONS cut={cut.Primary.Selector!.Evaluations} after={after.Primary.Selector!.Evaluations} certified={after.Evidence.Certified:O}");
+        Check(after.Evidence.Certified==At.AddDays(1).AddMinutes(1)&&after.Primary.Selector!.Evaluations>=2,
             "checkpoint-coordinator-new-selector-decision");
         Console.WriteLine($"F3M_PAPER_COORDINATOR_RESULT shadows={after.Shadows.Length} selector={after.Mode} evaluations={after.Primary.Selector.Evaluations} initial=50 virtualOnly=true exact=true liveQualified=false");
     }
