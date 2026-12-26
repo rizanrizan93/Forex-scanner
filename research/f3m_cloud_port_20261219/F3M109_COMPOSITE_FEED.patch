@@ -1,0 +1,10 @@
+--- a/RizanF3Medium/BrokerNativeEngine.cs
++++ b/RizanF3Medium/BrokerNativeEngine.cs
+@@ -240,6 +240,7 @@
+     }
+     internal void RestoreSeedRisk(F3mNativeSeedAdmission.Checkpoint checkpoint,DateTime boundary)=>seed.Import(checkpoint,boundary);
+     internal void RebindDaily(F3mDailyFeed feed)=>daily=feed;
++    internal F3mDailyFeed CheckpointDaily=>daily;
+     internal (Tape Primary,Tape Extra) GrowthTapes()=> (new(new(xau.Primary),new(xau.Confirmations)),new(new(xau.Displacement),new()));
+ 
+     internal (SeedPoint[] Seeds,SignalPoint? Eur,SignalPoint? Xau,BtcSignal? Btc,int Confirmation)
